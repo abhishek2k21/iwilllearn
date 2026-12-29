@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Accessibility in CSS means the look does not leave someone out. If color contrast is weak, the text cannot be read. If you remove the focus ring, a keyboard user cannot tell where they are. If motion is strong, some people want it off. A tiny button is easy to miss with a finger. This chapter fixes those four things in CSS. The HTML name should already be right. CSS cannot repair a missing name.
+Faded paint, a high step, and flashing lights can shut people out of a shop before they enter. CSS accessibility fixes the page version: readable contrast, a visible focus ring, calmer motion, and bigger targets.
 
-The numbers here come from the spec, not from a guess. The contrast aim is 4.5 to 1 for normal text and 3 to 1 for large text. The AA minimum target size is 24 by 24 CSS pixels. For focus, use :focus-visible and do not set outline to none unless another ring is there. prefers-reduced-motion reads the user's setting. A visually-hidden class takes text off the screen and keeps it in the accessibility tree. display: none removes it from the tree too.
+If color contrast is weak, the text cannot be read. If you remove the focus ring, a keyboard user cannot tell where they are. If motion is strong, some people want it off. A tiny button is easy to miss with a finger. The HTML name should already be right. CSS cannot repair a missing name.
+
+The contrast aim is 4.5 to 1 for normal text and 3 to 1 for large text. The AA minimum target size is 24 by 24 CSS pixels. For focus, use :focus-visible and do not set outline to none unless another ring is there. prefers-reduced-motion reads the user's setting. A visually-hidden class takes text off the screen and keeps it in the accessibility tree. display: none removes it from the tree too.
 
 ## 1. Contrast and color
 

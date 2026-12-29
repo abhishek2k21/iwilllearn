@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I have been waiting since 9". Main 9 baje se wait kar raha hoon, aur abhi bhi wait kar raha hoon. Shuruaat pehle hui, kaam abhi bhi chal raha hai. Since ek point hai, for ek duration. I have been debugging for two hours. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Nau baje se interview ka wait kar rahe ho aur reception par ab yahi batana hai. Shuru ka waqt jodo: "I have been waiting since 9." Since ke saath wait ki lambai saaf dikhti hai.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I am waiting since 9" ki jagah "I have been waiting since 9". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Since 9 intezaar ki pehli line yeh hai: "I have been waiting since 9". Main 9 baje se wait kar raha hoon, aur abhi bhi wait kar raha hoon. Shuruaat pehle hui, kaam abhi bhi chal raha hai. Since ek point hai, for ek duration. I have been debugging for two hours. Rule line natural hone ke baad. Socho: gate pe driver ka 9 baje se intezaar. Chart ka wait koi nahi karega.
+
+Since 9 intezaar passes mein practice karo: line, build, phir kahan bologe. Phir galat line ko sahi line mein badlo: "I am waiting since 9" ki jagah "I have been waiting since 9". Ek recording lo, have been waiting check karo, phone rakh do.
 
 ## 1. Pehle pattern bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I have been waiting since 9". Main 9 baje se wait kar raha hoon, aur abhi bhi wait kar raha hoon.
 
-Shuruaat pehle hui, kaam abhi bhi chal raha hai. Since ek point hai, for ek duration. I have been debugging for two hours. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Shuruaat pehle hui, kaam abhi bhi chal raha hai. Since ek point hai, for ek duration. I have been debugging for two hours. Aaj try karo: gate pe driver ka 9 baje se intezaar. Ek line, have been waiting saaf, phir ruko — grammar ka naam nahi.
 
 ### 1.2 Timeline dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Yeh flow since 9 intezaar ka map hai. Wahi se shuru karo jahan sentence hai.
 
-Start: 9 baje shuruaat. Since 9. Still: Abhi bhi wait chal raha hai. Now: Ab tak ka time bol sakte ho. For: For two hours duration hai. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Start: 9 baje shuruaat. Since 9. Still: Abhi bhi wait chal raha hai. Now: Ab tak ka time bol sakte ho. For: For two hours duration hai. Sahi point se since 9 intezaar wali line saaf dikhti hai. Atko to Let me think, phir "I have been waiting since 9". Khamoshi mein since 9 intezaar kho jaayega.
 
 ## 2. Line kaise banti hai
 
@@ -41,23 +43,23 @@ I have been waiting. She has been waiting. I am waiting since 9 mat bolo. Since 
 
 ### 2.2 Paanch roop
 
-Insaan badlo, fact mat badlo.
+Insaan badlo, since 9 intezaar mat badlo.
 
-Fact wahi rakho, insaan badlo. Khud ke liye: I have been waiting since 9. She ke liye: She has been waiting since 9. They ke liye: They have been waiting since 9. Sawal: Have you been waiting since 9? Negative: I have not been waiting long. Paanchon line zor se bolo. Agar she wali line ka ant gir jaye to us line ko do baar aur bolo. Nervous hone pe yahi hissa girta hai.
+Since 9 intezaar wahi rakho, insaan badlo. Khud ke liye: I have been waiting since 9. She ke liye: She has been waiting since 9. They ke liye: They have been waiting since 9. Sawal: Have you been waiting since 9? Negative: I have not been waiting long. Paanchon line zor se bolo. She wali line mein have been waiting gire to do baar aur bolo. Nervous mein yahi girta hai.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Since 9 intezaar ki char boli line notes ke page se behtar.
 
 Main 9 baje se wait kar raha hoon, driver ko call kar raha hoon, woh bees minute se traffic mein hai. English mein wahi turn: I have been waiting since 9. I have been calling the driver. She has been in traffic for twenty minutes. I have not left the gate. Phir sawal: How long have you been waiting? Kitni der se, yeh How long have you been se poochho.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Sunne wala since 9 intezaar ke shabd badalta hai, sach nahi.
 
-Office: "I have been looking at this bug since the standup." — Standup se bug dekh raha hoon. Street: "We have been stuck in traffic for twenty minutes." — Bees minute se traffic mein atke hain. Home: "I have been cooking for an hour." — Ek ghante se khaana bana raha hoon. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I have been looking at this bug since the standup." — Standup se bug dekh raha hoon. Street: "We have been stuck in traffic for twenty minutes." — Bees minute se traffic mein atke hain. Home: "I have been cooking for an hour." — Ek ghante se khaana bana raha hoon. Aaj ki asli jagah chuno; sirf wahi since 9 intezaar line bolo.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I have been looking at this bug since the standup." — Standup se bug 
 
 "I am waiting since 9" mat bolo. "I have been waiting since 9" bolo.
 
-Since ek point se ab tak ka stretch maangta hai. Am waiting sirf is minute ko pakadta hai, since ko nahi.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Since ek point se ab tak ka stretch maangta hai. Am waiting sirf is minute ko pakadta hai, since ko nahi.  Shabd-dar-shabd aadat, asli keemat: am waiting since 9 start time ko ab tak jodta hi nahi. "I have been waiting since 9" rakho.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Galat ek baar, suno ki am waiting since 9 start time ko ab tak jodta hi nahi; sahi do baar, have been waiting tike.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I have been waiting since 9" bolo. Agar kaam khatam ho chuka hai aur result bacha hai, present perfect continuous nahi, present perfect: I have sent the file.
+Repair pe atko to Let me think, phir have been waiting saaf karke poori karo. Phir "I have been waiting since 9" bolo. Agar kaam khatam ho chuka hai aur result bacha hai, present perfect continuous nahi, present perfect: I have sent the file.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Ek zor galat, do zor sahi. Kal ka guard: am waiting since 9 start time ko ab tak jodta hi nahi.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: I have been waiting since 9 | Since ek point se ab tak ka stretch maangta hai. Am waiting sirf is minute ko pakadta hai, since ko nahi.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Uske baad echo karo; aage padhna have been waiting ki rep churata hai.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Aawaz ke just peeche since 9 intezaar chalo; freeze ho to pehle dheere.
 
 :::speak
 voice: en-US
@@ -100,117 +102,117 @@ line: I have been waiting since 9. | Main 9 baje se wait kar raha hoon, aur abhi
 line: I have been looking at this bug since the standup. | Standup se bug dekh raha hoon.
 line: We have been stuck in traffic for twenty minutes. | Bees minute se traffic mein atke hain.
 line: I have been cooking for an hour. | Ek ghante se khaana bana raha hoon.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Since 9 intezaar se pehle ek saans; phir main line poori karo.
 line: How long have you been waiting? | Kitni der se, yeh How long have you been se poochho.
-line: I have been calling the driver. | Turn ki doosri line, detail ke liye.
+line: I have been calling the driver. | Turn detail; tabhi jodo jab woh since 9 intezaar pe saath hon.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Playback check: have been waiting, comma pause, lamba umm nahi. Ek note, ruko.
 
 ## Summary
 
 - **1. Pehle pattern bolo.** Pehle yeh bolo: "I have been waiting since 9". Main 9 baje se wait kar raha hoon, aur abhi bhi wait kar raha hoon.
 - **2. Line kaise banti hai.** Have ya has been, phir verb-ing.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Since 9 intezaar ka char-line turn, yaad se.
 - **4. Galti aur repair.** "I am waiting since 9" mat bolo. "I have been waiting since 9" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Is pass mein since 9 rakho, start time hi point hai.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Apni line — since 9 intezaar — khud ki tarah bolo.
 
 :::answer
-**Jawab:** Model: I have been waiting since 9. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I have been waiting since 9. Is pass mein since 9 rakho, start time hi point hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere, kaan have been waiting pe.
+2. Normal raftaar, since 9 intezaar asli baat jaisa.
 3. Yeh shabd clear rakho: I have been waiting since 9
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, have been waiting saaf khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Is pass mein since 9 rakho, start time hi point hai.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Wahi baat kisi aur par, have been waiting saaf.
 
 :::answer
-**Jawab:** Model: She has been waiting since 9. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: She has been waiting since 9. Have been waiting fisle to line do baar aur bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere pass, badlaav mein have been waiting saaf.
+2. Normal pace since 9 intezaar par, badlaav se pehle pause nahi.
 3. Yeh shabd clear rakho: She has been waiting since 9
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, wahi since 9 intezaar line dubara.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Have been waiting fisle to line do baar aur bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Negative bolo; naa shabdon mein, have been waiting saaf.
 
 :::answer
-**Jawab:** Model: I have not been waiting long. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I have not been waiting long. Naa shabdon mein bolo; since 9 intezaar ko shabd chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere; since 9 intezaar miss na ho.
+2. Normal raftaar, since 9 intezaar jaise office mein bologe.
 3. Yeh shabd clear rakho: I have not been waiting long
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Shabd gayab? Let me think, since 9 intezaar plain khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa shabdon mein bolo; since 9 intezaar ko shabd chahiye.
 :::
 
-4. Sawal banao.
+4. Since 9 intezaar ka sawal banao.
 
 :::answer
-**Jawab:** Model: Have you been waiting since 9? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Have you been waiting since 9? Since 9 intezaar ka sawal poochh ke ruko; jawab unka.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere, wahi care.
+2. Since 9 intezaar ka sawal normal raftaar pe; sach mein ruko.
 3. Yeh shabd clear rakho: Have you been waiting since 9?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "How long have you been waiting?" poora poochho.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Since 9 intezaar ka sawal poochh ke ruko; jawab unka.
 :::
 
-5. Galat line ko repair karo.
+5. Galat since 9 intezaar line repair karo.
 
 :::answer
 **Jawab:** Model: I have been waiting since 9. Since ek point se ab tak ka stretch maangta hai. Am waiting sirf is minute ko pakadta hai, since ko nahi.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Repair line dheere, have been waiting saaf.
+2. Normal pace; suno since 9 intezaar theek hua.
 3. Yeh shabd clear rakho: I have been waiting since 9
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "I have been waiting since 9" dubara.
 
 **Edges:** Since ek point se ab tak ka stretch maangta hai. Am waiting sirf is minute ko pakadta hai, since ko nahi.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Since 9 intezaar pe do line: fact, phir detail.
 
 :::answer
 **Jawab:** Model: I have been waiting since 9. I have been calling the driver. Agar kaam khatam ho chuka hai aur result bacha hai, present perfect continuous nahi, present perfect: I have sent the file.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dono line dheere, beech pause.
+2. Dono since 9 intezaar line normal raftaar, jaldi nahi.
 3. Yeh shabd clear rakho: I have been waiting since 9. I have been calling the driver.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Doosri line atke? Let me think, since 9 intezaar detail land karo.
 
 **Edges:** Agar kaam khatam ho chuka hai aur result bacha hai, present perfect continuous nahi, present perfect: I have sent the file.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I have been waiting since 9" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Agar kaam khatam ho chuka hai aur result bacha hai, present perfect continuous nahi, present perfect: I have sent the file.
+"I have been waiting since 9" wahi bolo jahan kaam ki hai — gate pe driver ka 9 baje se intezaar — ek detail ke saath. Record; have been waiting suno. Agar kaam khatam ho chuka hai aur result bacha hai, present perfect continuous nahi, present perfect: I have sent the file.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main since 9 intezaar pe freeze hota hoon. Kaun si line taiyaar rakhun?
 ---
 Pehli line yeh rakho: "I have been waiting since 9". Main 9 baje se wait kar raha hoon, aur abhi bhi wait kar raha hoon. Shuruaat pehle hui, kaam abhi bhi chal raha hai. Since ek point hai, for ek duration. I have been debugging for two hours.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Line beech atko to "Let me think." Wapas "I have been waiting since 9"; since 9 intezaar ki nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Since 9 intezaar ke hisse kis order mein aate hain?
 ---
 Have ya has been, phir verb-ing. I have been waiting. She has been waiting. I am waiting since 9 mat bolo.
 
@@ -218,23 +220,23 @@ Since 9, since Monday, since morning. For two hours, for a week. Since ke saath 
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log meri galat since 9 intezaar line samajh jaate hain. Kyun badlun?
 ---
 Since ek point se ab tak ka stretch maangta hai. Am waiting sirf is minute ko pakadta hai, since ko nahi. Sahi line: "I have been waiting since 9".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess mein sunne wale ki mehnat lagti hai: am waiting since 9 start time ko ab tak jodta hi nahi. Sahi line woh bachati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Since 9 intezaar office mein kaisa sunta hai?
 ---
 Standup se bug dekh raha hoon. Line: "I have been looking at this bug since the standup".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Standup ya message: ek line — gate pe driver ka 9 baje se intezaar. Blocker sirf asli ho to.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Since 9 intezaar ghar-bahar kaise bolun, office shabd bina?
 ---
 Bees minute se traffic mein atke hain. Ek ghante se khaana bana raha hoon.
 
@@ -242,10 +244,10 @@ Main 9 baje se wait kar raha hoon, driver ko call kar raha hoon, woh bees minute
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Since 9 intezaar ka shabd gayab ho to kya bolun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Shabd bhoolo to Let me think, phir since 9 intezaar ka plain shabd. Khamoshi nahi. Phir since 9 intezaar ka plain shabd; perfect noun baad mein.
 
-Kitni der se, yeh How long have you been se poochho. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Kitni der se, yeh How long have you been se poochho. "How long have you been waiting?" poochhna aapko woh second deta hai.
 :::
 

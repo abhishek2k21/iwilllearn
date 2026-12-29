@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I left at seven, the cab was late, and I still made the standup". Saat baje nikla, cab late thi, phir bhi standup pakda. Past, teen facts. Ghar pe ya dost se. Paanch sentences. Ek problem, ek result. Present commentary nahi. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Dinner par kisi ne poochha, aaj ka din kaisa raha, aur aap sirf "theek tha" bol kar ruk gaye. Din ko teen kadmon mein sunao: "I left at seven, the cab was late, and I still made the standup."
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "So today so much happened, you will not believe" ki jagah "The cab was late. I took the metro. I was ten minutes late". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Time, problem, action, result se shuru karo, is line se: "I left at seven, the cab was late, and I still made the standup". Saat baje nikla, cab late thi, phir bhi standup pakda. Past, teen facts. Ghar pe ya dost se. Paanch sentences. Ek problem, ek result. Present commentary nahi.
+
+Sequence chhota: 'made the standup', time, problem, action, result, teen listener, "So today so much happened, you will not believe" ki jagah "The cab was late. I took the metro. I was ten minutes late". Ek take, kaan forty nahi, ten minutes pe.
 
 ## 1. Pehle line bolo
 
 ### 1.1 Muh ki line
 
-Pehle yeh bolo: "I left at seven, the cab was late, and I still made the standup". Saat baje nikla, cab late thi, phir bhi standup pakda. Past, teen facts.
+Time, problem, action, result aise bolo: "I left at seven, the cab was late, and I still made the standup". Saat baje nikla, cab late thi, phir bhi standup pakda. Past, teen facts.
 
-Ghar pe ya dost se. Paanch sentences. Ek problem, ek result. Present commentary nahi. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Ghar pe ya dost se. Paanch sentences. Ek problem, ek result. Present commentary nahi. Aaj line ek baar chaar-baje-build wali team ke saath use karo. Unhe din, order mein do, extra kuch nahi. Sentence Hindi ki taraf mude to 'made the standup' pe wapas aao.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Flow ke top se mat shuru karo. Wahan se shuru karo jahan time, problem, action, result hai; wahi 'made the standup' ko saaf rakhta hai.
 
-Start: I left at seven. Problem: The cab did not move. Action: I took the metro. Result: Ten minutes late, dinner made. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Start: I left at seven. Problem: The cab did not move. Action: I took the metro. Result: Ten minutes late, dinner made. Point ko line chunne do. Kho jao to pehle "Let me think.", phir 'made the standup'.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ The cab did not move. I cancelled and took the metro. I was ten minutes late. I 
 
 And then ki chain kaato.
 
-And then ki chain kaato. Problem ke baad result bolo, taaki kahani complaint na bane. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I left at seven, the cab was late, and I still made the standup" pe wapas aao.
+And then ki chain kaato. Problem ke baad result bolo, taaki kahani complaint na bane. Pehla pass forty nahi, ten minutes ki accuracy ke liye, doosra raftaar ke liye. Beech mein kho jao: "Let me think.", phir "I left at seven, the cab was late, and I still made the standup".
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char boli hui line, yaad se, din, order mein sambhale hue.
 
 Saat baje nikla, cab nahi hili, metro liya, das minute late. English mein wahi turn: I left at seven. The cab did not move. I took the metro. I was ten minutes late. Phir sawal: How was your day, in one problem and one result? Din kaisa tha, ek problem aur ek result.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Teen kamre, ek bojh din, order mein — pehle chaar-baje-build wali team, phir gate-baarish wala listener, phir jala chawal khata parivaar.
 
-Office: "The build failed at four. I found the bad test and reran it." — Chaar baje build fail. Galat test dhunda, dubara chalaya. Street: "The rain started at the gate. I waited ten minutes, then walked." — Gate pe barish shuru. Das minute ruka, phir chala. Home: "I cooked, the rice burned a little, and we ate anyway." — Khana banaya, chawal thode jale, phir bhi khaya. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "The build failed at four. I found the bad test and reran it." — Chaar baje build fail. Galat test dhunda, dubara chalaya. Street: "The rain started at the gate. I waited ten minutes, then walked." — Gate pe barish shuru. Das minute ruka, phir chala. Home: "I cooked, the rice burned a little, and we ate anyway." — Khana banaya, chawal thode jale, phir bhi khaya. Aaj ek kamra. Time, problem, action, result ke baaki do version apni baari ka wait karein.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "The build failed at four. I found the bad test and reran it." — Chaar
 
 "So today so much happened, you will not believe" mat bolo. "The cab was late. I took the metro. I was ten minutes late" bolo.
 
-Believe se fact nahi milta. Metro aur ten minutes milte hain.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Believe se fact nahi milta. Metro aur ten minutes milte hain.  Aadat hai, laparwahi nahi. 'made the standup' se jawab do jab tak time, problem, action, result automatic na ho.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Galat ek baar, sahi do baar; kaan mein aakhiri awaaz forty nahi, ten minutes.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I left at seven, the cab was late, and I still made the standup" bolo. Doosre ki kahani mat churao. I heard that Priya... tab tak rakho jab woh aapki story na ho.
+Repair kho gaya? "Let me think.", saans lo, aur "I left at seven, the cab was late, and I still made the standup" land karo. Doosre ki kahani mat churao. I heard that Priya... tab tak rakho jab woh aapki story na ho.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip ka naam ek baar lo, 'made the standup' do baar se badlo. Kal chaar-baje-build wali team ko wahi version milega.
 
 ### 5.1 Slip aur fix
 
@@ -94,11 +96,11 @@ line: I went to the office in the morning. | Past.
 line: I lost ten minutes, not the day. | Number.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Ek play, ek repeat 'made the standup' ka, forty nahi, ten minutes dekhte hue.
 
 ## 6. Ek asli dialogue
 
-Yeh woh baat hai jo aap aaj kar sakte ho. Naam ordinary hain. Yeh kisi company ka private script nahi hai. Dono side padho, phir ek side dhak kar yaad se jawab do.
+Yeh saat-se-dinner wala din hai, ordinary naamon ke saath, kisi company ke script ke bina. Dono side padho, ek dhako, yaad se jawab do — forty nahi, ten minutes dekho.
 
 ### 6.1 Suno, phir bolo
 
@@ -127,7 +129,7 @@ line: Kabir: Did any of them decide something? | Kisi ne kuch decide kiya?
 
 ## 7. Hindi se English ke traps
 
-Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah ek English shabd aa gaya. Sunne wala phir bhi atakta hai. Left column nahi, right column bolo.
+Yeh trap Hindi sentence hain jinpe English shabd chipkaye gaye hain; gate-baarish wala listener phir bhi atakta hai. Natural line bolo, khaas kar 'made the standup' ke aas-paas.
 
 ### 7.1 Left line mat bolo
 
@@ -167,11 +169,11 @@ line: You: Good. I will wash up and come. | Achha. Haath dho ke aata hoon.
 
 ### 8.2 Kal side badlo
 
-Phone ke voice memo pe record karo. Ek baar suno. Ek jaldi word aur ek missing pause mark karo. Dus baar dubara record mat karo. Ek saaf doosra take kaafi hai.
+Saat-se-dinner wala din ki dono side phone pe record karo. Ek baar suno, mark karo kahan forty nahi, ten minutes jaldi hua ya pause gayab hua, aur ek saaf doosra take lo.
 
 ## 9. Ise teen tarah bolo
 
-Fact wahi rehta hai. Tone badalti hai. Casual dost ke liye hai. Neutral padosi ya colleague ke liye safe line hai. Polite stranger, doctor, bank, ya client ke liye hai.
+Din, order mein wahi rehta hai; sirf tone mudti hai. Casual dost ke liye, neutral gate-baarish wala listener ke liye, aur polite jab respect raftaar se zyada zaroori ho.
 
 ### 9.1 Wahi fact, teen tone
 
@@ -179,36 +181,36 @@ Din lamba tha.
 
 :::speak
 voice: en-US
-line: Long day. | Casual, dost ke saath.
-line: It was a long day. | Neutral, roz ki line.
-line: It was a long day, and I am glad to be home. | Polite, jab respect chahiye.
+line: Long day. | Casual dost: Din lamba tha.
+line: It was a long day. | Neutral roz: Din lamba tha.
+line: It was a long day, and I am glad to be home. | Polite respect: Din lamba tha.
 :::
 
 Cab nahi hili.
 
 :::speak
 voice: en-US
-line: The cab sat there. | Casual, dost ke saath.
-line: The cab did not move. | Neutral, roz ki line.
-line: The cab did not move, so I took the metro. | Polite, jab respect chahiye.
+line: The cab sat there. | Casual dost: Cab nahi hili.
+line: The cab did not move. | Neutral roz: Cab nahi hili.
+line: The cab did not move, so I took the metro. | Polite respect: Cab nahi hili.
 :::
 
 Phir bhi pahunch gaya.
 
 :::speak
 voice: en-US
-line: I made it. | Casual, dost ke saath.
-line: I was only ten minutes late. | Neutral, roz ki line.
-line: I was ten minutes late, and I still made it. | Polite, jab respect chahiye.
+line: I made it. | Casual dost: Phir bhi pahunch gaya.
+line: I was only ten minutes late. | Neutral roz: Phir bhi pahunch gaya.
+line: I was ten minutes late, and I still made it. | Polite respect: Phir bhi pahunch gaya.
 :::
 
 ### 9.2 Bolne se pehle chuno
 
-Bolne se pehle dimagh mein sunne wale ka naam lo: dost, colleague, ya stranger. Phir teen mein se ek line chuno. Ek hi saans mein casual opener aur polite request mat milao.
+Pehle sunne wale ka naam lo — dost, gate-baarish wala listener, ya jise respect dena hai — phir 'made the standup' ke liye wahi tone chuno. Casual kholo aur polite band karo, aisa mat karo.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Time, problem, action, result ke liye awaaz se aadha second peeche raho. Line atke to 0.75× pe utro, forty nahi, ten minutes sambhalo, 1× pe wapas chadho.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: How was your day? | Aapka din?
 line: It was a long day. | Lamba din.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Playback mein forty nahi, ten minutes, ek jaldi shabd, aur 'made the standup' ke aas-paas ek gayab pause suno. Woh likho aur drill band karo.
 
 ## Summary
 
-- **1. Pehle line bolo.** Pehle yeh bolo: "I left at seven, the cab was late, and I still made the standup". Saat baje nikla, cab late thi, phir bhi standup pakda. Past, teen facts.
+- **1. Pehle line bolo.** 'made the standup' aise: "I left at seven, the cab was late, and I still made the standup". Saat baje nikla, cab late thi, phir bhi standup pakda. Past, teen facts.
 - **2. Line kaise banti hai.** I left the office at seven.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Char boli hui line, yaad se, din, order mein sambhale hue.
 - **4. Galti aur repair.** "So today so much happened, you will not believe" mat bolo. "The cab was late. I took the metro. I was ten minutes late" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** 'made the standup' is pass mein mat badlo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. 'made the standup' chaar-baje-build wali team ko bolo.
 
 :::answer
-**Jawab:** Model: I left at seven, the cab was late, and I still made the standup. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I left at seven, the cab was late, and I still made the standup. 'made the standup' is pass mein mat badlo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. 'made the standup' dheere; forty nahi, ten minutes dekho.
+2. Bolne wali raftaar, chaar-baje-build wali team ke liye.
 3. Yeh shabd clear rakho: I left at seven, the cab was late, and I still made the standup
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko? Let me think, phir 'made the standup'.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** 'made the standup' is pass mein mat badlo.
 :::
 
-2. Office wali line bolo.
+2. Chaar-baje-build wali team ke liye kaam wali line.
 
 :::answer
-**Jawab:** Model: The build failed at four. I found the bad test and reran it. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: The build failed at four. I found the bad test and reran it. Forty nahi, ten minutes dhundla? Ek baar dheere repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Chaar-baje-build wali team ke liye pehle dheere.
+2. Normal raftaar; time, problem, action, result mat badlo.
 3. Yeh shabd clear rakho: The build failed at four. I found the bad test and reran it
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Time, problem, action, result atke? Let me think, poora karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Forty nahi, ten minutes dhundla? Ek baar dheere repeat karo.
 :::
 
-3. Sahi line saaf bolo.
+3. Time, problem, action, result ki saaf line, ek baar.
 
 :::answer
-**Jawab:** Model: The cab was late. I took the metro. I was ten minutes late. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: The cab was late. I took the metro. I was ten minutes late. Time, problem, action, result ka ek saaf pass, phir ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere saaf pass; forty nahi, ten minutes land karo.
+2. Normal raftaar; forty nahi, ten minutes jaldi mat karo.
 3. Yeh shabd clear rakho: The cab was late. I took the metro. I was ten minutes late
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Forty nahi, ten minutes pe atko? Let me think, saaf repeat.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Time, problem, action, result ka ek saaf pass, phir ruk jao.
 :::
 
-4. Sawal banao.
+4. Gate-baarish wala listener se sawal; turn unhe do.
 
 :::answer
-**Jawab:** Model: How was your day, in one problem and one result? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: How was your day, in one problem and one result? Sawal ke baad gate-baarish wala listener ko jawab dene do.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere poochho, phir ruko.
+2. Gate-baarish wala listener se normal raftaar pe dobara poochho; gap khaali chhodo.
 3. Yeh shabd clear rakho: How was your day, in one problem and one result?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Time, problem, action, result atke? Let me think, sawal poochh hi do.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad gate-baarish wala listener ko jawab dene do.
 :::
 
-5. Galat line ko repair karo.
+5. "So today so much happened, you will not believe" ko zor se repair karo.
 
 :::answer
 **Jawab:** Model: The cab was late. I took the metro. I was ten minutes late. Believe se fact nahi milta. Metro aur ten minutes milte hain.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Slip ek baar dheere suno.
+2. Sahi line normal raftaar pe.
 3. Yeh shabd clear rakho: The cab was late. I took the metro. I was ten minutes late
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Slip wapas? Let me think, forty nahi, ten minutes repair karo.
 
 **Edges:** Believe se fact nahi milta. Metro aur ten minutes milte hain.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Din, order mein, aur ek detail.
 
 :::answer
 **Jawab:** Model: I left at seven, the cab was late, and I still made the standup. The cab did not move. Doosre ki kahani mat churao. I heard that Priya... tab tak rakho jab woh aapki story na ho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Din, order mein dheere, do line mein.
+2. Dono line bolne wali raftaar pe: din, order mein.
 3. Yeh shabd clear rakho: I left at seven, the cab was late, and I still made the standup. The cab did not move.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Lineon ke beech atko? Let me think, forty nahi, ten minutes land karo.
 
 **Edges:** Doosre ki kahani mat churao. I heard that Priya... tab tak rakho jab woh aapki story na ho.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I left at seven, the cab was late, and I still made the standup" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Doosre ki kahani mat churao. I heard that Priya... tab tak rakho jab woh aapki story na ho.
+Ek assignment: "I left at seven, the cab was late, and I still made the standup" aur ek detail, ek baar recorded. Playback mein aapka sirf ek kaam hai forty nahi, ten minutes. Doosre ki kahani mat churao. I heard that Priya... tab tak rakho jab woh aapki story na ho.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main 'made the standup' se pehle freeze hota hoon. Pehli line?
 ---
 Pehli line yeh rakho: "I left at seven, the cab was late, and I still made the standup". Saat baje nikla, cab late thi, phir bhi standup pakda. Past, teen facts. Ghar pe ya dost se. Paanch sentences. Ek problem, ek result. Present commentary nahi.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+"Let me think." bolo, dimagh mein forty nahi, ten minutes dhoondho, aur wahi line khatam karo.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Time, problem, action, result kahan baithta hai?
 ---
 I left the office at seven. The cab did not move. I cancelled and took the metro. I was ten minutes late. I still made dinner.
 
@@ -335,23 +337,23 @@ And then ki chain kaato. Problem ke baad result bolo, taaki kahani complaint na 
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"So today so much happened, you will not believe" itna bura nahi lagta. Kyun badlun?
 ---
 Believe se fact nahi milta. Metro aur ten minutes milte hain. Sahi line: "The cab was late. I took the metro. I was ten minutes late".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess ho jaane wali line jala chawal khata parivaar pe tax hai. 'made the standup' tax hatata hai aur din, order mein sahi rakhta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Time, problem, action, result ko chaar-baje-build wali team ke saath kaise use karun?
 ---
 Chaar baje build fail. Galat test dhunda, dubara chalaya. Line: "The build failed at four. I found the bad test and reran it".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Chaar-baje-build wali team ko ek line yahan poora update hai. Bharne se time, problem, action, result dab jaata hai.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Gate-baarish wala listener ya jala chawal khata parivaar ke saath, kaam se door?
 ---
 Gate pe barish shuru. Das minute ruka, phir chala. Khana banaya, chawal thode jale, phir bhi khaya.
 
@@ -359,10 +361,10 @@ Saat baje nikla, cab nahi hili, metro liya, das minute late.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+'made the standup' ke baad shabd kho jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think." pe ruko, roz wala shabd chuno, aur khatam karo. Perfect noun ke peeche gate-baarish wala listener kho jaata hai.
 
-Din kaisa tha, ek problem aur ek result. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Din kaisa tha, ek problem aur ek result. Gate-baarish wala listener ko woh turn dene se aap ko forty nahi, ten minutes dhoondhne ka ek second bhi milta hai.
 :::
 

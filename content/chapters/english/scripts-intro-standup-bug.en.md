@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, a tester in Pune. The blocker is the refund test. Three scripts: an introduction, a standup, and a bug report. Keep three scripts: introduction, standup, bug report. Each one is shorter than four lines. Fill them with your facts. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+It is your first standup, a new team, and your turn is coming. A ready script lowers the fear: "I am Kabir, a tester in Pune. My blocker is the refund test." Name, work, blocker, three lines.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Yesterday I did many things, today also many things, blocker is there" into "Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The line to carry for yesterday, today, blocker is: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, a tester in Pune. The blocker is the refund test. Three scripts: an introduction, a standup, and a bug report. Keep three scripts: introduction, standup, bug report. Each one is shorter than four lines. Fill them with your facts. Say 'refund test' before you explain yesterday, today, blocker. The log-blocked standup team will not wait for a chart.
+
+Practice order: 'refund test', yesterday, today, blocker, three listeners, "Yesterday I did many things, today also many things, blocker is there" repaired as "Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs". One take; judge the noon blocker.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, a tester in Pune. The blocker is the refund test. Three scripts: an introduction, a standup, and a bug report.
+Open with yesterday, today, blocker: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, a tester in Pune. The blocker is the refund test. Three scripts: an introduction, a standup, and a bug report.
 
-Keep three scripts: introduction, standup, bug report. Each one is shorter than four lines. Fill them with your facts. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Keep three scripts: introduction, standup, bug report. Each one is shorter than four lines. Fill them with your facts. Try it today on the log-blocked standup team: the line, then silence. What must land is moved, next, blocked. If you start translating, restart at 'refund test' instead of explaining yesterday, today, blocker.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Walk the flow until yesterday, today, blocker is the point you are on. One point off and 'refund test' misleads the log-blocked standup team.
 
-Intro: Name, city, role, work. Standup: Yesterday, today, blocker. Bug: What, when, how many, next. Shape: Keep the shape, change the fact. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I am Kabir, a tester in Pune. My blocker is the refund test" again.
+Intro: Name, city, role, work. Standup: Yesterday, today, blocker. Bug: What, when, how many, next. Shape: Keep the shape, change the fact. One point, one line. If the noon blocker slips, pause with "Let me think." and re-enter at "I am Kabir, a tester in Pune. My blocker is the refund test".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Standup: yesterday, today, blocker. Bug: what, when, how many users, next step. 
 
 Do not cling to the script word for word when the fact changes.
 
-Do not cling to the script word for word when the fact changes. Keep the shape. Change the number. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I am Kabir, a tester in Pune. My blocker is the refund test".
+Do not cling to the script word for word when the fact changes. Keep the shape. Change the number. One slow pass, one natural pass. If yesterday, today, blocker wobbles, "Let me think." and back to "I am Kabir, a tester in Pune. My blocker is the refund test".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+The turn is four lines: enough for moved, next, blocked, no notes.
 
-Here is the turn: I am Kabir, a tester in Pune. Yesterday I reran the suite. Today I am on the refund test. The bug hit about ten percent of checkouts. Then ask: What is the blocker in one line? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Said to the log-blocked standup team, it runs: I am Kabir, a tester in Pune. Yesterday I reran the suite. Today I am on the refund test. The bug hit about ten percent of checkouts. Then ask: What is the blocker in one line? Stop there: The log-blocked standup team now has moved, next, blocked. More detail waits for a question.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Moved, next, blocked does not change. The wording bends for the log-blocked standup team, the 6-o'clock-gate driver, then family hearing leak and rent.
 
-Office: "My blocker is access to the logs. I need it before noon." Street: "I am Kabir. I need to reach the gate by 6." Home: "Today I fixed a small leak. Tomorrow the rent." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "My blocker is access to the logs. I need it before noon." Street: "I am Kabir. I need to reach the gate by 6." Home: "Today I fixed a small leak. Tomorrow the rent." That version is for the log-blocked standup team. Outside work, that one fits the 6-o'clock-gate driver. At home, save that one for family hearing leak and rent. Today, use only the line for the 6-o'clock-gate driver. Stacking all three teaches none of them.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "My blocker is access to the logs. I need it before noon." Street: "I am
 
 Do not keep "Yesterday I did many things, today also many things, blocker is there". Keep "Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs".
 
-Many things is empty. Three concrete lines do the work.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Many things is empty. Three concrete lines do the work.  That slip is the old habit. Keep 'refund test' loaded so the noon blocker survives.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+One slip pass, two right passes. End on the noon blocker, clean.
 
-If you stall on the repair, say "Let me think." and then "I am Kabir, a tester in Pune. My blocker is the refund test". In a bug report, say about if the number is a rough figure.
+If the repair stalls, "Let me think." covers the gap before "I am Kabir, a tester in Pune. My blocker is the refund test". In a bug report, say about if the number is a rough figure.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+One loud slip, two right passes. The reason guards the noon blocker when tired.
 
 ### 5.1 The slip and the fix
 
@@ -88,130 +90,130 @@ voice: en-US
 line: Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs | Many things is empty. Three concrete lines do the work.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Speaker first, your voice after. Repeat 'refund test' before reading on.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak just behind the recording, line by line, through yesterday, today, blocker. Do not wait for a whole paragraph. Slow to 0.75× when you freeze; finish at 1×.
 
 :::speak
 voice: en-US
 line: I am Kabir, a tester in Pune. My blocker is the refund test. | Kabir, a tester in Pune. The blocker is the refund test. Three scripts: an introduction, a standup, and a bug report.
-line: My blocker is access to the logs. I need it before noon. | Use this with a teammate or a manager.
-line: I am Kabir. I need to reach the gate by 6. | Use this outside, with a driver, a shop, or a stranger.
-line: Today I fixed a small leak. Tomorrow the rent. | Use this at home, with family or the people you live with.
+line: My blocker is access to the logs. I need it before noon. | For the log-blocked standup team.
+line: I am Kabir. I need to reach the gate by 6. | For the 6-o'clock-gate driver.
+line: Today I fixed a small leak. Tomorrow the rent. | For family hearing leak and rent.
 line: Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs. | Many things is empty. Three concrete lines do the work.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: What is the blocker in one line? | Ask this back so the other person has a turn.
-line: Yesterday I reran the suite. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | A pause before 'refund test', then finish it.
+line: What is the blocker in one line? | Hand the turn to the 6-o'clock-gate driver.
+line: Yesterday I reran the suite. | Extra detail on moved, next, blocked; add it if asked.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+For yesterday, today, blocker, the checklist is short: steady pace, the noon blocker landed, commas breathed at. Note one thing and stop.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, a tester in Pune. The blocker is the refund test. Three scripts: an introduction, a standup, and a bug report.
+- **1. Say the line first.** 'refund test', like this: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, a tester in Pune. The blocker is the refund test. Three scripts: an introduction, a standup, and a bug report.
 - **2. How the line is built.** Introduction: name, city, role, current work.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The turn is four lines: enough for moved, next, blocked, no notes.
 - **4. The mistake and the repair.** Do not keep "Yesterday I did many things, today also many things, blocker is there". Keep "Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep 'refund test' unchanged this pass.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'refund test' to the log-blocked standup team.
 
 :::answer
-**Answer:** Model: I am Kabir, a tester in Pune. My blocker is the refund test. Do not change your city or your job in this first pass.
+**Answer:** Model: I am Kabir, a tester in Pune. My blocker is the refund test. Keep 'refund test' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'refund test', slowly; watch the noon blocker.
+2. Talking pace, for the log-blocked standup team.
 3. Keep this wording: I am Kabir, a tester in Pune. My blocker is the refund test
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'refund test'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'refund test' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the log-blocked standup team.
 
 :::answer
-**Answer:** Model: My blocker is access to the logs. I need it before noon. If an ending drops, say the line twice.
+**Answer:** Model: My blocker is access to the logs. I need it before noon. Blurred the noon blocker? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the log-blocked standup team.
+2. Normal pace; yesterday, today, blocker unchanged.
 3. Keep this wording: My blocker is access to the logs. I need it before noon
-4. If you stall, say Let me think, then finish the line.
+4. Stall on yesterday, today, blocker? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred the noon blocker? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean yesterday, today, blocker line, once.
 
 :::answer
-**Answer:** Model: Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs. Say it once, clearly, and stop.
+**Answer:** Model: Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs. One clean pass at yesterday, today, blocker, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land the noon blocker.
+2. Normal pace; do not rush the noon blocker.
 3. Keep this wording: Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the noon blocker? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at yesterday, today, blocker, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the 6-o'clock-gate driver; hand over the turn.
 
 :::answer
-**Answer:** Model: What is the blocker in one line? Stop after the question. Do not answer it yourself.
+**Answer:** Model: What is the blocker in one line? After the question, let the 6-o'clock-gate driver answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the 6-o'clock-gate driver again at normal pace; leave the gap empty.
 3. Keep this wording: What is the blocker in one line?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on yesterday, today, blocker? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the 6-o'clock-gate driver answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "Yesterday I did many things, today also many things, blocker is there" out loud.
 
 :::answer
 **Answer:** Model: Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs. Many things is empty. Three concrete lines do the work.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair the noon blocker.
 
 **Edges:** Many things is empty. Three concrete lines do the work.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Moved, next, blocked, plus one detail.
 
 :::answer
 **Answer:** Model: I am Kabir, a tester in Pune. My blocker is the refund test. Yesterday I reran the suite. In a bug report, say about if the number is a rough figure.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Moved, next, blocked, slowly, two lines.
+2. Both lines at talking pace: moved, next, blocked.
 3. Keep this wording: I am Kabir, a tester in Pune. My blocker is the refund test. Yesterday I reran the suite.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land the noon blocker.
 
 **Edges:** In a bug report, say about if the number is a rough figure.
 :::
 
 ## Assignment
 
-Today, say "I am Kabir, a tester in Pune. My blocker is the refund test" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. In a bug report, say about if the number is a rough figure.
+Today's rep: "I am Kabir, a tester in Pune. My blocker is the refund test" out loud to the log-blocked standup team, one detail after it, one recording. Judge the noon blocker and stop. In a bug report, say about if the number is a rough figure.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'refund test'. First line?
 ---
 Keep this line ready: "I am Kabir, a tester in Pune. My blocker is the refund test". Kabir, a tester in Pune. The blocker is the refund test. Three scripts: an introduction, a standup, and a bug report. Keep three scripts: introduction, standup, bug report. Each one is shorter than four lines. Fill them with your facts.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+A freeze is not a failure: "Let me think.", then 'refund test' again. The log-blocked standup team would rather wait than hear a new story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does yesterday, today, blocker sit?
 ---
 Introduction: name, city, role, current work. Standup: yesterday, today, blocker. Bug: what, when, how many users, next step.
 
@@ -219,34 +221,34 @@ Do not cling to the script word for word when the fact changes. Keep the shape. 
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"Yesterday I did many things, today also many things, blocker is there" feels close enough. Why change it?
 ---
 Many things is empty. Three concrete lines do the work. The line to keep is: "Yesterday I reran the suite. Today I am on the refund test. My blocker is access to the logs".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Being understood through the slip costs the 6-o'clock-gate driver a guess every time. 'refund test' spends that effort once, on the noon blocker.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use yesterday, today, blocker with the log-blocked standup team?
 ---
-Use this with a teammate or a manager. The line is: "My blocker is access to the logs. I need it before noon".
+That version is for the log-blocked standup team. The line is: "My blocker is access to the logs. I need it before noon".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Send the log-blocked standup team that line and stop. Extra lines dilute the noon blocker.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the 6-o'clock-gate driver or family hearing leak and rent, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I am Kabir. I need to reach the gate by 6". Use this at home, with family or the people you live with. Say: "Today I fixed a small leak. Tomorrow the rent".
+Outside work, that one fits the 6-o'clock-gate driver. Say: "I am Kabir. I need to reach the gate by 6". At home, save that one for family hearing leak and rent. Say: "Today I fixed a small leak. Tomorrow the rent".
 
 You can also use the short turn: I am Kabir, a tester in Pune Yesterday I reran the suite Today I am on the refund test The bug hit about ten percent of checkouts
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'refund test'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." first; then a simple word that keeps moved, next, blocked moving. The exact noun can arrive later.
 
-You can also ask: "What is the blocker in one line?" Giving the other person a turn buys you a second.
+You can also ask: "What is the blocker in one line?" Handing the 6-o'clock-gate driver that turn also buys you a second to find the noon blocker.
 :::
 

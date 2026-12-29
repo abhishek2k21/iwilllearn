@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A pull request is like submitting your essay to an editor's desk: the essay itself lives in your folder, while comments, approvals, and the final yes live on the editor's register. Pushing pages to the folder is not the review.
+
 `git push` sends objects and branch refs, not a code review. If you miss that boundary, you end up searching `git log` for a pull request number or treating the host's merge button as a hidden Git command. Interviewers ask whether a pull request is a Git object and how squashing alters history. In production, protected branches reject direct pushes until approvals and green CI checks are in place—this chapter explains that host-side workflow.
 
 ## Definition

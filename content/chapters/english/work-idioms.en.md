@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Let us get on the same page before the review". Agree on the same facts before the review. One idiom. Same page, circle back, low-hanging fruit, ballpark, deep dive, bandwidth. Know the meaning, then decide whether a client should hear it. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+Before the review, two people on the team are sitting with different understandings. Bring everyone to one place with one short line: "Let us get on the same page before the review." That is what an idiom does: the whole point in few words.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Let us circle back and deep dive the low-hanging fruit so we are on the same page" into "Let us get on the same page, then pick the easy fix first". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Same page and one idiom — the line is: "Let us get on the same page before the review". Agree on the same facts before the review. One idiom. Same page, circle back, low-hanging fruit, ballpark, deep dive, bandwidth. Know the meaning, then decide whether a client should hear it. Explanation can wait a breath. This chapter is for a review where two people hold different facts.
+
+Three passes: same page and one idiom, its pieces, three places it must survive. Then repair "Let us circle back and deep dive the low-hanging fruit so we are on the same page" into "Let us get on the same page, then pick the easy fix first". One take on your phone. Listen once for same page alone, redo only that, stop.
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "Let us get on the same page before the review". Agree on the same facts before the review. One idiom.
 
-Same page, circle back, low-hanging fruit, ballpark, deep dive, bandwidth. Know the meaning, then decide whether a client should hear it. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Same page, circle back, low-hanging fruit, ballpark, deep dive, bandwidth. Know the meaning, then decide whether a client should hear it. Today's test: a review where two people hold different facts. Say it once, land same page alone, stop.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Choose the point before words. Same page and one idiom works only from its point.
 
-Same page: Agree the facts. Circle back: Return to this topic later. Ballpark: A rough figure, not an exact one. Bandwidth: Time or capacity. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Let us get on the same page before the review" again.
+Same page: Agree the facts. Circle back: Return to this topic later. Ballpark: A rough figure, not an exact one. Bandwidth: Time or capacity. Pick the line the point points to. Stall? "Let me think." Then "Let us get on the same page before the review", same page alone first.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Circle back means return to this topic later. Low-hanging fruit means an easy wi
 
 Give a client plain English.
 
-Give a client plain English. We should fix the refund bug first. A teammate can hear an idiom. One idiom in one line. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Let us get on the same page before the review".
+Give a client plain English. We should fix the refund bug first. A teammate can hear an idiom. One idiom in one line. Slowly, then talking speed, same page alone clean. Stall? "Let me think." Back to "Let us get on the same page before the review".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four lines carry same page and one idiom. Notes closed; mouth holds them.
 
-Here is the turn: Let us get on the same page. I will circle back after lunch. The ballpark is two days. I do not have the bandwidth today. Then ask: Do you want the plain version or the short idiom? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: Let us get on the same page. I will circle back after lunch. The ballpark is two days. I do not have the bandwidth today. Then ask: Do you want the plain version or the short idiom? Stop there: a review where two people hold different facts needs no fifth line.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Office, street, home: same page and one idiom wears three lines.
 
-Office: "The easy win is to fix the copy on the button." Street: "I am in a cab. Can I circle back in twenty minutes?" Home: "I do not have the bandwidth for another plan tonight." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "The easy win is to fix the copy on the button." Street: "I am in a cab. Can I circle back in twenty minutes?" Home: "I do not have the bandwidth for another plan tonight." Office line, for the teammate fixing the button copy first. Street line: in a cab, circling back in twenty minutes. Home line: at home, no bandwidth for another plan tonight. One listener today. Other same page and one idiom versions wait a day.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "The easy win is to fix the copy on the button." Street: "I am in a cab.
 
 Do not keep "Let us circle back and deep dive the low-hanging fruit so we are on the same page". Keep "Let us get on the same page, then pick the easy fix first".
 
-Four idioms in one line hide the meaning.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Four idioms in one line hide the meaning.  Translation built that line, and four idioms in one line hide the meaning from the client. Keep "Let us get on the same page, then pick the easy fix first" loaded.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Once wrong, twice right; pass two settles same page alone.
 
-If you stall on the repair, say "Let me think." and then "Let us get on the same page before the review". Do not turn a ballpark into a commitment. The ballpark is two days is not an exact promise.
+Repair stalls? "Let me think." Land on "Let us get on the same page before the review", same page alone clean. Do not turn a ballpark into a commitment. The ballpark is two days is not an exact promise.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Wrong on purpose once, right twice; that contrast saves same page alone.
 
 ### 5.1 The slip and the fix
 
@@ -88,130 +90,130 @@ voice: en-US
 line: Let us get on the same page, then pick the easy fix first | Four idioms in one line hide the meaning.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Play, pause, repeat in the gap. Keep same page alone clean; leave the next line unread.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadow same page and one idiom: a breath behind the voice, not after the paragraph. Five to ten lines is one sitting; 0.75× if same page alone breaks, then 1×.
 
 :::speak
 voice: en-US
 line: Let us get on the same page before the review. | Agree on the same facts before the review. One idiom.
-line: The easy win is to fix the copy on the button. | Use this with a teammate or a manager.
-line: I am in a cab. Can I circle back in twenty minutes? | Use this outside, with a driver, a shop, or a stranger.
-line: I do not have the bandwidth for another plan tonight. | Use this at home, with family or the people you live with.
+line: The easy win is to fix the copy on the button. | At work, for the teammate fixing the button copy first.
+line: I am in a cab. Can I circle back in twenty minutes? | Outside version: in a cab, circling back in twenty minutes.
+line: I do not have the bandwidth for another plan tonight. | Home version: at home, no bandwidth for another plan tonight.
 line: Let us get on the same page, then pick the easy fix first. | Four idioms in one line hide the meaning.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Do you want the plain version or the short idiom? | Ask this back so the other person has a turn.
-line: I will circle back after lunch. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | A breath before same page and one idiom lands; finish the line.
+line: Do you want the plain version or the short idiom? | Hand over the turn; their answer buys time on same page and one idiom.
+line: I will circle back after lunch. | Turn detail; add only while they follow same page and one idiom.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Check same page and one idiom playback: same page alone, no circle back stacked on it intact, steady pace, stress on the meaning word. Note one fix and stop.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "Let us get on the same page before the review". Agree on the same facts before the review. One idiom.
 - **2. How the line is built.** Same page means the same facts.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The four-line same page and one idiom turn, from memory.
 - **4. The mistake and the repair.** Do not keep "Let us circle back and deep dive the low-hanging fruit so we are on the same page". Keep "Let us get on the same page, then pick the easy fix first".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep before the review in this pass; one idiom only.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say the main line — same page and one idiom — as yourself.
 
 :::answer
-**Answer:** Model: Let us get on the same page before the review. Do not change your city or your job in this first pass.
+**Answer:** Model: Let us get on the same page before the review. Keep before the review in this pass; one idiom only.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly, ears on same page alone.
+2. Talking speed, same page and one idiom as real talk.
 3. Keep this wording: Let us get on the same page before the review
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish with same page alone intact.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep before the review in this pass; one idiom only.
 :::
 
-2. Say the office version of the line.
+2. Office version of same page and one idiom, out loud.
 
 :::answer
-**Answer:** Model: The easy win is to fix the copy on the button. If an ending drops, say the line twice.
+**Answer:** Model: The easy win is to fix the copy on the button. If same page alone slips, say it twice more.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass, same page alone through the change.
+2. Normal pace on same page and one idiom, no pause before the change.
 3. Keep this wording: The easy win is to fix the copy on the button
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, same same page and one idiom line again.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If same page alone slips, say it twice more.
 :::
 
-3. Say the right line, clearly.
+3. Right line on same page and one idiom, clearly.
 
 :::answer
-**Answer:** Model: Let us get on the same page, then pick the easy fix first. Say it once, clearly, and stop.
+**Answer:** Model: Let us get on the same page, then pick the easy fix first. Once, clearly, stop; same page and one idiom needs no detail.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly; make same page and one idiom unmissable.
+2. Talking speed, as you would for the teammate fixing the button copy first.
 3. Keep this wording: Let us get on the same page, then pick the easy fix first
-4. If you stall, say Let me think, then finish the line.
+4. Word missing? Let me think, finish same page and one idiom plainly.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** Once, clearly, stop; same page and one idiom needs no detail.
 :::
 
-4. Turn it into a question.
+4. Turn same page and one idiom into a question.
 
 :::answer
-**Answer:** Model: Do you want the plain version or the short idiom? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Do you want the plain version or the short idiom? Stop after asking on same page and one idiom; let them answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask same page and one idiom slowly, same care.
+2. Ask same page and one idiom at talking speed; actually wait.
 3. Keep this wording: Do you want the plain version or the short idiom?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, ask "Do you want the plain version or the short idiom?" whole.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Stop after asking on same page and one idiom; let them answer.
 :::
 
-5. Repair the wrong line.
+5. Repair the wrong same page and one idiom line.
 
 :::answer
 **Answer:** Model: Let us get on the same page, then pick the easy fix first. Four idioms in one line hide the meaning.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow repaired line, same page alone clean.
+2. Normal pace; hear same page and one idiom fixed.
 3. Keep this wording: Let us get on the same page, then pick the easy fix first
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, "Let us get on the same page, then pick the easy fix first" again.
 
 **Edges:** Four idioms in one line hide the meaning.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Two lines on same page and one idiom: fact, then detail.
 
 :::answer
 **Answer:** Model: Let us get on the same page before the review. I will circle back after lunch. Do not turn a ballpark into a commitment. The ballpark is two days is not an exact promise.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Both same page and one idiom lines slowly, pause between.
+2. Both same page and one idiom lines, talking speed, no rush.
 3. Keep this wording: Let us get on the same page before the review. I will circle back after lunch.
-4. If you stall, say Let me think, then finish the line.
+4. Line two stalls? Let me think, land same page and one idiom detail.
 
 **Edges:** Do not turn a ballpark into a commitment. The ballpark is two days is not an exact promise.
 :::
 
 ## Assignment
 
-Today, say "Let us get on the same page before the review" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not turn a ballpark into a commitment. The ballpark is two days is not an exact promise.
+Assignment: "Let us get on the same page before the review" in real life, a review where two people hold different facts, one detail added. One take, check same page alone. Do not turn a ballpark into a commitment. The ballpark is two days is not an exact promise.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze on same page and one idiom. Which line stays ready?
 ---
 Keep this line ready: "Let us get on the same page before the review". Agree on the same facts before the review. One idiom. Same page, circle back, low-hanging fruit, ballpark, deep dive, bandwidth. Know the meaning, then decide whether a client should hear it.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall mid-line? "Let me think." Back to "Let us get on the same page before the review"; no new same page and one idiom story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order do same page and one idiom pieces come in?
 ---
 Same page means the same facts. Circle back means return to this topic later. Low-hanging fruit means an easy win. Ballpark means a rough figure, not an exact one. Deep dive means go into the detail. Bandwidth means time or capacity.
 
@@ -219,34 +221,34 @@ Give a client plain English. We should fix the refund bug first. A teammate can 
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People understand my wrong same page and one idiom line. Why change?
 ---
 Four idioms in one line hide the meaning. The line to keep is: "Let us get on the same page, then pick the easy fix first".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing costs listeners effort: four idioms in one line hide the meaning from the client. Right line spares them.
 :::
 
 :::qa
-What is one version of this line at work?
+What does same page and one idiom sound like at work?
 ---
-Use this with a teammate or a manager. The line is: "The easy win is to fix the copy on the button".
+Built for the teammate fixing the button copy first. The line is: "The easy win is to fix the copy on the button".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Standup or message: one line, for the teammate fixing the button copy first. Blocker only if real.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Same page and one idiom outside work, no office words — how?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I am in a cab. Can I circle back in twenty minutes?" Use this at home, with family or the people you live with. Say: "I do not have the bandwidth for another plan tonight".
+For outside: in a cab, circling back in twenty minutes. Say: "I am in a cab. Can I circle back in twenty minutes?" For home: at home, no bandwidth for another plan tonight. Say: "I do not have the bandwidth for another plan tonight".
 
-You can also use the short turn: Let us get on the same page I will circle back after lunch The ballpark is two days I do not have the bandwidth today
+Short turn, same page and one idiom without office words: Let us get on the same page I will circle back after lunch The ballpark is two days I do not have the bandwidth today
 :::
 
 :::qa
-What do I say if I forget a word?
+Word in same page and one idiom goes missing — what then?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Plain word for same page and one idiom; perfect noun later.
 
-You can also ask: "Do you want the plain version or the short idiom?" Giving the other person a turn buys you a second.
+Or hand it over: "Do you want the plain version or the short idiom?" Asking "Do you want the plain version or the short idiom?" buys you that second.
 :::
 

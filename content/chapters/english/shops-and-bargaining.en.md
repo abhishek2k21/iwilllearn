@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "What is your best price for this?" Ask for the best price. Polite and firm. A market or a shop. Ask the price, name your budget, decide. You do not need to shout. An online order is different. The price there is fixed. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+You like a kurta in the market but the price feels high, and the shopkeeper is watching you. Ask the price with respect: "What is your best price for this?" Then quietly wait for his answer.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Bhai give me best price only no" into "What is your best price for this?" Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+For the pressure-free price ask, start here: "What is your best price for this?" Ask for the best price. Polite and firm. A market or a shop. Ask the price, name your budget, decide. You do not need to shout. An online order is different. The price there is fixed.
+
+Order: 'your best price', the pressure-free price ask, three listener lines, then "Bhai give me best price only no" into "What is your best price for this?". One take; listen for the final 'for this'.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "What is your best price for this?" Ask for the best price. Polite and firm.
+Open with the pressure-free price ask: "What is your best price for this?" Ask for the best price. Polite and firm.
 
-A market or a shop. Ask the price, name your budget, decide. You do not need to shout. An online order is different. The price there is fixed. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+A market or a shop. Ask the price, name your budget, decide. You do not need to shout. An online order is different. The price there is fixed. Today, give the over-budget vendor only that line and stop. They should leave with price, buy or not. If Hindi word order creeps in, say 'your best price' again; nobody there needs the grammar name.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Find the pressure-free price ask in the flow before you speak. The wrong point bends 'your best price' out of shape.
 
-Price: How much is this? Best: What is your best price? Budget: I can pay 800. Walk: If not, leave it. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "What is your best price for this?" again.
+Price: How much is this? Best: What is your best price? Budget: I can pay 800. Walk: If not, leave it. Say the line for that point only. Stall, and "Let me think." buys you the road back to "What is your best price for this?".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ What is your best price? I can pay 800. If that does not work, I will leave it. 
 
 After you say your last price, stop.
 
-After you say your last price, stop. Do not drop it again if you can walk away. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "What is your best price for this?"
+After you say your last price, stop. Do not drop it again if you can walk away. Slow once for the final 'for this', then at talking pace. Stall, say "Let me think.", and return to "What is your best price for this?".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four lines carry price, buy or not. Say them without notes.
 
-Here is the turn: How much is this shirt? What is your best price? I can pay 800. I will take it if you include the alteration. Then ask: Does that include a bag? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+The four lines, for the over-budget vendor: How much is this shirt? What is your best price? I can pay 800. I will take it if you include the alteration. Then ask: Does that include a bag? That gives the over-budget vendor price, buy or not. A fifth line only if they ask.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Same price, buy or not, three listeners: the over-budget vendor, the only-looking shopkeeper, and family needing only the price.
 
-Office: "The quote is higher than our budget. What can you do on the price?" Street: "I am looking, not buying yet." Home: "We already have one. I only needed the price." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "The quote is higher than our budget. What can you do on the price?" Street: "I am looking, not buying yet." Home: "We already have one. I only needed the price." That version is for the over-budget vendor. Outside work, that one fits the only-looking shopkeeper. At home, save that one for family needing only the price. Pick one listener today — say the over-budget vendor — and leave the other two lines for another day.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "The quote is higher than our budget. What can you do on the price?" Str
 
 Do not keep "Bhai give me best price only no". Keep "What is your best price for this?"
 
-Bhai and only no do not give the shop a clear number.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Bhai and only no do not give the shop a clear number.  The slip feels safe. Keep 'your best price' ready for the over-budget vendor.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Slip once, then 'your best price' twice; the second pass is the keeper.
 
-If you stall on the repair, say "Let me think." and then "What is your best price for this?" Do not bargain an online fixed price. Bargain in a shop where the rate is not printed as final.
+Stall mid-repair? "Let me think.", then "What is your best price for this?" — do not restart the explanation of the pressure-free price ask. Do not bargain an online fixed price. Bargain in a shop where the rate is not printed as final.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Slip aloud once, 'your best price' twice. The reason between stops the pressure-free price ask sliding back.
 
 ### 5.1 The slip and the fix
 
@@ -94,11 +96,11 @@ line: How much is this? | What is the rate is also correct for a price per unit.
 line: I will think about it and come back. | Come back finishes the line.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Play it, repeat in the gap. Eyes off the next line; target the final 'for this'.
 
 ## 6. A real dialogue
 
-This is a conversation you can have today. Names are ordinary. Nothing here is a private script from a company. Read both parts, then cover one side and answer from memory.
+This exchange runs through the twelve-hundred-to-850 haggle, with ordinary names and no company script. Read both sides, cover one, and answer from memory — watch the final 'for this'.
 
 ### 6.1 Listen, then speak
 
@@ -127,7 +129,7 @@ line: Shop: I will pack it. | Close the sale.
 
 ## 7. Hindi-to-English traps
 
-A trap is a line that is grammatical in your head because each English word replaced a Hindi word. Listeners still stumble. Say the right column, not the left.
+These traps are Hindi sentences with English words pasted in; the only-looking shopkeeper still stumbles over them. Say the natural line, especially around 'your best price'.
 
 ### 7.1 Do not say the left line
 
@@ -168,11 +170,11 @@ line: Buyer: I will take it. | Decide.
 
 ### 8.2 Swap tomorrow
 
-Record yourself on the phone voice memo. Play it once. Mark one rushed word and one missing pause. Do not re-record ten times. One clean second take is enough.
+Record both sides of the twelve-hundred-to-850 haggle on the phone. Play it once, mark where the final 'for this' rushed or a pause vanished, and do one clean second take.
 
 ## 9. Say it in three ways
 
-The fact stays the same. The tone changes. Casual is for a friend. Neutral is the line you can use with a neighbour or a colleague. Polite is for a stranger, a doctor, a bank, or a client.
+Price, buy or not stays fixed; only the tone moves. Casual suits a friend, neutral suits the only-looking shopkeeper, and polite is for when respect matters more than speed.
 
 ### 9.1 Same fact, three tones
 
@@ -180,36 +182,36 @@ Ask for a lower price.
 
 :::speak
 voice: en-US
-line: Any less? | Casual, with a friend.
-line: What is your best price? | Neutral, the everyday line.
-line: Is there any room on the price? | Polite, when you need respect.
+line: Any less? | Casual, to ask for a lower price with a friend.
+line: What is your best price? | Neutral, to ask for a lower price every day.
+line: Is there any room on the price? | Polite, to ask for a lower price with respect.
 :::
 
 Say it is over budget.
 
 :::speak
 voice: en-US
-line: Too much for me. | Casual, with a friend.
-line: That is above my budget. | Neutral, the everyday line.
-line: That is more than I can spend today. | Polite, when you need respect.
+line: Too much for me. | Casual, to say it is over budget with a friend.
+line: That is above my budget. | Neutral, to say it is over budget every day.
+line: That is more than I can spend today. | Polite, to say it is over budget with respect.
 :::
 
 Say you will come back.
 
 :::speak
 voice: en-US
-line: I will think about it. | Casual, with a friend.
-line: I will think about it and come back. | Neutral, the everyday line.
-line: I would like to think about it. I will come back if I decide. | Polite, when you need respect.
+line: I will think about it. | Casual, to say you will come back with a friend.
+line: I will think about it and come back. | Neutral, to say you will come back every day.
+line: I would like to think about it. I will come back if I decide. | Polite, to say you will come back with respect.
 :::
 
 ### 9.2 Pick before you speak
 
-Before you speak, name the listener in your head: friend, colleague, or stranger. Then pick one of the three lines. Do not mix a casual opener with a polite request in the same breath.
+Name the listener first — friend, the only-looking shopkeeper, or someone you must respect — then pick that tone for 'your best price'. Do not open casual and close polite.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadow these lines: speak a breath behind the voice, starting with 'your best price'. Five to ten lines is one sitting; 0.75× first if the final 'for this' freezes you, then 1×.
 
 :::speak
 voice: en-US
@@ -223,112 +225,112 @@ line: I will leave it. | Walk away.
 line: I am looking, not buying yet. | No pressure.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Check only this drill: a pause before 'your best price', the final 'for this' clear, no long umm. One phone note, then stop.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "What is your best price for this?" Ask for the best price. Polite and firm.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **1. Say the line first.** 'your best price', like this: "What is your best price for this?" Ask for the best price. Polite and firm.
+- **3. Three situations, one fact.** Four lines carry price, buy or not. Say them without notes.
 - **4. The mistake and the repair.** Do not keep "Bhai give me best price only no". Keep "What is your best price for this?"
-- **4. Edge.** Do not change your city or your job in this first pass.
-- **5. Edge.** If an ending drops, say the line twice.
+- **4. Edge.** Keep 'your best price' unchanged this pass.
+- **5. Edge.** Blurred the final 'for this'? Repeat once, slower.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'your best price' to the over-budget vendor.
 
 :::answer
-**Answer:** Model: What is your best price for this? Do not change your city or your job in this first pass.
+**Answer:** Model: What is your best price for this? Keep 'your best price' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'your best price', slowly; watch the final 'for this'.
+2. Talking pace, for the over-budget vendor.
 3. Keep this wording: What is your best price for this?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'your best price'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'your best price' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the over-budget vendor.
 
 :::answer
-**Answer:** Model: The quote is higher than our budget. What can you do on the price? If an ending drops, say the line twice.
+**Answer:** Model: The quote is higher than our budget. What can you do on the price? Blurred the final 'for this'? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the over-budget vendor.
+2. Normal pace; the pressure-free price ask unchanged.
 3. Keep this wording: The quote is higher than our budget. What can you do on the price?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the pressure-free price ask? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred the final 'for this'? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean the pressure-free price ask line, once.
 
 :::answer
-**Answer:** Model: What is your best price for this? Say it once, clearly, and stop.
+**Answer:** Model: What is your best price for this? One clean pass at the pressure-free price ask, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land the final 'for this'.
+2. Normal pace; do not rush the final 'for this'.
 3. Keep this wording: What is your best price for this?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the final 'for this'? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at the pressure-free price ask, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the only-looking shopkeeper; hand over the turn.
 
 :::answer
-**Answer:** Model: Does that include a bag? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Does that include a bag? After the question, let the only-looking shopkeeper answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the only-looking shopkeeper again at normal pace; leave the gap empty.
 3. Keep this wording: Does that include a bag?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the pressure-free price ask? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the only-looking shopkeeper answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "Bhai give me best price only no" out loud.
 
 :::answer
 **Answer:** Model: What is your best price for this? Bhai and only no do not give the shop a clear number.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: What is your best price for this?
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair the final 'for this'.
 
 **Edges:** Bhai and only no do not give the shop a clear number.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Price, buy or not, plus one detail.
 
 :::answer
 **Answer:** Model: What is your best price for this? What is your best price? Do not bargain an online fixed price. Bargain in a shop where the rate is not printed as final.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Price, buy or not, slowly, two lines.
+2. Both lines at talking pace: price, buy or not.
 3. Keep this wording: What is your best price for this? What is your best price?
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land the final 'for this'.
 
 **Edges:** Do not bargain an online fixed price. Bargain in a shop where the rate is not printed as final.
 :::
 
 ## Assignment
 
-Today, say "What is your best price for this?" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not bargain an online fixed price. Bargain in a shop where the rate is not printed as final.
+Today, use "What is your best price for this?" where the pressure-free price ask matters, then add one turn detail. Record it and listen only for the final 'for this'. Do not bargain an online fixed price. Bargain in a shop where the rate is not printed as final.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'your best price'. First line?
 ---
 Keep this line ready: "What is your best price for this?" Ask for the best price. Polite and firm. A market or a shop. Ask the price, name your budget, decide. You do not need to shout. An online order is different. The price there is fixed.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+If you stop, say "Let me think." and re-enter at 'your best price'. Do not restart with a new explanation of the pressure-free price ask.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does the pressure-free price ask sit?
 ---
 How much is this? What is your best price? I can pay 800. If that does not work, I will leave it.
 
@@ -336,34 +338,34 @@ After you say your last price, stop. Do not drop it again if you can walk away.
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"Bhai give me best price only no" feels close enough. Why change it?
 ---
 Bhai and only no do not give the shop a clear number. The line to keep is: "What is your best price for this?"
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+The over-budget vendor can often guess past the slip, but guessing is work you are handing them. 'your best price' carries price, buy or not without their help.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use the pressure-free price ask with the over-budget vendor?
 ---
-Use this with a teammate or a manager. The line is: "The quote is higher than our budget. What can you do on the price?"
+For the over-budget vendor. The line is: "The quote is higher than our budget. What can you do on the price?"
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+For the over-budget vendor, that line alone carries price, buy or not. Add a blocker or question only if a real one exists.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the only-looking shopkeeper or family needing only the price, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I am looking, not buying yet". Use this at home, with family or the people you live with. Say: "We already have one. I only needed the price".
+For the only-looking shopkeeper. Say: "I am looking, not buying yet". For family needing only the price. Say: "We already have one. I only needed the price".
 
 You can also use the short turn: How much is this shirt? What is your best price? I can pay 800 I will take it if you include the alteration
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'your best price'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Say "Let me think.", then use the plain word nearest the pressure-free price ask. Do not wait for the perfect noun while the over-budget vendor waits.
 
-You can also ask: "Does that include a bag?" Giving the other person a turn buys you a second.
+You can also ask: "Does that include a bag?" Handing the only-looking shopkeeper that turn also buys you a second to find the final 'for this'.
 :::
 

@@ -12,6 +12,8 @@ interview:
 
 ## Introduction
 
+Micrometer machine ke andar standard measuring dials lagane jaisa hota hai, baad mein unhe kisi bhi brand ka dashboard padhe. Machine ek baar imaandaari se record karti hai; har padhne wala apne tareeke se judta hai.
+
 Micrometer ek Java library hai jiske zariye aapka application counter, gauge, aur timer record karta hai, aur Prometheus jaise systems unhe scrape karte hain. Is site par Micrometer JAR maujood nahi hai, isliye do plain Java programs iska core idea model karte hain. Full API ke liye aap [Micrometer](https://docs.micrometer.io/micrometer/reference/) docs dekh sakte ho, aur kisi bhi number ko padhne se pehle metric type zaroor verify karo.
 
 Hamare examples mein `PlainCounter` do baar increment hokar `orders_placed_total 2` print karta hai, jahan `2` sirf code ki ek choice hai, kisi live payment ka total nahi. Isi tarah `PlainTimer` `checkout_ms 40` print karta hai jo ek static sample value hai; Paytm ka card sirf homepage reference hai, aur yahan koi Grafana ya Prometheus process nahi chal raha.

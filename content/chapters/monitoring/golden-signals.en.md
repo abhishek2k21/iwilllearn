@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+The four golden signals are like a doctor's basic checks: pulse, breathing, temperature, and blood pressure. Together they say whether the patient is well before anyone names a disease.
+
 The four golden signals—taken from the Google SRE book ([monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/))—ask four fundamental questions about any service: latency (how long requests take), traffic (how much demand the system sees), errors (how many requests fail), and saturation (how full your underlying resources are). This chapter uses static examples rather than live Swiggy latency numbers, and follows a core rule: alerts should only ring when an engineer can take action, not on every small fluctuation.
 
 In our sample exposition, `checkout_errors_total 1` and `http_requests_total 3` are both illustrative lesson lines. There is also a `histogram` `TYPE` comment without any bucket lines, which means latency is modeled separately and no `p99` value is provided here. Keep in mind that an SLI is a measurement while an SLO is a target, and every number on this page is a learning example rather than a live production scrape.

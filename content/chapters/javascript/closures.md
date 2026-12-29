@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Closure ek function hai jo us jagah ke variables ke saath judi hoti hai jahan woh bani thi. Woh un variables ko baad mein padh aur badal sakti hai, tab bhi jab bahar wali function return ho chuki ho. makeCounter ke andar count hai. Woh next function return karti hai. next() call pe count badhta hai. Yeh yaad function ke body mein likha number nahi hai. Yeh wahi let hai jo outer function ne banayi thi.
+Ghar se backpack lekar nikla musafir raaste mein bhi uske andar ka saaman istemal aur badal sakta hai. Closure bhi apne variables isi tarah saath rakhta hai, outer function ke return hone ke baad bhi.
 
-Har call of makeCounter nayi count banati hai. Do counters ek dusre ko nahi dekhte. Loop mein var ek hi i share karta hai, isliye baad mein saari functions 3 dekhti hain. let har iteration ko alag i deta hai, isliye 0, 1, 2. Sample files yahi do prints deti hain: 11 phir 12, aur 0,1,2 phir 3,3,3. Node inhe turant chalata hai.
+Closure ek function hai jo us jagah ke variables ke saath judi hoti hai jahan woh bani thi. Woh un variables ko baad mein padh aur badal sakti hai, tab bhi jab bahar wali function return ho chuki ho. makeCounter ke andar count hai. next() call pe count badhta hai. Woh yaad wahi let hai jo outer function ne banayi thi.
+
+Har call of makeCounter nayi count banati hai. Do counters ek dusre ko nahi dekhte. Loop mein var ek hi i share karta hai, isliye baad mein saari functions 3 dekhti hain. let har iteration ko alag i deta hai, isliye 0, 1, 2.
 
 ## 1. Yaad
 

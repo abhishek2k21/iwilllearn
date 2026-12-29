@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-HTML woh text hai jisme aap page ka matlab likhte ho, uska rang nahi. Element page ka ek tukda hota hai, jaise heading ya paragraph. Attribute us tukde par ek fact hota hai, jaise page ki language. Is chapter mein aap zero se ek chhota document banayenge. Aap dekhenge ki tags kaise khulte hain, kaise band hote hain, aur browser unse ek tree kyun banata hai. Koi purana page banana zaroori nahi hai.
+Godam ke label wale dabbe batate hain andar kya hai, rang kuch bhi ho. HTML tags page ko wahi naam dete hain, heading aur paragraph ko matlab se pehchankar, dikhawe se nahi.
 
-Browser aapki file ko picture ki tarah nahi padhta. Woh tags dhundhta hai, unka naam note karta hai, aur content ko unke andar rakhta hai. Agar aap tag ka naam galat likhoge to browser andaza lagata hai, aur andaza aksar aapke irade se alag hota hai. Isliye pehle sahi shabd seekho: element, tag, attribute, aur document. Baad ke CSS chapters inhi tukdon ko select karenge. Abhi sirf structure.
+HTML woh text hai jisme aap page ka matlab likhte ho, uska rang nahi. Element page ka ek tukda hota hai, jaise heading ya paragraph. Attribute us tukde par ek fact hota hai, jaise page ki language. Aap dekhenge ki tags kaise khulte hain, kaise band hote hain, aur browser unse ek tree kyun banata hai.
+
+Browser aapki file ko picture ki tarah nahi padhta. Woh tags dhundhta hai, unka naam note karta hai, aur content ko unke andar rakhta hai. Agar aap tag ka naam galat likhoge to browser andaza lagata hai, aur andaza aksar aapke irade se alag hota hai.
 
 ## 1. Page ek document hai
 

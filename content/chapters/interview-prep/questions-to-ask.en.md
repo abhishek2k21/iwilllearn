@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+The interview is about to end and the interviewer asks whether you have any questions. Staying silent looks like no interest. Ask a question about the work: "What does a good first ninety days look like?"
+
 The first line in this chapter is: "What does a good first ninety days look like?" What a good first ninety days looks like. Your question is about their work. Two questions at the end. Salary band, location, and leave basics are fair to confirm with the recruiter early so neither side wastes rounds; save detailed negotiation for later. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "What is the salary and how many leaves" into "What does a good first ninety days look like? Why is this role open?" Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

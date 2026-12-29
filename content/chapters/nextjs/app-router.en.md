@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-One case you can retell is enough to show that you understand The app router. The app router turns folders under app into URLs. A page.js file is the screen for that folder's path. A Myntra shop maps app/page.js to /, app/orders/page.js to /orders, and app/orders/[id]/page.js to /orders/:id. A folder with no page.js does not become its own URL. It can still hold helpers. loading.js and error.js are special files beside the page, not extra routes. This lesson verifies the map with a Node model and also shows real Next tsx, because Next.js does not run in CI. When you speak, keep a folder separate from a URL.
+A building directory turns corridors and room numbers into directions a visitor can follow. The app router does that with folders: each folder path becomes a URL, and page.js is the room that opens.
 
-Write the wrong move down, then replace it. Every file in the folder is treated as a public URL. Only the conventions, such as page.js, create routes. A component file is private to the folder. Name the screen page.js. Name helpers something else. A Myntra OrderCard.js next to page.js should not open as /orders/OrderCard. page.js makes the route. Other files in the folder do not.
+The app router turns folders under app into URLs. A page.js file is the screen for that folder's path. A Myntra shop maps app/page.js to /, app/orders/page.js to /orders, and app/orders/[id]/page.js to /orders/:id. A folder with no page.js does not become its own URL. It can still hold helpers. loading.js and error.js are special files beside the page, not extra routes. This lesson verifies the map with a Node model and also shows real Next tsx, because Next.js does not run in CI.
+
+Every file in the folder is treated as a public URL. Only the conventions, such as page.js, create routes. A component file is private to the folder. Name the screen page.js. Name helpers something else. A Myntra OrderCard.js next to page.js should not open as /orders/OrderCard. page.js makes the route. Other files in the folder do not.
 
 ## 1. Folder to URL
 

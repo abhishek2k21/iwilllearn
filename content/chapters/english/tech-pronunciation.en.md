@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "The cache is stale and the queue is long". Say cache like the money word cash. Say queue like the letter Q. These words come up in meetings every week. The wrong sound makes people hear a different word. There is no phonetic alphabet here. The sound is described with ordinary words. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+On the call you said cache and the other side heard cash; the talk stalled right there. Fix the sound of tech words: "The cache is stale and the queue is long." Cache means a hidden copy, not money.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Please clear the catch and the kweff" into "Please clear the cache and the queue". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Cache and queue sounds — the line is: "The cache is stale and the queue is long". Say cache like the money word cash. Say queue like the letter Q. These words come up in meetings every week. The wrong sound makes people hear a different word. There is no phonetic alphabet here. The sound is described with ordinary words. Mouth first, rule after: a standup where the cache is stale and the queue is long — no chart speaks there.
+
+Mouth first on cache and queue sounds, structure second, three situations third. Then repair "Please clear the catch and the kweff" into "Please clear the cache and the queue". One phone take, one listen for kash and kyoo, redo the rushed part. No tenth take.
 
 ## 1. Say the line first
 
@@ -23,15 +25,15 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "The cache is stale and the queue is long". Say cache like the money word cash. Say queue like the letter Q.
 
-These words come up in meetings every week. The wrong sound makes people hear a different word. There is no phonetic alphabet here. The sound is described with ordinary words. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+These words come up in meetings every week. The wrong sound makes people hear a different word. There is no phonetic alphabet here. The sound is described with ordinary words. One real use beats silent reads: a standup where the cache is stale and the queue is long. Keep kash and kyoo clean, no lecture.
 
 Do not give Kubernetes equal beats. koo-ber-NET-eez, with NET the longest and the strongest. An even koo-ber-nay-tees rhythm can sound like a different product to the listener.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Find your flow point first. For cache and queue sounds, the wrong point sounds off.
 
-Cache: Like cash, the money word. Not catch. Queue: Like the letter Q. Kyoo. SQL: Ess cue ell. Sequel is also heard. Router: ROO-ter, root plus er. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "The cache is stale and the queue is long" again.
+Cache: Like cash, the money word. Not catch. Queue: Like the letter Q. Kyoo. SQL: Ess cue ell. Sequel is also heard. Router: ROO-ter, root plus er. The matching point gives the line; take it. Stall? "Let me think." Then "The cache is stale and the queue is long", kash and kyoo first.
 
 ## 2. How the line is built
 
@@ -47,21 +49,21 @@ Practise ROO-ter for the router, root plus er. If a teammate in the US says RAU-
 
 GIF: a hard g, as in give, so it sits next to if.
 
-GIF: a hard g, as in give, so it sits next to if. A j as in gym is also heard. In this course, keep the hard g so you do not hesitate. Asynchronous: ay-SINK-ruh-nus, the strongest beat on SINK. Teams often shorten it to AY-sink. Router, the network device: say ROO-ter, like root plus er. You will also hear RAU-ter, where the first part rhymes with how. It is the same device. Library: LYE-bruh-ree, the strongest beat on the first part. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "The cache is stale and the queue is long".
+GIF: a hard g, as in give, so it sits next to if. A j as in gym is also heard. In this course, keep the hard g so you do not hesitate. Asynchronous: ay-SINK-ruh-nus, the strongest beat on SINK. Teams often shorten it to AY-sink. Router, the network device: say ROO-ter, like root plus er. You will also hear RAU-ter, where the first part rhymes with how. It is the same device. Library: LYE-bruh-ree, the strongest beat on the first part. Slowly, then talking speed, kash and kyoo clean. Stall? "Let me think." Back to "The cache is stale and the queue is long".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep cache and queue sounds to four spoken lines. Looking down breaks it.
 
-Here is the turn: The cache is stale. The queue is long. Kubernetes restarted. The SQL query is slow. Then ask: Do you say SQL as ess cue ell, or as sequel? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: The cache is stale. The queue is long. Kubernetes restarted. The SQL query is slow. Then ask: Do you say SQL as ess cue ell, or as sequel? Four lines, then the question. A standup where the cache is stale and the queue is long needs no more.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Cache and queue sounds: three listeners, line bends, fact does not.
 
-Office: "The asynchronous job is still in the queue." Street: "The router at the cafe is down." Home: "The library app will not load. Clear the cache." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "The asynchronous job is still in the queue." Street: "The router at the cafe is down." Home: "The library app will not load. Clear the cache." Office line, for the teammate debugging the same queue. Street line: at a cafe when the router is down. Home line: at home when the library app will not load. One situation today; stacking all cache and queue sounds versions teaches none.
 
 ## 4. The mistake and the repair
 
@@ -69,17 +71,17 @@ Office: "The asynchronous job is still in the queue." Street: "The router at the
 
 Do not keep "Please clear the catch and the kweff". Keep "Please clear the cache and the queue".
 
-Catch is a different word. Cache sounds like cash. Queue is kyoo, not kweff.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Catch is a different word. Cache sounds like cash. Queue is kyoo, not kweff.  Blame translating first: catch and kweff send the listener to the wrong word entirely. Swap in "Please clear the cache and the queue".
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong once, right twice; listen only for kash and kyoo.
 
-If you stall on the repair, say "Let me think." and then "The cache is stale and the queue is long". Do not try to win a debate about GIF. Say the hard g and move on. Some people will use j. The meaning is the same.
+Repair stalls? "Let me think." Land on "The cache is stale and the queue is long", kash and kyoo clean. Do not try to win a debate about GIF. Say the hard g and move on. Some people will use j. The meaning is the same.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Slip aloud once, fix twice. Tomorrow's pull: catch and kweff send the listener to the wrong word entirely. Kash and kyoo needs pass two.
 
 ### 5.1 The slip and the fix
 
@@ -92,130 +94,130 @@ voice: en-US
 line: Please clear the cache and the queue | Catch is a different word. Cache sounds like cash. Queue is kyoo, not kweff.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Speaker first, your voice in the gap, ears on kash and kyoo. Next line stays unread.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak along, slightly behind, line by line. Five clean cache and queue sounds lines at 0.75× beat ten rushed ones at 1×.
 
 :::speak
 voice: en-US
 line: The cache is stale and the queue is long. | Say cache like the money word cash. Say queue like the letter Q.
-line: The asynchronous job is still in the queue. | Use this with a teammate or a manager.
-line: The router at the cafe is down. | Use this outside, with a driver, a shop, or a stranger.
-line: The library app will not load. Clear the cache. | Use this at home, with family or the people you live with.
+line: The asynchronous job is still in the queue. | At work, for the teammate debugging the same queue.
+line: The router at the cafe is down. | Outside version: at a cafe when the router is down.
+line: The library app will not load. Clear the cache. | Home version: at home when the library app will not load.
 line: Please clear the cache and the queue. | Catch is a different word. Cache sounds like cash. Queue is kyoo, not kweff.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Do you say SQL as ess cue ell, or as sequel? | Ask this back so the other person has a turn.
-line: The queue is long. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | A breath before cache and queue sounds lands; finish the line.
+line: Do you say SQL as ess cue ell, or as sequel? | Hand over the turn; their answer buys time on cache and queue sounds.
+line: The queue is long. | Turn detail; add only while they follow cache and queue sounds.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Three checks: kash in cache and kyoo in queue, comma pause, clean ending. Note what slipped, close the drill.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "The cache is stale and the queue is long". Say cache like the money word cash. Say queue like the letter Q.
 - **2. How the line is built.** Cache: say it like cash, the money word.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The four-line cache and queue sounds turn, from memory.
 - **4. The mistake and the repair.** Do not keep "Please clear the catch and the kweff". Keep "Please clear the cache and the queue".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep cache and queue in this first pass; do not swap in easier words.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say the main line — cache and queue sounds — as yourself.
 
 :::answer
-**Answer:** Model: The cache is stale and the queue is long. Do not change your city or your job in this first pass.
+**Answer:** Model: The cache is stale and the queue is long. Keep cache and queue in this first pass; do not swap in easier words.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly, ears on kash and kyoo.
+2. Talking speed, cache and queue sounds as real talk.
 3. Keep this wording: The cache is stale and the queue is long
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish with kash and kyoo intact.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep cache and queue in this first pass; do not swap in easier words.
 :::
 
-2. Say the office version of the line.
+2. Office version of cache and queue sounds, out loud.
 
 :::answer
-**Answer:** Model: The asynchronous job is still in the queue. If an ending drops, say the line twice.
+**Answer:** Model: The asynchronous job is still in the queue. If kash and kyoo slips, say it twice more.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass, kash and kyoo through the change.
+2. Normal pace on cache and queue sounds, no pause before the change.
 3. Keep this wording: The asynchronous job is still in the queue
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, same cache and queue sounds line again.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If kash and kyoo slips, say it twice more.
 :::
 
-3. Say the right line, clearly.
+3. Right line on cache and queue sounds, clearly.
 
 :::answer
-**Answer:** Model: Please clear the cache and the queue. Say it once, clearly, and stop.
+**Answer:** Model: Please clear the cache and the queue. Once, clearly, stop; cache and queue sounds needs no detail.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly; make cache and queue sounds unmissable.
+2. Talking speed, as you would for the teammate debugging the same queue.
 3. Keep this wording: Please clear the cache and the queue
-4. If you stall, say Let me think, then finish the line.
+4. Word missing? Let me think, finish cache and queue sounds plainly.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** Once, clearly, stop; cache and queue sounds needs no detail.
 :::
 
-4. Turn it into a question.
+4. Turn cache and queue sounds into a question.
 
 :::answer
-**Answer:** Model: Do you say SQL as ess cue ell, or as sequel? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Do you say SQL as ess cue ell, or as sequel? Stop after asking on cache and queue sounds; let them answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask cache and queue sounds slowly, same care.
+2. Ask cache and queue sounds at talking speed; actually wait.
 3. Keep this wording: Do you say SQL as ess cue ell, or as sequel?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, ask "Do you say SQL as ess cue ell, or as sequel?" whole.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Stop after asking on cache and queue sounds; let them answer.
 :::
 
-5. Repair the wrong line.
+5. Repair the wrong cache and queue sounds line.
 
 :::answer
 **Answer:** Model: Please clear the cache and the queue. Catch is a different word. Cache sounds like cash. Queue is kyoo, not kweff.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow repaired line, kash and kyoo clean.
+2. Normal pace; hear cache and queue sounds fixed.
 3. Keep this wording: Please clear the cache and the queue
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, "Please clear the cache and the queue" again.
 
 **Edges:** Catch is a different word. Cache sounds like cash. Queue is kyoo, not kweff.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Two lines on cache and queue sounds: fact, then detail.
 
 :::answer
 **Answer:** Model: The cache is stale and the queue is long. The queue is long. Do not try to win a debate about GIF. Say the hard g and move on. Some people will use j. The meaning is the same.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Both cache and queue sounds lines slowly, pause between.
+2. Both cache and queue sounds lines, talking speed, no rush.
 3. Keep this wording: The cache is stale and the queue is long. The queue is long.
-4. If you stall, say Let me think, then finish the line.
+4. Line two stalls? Let me think, land cache and queue sounds detail.
 
 **Edges:** Do not try to win a debate about GIF. Say the hard g and move on. Some people will use j. The meaning is the same.
 :::
 
 ## Assignment
 
-Today, say "The cache is stale and the queue is long" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not try to win a debate about GIF. Say the hard g and move on. Some people will use j. The meaning is the same.
+Today use "The cache is stale and the queue is long" for real: a standup where the cache is stale and the queue is long. Add one detail; record, check kash and kyoo. Do not try to win a debate about GIF. Say the hard g and move on. Some people will use j. The meaning is the same.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze on cache and queue sounds. Which line stays ready?
 ---
 Keep this line ready: "The cache is stale and the queue is long". Say cache like the money word cash. Say queue like the letter Q. These words come up in meetings every week. The wrong sound makes people hear a different word. There is no phonetic alphabet here. The sound is described with ordinary words.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall mid-line? "Let me think." Back to "The cache is stale and the queue is long"; no new cache and queue sounds story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order do cache and queue sounds pieces come in?
 ---
 Cache: say it like cash, the money word. Not catch, and not cash-ay. Queue: kyoo, like the letter Q. Schema: SKEE-muh, with a hard k sound, not shema. Schema: SKEE-muh, with a hard k sound, not shema. Kubernetes: koo-ber-NET-eez, with the strongest beat on NET. SQL: ess cue ell. Sequel is also heard. In this course, practise ess cue ell, so you can spell it as well.
 
@@ -223,34 +225,34 @@ GIF: a hard g, as in give, so it sits next to if. A j as in gym is also heard. I
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People understand my wrong cache and queue sounds line. Why change?
 ---
 Catch is a different word. Cache sounds like cash. Queue is kyoo, not kweff. The line to keep is: "Please clear the cache and the queue".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing costs listeners effort: catch and kweff send the listener to the wrong word entirely. Right line spares them.
 :::
 
 :::qa
-What is one version of this line at work?
+What does cache and queue sounds sound like at work?
 ---
-Use this with a teammate or a manager. The line is: "The asynchronous job is still in the queue".
+Built for the teammate debugging the same queue. The line is: "The asynchronous job is still in the queue".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Standup or message: one line, for the teammate debugging the same queue. Blocker only if real.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Cache and queue sounds outside work, no office words — how?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "The router at the cafe is down". Use this at home, with family or the people you live with. Say: "The library app will not load. Clear the cache".
+For outside: at a cafe when the router is down. Say: "The router at the cafe is down". For home: at home when the library app will not load. Say: "The library app will not load. Clear the cache".
 
-You can also use the short turn: The cache is stale The queue is long Kubernetes restarted The SQL query is slow
+Short turn, cache and queue sounds without office words: The cache is stale The queue is long Kubernetes restarted The SQL query is slow
 :::
 
 :::qa
-What do I say if I forget a word?
+Word in cache and queue sounds goes missing — what then?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Plain word for cache and queue sounds; perfect noun later.
 
-You can also ask: "Do you say SQL as ess cue ell, or as sequel?" Giving the other person a turn buys you a second.
+Or hand it over: "Do you say SQL as ess cue ell, or as sequel?" Asking "Do you say SQL as ess cue ell, or as sequel?" buys you that second.
 :::
 

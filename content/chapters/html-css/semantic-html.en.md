@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Semantic means the tag name matches the job. A div is an empty box. It makes a block, but it does not say whether this is navigation or a train row. When you choose the right name, a browser, search tools, and a screen reader can recognize the part. CSS can color that part, but color does not create the name. In this chapter you will learn landmarks and a few smaller content tags.
+Signboards over rooms say kitchen or office before you open the door; blank doors say nothing. Semantic tags are those signboards, naming each part of the page by its job.
 
-A wrong name still shows a page, but the page does not explain itself. A link painted to look like a button is still a link if it has an href. A div with a click listener does not become a button until you write a button. At the start, remember the landmarks: header, nav, main, and footer, plus aside when you need it. Then learn how article and section differ. The name comes first. The class comes later.
+Semantic means the tag name matches the job. A div makes a block, but it does not say whether this is navigation or a train row. When you choose the right name, a browser, search tools, and a screen reader can recognize the part. CSS can color that part, but color does not create the name.
+
+A wrong name still shows a page, but the page does not explain itself. A link painted to look like a button is still a link if it has an href. A div with a click listener does not become a button until you write a button. At the start, remember the landmarks: header, nav, main, and footer, plus aside when you need it.
 
 ## 1. Why the name matters
 

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-SSR woh idea hai jiska naam pehle lena chahiye. Server-side rendering, ya SSR, ka matlab hai server HTML usse pehle banaata hai jab browser use draw kare. Netflix ka public title html:server print kar sakta hai, jabki client-only shell html:empty print karta hai. Hydration ka matlab hai browser us HTML pe handlers aur state chipkaata hai. HTML ke bina hydration rejected hai. CSR ka matlab hai browser HTML khud banata hai, isliye pehli paint khaali ho sakti hai. Static HTML kai logon ke liye ek baar banta hai. Bolte waqt SSR ko CSR se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Taiyaar thali table par un kacche saaman se jaldi pahunchti hai jinhe aapko khud pakana pade. SSR taiyaar HTML deta hai, CSR browser ko pakane ka saaman deta hai, aur static page sabke liye ek baar chhap jata hai.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Personal account page ek SSR file bankar cache ho jaati hai aur agla insaan pehla naam dekh leta hai. HTML mein ek user tha aur cache shared thi. Public title ko SSR karo. Account page ko per user rakho aur shared cache se bahar. Netflix public title server se bhej sakta hai aur account page ko share karne se mana kar sakta hai. Main public first paint ke liye SSR use karta hoon. Personal HTML share nahi karta.
+Server-side rendering, ya SSR, ka matlab hai server HTML usse pehle banaata hai jab browser use draw kare. Netflix ka public title html:server print kar sakta hai, jabki client-only shell html:empty print karta hai. Hydration ka matlab hai browser us HTML pe handlers aur state chipkaata hai. HTML ke bina hydration rejected hai. CSR ka matlab hai browser HTML khud banata hai, isliye pehli paint khaali ho sakti hai. Static HTML kai logon ke liye ek baar banta hai.
+
+Personal account page ek SSR file bankar cache ho jaati hai aur agla insaan pehla naam dekh leta hai. HTML mein ek user tha aur cache shared thi. Public title ko SSR karo. Account page ko per user rakho aur shared cache se bahar. Netflix public title server se bhej sakta hai aur account page ko share karne se mana kar sakta hai. Main public first paint ke liye SSR use karta hoon. Personal HTML share nahi karta.
 
 ## 1. Pehli paint
 

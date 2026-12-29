@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Object fields ka group hai. Har field ka key aur value hota hai. order.id dot se padhta hai. order["id"] bracket se, jab key variable ho. Method ek function hai jo object ke andar rakha ho. cart.add(2) mein this cart hai, kyunki call dot se hui. Agar aap function ko dot se alag kar do, this cart nahi rehta. Yeh chapter wahi farak print karke dikhata hai.
+Wallet ke khaanon ke naam hote hain: ek cash ke liye, ek cards ke liye. Object wahi wallet hai; values keys ke neeche rehti hain, dot ya bracket se padhi jati hain.
 
-const object ko reassign nahi karne deta, fields ko badalne deta hai. order.qty = 3 valid hai. Keys strings hoti hain. Number key bhi string ban jati hai. Missing key undefined deti hai, error nahi. Nested object ya array field ho sakta hai. List of objects map se price nikal sakti hai. Sample files Node mein chalti hain. Browser yahan nahi hai.
+Har field ka key aur value hota hai. order.id dot se padhta hai. order["id"] bracket se, jab key variable ho. Method ek function hai jo object ke andar rakha ho. cart.add(2) mein this cart hai, kyunki call dot se hui. Agar aap function ko dot se alag kar do, this cart nahi rehta.
+
+const object ko reassign nahi karne deta, fields ko badalne deta hai. order.qty = 3 valid hai. Keys strings hoti hain. Number key bhi string ban jati hai. Missing key undefined deti hai, error nahi. Nested object ya array field ho sakta hai.
 
 ## 1. Literal
 

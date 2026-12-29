@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Prometheus is like a meter reader who walks a fixed round and copies each meter's number into a notebook with the time. The meters do not send letters; the reader comes to them.
+
 Prometheus is a time-series database that pulls text exposition from configured targets on a schedule, a process known as scraping. A minimal configuration defines a `job_name` and a list of `targets`, as detailed in the official [configuration](https://prometheus.io/docs/prometheus/latest/configuration/configuration/) docs. Every value here is a learning example rather than a live production system.
 
 In our sample config, the job is `demo-app` and the target is `localhost:9464`—an example local port rather than a Google metrics server. Similarly, `scrape_interval: 15s` is simply a lesson choice, and this page does not start Prometheus or place any secrets in metric labels.

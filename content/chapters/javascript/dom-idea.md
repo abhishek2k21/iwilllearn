@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-DOM ka matlab Document Object Model hai. Yeh woh live tree hai jo browser aapki HTML file se banata hai. Yeh file ka text nahi hai. Har element ek node ban jata hai, uske attributes aur children ke saath. JavaScript us tree ko padh aur badal sakta hai, aur page update hota hai. Is chapter ki runnable files browser nahi chalti. Woh plain objects ki list hain, taaki Node mein wahi idea print ho sake.
+Chhapa hua map hil nahi sakta, lekin hilne wale tukdon wala model sheher chhoote hi badal jata hai. DOM wahi model hai: nodes ka live tree jo browser aapke HTML se banata hai.
 
-Asli browser mein document.querySelector("#cart") node dhoondhta hai. textContent text badalta hai. createElement naya node banata hai aur append use parent mein lagata hai. Yahan hum objects.find se id dhoondhte hain aur text field badalte hain. Comment // concept-model batata hai ki yeh stand-in hai. Jab aap browser khologe, yahi steps document ke methods ban jayenge. Pehle idea, phir API.
+DOM ka matlab Document Object Model hai. Yeh woh live tree hai jo browser aapki HTML file se banata hai. Yeh file ka text nahi hai. Har element ek node ban jata hai, uske attributes aur children ke saath. JavaScript us tree ko padh aur badal sakta hai, aur page update hota hai. Is chapter ki runnable files browser nahi chalti.
+
+Asli browser mein document.querySelector("#cart") node dhoondhta hai. textContent text badalta hai. createElement naya node banata hai aur append use parent mein lagata hai. Yahan hum objects.find se id dhoondhte hain aur text field badalte hain.
 
 ## 1. Tree
 

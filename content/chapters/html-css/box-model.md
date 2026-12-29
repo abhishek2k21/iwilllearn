@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Har element ka ek box hota hai, chahe woh paragraph ho ya div. Box ke andar se bahar tak char layers hain: content, padding, border, aur margin. Content woh text ya bacche hain jo aapne likhe. Padding content aur border ke beech ka khali hissa hai, jo background ke andar aata hai. Border rekha hai. Margin bahar ka khali hissa hai, jo transparent hota hai aur doosre box se door rakhta hai. In char ko mix karoge to width ka hisaab galat ho jayega.
+Parcel mein saaman hota hai, uske chaaron or bubble wrap, phir cardboard ki parat, aur agle parcel se pehle khaali jagah. Har element isi tarah bandha hota hai: content, padding, border, phir margin.
 
-Width default mein sirf content ki hoti hai. Ise content-box kehte hain. border-box mein width padding aur border ko bhi include karti hai. Margin kabhi width mein shamil nahi hota. Doosra surprise margin collapse hai. Do vertical margins jab touch karte hain, to woh add nahi hote. Dono positive hon to bada wala margin reh jata hai. Horizontal margins collapse nahi karte. Yeh chapter woh dono surprises seedhe numbers se dikhata hai.
+Box ke andar se bahar tak char layers hain: content, padding, border, aur margin. Content woh text ya bacche hain jo aapne likhe. Padding content aur border ke beech ka khali hissa hai, jo background ke andar aata hai. Border rekha hai. Margin bahar ka khali hissa hai, jo transparent hota hai aur doosre box se door rakhta hai.
+
+Width default mein sirf content ki hoti hai. Ise content-box kehte hain. border-box mein width padding aur border ko bhi include karti hai. Margin kabhi width mein shamil nahi hota. Doosra surprise margin collapse hai. Do vertical margins jab touch karte hain, to woh add nahi hote. Dono positive hon to bada wala margin reh jata hai. Horizontal margins collapse nahi karte.
 
 ## 1. Char layers
 

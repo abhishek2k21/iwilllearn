@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Offer aaya hai, rakam ummeed se kam hai, aur HR jawab ka wait kar raha hai. Turant haan ya na mat bolo, ek din lo: "Thank you for the offer. I would like a day to read it." Phir band par baat karo.
+
 Is chapter ki pehli line yeh hai: "Thank you for the offer. I would like a day to read it". Offer ke liye shukriya. Ek din chahiye padhne ke liye. Pehle minute mein haan nahi. Band pe baat karo, nakli competing offer mat banao. Fixed, bonus, aur joining bonus alag bolo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I will take whatever you give, please" ki jagah "Thank you. I would like a day to read it. The fixed pay I was hoping for is higher". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

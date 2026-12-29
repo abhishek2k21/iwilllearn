@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A client cache woh idea hai jiska naam pehle lena chahiye. Client cache response ko browser mein rakhta hai taaki agla read network ko tab tak skip kar sake jab tak expire na ho. Swiggy menu time 5 pe hit:idli, time 10 pe stale, aur kabhi store na hue cart ke liye miss print karta hai. Draft local storage mein reh sakta hai. Session token ke liye httpOnly cookie behtar hai. Password rejected hai. Stale-while-revalidate purana menu dikhata hai aur naya laata hai. Order post ko success bankar cache mat karo. Bolte waqt hit ko miss se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Phone mein rakhi kal ki menu photo restaurant ko call karne se bachati hai, lekin price badal chuka ho sakta hai. Client cache wahi photo hai: padhna tez hai, lekin expiry ke baad bharosa nahi kar sakte.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Payment token local storage mein likh diya jaata hai taaki tab jaldi khule. Us origin ki koi bhi script local storage padh sakti hai. httpOnly cookie behtar hai; memory sirf persistence hatati hai, XSS nahi. Local storage mein sirf non-secret draft rakho. Swiggy draft ke liye local, token ke liye memory, aur password ke liye rejected print karta hai. Main menu cache karta hoon. Token ya password local storage mein nahi rakhta.
+Client cache response ko browser mein rakhta hai taaki agla read network ko tab tak skip kar sake jab tak expire na ho. Swiggy menu time 5 pe hit:idli, time 10 pe stale, aur kabhi store na hue cart ke liye miss print karta hai. Draft local storage mein reh sakta hai. Session token ke liye httpOnly cookie behtar hai. Password rejected hai. Stale-while-revalidate purana menu dikhata hai aur naya laata hai. Order post ko success bankar cache mat karo.
+
+Payment token local storage mein likh diya jaata hai taaki tab jaldi khule. Us origin ki koi bhi script local storage padh sakti hai. httpOnly cookie behtar hai; memory sirf persistence hatati hai, XSS nahi. Local storage mein sirf non-secret draft rakho. Swiggy draft ke liye local, token ke liye memory, aur password ke liye rejected print karta hai. Main menu cache karta hoon. Token ya password local storage mein nahi rakhta.
 
 ## 1. Memory
 

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-async function hamesha promise return karti hai. await us function ke andar promise ki value padhta hai. await Promise.resolve("confirmed") string confirmed deta hai, promise object nahi. Yeh sirf us function ko us line pe rokta hai. Baaki file us wait ke beech mein sync kaam kar sakti hai, jab tak koi aur await na ho. Sample main() call karti hai aur confirmed print hota hai. Promise chapter ka then yahi value callback se padhta tha. await seedha variable mein rakhta hai.
+Bheed wale counter par aap token ka intezaar karte ho, doosre counter seva dete rehte hain. await bhi aise hi rukta hai: sirf woh function rukta hai, baaki file chalti rehti hai.
 
-Do await ek ke baad ek source order mein chalte hain. Pehle ticket, phir seat. Dono Promise.resolve hain, phir bhi dusra pehle se start nahi hota jab tak pehla await khatam na ho. try aur catch rejection ko function ke andar pakadte hain, .catch ki jagah. Sample success path hai. Error path assignment mein hai. Files Node mein chalti hain. Top pe await tabhi chalega jab file module ho. Hum async function main ke andar await rakhte hain.
+async function hamesha promise return karti hai. await us function ke andar promise ki value padhta hai. await Promise.resolve("confirmed") string confirmed deta hai, promise object nahi. Yeh sirf us function ko us line pe rokta hai. Baaki file us wait ke beech mein sync kaam kar sakti hai, jab tak koi aur await na ho. Promise chapter ka then yahi value callback se padhta tha. await seedha variable mein rakhta hai.
+
+Do await ek ke baad ek source order mein chalte hain. Pehle ticket, phir seat. Dono Promise.resolve hain, phir bhi dusra pehle se start nahi hota jab tak pehla await khatam na ho. try aur catch rejection ko function ke andar pakadte hain, .catch ki jagah. Top pe await tabhi chalega jab file module ho.
 
 ## 1. async function
 

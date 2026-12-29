@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Ab document ka skeleton aapke paas hai. Is chapter mein us body ke andar words aate hain. Heading level batati hai ki kaun sa title bada topic hai aur kaun sa uske andar ka hissa hai. Paragraph ek vichaar ko alag rakhta hai. List kai chhoti cheezon ko ek group mein rakhti hai. Link visitor ko doosre address pe le jata hai. Image ke saath text alternative hota hai, kyunki har koi picture nahi dekh pata.
+Kitaab ke title, paragraph aur list pathak ko pehle nazar daudane dete hain. Page par heading, paragraph aur list wahi karte hain; link sign board hai, alt text tasveer ka caption.
 
-Yeh chapter zero se likhta hai, isliye har tag ka kaam alag se bola jayega. Screen pe bold dikhna aur HTML mein importance batana ek hi cheez nahi hai. `b` sirf dikhta bold hai. `strong` kehta hai ki yeh words zaroori hain. `br` nayi line todta hai, lekin naya paragraph nahi banata. In farakon ko abhi pakad loge to baad ki CSS sirf rang badlegi, matlab nahi.
+Heading level batati hai ki kaun sa title bada topic hai aur kaun sa uske andar ka hissa hai. Paragraph ek vichaar ko alag rakhta hai. List kai chhoti cheezon ko ek group mein rakhti hai. Link visitor ko doosre address pe le jata hai. Image ke saath text alternative hota hai, kyunki har koi picture nahi dekh pata.
+
+Screen pe bold dikhna aur HTML mein importance batana ek hi cheez nahi hai. `b` sirf dikhta bold hai. `strong` kehta hai ki yeh words zaroori hain. `br` nayi line todta hai, lekin naya paragraph nahi banata.
 
 ## 1. Headings aur paragraphs
 

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Grid is layout in two directions. You define rows and columns together. Flex breaks one line. Grid makes tracks that stay straight on the next row too. display: grid goes on the container. Direct children become grid items. grid-template-columns is the list of columns. gap is the fixed distance between tracks, and it does not collapse. A board of shows can land in three columns this way.
+An egg tray holds eggs in rows and columns at once, every cell aligned with its neighbours. Grid lays out a page the same way, with tracks in both directions.
 
-1fr is one share of free space. Three 1fr columns share the leftover space equally, after gaps are taken out. minmax(0, 1fr) lets a column shrink toward zero, so a long text does not blow the row open. Lines sit between tracks and count from 1. Three columns have four lines. grid-column: span 2 gives an item two tracks. This chapter walks those numbers with the sample.
+Grid is layout in two directions. Grid makes tracks that stay straight on the next row too. display: grid goes on the container. Direct children become grid items. grid-template-columns is the list of columns. gap is the fixed distance between tracks, and it does not collapse.
+
+1fr is one share of free space. Three 1fr columns share the leftover space equally, after gaps are taken out. minmax(0, 1fr) lets a column shrink toward zero, so a long text does not blow the row open. Lines sit between tracks and count from 1. Three columns have four lines. grid-column: span 2 gives an item two tracks.
 
 ## 1. Tracks
 

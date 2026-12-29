@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A branch is like a bookmark ribbon in a shared notebook, not a photocopy of the whole notebook. Moving the ribbon is cheap, and merging is deciding where two ribbons' notes join back into one story.
+
 Creating a branch does not copy your project folder, and merging does not always create a new commit. Without that distinction, you end up expecting a separate directory per feature or an extra commit on every merge. Interviewers frequently ask how a fast-forward differs from a three-way merge and what the first parent represents. In production, two developers work on separate branch labels and then combine their work into a single history—this chapter explains how that join works.
 
 ## Definition

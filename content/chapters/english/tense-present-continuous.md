@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I am working right now". Main abhi kaam kar raha hoon. Is minute ki line hai. Jo abhi ho raha hai, ya aaj ka temporary plan. I am working from home today. Har roz wali aadat ke liye simple present rakho. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Ghar se call aaya hai, aap kaam ke beech mein ho, aur bolna hai abhi busy hoon. Chalta kaam bolo: "I am working right now." Right now hi batata hai kaam is pal chal raha hai.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I working right now" ki jagah "I am working right now". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Am working right now ki pehli line yeh hai: "I am working right now". Main abhi kaam kar raha hoon. Is minute ki line hai. Jo abhi ho raha hai, ya aaj ka temporary plan. I am working from home today. Har roz wali aadat ke liye simple present rakho. Pehle muh se bolo, rule baad mein: ping jo tab aaya jab aap abhi kaam kar rahe ho — wahan chart nahi bolega.
+
+Am working right now pe pehle muh, phir structure, phir teen jagah. Phir galat line ko sahi line mein badlo: "I working right now" ki jagah "I am working right now". Phone pe ek take, am working ke liye ek sunna. Dusvaan nahi.
 
 ## 1. Pehle pattern bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I am working right now". Main abhi kaam kar raha hoon. Is minute ki line hai.
 
-Jo abhi ho raha hai, ya aaj ka temporary plan. I am working from home today. Har roz wali aadat ke liye simple present rakho. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Jo abhi ho raha hai, ya aaj ka temporary plan. I am working from home today. Har roz wali aadat ke liye simple present rakho. Ek asli use chup reads se behtar: ping jo tab aaya jab aap abhi kaam kar rahe ho. Am working saaf, lecture nahi.
 
 ### 1.2 Timeline dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Pehle flow ka point dhundho. Am working right now mein galat point ajeeb lagta hai.
 
-Earlier: Jo khatam ho chuka, woh is line mein nahi. Right now: I am working right now. Yahi point hai. Today: Aaj ghar se: I am working from home today. Habit: Every day simple present mein rehta hai. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Earlier: Jo khatam ho chuka, woh is line mein nahi. Right now: I am working right now. Yahi point hai. Today: Aaj ghar se: I am working from home today. Habit: Every day simple present mein rehta hai. Matching point line deta hai, wahi lo. Atko to Let me think, phir "I am working right now". Khamoshi mein am working right now kho jaayega.
 
 ## 2. Line kaise banti hai
 
@@ -41,23 +43,23 @@ I am working. She is working. They are working. Am ya are mat chhodo. I working 
 
 ### 2.2 Paanch roop
 
-Insaan badlo, fact mat badlo.
+Insaan badlo, am working right now mat badlo.
 
-Fact wahi rakho, insaan badlo. Khud ke liye: I am working right now. She ke liye: She is working right now. They ke liye: They are working right now. Sawal: Are you working right now? Negative: I am not working right now. Paanchon line zor se bolo. Agar she wali line ka ant gir jaye to us line ko do baar aur bolo. Nervous hone pe yahi hissa girta hai.
+Am working right now wahi rakho, insaan badlo. Khud ke liye: I am working right now. She ke liye: She is working right now. They ke liye: They are working right now. Sawal: Are you working right now? Negative: I am not working right now. Paanchon line zor se bolo. She wali line mein am working gire to do baar aur bolo. Nervous mein yahi girta hai.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Am working right now char boli line tak rakho. Neeche dekhna todta hai.
 
 Main abhi kaam kar raha hoon, logs dekh raha hoon, woh meeting mein hai, char baje tak free nahi. English mein wahi turn: I am working right now. I am looking at the logs. She is in a meeting. I am not free until four. Phir sawal: Are you free right now? Abhi free ho ya nahi, yeh poochho.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Wahi am working right now, teen sunne wale; line jhukti hai, fact nahi.
 
-Office: "I am reviewing the pull request right now." — Abhi pull request dekh raha hoon. Street: "I am in a cab. I will reach in ten minutes." — Abhi cab mein hoon. Home: "I am cooking. Can I call you back?" — Abhi khaana bana raha hoon. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I am reviewing the pull request right now." — Abhi pull request dekh raha hoon. Street: "I am in a cab. I will reach in ten minutes." — Abhi cab mein hoon. Home: "I am cooking. Can I call you back?" — Abhi khaana bana raha hoon. Aaj ek jagah; am working right now ke teenon version ek saath koi nahi sikhata.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I am reviewing the pull request right now." — Abhi pull request dekh 
 
 "I working right now" mat bolo. "I am working right now" bolo.
 
-Ing akela kaafi nahi. Am, is, ya are ke bina line tuti rehti hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Ing akela kaafi nahi. Am, is, ya are ke bina line tuti rehti hai.  Translate ki aadat doshi hai: am girne se right now aadat jaisa lagta hai. "I am working right now" badlo.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Galat ek, sahi do; sirf am working suno.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I am working right now" bolo. I am working in Pune every day temporary lagta hai. Permanent job ke liye I work in Pune bolo.
+Repair pe atko to Let me think, phir am working saaf karke poori karo. Phir "I am working right now" bolo. I am working in Pune every day temporary lagta hai. Permanent job ke liye I work in Pune bolo.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip zor se ek baar, fix do baar. Kal ki kheench: am girne se right now aadat jaisa lagta hai. Am working ko doosra pass chahiye.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: I am working right now | Ing akela kaafi nahi. Am, is, ya are ke bina line tuti rehti hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Pehle speaker, gap mein aapki aawaz, kaan am working pe.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Saath bolo, thoda peeche. 0.75× pe paanch saaf am working right now line dus jaldi se behtar.
 
 :::speak
 voice: en-US
@@ -100,117 +102,117 @@ line: I am working right now. | Main abhi kaam kar raha hoon. Is minute ki line 
 line: I am reviewing the pull request right now. | Abhi pull request dekh raha hoon.
 line: I am in a cab. I will reach in ten minutes. | Abhi cab mein hoon.
 line: I am cooking. Can I call you back? | Abhi khaana bana raha hoon.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Am working right now se pehle ek saans; phir main line poori karo.
 line: Are you free right now? | Abhi free ho ya nahi, yeh poochho.
-line: I am looking at the logs. | Turn ki doosri line, detail ke liye.
+line: I am looking at the logs. | Turn detail; tabhi jodo jab woh am working right now pe saath hon.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Teen check: am working, comma pause, saaf ending. Note karo, drill band.
 
 ## Summary
 
 - **1. Pehle pattern bolo.** Pehle yeh bolo: "I am working right now". Main abhi kaam kar raha hoon. Is minute ki line hai.
 - **2. Line kaise banti hai.** Am, is, ya are, phir verb-ing.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Am working right now ka char-line turn, yaad se.
 - **4. Galti aur repair.** "I working right now" mat bolo. "I am working right now" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Is pass mein right now rakho, yahi minute point hai.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Apni line — am working right now — khud ki tarah bolo.
 
 :::answer
-**Jawab:** Model: I am working right now. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I am working right now. Is pass mein right now rakho, yahi minute point hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere, kaan am working pe.
+2. Normal raftaar, am working right now asli baat jaisa.
 3. Yeh shabd clear rakho: I am working right now
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, am working saaf khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Is pass mein right now rakho, yahi minute point hai.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Wahi baat kisi aur par, am working saaf.
 
 :::answer
-**Jawab:** Model: She is working right now. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: She is working right now. Am working fisle to line do baar aur bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere pass, badlaav mein am working saaf.
+2. Normal pace am working right now par, badlaav se pehle pause nahi.
 3. Yeh shabd clear rakho: She is working right now
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, wahi am working right now line dubara.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Am working fisle to line do baar aur bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Negative bolo; naa shabdon mein, am working saaf.
 
 :::answer
-**Jawab:** Model: I am not working right now. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I am not working right now. Naa shabdon mein bolo; am working right now ko shabd chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere; am working right now miss na ho.
+2. Normal raftaar, am working right now jaise office mein bologe.
 3. Yeh shabd clear rakho: I am not working right now
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Shabd gayab? Let me think, am working right now plain khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa shabdon mein bolo; am working right now ko shabd chahiye.
 :::
 
-4. Sawal banao.
+4. Am working right now ka sawal banao.
 
 :::answer
-**Jawab:** Model: Are you working right now? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Are you working right now? Am working right now ka sawal poochh ke ruko; jawab unka.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere, wahi care.
+2. Am working right now ka sawal normal raftaar pe; sach mein ruko.
 3. Yeh shabd clear rakho: Are you working right now?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "Are you free right now?" poora poochho.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Am working right now ka sawal poochh ke ruko; jawab unka.
 :::
 
-5. Galat line ko repair karo.
+5. Galat am working right now line repair karo.
 
 :::answer
 **Jawab:** Model: I am working right now. Ing akela kaafi nahi. Am, is, ya are ke bina line tuti rehti hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Repair line dheere, am working saaf.
+2. Normal pace; suno am working right now theek hua.
 3. Yeh shabd clear rakho: I am working right now
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "I am working right now" dubara.
 
 **Edges:** Ing akela kaafi nahi. Am, is, ya are ke bina line tuti rehti hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Am working right now pe do line: fact, phir detail.
 
 :::answer
 **Jawab:** Model: I am working right now. I am looking at the logs. I am working in Pune every day temporary lagta hai. Permanent job ke liye I work in Pune bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dono line dheere, beech pause.
+2. Dono am working right now line normal raftaar, jaldi nahi.
 3. Yeh shabd clear rakho: I am working right now. I am looking at the logs.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Doosri line atke? Let me think, am working right now detail land karo.
 
 **Edges:** I am working in Pune every day temporary lagta hai. Permanent job ke liye I work in Pune bolo.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I am working right now" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. I am working in Pune every day temporary lagta hai. Permanent job ke liye I work in Pune bolo.
+Aaj "I am working right now" sach mein use karo: ping jo tab aaya jab aap abhi kaam kar rahe ho. Ek detail jodo; record karo, am working check karo. I am working in Pune every day temporary lagta hai. Permanent job ke liye I work in Pune bolo.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main am working right now pe freeze hota hoon. Kaun si line taiyaar rakhun?
 ---
 Pehli line yeh rakho: "I am working right now". Main abhi kaam kar raha hoon. Is minute ki line hai. Jo abhi ho raha hai, ya aaj ka temporary plan. I am working from home today. Har roz wali aadat ke liye simple present rakho.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Line beech atko to "Let me think." Wapas "I am working right now"; am working right now ki nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Am working right now ke hisse kis order mein aate hain?
 ---
 Am, is, ya are, phir verb-ing. I am working. She is working. They are working. Am ya are mat chhodo. I working adhuri line hai.
 
@@ -218,23 +220,23 @@ Right now, at the moment, today temporary ke liye. Permanent aadat ke liye every
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log meri galat am working right now line samajh jaate hain. Kyun badlun?
 ---
 Ing akela kaafi nahi. Am, is, ya are ke bina line tuti rehti hai. Sahi line: "I am working right now".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess mein sunne wale ki mehnat lagti hai: am girne se right now aadat jaisa lagta hai. Sahi line woh bachati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Am working right now office mein kaisa sunta hai?
 ---
 Abhi pull request dekh raha hoon. Line: "I am reviewing the pull request right now".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Standup ya message: ek line — ping jo tab aaya jab aap abhi kaam kar rahe ho. Blocker sirf asli ho to.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Am working right now ghar-bahar kaise bolun, office shabd bina?
 ---
 Abhi cab mein hoon. Abhi khaana bana raha hoon.
 
@@ -242,10 +244,10 @@ Main abhi kaam kar raha hoon, logs dekh raha hoon, woh meeting mein hai, char ba
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Am working right now ka shabd gayab ho to kya bolun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Shabd bhoolo to Let me think, phir am working right now ka plain shabd. Khamoshi nahi. Phir am working right now ka plain shabd; perfect noun baad mein.
 
-Abhi free ho ya nahi, yeh poochho. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Abhi free ho ya nahi, yeh poochho. "Are you free right now?" poochhna aapko woh second deta hai.
 :::
 

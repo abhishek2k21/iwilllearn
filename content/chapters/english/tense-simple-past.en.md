@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I booked the ticket yesterday". The ticket was booked yesterday. That day is finished. Use it for a finished action with a clear time: yesterday, last week, in 2022, or this morning once the morning is over. Do not add have when you name the day. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+Your friend asks when you bought the ticket, and it was booked only yesterday. Say it with the finished time: "I booked the ticket yesterday." Once yesterday arrives, the line is in the past.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I have booked the ticket yesterday" into "I booked the ticket yesterday". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Booked yesterday — the line is: "I booked the ticket yesterday". The ticket was booked yesterday. That day is finished. Use it for a finished action with a clear time: yesterday, last week, in 2022, or this morning once the morning is over. Do not add have when you name the day. Mouth first, rule after: telling someone the ticket was booked yesterday — no chart speaks there.
+
+Mouth first on booked yesterday, structure second, three situations third. Then repair "I have booked the ticket yesterday" into "I booked the ticket yesterday". One phone take, one listen for booked without have, redo the rushed part. No tenth take.
 
 ## 1. Say the pattern first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I booked the ticket yesterday". The ticket was booked yesterday. That day is finished.
 
-Use it for a finished action with a clear time: yesterday, last week, in 2022, or this morning once the morning is over. Do not add have when you name the day. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Use it for a finished action with a clear time: yesterday, last week, in 2022, or this morning once the morning is over. Do not add have when you name the day. One real use beats silent reads: telling someone the ticket was booked yesterday. Keep booked without have clean, no lecture.
 
 ### 1.2 Walk the timeline
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Find your flow point first. For booked yesterday, the wrong point sounds off.
 
-Before: Yesterday, last night, last week. Finished: I booked the ticket. The action is finished. Now: That day is over now. Did: The question uses Did, and the verb stays base. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I booked the ticket yesterday" again.
+Before: Yesterday, last night, last week. Finished: I booked the ticket. The action is finished. Now: That day is over now. Did: The question uses Did, and the verb stays base. The matching point gives the line; take it. Stall? "Let me think." Then "I booked the ticket yesterday", booked without have first.
 
 ## 2. How the line is built
 
@@ -41,23 +43,23 @@ Irregular: went, saw, sent, bought. Question: Did you book it? Negative: I did n
 
 ### 2.2 Five shapes
 
-Change the person, not the fact.
+Person changes; booked yesterday stays.
 
-Keep the fact and change the person. For yourself: I booked the ticket yesterday. For she: She booked the ticket yesterday. For they: They booked the tickets yesterday. As a question: Did you book the ticket? As a negative: I did not book the ticket. Say all five out loud. If the she-line loses its ending, say that line two more times. That ending is the one speakers drop when they are nervous.
+Keep booked yesterday; change the person. For yourself: I booked the ticket yesterday. For she: She booked the ticket yesterday. For they: They booked the tickets yesterday. As a question: Did you book the ticket? As a negative: I did not book the ticket. Say all five out loud. If the she-line drops booked without have, repeat it twice. Nervous speakers lose that piece.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep booked yesterday to four spoken lines. Looking down breaks it.
 
-Here is the turn: I booked the ticket yesterday. The train left at 6. I reached the station early. I did not miss it. Then ask: Did you book the return ticket? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I booked the ticket yesterday. The train left at 6. I reached the station early. I did not miss it. Then ask: Did you book the return ticket? Four lines, then the question. Telling someone the ticket was booked yesterday needs no more.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Booked yesterday: three listeners, line bends, fact does not.
 
-Office: "I shipped the fix yesterday." Street: "I took a cab home last night." Home: "I cooked dinner and slept by eleven." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I shipped the fix yesterday." Street: "I took a cab home last night." Home: "I cooked dinner and slept by eleven." Office line, for the team hearing the fix shipped yesterday. Street line: for last night's cab ride home. Home line: at home, dinner cooked and sleep by eleven. One situation today; stacking all booked yesterday versions teaches none.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I shipped the fix yesterday." Street: "I took a cab home last night." H
 
 Do not keep "I have booked the ticket yesterday". Keep "I booked the ticket yesterday".
 
-Yesterday is a finished day. Have does not sit with that day.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Yesterday is a finished day. Have does not sit with that day.  Blame translating first: have booked with yesterday drags a closed day into the present. Swap in "I booked the ticket yesterday".
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong once, right twice; listen only for booked without have.
 
-If you stall on the repair, say "Let me think." and then "I booked the ticket yesterday". After did, do not make the verb past again. Did you book, not Did you booked.
+Repair stalls? "Let me think." Land on "I booked the ticket yesterday", booked without have clean. After did, do not make the verb past again. Did you book, not Did you booked.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Slip aloud once, fix twice. Tomorrow's pull: have booked with yesterday drags a closed day into the present. Booked without have needs pass two.
 
 ### 5.1 The slip and the fix
 
@@ -88,129 +90,129 @@ voice: en-US
 line: I booked the ticket yesterday | Yesterday is a finished day. Have does not sit with that day.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Speaker first, your voice in the gap, ears on booked without have. Next line stays unread.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak along, slightly behind, line by line. Five clean booked yesterday lines at 0.75× beat ten rushed ones at 1×.
 
 :::speak
 voice: en-US
 line: I booked the ticket yesterday. | The ticket was booked yesterday. That day is finished.
-line: I shipped the fix yesterday. | Use this with a teammate or a manager.
-line: I took a cab home last night. | Use this outside, with a driver, a shop, or a stranger.
-line: I cooked dinner and slept by eleven. | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Did you book the return ticket? | Ask this back so the other person has a turn.
-line: The train left at 6. | The second line of the short turn. Add it only if they are still listening.
+line: I shipped the fix yesterday. | At work, for the team hearing the fix shipped yesterday.
+line: I took a cab home last night. | Outside version: for last night's cab ride home.
+line: I cooked dinner and slept by eleven. | Home version: at home, dinner cooked and sleep by eleven.
+line: Let me think. | A breath before booked yesterday lands; finish the line.
+line: Did you book the return ticket? | Hand over the turn; their answer buys time on booked yesterday.
+line: The train left at 6. | Turn detail; add only while they follow booked yesterday.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Three checks: booked with yesterday, no have, comma pause, clean ending. Note what slipped, close the drill.
 
 ## Summary
 
 - **1. Say the pattern first.** Say this first: "I booked the ticket yesterday". The ticket was booked yesterday. That day is finished.
 - **2. How the line is built.** Regular verbs take ed: booked, tested, shipped.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The four-line booked yesterday turn, from memory.
 - **4. The mistake and the repair.** Do not keep "I have booked the ticket yesterday". Keep "I booked the ticket yesterday".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep yesterday in this pass; the closed day is the point.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say the main line — booked yesterday — as yourself.
 
 :::answer
-**Answer:** Model: I booked the ticket yesterday. Do not change your city or your job in this first pass.
+**Answer:** Model: I booked the ticket yesterday. Keep yesterday in this pass; the closed day is the point.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly, ears on booked without have.
+2. Talking speed, booked yesterday as real talk.
 3. Keep this wording: I booked the ticket yesterday
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish with booked without have intact.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep yesterday in this pass; the closed day is the point.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Same booked yesterday fact, about someone else.
 
 :::answer
-**Answer:** Model: She booked the ticket yesterday. If an ending drops, say the line twice.
+**Answer:** Model: She booked the ticket yesterday. If booked without have slips, say it twice more.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass, booked without have through the change.
+2. Normal pace on booked yesterday, no pause before the change.
 3. Keep this wording: She booked the ticket yesterday
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, same booked yesterday line again.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If booked without have slips, say it twice more.
 :::
 
-3. Say the negative, so the no is clear.
+3. Negative next; the no in booked yesterday, unmistakable.
 
 :::answer
-**Answer:** Model: I did not book the ticket. A head shake is not a sentence.
+**Answer:** Model: I did not book the ticket. Say the no in words; booked yesterday needs them.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly; make booked yesterday unmissable.
+2. Talking speed, as you would for the team hearing the fix shipped yesterday.
 3. Keep this wording: I did not book the ticket
-4. If you stall, say Let me think, then finish the line.
+4. Word missing? Let me think, finish booked yesterday plainly.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no in words; booked yesterday needs them.
 :::
 
-4. Turn it into a question.
+4. Turn booked yesterday into a question.
 
 :::answer
-**Answer:** Model: Did you book the ticket? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Did you book the ticket? Stop after asking on booked yesterday; let them answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask booked yesterday slowly, same care.
+2. Ask booked yesterday at talking speed; actually wait.
 3. Keep this wording: Did you book the ticket?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, ask "Did you book the return ticket?" whole.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Stop after asking on booked yesterday; let them answer.
 :::
 
-5. Repair the wrong line.
+5. Repair the wrong booked yesterday line.
 
 :::answer
 **Answer:** Model: I booked the ticket yesterday. Yesterday is a finished day. Have does not sit with that day.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow repaired line, booked without have clean.
+2. Normal pace; hear booked yesterday fixed.
 3. Keep this wording: I booked the ticket yesterday
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, "I booked the ticket yesterday" again.
 
 **Edges:** Yesterday is a finished day. Have does not sit with that day.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Two lines on booked yesterday: fact, then detail.
 
 :::answer
 **Answer:** Model: I booked the ticket yesterday. The train left at 6. After did, do not make the verb past again. Did you book, not Did you booked.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Both booked yesterday lines slowly, pause between.
+2. Both booked yesterday lines, talking speed, no rush.
 3. Keep this wording: I booked the ticket yesterday. The train left at 6.
-4. If you stall, say Let me think, then finish the line.
+4. Line two stalls? Let me think, land booked yesterday detail.
 
 **Edges:** After did, do not make the verb past again. Did you book, not Did you booked.
 :::
 
 ## Assignment
 
-Today, say "I booked the ticket yesterday" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. After did, do not make the verb past again. Did you book, not Did you booked.
+Today use "I booked the ticket yesterday" for real: telling someone the ticket was booked yesterday. Add one detail; record, check booked without have. After did, do not make the verb past again. Did you book, not Did you booked.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze on booked yesterday. Which line stays ready?
 ---
 Keep this line ready: "I booked the ticket yesterday". The ticket was booked yesterday. That day is finished. Use it for a finished action with a clear time: yesterday, last week, in 2022, or this morning once the morning is over. Do not add have when you name the day.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall mid-line? "Let me think." Back to "I booked the ticket yesterday"; no new booked yesterday story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order do booked yesterday pieces come in?
 ---
 Regular verbs take ed: booked, tested, shipped. Irregular: went, saw, sent, bought. Question: Did you book it? Negative: I did not book it. After did, the verb stays in the base form. Do not say did booked.
 
@@ -218,34 +220,34 @@ This morning can take the present perfect if it is still morning. Once the morni
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People understand my wrong booked yesterday line. Why change?
 ---
 Yesterday is a finished day. Have does not sit with that day. The line to keep is: "I booked the ticket yesterday".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing costs listeners effort: have booked with yesterday drags a closed day into the present. Right line spares them.
 :::
 
 :::qa
-What is one version of this line at work?
+What does booked yesterday sound like at work?
 ---
-Use this with a teammate or a manager. The line is: "I shipped the fix yesterday".
+Built for the team hearing the fix shipped yesterday. The line is: "I shipped the fix yesterday".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Standup or message: one line, for the team hearing the fix shipped yesterday. Blocker only if real.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Booked yesterday outside work, no office words — how?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I took a cab home last night". Use this at home, with family or the people you live with. Say: "I cooked dinner and slept by eleven".
+For outside: for last night's cab ride home. Say: "I took a cab home last night". For home: at home, dinner cooked and sleep by eleven. Say: "I cooked dinner and slept by eleven".
 
-You can also use the short turn: I booked the ticket yesterday The train left at 6 I reached the station early I did not miss it
+Short turn, booked yesterday without office words: I booked the ticket yesterday The train left at 6 I reached the station early I did not miss it
 :::
 
 :::qa
-What do I say if I forget a word?
+Word in booked yesterday goes missing — what then?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Plain word for booked yesterday; perfect noun later.
 
-You can also ask: "Did you book the return ticket?" Giving the other person a turn buys you a second.
+Or hand it over: "Did you book the return ticket?" Asking "Did you book the return ticket?" buys you that second.
 :::
 

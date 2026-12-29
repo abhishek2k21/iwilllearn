@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+The offer has come, the amount is below your hope, and HR is waiting for an answer. Do not say yes or no at once; take a day: "Thank you for the offer. I would like a day to read it." Then talk about the band.
+
 The first line in this chapter is: "Thank you for the offer. I would like a day to read it". Thank them. Take a day to read the offer. Do not say yes in the first minute. Talk about the band. Do not invent a competing offer. Separate fixed pay, bonus, and joining bonus. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will take whatever you give, please" into "Thank you. I would like a day to read it. The fixed pay I was hoping for is higher". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

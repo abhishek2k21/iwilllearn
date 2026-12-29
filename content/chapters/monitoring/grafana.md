@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Grafana doosre kamre ke meters se jude sheeshe ke display board jaisa hota hai: woh wahi banata hai jo meters batate hain, par woh khud meter nahi hai. Sahi frame wala khaali board koi reading invent nahi karta.
+
 Grafana aise dashboards dikhata hai jo Prometheus jaise data sources se metrics query karte hain, aur har chart ya table ko ek panel kaha jata hai. Hamare sample JSON ka title `Checkout starter` hai aur `panels` array jaan-boojhkar khali rakha gaya hai taaki koi fake series number na banana pade. Full schema details ke liye aap [Grafana](https://grafana.com/docs/grafana/latest/) docs dekh sakte hain; metric labels mein secrets ya account IDs mat daalna, aur dhyaan rahe ki yeh page Prometheus start nahi karti.
 
 `time` block (`from: now-1h` se `to: now`) sirf ek UI query range hai, koi result nahi—yeh nahi batata ki pichle ghante mein kitni requests aayi. LinkedIn ka reference sirf company box ke liye hai, unka internal dashboard nahi, aur is khali file mein koi datasource `uid` bhi nahi hai. Kisi bhi number ko dekhne se pehle hamesha uska metric type (counter, gauge, ya histogram) check karo.

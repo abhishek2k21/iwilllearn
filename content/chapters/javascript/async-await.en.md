@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-An async function always returns a promise. await, inside that function, reads the promise's value. await Promise.resolve("confirmed") gives the string confirmed, not a promise object. It pauses only that function on that line. The rest of the file can still do sync work during that wait, until another await. The sample calls main() and confirmed prints. The promise chapter read this value in a then callback. await keeps it in a variable.
+At a busy counter you wait for your token while other counters keep serving people. await waits the same way: only that function pauses, the rest of the file keeps working.
 
-Two awaits, one after the other, run in source order. First ticket, then seat. Both are Promise.resolve, and the second still does not start until the first await finishes. try and catch take a rejection inside the function, instead of .catch. The sample is the success path. The error path is in the assignment. The files run in Node. await at the top level works only when the file is a module. We keep await inside an async function main.
+An async function always returns a promise. await, inside that function, reads the promise's value. await Promise.resolve("confirmed") gives the string confirmed, not a promise object. It pauses only that function on that line. The rest of the file can still do sync work during that wait, until another await. The promise chapter read this value in a then callback. await keeps it in a variable.
+
+Two awaits, one after the other, run in source order. First ticket, then seat. Both are Promise.resolve, and the second still does not start until the first await finishes. try and catch take a rejection inside the function, instead of .catch. await at the top level works only when the file is a module.
 
 ## 1. An async function
 

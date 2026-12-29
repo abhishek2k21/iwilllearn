@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+SSH key login us taale jaisa hota hai jo aapki chaabi ki banawat pehchaan leta hai bina chaabi aapke haath se liye. Public hissa server ke darwaaze pe reh sakta hai; private hissa aapki jeb se kabhi bahar nahi jaata.
+
 Password login mein har baar aapka password server tak jaata hai, jabki key login mein server ko private key kabhi nahi milti. Agar yeh farq clear na ho, to log private key ko chat mein paste kar dete hain ya `644` mode par chhod dete hain jisse SSH bina login kiye key ko reject kar deta hai. Interviews mein public vs private key, `700` vs `600`, aur jump host ke baare mein poocha jaata hai. Asli kaam mein aap bastion ke zariye private servers tak pahunchte hain aur private key aapke laptop par hi rehti hai—yeh chapter usi session ko samjhata hai.
 
 ## Definition

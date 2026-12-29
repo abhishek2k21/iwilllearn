@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Promise ek object hai jo baad ki success value ya failure reason ko represent karta hai. Woh pending se shuru hota hai, phir fulfilled ya rejected. Promise.resolve("paid") pehle se fulfilled promise deta hai. then us value pe callback lagata hai. Woh callback current synchronous lines ke khatam hone ke baad chalta hai, beech mein nahi. Isliye sample pehle placed print karti hai, phir paid. Yeh delay timer nahi hai.
+Parcel counter abhi aapko raseed deta hai; parcel khud baad mein aata hai, ya nakami ki khabar aati hai. Promise wahi raseed hai: pehle pending, phir value ke saath fulfilled ya wajah ke saath rejected.
 
-Promise.reject(new Error("declined")) rejected promise hai. catch us reason ko pakadta hai. Bina catch ke rejection unhandled reh sakti hai. Sample message declined print karti hai. then aur catch dono naya promise return karte hain. Agle chapter mein await isi promise ki value seedha padhega. Abhi callback style. Dono files Node mein deterministic hain.
+Promise ek object hai jo baad ki success value ya failure reason ko represent karta hai. Woh pending se shuru hota hai, phir fulfilled ya rejected. Promise.resolve("paid") pehle se fulfilled promise deta hai. then us value pe callback lagata hai. Woh callback current synchronous lines ke khatam hone ke baad chalta hai, beech mein nahi. Yeh delay timer nahi hai.
+
+Promise.reject(new Error("declined")) rejected promise hai. catch us reason ko pakadta hai. Bina catch ke rejection unhandled reh sakti hai. then aur catch dono naya promise return karte hain.
 
 ## 1. State
 

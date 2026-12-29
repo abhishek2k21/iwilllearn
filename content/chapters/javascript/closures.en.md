@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A closure is a function tied to the variables from the place where it was created. It can read and change those variables later, even after the outer function has returned. count lives inside makeCounter. That function returns next. On a next() call, count increases. The memory is not a number written inside the function body. It is the let the outer function created.
+A traveller who leaves home with a backpack can still use, and change, what is inside it on the road. A closure carries its variables the same way, after the outer function has returned.
 
-Each call of makeCounter creates a new count. Two counters do not see each other. In a loop, var shares one i, so later every function sees 3. let gives each iteration its own i, so you get 0, 1, and 2. The sample files give these two prints: 11 then 12, and 0,1,2 then 3,3,3. Node runs them at once.
+A closure is a function tied to the variables from the place where it was created. It can read and change those variables later, even after the outer function has returned. count lives inside makeCounter. On a next() call, count increases. That memory is the let the outer function created.
+
+Each call of makeCounter creates a new count. Two counters do not see each other. In a loop, var shares one i, so later every function sees 3. let gives each iteration its own i, so you get 0, 1, and 2.
 
 ## 1. The memory
 

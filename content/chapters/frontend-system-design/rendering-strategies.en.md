@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-SSR is the idea to name first. Server-side rendering, or SSR, means the server builds HTML before the browser draws it. A Netflix public title can print html:server, while a client-only shell prints html:empty. Hydration means the browser attaches handlers and state to that HTML. Without HTML, hydration is rejected. CSR means the browser builds the HTML itself, so the first paint can be empty. Static HTML is built once for many people. When you speak, keep SSR separate from CSR.
+A ready thali beats raw ingredients you must cook yourself. SSR serves ready HTML, CSR sends ingredients for the browser to cook, and static pages are printed once for everyone.
 
-Retire this slip before it becomes a habit. A personal account page is cached as one SSR file and the next person sees the first name. The HTML contained one user and the cache was shared. SSR the public title. Keep the account page per user and out of the shared cache. Netflix can send a public title from the server and still refuse to share an account page. I use SSR for public first paint. I do not share personal HTML.
+Server-side rendering, or SSR, means the server builds HTML before the browser draws it. A Netflix public title can print html:server, while a client-only shell prints html:empty. Hydration means the browser attaches handlers and state to that HTML. Without HTML, hydration is rejected. CSR means the browser builds the HTML itself, so the first paint can be empty. Static HTML is built once for many people.
+
+A personal account page is cached as one SSR file and the next person sees the first name. The HTML contained one user and the cache was shared. SSR the public title. Keep the account page per user and out of the shared cache. Netflix can send a public title from the server and still refuse to share an account page. I use SSR for public first paint. I do not share personal HTML.
 
 ## 1. The first paint
 

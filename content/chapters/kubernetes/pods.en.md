@@ -18,6 +18,8 @@ You cannot start an application process on a Kubernetes cluster without a pod. A
 
 ## Definition
 
+Start with an analogy: there is one thali, and the bowls on it are served together and go to one table. A pod is that thali: the containers are the bowls, they share one IP, and the scheduler lifts the whole thali onto a node.
+
 A pod (the English term is **Pod**) is the smallest deployable unit that Kubernetes runs. One pod wraps one or more containers that share a single network namespace—meaning they share one IP address—and can also share the same storage volumes. A pod is not just another name for a Docker container: the container is the running process, while the pod is the scheduling unit around it. Even though most pods hold only a single container, Kubernetes still manages the pod as the boundary.
 
 As a small example, a manifest with `kind: Pod`, `name: demo-web`, and `image: nginx:1.27` defines one web container. Setting `containerPort: 80` is only informational and does not publish traffic by itself.

@@ -18,6 +18,8 @@ If you kill every old pod the moment an image tag changes, your application can 
 
 ## Definition
 
+Start with an analogy: a bridge is repaired one section at a time so traffic keeps moving — an old section is removed only when the new one is ready. A rolling update is the same: an old pod goes only when the new pod is `Ready`.
+
 A **rolling update** (strategy `RollingUpdate`) gradually replaces pods from an old template with pods from a new template. `maxSurge` controls how many extra pods can exist above your desired `replicas` count, while `maxUnavailable` controls how many pods can be unavailable at once. The controller only moves forward after each new pod becomes `Ready`—if a new pod fails readiness, the rollout pauses and the old pods keep serving traffic.
 
 As a small example, with `replicas: 3`, `maxUnavailable: 1`, and `maxSurge: 1`, the total pod count can rise to `4` during the update, and available pods can dip to `2`.

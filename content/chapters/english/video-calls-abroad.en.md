@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "You are on mute. I will wait". They are on mute. You will wait. Do not embarrass them. A team in another country. Speak slowly, name the time zone, repeat the last line. Do not pile on slang. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+You are on a call with a team in another country, one teammate is speaking on mute, and everyone is silent. Say the gentle line: "You are on mute. I will wait." The talk moves on without embarrassment.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Hello hello am I audible? Hello?" into "Can you hear me? If not, I will rejoin". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+You are on mute, kindly said — the line is: "You are on mute. I will wait". They are on mute. You will wait. Do not embarrass them. A team in another country. Speak slowly, name the time zone, repeat the last line. Do not pile on slang.
+
+Order: the you are on mute, kindly said line, its pieces, then office, street, home. Then repair "Hello hello am I audible? Hello?" into "Can you hear me? If not, I will rejoin".
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "You are on mute. I will wait". They are on mute. You will wait. Do not embarrass them.
 
-A team in another country. Speak slowly, name the time zone, repeat the last line. Do not pile on slang. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+A team in another country. Speak slowly, name the time zone, repeat the last line. Do not pile on slang. Do not explain you are on mute, kindly said today. Use the line — a call abroad where a teammate is talking on mute — and stop.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Walk the flow first, or you are on mute, kindly said sounds wrong with right words.
 
-Hear: Can you hear me? Mute: You are on mute. I will wait. Repeat: Let me repeat that. Zone: 10 a.m. India time. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "You are on mute. I will wait" again.
+Hear: Can you hear me? Mute: You are on mute. I will wait. Repeat: Let me repeat that. Zone: 10 a.m. India time. Say that point's line, not the nearest one. Stall? "Let me think." Then "You are on mute. I will wait", mute and I will wait first.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ You are on mute. Let me repeat that. The decision is Monday, 10 a.m. India time.
 
 Their Friday evening can be your Saturday morning.
 
-Their Friday evening can be your Saturday morning. Say the time zone. Do not assume. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "You are on mute. I will wait".
+Their Friday evening can be your Saturday morning. Say the time zone. Do not assume. Slowly, then talking speed, mute and I will wait clean. Stall? "Let me think." Back to "You are on mute. I will wait".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four lines of you are on mute, kindly said, from memory, not read.
 
-Here is the turn: Can you hear me? You are on mute. Let me repeat the decision. Monday, 10 a.m. India time. Then ask: Could you say that last part again, slowly? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: Can you hear me? You are on mute. Let me repeat the decision. Monday, 10 a.m. India time. Then ask: Could you say that last part again, slowly? Whole turn for a call abroad where a teammate is talking on mute. Do not pad it.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Keep you are on mute, kindly said; change the line for these ears.
 
-Office: "I will speak slowly. Please stop me if a word is unclear." Street: "I am in a cab. I will switch off video and stay on audio." Home: "The connection dropped. I am back. Where were we?" Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I will speak slowly. Please stop me if a word is unclear." Street: "I am in a cab. I will switch off video and stay on audio." Home: "The connection dropped. I am back. Where were we?" Office line, for the overseas team that needs slow, clear words. Street line: in a cab, switching to audio only. Home line: at home after the connection drops and you rejoin. Pick one today, closest to a call abroad where a teammate is talking on mute; others tomorrow.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I will speak slowly. Please stop me if a word is unclear." Street: "I a
 
 Do not keep "Hello hello am I audible? Hello?" Keep "Can you hear me? If not, I will rejoin".
 
-Hello hello three times gives them noise. One question, then a plan.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Hello hello three times gives them noise. One question, then a plan.  That is where hello hello am I audible burns the first minute and embarrasses everyone. Repair: "Can you hear me? If not, I will rejoin", ready in your mouth.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Hear the slip, bury it under two passes, mute and I will wait intact.
 
-If you stall on the repair, say "Let me think." and then "You are on mute. I will wait". Do not joke about a name that is hard to spell. Say Could you spell that?
+Repair stalls? "Let me think." Land on "You are on mute. I will wait", mute and I will wait clean. Do not joke about a name that is hard to spell. Say Could you spell that?
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Out loud: wrong once, right twice. Mute and I will wait holding means old line loses.
 
 ### 5.1 The slip and the fix
 
@@ -94,7 +96,7 @@ line: Could you repeat the last word? | Ask for the word.
 line: Let us pick a time that is daytime for both. | Name the time.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Play, wait, repeat in the gap, mute and I will wait clean. One line, then your voice; no reading ahead.
 
 ## 6. A real dialogue
 
@@ -208,7 +210,7 @@ Before you speak, name the listener in your head: friend, colleague, or stranger
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Trail the voice by a word or two on you are on mute, kindly said. Five to ten lines, 0.75× while shaky, 1× when mute and I will wait holds.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: Could you say that last part again, slowly? | Ask.
 line: The connection dropped. I am back. | Rejoin.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Listen for mute and I will wait, slow and kind first, then pace and pauses. One note; a tenth take helps nobody.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "You are on mute. I will wait". They are on mute. You will wait. Do not embarrass them.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The four-line you are on mute, kindly said turn, from memory.
 - **4. The mistake and the repair.** Do not keep "Hello hello am I audible? Hello?" Keep "Can you hear me? If not, I will rejoin".
-- **4. Edge.** Do not change your city or your job in this first pass.
-- **5. Edge.** If an ending drops, say the line twice.
+- **4. Edge.** Keep I will wait in this pass; the patience is the point.
+- **5. Edge.** If mute and I will wait slips, say it twice more.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say the main line — you are on mute, kindly said — as yourself.
 
 :::answer
-**Answer:** Model: You are on mute. I will wait. Do not change your city or your job in this first pass.
+**Answer:** Model: You are on mute. I will wait. Keep I will wait in this pass; the patience is the point.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly, ears on mute and I will wait.
+2. Talking speed, you are on mute, kindly said as real talk.
 3. Keep this wording: You are on mute. I will wait
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish with mute and I will wait intact.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep I will wait in this pass; the patience is the point.
 :::
 
-2. Say the office version of the line.
+2. Office version of you are on mute, kindly said, out loud.
 
 :::answer
-**Answer:** Model: I will speak slowly. Please stop me if a word is unclear. If an ending drops, say the line twice.
+**Answer:** Model: I will speak slowly. Please stop me if a word is unclear. If mute and I will wait slips, say it twice more.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass, mute and I will wait through the change.
+2. Normal pace on you are on mute, kindly said, no pause before the change.
 3. Keep this wording: I will speak slowly. Please stop me if a word is unclear
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, same you are on mute, kindly said line again.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If mute and I will wait slips, say it twice more.
 :::
 
-3. Say the right line, clearly.
+3. Right line on you are on mute, kindly said, clearly.
 
 :::answer
-**Answer:** Model: Can you hear me? If not, I will rejoin. Say it once, clearly, and stop.
+**Answer:** Model: Can you hear me? If not, I will rejoin. Once, clearly, stop; you are on mute, kindly said needs no detail.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly; make you are on mute, kindly said unmissable.
+2. Talking speed, as you would for the overseas team that needs slow, clear words.
 3. Keep this wording: Can you hear me? If not, I will rejoin
-4. If you stall, say Let me think, then finish the line.
+4. Word missing? Let me think, finish you are on mute, kindly said plainly.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** Once, clearly, stop; you are on mute, kindly said needs no detail.
 :::
 
-4. Turn it into a question.
+4. Turn you are on mute, kindly said into a question.
 
 :::answer
-**Answer:** Model: Could you say that last part again, slowly? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Could you say that last part again, slowly? Stop after asking on you are on mute, kindly said; let them answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask you are on mute, kindly said slowly, same care.
+2. Ask you are on mute, kindly said at talking speed; actually wait.
 3. Keep this wording: Could you say that last part again, slowly?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, ask "Could you say that last part again, slowly?" whole.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Stop after asking on you are on mute, kindly said; let them answer.
 :::
 
-5. Repair the wrong line.
+5. Repair the wrong you are on mute, kindly said line.
 
 :::answer
 **Answer:** Model: Can you hear me? If not, I will rejoin. Hello hello three times gives them noise. One question, then a plan.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow repaired line, mute and I will wait clean.
+2. Normal pace; hear you are on mute, kindly said fixed.
 3. Keep this wording: Can you hear me? If not, I will rejoin
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, "Can you hear me? If not, I will rejoin" again.
 
 **Edges:** Hello hello three times gives them noise. One question, then a plan.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Two lines on you are on mute, kindly said: fact, then detail.
 
 :::answer
 **Answer:** Model: You are on mute. I will wait. You are on mute. Do not joke about a name that is hard to spell. Say Could you spell that?
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Both you are on mute, kindly said lines slowly, pause between.
+2. Both you are on mute, kindly said lines, talking speed, no rush.
 3. Keep this wording: You are on mute. I will wait. You are on mute.
-4. If you stall, say Let me think, then finish the line.
+4. Line two stalls? Let me think, land you are on mute, kindly said detail.
 
 **Edges:** Do not joke about a name that is hard to spell. Say Could you spell that?
 :::
 
 ## Assignment
 
-Today, say "You are on mute. I will wait" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not joke about a name that is hard to spell. Say Could you spell that?
+Use "You are on mute. I will wait" today, not in your head: a call abroad where a teammate is talking on mute. Detail, recording, repair mute and I will wait only. Do not joke about a name that is hard to spell. Say Could you spell that?
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze on you are on mute, kindly said. Which line stays ready?
 ---
 Keep this line ready: "You are on mute. I will wait". They are on mute. You will wait. Do not embarrass them. A team in another country. Speak slowly, name the time zone, repeat the last line. Do not pile on slang.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall mid-line? "Let me think." Back to "You are on mute. I will wait"; no new you are on mute, kindly said story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order do you are on mute, kindly said pieces come in?
 ---
 Can you hear me? You are on mute. Let me repeat that. The decision is Monday, 10 a.m. India time.
 
@@ -335,34 +337,34 @@ Their Friday evening can be your Saturday morning. Say the time zone. Do not ass
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People understand my wrong you are on mute, kindly said line. Why change?
 ---
 Hello hello three times gives them noise. One question, then a plan. The line to keep is: "Can you hear me? If not, I will rejoin".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing costs listeners effort: hello hello am I audible burns the first minute and embarrasses everyone. Right line spares them.
 :::
 
 :::qa
-What is one version of this line at work?
+What does you are on mute, kindly said sound like at work?
 ---
-Use this with a teammate or a manager. The line is: "I will speak slowly. Please stop me if a word is unclear".
+At work, for the overseas team that needs slow, clear words. The line is: "I will speak slowly. Please stop me if a word is unclear".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Standup or message: one line, for the overseas team that needs slow, clear words. Blocker only if real.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+You are on mute, kindly said outside work, no office words — how?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I am in a cab. I will switch off video and stay on audio". Use this at home, with family or the people you live with. Say: "The connection dropped. I am back. Where were we?"
+Outside version: in a cab, switching to audio only. Say: "I am in a cab. I will switch off video and stay on audio". Home version: at home after the connection drops and you rejoin. Say: "The connection dropped. I am back. Where were we?"
 
-You can also use the short turn: Can you hear me? You are on mute Let me repeat the decision Monday, 10 a.m. India time
+Short turn, you are on mute, kindly said without office words: Can you hear me? You are on mute Let me repeat the decision Monday, 10 a.m. India time
 :::
 
 :::qa
-What do I say if I forget a word?
+Word in you are on mute, kindly said goes missing — what then?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Plain word for you are on mute, kindly said; perfect noun later.
 
-You can also ask: "Could you say that last part again, slowly?" Giving the other person a turn buys you a second.
+Or hand it over: "Could you say that last part again, slowly?" Asking "Could you say that last part again, slowly?" buys you that second.
 :::
 

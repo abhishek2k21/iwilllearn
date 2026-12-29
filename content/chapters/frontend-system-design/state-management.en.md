@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-State ownership is the idea to name first. State ownership means deciding which place holds a value so every reader sees the same thing. An Uber screen prints local for an open panel, lifted for pickup, and context for theme. The fare is server state. A draft address is client state. A secret is rejected, not stored as state. A city can live in the URL so a refresh keeps it. Do not put a panel flag or a token in the query. When you speak, keep one owner separate from a second copy.
+One calendar on the fridge keeps a family agreed; five private diaries soon show five different dates. State ownership picks that one fridge calendar, so every screen reads the same value.
 
-Retire this slip before it becomes a habit. The map and the list each keep a pickup, so they show two different corners. There were two owners. Lift pickup to the shared parent, or read it from the server. Uber should show one pickup on the map and in the list. One value has one owner. The other screen reads it.
+State ownership means deciding which place holds a value so every reader sees the same thing. An Uber screen prints local for an open panel, lifted for pickup, and context for theme. The fare is server state. A draft address is client state. A secret is rejected, not stored as state. A city can live in the URL so a refresh keeps it. Do not put a panel flag or a token in the query.
+
+The map and the list each keep a pickup, so they show two different corners. There were two owners. Lift pickup to the shared parent, or read it from the server. Uber should show one pickup on the map and in the list. One value has one owner. The other screen reads it.
 
 ## 1. Who holds it
 

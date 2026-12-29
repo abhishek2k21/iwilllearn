@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Kal interview hai aur aaj aaine ke saamne jawab bolne ki practice kar rahe ho, par har jawab beech mein atak jaata hai. Chaar sawalon ke tayyar jawab muh par rakho, pehla hai apne baare mein: Kabir, Pune, tester, checkout regression meri zimmedari.
+
 Is chapter ki pehli line yeh hai: "Tell me about yourself. I am Kabir, a tester in Pune. I own checkout regression". Apne baare mein: Kabir, Pune, tester, checkout regression meri. Chaar sawaal ke model answers yahan hain. Unhe copy mat karo agar fact aapka nahi. Shape rakho, fact badlo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I am a passionate rockstar ninja" ki jagah "I am a tester. I own checkout regression. Last quarter the nightly run went from forty minutes to eighteen". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

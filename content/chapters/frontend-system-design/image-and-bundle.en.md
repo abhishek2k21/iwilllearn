@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The right file is the idea to name first. The right file is an image near the screen width, loaded early only if it is the hero, with space reserved so the page does not jump. A Flipkart product prints img-400, img-800, and img-1600 for three lesson widths. The hero is eager. An image below the fold is lazy. Another route's code is split, not downloaded on the product page. These widths are a lesson so the check can print a label. They are not a published CDN size. When you speak, keep the hero separate from a below-fold image.
+Printing a wall poster for a wallet photo wastes paper nobody can see. Sending a phone a desktop-size image, or code for another page, wastes the same download.
 
-Retire this slip before it becomes a habit. Every product photo is the 1600 file, including on a small phone. The phone downloaded pixels it would never show. Pick img-400 for a narrow width and keep the large file for a wide screen. Flipkart should not send the widest file to every phone. I send a size near the screen. I do not send the original to everyone.
+The right file is an image near the screen width, loaded early only if it is the hero, with space reserved so the page does not jump. A Flipkart product prints img-400, img-800, and img-1600 for three lesson widths. The hero is eager. An image below the fold is lazy. Another route's code is split, not downloaded on the product page. These widths are a lesson so the check can print a label. They are not a published CDN size.
+
+Every product photo is the 1600 file, including on a small phone. The phone downloaded pixels it would never show. Pick img-400 for a narrow width and keep the large file for a wide screen. Flipkart should not send the widest file to every phone. I send a size near the screen. I do not send the original to everyone.
 
 ## 1. Size
 

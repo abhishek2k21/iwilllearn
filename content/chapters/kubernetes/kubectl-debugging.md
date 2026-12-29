@@ -18,6 +18,8 @@ Agar pod `Pending` mein ho aur aap seedha `kubectl exec` chala do, to command fa
 
 ## Definition
 
+Ek analogy se shuru karte hain: bijli jaaye to mistri pehle meter, phir fuse box, phir wire check karta hai — seedha appliance kholna uska pehla step nahi hota. `kubectl` debugging bhi aisi hi hai: pehle context aur status, phir events aur logs, `exec` sabse baad mein.
+
 **`kubectl` debugging** ek step-by-step tareeka hai jisse pata chalta hai ki pod traffic serve kyun nahi kar raha. Sabse pehle `current-context` aur namespace check karo, phir `get pods` ka status dekho, phir `describe` ke events padho, aur phir `logs` (ya CrashLoop hone par `logs --previous`) dekho. `exec` sirf tab chalao jab pod `Running` ho, `port-forward` ko ek local tunnel ki tarah use karo, aur API `Forbidden` bole to `auth can-i` chalao.
 
 Ek chhota example dekho: `kubectl describe pod demo-web` ke events mein pehli warning aksar asli wajah hoti hai.

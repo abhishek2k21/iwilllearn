@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Autocomplete woh idea hai jiska naam pehle lena chahiye. Autocomplete us cheez ki chhoti hits list dikhata hai jo user ne type ki, aur purani query ki response ko ignore karta hai. Google Maps pehli id ke liye stale, latest query ke liye ok:Delhi, aur spaces ke liye empty-query print karta hai. Client state query, hits, active index, status, aur latest id hai. Enter commit karta hai. Escape band karta hai. Empty query kuch nahi bhejti. Empty hits ka matlab search ko kuch nahi mila. Null hits error hain, khaali list nahi. Bolte waqt latest query ko stale response se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Librarian 'Del...' sunte hi milti-julti kitabein nikalna shuru kar deta hai, naam poora hone se pehle. Autocomplete bhi yahi karta hai, lekin purani chhoti spelling ke liye aayi suggestions ko ignore karna padta hai.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. del ki response tab aati hai jab user Delhi type kar chuka ho aur list ko replace kar deti hai. Client ne stale id paint kar di. Latest id rakho. Har purana payload drop karo, error bhi. Google Maps ko Delhi ki hits dikhani chahiye, del ki late hits nahi. Main sirf latest query render karta hoon. Purani response stale hai.
+Autocomplete us cheez ki chhoti hits list dikhata hai jo user ne type ki, aur purani query ki response ko ignore karta hai. Google Maps pehli id ke liye stale, latest query ke liye ok:Delhi, aur spaces ke liye empty-query print karta hai. Client state query, hits, active index, status, aur latest id hai. Enter commit karta hai. Escape band karta hai. Empty query kuch nahi bhejti. Empty hits ka matlab search ko kuch nahi mila. Null hits error hain, khaali list nahi.
+
+del ki response tab aati hai jab user Delhi type kar chuka ho aur list ko replace kar deti hai. Client ne stale id paint kar di. Latest id rakho. Har purana payload drop karo, error bhi. Google Maps ko Delhi ki hits dikhani chahiye, del ki late hits nahi. Main sirf latest query render karta hoon. Purani response stale hai.
 
 ## 1. Requirements
 

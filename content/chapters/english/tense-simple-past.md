@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I booked the ticket yesterday". Kal ticket book ki. Din khatam ho chuka hai. Jo ho chuka aur time clear hai: yesterday, last week, in 2022, this morning agar subah khatam ho chuki. Have mat lagao jab din ka naam ho. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Dost pooch raha hai ticket kab liya, aur ticket kal hi book hua tha. Khatam waqt ke saath bolo: "I booked the ticket yesterday." Yesterday aate hi line purani ho jaati hai.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I have booked the ticket yesterday" ki jagah "I booked the ticket yesterday". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Kal book ho gayi ki pehli line yeh hai: "I booked the ticket yesterday". Kal ticket book ki. Din khatam ho chuka hai. Jo ho chuka aur time clear hai: yesterday, last week, in 2022, this morning agar subah khatam ho chuki. Have mat lagao jab din ka naam ho. Pehle muh se bolo, rule baad mein: batana ki ticket kal book ho gayi thi — wahan chart nahi bolega.
+
+Kal book ho gayi pe pehle muh, phir structure, phir teen jagah. Phir galat line ko sahi line mein badlo: "I have booked the ticket yesterday" ki jagah "I booked the ticket yesterday". Phone pe ek take, have bina booked ke liye ek sunna. Dusvaan nahi.
 
 ## 1. Pehle pattern bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I booked the ticket yesterday". Kal ticket book ki. Din khatam ho chuka hai.
 
-Jo ho chuka aur time clear hai: yesterday, last week, in 2022, this morning agar subah khatam ho chuki. Have mat lagao jab din ka naam ho. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Jo ho chuka aur time clear hai: yesterday, last week, in 2022, this morning agar subah khatam ho chuki. Have mat lagao jab din ka naam ho. Ek asli use chup reads se behtar: batana ki ticket kal book ho gayi thi. Have bina booked saaf, lecture nahi.
 
 ### 1.2 Timeline dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Pehle flow ka point dhundho. Kal book ho gayi mein galat point ajeeb lagta hai.
 
-Before: Yesterday, last night, last week. Finished: I booked the ticket. Kaam khatam hai. Now: Ab woh din khatam hai. Did: Sawal Did se, verb base. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Before: Yesterday, last night, last week. Finished: I booked the ticket. Kaam khatam hai. Now: Ab woh din khatam hai. Did: Sawal Did se, verb base. Matching point line deta hai, wahi lo. Atko to Let me think, phir "I booked the ticket yesterday". Khamoshi mein kal book ho gayi kho jaayega.
 
 ## 2. Line kaise banti hai
 
@@ -41,23 +43,23 @@ Irregular: went, saw, sent, bought. Sawal: Did you book it? Negative: I did not 
 
 ### 2.2 Paanch roop
 
-Insaan badlo, fact mat badlo.
+Insaan badlo, kal book ho gayi mat badlo.
 
-Fact wahi rakho, insaan badlo. Khud ke liye: I booked the ticket yesterday. She ke liye: She booked the ticket yesterday. They ke liye: They booked the tickets yesterday. Sawal: Did you book the ticket? Negative: I did not book the ticket. Paanchon line zor se bolo. Agar she wali line ka ant gir jaye to us line ko do baar aur bolo. Nervous hone pe yahi hissa girta hai.
+Kal book ho gayi wahi rakho, insaan badlo. Khud ke liye: I booked the ticket yesterday. She ke liye: She booked the ticket yesterday. They ke liye: They booked the tickets yesterday. Sawal: Did you book the ticket? Negative: I did not book the ticket. Paanchon line zor se bolo. She wali line mein have bina booked gire to do baar aur bolo. Nervous mein yahi girta hai.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Kal book ho gayi char boli line tak rakho. Neeche dekhna todta hai.
 
 Kal ticket book ki, train 6 baje chhuti, main station jaldi pahuncha, miss nahi ki. English mein wahi turn: I booked the ticket yesterday. The train left at 6. I reached the station early. I did not miss it. Phir sawal: Did you book the return ticket? Did you book se poochho.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Wahi kal book ho gayi, teen sunne wale; line jhukti hai, fact nahi.
 
-Office: "I shipped the fix yesterday." — Kal fix ship kiya. Street: "I took a cab home last night." — Kal raat cab li. Home: "I cooked dinner and slept by eleven." — Dinner banaya aur gyarah baje so gaya. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I shipped the fix yesterday." — Kal fix ship kiya. Street: "I took a cab home last night." — Kal raat cab li. Home: "I cooked dinner and slept by eleven." — Dinner banaya aur gyarah baje so gaya. Aaj ek jagah; kal book ho gayi ke teenon version ek saath koi nahi sikhata.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I shipped the fix yesterday." — Kal fix ship kiya. Street: "I took a 
 
 "I have booked the ticket yesterday" mat bolo. "I booked the ticket yesterday" bolo.
 
-Yesterday finished day hai. Have us din ke saath nahi baithta.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Yesterday finished day hai. Have us din ke saath nahi baithta.  Translate ki aadat doshi hai: have booked ke saath yesterday band din ko present mein kheench laata hai. "I booked the ticket yesterday" badlo.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Galat ek, sahi do; sirf have bina booked suno.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I booked the ticket yesterday" bolo. Did ke baad verb ko dobara past mat banao. Did you book, not Did you booked.
+Repair pe atko to Let me think, phir have bina booked saaf karke poori karo. Phir "I booked the ticket yesterday" bolo. Did ke baad verb ko dobara past mat banao. Did you book, not Did you booked.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip zor se ek baar, fix do baar. Kal ki kheench: have booked ke saath yesterday band din ko present mein kheench laata hai. Have bina booked ko doosra pass chahiye.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: I booked the ticket yesterday | Yesterday finished day hai. Have us din ke saath nahi baithta.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Pehle speaker, gap mein aapki aawaz, kaan have bina booked pe.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Saath bolo, thoda peeche. 0.75× pe paanch saaf kal book ho gayi line dus jaldi se behtar.
 
 :::speak
 voice: en-US
@@ -100,117 +102,117 @@ line: I booked the ticket yesterday. | Kal ticket book ki. Din khatam ho chuka h
 line: I shipped the fix yesterday. | Kal fix ship kiya.
 line: I took a cab home last night. | Kal raat cab li.
 line: I cooked dinner and slept by eleven. | Dinner banaya aur gyarah baje so gaya.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Kal book ho gayi se pehle ek saans; phir main line poori karo.
 line: Did you book the return ticket? | Did you book se poochho.
-line: The train left at 6. | Turn ki doosri line, detail ke liye.
+line: The train left at 6. | Turn detail; tabhi jodo jab woh kal book ho gayi pe saath hon.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Teen check: have bina booked, comma pause, saaf ending. Note karo, drill band.
 
 ## Summary
 
 - **1. Pehle pattern bolo.** Pehle yeh bolo: "I booked the ticket yesterday". Kal ticket book ki. Din khatam ho chuka hai.
 - **2. Line kaise banti hai.** Regular verb pe ed: booked, tested, shipped.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Kal book ho gayi ka char-line turn, yaad se.
 - **4. Galti aur repair.** "I have booked the ticket yesterday" mat bolo. "I booked the ticket yesterday" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Is pass mein yesterday rakho, band din hi point hai.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Apni line — kal book ho gayi — khud ki tarah bolo.
 
 :::answer
-**Jawab:** Model: I booked the ticket yesterday. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I booked the ticket yesterday. Is pass mein yesterday rakho, band din hi point hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere, kaan have bina booked pe.
+2. Normal raftaar, kal book ho gayi asli baat jaisa.
 3. Yeh shabd clear rakho: I booked the ticket yesterday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, have bina booked saaf khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Is pass mein yesterday rakho, band din hi point hai.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Wahi baat kisi aur par, have bina booked saaf.
 
 :::answer
-**Jawab:** Model: She booked the ticket yesterday. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: She booked the ticket yesterday. Have bina booked fisle to line do baar aur bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere pass, badlaav mein have bina booked saaf.
+2. Normal pace kal book ho gayi par, badlaav se pehle pause nahi.
 3. Yeh shabd clear rakho: She booked the ticket yesterday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, wahi kal book ho gayi line dubara.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Have bina booked fisle to line do baar aur bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Negative bolo; naa shabdon mein, have bina booked saaf.
 
 :::answer
-**Jawab:** Model: I did not book the ticket. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I did not book the ticket. Naa shabdon mein bolo; kal book ho gayi ko shabd chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere; kal book ho gayi miss na ho.
+2. Normal raftaar, kal book ho gayi jaise office mein bologe.
 3. Yeh shabd clear rakho: I did not book the ticket
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Shabd gayab? Let me think, kal book ho gayi plain khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa shabdon mein bolo; kal book ho gayi ko shabd chahiye.
 :::
 
-4. Sawal banao.
+4. Kal book ho gayi ka sawal banao.
 
 :::answer
-**Jawab:** Model: Did you book the ticket? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Did you book the ticket? Kal book ho gayi ka sawal poochh ke ruko; jawab unka.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere, wahi care.
+2. Kal book ho gayi ka sawal normal raftaar pe; sach mein ruko.
 3. Yeh shabd clear rakho: Did you book the ticket?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "Did you book the return ticket?" poora poochho.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Kal book ho gayi ka sawal poochh ke ruko; jawab unka.
 :::
 
-5. Galat line ko repair karo.
+5. Galat kal book ho gayi line repair karo.
 
 :::answer
 **Jawab:** Model: I booked the ticket yesterday. Yesterday finished day hai. Have us din ke saath nahi baithta.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Repair line dheere, have bina booked saaf.
+2. Normal pace; suno kal book ho gayi theek hua.
 3. Yeh shabd clear rakho: I booked the ticket yesterday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "I booked the ticket yesterday" dubara.
 
 **Edges:** Yesterday finished day hai. Have us din ke saath nahi baithta.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Kal book ho gayi pe do line: fact, phir detail.
 
 :::answer
 **Jawab:** Model: I booked the ticket yesterday. The train left at 6. Did ke baad verb ko dobara past mat banao. Did you book, not Did you booked.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dono line dheere, beech pause.
+2. Dono kal book ho gayi line normal raftaar, jaldi nahi.
 3. Yeh shabd clear rakho: I booked the ticket yesterday. The train left at 6.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Doosri line atke? Let me think, kal book ho gayi detail land karo.
 
 **Edges:** Did ke baad verb ko dobara past mat banao. Did you book, not Did you booked.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I booked the ticket yesterday" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Did ke baad verb ko dobara past mat banao. Did you book, not Did you booked.
+Aaj "I booked the ticket yesterday" sach mein use karo: batana ki ticket kal book ho gayi thi. Ek detail jodo; record karo, have bina booked check karo. Did ke baad verb ko dobara past mat banao. Did you book, not Did you booked.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main kal book ho gayi pe freeze hota hoon. Kaun si line taiyaar rakhun?
 ---
 Pehli line yeh rakho: "I booked the ticket yesterday". Kal ticket book ki. Din khatam ho chuka hai. Jo ho chuka aur time clear hai: yesterday, last week, in 2022, this morning agar subah khatam ho chuki. Have mat lagao jab din ka naam ho.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Line beech atko to "Let me think." Wapas "I booked the ticket yesterday"; kal book ho gayi ki nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Kal book ho gayi ke hisse kis order mein aate hain?
 ---
 Regular verb pe ed: booked, tested, shipped. Irregular: went, saw, sent, bought. Sawal: Did you book it? Negative: I did not book it. Did ke saath verb base rehta hai. Did booked mat bolo.
 
@@ -218,23 +220,23 @@ This morning agar abhi subah hai to present perfect ho sakta hai. Agar dopahar h
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log meri galat kal book ho gayi line samajh jaate hain. Kyun badlun?
 ---
 Yesterday finished day hai. Have us din ke saath nahi baithta. Sahi line: "I booked the ticket yesterday".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess mein sunne wale ki mehnat lagti hai: have booked ke saath yesterday band din ko present mein kheench laata hai. Sahi line woh bachati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Kal book ho gayi office mein kaisa sunta hai?
 ---
 Kal fix ship kiya. Line: "I shipped the fix yesterday".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Standup ya message: ek line — batana ki ticket kal book ho gayi thi. Blocker sirf asli ho to.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Kal book ho gayi ghar-bahar kaise bolun, office shabd bina?
 ---
 Kal raat cab li. Dinner banaya aur gyarah baje so gaya.
 
@@ -242,10 +244,10 @@ Kal ticket book ki, train 6 baje chhuti, main station jaldi pahuncha, miss nahi 
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Kal book ho gayi ka shabd gayab ho to kya bolun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Shabd bhoolo to Let me think, phir kal book ho gayi ka plain shabd. Khamoshi nahi. Phir kal book ho gayi ka plain shabd; perfect noun baad mein.
 
-Did you book se poochho. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Did you book se poochho. "Did you book the return ticket?" poochhna aapko woh second deta hai.
 :::
 

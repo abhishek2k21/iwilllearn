@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-JavaScript program values ke saath kaam karta hai. Value woh data hai jo variable ke naam pe pada ho, jaise 40 ya "idli". Har value ka ek type hota hai. Type batata hai value kis tarah ki hai: text, number, ya haan/na. Aap type likhte nahi ho jaise Java mein. JavaScript type ko value se nikalta hai. Is chapter mein aap primitives, typeof, aur let aur const seekhoge. Browser ka document yahan nahi aayega. Files Node mein chalti hain.
+Kitchen ke jaar par naam ka label hota hai, andar kuch hota hai, aur woh kuch cheeni ya namak hota hai. Value andar rakhi cheez hai, type uski kism hai, aur variable woh label hai.
 
-Primitive ek aisi value hai jo object nahi hai. string, number, boolean, undefined, null, bigint, aur symbol primitives hain. null ka matlab jaan boojh kar khali hai. undefined ka matlab abhi value di hi nahi. typeof null "object" bolta hai. Yeh purani galti hai jo language mein reh gayi. Ise yaad rakho taaki aap null check galat na likho. Baaki types seedhe hain. Number decimal bhi ho sakta hai, aur woh exact fraction nahi hota.
+Value woh data hai jo variable ke naam pe pada ho, jaise 40 ya "idli". Har value ka ek type hota hai. Type batata hai value kis tarah ki hai: text, number, ya haan/na. Aap type likhte nahi ho jaise Java mein. JavaScript type ko value se nikalta hai.
+
+Primitive ek aisi value hai jo object nahi hai. string, number, boolean, undefined, null, bigint, aur symbol primitives hain. null ka matlab jaan boojh kar khali hai. undefined ka matlab abhi value di hi nahi. typeof null "object" bolta hai. Yeh purani galti hai jo language mein reh gayi. Ise yaad rakho taaki aap null check galat na likho. Number decimal bhi ho sakta hai, aur woh exact fraction nahi hota.
 
 ## 1. Value kya hai
 

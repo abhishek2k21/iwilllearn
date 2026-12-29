@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Shell script tez, shabd-dar-shabd chalne wale assistant ko di gayi likhi instruction list jaisi hoti hai: ek khaali jagah ya bhatka hua space use galat shelf pe bhej deta hai. Strict mode use kehna hai ki andaaza lagane ke bajaye ruko aur batao.
+
 Chhoti si shell script bhi `rm` ya `cp` ko galat target de sakti hai agar variable khali ho ya uske andar ka space use do arguments mein tod de. Bina strict mode ke script pehli galti ke baad bhi chalti rehti hai aur asal failure chhup jaati hai. Interviews mein `set -euo pipefail`, quoting, aur exit status ke baare mein poocha jaata hai. Asli kaam mein deploy script ke andar khali path chupchaap galat files delete kar sakta hai—yeh chapter scripts ko safely chalana sikhata hai.
 
 ## Definition

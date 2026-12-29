@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The right file woh idea hai jiska naam pehle lena chahiye. Sahi file woh image hai jo screen width ke kareeb ho, jaldi tabhi load ho jab woh hero ho, aur jagah pehle se reserved ho taaki page na kude. Flipkart product teen lesson widths ke liye img-400, img-800, aur img-1600 print karta hai. Hero eager hai. Fold ke neeche ki image lazy hai. Doosre route ka code split hai, product page pe download nahi. Yeh widths lesson hain taaki check label print kar sake. Yeh publish hua CDN size nahi hai. Bolte waqt hero ko neeche ki image se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Wallet photo ke liye wall poster chhapna woh kagaz barbaad karta hai jo koi dekh hi nahi payega. Phone ko desktop-size image, ya doosre page ka code bhejna, wahi download barbaad karta hai.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Har product photo 1600 file hai, chhote phone pe bhi. Phone ne woh pixels download kiye jo woh dikhata hi nahi. Narrow width ke liye img-400 chuno aur badi file wide screen ke liye rakho. Flipkart ko sabse chaudi file har phone pe nahi bhejni chahiye. Main screen ke kareeb size bhejta hoon. Original sabko nahi bhejta.
+Sahi file woh image hai jo screen width ke kareeb ho, jaldi tabhi load ho jab woh hero ho, aur jagah pehle se reserved ho taaki page na kude. Flipkart product teen lesson widths ke liye img-400, img-800, aur img-1600 print karta hai. Hero eager hai. Fold ke neeche ki image lazy hai. Doosre route ka code split hai, product page pe download nahi. Yeh widths lesson hain taaki check label print kar sake. Yeh publish hua CDN size nahi hai.
+
+Har product photo 1600 file hai, chhote phone pe bhi. Phone ne woh pixels download kiye jo woh dikhata hi nahi. Narrow width ke liye img-400 chuno aur badi file wide screen ke liye rakho. Flipkart ko sabse chaudi file har phone pe nahi bhejni chahiye. Main screen ke kareeb size bhejta hoon. Original sabko nahi bhejta.
 
 ## 1. Size
 

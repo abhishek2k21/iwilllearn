@@ -18,6 +18,8 @@ Agar aap wahi Deployment aur Service teen environments mein copy karoge, to har 
 
 ## Definition
 
+Ek analogy se shuru karte hain: chart ek blank form hai jisme khaali jagahen hain, values woh details hain jo aap bharte ho, aur release ek bhara hua form hai. Ek hi blank form se kai bhare form ban sakte hain — ek hi chart se kai releases bhi aise hi banti hain.
+
 **Helm** ek package manager hai jo reusable templates se Kubernetes manifests generate karta hai. **Chart** un templates aur default values ka bundle hai, jabki **release** us chart ka ek installed instance hai (jaise `demo`), jisse ek hi chart ki do releases alag-alag values ke saath chal sakti hain. Helm Kubernetes ki jagah nahi leta—woh sirf YAML banata hai, aur cluster ab bhi normal Deployment aur Service hi chalata hai.
 
 Ek chhota example dekho: `helm install demo ./demo-web` chalane par `demo` naam ki release banti hai jisme `replicaCount: 2` values file se aata hai.

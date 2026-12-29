@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-You already have the skeleton of a document. This chapter puts words inside the body. A heading level says which title is the big topic and which title is a part inside it. A paragraph keeps one thought separate. A list keeps several short items in one group. A link takes a visitor to another address. An image comes with a text alternative, because not everyone can see the picture.
+A book's titles, paragraphs, and lists let a reader scan before reading closely. Headings, paragraphs, and lists do that on a page; links are signposts, alt text captions pictures.
 
-This chapter is written from zero, so each tag gets its own job. Looking bold on the screen and marking importance in HTML are not the same thing. b only looks bold. strong says the words matter. br breaks a line, but it does not start a new paragraph. If you hold these differences now, later CSS will change color, not meaning.
+A heading level says which title is the big topic and which title is a part inside it. A paragraph keeps one thought separate. A list keeps several short items in one group. A link takes a visitor to another address. An image comes with a text alternative, because not everyone can see the picture.
+
+Looking bold on the screen and marking importance in HTML are not the same thing. b only looks bold. strong says the words matter. br breaks a line, but it does not start a new paragraph.
 
 ## 1. Headings and paragraphs
 

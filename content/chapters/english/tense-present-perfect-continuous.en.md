@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I have been waiting since 9". The waiting started at 9 and is still going. It started earlier and it is still going. Since marks a point. For marks a length of time. I have been debugging for two hours. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+You have been waiting for the interview since nine and now you must tell the reception desk. Attach the starting time: "I have been waiting since 9." With since, the length of the wait shows clearly.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I am waiting since 9" into "I have been waiting since 9". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Have been waiting since 9 — the line is: "I have been waiting since 9". The waiting started at 9 and is still going. It started earlier and it is still going. Since marks a point. For marks a length of time. I have been debugging for two hours. Rule after the line sounds natural. Picture at the gate, waiting since 9 for the driver: nobody waits for a chart.
+
+Practise have been waiting since 9 in passes: line, build, then where you say it. Then repair "I am waiting since 9" into "I have been waiting since 9". Take one recording, check have been waiting on playback, then put the phone away.
 
 ## 1. Say the pattern first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I have been waiting since 9". The waiting started at 9 and is still going.
 
-It started earlier and it is still going. Since marks a point. For marks a length of time. I have been debugging for two hours. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+It started earlier and it is still going. Since marks a point. For marks a length of time. I have been debugging for two hours. Try it today: at the gate, waiting since 9 for the driver. One line, have been waiting clean, then stop — no grammar name.
 
 ### 1.2 Walk the timeline
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+This flow maps have been waiting since 9. Start where your sentence actually sits.
 
-Start: The start is 9. Since 9. Still: The waiting is still going. Now: You can name the time up to now. For: For two hours is the length. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I have been waiting since 9" again.
+Start: The start is 9. Since 9. Still: The waiting is still going. Now: You can name the time up to now. For: For two hours is the length. From the right point, have been waiting since 9 is the obvious line. Stall? "Let me think." Then "I have been waiting since 9", have been waiting first.
 
 ## 2. How the line is built
 
@@ -41,23 +43,23 @@ I have been waiting. She has been waiting. Do not say I am waiting since 9. Sinc
 
 ### 2.2 Five shapes
 
-Change the person, not the fact.
+Person changes; have been waiting since 9 stays.
 
-Keep the fact and change the person. For yourself: I have been waiting since 9. For she: She has been waiting since 9. For they: They have been waiting since 9. As a question: Have you been waiting since 9? As a negative: I have not been waiting long. Say all five out loud. If the she-line loses its ending, say that line two more times. That ending is the one speakers drop when they are nervous.
+Keep have been waiting since 9; change the person. For yourself: I have been waiting since 9. For she: She has been waiting since 9. For they: They have been waiting since 9. As a question: Have you been waiting since 9? As a negative: I have not been waiting long. Say all five out loud. If the she-line drops have been waiting, repeat it twice. Nervous speakers lose that piece.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four spoken lines on have been waiting since 9 beat a page of notes.
 
-Here is the turn: I have been waiting since 9. I have been calling the driver. She has been in traffic for twenty minutes. I have not left the gate. Then ask: How long have you been waiting? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I have been waiting since 9. I have been calling the driver. She has been in traffic for twenty minutes. I have not left the gate. Then ask: How long have you been waiting? That fits at the gate, waiting since 9 for the driver. Fifth line only if asked.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Listener changes have been waiting since 9 wording, not its truth.
 
-Office: "I have been looking at this bug since the standup." Street: "We have been stuck in traffic for twenty minutes." Home: "I have been cooking for an hour." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I have been looking at this bug since the standup." Street: "We have been stuck in traffic for twenty minutes." Home: "I have been cooking for an hour." Office line, for the teammate asking about the bug since standup. Street line: in traffic, stuck for twenty minutes. Home line: at home, cooking for an hour already. Choose today's real situation; say only that have been waiting since 9 line.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I have been looking at this bug since the standup." Street: "We have be
 
 Do not keep "I am waiting since 9". Keep "I have been waiting since 9".
 
-Since needs a stretch from a point up to now. Am waiting only holds this minute. It cannot carry since.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Since needs a stretch from a point up to now. Am waiting only holds this minute. It cannot carry since.  Word-for-word habit, real cost: am waiting since 9 leaves the start time hanging with no bridge to now. Keep "I have been waiting since 9".
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong once, hear how am waiting since 9 leaves the start time hanging with no bridge to now; right twice, have been waiting sticks.
 
-If you stall on the repair, say "Let me think." and then "I have been waiting since 9". If the action is finished and only the result remains, use the present perfect: I have sent the file.
+Repair stalls? "Let me think." Land on "I have been waiting since 9", have been waiting clean. If the action is finished and only the result remains, use the present perfect: I have sent the file.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+One loud wrong, two loud right. Guard for tomorrow: am waiting since 9 leaves the start time hanging with no bridge to now.
 
 ### 5.1 The slip and the fix
 
@@ -88,129 +90,129 @@ voice: en-US
 line: I have been waiting since 9 | Since needs a stretch from a point up to now. Am waiting only holds this minute. It cannot carry since.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Echo in the silence after it; reading ahead steals have been waiting its rep. One line at a time.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Ride just behind the voice through have been waiting since 9, five to ten lines; slower first if you freeze, then full speed.
 
 :::speak
 voice: en-US
 line: I have been waiting since 9. | The waiting started at 9 and is still going.
-line: I have been looking at this bug since the standup. | Use this with a teammate or a manager.
-line: We have been stuck in traffic for twenty minutes. | Use this outside, with a driver, a shop, or a stranger.
-line: I have been cooking for an hour. | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: How long have you been waiting? | Ask this back so the other person has a turn.
-line: I have been calling the driver. | The second line of the short turn. Add it only if they are still listening.
+line: I have been looking at this bug since the standup. | At work, for the teammate asking about the bug since standup.
+line: We have been stuck in traffic for twenty minutes. | Outside version: in traffic, stuck for twenty minutes.
+line: I have been cooking for an hour. | Home version: at home, cooking for an hour already.
+line: Let me think. | A breath before have been waiting since 9 lands; finish the line.
+line: How long have you been waiting? | Hand over the turn; their answer buys time on have been waiting since 9.
+line: I have been calling the driver. | Turn detail; add only while they follow have been waiting since 9.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Playback checks: have been waiting before since 9, comma pause, no long umm. One note on the phone, then stop.
 
 ## Summary
 
 - **1. Say the pattern first.** Say this first: "I have been waiting since 9". The waiting started at 9 and is still going.
 - **2. How the line is built.** Have or has been, then verb-ing.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The four-line have been waiting since 9 turn, from memory.
 - **4. The mistake and the repair.** Do not keep "I am waiting since 9". Keep "I have been waiting since 9".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep since 9 in this pass; the start time is the point.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say the main line — have been waiting since 9 — as yourself.
 
 :::answer
-**Answer:** Model: I have been waiting since 9. Do not change your city or your job in this first pass.
+**Answer:** Model: I have been waiting since 9. Keep since 9 in this pass; the start time is the point.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly, ears on have been waiting.
+2. Talking speed, have been waiting since 9 as real talk.
 3. Keep this wording: I have been waiting since 9
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish with have been waiting intact.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep since 9 in this pass; the start time is the point.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Same have been waiting since 9 fact, about someone else.
 
 :::answer
-**Answer:** Model: She has been waiting since 9. If an ending drops, say the line twice.
+**Answer:** Model: She has been waiting since 9. If have been waiting slips, say it twice more.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass, have been waiting through the change.
+2. Normal pace on have been waiting since 9, no pause before the change.
 3. Keep this wording: She has been waiting since 9
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, same have been waiting since 9 line again.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If have been waiting slips, say it twice more.
 :::
 
-3. Say the negative, so the no is clear.
+3. Negative next; the no in have been waiting since 9, unmistakable.
 
 :::answer
-**Answer:** Model: I have not been waiting long. A head shake is not a sentence.
+**Answer:** Model: I have not been waiting long. Say the no in words; have been waiting since 9 needs them.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly; make have been waiting since 9 unmissable.
+2. Talking speed, as you would for the teammate asking about the bug since standup.
 3. Keep this wording: I have not been waiting long
-4. If you stall, say Let me think, then finish the line.
+4. Word missing? Let me think, finish have been waiting since 9 plainly.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no in words; have been waiting since 9 needs them.
 :::
 
-4. Turn it into a question.
+4. Turn have been waiting since 9 into a question.
 
 :::answer
-**Answer:** Model: Have you been waiting since 9? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Have you been waiting since 9? Stop after asking on have been waiting since 9; let them answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask have been waiting since 9 slowly, same care.
+2. Ask have been waiting since 9 at talking speed; actually wait.
 3. Keep this wording: Have you been waiting since 9?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, ask "How long have you been waiting?" whole.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Stop after asking on have been waiting since 9; let them answer.
 :::
 
-5. Repair the wrong line.
+5. Repair the wrong have been waiting since 9 line.
 
 :::answer
 **Answer:** Model: I have been waiting since 9. Since needs a stretch from a point up to now. Am waiting only holds this minute. It cannot carry since.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow repaired line, have been waiting clean.
+2. Normal pace; hear have been waiting since 9 fixed.
 3. Keep this wording: I have been waiting since 9
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, "I have been waiting since 9" again.
 
 **Edges:** Since needs a stretch from a point up to now. Am waiting only holds this minute. It cannot carry since.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Two lines on have been waiting since 9: fact, then detail.
 
 :::answer
 **Answer:** Model: I have been waiting since 9. I have been calling the driver. If the action is finished and only the result remains, use the present perfect: I have sent the file.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Both have been waiting since 9 lines slowly, pause between.
+2. Both have been waiting since 9 lines, talking speed, no rush.
 3. Keep this wording: I have been waiting since 9. I have been calling the driver.
-4. If you stall, say Let me think, then finish the line.
+4. Line two stalls? Let me think, land have been waiting since 9 detail.
 
 **Edges:** If the action is finished and only the result remains, use the present perfect: I have sent the file.
 :::
 
 ## Assignment
 
-Today, say "I have been waiting since 9" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. If the action is finished and only the result remains, use the present perfect: I have sent the file.
+Say "I have been waiting since 9" where it belongs — at the gate, waiting since 9 for the driver — plus one detail. Record; listen for have been waiting. If the action is finished and only the result remains, use the present perfect: I have sent the file.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze on have been waiting since 9. Which line stays ready?
 ---
 Keep this line ready: "I have been waiting since 9". The waiting started at 9 and is still going. It started earlier and it is still going. Since marks a point. For marks a length of time. I have been debugging for two hours.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall mid-line? "Let me think." Back to "I have been waiting since 9"; no new have been waiting since 9 story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order do have been waiting since 9 pieces come in?
 ---
 Have or has been, then verb-ing. I have been waiting. She has been waiting. Do not say I am waiting since 9.
 
@@ -218,34 +220,34 @@ Since 9, since Monday, since morning. For two hours, for a week. Since takes a p
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People understand my wrong have been waiting since 9 line. Why change?
 ---
 Since needs a stretch from a point up to now. Am waiting only holds this minute. It cannot carry since. The line to keep is: "I have been waiting since 9".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing costs listeners effort: am waiting since 9 leaves the start time hanging with no bridge to now. Right line spares them.
 :::
 
 :::qa
-What is one version of this line at work?
+What does have been waiting since 9 sound like at work?
 ---
-Use this with a teammate or a manager. The line is: "I have been looking at this bug since the standup".
+Built for the teammate asking about the bug since standup. The line is: "I have been looking at this bug since the standup".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Standup or message: one line, for the teammate asking about the bug since standup. Blocker only if real.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Have been waiting since 9 outside work, no office words — how?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "We have been stuck in traffic for twenty minutes". Use this at home, with family or the people you live with. Say: "I have been cooking for an hour".
+For outside: in traffic, stuck for twenty minutes. Say: "We have been stuck in traffic for twenty minutes". For home: at home, cooking for an hour already. Say: "I have been cooking for an hour".
 
-You can also use the short turn: I have been waiting since 9 I have been calling the driver She has been in traffic for twenty minutes I have not left the gate
+Short turn, have been waiting since 9 without office words: I have been waiting since 9 I have been calling the driver She has been in traffic for twenty minutes I have not left the gate
 :::
 
 :::qa
-What do I say if I forget a word?
+Word in have been waiting since 9 goes missing — what then?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Plain word for have been waiting since 9; perfect noun later.
 
-You can also ask: "How long have you been waiting?" Giving the other person a turn buys you a second.
+Or hand it over: "How long have you been waiting?" Asking "How long have you been waiting?" buys you that second.
 :::
 

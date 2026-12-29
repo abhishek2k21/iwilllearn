@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Last March checkout failed for an hour. I rolled it back". Pichhle March checkout ek ghanta fail. Maine rollback kiya. Past tense. 45 se 60 second. Situation, problem, action, result. Ek number. Aap hero ho lekin team ko chhupao mat. Yeh aapki kahani hai, kisi company ka private incident report nahi. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Interview mein apne sabse mushkil din ki kahani sunani hai aur aap seedha natije par kud gaye. Kahani waqt se shuru hoti hai: "Last March checkout failed for an hour. I rolled it back." Pehle gadbad, phir aapka kadam.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "So basically a lot of things happened and it was crazy" ki jagah "Checkout failed for an hour. I rolled it back. We shipped the fix the next morning". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Problem, action, result ke liye pehli line yeh hai: "Last March checkout failed for an hour. I rolled it back". Pichhle March checkout ek ghanta fail. Maine rollback kiya. Past tense. 45 se 60 second. Situation, problem, action, result. Ek number. Aap hero ho lekin team ko chhupao mat. Yeh aapki kahani hai, kisi company ka private incident report nahi. Problem, action, result ka naam baad mein. Pehle 'checkout failed' bolo; forty-se-eighteen wali team ko fact chahiye, label nahi.
+
+Order: 'checkout failed', problem, action, result, teen jagah ki line, phir "So basically a lot of things happened and it was crazy" se "Checkout failed for an hour. I rolled it back. We shipped the fix the next morning". Ek take; sirf down wala ghanta suno.
 
 ## 1. Pehle line bolo
 
 ### 1.1 Muh ki line
 
-Pehle yeh bolo: "Last March checkout failed for an hour. I rolled it back". Pichhle March checkout ek ghanta fail. Maine rollback kiya. Past tense.
+Problem, action, result aise bolo: "Last March checkout failed for an hour. I rolled it back". Pichhle March checkout ek ghanta fail. Maine rollback kiya. Past tense.
 
-45 se 60 second. Situation, problem, action, result. Ek number. Aap hero ho lekin team ko chhupao mat. Yeh aapki kahani hai, kisi company ka private incident report nahi. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+45 se 60 second. Situation, problem, action, result. Ek number. Aap hero ho lekin team ko chhupao mat. Yeh aapki kahani hai, kisi company ka private incident report nahi. Aaj forty-se-eighteen wali team ko sirf yeh line bolo aur ruk jao. Unke paas toota, kiya, khatam jana chahiye. Hindi order ghus aaye to 'checkout failed' dobara bolo; grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Bolne se pehle flow mein problem, action, result wala point dhoondho. Galat point pe 'checkout failed' bigad jayega.
 
-When: Last March. Time pehle. Problem: Checkout failed for an hour. Action: I rolled it back. Aapne kya kiya. Result: Next morning, users could pay. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+When: Last March. Time pehle. Problem: Checkout failed for an hour. Action: I rolled it back. Aapne kya kiya. Result: Next morning, users could pay. Us point ki line bolo, bas. Atak jao to "Let me think." se 'checkout failed' pe wapas aane ka rasta banta hai.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ I rolled back the release. Then I found a bad tax rule. We shipped the fix the n
 
 Present tense mein mat sunaao jaise cricket commentary.
 
-Present tense mein mat sunaao jaise cricket commentary. Past rakho. And then, and then ki chain ko kaato. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Last March checkout failed for an hour. I rolled it back" pe wapas aao.
+Present tense mein mat sunaao jaise cricket commentary. Past rakho. And then, and then ki chain ko kaato. Down wala ghanta ke liye ek baar dheere, phir bolne wali raftaar pe. Atak jao to "Let me think." bolo aur "Last March checkout failed for an hour. I rolled it back" pe wapas aao.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line toota, kiya, khatam le jaati hain. Bina notes bolo.
 
 March mein checkout ek ghanta fail, rollback, tax rule galat, agle subah fix. English mein wahi turn: Last March checkout failed for an hour. I rolled back the release. The tax rule was wrong. We shipped the fix the next morning. Phir sawal: What changed because of that? Usse kya badla.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Wahi toota, kiya, khatam, teen sunne wale: forty-se-eighteen wali team, cab-se-metro wala listener, aur dus-minute sunta parivaar.
 
-Office: "The suite took forty minutes. After the split, it took eighteen." — Chaalees se atharah. Number wali story. Street: "The cab did not move. I cancelled and took the metro. I was ten minutes late, not forty." — Cab nahi hili, metro liya, das minute late, chaalees nahi. Home: "The power went out. I had saved the doc. I lost ten minutes, not the file." — Light gayi, doc save tha, das minute gaye, file nahi. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "The suite took forty minutes. After the split, it took eighteen." — Chaalees se atharah. Number wali story. Street: "The cab did not move. I cancelled and took the metro. I was ten minutes late, not forty." — Cab nahi hili, metro liya, das minute late, chaalees nahi. Home: "The power went out. I had saved the doc. I lost ten minutes, not the file." — Light gayi, doc save tha, das minute gaye, file nahi. Aaj ek sunne wala chuno — maan lo forty-se-eighteen wali team — baaki do line kal ke liye chhodo.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "The suite took forty minutes. After the split, it took eighteen." — C
 
 "So basically a lot of things happened and it was crazy" mat bolo. "Checkout failed for an hour. I rolled it back. We shipped the fix the next morning" bolo.
 
-Crazy se sunne wale ko fact nahi milta. Hour aur next morning milta hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Crazy se sunne wale ko fact nahi milta. Hour aur next morning milta hai.  Slip safe lagta hai. 'checkout failed' forty-se-eighteen wali team ke liye ready rakho.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Slip ek baar, phir 'checkout failed' do baar; doosra pass rukna chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Last March checkout failed for an hour. I rolled it back" bolo. Agar result nahi hai, story mat bolo. Result ke bina woh complaint hai.
+Repair ke beech atak jao? "Let me think.", phir "Last March checkout failed for an hour. I rolled it back" — problem, action, result ki vyakhya dobara mat shuru karo. Agar result nahi hai, story mat bolo. Result ke bina woh complaint hai.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip zor se ek baar, 'checkout failed' do baar. Beech ka reason kal problem, action, result ko fisalne se rokta hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: Checkout failed for an hour. I rolled it back. We shipped the fix the next morning | Crazy se sunne wale ko fact nahi milta. Hour aur next morning milta hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Chalao, gap mein repeat karo. Agli line mat padho; nishana down wala ghanta.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+In lines ko shadow karo: awaaz se ek saans peeche bolo, 'checkout failed' se shuru karke. Paanch se dus line ek sitting hai; down wala ghanta freeze kare to pehle 0.75×, phir 1×.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: The suite took forty minutes. After the split, it took eighteen. | Chaalee
 line: The cab did not move. I cancelled and took the metro. I was ten minutes late, not forty. | Cab nahi hili, metro liya, das minute late, chaalees nahi.
 line: The power went out. I had saved the doc. I lost ten minutes, not the file. | Light gayi, doc save tha, das minute gaye, file nahi.
 line: Checkout failed for an hour. I rolled it back. We shipped the fix the next morning. | Crazy se sunne wale ko fact nahi milta. Hour aur next morning milta hai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | 'checkout failed' se pehle ka pause, phir line poori karo.
 line: What changed because of that? | Usse kya badla.
-line: I rolled back the release. | Turn ki doosri line, detail ke liye.
+line: I rolled back the release. | Toota, kiya, khatam ki extra detail; poochhe to bolo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Sirf yeh drill check karo: 'checkout failed' se pehle pause, down wala ghanta saaf, lamba umm nahi. Phone pe ek note, phir ruk jao.
 
 ## Summary
 
-- **1. Pehle line bolo.** Pehle yeh bolo: "Last March checkout failed for an hour. I rolled it back". Pichhle March checkout ek ghanta fail. Maine rollback kiya. Past tense.
+- **1. Pehle line bolo.** 'checkout failed' aise: "Last March checkout failed for an hour. I rolled it back". Pichhle March checkout ek ghanta fail. Maine rollback kiya. Past tense.
 - **2. Line kaise banti hai.** Last March our checkout failed for an hour.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Char line toota, kiya, khatam le jaati hain. Bina notes bolo.
 - **4. Galti aur repair.** "So basically a lot of things happened and it was crazy" mat bolo. "Checkout failed for an hour. I rolled it back. We shipped the fix the next morning" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** 'checkout failed' is pass mein mat badlo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. 'checkout failed' forty-se-eighteen wali team ko bolo.
 
 :::answer
-**Jawab:** Model: Last March checkout failed for an hour. I rolled it back. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: Last March checkout failed for an hour. I rolled it back. 'checkout failed' is pass mein mat badlo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. 'checkout failed' dheere; down wala ghanta dekho.
+2. Bolne wali raftaar, forty-se-eighteen wali team ke liye.
 3. Yeh shabd clear rakho: Last March checkout failed for an hour. I rolled it back
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko? Let me think, phir 'checkout failed'.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** 'checkout failed' is pass mein mat badlo.
 :::
 
-2. Office wali line bolo.
+2. Forty-se-eighteen wali team ke liye kaam wali line.
 
 :::answer
-**Jawab:** Model: The suite took forty minutes. After the split, it took eighteen. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: The suite took forty minutes. After the split, it took eighteen. Down wala ghanta dhundla? Ek baar dheere repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Forty-se-eighteen wali team ke liye pehle dheere.
+2. Normal raftaar; problem, action, result mat badlo.
 3. Yeh shabd clear rakho: The suite took forty minutes. After the split, it took eighteen
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Problem, action, result atke? Let me think, poora karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Down wala ghanta dhundla? Ek baar dheere repeat karo.
 :::
 
-3. Sahi line saaf bolo.
+3. Problem, action, result ki saaf line, ek baar.
 
 :::answer
-**Jawab:** Model: Checkout failed for an hour. I rolled it back. We shipped the fix the next morning. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: Checkout failed for an hour. I rolled it back. We shipped the fix the next morning. Problem, action, result ka ek saaf pass, phir ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere saaf pass; down wala ghanta land karo.
+2. Normal raftaar; down wala ghanta jaldi mat karo.
 3. Yeh shabd clear rakho: Checkout failed for an hour. I rolled it back. We shipped the fix the next morning
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Down wala ghanta pe atko? Let me think, saaf repeat.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Problem, action, result ka ek saaf pass, phir ruk jao.
 :::
 
-4. Sawal banao.
+4. Cab-se-metro wala listener se sawal; turn unhe do.
 
 :::answer
-**Jawab:** Model: What changed because of that? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: What changed because of that? Sawal ke baad cab-se-metro wala listener ko jawab dene do.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere poochho, phir ruko.
+2. Cab-se-metro wala listener se normal raftaar pe dobara poochho; gap khaali chhodo.
 3. Yeh shabd clear rakho: What changed because of that?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Problem, action, result atke? Let me think, sawal poochh hi do.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad cab-se-metro wala listener ko jawab dene do.
 :::
 
-5. Galat line ko repair karo.
+5. "So basically a lot of things happened and it was crazy" ko zor se repair karo.
 
 :::answer
 **Jawab:** Model: Checkout failed for an hour. I rolled it back. We shipped the fix the next morning. Crazy se sunne wale ko fact nahi milta. Hour aur next morning milta hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Slip ek baar dheere suno.
+2. Sahi line normal raftaar pe.
 3. Yeh shabd clear rakho: Checkout failed for an hour. I rolled it back. We shipped the fix the next morning
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Slip wapas? Let me think, down wala ghanta repair karo.
 
 **Edges:** Crazy se sunne wale ko fact nahi milta. Hour aur next morning milta hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Toota, kiya, khatam, aur ek detail.
 
 :::answer
 **Jawab:** Model: Last March checkout failed for an hour. I rolled it back. I rolled back the release. Agar result nahi hai, story mat bolo. Result ke bina woh complaint hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Toota, kiya, khatam dheere, do line mein.
+2. Dono line bolne wali raftaar pe: toota, kiya, khatam.
 3. Yeh shabd clear rakho: Last March checkout failed for an hour. I rolled it back. I rolled back the release.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Lineon ke beech atko? Let me think, down wala ghanta land karo.
 
 **Edges:** Agar result nahi hai, story mat bolo. Result ke bina woh complaint hai.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "Last March checkout failed for an hour. I rolled it back" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Agar result nahi hai, story mat bolo. Result ke bina woh complaint hai.
+Aaj "Last March checkout failed for an hour. I rolled it back" wahan use karo jahan problem, action, result matter karta hai, phir turn ki ek detail jodo. Record karo aur sirf down wala ghanta suno. Agar result nahi hai, story mat bolo. Result ke bina woh complaint hai.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main 'checkout failed' se pehle freeze hota hoon. Pehli line?
 ---
 Pehli line yeh rakho: "Last March checkout failed for an hour. I rolled it back". Pichhle March checkout ek ghanta fail. Maine rollback kiya. Past tense. 45 se 60 second. Situation, problem, action, result. Ek number. Aap hero ho lekin team ko chhupao mat. Yeh aapki kahani hai, kisi company ka private incident report nahi.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Ruk jao to "Let me think." bolo aur 'checkout failed' se dobara ghuso. Problem, action, result ki nayi vyakhya mat shuru karo.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Problem, action, result kahan baithta hai?
 ---
 Last March our checkout failed for an hour. I rolled back the release. Then I found a bad tax rule. We shipped the fix the next morning. Users could pay again.
 
@@ -219,23 +221,23 @@ Present tense mein mat sunaao jaise cricket commentary. Past rakho. And then, an
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"So basically a lot of things happened and it was crazy" itna bura nahi lagta. Kyun badlun?
 ---
 Crazy se sunne wale ko fact nahi milta. Hour aur next morning milta hai. Sahi line: "Checkout failed for an hour. I rolled it back. We shipped the fix the next morning".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Forty-se-eighteen wali team aksar slip ke paar guess kar sakta hai, lekin guess woh kaam hai jo aap unhe de rahe ho. 'checkout failed' toota, kiya, khatam bina unki madad ke le jaata hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Problem, action, result ko forty-se-eighteen wali team ke saath kaise use karun?
 ---
 Chaalees se atharah. Number wali story. Line: "The suite took forty minutes. After the split, it took eighteen".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Forty-se-eighteen wali team ke liye yahi line toota, kiya, khatam le jaati hai. Blocker ya sawal tabhi jodo jab asli ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Cab-se-metro wala listener ya dus-minute sunta parivaar ke saath, kaam se door?
 ---
 Cab nahi hili, metro liya, das minute late, chaalees nahi. Light gayi, doc save tha, das minute gaye, file nahi.
 
@@ -243,10 +245,10 @@ March mein checkout ek ghanta fail, rollback, tax rule galat, agle subah fix.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+'checkout failed' ke baad shabd kho jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think." bolo, phir problem, action, result ke sabse paas wala simple shabd use karo. Forty-se-eighteen wali team ke wait karte perfect noun ka wait mat karo.
 
-Usse kya badla. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Usse kya badla. Cab-se-metro wala listener ko woh turn dene se aap ko down wala ghanta dhoondhne ka ek second bhi milta hai.
 :::
 

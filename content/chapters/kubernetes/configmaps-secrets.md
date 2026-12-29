@@ -18,6 +18,8 @@ Agar aap log level aur token ko container image ke andar hi bake kar doge, to ha
 
 ## Definition
 
+Ek analogy se shuru karte hain: ConfigMap notice board hai, jahan timing jaisi aam baatein sab padh sakte hain. Secret band lifafa hai — lekin lifafe par taala nahi hota, jo khole woh padh lega. Base64 bhi bilkul waisa hi hai: band hai, chhupa nahi.
+
 **ConfigMap** image ke bahar plain configuration keys rakhne ke liye hai, aur **Secret** sensitive bytes (jaise tokens ya passwords) ke liye. Pod inhe env variables ya files ke roop mein padhta hai taaki aapko values image mein na daalni padein. Dhyan rakho ki Secret ka `data` field base64 mein hota hai—jo sirf encoding hai, encryption nahi—isliye jo bhi user Secret ko `get` kar sakta hai, woh use aasani se decode bhi kar sakta hai.
 
 Ek chhota example dekho: ConfigMap mein `LOG_LEVEL` ki value `info` hai, aur Secret mein `TOKEN` ki value `demo` hai (jiska base64 `ZGVtbw==` hota hai).

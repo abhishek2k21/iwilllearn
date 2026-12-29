@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I am Kabir. I work in Pune as a software tester". Naam, sheher, kaam. Char line se zyada nahi jab tak woh poochhe nahi. Recruiter, neighbour, ya naya teammate. Life story nahi. Abhi ka project ek line. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Interview ki pehli line aayi, "Tell me about yourself," aur aap apni poori zindagi sunane lage. Teen lines kaafi hain: "I am Kabir. I work in Pune as a software tester." Naam, sheher, kaam, phir ruko.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I am basically into software and all, like many things" ki jagah "I am a software tester. I work on checkout". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Naam, sheher, kaam, rukna ek line mein aise aata hai: "I am Kabir. I work in Pune as a software tester". Naam, sheher, kaam. Char line se zyada nahi jab tak woh poochhe nahi. Recruiter, neighbour, ya naya teammate. Life story nahi. Abhi ka project ek line.
+
+Aise chalo: main line, naam, sheher, kaam, rukna, teen jagah, "I am basically into software and all, like many things" se "I am a software tester. I work on checkout". Ek record; 'tester' ke baad rukna check karo.
 
 ## 1. Pehle line bolo
 
 ### 1.1 Muh ki line
 
-Pehle yeh bolo: "I am Kabir. I work in Pune as a software tester". Naam, sheher, kaam. Char line se zyada nahi jab tak woh poochhe nahi.
+Naam, sheher, kaam, rukna aise bolo: "I am Kabir. I work in Pune as a software tester". Naam, sheher, kaam. Char line se zyada nahi jab tak woh poochhe nahi.
 
-Recruiter, neighbour, ya naya teammate. Life story nahi. Abhi ka project ek line. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Recruiter, neighbour, ya naya teammate. Life story nahi. Abhi ka project ek line. Aaj ek asli use: do-saal wala teammate ko bolo aur ruk jao. Poora bojh aap kaun, kya test karte ho hai. Pehla draft translate ho jaye to 'software tester' ka ek aur pass, grammar lecture nahi.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Neeche ka har point naam, sheher, kaam, rukna ke ek hisse ko bachata hai. Apni line wala point chuno, warna 'software tester' galat land karega.
 
-Name: I am Kabir. City: I live in Pune. Work: I am a software tester. Now: I work on refunds. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Name: I am Kabir. City: I live in Pune. Work: I am a software tester. Now: I work on refunds. Point ko line se milao, zyada nahi. Atakna theek hai: "Let me think.", phir 'software tester' upar se.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ I live in Pune. I test checkout flows. This quarter I am on refunds. Unka sawal 
 
 Unka sawal aane do.
 
-Unka sawal aane do. What do you work on? Phir ek detail. Apne aap paanch minute mat bolo. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I am Kabir. I work in Pune as a software tester" pe wapas aao.
+Unka sawal aane do. What do you work on? Phir ek detail. Apne aap paanch minute mat bolo. Itna dheere bolo ki 'tester' ke baad rukna sunai de, phir normal. Atakne pe "Let me think." aur "I am Kabir. I work in Pune as a software tester" se restart.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Turn ko char line pe rakho aur notes band rakho; bojh aap kaun, kya test karte ho hai.
 
 Kabir, Pune, tester, checkout refunds. English mein wahi turn: I am Kabir. I live in Pune. I am a software tester. I work on checkout refunds. Phir sawal: What do you work on? Aap kis cheez pe kaam karte ho.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Dekho naam, sheher, kaam, rukna kapde kaise badalta hai: ek line do-saal wala teammate ke liye, ek Kharadi-metro wala padosi ke liye, ek cooking-weekend sunta parivaar ke liye.
 
-Office: "I have been on this team for two years." — Is team pe do saal se hoon. Street: "I live near the metro, in Kharadi." — Metro ke paas, Kharadi mein rehta hoon. Home: "I cook on weeknights. Weekends I go out." — Weeknight ko khana banata hoon. Weekend bahar. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I have been on this team for two years." — Is team pe do saal se hoon. Street: "I live near the metro, in Kharadi." — Metro ke paas, Kharadi mein rehta hoon. Home: "I cook on weeknights. Weekends I go out." — Weeknight ko khana banata hoon. Weekend bahar. Aaj cooking-weekend sunta parivaar chuno, ya baaki mein se ek, lekin sirf ek; naam, sheher, kaam, rukna ek kamre mein ek baar baithta hai.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I have been on this team for two years." — Is team pe do saal se hoon
 
 "I am basically into software and all, like many things" mat bolo. "I am a software tester. I work on checkout" bolo.
 
-Basically aur and all mein kaam ka naam nahi hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Basically aur and all mein kaam ka naam nahi hai.  Purani aadat ne slip banaya. 'software tester' aap kaun, kya test karte ho bachata hai.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Slip ek hi baar suno. Phir do-saal wala teammate ko 'software tester' do baar, doosri dheere.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I am Kabir. I work in Pune as a software tester" bolo. Notice period aur salary tab bolo jab woh poochhe. Intro mein mat daalo.
+Pause chalega: "Let me think.", phir seedha "I am Kabir. I work in Pune as a software tester" pe, do-saal wala teammate ke liye. Notice period aur salary tab bolo jab woh poochhe. Intro mein mat daalo.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip suno, phir 'software tester' do baar se outnumber karo. Yahi ratio naam, sheher, kaam, rukna baithata hai.
 
 ### 5.1 Slip aur fix
 
@@ -94,11 +96,11 @@ line: I am Kabir. | Myself intro nahi.
 line: I have been a tester since 2022. | Since ke saath have been.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Ek baar suno, gap 'tester' ke baad rukna wale pass se bharo. Aage mat padho.
 
 ## 6. Ek asli dialogue
 
-Yeh woh baat hai jo aap aaj kar sakte ho. Naam ordinary hain. Yeh kisi company ka private script nahi hai. Dono side padho, phir ek side dhak kar yaad se jawab do.
+Yeh kaam-poochhne wali baatcheet hai, ordinary naamon ke saath, kisi company ke script ke bina. Dono side padho, ek dhako, yaad se jawab do — 'tester' ke baad rukna dekho.
 
 ### 6.1 Suno, phir bolo
 
@@ -127,7 +129,7 @@ line: Kabir: Then we should compare notes sometime. | Kabhi notes compare karte 
 
 ## 7. Hindi se English ke traps
 
-Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah ek English shabd aa gaya. Sunne wala phir bhi atakta hai. Left column nahi, right column bolo.
+Yeh trap Hindi sentence hain jinpe English shabd chipkaye gaye hain; Kharadi-metro wala padosi phir bhi atakta hai. Natural line bolo, khaas kar 'software tester' ke aas-paas.
 
 ### 7.1 Left line mat bolo
 
@@ -167,11 +169,11 @@ line: Kabir: Good to meet you. I should let you get back. | Milke achha laga. Aa
 
 ### 8.2 Kal side badlo
 
-Phone ke voice memo pe record karo. Ek baar suno. Ek jaldi word aur ek missing pause mark karo. Dus baar dubara record mat karo. Ek saaf doosra take kaafi hai.
+Kaam-poochhne wali baatcheet ki dono side phone pe record karo. Ek baar suno, mark karo kahan 'tester' ke baad rukna jaldi hua ya pause gayab hua, aur ek saaf doosra take lo.
 
 ## 9. Ise teen tarah bolo
 
-Fact wahi rehta hai. Tone badalti hai. Casual dost ke liye hai. Neutral padosi ya colleague ke liye safe line hai. Polite stranger, doctor, bank, ya client ke liye hai.
+Aap kaun, kya test karte ho wahi rehta hai; sirf tone mudti hai. Casual dost ke liye, neutral Kharadi-metro wala padosi ke liye, aur polite jab respect raftaar se zyada zaroori ho.
 
 ### 9.1 Wahi fact, teen tone
 
@@ -179,36 +181,36 @@ Main tester hoon.
 
 :::speak
 voice: en-US
-line: I test software. | Casual, dost ke saath.
-line: I am a software tester. | Neutral, roz ki line.
-line: I work as a software tester on checkout. | Polite, jab respect chahiye.
+line: I test software. | Casual dost: Main tester hoon.
+line: I am a software tester. | Neutral roz: Main tester hoon.
+line: I work as a software tester on checkout. | Polite respect: Main tester hoon.
 :::
 
 Pune mein rehta hoon.
 
 :::speak
 voice: en-US
-line: I am in Pune. | Casual, dost ke saath.
-line: I live in Pune. | Neutral, roz ki line.
-line: I am based in Pune. | Polite, jab respect chahiye.
+line: I am in Pune. | Casual dost: Pune mein rehta hoon.
+line: I live in Pune. | Neutral roz: Pune mein rehta hoon.
+line: I am based in Pune. | Polite respect: Pune mein rehta hoon.
 :::
 
 Is quarter refunds pe hoon.
 
 :::speak
 voice: en-US
-line: Refunds, this quarter. | Casual, dost ke saath.
-line: This quarter I am on refunds. | Neutral, roz ki line.
-line: My current work is the refund flow. | Polite, jab respect chahiye.
+line: Refunds, this quarter. | Casual dost: Is quarter refunds pe hoon.
+line: This quarter I am on refunds. | Neutral roz: Is quarter refunds pe hoon.
+line: My current work is the refund flow. | Polite respect: Is quarter refunds pe hoon.
 :::
 
 ### 9.2 Bolne se pehle chuno
 
-Bolne se pehle dimagh mein sunne wale ka naam lo: dost, colleague, ya stranger. Phir teen mein se ek line chuno. Ek hi saans mein casual opener aur polite request mat milao.
+Pehle sunne wale ka naam lo — dost, Kharadi-metro wala padosi, ya jise respect dena hai — phir 'software tester' ke liye wahi tone chuno. Casual kholo aur polite band karo, aisa mat karo.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Yahan shadowing matlab 'software tester' aur uske padosiyon ke peeche 0.75×, phir 1×. Ek sitting sirf yeh lines, kaan 'tester' ke baad rukna pe.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: What do you work on? | Aap kya karte ho.
 line: Good to meet you. | Milke achha laga.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Take ko 'tester' ke baad rukna pe judge karo aur is pe ki aap kaun, kya test karte ho pahuncha ya nahi. Ek note kaafi hai; zyada note delay ban jaate hain.
 
 ## Summary
 
-- **1. Pehle line bolo.** Pehle yeh bolo: "I am Kabir. I work in Pune as a software tester". Naam, sheher, kaam. Char line se zyada nahi jab tak woh poochhe nahi.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **1. Pehle line bolo.** 'software tester' aise: "I am Kabir. I work in Pune as a software tester". Naam, sheher, kaam. Char line se zyada nahi jab tak woh poochhe nahi.
+- **3. Teen jagah, ek fact.** Turn ko char line pe rakho aur notes band rakho; bojh aap kaun, kya test karte ho hai.
 - **4. Galti aur repair.** "I am basically into software and all, like many things" mat bolo. "I am a software tester. I work on checkout" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** 'software tester' is pass mein mat badlo.
+- **5. Edge.** 'tester' ke baad rukna dhundla? Ek baar dheere repeat karo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. 'software tester' do-saal wala teammate ko bolo.
 
 :::answer
-**Jawab:** Model: I am Kabir. I work in Pune as a software tester. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I am Kabir. I work in Pune as a software tester. 'software tester' is pass mein mat badlo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. 'software tester' dheere; 'tester' ke baad rukna dekho.
+2. Bolne wali raftaar, do-saal wala teammate ke liye.
 3. Yeh shabd clear rakho: I am Kabir. I work in Pune as a software tester
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko? Let me think, phir 'software tester'.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** 'software tester' is pass mein mat badlo.
 :::
 
-2. Office wali line bolo.
+2. Do-saal wala teammate ke liye kaam wali line.
 
 :::answer
-**Jawab:** Model: I have been on this team for two years. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: I have been on this team for two years. 'tester' ke baad rukna dhundla? Ek baar dheere repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Do-saal wala teammate ke liye pehle dheere.
+2. Normal raftaar; naam, sheher, kaam, rukna mat badlo.
 3. Yeh shabd clear rakho: I have been on this team for two years
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Naam, sheher, kaam, rukna atke? Let me think, poora karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** 'tester' ke baad rukna dhundla? Ek baar dheere repeat karo.
 :::
 
-3. Sahi line saaf bolo.
+3. Naam, sheher, kaam, rukna ki saaf line, ek baar.
 
 :::answer
-**Jawab:** Model: I am a software tester. I work on checkout. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: I am a software tester. I work on checkout. Naam, sheher, kaam, rukna ka ek saaf pass, phir ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere saaf pass; 'tester' ke baad rukna land karo.
+2. Normal raftaar; 'tester' ke baad rukna jaldi mat karo.
 3. Yeh shabd clear rakho: I am a software tester. I work on checkout
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. 'tester' ke baad rukna pe atko? Let me think, saaf repeat.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Naam, sheher, kaam, rukna ka ek saaf pass, phir ruk jao.
 :::
 
-4. Sawal banao.
+4. Kharadi-metro wala padosi se sawal; turn unhe do.
 
 :::answer
-**Jawab:** Model: What do you work on? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: What do you work on? Sawal ke baad Kharadi-metro wala padosi ko jawab dene do.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere poochho, phir ruko.
+2. Kharadi-metro wala padosi se normal raftaar pe dobara poochho; gap khaali chhodo.
 3. Yeh shabd clear rakho: What do you work on?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Naam, sheher, kaam, rukna atke? Let me think, sawal poochh hi do.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad Kharadi-metro wala padosi ko jawab dene do.
 :::
 
-5. Galat line ko repair karo.
+5. "I am basically into software and all, like many things" ko zor se repair karo.
 
 :::answer
 **Jawab:** Model: I am a software tester. I work on checkout. Basically aur and all mein kaam ka naam nahi hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Slip ek baar dheere suno.
+2. Sahi line normal raftaar pe.
 3. Yeh shabd clear rakho: I am a software tester. I work on checkout
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Slip wapas? Let me think, 'tester' ke baad rukna repair karo.
 
 **Edges:** Basically aur and all mein kaam ka naam nahi hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Aap kaun, kya test karte ho, aur ek detail.
 
 :::answer
 **Jawab:** Model: I am Kabir. I work in Pune as a software tester. I live in Pune. Notice period aur salary tab bolo jab woh poochhe. Intro mein mat daalo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Aap kaun, kya test karte ho dheere, do line mein.
+2. Dono line bolne wali raftaar pe: aap kaun, kya test karte ho.
 3. Yeh shabd clear rakho: I am Kabir. I work in Pune as a software tester. I live in Pune.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Lineon ke beech atko? Let me think, 'tester' ke baad rukna land karo.
 
 **Edges:** Notice period aur salary tab bolo jab woh poochhe. Intro mein mat daalo.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I am Kabir. I work in Pune as a software tester" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Notice period aur salary tab bolo jab woh poochhe. Intro mein mat daalo.
+Aaj "I am Kabir. I work in Pune as a software tester" bolo, ek detail jodo, aur jodi record karo. Ek baar chalao; 'tester' ke baad rukna dhundla ho to fix karo. Notice period aur salary tab bolo jab woh poochhe. Intro mein mat daalo.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main 'software tester' se pehle freeze hota hoon. Pehli line?
 ---
 Pehli line yeh rakho: "I am Kabir. I work in Pune as a software tester". Naam, sheher, kaam. Char line se zyada nahi jab tak woh poochhe nahi. Recruiter, neighbour, ya naya teammate. Life story nahi. Abhi ka project ek line.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Beech mein atko to "Let me think." se ek second kharido aur 'software tester' pe wapas aao. Line hi bachaav hai, nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Naam, sheher, kaam, rukna kahan baithta hai?
 ---
 I am Kabir. I live in Pune. I test checkout flows. This quarter I am on refunds.
 
@@ -335,23 +337,23 @@ Unka sawal aane do. What do you work on? Phir ek detail. Apne aap paanch minute 
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"I am basically into software and all, like many things" itna bura nahi lagta. Kyun badlun?
 ---
 Basically aur and all mein kaam ka naam nahi hai. Sahi line: "I am a software tester. I work on checkout".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Haan, log slip decode kar lete hain. Unhe karna nahi chahiye. 'software tester' naam, sheher, kaam, rukna ko pehli sunai mein saaf karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Naam, sheher, kaam, rukna ko do-saal wala teammate ke saath kaise use karun?
 ---
 Is team pe do saal se hoon. Line: "I have been on this team for two years".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Do-saal wala teammate ke liye poora message yahi hai; follow-up tabhi jagah paaye jab aap kaun, kya test karte ho jode.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Kharadi-metro wala padosi ya cooking-weekend sunta parivaar ke saath, kaam se door?
 ---
 Metro ke paas, Kharadi mein rehta hoon. Weeknight ko khana banata hoon. Weekend bahar.
 
@@ -359,10 +361,10 @@ Kabir, Pune, tester, checkout refunds.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+'software tester' ke baad shabd kho jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think." se second kharido aur khoye shabd ko simple kar do. Naam, sheher, kaam, rukna simple badli mein bhi bachta hai.
 
-Aap kis cheez pe kaam karte ho. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Aap kis cheez pe kaam karte ho. Kharadi-metro wala padosi ko woh turn dene se aap ko 'tester' ke baad rukna dhoondhne ka ek second bhi milta hai.
 :::
 

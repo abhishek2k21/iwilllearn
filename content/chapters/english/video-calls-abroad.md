@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "You are on mute. I will wait". Aap mute pe ho. Main rukta hoon. Sharminda mat karo. Doosre desh ki team. Dheere bolo, time zone bolo, aakhri line repeat karo. Slang ki bheed mat lagao. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Doosre desh wali team ke saath call hai, ek saathi mute par bol raha hai, aur sab chup hain. Naram line bolo: "You are on mute. I will wait." Ghabrahat bina baat aage badhegi.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Hello hello am I audible? Hello?" ki jagah "Can you hear me? If not, I will rejoin". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Mute wali naram line ki pehli line yeh hai: "You are on mute. I will wait". Aap mute pe ho. Main rukta hoon. Sharminda mat karo. Doosre desh ki team. Dheere bolo, time zone bolo, aakhri line repeat karo. Slang ki bheed mat lagao.
+
+Order: mute wali naram line wali line, uske hisse, phir office, street, ghar. Phir galat line ko sahi line mein badlo: "Hello hello am I audible? Hello?" ki jagah "Can you hear me? If not, I will rejoin".
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "You are on mute. I will wait". Aap mute pe ho. Main rukta hoon. Sharminda mat karo.
 
-Doosre desh ki team. Dheere bolo, time zone bolo, aakhri line repeat karo. Slang ki bheed mat lagao. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Doosre desh ki team. Dheere bolo, time zone bolo, aakhri line repeat karo. Slang ki bheed mat lagao. Aaj mute wali naram line samjhao mat. Line use karo — bahar ki team ke saath call jahan saathi mute pe bol raha hai — aur ruko.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Pehle flow chalo, warna sahi shabdon mein bhi mute wali naram line galat lagega.
 
-Hear: Can you hear me? Mute: You are on mute. I will wait. Repeat: Let me repeat that. Zone: 10 a.m. India time. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Hear: Can you hear me? Mute: You are on mute. I will wait. Repeat: Let me repeat that. Zone: 10 a.m. India time. Usi point wali line bolo, paas wali nahi. Atko to Let me think, phir "You are on mute. I will wait". Khamoshi mein mute wali naram line kho jaayega.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ You are on mute. Let me repeat that. The decision is Monday, 10 a.m. India time.
 
 Their Friday evening aapka Saturday morning ho sakta hai.
 
-Their Friday evening aapka Saturday morning ho sakta hai. Time zone bolo, assume mat karo. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "You are on mute. I will wait" pe wapas aao.
+Their Friday evening aapka Saturday morning ho sakta hai. Time zone bolo, assume mat karo. Dheere, phir normal raftaar, mute and I will wait saaf. Atko to "Let me think." Wapas "You are on mute. I will wait".
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line mute wali naram line ki, yaad se, padhi hui nahi.
 
 Sunai de raha hai? Mute pe ho. Decision dobara. Monday subah 10 India time. English mein wahi turn: Can you hear me? You are on mute. Let me repeat the decision. Monday, 10 a.m. India time. Phir sawal: Could you say that last part again, slowly? Aakhri hissa dheere dobara.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Mute wali naram line rakho; in kaanon ke liye line badlo.
 
-Office: "I will speak slowly. Please stop me if a word is unclear." — Dheere bolunga. Shabd unclear ho to rok dena. Street: "I am in a cab. I will switch off video and stay on audio." — Cab mein hoon. Video band, audio on. Home: "The connection dropped. I am back. Where were we?" — Connection gaya. Main wapas. Kahan the hum? Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I will speak slowly. Please stop me if a word is unclear." — Dheere bolunga. Shabd unclear ho to rok dena. Street: "I am in a cab. I will switch off video and stay on audio." — Cab mein hoon. Video band, audio on. Home: "The connection dropped. I am back. Where were we?" — Connection gaya. Main wapas. Kahan the hum? Aaj ek chuno, bahar ki team ke saath call jahan saathi mute pe bol raha hai ke paas wali; baaki kal.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I will speak slowly. Please stop me if a word is unclear." — Dheere b
 
 "Hello hello am I audible? Hello?" mat bolo. "Can you hear me? If not, I will rejoin" bolo.
 
-Hello hello teen baar se unhe shor milta hai. Ek sawal, phir plan.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Hello hello teen baar se unhe shor milta hai. Ek sawal, phir plan.  Character ki galti nahi: hello hello am I audible pehla minute jala deta hai aur sabko sharminda karta hai. Repair "Can you hear me? If not, I will rejoin", muh mein taiyaar.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Slip suno, do saaf pass se dabao, mute and I will wait saaf.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "You are on mute. I will wait" bolo. Unke naam ka mazaak mat banao agar spell mushkil ho. Could you spell that? bolo.
+Repair pe atko to Let me think, phir mute and I will wait saaf karke poori karo. Phir "You are on mute. I will wait" bolo. Unke naam ka mazaak mat banao agar spell mushkil ho. Could you spell that? bolo.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Zor se: galat ek, sahi do. Mute and I will wait tika to purani line haari.
 
 ### 5.1 Slip aur fix
 
@@ -94,7 +96,7 @@ line: Could you repeat the last word? | Shabd maango.
 line: Let us pick a time that is daytime for both. | Time ka naam.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Play, ruko, gap mein repeat, mute and I will wait saaf. Aage mat padho.
 
 ## 6. Ek asli dialogue
 
@@ -208,7 +210,7 @@ Bolne se pehle dimagh mein sunne wale ka naam lo: dost, colleague, ya stranger. 
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Aawaz se ek shabd peeche mute wali naram line. Chhota set, hile to 0.75×, mute and I will wait tike to 1×.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: Could you say that last part again, slowly? | Aakhri hissa dheere.
 line: The connection dropped. I am back. | Connection gaya. Wapas hoon.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Pehle mute and I will wait suno, phir pace. Ek note; dusvaan take nahi.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "You are on mute. I will wait". Aap mute pe ho. Main rukta hoon. Sharminda mat karo.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Mute wali naram line ka char-line turn, yaad se.
 - **4. Galti aur repair.** "Hello hello am I audible? Hello?" mat bolo. "Can you hear me? If not, I will rejoin" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** Is pass mein I will wait rakho, sabr hi point hai.
+- **5. Edge.** Mute and I will wait fisle to line do baar aur bolo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Apni line — mute wali naram line — khud ki tarah bolo.
 
 :::answer
-**Jawab:** Model: You are on mute. I will wait. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: You are on mute. I will wait. Is pass mein I will wait rakho, sabr hi point hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere, kaan mute and I will wait pe.
+2. Normal raftaar, mute wali naram line asli baat jaisa.
 3. Yeh shabd clear rakho: You are on mute. I will wait
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, mute and I will wait saaf khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Is pass mein I will wait rakho, sabr hi point hai.
 :::
 
-2. Office wali line bolo.
+2. Office wali line, mute and I will wait saaf, zor se.
 
 :::answer
-**Jawab:** Model: I will speak slowly. Please stop me if a word is unclear. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: I will speak slowly. Please stop me if a word is unclear. Mute and I will wait fisle to line do baar aur bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere pass, badlaav mein mute and I will wait saaf.
+2. Normal pace mute wali naram line par, badlaav se pehle pause nahi.
 3. Yeh shabd clear rakho: I will speak slowly. Please stop me if a word is unclear
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, wahi mute wali naram line line dubara.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Mute and I will wait fisle to line do baar aur bolo.
 :::
 
-3. Sahi line saaf bolo.
+3. Sahi line saaf, mute and I will wait ke saath.
 
 :::answer
-**Jawab:** Model: Can you hear me? If not, I will rejoin. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: Can you hear me? If not, I will rejoin. Ek baar saaf, phir ruko; mute wali naram line ko detail nahi chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere; mute wali naram line miss na ho.
+2. Normal raftaar, mute wali naram line jaise office mein bologe.
 3. Yeh shabd clear rakho: Can you hear me? If not, I will rejoin
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Shabd gayab? Let me think, mute wali naram line plain khatam karo.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Ek baar saaf, phir ruko; mute wali naram line ko detail nahi chahiye.
 :::
 
-4. Sawal banao.
+4. Mute wali naram line ka sawal banao.
 
 :::answer
-**Jawab:** Model: Could you say that last part again, slowly? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Could you say that last part again, slowly? Mute wali naram line ka sawal poochh ke ruko; jawab unka.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere, wahi care.
+2. Mute wali naram line ka sawal normal raftaar pe; sach mein ruko.
 3. Yeh shabd clear rakho: Could you say that last part again, slowly?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "Could you say that last part again, slowly?" poora poochho.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Mute wali naram line ka sawal poochh ke ruko; jawab unka.
 :::
 
-5. Galat line ko repair karo.
+5. Galat mute wali naram line line repair karo.
 
 :::answer
 **Jawab:** Model: Can you hear me? If not, I will rejoin. Hello hello teen baar se unhe shor milta hai. Ek sawal, phir plan.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Repair line dheere, mute and I will wait saaf.
+2. Normal pace; suno mute wali naram line theek hua.
 3. Yeh shabd clear rakho: Can you hear me? If not, I will rejoin
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "Can you hear me? If not, I will rejoin" dubara.
 
 **Edges:** Hello hello teen baar se unhe shor milta hai. Ek sawal, phir plan.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Mute wali naram line pe do line: fact, phir detail.
 
 :::answer
 **Jawab:** Model: You are on mute. I will wait. You are on mute. Unke naam ka mazaak mat banao agar spell mushkil ho. Could you spell that? bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dono line dheere, beech pause.
+2. Dono mute wali naram line line normal raftaar, jaldi nahi.
 3. Yeh shabd clear rakho: You are on mute. I will wait. You are on mute.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Doosri line atke? Let me think, mute wali naram line detail land karo.
 
 **Edges:** Unke naam ka mazaak mat banao agar spell mushkil ho. Could you spell that? bolo.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "You are on mute. I will wait" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Unke naam ka mazaak mat banao agar spell mushkil ho. Could you spell that? bolo.
+"You are on mute. I will wait" aaj dimagh mein nahi: bahar ki team ke saath call jahan saathi mute pe bol raha hai. Detail, recording, sirf mute and I will wait repair. Unke naam ka mazaak mat banao agar spell mushkil ho. Could you spell that? bolo.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main mute wali naram line pe freeze hota hoon. Kaun si line taiyaar rakhun?
 ---
 Pehli line yeh rakho: "You are on mute. I will wait". Aap mute pe ho. Main rukta hoon. Sharminda mat karo. Doosre desh ki team. Dheere bolo, time zone bolo, aakhri line repeat karo. Slang ki bheed mat lagao.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Line beech atko to "Let me think." Wapas "You are on mute. I will wait"; mute wali naram line ki nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Mute wali naram line ke hisse kis order mein aate hain?
 ---
 Can you hear me? You are on mute. Let me repeat that. The decision is Monday, 10 a.m. India time.
 
@@ -335,23 +337,23 @@ Their Friday evening aapka Saturday morning ho sakta hai. Time zone bolo, assume
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log meri galat mute wali naram line line samajh jaate hain. Kyun badlun?
 ---
 Hello hello teen baar se unhe shor milta hai. Ek sawal, phir plan. Sahi line: "Can you hear me? If not, I will rejoin".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess mein sunne wale ki mehnat lagti hai: hello hello am I audible pehla minute jala deta hai aur sabko sharminda karta hai. Sahi line woh bachati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Mute wali naram line office mein kaisa sunta hai?
 ---
 Dheere bolunga. Shabd unclear ho to rok dena. Line: "I will speak slowly. Please stop me if a word is unclear".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Standup ya message: ek line — bahar ki team ke saath call jahan saathi mute pe bol raha hai. Blocker sirf asli ho to.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Mute wali naram line ghar-bahar kaise bolun, office shabd bina?
 ---
 Cab mein hoon. Video band, audio on. Connection gaya. Main wapas. Kahan the hum?
 
@@ -359,10 +361,10 @@ Sunai de raha hai? Mute pe ho. Decision dobara. Monday subah 10 India time.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Mute wali naram line ka shabd gayab ho to kya bolun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Mute wali naram line se pehle ek saans; phir main line poori karo. Phir mute wali naram line ka plain shabd; perfect noun baad mein.
 
-Aakhri hissa dheere dobara. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Aakhri hissa dheere dobara. "Could you say that last part again, slowly?" poochhna aapko woh second deta hai.
 :::
 

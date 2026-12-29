@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Achha alert us smoke alarm jaisa hota hai jo kamre ke dhuein pe bajta hai, kitchen mein jali har mombatti pe nahi. Jo cheez logon ko nuksaan pahunchaati hai uspe bajao, to log sunte rehte hain.
+
 Ek achha alert hamesha user-facing symptom batata hai—jaise checkout errors high—na ki koi internal cause jaise disk 80% full. Jab alert symptom par hota hai, to on-call engineer turant user ke liye action le sakta hai, jabki cause-based alerts ko log aksar ignore kar dete hain. Hamare sample rule `CheckoutErrorsHigh` mein `expr` hai `checkout_errors > 5`, jahan `5` sirf seekhne ke liye ek lesson threshold hai, kisi live system ya PhonePe ka measured error nahi. Metric naam ko critically padho: agar `checkout_errors` ek cumulative counter hota, to history ke paanchve error ke baad `> 5` hamesha true rehta, isliye asli rule error ratio par alert karta hai, window mein errors divided by total requests, bilkul senior answer ki tarah. Sample ko recent errors ka gauge samjho, aur production mein ratio wala roop likho. Docs link isliye diya gaya hai taaki aap metric type ka naam khud verify kar sakein.
 
 `for: 10m` ka matlab hai ki condition ko lagatar 10 minute tak true rehna hoga, tabhi alert fire hoga. Isse bekaar ka flapping kam hota hai. `10m` bhi sirf ek lesson choice hai, aur is page par na to Prometheus start hua hai aur na hi koi alert fire hua hai. Alert rules aapke Prometheus config ke saath rakhe jaate hain, aur main rule yahi hai ki alert tabhi bajna chahiye jab engineer kuch action le sake, har chhote fluctuation par nahi.

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-CSS is the language that changes how HTML elements look. It does not change their meaning. A selector says which elements a rule applies to. A selector is a pattern that matches nodes in the tree. In this chapter you will learn type, class, and id selectors, then the cascade and specificity. The cascade is the process the browser uses to pick one winner when several rules set the same property. Specificity is one part of that choice, not the whole cascade.
+Mail can be addressed to a whole street, one building, or one named flat. A CSS selector addresses elements the same way, by type, class, or id, and the cascade picks the winning rule.
 
-The browser already brings a user agent stylesheet. That is why an h1 looks large and a link looks blue even when you wrote no CSS. Your file overrides those defaults when your selector matches and you set the same property. If you do not set color, another rule does not win color. Each property is decided on its own. Hold that idea now so flex and grid do not confuse it later.
+CSS is the language that changes how HTML elements look. A selector says which elements a rule applies to. A selector is a pattern that matches nodes in the tree. The cascade is the process the browser uses to pick one winner when several rules set the same property. Specificity is one part of that choice, not the whole cascade.
+
+The browser already brings a user agent stylesheet. That is why an h1 looks large and a link looks blue even when you wrote no CSS. Your file overrides those defaults when your selector matches and you set the same property. If you do not set color, another rule does not win color. Each property is decided on its own.
 
 ## 1. What a selector is
 

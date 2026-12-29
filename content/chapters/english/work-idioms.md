@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Let us get on the same page before the review". Review se pehle ek hi understanding pe aao. Ek idiom. Same page, circle back, low-hanging fruit, ballpark, deep dive, bandwidth. Matlab jaan lo, phir decide karo client ke saath bolna hai ya nahi. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Review se pehle team ke do log alag alag baat samajh kar baithe hain. Ek chhoti line se sabko ek jagah lao: "Let us get on the same page before the review." Idiom yahi kaam karta hai, kam shabdon mein poori baat.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Let us circle back and deep dive the low-hanging fruit so we are on the same page" ki jagah "Let us get on the same page, then pick the easy fix first". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Same page aur ek idiom ki pehli line yeh hai: "Let us get on the same page before the review". Review se pehle ek hi understanding pe aao. Ek idiom. Same page, circle back, low-hanging fruit, ballpark, deep dive, bandwidth. Matlab jaan lo, phir decide karo client ke saath bolna hai ya nahi. Explanation ek saans ruk sakti hai. Yeh chapter is pal ke liye hai: review jahan do log alag facts pakde baithe hain.
+
+Teen pass: same page aur ek idiom, uske hisse, teen jagah jahan tikna hai. Phir galat line ko sahi line mein badlo: "Let us circle back and deep dive the low-hanging fruit so we are on the same page" ki jagah "Let us get on the same page, then pick the easy fix first". Ek take. Sirf same page suno, woh dubara bolo, ruko.
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "Let us get on the same page before the review". Review se pehle ek hi understanding pe aao. Ek idiom.
 
-Same page, circle back, low-hanging fruit, ballpark, deep dive, bandwidth. Matlab jaan lo, phir decide karo client ke saath bolna hai ya nahi. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Same page, circle back, low-hanging fruit, ballpark, deep dive, bandwidth. Matlab jaan lo, phir decide karo client ke saath bolna hai ya nahi. Aaj ka test: review jahan do log alag facts pakde baithe hain. Ek baar bolo, sirf same page land karo, ruko.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Shabdon se pehle point chuno. Same page aur ek idiom sirf apne point se chalta hai.
 
-Same page: Ek hi facts pe aao. Circle back: Baad mein is topic pe wapas. Ballpark: Andaza, exact nahi. Bandwidth: Time ya capacity. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Same page: Ek hi facts pe aao. Circle back: Baad mein is topic pe wapas. Ballpark: Andaza, exact nahi. Bandwidth: Time ya capacity. Woh line chuno jidhar point ishara kare. Atko to Let me think, phir "Let us get on the same page before the review". Khamoshi mein same page aur ek idiom kho jaayega.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ Circle back: baad mein is topic pe wapas. Low-hanging fruit: aasan jeet. Ballpar
 
 Client ko plain English do.
 
-Client ko plain English do. We should fix the refund bug first. Teammate ko idiom chal sakta hai. Ek line mein ek idiom. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Let us get on the same page before the review" pe wapas aao.
+Client ko plain English do. We should fix the refund bug first. Teammate ko idiom chal sakta hai. Ek line mein ek idiom. Dheere, phir normal raftaar, sirf same page saaf. Atko to "Let me think." Wapas "Let us get on the same page before the review".
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line same page aur ek idiom sambhalti hain. Notes band, muh yaad rakhe.
 
 Same page, lunch ke baad wapas, andaza do din, aaj time nahi. English mein wahi turn: Let us get on the same page. I will circle back after lunch. The ballpark is two days. I do not have the bandwidth today. Phir sawal: Do you want the plain version or the short idiom? Plain version chahiye ya chhota idiom.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Office, street, ghar: same page aur ek idiom teen line pehenta hai.
 
-Office: "The easy win is to fix the copy on the button." — Aasan jeet button ki copy hai. Low-hanging fruit ka plain form. Street: "I am in a cab. Can I circle back in twenty minutes?" — Cab mein hoon. Bees minute mein wapas baat. Home: "I do not have the bandwidth for another plan tonight." — Aaj raat aur plan ke liye time nahi. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "The easy win is to fix the copy on the button." — Aasan jeet button ki copy hai. Low-hanging fruit ka plain form. Street: "I am in a cab. Can I circle back in twenty minutes?" — Cab mein hoon. Bees minute mein wapas baat. Home: "I do not have the bandwidth for another plan tonight." — Aaj raat aur plan ke liye time nahi. Aaj ek sunne wala. Baaki same page aur ek idiom version kal.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "The easy win is to fix the copy on the button." — Aasan jeet button k
 
 "Let us circle back and deep dive the low-hanging fruit so we are on the same page" mat bolo. "Let us get on the same page, then pick the easy fix first" bolo.
 
-Char idioms ek line mein meaning chhupa dete hain.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Char idioms ek line mein meaning chhupa dete hain.  Translate ne line banayi, aur ek line mein chaar idioms client se matlab chhupa dete hain. "Let us get on the same page, then pick the easy fix first" loaded rakho.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Ek galat, do sahi; doosra pass sirf same page baithata hai.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Let us get on the same page before the review" bolo. Ballpark ko commitment mat banao. The ballpark is two days matlab exact promise nahi.
+Repair pe atko to Let me think, phir sirf same page saaf karke poori karo. Phir "Let us get on the same page before the review" bolo. Ballpark ko commitment mat banao. The ballpark is two days matlab exact promise nahi.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Jaan bujh ke galat ek baar, sahi do baar; contrast sirf same page bachata hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: Let us get on the same page, then pick the easy fix first | Char idioms ek line mein meaning chhupa dete hain.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Play, pause, repeat. Sirf same page rakho, agli line bina padhe.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Same page aur ek idiom shadow karo: aawaz se ek saans peeche. Paanch-dus line; sirf same page toote to 0.75×, phir 1×.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: The easy win is to fix the copy on the button. | Aasan jeet button ki copy
 line: I am in a cab. Can I circle back in twenty minutes? | Cab mein hoon. Bees minute mein wapas baat.
 line: I do not have the bandwidth for another plan tonight. | Aaj raat aur plan ke liye time nahi.
 line: Let us get on the same page, then pick the easy fix first. | Char idioms ek line mein meaning chhupa dete hain.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Same page aur ek idiom se pehle ek saans; phir main line poori karo.
 line: Do you want the plain version or the short idiom? | Plain version chahiye ya chhota idiom.
-line: I will circle back after lunch. | Turn ki doosri line, detail ke liye.
+line: I will circle back after lunch. | Turn detail; tabhi jodo jab woh same page aur ek idiom pe saath hon.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Same page aur ek idiom playback: sirf same page saaf, pace steady, key shabd pe stress. Ek fix note karo.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "Let us get on the same page before the review". Review se pehle ek hi understanding pe aao. Ek idiom.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Same page aur ek idiom ka char-line turn, yaad se.
 - **4. Galti aur repair.** "Let us circle back and deep dive the low-hanging fruit so we are on the same page" mat bolo. "Let us get on the same page, then pick the easy fix first" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** Is pass mein before the review rakho, sirf ek idiom.
+- **5. Edge.** Sirf same page fisle to line do baar aur bolo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Apni line — same page aur ek idiom — khud ki tarah bolo.
 
 :::answer
-**Jawab:** Model: Let us get on the same page before the review. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: Let us get on the same page before the review. Is pass mein before the review rakho, sirf ek idiom.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere, kaan sirf same page pe.
+2. Normal raftaar, same page aur ek idiom asli baat jaisa.
 3. Yeh shabd clear rakho: Let us get on the same page before the review
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, sirf same page saaf khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Is pass mein before the review rakho, sirf ek idiom.
 :::
 
-2. Office wali line bolo.
+2. Office wali line, sirf same page saaf, zor se.
 
 :::answer
-**Jawab:** Model: The easy win is to fix the copy on the button. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: The easy win is to fix the copy on the button. Sirf same page fisle to line do baar aur bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere pass, badlaav mein sirf same page saaf.
+2. Normal pace same page aur ek idiom par, badlaav se pehle pause nahi.
 3. Yeh shabd clear rakho: The easy win is to fix the copy on the button
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, wahi same page aur ek idiom line dubara.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Sirf same page fisle to line do baar aur bolo.
 :::
 
-3. Sahi line saaf bolo.
+3. Sahi line saaf, sirf same page ke saath.
 
 :::answer
-**Jawab:** Model: Let us get on the same page, then pick the easy fix first. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: Let us get on the same page, then pick the easy fix first. Ek baar saaf, phir ruko; same page aur ek idiom ko detail nahi chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere; same page aur ek idiom miss na ho.
+2. Normal raftaar, same page aur ek idiom jaise office mein bologe.
 3. Yeh shabd clear rakho: Let us get on the same page, then pick the easy fix first
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Shabd gayab? Let me think, same page aur ek idiom plain khatam karo.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Ek baar saaf, phir ruko; same page aur ek idiom ko detail nahi chahiye.
 :::
 
-4. Sawal banao.
+4. Same page aur ek idiom ka sawal banao.
 
 :::answer
-**Jawab:** Model: Do you want the plain version or the short idiom? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Do you want the plain version or the short idiom? Same page aur ek idiom ka sawal poochh ke ruko; jawab unka.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere, wahi care.
+2. Same page aur ek idiom ka sawal normal raftaar pe; sach mein ruko.
 3. Yeh shabd clear rakho: Do you want the plain version or the short idiom?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "Do you want the plain version or the short idiom?" poora poochho.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Same page aur ek idiom ka sawal poochh ke ruko; jawab unka.
 :::
 
-5. Galat line ko repair karo.
+5. Galat same page aur ek idiom line repair karo.
 
 :::answer
 **Jawab:** Model: Let us get on the same page, then pick the easy fix first. Char idioms ek line mein meaning chhupa dete hain.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Repair line dheere, sirf same page saaf.
+2. Normal pace; suno same page aur ek idiom theek hua.
 3. Yeh shabd clear rakho: Let us get on the same page, then pick the easy fix first
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "Let us get on the same page, then pick the easy fix first" dubara.
 
 **Edges:** Char idioms ek line mein meaning chhupa dete hain.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Same page aur ek idiom pe do line: fact, phir detail.
 
 :::answer
 **Jawab:** Model: Let us get on the same page before the review. I will circle back after lunch. Ballpark ko commitment mat banao. The ballpark is two days matlab exact promise nahi.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dono line dheere, beech pause.
+2. Dono same page aur ek idiom line normal raftaar, jaldi nahi.
 3. Yeh shabd clear rakho: Let us get on the same page before the review. I will circle back after lunch.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Doosri line atke? Let me think, same page aur ek idiom detail land karo.
 
 **Edges:** Ballpark ko commitment mat banao. The ballpark is two days matlab exact promise nahi.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "Let us get on the same page before the review" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Ballpark ko commitment mat banao. The ballpark is two days matlab exact promise nahi.
+Assignment: "Let us get on the same page before the review" asli zindagi mein, review jahan do log alag facts pakde baithe hain, ek detail. Ek take, sirf same page check. Ballpark ko commitment mat banao. The ballpark is two days matlab exact promise nahi.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main same page aur ek idiom pe freeze hota hoon. Kaun si line taiyaar rakhun?
 ---
 Pehli line yeh rakho: "Let us get on the same page before the review". Review se pehle ek hi understanding pe aao. Ek idiom. Same page, circle back, low-hanging fruit, ballpark, deep dive, bandwidth. Matlab jaan lo, phir decide karo client ke saath bolna hai ya nahi.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Line beech atko to "Let me think." Wapas "Let us get on the same page before the review"; same page aur ek idiom ki nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Same page aur ek idiom ke hisse kis order mein aate hain?
 ---
 Same page: ek hi facts. Circle back: baad mein is topic pe wapas. Low-hanging fruit: aasan jeet. Ballpark: andaza, exact nahi. Deep dive: detail mein jaana. Bandwidth: time ya capacity.
 
@@ -219,23 +221,23 @@ Client ko plain English do. We should fix the refund bug first. Teammate ko idio
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log meri galat same page aur ek idiom line samajh jaate hain. Kyun badlun?
 ---
 Char idioms ek line mein meaning chhupa dete hain. Sahi line: "Let us get on the same page, then pick the easy fix first".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess mein sunne wale ki mehnat lagti hai: ek line mein chaar idioms client se matlab chhupa dete hain. Sahi line woh bachati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Same page aur ek idiom office mein kaisa sunta hai?
 ---
 Aasan jeet button ki copy hai. Low-hanging fruit ka plain form. Line: "The easy win is to fix the copy on the button".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Standup ya message: ek line — review jahan do log alag facts pakde baithe hain. Blocker sirf asli ho to.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Same page aur ek idiom ghar-bahar kaise bolun, office shabd bina?
 ---
 Cab mein hoon. Bees minute mein wapas baat. Aaj raat aur plan ke liye time nahi.
 
@@ -243,10 +245,10 @@ Same page, lunch ke baad wapas, andaza do din, aaj time nahi.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Same page aur ek idiom ka shabd gayab ho to kya bolun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Shabd bhoolo to Let me think, phir same page aur ek idiom ka plain shabd. Khamoshi nahi. Phir same page aur ek idiom ka plain shabd; perfect noun baad mein.
 
-Plain version chahiye ya chhota idiom. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Plain version chahiye ya chhota idiom. "Do you want the plain version or the short idiom?" poochhna aapko woh second deta hai.
 :::
 

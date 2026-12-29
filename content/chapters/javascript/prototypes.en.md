@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Every object has an internal link, its prototype. When you read a key and it is not on the object, JavaScript follows that link and looks there. Object.create(parent) builds a new object whose prototype is parent. child.name is its own key. child.city comes from the parent. Object.hasOwn says whether the key is on this object. The sample prints false and true.
+A child whose notebook lacks a family recipe asks a parent, who may ask further up. JavaScript reads a missing key the same way, following the prototype link until it finds the value.
 
-An own property hides the same name on the prototype. After child.plan = "pro", a read gives pro, and parent.plan stays free. Assignment does not change the parent. This is the mechanism before class. A class will later put methods on the prototype. For now Object.create and hasOwn are enough. The files run in Node and the output is fixed.
+Every object has an internal link, its prototype. When you read a key and it is not on the object, JavaScript follows that link and looks there. Object.create(parent) builds a new object whose prototype is parent. child.name is its own key. child.city comes from the parent. Object.hasOwn says whether the key is on this object.
+
+An own property hides the same name on the prototype. After child.plan = "pro", a read gives pro, and parent.plan stays free. Assignment does not change the parent.
 
 ## 1. The link
 

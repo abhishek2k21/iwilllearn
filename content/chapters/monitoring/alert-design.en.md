@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+A good alert is like a smoke alarm that rings for smoke in the room, not for every candle lit in the kitchen. Ring for what harms people, and people keep listening.
+
 A good alert names a user-facing symptom, such as high checkout errors, rather than an internal cause like 80% disk usage. When an alert describes a symptom, an on-call engineer can immediately take action to help the user, whereas cause-based alerts often get ignored because they do not always mean anyone is impacted. In our sample rule `CheckoutErrorsHigh`, the expression is `checkout_errors > 5`, where `5` is simply a lesson threshold rather than a measured PhonePe error count. Read the metric name critically: if `checkout_errors` were a cumulative counter, `> 5` would stay true forever after the fifth error in history, so a real rule alerts on an error ratio, errors divided by total requests over a window, exactly as the senior answer says. Treat the sample as a gauge of recent errors, and write the ratio form in production. You can also check the official documentation link to verify the exact metric type name yourself.
 
 The `for: 10m` clause means the condition must stay true for 10 consecutive minutes before Prometheus fires the alert, which helps reduce noisy flapping. Like the threshold, `10m` is just a lesson choice, and this page does not start Prometheus or fire any real alert. Alert rules live alongside your Prometheus configuration, and the guiding principle is simple: an alert should only ring when a human can take meaningful action, not on every minor wiggle.

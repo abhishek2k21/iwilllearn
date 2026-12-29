@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-CSS accessibility ka matlab hai ki dikhawa kisi ko bahar na chhode. Rang ka contrast kamzor ho to text padha nahi jata. Focus ring hata do to keyboard user ko pata nahi hota ki woh kahan hai. Animation tez ho to kuch log use band karna chahte hain. Chhota button ungli se miss ho jata hai. Yeh chapter un char cheezon ko CSS se theek karta hai. HTML ka naam pehle se sahi hona chahiye. CSS us naam ko chhupa nahi sakti.
+Uda hua rang-roghan, ek unchi seedhi aur chamakti lights logon ko dukaan mein ghusne se pehle hi bahar rok sakti hain. CSS accessibility page par iski wahi dikkat theek karti hai: padhne layak contrast, dikhne wala focus ring, shaant motion aur bade targets.
 
-Numbers yahan spec se aate hain, guess se nahi. Normal text ke liye contrast aim 4.5 to 1 hai, bade text ke liye 3 to 1. Target size ka AA minimum 24 by 24 CSS pixels hai. Focus ke liye `:focus-visible` use karo aur outline ko `none` mat karo jab tak koi aur ring na ho. `prefers-reduced-motion` user ki setting padhta hai. visually-hidden class text ko screen se hataati hai lekin accessibility tree mein rakhti hai. `display: none` tree se bhi hata deta hai.
+Rang ka contrast kamzor ho to text padha nahi jata. Focus ring hata do to keyboard user ko pata nahi hota ki woh kahan hai. Animation tez ho to kuch log use band karna chahte hain. Chhota button ungli se miss ho jata hai. HTML ka naam pehle se sahi hona chahiye. CSS missing naam ko theek nahi kar sakti.
+
+Normal text ke liye contrast aim 4.5 to 1 hai, bade text ke liye 3 to 1. Target size ka AA minimum 24 by 24 CSS pixels hai. Focus ke liye `:focus-visible` use karo aur outline ko `none` mat karo jab tak koi aur ring na ho. `prefers-reduced-motion` user ki setting padhta hai. visually-hidden class text ko screen se hataati hai lekin accessibility tree mein rakhti hai. `display: none` tree se bhi hata deta hai.
 
 ## 1. Contrast aur rang
 

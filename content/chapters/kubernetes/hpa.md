@@ -18,6 +18,8 @@ Fixed `replicas` shaam ke traffic peak pe kam pad sakta hai aur raat ko pods kha
 
 ## Definition
 
+Ek analogy se shuru karte hain: dukaan par bheed badhe to manager extra counter khol deta hai, bheed kam ho to band kar deta hai, lekin counter ek had se zyada kabhi nahi khulte. HPA wahi manager hai, aur `minReplicas` aur `maxReplicas` woh had hain.
+
 **Horizontal Pod Autoscaler** (**HPA**) Deployment ke replica count ko kisi metric ke hisaab se upar ya neeche karta hai. CPU utilization ka matlab hai ki pod apni CPU **request** ka kitna percent use kar raha hai—limit is percent ka base nahi hoti, aur agar request missing ho to percent calculate nahi hota. `minReplicas` aur `maxReplicas` neeche aur upar ki limits set karte hain.
 
 Ek chhota example dekho: `100m` (`0.1` CPU) ki request aur `averageUtilization: 70` ka matlab hai lagbhag `70m` target per pod, jisme `minReplicas: 2` aur `maxReplicas: 6` bounds hain.

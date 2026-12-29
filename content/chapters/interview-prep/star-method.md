@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Interviewer ne mushkil kaam ki kahani maangi aur aap seedha natije par kud gaye, beech ki baat gayab. Teen kadmon mein sunao: suite chaalees minute leti thi, flaky cases alag kiye, atharah minute ho gayi.
+
 Is chapter ki pehli line yeh hai: "The suite took forty minutes. I split the flaky cases. It took eighteen". Suite chaalees minute. Flaky cases alag kiye. Atharah minute. Situation, action, result. STAR: Situation, Task, Action, Result. Task ko alag lecture mat banao. Aapka kaam action mein hai. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "We as a team synergised to optimise the framework" ki jagah "I split the flaky cases out of the nightly run. It went from forty minutes to eighteen". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

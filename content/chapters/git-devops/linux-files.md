@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Path kisi kamre tak ke directions jaisa hota hai: building ke gate se shuru karna hamesha usi kamre mein pahunchaata hai, jabki jahan khade ho wahan se shuru karna ispe nirbhar hai ki aap kahan ho. Darwaaze ki nameplate kamra khud nahi hai.
+
 Server par galat path dene se galat file khul jaati hai, aur `rm` kuch bhi trash bin mein nahi bhejta. Agar yeh clear na ho, to relative path doosri directory mein file bana dega ya khali variable root `/` ko chhu lega. Interviews mein absolute aur relative path, `find` aur `grep`, aur hard link aur symlink ka farq poocha jaata hai. Asli kaam mein kisi log ya config path ko maan lene ke bajay pehle `pwd` aur `ls` se confirm kiya jaata hai—yeh chapter disk ke filesystems ko samjhata hai.
 
 ## Definition

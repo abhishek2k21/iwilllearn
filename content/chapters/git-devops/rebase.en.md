@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Rebasing is like lifting your train coaches off an old track and coupling them, one by one, behind the newest engine. The coaches carry the same passengers, but each coupling is newly made.
+
 When `main` moves ahead after you branched off an older tip, your feature is still being tested against an outdated base. Rebasing replays your commits onto the latest tip—producing the same final files as a merge, but in a straight line with brand-new commit IDs. In production, rebasing and force-pushing a branch someone else already pulled can wipe their commits off that branch—this chapter explains how replay works and when to avoid it.
 
 ## Definition

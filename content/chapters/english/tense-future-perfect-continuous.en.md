@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "By June I will have been working on this service for a year". By June the work will have lasted a year, and it will still be your work. Use it for how long an action will have been going on by a future point. By March I will have been investing through this account for a year. That is a person's line, not a private company fact. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+In June you will complete one year on this service, and that is what you must tell your manager. Count the running work up to that future point: "By June I will have been working on this service for a year."
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "By June I will have working on this service for a year" into "By June I will have been working on this service for a year". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Will have been working by June — the line is: "By June I will have been working on this service for a year". By June the work will have lasted a year, and it will still be your work. Use it for how long an action will have been going on by a future point. By March I will have been investing through this account for a year. That is a person's line, not a private company fact. Say it before you can explain it: a June review where a full year on the service matters.
+
+Order: the will have been working by June line, its pieces, then office, street, home. Then repair "By June I will have working on this service for a year" into "By June I will have been working on this service for a year". Record once, listen once; if have been working survives playback, you are done.
 
 ## 1. Say the pattern first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "By June I will have been working on this service for a year". By June the work will have lasted a year, and it will still be your work.
 
-Use it for how long an action will have been going on by a future point. By March I will have been investing through this account for a year. That is a person's line, not a private company fact. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Use it for how long an action will have been going on by a future point. By March I will have been investing through this account for a year. That is a person's line, not a private company fact. Do not explain will have been working by June today. Use the line — a June review where a full year on the service matters — and stop.
 
 ### 1.2 Walk the timeline
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Walk the flow first, or will have been working by June sounds wrong with right words.
 
-Start: The work will have started before June. Duration: For a year. The length. By June: June is the future point. Been: Will have been working. Do not drop been. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "By June I will have been working on this service for a year" again.
+Start: The work will have started before June. Duration: For a year. The length. By June: June is the future point. Been: Will have been working. Do not drop been. Say that point's line, not the nearest one. Stall? "Let me think." Then "By June I will have been working on this service for a year", have been working first.
 
 ## 2. How the line is built
 
@@ -41,23 +43,23 @@ I will have been working. Do not say I will have working. Been is required. By J
 
 ### 2.2 Five shapes
 
-Change the person, not the fact.
+Person changes; will have been working by June stays.
 
-Keep the fact and change the person. For yourself: I will have been working here for a year. For she: She will have been working here for a year. For they: They will have been working here for a year. As a question: Will you have been working here for a year? As a negative: I will not have been working here for a year. Say all five out loud. If the she-line loses its ending, say that line two more times. That ending is the one speakers drop when they are nervous.
+Keep will have been working by June; change the person. For yourself: I will have been working here for a year. For she: She will have been working here for a year. For they: They will have been working here for a year. As a question: Will you have been working here for a year? As a negative: I will not have been working here for a year. Say all five out loud. If the she-line drops have been working, repeat it twice. Nervous speakers lose that piece.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four lines of will have been working by June, from memory, not read.
 
-Here is the turn: By June I will have been working on this service for a year. I will have been living in Pune for three years. The duration matters. The point is June. Then ask: How long will you have been on this team by June? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: By June I will have been working on this service for a year. I will have been living in Pune for three years. The duration matters. The point is June. Then ask: How long will you have been on this team by June? Whole turn for a June review where a full year on the service matters. Do not pad it.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Keep will have been working by June; change the line for these ears.
 
-Office: "By December I will have been handling this on-call for six months." Street: "By the time we arrive, we will have been driving for four hours." Home: "By next month I will have been paying this rent for two years." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "By December I will have been handling this on-call for six months." Street: "By the time we arrive, we will have been driving for four hours." Home: "By next month I will have been paying this rent for two years." Office line, for a manager counting six months of on-call by December. Street line: on a long drive, four hours in by arrival. Home line: at home, counting two years of rent by next month. Pick one today, closest to a June review where a full year on the service matters; others tomorrow.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "By December I will have been handling this on-call for six months." Str
 
 Do not keep "By June I will have working on this service for a year". Keep "By June I will have been working on this service for a year".
 
-Been has to sit between have and working. Without been, the duration line is broken.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Been has to sit between have and working. Without been, the duration line is broken.  That is where dropping been breaks the duration that by June is measuring. Repair: "By June I will have been working on this service for a year", ready in your mouth.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Hear the slip, bury it under two passes, have been working intact.
 
-If you stall on the repair, say "Let me think." and then "By June I will have been working on this service for a year". If you only care that it will be finished, with no duration, use the future perfect: I will have finished by June.
+Repair stalls? "Let me think." Land on "By June I will have been working on this service for a year", have been working clean. If you only care that it will be finished, with no duration, use the future perfect: I will have finished by June.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Out loud: wrong once, right twice. Have been working holding means old line loses.
 
 ### 5.1 The slip and the fix
 
@@ -88,129 +90,129 @@ voice: en-US
 line: By June I will have been working on this service for a year | Been has to sit between have and working. Without been, the duration line is broken.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Play, wait, repeat in the gap, have been working clean. One line, then your voice; no reading ahead.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Trail the voice by a word or two on will have been working by June. Five to ten lines, 0.75× while shaky, 1× when have been working holds.
 
 :::speak
 voice: en-US
 line: By June I will have been working on this service for a year. | By June the work will have lasted a year, and it will still be your work.
-line: By December I will have been handling this on-call for six months. | Use this with a teammate or a manager.
-line: By the time we arrive, we will have been driving for four hours. | Use this outside, with a driver, a shop, or a stranger.
-line: By next month I will have been paying this rent for two years. | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: How long will you have been on this team by June? | Ask this back so the other person has a turn.
-line: I will have been living in Pune for three years. | The second line of the short turn. Add it only if they are still listening.
+line: By December I will have been handling this on-call for six months. | At work, for a manager counting six months of on-call by December.
+line: By the time we arrive, we will have been driving for four hours. | Outside version: on a long drive, four hours in by arrival.
+line: By next month I will have been paying this rent for two years. | Home version: at home, counting two years of rent by next month.
+line: Let me think. | A breath before will have been working by June lands; finish the line.
+line: How long will you have been on this team by June? | Hand over the turn; their answer buys time on will have been working by June.
+line: I will have been living in Pune for three years. | Turn detail; add only while they follow will have been working by June.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Listen for have been working, all three pieces before for a year first, then pace and pauses. One note; a tenth take helps nobody.
 
 ## Summary
 
 - **1. Say the pattern first.** Say this first: "By June I will have been working on this service for a year". By June the work will have lasted a year, and it will still be your work.
 - **2. How the line is built.** Will have been plus verb-ing.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The four-line will have been working by June turn, from memory.
 - **4. The mistake and the repair.** Do not keep "By June I will have working on this service for a year". Keep "By June I will have been working on this service for a year".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep by June and for a year together in this pass.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say the main line — will have been working by June — as yourself.
 
 :::answer
-**Answer:** Model: By June I will have been working on this service for a year. Do not change your city or your job in this first pass.
+**Answer:** Model: By June I will have been working on this service for a year. Keep by June and for a year together in this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly, ears on have been working.
+2. Talking speed, will have been working by June as real talk.
 3. Keep this wording: By June I will have been working on this service for a year
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish with have been working intact.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep by June and for a year together in this pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Same will have been working by June fact, about someone else.
 
 :::answer
-**Answer:** Model: She will have been working here for a year. If an ending drops, say the line twice.
+**Answer:** Model: She will have been working here for a year. If have been working slips, say it twice more.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass, have been working through the change.
+2. Normal pace on will have been working by June, no pause before the change.
 3. Keep this wording: She will have been working here for a year
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, same will have been working by June line again.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If have been working slips, say it twice more.
 :::
 
-3. Say the negative, so the no is clear.
+3. Negative next; the no in will have been working by June, unmistakable.
 
 :::answer
-**Answer:** Model: I will not have been working here for a year. A head shake is not a sentence.
+**Answer:** Model: I will not have been working here for a year. Say the no in words; will have been working by June needs them.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly; make will have been working by June unmissable.
+2. Talking speed, as you would for a manager counting six months of on-call by December.
 3. Keep this wording: I will not have been working here for a year
-4. If you stall, say Let me think, then finish the line.
+4. Word missing? Let me think, finish will have been working by June plainly.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no in words; will have been working by June needs them.
 :::
 
-4. Turn it into a question.
+4. Turn will have been working by June into a question.
 
 :::answer
-**Answer:** Model: Will you have been working here for a year? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Will you have been working here for a year? Stop after asking on will have been working by June; let them answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask will have been working by June slowly, same care.
+2. Ask will have been working by June at talking speed; actually wait.
 3. Keep this wording: Will you have been working here for a year?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, ask "How long will you have been on this team by June?" whole.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Stop after asking on will have been working by June; let them answer.
 :::
 
-5. Repair the wrong line.
+5. Repair the wrong will have been working by June line.
 
 :::answer
 **Answer:** Model: By June I will have been working on this service for a year. Been has to sit between have and working. Without been, the duration line is broken.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow repaired line, have been working clean.
+2. Normal pace; hear will have been working by June fixed.
 3. Keep this wording: By June I will have been working on this service for a year
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, "By June I will have been working on this service for a year" again.
 
 **Edges:** Been has to sit between have and working. Without been, the duration line is broken.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Two lines on will have been working by June: fact, then detail.
 
 :::answer
 **Answer:** Model: By June I will have been working on this service for a year. I will have been living in Pune for three years. If you only care that it will be finished, with no duration, use the future perfect: I will have finished by June.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Both will have been working by June lines slowly, pause between.
+2. Both will have been working by June lines, talking speed, no rush.
 3. Keep this wording: By June I will have been working on this service for a year. I will have been living in Pune for three years.
-4. If you stall, say Let me think, then finish the line.
+4. Line two stalls? Let me think, land will have been working by June detail.
 
 **Edges:** If you only care that it will be finished, with no duration, use the future perfect: I will have finished by June.
 :::
 
 ## Assignment
 
-Today, say "By June I will have been working on this service for a year" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. If you only care that it will be finished, with no duration, use the future perfect: I will have finished by June.
+Use "By June I will have been working on this service for a year" today, not in your head: a June review where a full year on the service matters. Detail, recording, repair have been working only. If you only care that it will be finished, with no duration, use the future perfect: I will have finished by June.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze on will have been working by June. Which line stays ready?
 ---
 Keep this line ready: "By June I will have been working on this service for a year". By June the work will have lasted a year, and it will still be your work. Use it for how long an action will have been going on by a future point. By March I will have been investing through this account for a year. That is a person's line, not a private company fact.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall mid-line? "Let me think." Back to "By June I will have been working on this service for a year"; no new will have been working by June story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order do will have been working by June pieces come in?
 ---
 Will have been plus verb-ing. I will have been working. Do not say I will have working. Been is required.
 
@@ -218,34 +220,34 @@ By June is the point. For a year is the duration. The by-point anchors it. The f
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People understand my wrong will have been working by June line. Why change?
 ---
 Been has to sit between have and working. Without been, the duration line is broken. The line to keep is: "By June I will have been working on this service for a year".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing costs listeners effort: dropping been breaks the duration that by June is measuring. Right line spares them.
 :::
 
 :::qa
-What is one version of this line at work?
+What does will have been working by June sound like at work?
 ---
-Use this with a teammate or a manager. The line is: "By December I will have been handling this on-call for six months".
+Built for a manager counting six months of on-call by December. The line is: "By December I will have been handling this on-call for six months".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Standup or message: one line, for a manager counting six months of on-call by December. Blocker only if real.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Will have been working by June outside work, no office words — how?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "By the time we arrive, we will have been driving for four hours". Use this at home, with family or the people you live with. Say: "By next month I will have been paying this rent for two years".
+For outside: on a long drive, four hours in by arrival. Say: "By the time we arrive, we will have been driving for four hours". For home: at home, counting two years of rent by next month. Say: "By next month I will have been paying this rent for two years".
 
-You can also use the short turn: By June I will have been working on this service for a year I will have been living in Pune for three years The duration matters The point is June
+Short turn, will have been working by June without office words: By June I will have been working on this service for a year I will have been living in Pune for three years The duration matters The point is June
 :::
 
 :::qa
-What do I say if I forget a word?
+Word in will have been working by June goes missing — what then?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Plain word for will have been working by June; perfect noun later.
 
-You can also ask: "How long will you have been on this team by June?" Giving the other person a turn buys you a second.
+Or hand it over: "How long will you have been on this team by June?" Asking "How long will you have been on this team by June?" buys you that second.
 :::
 

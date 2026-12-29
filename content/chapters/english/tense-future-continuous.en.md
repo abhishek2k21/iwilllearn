@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I will be driving at 6, so call me after 8". At 6 you will be in the middle of driving. The call should wait. Use it for an action that will be in progress at a future clock time. This time tomorrow I will be reviewing the plan. Tell people you will be busy at that minute. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+Your friend is going to call at six in the evening, but at that time you will be driving. Name the action that will be running then: "I will be driving at 6, so call me after 8."
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will driving at 6" into "I will be driving at 6". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Will be driving at 6 — the line is: "I will be driving at 6, so call me after 8". At 6 you will be in the middle of driving. The call should wait. Use it for an action that will be in progress at a future clock time. This time tomorrow I will be reviewing the plan. Tell people you will be busy at that minute. Explanation can wait a breath. This chapter is for telling a caller you will be driving at 6 and free after 8.
+
+Three passes: will be driving at 6, its pieces, three places it must survive. Then repair "I will driving at 6" into "I will be driving at 6". One take on your phone. Listen once for will be driving, redo only that, stop.
 
 ## 1. Say the pattern first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I will be driving at 6, so call me after 8". At 6 you will be in the middle of driving. The call should wait.
 
-Use it for an action that will be in progress at a future clock time. This time tomorrow I will be reviewing the plan. Tell people you will be busy at that minute. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Use it for an action that will be in progress at a future clock time. This time tomorrow I will be reviewing the plan. Tell people you will be busy at that minute. Today's test: telling a caller you will be driving at 6 and free after 8. Say it once, land will be driving, stop.
 
 ### 1.2 Walk the timeline
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Choose the point before words. Will be driving at 6 works only from its point.
 
-Now: You are naming the plan now. At 6: At 6 the action will be in the middle. Will be: Will be driving. Do not drop be. After: A call after 8 is fine. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I will be driving at 6, so call me after 8" again.
+Now: You are naming the plan now. At 6: At 6 the action will be in the middle. Will be: Will be driving. Do not drop be. After: A call after 8 is fine. Pick the line the point points to. Stall? "Let me think." Then "I will be driving at 6, so call me after 8", will be driving first.
 
 ## 2. How the line is built
 
@@ -41,23 +43,23 @@ I will be driving. Do not say I will driving. Be is required. At 6, this time to
 
 ### 2.2 Five shapes
 
-Change the person, not the fact.
+Person changes; will be driving at 6 stays.
 
-Keep the fact and change the person. For yourself: I will be driving at 6. For she: She will be driving at 6. For they: They will be driving at 6. As a question: Will you be driving at 6? As a negative: I will not be driving at 6. Say all five out loud. If the she-line loses its ending, say that line two more times. That ending is the one speakers drop when they are nervous.
+Keep will be driving at 6; change the person. For yourself: I will be driving at 6. For she: She will be driving at 6. For they: They will be driving at 6. As a question: Will you be driving at 6? As a negative: I will not be driving at 6. Say all five out loud. If the she-line drops will be driving, repeat it twice. Nervous speakers lose that piece.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four lines carry will be driving at 6. Notes closed; mouth holds them.
 
-Here is the turn: I will be driving at 6. Call me after 8. This time tomorrow I will be reviewing the plan. I will not be at my desk. Then ask: Will you be free at 6? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I will be driving at 6. Call me after 8. This time tomorrow I will be reviewing the plan. I will not be at my desk. Then ask: Will you be free at 6? Stop there: telling a caller you will be driving at 6 and free after 8 needs no fifth line.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Office, street, home: will be driving at 6 wears three lines.
 
-Office: "I will be planning with the team from 2 to 3." Street: "I will be on the metro at 7." Home: "I will be cooking around 8. Text me instead." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I will be planning with the team from 2 to 3." Street: "I will be on the metro at 7." Home: "I will be cooking around 8. Text me instead." Office line, for the team planning with you from 2 to 3. Street line: for someone expecting you off the metro at 7. Home line: at home when cooking at 8 means text, do not call. One listener today. Other will be driving at 6 versions wait a day.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I will be planning with the team from 2 to 3." Street: "I will be on th
 
 Do not keep "I will driving at 6". Keep "I will be driving at 6".
 
-Be has to sit between will and driving.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Be has to sit between will and driving.  Translation built that line, and will driving drops the be that carries the busy-at-6 meaning. Keep "I will be driving at 6" loaded.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Once wrong, twice right; pass two settles will be driving.
 
-If you stall on the repair, say "Let me think." and then "I will be driving at 6, so call me after 8". If it is only a promise, with no clock minute in the middle, use the simple future: I will call you after 8.
+Repair stalls? "Let me think." Land on "I will be driving at 6, so call me after 8", will be driving clean. If it is only a promise, with no clock minute in the middle, use the simple future: I will call you after 8.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Wrong on purpose once, right twice; that contrast saves will be driving.
 
 ### 5.1 The slip and the fix
 
@@ -88,130 +90,130 @@ voice: en-US
 line: I will be driving at 6 | Be has to sit between will and driving.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Play, pause, repeat in the gap. Keep will be driving clean; leave the next line unread.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadow will be driving at 6: a breath behind the voice, not after the paragraph. Five to ten lines is one sitting; 0.75× if will be driving breaks, then 1×.
 
 :::speak
 voice: en-US
 line: I will be driving at 6, so call me after 8. | At 6 you will be in the middle of driving. The call should wait.
-line: I will be planning with the team from 2 to 3. | Use this with a teammate or a manager.
-line: I will be on the metro at 7. | Use this outside, with a driver, a shop, or a stranger.
-line: I will be cooking around 8. Text me instead. | Use this at home, with family or the people you live with.
+line: I will be planning with the team from 2 to 3. | At work, for the team planning with you from 2 to 3.
+line: I will be on the metro at 7. | Outside version: for someone expecting you off the metro at 7.
+line: I will be cooking around 8. Text me instead. | Home version: at home when cooking at 8 means text, do not call.
 line: I will be driving at 6. | Be has to sit between will and driving.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Will you be free at 6? | Ask this back so the other person has a turn.
-line: Call me after 8. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | A breath before will be driving at 6 lands; finish the line.
+line: Will you be free at 6? | Hand over the turn; their answer buys time on will be driving at 6.
+line: Call me after 8. | Turn detail; add only while they follow will be driving at 6.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Check will be driving at 6 playback: be before driving: will be driving intact, steady pace, stress on the meaning word. Note one fix and stop.
 
 ## Summary
 
 - **1. Say the pattern first.** Say this first: "I will be driving at 6, so call me after 8". At 6 you will be in the middle of driving. The call should wait.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The four-line will be driving at 6 turn, from memory.
 - **4. The mistake and the repair.** Do not keep "I will driving at 6". Keep "I will be driving at 6".
-- **4. Edge.** Do not change your city or your job in this first pass.
-- **5. Edge.** If an ending drops, say the line twice.
+- **4. Edge.** Keep at 6 and after 8 in this pass; the clock time is the point.
+- **5. Edge.** If will be driving slips, say it twice more.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say the main line — will be driving at 6 — as yourself.
 
 :::answer
-**Answer:** Model: I will be driving at 6, so call me after 8. Do not change your city or your job in this first pass.
+**Answer:** Model: I will be driving at 6, so call me after 8. Keep at 6 and after 8 in this pass; the clock time is the point.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly, ears on will be driving.
+2. Talking speed, will be driving at 6 as real talk.
 3. Keep this wording: I will be driving at 6, so call me after 8
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish with will be driving intact.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep at 6 and after 8 in this pass; the clock time is the point.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Same will be driving at 6 fact, about someone else.
 
 :::answer
-**Answer:** Model: She will be driving at 6. If an ending drops, say the line twice.
+**Answer:** Model: She will be driving at 6. If will be driving slips, say it twice more.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass, will be driving through the change.
+2. Normal pace on will be driving at 6, no pause before the change.
 3. Keep this wording: She will be driving at 6
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, same will be driving at 6 line again.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If will be driving slips, say it twice more.
 :::
 
-3. Say the negative, so the no is clear.
+3. Negative next; the no in will be driving at 6, unmistakable.
 
 :::answer
-**Answer:** Model: I will not be driving at 6. A head shake is not a sentence.
+**Answer:** Model: I will not be driving at 6. Say the no in words; will be driving at 6 needs them.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly; make will be driving at 6 unmissable.
+2. Talking speed, as you would for the team planning with you from 2 to 3.
 3. Keep this wording: I will not be driving at 6
-4. If you stall, say Let me think, then finish the line.
+4. Word missing? Let me think, finish will be driving at 6 plainly.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no in words; will be driving at 6 needs them.
 :::
 
-4. Turn it into a question.
+4. Turn will be driving at 6 into a question.
 
 :::answer
-**Answer:** Model: Will you be driving at 6? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Will you be driving at 6? Stop after asking on will be driving at 6; let them answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask will be driving at 6 slowly, same care.
+2. Ask will be driving at 6 at talking speed; actually wait.
 3. Keep this wording: Will you be driving at 6?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, ask "Will you be free at 6?" whole.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Stop after asking on will be driving at 6; let them answer.
 :::
 
-5. Repair the wrong line.
+5. Repair the wrong will be driving at 6 line.
 
 :::answer
 **Answer:** Model: I will be driving at 6. Be has to sit between will and driving.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow repaired line, will be driving clean.
+2. Normal pace; hear will be driving at 6 fixed.
 3. Keep this wording: I will be driving at 6
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, "I will be driving at 6" again.
 
 **Edges:** Be has to sit between will and driving.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Two lines on will be driving at 6: fact, then detail.
 
 :::answer
 **Answer:** Model: I will be driving at 6, so call me after 8. Call me after 8. If it is only a promise, with no clock minute in the middle, use the simple future: I will call you after 8.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Both will be driving at 6 lines slowly, pause between.
+2. Both will be driving at 6 lines, talking speed, no rush.
 3. Keep this wording: I will be driving at 6, so call me after 8. Call me after 8.
-4. If you stall, say Let me think, then finish the line.
+4. Line two stalls? Let me think, land will be driving at 6 detail.
 
 **Edges:** If it is only a promise, with no clock minute in the middle, use the simple future: I will call you after 8.
 :::
 
 ## Assignment
 
-Today, say "I will be driving at 6, so call me after 8" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. If it is only a promise, with no clock minute in the middle, use the simple future: I will call you after 8.
+Assignment: "I will be driving at 6, so call me after 8" in real life, telling a caller you will be driving at 6 and free after 8, one detail added. One take, check will be driving. If it is only a promise, with no clock minute in the middle, use the simple future: I will call you after 8.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze on will be driving at 6. Which line stays ready?
 ---
 Keep this line ready: "I will be driving at 6, so call me after 8". At 6 you will be in the middle of driving. The call should wait. Use it for an action that will be in progress at a future clock time. This time tomorrow I will be reviewing the plan. Tell people you will be busy at that minute.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall mid-line? "Let me think." Back to "I will be driving at 6, so call me after 8"; no new will be driving at 6 story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order do will be driving at 6 pieces come in?
 ---
 Will be plus verb-ing. I will be driving. Do not say I will driving. Be is required.
 
@@ -219,34 +221,34 @@ At 6, this time tomorrow, during the call. The time word points at the minute wh
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People understand my wrong will be driving at 6 line. Why change?
 ---
 Be has to sit between will and driving. The line to keep is: "I will be driving at 6".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing costs listeners effort: will driving drops the be that carries the busy-at-6 meaning. Right line spares them.
 :::
 
 :::qa
-What is one version of this line at work?
+What does will be driving at 6 sound like at work?
 ---
-Use this with a teammate or a manager. The line is: "I will be planning with the team from 2 to 3".
+Built for the team planning with you from 2 to 3. The line is: "I will be planning with the team from 2 to 3".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Standup or message: one line, for the team planning with you from 2 to 3. Blocker only if real.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Will be driving at 6 outside work, no office words — how?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I will be on the metro at 7". Use this at home, with family or the people you live with. Say: "I will be cooking around 8. Text me instead".
+For outside: for someone expecting you off the metro at 7. Say: "I will be on the metro at 7". For home: at home when cooking at 8 means text, do not call. Say: "I will be cooking around 8. Text me instead".
 
-You can also use the short turn: I will be driving at 6 Call me after 8 This time tomorrow I will be reviewing the plan I will not be at my desk
+Short turn, will be driving at 6 without office words: I will be driving at 6 Call me after 8 This time tomorrow I will be reviewing the plan I will not be at my desk
 :::
 
 :::qa
-What do I say if I forget a word?
+Word in will be driving at 6 goes missing — what then?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Plain word for will be driving at 6; perfect noun later.
 
-You can also ask: "Will you be free at 6?" Giving the other person a turn buys you a second.
+Or hand it over: "Will you be free at 6?" Asking "Will you be free at 6?" buys you that second.
 :::
 

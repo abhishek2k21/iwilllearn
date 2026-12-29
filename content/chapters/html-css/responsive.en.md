@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Responsive means the layout changes with the screen, without taking zoom away from the user. A mobile browser used to assume old sites were about 980 pixels wide and then shrink them. The viewport meta stops that and sets the width to the device width. After that, CSS media queries say when one column should become two. Write the layout that works on a small screen first. The large screen adds to it.
+A market stall folds narrow in a small lane and opens wide in an open ground, without changing its goods. Responsive layout does that with the screen, reflowing the same content to fit.
 
-Units are part of responsive too. px is fixed. rem is a multiple of the root font size, so if the user enlarges the font, spacing can enlarge too. em is a multiple of the current element's font. A percent is relative to the containing block. Giving an image max-width: 100% and height: auto is the cheapest fluid fix. Turning zoom off with user-scalable=no breaks accessibility. Do not write it.
+Responsive means the layout changes with the screen, without taking zoom away from the user. The viewport meta stops that and sets the width to the device width. After that, CSS media queries say when one column should become two. Write the layout that works on a small screen first. The large screen adds to it.
+
+px is fixed. rem is a multiple of the root font size, so if the user enlarges the font, spacing can enlarge too. em is a multiple of the current element's font. A percent is relative to the containing block. Giving an image max-width: 100% and height: auto is the cheapest fluid fix.
 
 ## 1. The viewport
 

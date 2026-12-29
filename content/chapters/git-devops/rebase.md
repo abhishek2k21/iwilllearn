@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Rebase karna apne train coaches ko purani patri se utha kar, ek-ek karke, sabse naye engine ke peeche jodne jaisa hota hai. Coaches mein wahi passengers hain, par har coupling nayi banti hai.
+
 Jab `main` aage badh jaata hai aur aapki feature branch purani tip se nikli hoti hai, to aapka code purane base par test hota rehta hai. Rebase aapki commits ko nayi tip par dubara apply karta hai—isse final files aksar merge jaisi hi hoti hain, par history seedhi line ban jaati hai aur har commit ki ID badal jaati hai. Asli kaam mein agar kisi aur ke pull kiye hue commits ko rebase kar ke force-push kar diya jaaye, to unka kaam branch se gayab ho sakta hai—yeh chapter usi replay aur uske sahi istemal ko samjhata hai.
 
 ## Definition

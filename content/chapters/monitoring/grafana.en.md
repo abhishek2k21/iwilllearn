@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Grafana is like a glass display board wired to meters in another room: it draws what the meters report, but it is not the meter itself. An empty board with the right frame invents no readings.
+
 Grafana renders interactive dashboards by querying time-series data sources such as Prometheus, where each individual chart or table is called a panel. In our sample JSON, the dashboard title is `Checkout starter` and the `panels` array is intentionally empty so that no fake series numbers have to be invented. You can explore the official [Grafana](https://grafana.com/docs/grafana/latest/) documentation for full schema details; as always, never place secrets or account IDs in metric labels, and note that this page does not start Prometheus.
 
 The `time` block (`from: now-1h` to `to: now`) simply defines the UI query window rather than a measured result—it does not tell you how many requests arrived in the last hour. Similarly, the LinkedIn reference is just the company card rather than their internal dashboard, and no datasource `uid` is included in this empty starter file. Always verify a metric's type (counter, gauge, or histogram) before interpreting its numbers.

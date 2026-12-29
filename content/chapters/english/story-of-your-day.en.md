@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I left at seven, the cab was late, and I still made the standup". Left at seven, the cab was late, and you still made the standup. Past, three facts. At home or with a friend. Five sentences. One problem, one result. Not a live commentary. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+At dinner someone asks how your day went, and you stop after "it was fine." Tell the day in three steps: "I left at seven, the cab was late, and I still made the standup."
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "So today so much happened, you will not believe" into "The cab was late. I took the metro. I was ten minutes late". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Begin with time, problem, action, result, in one line: "I left at seven, the cab was late, and I still made the standup". Left at seven, the cab was late, and you still made the standup. Past, three facts. At home or with a friend. Five sentences. One problem, one result. Not a live commentary.
+
+Sequence: 'made the standup', time, problem, action, result, three listeners, "So today so much happened, you will not believe" into "The cab was late. I took the metro. I was ten minutes late". One phone take, ears on ten minutes, not forty.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "I left at seven, the cab was late, and I still made the standup". Left at seven, the cab was late, and you still made the standup. Past, three facts.
+Open with time, problem, action, result: "I left at seven, the cab was late, and I still made the standup". Left at seven, the cab was late, and you still made the standup. Past, three facts.
 
-At home or with a friend. Five sentences. One problem, one result. Not a live commentary. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+At home or with a friend. Five sentences. One problem, one result. Not a live commentary. Use the line once today, with the four-o'clock-build team. Leave them the day, in order and nothing extra. If the sentence bends toward Hindi, return to 'made the standup'.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Do not start at the top of the flow. Start where time, problem, action, result sits; that is what keeps 'made the standup' clean.
 
-Start: I left at seven. Problem: The cab did not move. Action: I took the metro. Result: Ten minutes late, dinner made. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I left at seven, the cab was late, and I still made the standup" again.
+Start: I left at seven. Problem: The cab did not move. Action: I took the metro. Result: Ten minutes late, dinner made. Let the point choose the line. Lost? "Let me think." first, "I left at seven, the cab was late, and I still made the standup" second.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ The cab did not move. I cancelled and took the metro. I was ten minutes late. I 
 
 Cut the chain of and then.
 
-Cut the chain of and then. After the problem, say the result, so the story is not only a complaint. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I left at seven, the cab was late, and I still made the standup".
+Cut the chain of and then. After the problem, say the result, so the story is not only a complaint. First pass for accuracy on ten minutes, not forty, second for pace. Lost midway: "Let me think.", then "I left at seven, the cab was late, and I still made the standup".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four spoken lines, from memory, holding the day, in order.
 
-Here is the turn: I left at seven. The cab did not move. I took the metro. I was ten minutes late. Then ask: How was your day, in one problem and one result? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Out loud, to the four-o'clock-build team: I left at seven. The cab did not move. I took the metro. I was ten minutes late. Then ask: How was your day, in one problem and one result? End on the question. The four-o'clock-build team can pull the next detail out of you.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Three rooms, one load of the day, in order — the four-o'clock-build team first, then the rain-at-gate listener, then family eating burnt rice.
 
-Office: "The build failed at four. I found the bad test and reran it." Street: "The rain started at the gate. I waited ten minutes, then walked." Home: "I cooked, the rice burned a little, and we ate anyway." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "The build failed at four. I found the bad test and reran it." Street: "The rain started at the gate. I waited ten minutes, then walked." Home: "I cooked, the rice burned a little, and we ate anyway." That version is for the four-o'clock-build team. Outside work, that one fits the rain-at-gate listener. At home, save that one for family eating burnt rice. One room today. The other two versions of time, problem, action, result wait their turn.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "The build failed at four. I found the bad test and reran it." Street: "
 
 Do not keep "So today so much happened, you will not believe". Keep "The cab was late. I took the metro. I was ten minutes late".
 
-Believe gives no fact. The metro and ten minutes do.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Believe gives no fact. The metro and ten minutes do.  Habit, not carelessness. Answer with 'made the standup' until time, problem, action, result is automatic.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong once, right twice; last sound in your ear: ten minutes, not forty.
 
-If you stall on the repair, say "Let me think." and then "I left at seven, the cab was late, and I still made the standup". Do not steal someone else's story. Keep I heard that Priya until it is actually your story.
+Lost the repair? "Let me think.", breathe, and land "I left at seven, the cab was late, and I still made the standup". Do not steal someone else's story. Keep I heard that Priya until it is actually your story.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Name the slip once, replace it with 'made the standup' twice. Tomorrow, the four-o'clock-build team gets that version.
 
 ### 5.1 The slip and the fix
 
@@ -94,11 +96,11 @@ line: I went to the office in the morning. | Past.
 line: I lost ten minutes, not the day. | A number.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+One play, one repeat of 'made the standup', watching ten minutes, not forty.
 
 ## 6. A real dialogue
 
-This is a conversation you can have today. Names are ordinary. Nothing here is a private script from a company. Read both parts, then cover one side and answer from memory.
+This exchange runs through the seven-to-dinner day, with ordinary names and no company script. Read both sides, cover one, and answer from memory — watch ten minutes, not forty.
 
 ### 6.1 Listen, then speak
 
@@ -127,7 +129,7 @@ line: Kabir: Did any of them decide something? | A real follow-up.
 
 ## 7. Hindi-to-English traps
 
-A trap is a line that is grammatical in your head because each English word replaced a Hindi word. Listeners still stumble. Say the right column, not the left.
+These traps are Hindi sentences with English words pasted in; the rain-at-gate listener still stumbles over them. Say the natural line, especially around 'made the standup'.
 
 ### 7.1 Do not say the left line
 
@@ -167,11 +169,11 @@ line: You: Good. I will wash up and come. | A next step.
 
 ### 8.2 Swap tomorrow
 
-Record yourself on the phone voice memo. Play it once. Mark one rushed word and one missing pause. Do not re-record ten times. One clean second take is enough.
+Record both sides of the seven-to-dinner day on the phone. Play it once, mark where ten minutes, not forty rushed or a pause vanished, and do one clean second take.
 
 ## 9. Say it in three ways
 
-The fact stays the same. The tone changes. Casual is for a friend. Neutral is the line you can use with a neighbour or a colleague. Polite is for a stranger, a doctor, a bank, or a client.
+The day, in order stays fixed; only the tone moves. Casual suits a friend, neutral suits the rain-at-gate listener, and polite is for when respect matters more than speed.
 
 ### 9.1 Same fact, three tones
 
@@ -179,36 +181,36 @@ Say the day was long.
 
 :::speak
 voice: en-US
-line: Long day. | Casual, with a friend.
-line: It was a long day. | Neutral, the everyday line.
-line: It was a long day, and I am glad to be home. | Polite, when you need respect.
+line: Long day. | Casual, to say the day was long with a friend.
+line: It was a long day. | Neutral, to say the day was long every day.
+line: It was a long day, and I am glad to be home. | Polite, to say the day was long with respect.
 :::
 
 Say the cab did not move.
 
 :::speak
 voice: en-US
-line: The cab sat there. | Casual, with a friend.
-line: The cab did not move. | Neutral, the everyday line.
-line: The cab did not move, so I took the metro. | Polite, when you need respect.
+line: The cab sat there. | Casual, to say the cab did not move with a friend.
+line: The cab did not move. | Neutral, to say the cab did not move every day.
+line: The cab did not move, so I took the metro. | Polite, to say the cab did not move with respect.
 :::
 
 Say you still arrived.
 
 :::speak
 voice: en-US
-line: I made it. | Casual, with a friend.
-line: I was only ten minutes late. | Neutral, the everyday line.
-line: I was ten minutes late, and I still made it. | Polite, when you need respect.
+line: I made it. | Casual, to say you still arrived with a friend.
+line: I was only ten minutes late. | Neutral, to say you still arrived every day.
+line: I was ten minutes late, and I still made it. | Polite, to say you still arrived with respect.
 :::
 
 ### 9.2 Pick before you speak
 
-Before you speak, name the listener in your head: friend, colleague, or stranger. Then pick one of the three lines. Do not mix a casual opener with a polite request in the same breath.
+Name the listener first — friend, the rain-at-gate listener, or someone you must respect — then pick that tone for 'made the standup'. Do not open casual and close polite.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Ride half a second behind the voice for time, problem, action, result. If a line trips you, drop to 0.75×, recover ten minutes, not forty, and climb back to 1×.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: How was your day? | Their turn.
 line: It was a long day. | A summary.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Listen back for ten minutes, not forty, one rushed word, and one missing pause around 'made the standup'. Write that down and end the drill.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "I left at seven, the cab was late, and I still made the standup". Left at seven, the cab was late, and you still made the standup. Past, three facts.
+- **1. Say the line first.** 'made the standup', like this: "I left at seven, the cab was late, and I still made the standup". Left at seven, the cab was late, and you still made the standup. Past, three facts.
 - **2. How the line is built.** I left the office at seven.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four spoken lines, from memory, holding the day, in order.
 - **4. The mistake and the repair.** Do not keep "So today so much happened, you will not believe". Keep "The cab was late. I took the metro. I was ten minutes late".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep 'made the standup' unchanged this pass.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'made the standup' to the four-o'clock-build team.
 
 :::answer
-**Answer:** Model: I left at seven, the cab was late, and I still made the standup. Do not change your city or your job in this first pass.
+**Answer:** Model: I left at seven, the cab was late, and I still made the standup. Keep 'made the standup' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'made the standup', slowly; watch ten minutes, not forty.
+2. Talking pace, for the four-o'clock-build team.
 3. Keep this wording: I left at seven, the cab was late, and I still made the standup
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'made the standup'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'made the standup' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the four-o'clock-build team.
 
 :::answer
-**Answer:** Model: The build failed at four. I found the bad test and reran it. If an ending drops, say the line twice.
+**Answer:** Model: The build failed at four. I found the bad test and reran it. Blurred ten minutes, not forty? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the four-o'clock-build team.
+2. Normal pace; time, problem, action, result unchanged.
 3. Keep this wording: The build failed at four. I found the bad test and reran it
-4. If you stall, say Let me think, then finish the line.
+4. Stall on time, problem, action, result? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred ten minutes, not forty? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean time, problem, action, result line, once.
 
 :::answer
-**Answer:** Model: The cab was late. I took the metro. I was ten minutes late. Say it once, clearly, and stop.
+**Answer:** Model: The cab was late. I took the metro. I was ten minutes late. One clean pass at time, problem, action, result, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land ten minutes, not forty.
+2. Normal pace; do not rush ten minutes, not forty.
 3. Keep this wording: The cab was late. I took the metro. I was ten minutes late
-4. If you stall, say Let me think, then finish the line.
+4. Stall on ten minutes, not forty? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at time, problem, action, result, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the rain-at-gate listener; hand over the turn.
 
 :::answer
-**Answer:** Model: How was your day, in one problem and one result? Stop after the question. Do not answer it yourself.
+**Answer:** Model: How was your day, in one problem and one result? After the question, let the rain-at-gate listener answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the rain-at-gate listener again at normal pace; leave the gap empty.
 3. Keep this wording: How was your day, in one problem and one result?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on time, problem, action, result? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the rain-at-gate listener answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "So today so much happened, you will not believe" out loud.
 
 :::answer
 **Answer:** Model: The cab was late. I took the metro. I was ten minutes late. Believe gives no fact. The metro and ten minutes do.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: The cab was late. I took the metro. I was ten minutes late
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair ten minutes, not forty.
 
 **Edges:** Believe gives no fact. The metro and ten minutes do.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. The day, in order, plus one detail.
 
 :::answer
 **Answer:** Model: I left at seven, the cab was late, and I still made the standup. The cab did not move. Do not steal someone else's story. Keep I heard that Priya until it is actually your story.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. The day, in order, slowly, two lines.
+2. Both lines at talking pace: the day, in order.
 3. Keep this wording: I left at seven, the cab was late, and I still made the standup. The cab did not move.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land ten minutes, not forty.
 
 **Edges:** Do not steal someone else's story. Keep I heard that Priya until it is actually your story.
 :::
 
 ## Assignment
 
-Today, say "I left at seven, the cab was late, and I still made the standup" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not steal someone else's story. Keep I heard that Priya until it is actually your story.
+One assignment: "I left at seven, the cab was late, and I still made the standup" plus one detail, recorded once. Your only homework in the playback is ten minutes, not forty. Do not steal someone else's story. Keep I heard that Priya until it is actually your story.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'made the standup'. First line?
 ---
 Keep this line ready: "I left at seven, the cab was late, and I still made the standup". Left at seven, the cab was late, and you still made the standup. Past, three facts. At home or with a friend. Five sentences. One problem, one result. Not a live commentary.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Say "Let me think.", find ten minutes, not forty in your head, and finish the same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does time, problem, action, result sit?
 ---
 I left the office at seven. The cab did not move. I cancelled and took the metro. I was ten minutes late. I still made dinner.
 
@@ -335,34 +337,34 @@ Cut the chain of and then. After the problem, say the result, so the story is no
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"So today so much happened, you will not believe" feels close enough. Why change it?
 ---
 Believe gives no fact. The metro and ten minutes do. The line to keep is: "The cab was late. I took the metro. I was ten minutes late".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+A guessable line is a tax on family eating burnt rice. 'made the standup' removes the tax and keeps the day, in order intact.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use time, problem, action, result with the four-o'clock-build team?
 ---
-Use this with a teammate or a manager. The line is: "The build failed at four. I found the bad test and reran it".
+For the four-o'clock-build team. The line is: "The build failed at four. I found the bad test and reran it".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+One line to the four-o'clock-build team is a complete update here. Padding it buries time, problem, action, result.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the rain-at-gate listener or family eating burnt rice, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "The rain started at the gate. I waited ten minutes, then walked". Use this at home, with family or the people you live with. Say: "I cooked, the rice burned a little, and we ate anyway".
+For the rain-at-gate listener. Say: "The rain started at the gate. I waited ten minutes, then walked". For family eating burnt rice. Say: "I cooked, the rice burned a little, and we ate anyway".
 
 You can also use the short turn: I left at seven The cab did not move I took the metro I was ten minutes late
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'made the standup'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Pause on "Let me think.", pick the everyday word, and finish. Chasing the perfect noun loses the rain-at-gate listener.
 
-You can also ask: "How was your day, in one problem and one result?" Giving the other person a turn buys you a second.
+You can also ask: "How was your day, in one problem and one result?" Handing the rain-at-gate listener that turn also buys you a second to find ten minutes, not forty.
 :::
 

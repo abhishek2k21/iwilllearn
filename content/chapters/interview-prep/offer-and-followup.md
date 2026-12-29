@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Offer letter aa gaya hai aur HR phone par abhi haan sunna chahta hai. Pehle minute mein haan mat bolo, waqt lo: "Thank you for the conversation. I am interested. I will read the offer and reply by tomorrow evening."
+
 Is chapter ki pehli line yeh hai: "Thank you for the conversation. I am interested. I will read the offer and reply by tomorrow evening". Baat ke liye shukriya. Interest hai. Offer padh ke kal shaam tak reply. Interview ke baad chhota note. Offer aaye to padho, ek din lo, phir likh ke jawab. Phone pe haan mat bolo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I accept, send the letter whenever" ki jagah "Thank you. I will read the offer and reply by tomorrow evening". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

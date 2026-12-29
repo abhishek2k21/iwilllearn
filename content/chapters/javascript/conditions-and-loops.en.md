@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A program does not stay in a straight line when it decides or repeats. if chooses one branch. A loop repeats one job while a condition stays true. In this chapter you will write if, else if, switch, for, and while. break stops the loop at once. continue skips only this iteration and moves to the next. The sample files show both on a fare and on a list of fares.
+A road fork makes you choose one turning, and a roundabout makes you circle until your exit comes. if is that fork, and a loop is those laps, repeated while the condition stays true.
 
-A condition wants a boolean, but JavaScript treats any value as truthy or falsy. 0, -0, 0n, an empty string, null, undefined, NaN, and false are falsy. Other values are truthy, including an empty array. So if (fare) is wrong when a fare of 0 is valid. Write if (fare > 0). switch uses strict equality. A for index should be let, not var, so each iteration has its own block binding.
+if chooses one branch. A loop repeats one job while a condition stays true. break stops the loop at once. continue skips only this iteration and moves to the next.
+
+A condition wants a boolean, but JavaScript treats any value as truthy or falsy. 0, -0, 0n, an empty string, null, undefined, NaN, and false are falsy. Other values are truthy, including an empty array. So if (fare) is wrong when a fare of 0 is valid. Write if (fare > 0). A for index should be let, not var, so each iteration has its own block binding.
 
 ## 1. if and else
 

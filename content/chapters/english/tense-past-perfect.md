@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I had tested the build before I raised the pull request". Pull request se pehle test ho chuka tha. Dono past hain, pehli action had se. Jab order matter kare. I had checked the size before I ordered. Agar order clear hai to simple past bhi chal sakta hai, lekin had doubt hata deta hai. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Pull request uthane se pehle build test ho chuka tha, aur senior yahi order pooch raha hai. Pehle wala kaam pehle rakho: "I had tested the build before I raised the pull request."
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I have tested the build before I raised the pull request" ki jagah "I had tested the build before I raised the pull request". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Pehle test ho chuka ki pehli line yeh hai: "I had tested the build before I raised the pull request". Pull request se pehle test ho chuka tha. Dono past hain, pehli action had se. Jab order matter kare. I had checked the size before I ordered. Agar order clear hai to simple past bhi chal sakta hai, lekin had doubt hata deta hai. Pehle bolo, phir samjho: review jahan testing pull request se pehle hui.
+
+Order: pehle test ho chuka wali line, uske hisse, phir office, street, ghar. Phir galat line ko sahi line mein badlo: "I have tested the build before I raised the pull request" ki jagah "I had tested the build before I raised the pull request". Ek baar record karo; playback mein had tested tika to ho gaya.
 
 ## 1. Pehle pattern bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I had tested the build before I raised the pull request". Pull request se pehle test ho chuka tha. Dono past hain, pehli action had se.
 
-Jab order matter kare. I had checked the size before I ordered. Agar order clear hai to simple past bhi chal sakta hai, lekin had doubt hata deta hai. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Jab order matter kare. I had checked the size before I ordered. Agar order clear hai to simple past bhi chal sakta hai, lekin had doubt hata deta hai. Aaj pehle test ho chuka samjhao mat. Line use karo — review jahan testing pull request se pehle hui — aur ruko.
 
 ### 1.2 Timeline dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Pehle flow chalo, warna sahi shabdon mein bhi pehle test ho chuka galat lagega.
 
-Earlier: Pehli action: I had tested the build. Later: Doosri: I raised the pull request. Now: Dono kal ki baat hai, aaj nahi. Order: Before order saaf karta hai. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Earlier: Pehli action: I had tested the build. Later: Doosri: I raised the pull request. Now: Dono kal ki baat hai, aaj nahi. Order: Before order saaf karta hai. Usi point wali line bolo, paas wali nahi. Atko to Let me think, phir "I had tested the build before I raised the pull request". Khamoshi mein pehle test ho chuka kho jaayega.
 
 ## 2. Line kaise banti hai
 
@@ -41,23 +43,23 @@ I had tested. She had tested. Have tested before I raised mat bolo. Have present
 
 ### 2.2 Paanch roop
 
-Insaan badlo, fact mat badlo.
+Insaan badlo, pehle test ho chuka mat badlo.
 
-Fact wahi rakho, insaan badlo. Khud ke liye: I had tested the build. She ke liye: She had tested the build. They ke liye: They had tested the build. Sawal: Had you tested the build? Negative: I had not tested the build. Paanchon line zor se bolo. Agar she wali line ka ant gir jaye to us line ko do baar aur bolo. Nervous hone pe yahi hissa girta hai.
+Pehle test ho chuka wahi rakho, insaan badlo. Khud ke liye: I had tested the build. She ke liye: She had tested the build. They ke liye: They had tested the build. Sawal: Had you tested the build? Negative: I had not tested the build. Paanchon line zor se bolo. She wali line mein had tested gire to do baar aur bolo. Nervous mein yahi girta hai.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line pehle test ho chuka ki, yaad se, padhi hui nahi.
 
 Maine pehle test kiya, phir pull request uthayi. Jab main join hua, meeting shuru ho chuki thi. English mein wahi turn: I had tested the build. Then I raised the pull request. By the time I joined, the meeting had started. She had already left. Phir sawal: Had you tested it before you raised the pull request? Had you tested se order poochho.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Pehle test ho chuka rakho; in kaanon ke liye line badlo.
 
-Office: "I had read the ticket before the standup." — Standup se pehle ticket padh chuka tha. Street: "The cab had left before I reached the gate." — Main gate pe pahunchun usse pehle cab nikal chuki thi. Home: "I had locked the door before I remembered the keys." — Keys yaad aane se pehle darwaza lock ho chuka tha. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I had read the ticket before the standup." — Standup se pehle ticket padh chuka tha. Street: "The cab had left before I reached the gate." — Main gate pe pahunchun usse pehle cab nikal chuki thi. Home: "I had locked the door before I remembered the keys." — Keys yaad aane se pehle darwaza lock ho chuka tha. Aaj ek chuno, review jahan testing pull request se pehle hui ke paas wali; baaki kal.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I had read the ticket before the standup." — Standup se pehle ticket 
 
 "I have tested the build before I raised the pull request" mat bolo. "I had tested the build before I raised the pull request" bolo.
 
-Dono kaam past mein hain. Pehle wale pe had chahiye. Have ab wale result ke liye hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Dono kaam past mein hain. Pehle wale pe had chahiye. Have ab wale result ke liye hai.  Character ki galti nahi: have tested dono kaam ek level pe rakh deta hai, order gayab ho jaata hai. Repair "I had tested the build before I raised the pull request", muh mein taiyaar.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Slip suno, do saaf pass se dabao, had tested saaf.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I had tested the build before I raised the pull request" bolo. Agar sirf ek past action hai, had mat lagao. I tested it yesterday kaafi hai.
+Repair pe atko to Let me think, phir had tested saaf karke poori karo. Phir "I had tested the build before I raised the pull request" bolo. Agar sirf ek past action hai, had mat lagao. I tested it yesterday kaafi hai.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Zor se: galat ek, sahi do. Had tested tika to purani line haari.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: I had tested the build before I raised the pull request | Dono kaam past mein hain. Pehle wale pe had chahiye. Have ab wale result ke liye hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Play, ruko, gap mein repeat, had tested saaf. Aage mat padho.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Aawaz se ek shabd peeche pehle test ho chuka. Chhota set, hile to 0.75×, had tested tike to 1×.
 
 :::speak
 voice: en-US
@@ -100,117 +102,117 @@ line: I had tested the build before I raised the pull request. | Pull request se
 line: I had read the ticket before the standup. | Standup se pehle ticket padh chuka tha.
 line: The cab had left before I reached the gate. | Main gate pe pahunchun usse pehle cab nikal chuki thi.
 line: I had locked the door before I remembered the keys. | Keys yaad aane se pehle darwaza lock ho chuka tha.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Pehle test ho chuka se pehle ek saans; phir main line poori karo.
 line: Had you tested it before you raised the pull request? | Had you tested se order poochho.
-line: Then I raised the pull request. | Turn ki doosri line, detail ke liye.
+line: Then I raised the pull request. | Turn detail; tabhi jodo jab woh pehle test ho chuka pe saath hon.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Pehle had tested suno, phir pace. Ek note; dusvaan take nahi.
 
 ## Summary
 
 - **1. Pehle pattern bolo.** Pehle yeh bolo: "I had tested the build before I raised the pull request". Pull request se pehle test ho chuka tha. Dono past hain, pehli action had se.
 - **2. Line kaise banti hai.** Had plus past participle.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Pehle test ho chuka ka char-line turn, yaad se.
 - **4. Galti aur repair.** "I have tested the build before I raised the pull request" mat bolo. "I had tested the build before I raised the pull request" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Is pass mein before I raised the pull request rakho.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Apni line — pehle test ho chuka — khud ki tarah bolo.
 
 :::answer
-**Jawab:** Model: I had tested the build before I raised the pull request. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I had tested the build before I raised the pull request. Is pass mein before I raised the pull request rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere, kaan had tested pe.
+2. Normal raftaar, pehle test ho chuka asli baat jaisa.
 3. Yeh shabd clear rakho: I had tested the build before I raised the pull request
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, had tested saaf khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Is pass mein before I raised the pull request rakho.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Wahi baat kisi aur par, had tested saaf.
 
 :::answer
-**Jawab:** Model: She had tested the build. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: She had tested the build. Had tested fisle to line do baar aur bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere pass, badlaav mein had tested saaf.
+2. Normal pace pehle test ho chuka par, badlaav se pehle pause nahi.
 3. Yeh shabd clear rakho: She had tested the build
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, wahi pehle test ho chuka line dubara.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Had tested fisle to line do baar aur bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Negative bolo; naa shabdon mein, had tested saaf.
 
 :::answer
-**Jawab:** Model: I had not tested the build. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I had not tested the build. Naa shabdon mein bolo; pehle test ho chuka ko shabd chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere; pehle test ho chuka miss na ho.
+2. Normal raftaar, pehle test ho chuka jaise office mein bologe.
 3. Yeh shabd clear rakho: I had not tested the build
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Shabd gayab? Let me think, pehle test ho chuka plain khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa shabdon mein bolo; pehle test ho chuka ko shabd chahiye.
 :::
 
-4. Sawal banao.
+4. Pehle test ho chuka ka sawal banao.
 
 :::answer
-**Jawab:** Model: Had you tested the build? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Had you tested the build? Pehle test ho chuka ka sawal poochh ke ruko; jawab unka.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere, wahi care.
+2. Pehle test ho chuka ka sawal normal raftaar pe; sach mein ruko.
 3. Yeh shabd clear rakho: Had you tested the build?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "Had you tested it before you raised the pull request?" poora poochho.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Pehle test ho chuka ka sawal poochh ke ruko; jawab unka.
 :::
 
-5. Galat line ko repair karo.
+5. Galat pehle test ho chuka line repair karo.
 
 :::answer
 **Jawab:** Model: I had tested the build before I raised the pull request. Dono kaam past mein hain. Pehle wale pe had chahiye. Have ab wale result ke liye hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Repair line dheere, had tested saaf.
+2. Normal pace; suno pehle test ho chuka theek hua.
 3. Yeh shabd clear rakho: I had tested the build before I raised the pull request
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "I had tested the build before I raised the pull request" dubara.
 
 **Edges:** Dono kaam past mein hain. Pehle wale pe had chahiye. Have ab wale result ke liye hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Pehle test ho chuka pe do line: fact, phir detail.
 
 :::answer
 **Jawab:** Model: I had tested the build before I raised the pull request. Then I raised the pull request. Agar sirf ek past action hai, had mat lagao. I tested it yesterday kaafi hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dono line dheere, beech pause.
+2. Dono pehle test ho chuka line normal raftaar, jaldi nahi.
 3. Yeh shabd clear rakho: I had tested the build before I raised the pull request. Then I raised the pull request.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Doosri line atke? Let me think, pehle test ho chuka detail land karo.
 
 **Edges:** Agar sirf ek past action hai, had mat lagao. I tested it yesterday kaafi hai.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I had tested the build before I raised the pull request" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Agar sirf ek past action hai, had mat lagao. I tested it yesterday kaafi hai.
+"I had tested the build before I raised the pull request" aaj dimagh mein nahi: review jahan testing pull request se pehle hui. Detail, recording, sirf had tested repair. Agar sirf ek past action hai, had mat lagao. I tested it yesterday kaafi hai.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main pehle test ho chuka pe freeze hota hoon. Kaun si line taiyaar rakhun?
 ---
 Pehli line yeh rakho: "I had tested the build before I raised the pull request". Pull request se pehle test ho chuka tha. Dono past hain, pehli action had se. Jab order matter kare. I had checked the size before I ordered. Agar order clear hai to simple past bhi chal sakta hai, lekin had doubt hata deta hai.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Line beech atko to "Let me think." Wapas "I had tested the build before I raised the pull request"; pehle test ho chuka ki nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Pehle test ho chuka ke hisse kis order mein aate hain?
 ---
 Had plus past participle. I had tested. She had tested. Have tested before I raised mat bolo. Have present perfect hai, past ke pehle wale kaam pe nahi.
 
@@ -218,23 +220,23 @@ By the time I joined, the meeting had started. Pehli action meeting, doosri join
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log meri galat pehle test ho chuka line samajh jaate hain. Kyun badlun?
 ---
 Dono kaam past mein hain. Pehle wale pe had chahiye. Have ab wale result ke liye hai. Sahi line: "I had tested the build before I raised the pull request".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess mein sunne wale ki mehnat lagti hai: have tested dono kaam ek level pe rakh deta hai, order gayab ho jaata hai. Sahi line woh bachati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Pehle test ho chuka office mein kaisa sunta hai?
 ---
 Standup se pehle ticket padh chuka tha. Line: "I had read the ticket before the standup".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Standup ya message: ek line — review jahan testing pull request se pehle hui. Blocker sirf asli ho to.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Pehle test ho chuka ghar-bahar kaise bolun, office shabd bina?
 ---
 Main gate pe pahunchun usse pehle cab nikal chuki thi. Keys yaad aane se pehle darwaza lock ho chuka tha.
 
@@ -242,10 +244,10 @@ Maine pehle test kiya, phir pull request uthayi. Jab main join hua, meeting shur
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Pehle test ho chuka ka shabd gayab ho to kya bolun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Shabd bhoolo to Let me think, phir pehle test ho chuka ka plain shabd. Khamoshi nahi. Phir pehle test ho chuka ka plain shabd; perfect noun baad mein.
 
-Had you tested se order poochho. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Had you tested se order poochho. "Had you tested it before you raised the pull request?" poochhna aapko woh second deta hai.
 :::
 

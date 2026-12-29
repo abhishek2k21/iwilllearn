@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+SLI, SLO, and SLA are like a thermometer reading, the temperature you aim to keep at home, and the landlord's written promise with a penalty. Measurement, target, and promise are three different papers.
+
 An SLI (Service Level Indicator) is the measurement that tells you how a service is performing, such as the percentage of requests that succeed. An SLO (Service Level Objective) is the internal target you set for that indicator—for example, 99.9% success—while an SLA (Service Level Agreement) is a formal customer-facing promise that often carries financial credits if breached. You can read the foundational guide in [Service Level Objectives](https://sre.google/sre-book/service-level-objectives/), and remember that this site does not run Grafana or Prometheus.
 
 In our sample YAML, both the `99.9` objective and the `30d` window are illustrative assumptions rather than a real Razorpay contract or measured account data. Every figure on this page is a learning example rather than a production number.

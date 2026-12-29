@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Semantic ka matlab hai ki tag ka naam uske kaam se milta ho. div ek khali dabba hai. Woh block banata hai, lekin yeh nahi kehta ki yeh navigation hai ya train ki row. Jab aap sahi naam chunte ho, browser, search tools, aur screen reader us hisse ko pehchaan sakte hain. CSS us hisse ko rang de sakti hai, lekin rang naam nahi banata. Is chapter mein aap landmarks aur chhote content tags seekhoge.
+Kamron ke sign board darwaza kholne se pehle bata dete hain: kitchen hai ya office. Semantic tags wohi sign board hain, page ke har hisse ko uske kaam se naam dete hue.
 
-Galat naam se page dikhta to hai, samajhta nahi. Ek link jo button jaisa paint hai phir bhi link hai, agar uspe href hai. Ek div jisme click listener hai button nahi banta jab tak aap button na likho. Shuruat mein paanch landmarks yaad rakho: header, nav, main, aur footer, aur zarurat pe aside. Phir article aur section ka farak. Naam pehle, class baad mein.
+Semantic ka matlab hai ki tag ka naam uske kaam se milta ho. div block banata hai, lekin yeh nahi kehta ki yeh navigation hai ya train ki row. Jab aap sahi naam chunte ho, browser, search tools, aur screen reader us hisse ko pehchaan sakte hain. CSS us hisse ko rang de sakti hai, lekin rang naam nahi banata.
+
+Galat naam se page dikhta to hai, samajhta nahi. Ek link jo button jaisa paint hai phir bhi link hai, agar uspe href hai. Ek div jisme click listener hai button nahi banta jab tak aap button na likho. Shuruat mein paanch landmarks yaad rakho: header, nav, main, aur footer, aur zarurat pe aside.
 
 ## 1. Naam kyun matter karta hai
 

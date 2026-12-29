@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Metric types car ke odometer, speedometer, aur trip log jaise hain: ek sirf badhta hai, ek upar-neeche hota hai, aur ek har hisse mein laga samay likhta hai. Speedometer ko kul doori samajhna har faisle ko galat raaste pe le jaata hai.
+
 Metric ek aisa named number hota hai jo time ke saath badalta hai, aur Prometheus mein iske chaar types hote hain: counter, gauge, histogram, aur summary. Yeh chapter pehle teen sikhata hai; summary quantiles client side par nikalta hai, jo instances ke beech aggregate nahi hote, isliye aam taur par histogram behtar hai. Counter sirf upar badhta hai—jaise ab tak kitni requests aayi hain—jabki gauge upar aur neeche dono ja sakta hai, jaise queue ki current length. Histogram values ko buckets mein rakhta hai, jaise request complete hone mein kitna time laga. Zyada detail ke liye [metric types](https://prometheus.io/docs/concepts/metric_types/) docs dekh sakte ho, aur dhyaan rakho ki yahan diye numbers sirf lesson lines hain, koi live server scrape nahi.
 
 Sample text mein `http_requests_total 3` aur `checkout_queue 4` sirf types samjhane ke liye likhe gaye hain. Yahan koi server scrape nahi hua, yeh Zerodha ka live queue size nahi hai, aur `3` aur `4` sirf seekhne ke liye placeholder numbers hain.

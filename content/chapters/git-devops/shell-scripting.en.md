@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A shell script is like a written instruction list handed to a fast, literal assistant: an empty blank or a stray space sends them to the wrong shelf. Strict mode is telling them to stop and report instead of guessing.
+
 Even a short shell script can hand `rm` or `cp` the wrong target when a variable is empty or contains a space that splits into two arguments. Without strict mode, the script keeps running past a failed command and hides the root cause. Interviewers ask about `set -euo pipefail`, quoting, and exit statuses. In production, an unquoted empty variable in a deploy script can silently wipe the wrong path—this chapter teaches you how to run shell scripts safely.
 
 ## Definition

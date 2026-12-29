@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-An array is an ordered list. The first item is at index 0, not 1. length is the count of items. The last index is length - 1. You add at the end with push. map runs a function on each item and builds a new array. filter keeps only the items that pass a test. The old array does not change from map or filter.
+Seats in a row keep their order, and each seat has its own number. An array is that row, with items reached by an index starting at 0.
 
-typeof [] is object. The array check is Array.isArray. Do not put for...in on an array. for...of gives values. Use a classic for when you need the index. The sample Stops.js prints cities. Prices.js prints tax and a filter. Both run in Node. Treating a list as a string is wrong. Characters of a string are not an array until you split.
+The first item is at index 0, not 1. length is the count of items. The last index is length - 1. You add at the end with push. map runs a function on each item and builds a new array. filter keeps only the items that pass a test. The old array does not change from map or filter.
+
+typeof [] is object. The array check is Array.isArray. Do not put for...in on an array. for...of gives values. Use a classic for when you need the index. Treating a list as a string is wrong.
 
 ## 1. Create and read
 

@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "The project cut the nightly run from forty minutes to eighteen". Project ne nightly run chaalees se atharah kiya. Ek result. Teen scripts: project, HR, client. Project mein problem action result. HR mein notice aur city. Client mein status aur ask. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+HR ne poochha, apne project ke baare mein batao, aur aap feature ginane lage. Natije se shuru karo: "The project cut the nightly run from forty minutes to eighteen." Ek number poori kahani se zyada bolta hai.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "It was a challenging project where I wore many hats" ki jagah "I split the flaky cases. The run went from forty minutes to eighteen". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Saabit karta number ek line mein aise aata hai: "The project cut the nightly run from forty minutes to eighteen". Project ne nightly run chaalees se atharah kiya. Ek result. Teen scripts: project, HR, client. Project mein problem action result. HR mein notice aur city. Client mein status aur ask. Saabit karta number chart se zyada muh mein aasan hai. 'to eighteen' se shuru karo, number mein result land hone do.
+
+Aise chalo: main line, saabit karta number, teen jagah, "It was a challenging project where I wore many hats" se "I split the flaky cases. The run went from forty minutes to eighteen". Ek record; 'forty to eighteen' check karo.
 
 ## 1. Pehle line bolo
 
 ### 1.1 Muh ki line
 
-Pehle yeh bolo: "The project cut the nightly run from forty minutes to eighteen". Project ne nightly run chaalees se atharah kiya. Ek result.
+Saabit karta number aise bolo: "The project cut the nightly run from forty minutes to eighteen". Project ne nightly run chaalees se atharah kiya. Ek result.
 
-Teen scripts: project, HR, client. Project mein problem action result. HR mein notice aur city. Client mein status aur ask. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Teen scripts: project, HR, client. Project mein problem action result. HR mein notice aur city. Client mein status aur ask. Aaj ek asli use: Friday-decision wala client ko bolo aur ruk jao. Poora bojh number mein result hai. Pehla draft translate ho jaye to 'to eighteen' ka ek aur pass, grammar lecture nahi.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Neeche ka har point saabit karta number ke ek hisse ko bachata hai. Apni line wala point chuno, warna 'to eighteen' galat land karega.
 
-Project: Problem, action, number. HR: Notice, city. Salary jab poochhe. Client: Status, phir decision. Plain: Slang nahi. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Project: Problem, action, number. HR: Notice, city. Salary jab poochhe. Client: Status, phir decision. Plain: Slang nahi. Point ko line se milao, zyada nahi. Atakna theek hai: "Let me think.", phir 'to eighteen' upar se.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ I split the flaky cases. The run went from forty minutes to eighteen. HR: thirty
 
 HR script mein salary tab bolo jab woh poochhe.
 
-HR script mein salary tab bolo jab woh poochhe. Client script mein slang nahi. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "The project cut the nightly run from forty minutes to eighteen" pe wapas aao.
+HR script mein salary tab bolo jab woh poochhe. Client script mein slang nahi. Itna dheere bolo ki 'forty to eighteen' sunai de, phir normal. Atakne pe "Let me think." aur "The project cut the nightly run from forty minutes to eighteen" se restart.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Turn ko char line pe rakho aur notes band rakho; bojh number mein result hai.
 
 Checkout test slow tha, flaky cases alag kiye, run atharah minute, ship date ka decision chahiye. English mein wahi turn: Checkout was slow to test. I split the flaky cases. The run took eighteen minutes. I need a decision on the ship date. Phir sawal: What was the result, in one number? Result ek number mein kya tha?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Dekho saabit karta number kapde kaise badalta hai: ek line Friday-decision wala client ke liye, ek notice-period wala HR caller ke liye, ek raat ki practice sunta parivaar ke liye.
 
-Office: "The fix is in. I need a yes or a no on Friday." — Fix aa gaya. Friday pe haan ya naa. Street: "I can join after thirty days. I live in Pune." — Tees din baad join. Pune mein rehta hoon. Home: "I will practise the project script once tonight." — Aaj raat project script ek baar. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "The fix is in. I need a yes or a no on Friday." — Fix aa gaya. Friday pe haan ya naa. Street: "I can join after thirty days. I live in Pune." — Tees din baad join. Pune mein rehta hoon. Home: "I will practise the project script once tonight." — Aaj raat project script ek baar. Aaj raat ki practice sunta parivaar chuno, ya baaki mein se ek, lekin sirf ek; saabit karta number ek kamre mein ek baar baithta hai.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "The fix is in. I need a yes or a no on Friday." — Fix aa gaya. Friday
 
 "It was a challenging project where I wore many hats" mat bolo. "I split the flaky cases. The run went from forty minutes to eighteen" bolo.
 
-Many hats check nahi hota. Atharah minute check hota hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Many hats check nahi hota. Atharah minute check hota hai.  Purani aadat ne slip banaya. 'to eighteen' number mein result bachata hai.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Slip ek hi baar suno. Phir Friday-decision wala client ko 'to eighteen' do baar, doosri dheere.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "The project cut the nightly run from forty minutes to eighteen" bolo. Agar number yaad na ho, number hatao. Kaam ka naam rakho.
+Pause chalega: "Let me think.", phir seedha "The project cut the nightly run from forty minutes to eighteen" pe, Friday-decision wala client ke liye. Agar number yaad na ho, number hatao. Kaam ka naam rakho.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip suno, phir 'to eighteen' do baar se outnumber karo. Yahi ratio saabit karta number baithata hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: I split the flaky cases. The run went from forty minutes to eighteen | Many hats check nahi hota. Atharah minute check hota hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Ek baar suno, gap 'forty to eighteen' wale pass se bharo. Aage mat padho.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Yahan shadowing matlab 'to eighteen' aur uske padosiyon ke peeche 0.75×, phir 1×. Ek sitting sirf yeh lines, kaan 'forty to eighteen' pe.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: The fix is in. I need a yes or a no on Friday. | Fix aa gaya. Friday pe ha
 line: I can join after thirty days. I live in Pune. | Tees din baad join. Pune mein rehta hoon.
 line: I will practise the project script once tonight. | Aaj raat project script ek baar.
 line: I split the flaky cases. The run went from forty minutes to eighteen. | Many hats check nahi hota. Atharah minute check hota hai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | 'to eighteen' se pehle ka pause, phir line poori karo.
 line: What was the result, in one number? | Result ek number mein kya tha?
-line: I split the flaky cases. | Turn ki doosri line, detail ke liye.
+line: I split the flaky cases. | Number mein result ki extra detail; poochhe to bolo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Take ko 'forty to eighteen' pe judge karo aur is pe ki number mein result pahuncha ya nahi. Ek note kaafi hai; zyada note delay ban jaate hain.
 
 ## Summary
 
-- **1. Pehle line bolo.** Pehle yeh bolo: "The project cut the nightly run from forty minutes to eighteen". Project ne nightly run chaalees se atharah kiya. Ek result.
+- **1. Pehle line bolo.** 'to eighteen' aise: "The project cut the nightly run from forty minutes to eighteen". Project ne nightly run chaalees se atharah kiya. Ek result.
 - **2. Line kaise banti hai.** Project: checkout was slow to test.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Turn ko char line pe rakho aur notes band rakho; bojh number mein result hai.
 - **4. Galti aur repair.** "It was a challenging project where I wore many hats" mat bolo. "I split the flaky cases. The run went from forty minutes to eighteen" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** 'to eighteen' is pass mein mat badlo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. 'to eighteen' Friday-decision wala client ko bolo.
 
 :::answer
-**Jawab:** Model: The project cut the nightly run from forty minutes to eighteen. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: The project cut the nightly run from forty minutes to eighteen. 'to eighteen' is pass mein mat badlo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. 'to eighteen' dheere; 'forty to eighteen' dekho.
+2. Bolne wali raftaar, Friday-decision wala client ke liye.
 3. Yeh shabd clear rakho: The project cut the nightly run from forty minutes to eighteen
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko? Let me think, phir 'to eighteen'.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** 'to eighteen' is pass mein mat badlo.
 :::
 
-2. Office wali line bolo.
+2. Friday-decision wala client ke liye kaam wali line.
 
 :::answer
-**Jawab:** Model: The fix is in. I need a yes or a no on Friday. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: The fix is in. I need a yes or a no on Friday. 'forty to eighteen' dhundla? Ek baar dheere repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Friday-decision wala client ke liye pehle dheere.
+2. Normal raftaar; saabit karta number mat badlo.
 3. Yeh shabd clear rakho: The fix is in. I need a yes or a no on Friday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Saabit karta number atke? Let me think, poora karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** 'forty to eighteen' dhundla? Ek baar dheere repeat karo.
 :::
 
-3. Sahi line saaf bolo.
+3. Saabit karta number ki saaf line, ek baar.
 
 :::answer
-**Jawab:** Model: I split the flaky cases. The run went from forty minutes to eighteen. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: I split the flaky cases. The run went from forty minutes to eighteen. Saabit karta number ka ek saaf pass, phir ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere saaf pass; 'forty to eighteen' land karo.
+2. Normal raftaar; 'forty to eighteen' jaldi mat karo.
 3. Yeh shabd clear rakho: I split the flaky cases. The run went from forty minutes to eighteen
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. 'forty to eighteen' pe atko? Let me think, saaf repeat.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Saabit karta number ka ek saaf pass, phir ruk jao.
 :::
 
-4. Sawal banao.
+4. Notice-period wala HR caller se sawal; turn unhe do.
 
 :::answer
-**Jawab:** Model: What was the result, in one number? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: What was the result, in one number? Sawal ke baad notice-period wala HR caller ko jawab dene do.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere poochho, phir ruko.
+2. Notice-period wala HR caller se normal raftaar pe dobara poochho; gap khaali chhodo.
 3. Yeh shabd clear rakho: What was the result, in one number?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Saabit karta number atke? Let me think, sawal poochh hi do.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad notice-period wala HR caller ko jawab dene do.
 :::
 
-5. Galat line ko repair karo.
+5. "It was a challenging project where I wore many hats" ko zor se repair karo.
 
 :::answer
 **Jawab:** Model: I split the flaky cases. The run went from forty minutes to eighteen. Many hats check nahi hota. Atharah minute check hota hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Slip ek baar dheere suno.
+2. Sahi line normal raftaar pe.
 3. Yeh shabd clear rakho: I split the flaky cases. The run went from forty minutes to eighteen
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Slip wapas? Let me think, 'forty to eighteen' repair karo.
 
 **Edges:** Many hats check nahi hota. Atharah minute check hota hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Number mein result, aur ek detail.
 
 :::answer
 **Jawab:** Model: The project cut the nightly run from forty minutes to eighteen. I split the flaky cases. Agar number yaad na ho, number hatao. Kaam ka naam rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Number mein result dheere, do line mein.
+2. Dono line bolne wali raftaar pe: number mein result.
 3. Yeh shabd clear rakho: The project cut the nightly run from forty minutes to eighteen. I split the flaky cases.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Lineon ke beech atko? Let me think, 'forty to eighteen' land karo.
 
 **Edges:** Agar number yaad na ho, number hatao. Kaam ka naam rakho.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "The project cut the nightly run from forty minutes to eighteen" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Agar number yaad na ho, number hatao. Kaam ka naam rakho.
+Aaj "The project cut the nightly run from forty minutes to eighteen" bolo, ek detail jodo, aur jodi record karo. Ek baar chalao; 'forty to eighteen' dhundla ho to fix karo. Agar number yaad na ho, number hatao. Kaam ka naam rakho.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main 'to eighteen' se pehle freeze hota hoon. Pehli line?
 ---
 Pehli line yeh rakho: "The project cut the nightly run from forty minutes to eighteen". Project ne nightly run chaalees se atharah kiya. Ek result. Teen scripts: project, HR, client. Project mein problem action result. HR mein notice aur city. Client mein status aur ask.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Beech mein atko to "Let me think." se ek second kharido aur 'to eighteen' pe wapas aao. Line hi bachaav hai, nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Saabit karta number kahan baithta hai?
 ---
 Project: checkout was slow to test. I split the flaky cases. The run went from forty minutes to eighteen. HR: thirty days notice, based in Pune. Client: the fix is in, I need a decision on the ship date.
 
@@ -219,23 +221,23 @@ HR script mein salary tab bolo jab woh poochhe. Client script mein slang nahi.
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"It was a challenging project where I wore many hats" itna bura nahi lagta. Kyun badlun?
 ---
 Many hats check nahi hota. Atharah minute check hota hai. Sahi line: "I split the flaky cases. The run went from forty minutes to eighteen".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Haan, log slip decode kar lete hain. Unhe karna nahi chahiye. 'to eighteen' saabit karta number ko pehli sunai mein saaf karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Saabit karta number ko Friday-decision wala client ke saath kaise use karun?
 ---
 Fix aa gaya. Friday pe haan ya naa. Line: "The fix is in. I need a yes or a no on Friday".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Friday-decision wala client ke liye poora message yahi hai; follow-up tabhi jagah paaye jab number mein result jode.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Notice-period wala HR caller ya raat ki practice sunta parivaar ke saath, kaam se door?
 ---
 Tees din baad join. Pune mein rehta hoon. Aaj raat project script ek baar.
 
@@ -243,10 +245,10 @@ Checkout test slow tha, flaky cases alag kiye, run atharah minute, ship date ka 
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+'to eighteen' ke baad shabd kho jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think." se second kharido aur khoye shabd ko simple kar do. Saabit karta number simple badli mein bhi bachta hai.
 
-Result ek number mein kya tha? Doosre insaan ko turn dene se aap ko ek second milta hai.
+Result ek number mein kya tha? Notice-period wala HR caller ko woh turn dene se aap ko 'forty to eighteen' dhoondhne ka ek second bhi milta hai.
 :::
 

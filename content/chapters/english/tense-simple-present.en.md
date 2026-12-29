@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I work in Pune". This names your job and your city as a habit, not as a task you are doing this second. Use the simple present for a habit, a job that is still true, or a fact that does not belong to one minute. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+In a new city someone asks where you work, and the answer is an everyday fact. Say: "I work in Pune." What is true every day is the simple present.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I am working in Pune every day" into "I work in Pune". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Work in Pune as a habit — the line is: "I work in Pune". This names your job and your city as a habit, not as a task you are doing this second. Use the simple present for a habit, a job that is still true, or a fact that does not belong to one minute. Rule after the line sounds natural. Picture a new city, answering where you work every day: nobody waits for a chart.
+
+Practise work in Pune as a habit in passes: line, build, then where you say it. Then repair "I am working in Pune every day" into "I work in Pune". Take one recording, check the work and works choice on playback, then put the phone away.
 
 ## 1. Say the pattern first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I work in Pune". This names your job and your city as a habit, not as a task you are doing this second.
 
-Use the simple present for a habit, a job that is still true, or a fact that does not belong to one minute. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Use the simple present for a habit, a job that is still true, or a fact that does not belong to one minute. Try it today: a new city, answering where you work every day. One line, the work and works choice clean, then stop — no grammar name.
 
 ### 1.2 Walk the timeline
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+This flow maps work in Pune as a habit. Start where your sentence actually sits.
 
-Yesterday: A finished day is not this line. Every day: The habit line sits here: I work in Pune. Right now: This minute needs the continuous. Later: A later plan needs a future form. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I work in Pune" again.
+Yesterday: A finished day is not this line. Every day: The habit line sits here: I work in Pune. Right now: This minute needs the continuous. Later: A later plan needs a future form. From the right point, work in Pune as a habit is the obvious line. Stall? "Let me think." Then "I work in Pune", the work and works choice first.
 
 ## 2. How the line is built
 
@@ -41,23 +43,23 @@ With he, she, or it, add s. Questions with a main verb take do or does; be and m
 
 ### 2.2 Five shapes
 
-Change the person, not the fact.
+Person changes; work in Pune as a habit stays.
 
-Keep the fact and change the person. For yourself: I work in Pune. For she: She works in Pune. For they: They work in Pune. As a question: Do you work in Pune? As a negative: I do not work on Sundays. Say all five out loud. If the she-line loses its ending, say that line two more times. That ending is the one speakers drop when they are nervous.
+Keep work in Pune as a habit; change the person. For yourself: I work in Pune. For she: She works in Pune. For they: They work in Pune. As a question: Do you work in Pune? As a negative: I do not work on Sundays. Say all five out loud. If the she-line drops the work and works choice, repeat it twice. Nervous speakers lose that piece.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four spoken lines on work in Pune as a habit beat a page of notes.
 
-Here is the turn: I work in Pune. I usually start at ten. My team sits in Kharadi. I do not work on Sundays. Then ask: Where do you work? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I work in Pune. I usually start at ten. My team sits in Kharadi. I do not work on Sundays. Then ask: Where do you work? That fits a new city, answering where you work every day. Fifth line only if asked.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Listener changes work in Pune as a habit wording, not its truth.
 
-Office: "I review pull requests every morning." Street: "This bus goes to Kothrud." Home: "I cook dinner on weeknights." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I review pull requests every morning." Street: "This bus goes to Kothrud." Home: "I cook dinner on weeknights." Office line, for the team whose pull requests you review every morning. Street line: at a bus stop, asking about the Kothrud bus. Home line: at home, dinner cooked on weeknights. Choose today's real situation; say only that work in Pune as a habit line.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I review pull requests every morning." Street: "This bus goes to Kothru
 
 Do not keep "I am working in Pune every day". Keep "I work in Pune".
 
-Every day marks a habit, so the simple present fits a permanent job. The continuous with every day means a temporary period.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Every day marks a habit, so the simple present fits a permanent job. The continuous with every day means a temporary period.  Word-for-word habit, real cost: am working every day turns a permanent job into a temporary stretch. Keep "I work in Pune".
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong once, hear how am working every day turns a permanent job into a temporary stretch; right twice, the work and works choice sticks.
 
-If you stall on the repair, say "Let me think." and then "I work in Pune". If you attach yesterday, switch to the past. Yesterday I worked late.
+Repair stalls? "Let me think." Land on "I work in Pune", the work and works choice clean. If you attach yesterday, switch to the past. Yesterday I worked late.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+One loud wrong, two loud right. Guard for tomorrow: am working every day turns a permanent job into a temporary stretch.
 
 ### 5.1 The slip and the fix
 
@@ -88,129 +90,129 @@ voice: en-US
 line: I work in Pune | Every day marks a habit, so the simple present fits a permanent job. The continuous with every day means a temporary period.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Echo in the silence after it; reading ahead steals the work and works choice its rep. One line at a time.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Ride just behind the voice through work in Pune as a habit, five to ten lines; slower first if you freeze, then full speed.
 
 :::speak
 voice: en-US
 line: I work in Pune. | This names your job and your city as a habit, not as a task you are doing this second.
-line: I review pull requests every morning. | Use this with a teammate or a manager.
-line: This bus goes to Kothrud. | Use this outside, with a driver, a shop, or a stranger.
-line: I cook dinner on weeknights. | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Where do you work? | Ask this back so the other person has a turn.
-line: I usually start at ten. | The second line of the short turn. Add it only if they are still listening.
+line: I review pull requests every morning. | At work, for the team whose pull requests you review every morning.
+line: This bus goes to Kothrud. | Outside version: at a bus stop, asking about the Kothrud bus.
+line: I cook dinner on weeknights. | Home version: at home, dinner cooked on weeknights.
+line: Let me think. | A breath before work in Pune as a habit lands; finish the line.
+line: Where do you work? | Hand over the turn; their answer buys time on work in Pune as a habit.
+line: I usually start at ten. | Turn detail; add only while they follow work in Pune as a habit.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Playback checks: work with no -ing, and works after she, comma pause, no long umm. One note on the phone, then stop.
 
 ## Summary
 
 - **1. Say the pattern first.** Say this first: "I work in Pune". This names your job and your city as a habit, not as a task you are doing this second.
 - **2. How the line is built.** Say the subject, then the base verb.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The four-line work in Pune as a habit turn, from memory.
 - **4. The mistake and the repair.** Do not keep "I am working in Pune every day". Keep "I work in Pune".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep Pune and the job fact unchanged in this first pass.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say the main line — work in Pune as a habit — as yourself.
 
 :::answer
-**Answer:** Model: I work in Pune. Do not change your city or your job in this first pass.
+**Answer:** Model: I work in Pune. Keep Pune and the job fact unchanged in this first pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly, ears on the work and works choice.
+2. Talking speed, work in Pune as a habit as real talk.
 3. Keep this wording: I work in Pune
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish with the work and works choice intact.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep Pune and the job fact unchanged in this first pass.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Same work in Pune as a habit fact, about someone else.
 
 :::answer
-**Answer:** Model: She works in Pune. If an ending drops, say the line twice.
+**Answer:** Model: She works in Pune. If the work and works choice slips, say it twice more.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass, the work and works choice through the change.
+2. Normal pace on work in Pune as a habit, no pause before the change.
 3. Keep this wording: She works in Pune
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, same work in Pune as a habit line again.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If the work and works choice slips, say it twice more.
 :::
 
-3. Say the negative, so the no is clear.
+3. Negative next; the no in work in Pune as a habit, unmistakable.
 
 :::answer
-**Answer:** Model: I do not work on Sundays. A head shake is not a sentence.
+**Answer:** Model: I do not work on Sundays. Say the no in words; work in Pune as a habit needs them.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly; make work in Pune as a habit unmissable.
+2. Talking speed, as you would for the team whose pull requests you review every morning.
 3. Keep this wording: I do not work on Sundays
-4. If you stall, say Let me think, then finish the line.
+4. Word missing? Let me think, finish work in Pune as a habit plainly.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no in words; work in Pune as a habit needs them.
 :::
 
-4. Turn it into a question.
+4. Turn work in Pune as a habit into a question.
 
 :::answer
-**Answer:** Model: Do you work in Pune? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Do you work in Pune? Stop after asking on work in Pune as a habit; let them answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask work in Pune as a habit slowly, same care.
+2. Ask work in Pune as a habit at talking speed; actually wait.
 3. Keep this wording: Do you work in Pune?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, ask "Where do you work?" whole.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Stop after asking on work in Pune as a habit; let them answer.
 :::
 
-5. Repair the wrong line.
+5. Repair the wrong work in Pune as a habit line.
 
 :::answer
 **Answer:** Model: I work in Pune. Every day marks a habit, so the simple present fits a permanent job. The continuous with every day means a temporary period.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow repaired line, the work and works choice clean.
+2. Normal pace; hear work in Pune as a habit fixed.
 3. Keep this wording: I work in Pune
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, "I work in Pune" again.
 
 **Edges:** Every day marks a habit, so the simple present fits a permanent job. The continuous with every day means a temporary period.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Two lines on work in Pune as a habit: fact, then detail.
 
 :::answer
 **Answer:** Model: I work in Pune. I usually start at ten. If you attach yesterday, switch to the past. Yesterday I worked late.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Both work in Pune as a habit lines slowly, pause between.
+2. Both work in Pune as a habit lines, talking speed, no rush.
 3. Keep this wording: I work in Pune. I usually start at ten.
-4. If you stall, say Let me think, then finish the line.
+4. Line two stalls? Let me think, land work in Pune as a habit detail.
 
 **Edges:** If you attach yesterday, switch to the past. Yesterday I worked late.
 :::
 
 ## Assignment
 
-Today, say "I work in Pune" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. If you attach yesterday, switch to the past. Yesterday I worked late.
+Say "I work in Pune" where it belongs — a new city, answering where you work every day — plus one detail. Record; listen for the work and works choice. If you attach yesterday, switch to the past. Yesterday I worked late.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze on work in Pune as a habit. Which line stays ready?
 ---
 Keep this line ready: "I work in Pune". This names your job and your city as a habit, not as a task you are doing this second. Use the simple present for a habit, a job that is still true, or a fact that does not belong to one minute.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall mid-line? "Let me think." Back to "I work in Pune"; no new work in Pune as a habit story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order do work in Pune as a habit pieces come in?
 ---
 Say the subject, then the base verb. With he, she, or it, add s. Questions with a main verb take do or does; be and modals move themselves: Are you free? Negatives take do not or does not.
 
@@ -218,34 +220,34 @@ Usually, on Mondays, and every day sit with this tense. Adding every day is not 
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People understand my wrong work in Pune as a habit line. Why change?
 ---
 Every day marks a habit, so the simple present fits a permanent job. The continuous with every day means a temporary period. The line to keep is: "I work in Pune".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing costs listeners effort: am working every day turns a permanent job into a temporary stretch. Right line spares them.
 :::
 
 :::qa
-What is one version of this line at work?
+What does work in Pune as a habit sound like at work?
 ---
-Use this with a teammate or a manager. The line is: "I review pull requests every morning".
+Built for the team whose pull requests you review every morning. The line is: "I review pull requests every morning".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Standup or message: one line, for the team whose pull requests you review every morning. Blocker only if real.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Work in Pune as a habit outside work, no office words — how?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "This bus goes to Kothrud". Use this at home, with family or the people you live with. Say: "I cook dinner on weeknights".
+For outside: at a bus stop, asking about the Kothrud bus. Say: "This bus goes to Kothrud". For home: at home, dinner cooked on weeknights. Say: "I cook dinner on weeknights".
 
-You can also use the short turn: I work in Pune I usually start at ten My team sits in Kharadi I do not work on Sundays
+Short turn, work in Pune as a habit without office words: I work in Pune I usually start at ten My team sits in Kharadi I do not work on Sundays
 :::
 
 :::qa
-What do I say if I forget a word?
+Word in work in Pune as a habit goes missing — what then?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Plain word for work in Pune as a habit; perfect noun later.
 
-You can also ask: "Where do you work?" Giving the other person a turn buys you a second.
+Or hand it over: "Where do you work?" Asking "Where do you work?" buys you that second.
 :::
 

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A client cache is the idea to name first. A client cache keeps a response in the browser so the next read can skip the network until it expires. A Swiggy menu prints hit:idli at time 5, stale at time 10, and miss for a cart that was never stored. A draft can sit in local storage. A session token prefers an httpOnly cookie. A password is rejected. Stale-while-revalidate shows the old menu and fetches a new one. Do not cache an order post as success. When you speak, keep a hit separate from a miss.
+Keeping yesterday's menu photo on your phone saves a call to the restaurant, but prices may have changed. A client cache is that photo: fast to read, useful only until it expires.
 
-Retire this slip before it becomes a habit. The payment token is written to local storage so the tab can reopen faster. Any script on the origin can read local storage. Prefer an httpOnly cookie; memory only avoids persistence, not XSS. Keep only a non-secret draft in local storage. Swiggy prints local for a draft, memory for a token, and rejected for a password. I cache the menu. I do not put a token or a password in local storage.
+A client cache keeps a response in the browser so the next read can skip the network until it expires. A Swiggy menu prints hit:idli at time 5, stale at time 10, and miss for a cart that was never stored. A draft can sit in local storage. A session token prefers an httpOnly cookie. A password is rejected. Stale-while-revalidate shows the old menu and fetches a new one. Do not cache an order post as success.
+
+The payment token is written to local storage so the tab can reopen faster. Any script on the origin can read local storage. Prefer an httpOnly cookie; memory only avoids persistence, not XSS. Keep only a non-secret draft in local storage. Swiggy prints local for a draft, memory for a token, and rejected for a password. I cache the menu. I do not put a token or a password in local storage.
 
 ## 1. Memory
 

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Merge conflict do editors ke ek hi page pe ek hi sentence ko alag-alag tareeke se dobara likhne jaisa hota hai. Git page insaan ko wapas de deta hai, yeh andaaza nahi lagata ki aapka matlab kaun sa sentence tha.
+
 Conflict ka matlab yeh nahi ki Git toot gaya—iska matlab hai ki dono branches ne ek hi hisse ko alag tareeke se badla aur Git khud guess kar ke final text nahi chunega. Agar aapne conflict markers commit mein chhod diye, to Git unhein normal text maan kar seedha production tak bhej sakta hai. Asli kaam mein jab do log ek hi file badalte hain, to review tabhi aage badhta hai jab resolved file dono changes ka sahi matlab rakhe—yeh chapter usi rukawat aur uske hal ko samjhata hai.
 
 ## Definition

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Let me think. The point is the refund test". Sochne ki line, phir point. Freeze ka ilaaj khamoshi nahi hai. Freeze tab hota hai jab aap Hindi sentence poora translate karte ho, grammar check karte ho, aur tab tak doosra bol chuka hota hai. Teen kaaran: translation, dar, aur perfect line ki talaash. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Meeting mein sawal aaya, jawab pata hai, par muh se kuch nikal hi nahi raha. Dimagh pehle Hindi mein line banata hai, isliye der hoti hai. Time khareedo: "Let me think. The point is the refund test."
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I will stay quiet until the perfect sentence arrives" ki jagah "Let me think. The point is the refund test". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Let me think phir point ki pehli line yeh hai: "Let me think. The point is the refund test". Sochne ki line, phir point. Freeze ka ilaaj khamoshi nahi hai. Freeze tab hota hai jab aap Hindi sentence poora translate karte ho, grammar check karte ho, aur tab tak doosra bol chuka hota hai. Teen kaaran: translation, dar, aur perfect line ki talaash. Rule line natural hone ke baad. Socho: standup jahan refund test wala point rakhna hai. Chart ka wait koi nahi karega.
+
+Let me think phir point passes mein practice karo: line, build, phir kahan bologe. Phir galat line ko sahi line mein badlo: "I will stay quiet until the perfect sentence arrives" ki jagah "Let me think. The point is the refund test". Ek recording lo, let-me-think aur ek point check karo, phone rakh do.
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "Let me think. The point is the refund test". Sochne ki line, phir point. Freeze ka ilaaj khamoshi nahi hai.
 
-Freeze tab hota hai jab aap Hindi sentence poora translate karte ho, grammar check karte ho, aur tab tak doosra bol chuka hota hai. Teen kaaran: translation, dar, aur perfect line ki talaash. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Freeze tab hota hai jab aap Hindi sentence poora translate karte ho, grammar check karte ho, aur tab tak doosra bol chuka hota hai. Teen kaaran: translation, dar, aur perfect line ki talaash. Aaj try karo: standup jahan refund test wala point rakhna hai. Ek line, let-me-think aur ek point saaf, phir ruko — grammar ka naam nahi.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Yeh flow let me think phir point ka map hai. Wahi se shuru karo jahan sentence hai.
 
-Translate: Poori Hindi line translate hoti hai. Fear: Galat bolne ka dar. Perfect: Perfect line ka wait. Fact: Chhota fact bahar. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Translate: Poori Hindi line translate hoti hai. Fear: Galat bolne ka dar. Perfect: Perfect line ka wait. Fact: Chhota fact bahar. Sahi point se let me think phir point wali line saaf dikhti hai. Atko to Let me think, phir "Let me think. The point is the refund test". Khamoshi mein let me think phir point kho jaayega.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ The refund test is red. Grammar baad mein. Agar fact na aaye to Let me think bol
 
 Dar yeh kehta hai ki galat line se log hasenge.
 
-Dar yeh kehta hai ki galat line se log hasenge. Kaam pe log fact sunte hain. Hasna aapke dimagh mein zyada hota hai, room mein kam. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Let me think. The point is the refund test" pe wapas aao.
+Dar yeh kehta hai ki galat line se log hasenge. Kaam pe log fact sunte hain. Hasna aapke dimagh mein zyada hota hai, room mein kam. Dheere, phir normal raftaar, let-me-think aur ek point saaf. Atko to "Let me think." Wapas "Let me think. The point is the refund test".
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Let me think phir point ki char boli line notes ke page se behtar.
 
 Refund test red hai, sochne ki line, aaj ship nahi, baaki lunch ke baad. English mein wahi turn: The refund test is red. Let me think. I would not ship today. I can say more after lunch. Phir sawal: Do you want the short version? Chhota version chahiye?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Sunne wala let me think phir point ke shabd badalta hai, sach nahi.
 
-Office: "I need a second. The blocker is access." — Ek second. Blocker access hai. Street: "One moment. The gate is on the left." — Ek moment. Gate left pe hai. Home: "Let me think. Dinner is at 8." — Sochta hoon. Dinner 8 baje. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I need a second. The blocker is access." — Ek second. Blocker access hai. Street: "One moment. The gate is on the left." — Ek moment. Gate left pe hai. Home: "Let me think. Dinner is at 8." — Sochta hoon. Dinner 8 baje. Aaj ki asli jagah chuno; sirf wahi let me think phir point line bolo.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I need a second. The blocker is access." — Ek second. Blocker access 
 
 "I will stay quiet until the perfect sentence arrives" mat bolo. "Let me think. The point is the refund test" bolo.
 
-Perfect sentence time pe nahi aati. Chhota fact aata hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Perfect sentence time pe nahi aati. Chhota fact aata hai.  Shabd-dar-shabd aadat, asli keemat: perfect sentence ka wait aapki turn kisi aur ko de deta hai. "Let me think. The point is the refund test" rakho.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Galat ek baar, suno ki perfect sentence ka wait aapki turn kisi aur ko de deta hai; sahi do baar, let-me-think aur ek point tike.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Let me think. The point is the refund test" bolo. Freeze ko personality mat banao. Yeh aadat hai, aur aadat badalti hai.
+Repair pe atko to Let me think, phir let-me-think aur ek point saaf karke poori karo. Phir "Let me think. The point is the refund test" bolo. Freeze ko personality mat banao. Yeh aadat hai, aur aadat badalti hai.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Ek zor galat, do zor sahi. Kal ka guard: perfect sentence ka wait aapki turn kisi aur ko de deta hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: Let me think. The point is the refund test | Perfect sentence time pe nahi aati. Chhota fact aata hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Uske baad echo karo; aage padhna let-me-think aur ek point ki rep churata hai.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Aawaz ke just peeche let me think phir point chalo; freeze ho to pehle dheere.
 
 :::speak
 voice: en-US
@@ -100,116 +102,116 @@ line: Let me think. The point is the refund test. | Sochne ki line, phir point. 
 line: I need a second. The blocker is access. | Ek second. Blocker access hai.
 line: One moment. The gate is on the left. | Ek moment. Gate left pe hai.
 line: Let me think. Dinner is at 8. | Sochta hoon. Dinner 8 baje.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Let me think phir point se pehle ek saans; phir main line poori karo.
 line: Do you want the short version? | Chhota version chahiye?
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Playback check: let-me-think aur ek point, comma pause, lamba umm nahi. Ek note, ruko.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "Let me think. The point is the refund test". Sochne ki line, phir point. Freeze ka ilaaj khamoshi nahi hai.
 - **2. Line kaise banti hai.** Pehle ek fact bolo, chahe chhota ho.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Let me think phir point ka char-line turn, yaad se.
 - **4. Galti aur repair.** "I will stay quiet until the perfect sentence arrives" mat bolo. "Let me think. The point is the refund test" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Is pass mein the refund test rakho, sirf ek point.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Apni line — let me think phir point — khud ki tarah bolo.
 
 :::answer
-**Jawab:** Model: Let me think. The point is the refund test. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: Let me think. The point is the refund test. Is pass mein the refund test rakho, sirf ek point.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere, kaan let-me-think aur ek point pe.
+2. Normal raftaar, let me think phir point asli baat jaisa.
 3. Yeh shabd clear rakho: Let me think. The point is the refund test
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, let-me-think aur ek point saaf khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Is pass mein the refund test rakho, sirf ek point.
 :::
 
-2. Office wali line bolo.
+2. Office wali line, let-me-think aur ek point saaf, zor se.
 
 :::answer
-**Jawab:** Model: I need a second. The blocker is access. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: I need a second. The blocker is access. Let-me-think aur ek point fisle to line do baar aur bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere pass, badlaav mein let-me-think aur ek point saaf.
+2. Normal pace let me think phir point par, badlaav se pehle pause nahi.
 3. Yeh shabd clear rakho: I need a second. The blocker is access
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, wahi let me think phir point line dubara.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Let-me-think aur ek point fisle to line do baar aur bolo.
 :::
 
-3. Sahi line saaf bolo.
+3. Sahi line saaf, let-me-think aur ek point ke saath.
 
 :::answer
-**Jawab:** Model: Let me think. The point is the refund test. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: Let me think. The point is the refund test. Ek baar saaf, phir ruko; let me think phir point ko detail nahi chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere; let me think phir point miss na ho.
+2. Normal raftaar, let me think phir point jaise office mein bologe.
 3. Yeh shabd clear rakho: Let me think. The point is the refund test
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Shabd gayab? Let me think, let me think phir point plain khatam karo.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Ek baar saaf, phir ruko; let me think phir point ko detail nahi chahiye.
 :::
 
-4. Sawal banao.
+4. Let me think phir point ka sawal banao.
 
 :::answer
-**Jawab:** Model: Do you want the short version? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Do you want the short version? Let me think phir point ka sawal poochh ke ruko; jawab unka.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere, wahi care.
+2. Let me think phir point ka sawal normal raftaar pe; sach mein ruko.
 3. Yeh shabd clear rakho: Do you want the short version?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "Do you want the short version?" poora poochho.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Let me think phir point ka sawal poochh ke ruko; jawab unka.
 :::
 
-5. Galat line ko repair karo.
+5. Galat let me think phir point line repair karo.
 
 :::answer
 **Jawab:** Model: Let me think. The point is the refund test. Perfect sentence time pe nahi aati. Chhota fact aata hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Repair line dheere, let-me-think aur ek point saaf.
+2. Normal pace; suno let me think phir point theek hua.
 3. Yeh shabd clear rakho: Let me think. The point is the refund test
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "Let me think. The point is the refund test" dubara.
 
 **Edges:** Perfect sentence time pe nahi aati. Chhota fact aata hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Let me think phir point pe do line: fact, phir detail.
 
 :::answer
 **Jawab:** Model: Let me think. The point is the refund test. Let me think. Freeze ko personality mat banao. Yeh aadat hai, aur aadat badalti hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dono line dheere, beech pause.
+2. Dono let me think phir point line normal raftaar, jaldi nahi.
 3. Yeh shabd clear rakho: Let me think. The point is the refund test. Let me think.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Doosri line atke? Let me think, let me think phir point detail land karo.
 
 **Edges:** Freeze ko personality mat banao. Yeh aadat hai, aur aadat badalti hai.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "Let me think. The point is the refund test" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Freeze ko personality mat banao. Yeh aadat hai, aur aadat badalti hai.
+"Let me think. The point is the refund test" wahi bolo jahan kaam ki hai — standup jahan refund test wala point rakhna hai — ek detail ke saath. Record; let-me-think aur ek point suno. Freeze ko personality mat banao. Yeh aadat hai, aur aadat badalti hai.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main let me think phir point pe freeze hota hoon. Kaun si line taiyaar rakhun?
 ---
 Pehli line yeh rakho: "Let me think. The point is the refund test". Sochne ki line, phir point. Freeze ka ilaaj khamoshi nahi hai. Freeze tab hota hai jab aap Hindi sentence poora translate karte ho, grammar check karte ho, aur tab tak doosra bol chuka hota hai. Teen kaaran: translation, dar, aur perfect line ki talaash.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Line beech atko to "Let me think." Wapas "Let me think. The point is the refund test"; let me think phir point ki nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Let me think phir point ke hisse kis order mein aate hain?
 ---
 Pehle ek fact bolo, chahe chhota ho. The refund test is red. Grammar baad mein. Agar fact na aaye to Let me think bolo, khamoshi nahi.
 
@@ -217,23 +219,23 @@ Dar yeh kehta hai ki galat line se log hasenge. Kaam pe log fact sunte hain. Has
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log meri galat let me think phir point line samajh jaate hain. Kyun badlun?
 ---
 Perfect sentence time pe nahi aati. Chhota fact aata hai. Sahi line: "Let me think. The point is the refund test".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess mein sunne wale ki mehnat lagti hai: perfect sentence ka wait aapki turn kisi aur ko de deta hai. Sahi line woh bachati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Let me think phir point office mein kaisa sunta hai?
 ---
 Ek second. Blocker access hai. Line: "I need a second. The blocker is access".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Standup ya message: ek line — standup jahan refund test wala point rakhna hai. Blocker sirf asli ho to.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Let me think phir point ghar-bahar kaise bolun, office shabd bina?
 ---
 Ek moment. Gate left pe hai. Sochta hoon. Dinner 8 baje.
 
@@ -241,10 +243,10 @@ Refund test red hai, sochne ki line, aaj ship nahi, baaki lunch ke baad.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Let me think phir point ka shabd gayab ho to kya bolun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Shabd bhoolo to Let me think, phir let me think phir point ka plain shabd. Khamoshi nahi. Phir let me think phir point ka plain shabd; perfect noun baad mein.
 
-Chhota version chahiye? Doosre insaan ko turn dene se aap ko ek second milta hai.
+Chhota version chahiye? "Do you want the short version?" poochhna aapko woh second deta hai.
 :::
 

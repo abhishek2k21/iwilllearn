@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-DOM means Document Object Model. It is the live tree the browser builds from your HTML file. It is not the text of the file. Each element becomes a node, with its attributes and children. JavaScript can read and change that tree, and the page updates. The runnable files in this chapter do not run in a browser. They are a list of plain objects, so Node can print the same idea.
+A printed map cannot move, but a model city with movable pieces changes as you touch it. The DOM is that model: a live tree of nodes the browser builds from your HTML.
 
-In a real browser, document.querySelector("#cart") finds a node. textContent changes the text. createElement builds a new node and append puts it on a parent. Here we find an id with objects.find and change a text field. The comment // concept-model says this is a stand-in. When you open a browser, these steps become methods on document. The idea first, then the API.
+DOM means Document Object Model. It is the live tree the browser builds from your HTML file. It is not the text of the file. Each element becomes a node, with its attributes and children. JavaScript can read and change that tree, and the page updates. The runnable files in this chapter do not run in a browser.
+
+In a real browser, document.querySelector("#cart") finds a node. textContent changes the text. createElement builds a new node and append puts it on a parent. Here we find an id with objects.find and change a text field.
 
 ## 1. The tree
 

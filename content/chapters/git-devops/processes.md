@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Process desk pe baithe us worker jaisa hota hai jiske paas number wala badge hai: aap worker ko sharaafat se samaan sametne ko keh sakte ho, ya use turant hata kar desk pe khula sab kuch kho sakte ho. Badge number dobara istemal hote hain, isliye pehle naam check karo.
+
 Galat PID par signal bhejne se kisi aur ka kaam band ho sakta hai, aur sabse pehle `kill -9` chalane se process apni files cleanly band nahi kar paata. Kyunki PIDs reuse hote hain, isliye sirf number dekhna kaafi nahi hota. Interviews mein `SIGTERM` aur `SIGKILL` ka farq, aur zombie wa orphan ka farq poocha jaata hai. Asli kaam mein aap pehle command ka naam check karte hain, phir `15` bhejte hain, aur kuch seconds baad hi `9` ke baare mein sochte hain—yeh chapter Linux ki process table ko samjhata hai.
 
 ## Definition

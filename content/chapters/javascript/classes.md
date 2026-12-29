@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-class ek syntax hai jo prototype wale pattern ko chhota likhti hai. constructor naye object pe fields set karta hai. Method class body mein likhte ho, aur woh Cart.prototype pe ek baar rehta hai. new Cart("Asha") instance banata hai. this us instance pe hota hai. Sample owner Asha print karti hai, phir add se 2 aur 3. Yeh objects aur prototypes ka agla kadam hai, naya magic nahi.
+Ek ghar ka naksha kai ghar bana sakta hai, har ghar ka apna maalik aur saaman hota hai. Class wahi naksha hai, aur new se bana har object usi nakse ka ek ghar hai.
 
-extends subclass ko parent se jodta hai. Captain extends Rider ka matlab Captain.prototype ki chain Rider.prototype se milti hai. super(name) parent constructor chalata hai. super.label() parent method. Bina super() ke this use karna error hai. Sample Ravi / bike print karti hai. Class declaration let ki tarah pehle use nahi ho sakti. Function declaration jaisa hoist nahi hota.
+class ek syntax hai jo prototype wale pattern ko chhota likhti hai. constructor naye object pe fields set karta hai. Method class body mein likhte ho, aur woh Cart.prototype pe ek baar rehta hai. new Cart("Asha") instance banata hai. this us instance pe hota hai.
+
+extends subclass ko parent se jodta hai. Captain extends Rider ka matlab Captain.prototype ki chain Rider.prototype se milti hai. super(name) parent constructor chalata hai. super.label() parent method. Bina super() ke this use karna error hai. Class declaration let ki tarah pehle use nahi ho sakti. Function declaration jaisa hoist nahi hota.
 
 ## 1. constructor
 

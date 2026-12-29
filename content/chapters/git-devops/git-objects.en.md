@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Git's object store is like a warehouse that shelves boxes by a fingerprint of their contents, not by the name written outside. Two identical boxes need only one shelf space, whatever their labels say.
+
 Before `git commit` makes sense, you need to know what Git actually writes to disk. Otherwise every save looks like a full duplicate of your project folder, and renaming or sharing identical files looks expensive. Interviewers ask for the object types and whether a branch is an object. In production, two developers can keep the same file on separate branches without Git duplicating those bytes when the content matches—this chapter explains how that storage works.
 
 ## Definition

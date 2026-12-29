@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A JavaScript program works with values. A value is the data sitting on a variable name, such as 40 or "idli". Every value has a type. The type says what kind of value it is: text, a number, or yes and no. You do not write the type the way Java does. JavaScript reads the type from the value. In this chapter you learn primitives, typeof, and let and const. The browser document does not appear here. The files run in Node.
+A kitchen jar has a name on its label, something inside, and that something is sugar or salt. A value is what sits inside, its type is the kind, and the variable is the label.
 
-A primitive is a value that is not an object. string, number, boolean, undefined, null, bigint, and symbol are primitives. null means intentionally empty. undefined means no value was given yet. typeof null says "object". That is an old mistake that stayed in the language. Remember it so you do not write the null check the wrong way. The other types are direct. A number can be a decimal, and it is not an exact fraction.
+A value is the data sitting on a variable name, such as 40 or "idli". Every value has a type. The type says what kind of value it is: text, a number, or yes and no. You do not write the type the way Java does. JavaScript reads the type from the value.
+
+A primitive is a value that is not an object. string, number, boolean, undefined, null, bigint, and symbol are primitives. null means intentionally empty. undefined means no value was given yet. typeof null says "object". That is an old mistake that stayed in the language. Remember it so you do not write the null check the wrong way. A number can be a decimal, and it is not an exact fraction.
 
 ## 1. What a value is
 

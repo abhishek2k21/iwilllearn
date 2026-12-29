@@ -18,6 +18,8 @@ Cluster ke andar Service ka naam kaafi hota hai, lekin bahar se client ko ek hos
 
 ## Definition
 
+Ek analogy se shuru karte hain: building ki reception bahar wale ko naam aur kaam sunkar sahi flat ki taraf bhejti hai, lekin reception khud koi flat nahi hoti. Ingress wahi reception hai: host aur path dekhkar request sahi Service tak bhejta hai, pods tak nahi.
+
 Ingress (English mein **Ingress**) woh Kubernetes object hai jo bahar se aane wale HTTP aur HTTPS traffic ko host aur path ke hisaab se ek Service tak bhejta hai. Yeh Service ki jagah nahi leta: Service ab bhi labels se pods chunti hai, aur Ingress bas yeh batata hai ki kis host aur path ki request kis Service port pe jaani chahiye. Agar cluster mein koi ingress controller nahi chal raha, to Ingress object bas pada rehta hai aur koi traffic nahi aata.
 
 Ek chhota example dekho: host `shop.example.com` aur path `/api` (`pathType: Prefix`) ke saath request backend Service `demo-web` ke port `80` pe bheji jaati hai. Yahan `example.com` sirf ek documentation domain hai, kisi company ki site nahi.

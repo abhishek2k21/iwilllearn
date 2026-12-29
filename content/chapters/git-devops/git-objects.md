@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Git ka object store us godam jaisa hota hai jo dabbon ko unke andar ke saaman ke fingerprint se rakhta hai, bahar likhe naam se nahi. Do ek jaise dabbon ko sirf ek shelf ki jagah chahiye, unke label kuch bhi kahein.
+
 `git commit` chalane se pehle yeh samajhna zaroori hai ki Git disk par kya likhta hai. Bina iske har save poori folder ki nayi copy lagti hai aur file rename karna mehnga lagta hai. Interviews mein object types ke naam aur yeh poocha jaata hai ki branch khud ek object hai ya nahi. Asli kaam mein do log alag branches par ek hi file rakhte hain aur content match hone par Git un bytes ko dubara copy nahi karta—yeh chapter usi storage ko samjhata hai.
 
 ## Definition

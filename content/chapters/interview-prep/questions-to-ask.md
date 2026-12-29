@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Interview khatam hone wala hai aur interviewer poochta hai, aapke koi sawal hain. Chup rehne se lagta hai dilchaspi nahi hai. Kaam ka sawal poochho: "What does a good first ninety days look like?"
+
 Is chapter ki pehli line yeh hai: "What does a good first ninety days look like?" Pehle nabbe din ache kaise dikhte hain? Aapka sawal unke kaam ka hota hai. Interview ke aakhir mein do sawal. Leaves aur salary pehle round mein nahi, jab tak woh khud na layein. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "What is the salary and how many leaves" ki jagah "What does a good first ninety days look like? Why is this role open?" Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

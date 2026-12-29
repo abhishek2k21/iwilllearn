@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A form is the place where a visitor sends text and choices. When you pay a bill, you type a UPI id and choose an amount. Those words do not only sit on the page. They travel to a server. That is why every control has a name. Without a name, the browser does not know which key should carry the value. In this chapter you will connect a label, an input, a radio group, and a submit button from zero.
+A paper application form has named boxes, and the filled form travels to an office that reads each box by name. An HTML form works the same way, sending named values to a server.
 
-A browser can do a few checks itself, such as an empty required field. Those checks help, but they are not security. Anyone can send the request from outside the browser. The real check happens on the server. Here you are learning the HTML controls so the right thing is submitted and a wrong thing shows up early. CSS only makes those controls easier to read.
+A form is the place where a visitor sends text and choices. When you pay a bill, you type a UPI id and choose an amount. Those words do not only sit on the page. They travel to a server. That is why every control has a name. Without a name, the browser does not know which key should carry the value.
+
+A browser can do a few checks itself, such as an empty required field. Those checks help, but they are not security. Anyone can send the request from outside the browser. The real check happens on the server. CSS only makes those controls easier to read.
 
 ## 1. The form element
 

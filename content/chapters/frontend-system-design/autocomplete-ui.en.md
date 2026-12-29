@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Autocomplete is the idea to name first. Autocomplete shows a short list of hits for what the user has typed, and it must ignore a response for an older query. Google Maps prints stale for the first id, ok:Delhi for the latest query, and empty-query for spaces. Client state is the query, the hits, the active index, a status, and the latest id. Enter commits. Escape closes. Empty query sends nothing. Empty hits mean the search found nothing. Null hits are an error, not an empty list. When you speak, keep the latest query separate from a stale response.
+A librarian who hears 'Del...' starts pulling matching books before you finish the name. Autocomplete does the same, but it must ignore suggestions fetched for the earlier, shorter spelling.
 
-Retire this slip before it becomes a habit. The response for del arrives after the user has typed Delhi and replaces the list. The client painted a stale id. Keep the latest id. Drop every older payload, including an error. Google Maps should show Delhi's hits, not the late hits for del. I render only the latest query. An older response is stale.
+Autocomplete shows a short list of hits for what the user has typed, and it must ignore a response for an older query. Google Maps prints stale for the first id, ok:Delhi for the latest query, and empty-query for spaces. Client state is the query, the hits, the active index, a status, and the latest id. Enter commits. Escape closes. Empty query sends nothing. Empty hits mean the search found nothing. Null hits are an error, not an empty list.
+
+The response for del arrives after the user has typed Delhi and replaces the list. The client painted a stale id. Keep the latest id. Drop every older payload, including an error. Google Maps should show Delhi's hits, not the late hits for del. I render only the latest query. An older response is stale.
 
 ## 1. Requirements
 

@@ -18,6 +18,8 @@ Because a pod IP changes with every new pod lifecycle, a client cannot rely on t
 
 ## Definition
 
+Start with an analogy: a shop's phone number stays the same while the staff behind it keep changing, and the call goes only to whoever is on duty. A Service is that number: the name and ClusterIP stay stable while ready pods change behind it.
+
 A Service (the English term is **Service**) is a stable network name and virtual IP placed in front of a set of pods. A selector such as `app: demo-web` matches pods carrying that label, and only ready pods are added to the Service's endpoints. Clients connect to the Service `port`, and traffic is forwarded to the container's `targetPort`—so even as pod IPs churn, the Service name and ClusterIP remain constant.
 
 As a small example, a Service named `demo-web` with `port: 80`, `targetPort: 8080`, and selector `app: demo-web` lets clients call `http://demo-web` instead of putting pod IPs in config.

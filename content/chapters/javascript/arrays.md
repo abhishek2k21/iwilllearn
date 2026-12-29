@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Array ordered list hai. Pehla item index 0 pe hota hai, 1 pe nahi. length items ki ginti hai. Aakhri index length - 1 hai. Aap push se aakhir mein jodte ho. map har item pe function chala kar naya array banata hai. filter sirf un items ko rakhta hai jo test pass karen. Purana array map aur filter se nahi badalta.
+Ek kataar ki seats apna order rakhti hain, aur har seat ka apna number hota hai. Array wahi kataar hai, jisme items index 0 se shuru hokar milte hain.
 
-typeof [] object hota hai. Array check Array.isArray se hota hai. for...in array pe mat lagao. for...of values deta hai. Index chahiye ho to classic for. Sample Stops.js cities print karti hai. Prices.js tax aur filter print karti hai. Dono Node mein chalti hain. List ko string samajhna galat hai. String ke characters array nahi hote jab tak aap split na karo.
+Pehla item index 0 pe hota hai, 1 pe nahi. length items ki ginti hai. Aakhri index length - 1 hai. Aap push se aakhir mein jodte ho. map har item pe function chala kar naya array banata hai. filter sirf un items ko rakhta hai jo test pass karen. Purana array map aur filter se nahi badalta.
+
+typeof [] object hota hai. Array check Array.isArray se hota hai. for...in array pe mat lagao. for...of values deta hai. Index chahiye ho to classic for. List ko string samajhna galat hai.
 
 ## 1. Banana aur padhna
 

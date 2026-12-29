@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Every element has a box, whether it is a paragraph or a div. From the inside out there are four layers: content, padding, border, and margin. Content is the text or the children you wrote. Padding is the empty space between the content and the border, and it sits inside the background. The border is the line. Margin is the empty space outside, and it is transparent. It keeps this box away from the next one. Mix these four up and the width math goes wrong.
+A parcel holds the item, bubble wrap around it, a cardboard skin, and a gap before the next parcel. Every element is packed the same way: content, padding, border, then margin.
 
-By default, width is only the content. That is called content-box. In border-box, width also includes padding and border. Margin is never part of width. The second surprise is margin collapse. When two vertical margins touch, they do not add. If both are positive, the larger margin remains. Horizontal margins do not collapse. This chapter shows both surprises with straight numbers.
+From the inside out there are four layers: content, padding, border, and margin. Content is the text or the children you wrote. Padding is the empty space between the content and the border, and it sits inside the background. The border is the line. Margin is the empty space outside, and it is transparent. It keeps this box away from the next one.
+
+By default, width is only the content. That is called content-box. In border-box, width also includes padding and border. Margin is never part of width. The second surprise is margin collapse. When two vertical margins touch, they do not add. If both are positive, the larger margin remains. Horizontal margins do not collapse.
 
 ## 1. Four layers
 

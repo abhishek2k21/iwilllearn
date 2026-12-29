@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A process is like a worker at a desk with a numbered badge: you can ask the worker to pack up politely, or remove them instantly and lose whatever was open on the desk. Badge numbers get reused, so check the name first.
+
 Sending a signal to the wrong PID can kill someone else's work, and reaching for `kill -9` first prevents a process from closing its files cleanly. Because PIDs are recycled, checking the number alone is never enough. Interviewers ask how `SIGTERM` differs from `SIGKILL` and how a zombie differs from an orphan. In production, you always verify the command name first, send `15`, wait a few seconds, and escalate to `9` only if needed—this chapter explains the Linux process table.
 
 ## Definition

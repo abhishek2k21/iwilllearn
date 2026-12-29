@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I am working right now". You are in the middle of the work at this minute. Use it for what is happening now, or for a temporary plan today. I am working from home today. Keep a daily habit in the simple present. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+A call comes from home, you are in the middle of work, and you must say you are busy now. Name the running action: "I am working right now." Right now shows the work is happening this moment.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I working right now" into "I am working right now". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Am working right now — the line is: "I am working right now". You are in the middle of the work at this minute. Use it for what is happening now, or for a temporary plan today. I am working from home today. Keep a daily habit in the simple present. Mouth first, rule after: a ping that lands while you are working right now — no chart speaks there.
+
+Mouth first on am working right now, structure second, three situations third. Then repair "I working right now" into "I am working right now". One phone take, one listen for am working, redo the rushed part. No tenth take.
 
 ## 1. Say the pattern first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I am working right now". You are in the middle of the work at this minute.
 
-Use it for what is happening now, or for a temporary plan today. I am working from home today. Keep a daily habit in the simple present. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Use it for what is happening now, or for a temporary plan today. I am working from home today. Keep a daily habit in the simple present. One real use beats silent reads: a ping that lands while you are working right now. Keep am working clean, no lecture.
 
 ### 1.2 Walk the timeline
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Find your flow point first. For am working right now, the wrong point sounds off.
 
-Earlier: What is already finished is not this line. Right now: I am working right now. This is the point. Today: A temporary today: I am working from home today. Habit: Every day stays in the simple present. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I am working right now" again.
+Earlier: What is already finished is not this line. Right now: I am working right now. This is the point. Today: A temporary today: I am working from home today. Habit: Every day stays in the simple present. The matching point gives the line; take it. Stall? "Let me think." Then "I am working right now", am working first.
 
 ## 2. How the line is built
 
@@ -41,23 +43,23 @@ I am working. She is working. They are working. Do not drop am or are. I working
 
 ### 2.2 Five shapes
 
-Change the person, not the fact.
+Person changes; am working right now stays.
 
-Keep the fact and change the person. For yourself: I am working right now. For she: She is working right now. For they: They are working right now. As a question: Are you working right now? As a negative: I am not working right now. Say all five out loud. If the she-line loses its ending, say that line two more times. That ending is the one speakers drop when they are nervous.
+Keep am working right now; change the person. For yourself: I am working right now. For she: She is working right now. For they: They are working right now. As a question: Are you working right now? As a negative: I am not working right now. Say all five out loud. If the she-line drops am working, repeat it twice. Nervous speakers lose that piece.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep am working right now to four spoken lines. Looking down breaks it.
 
-Here is the turn: I am working right now. I am looking at the logs. She is in a meeting. I am not free until four. Then ask: Are you free right now? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I am working right now. I am looking at the logs. She is in a meeting. I am not free until four. Then ask: Are you free right now? Four lines, then the question. A ping that lands while you are working right now needs no more.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Am working right now: three listeners, line bends, fact does not.
 
-Office: "I am reviewing the pull request right now." Street: "I am in a cab. I will reach in ten minutes." Home: "I am cooking. Can I call you back?" Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I am reviewing the pull request right now." Street: "I am in a cab. I will reach in ten minutes." Home: "I am cooking. Can I call you back?" Office line, for the teammate waiting on the pull request review. Street line: in a cab, ten minutes from reaching. Home line: at home, cooking and asking for a callback. One situation today; stacking all am working right now versions teaches none.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I am reviewing the pull request right now." Street: "I am in a cab. I w
 
 Do not keep "I working right now". Keep "I am working right now".
 
-The ing form alone is not enough. Without am, is, or are, the line stays broken.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+The ing form alone is not enough. Without am, is, or are, the line stays broken.  Blame translating first: dropping am makes right now sound like a habit. Swap in "I am working right now".
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong once, right twice; listen only for am working.
 
-If you stall on the repair, say "Let me think." and then "I am working right now". I am working in Pune every day sounds temporary. For a permanent job, say I work in Pune.
+Repair stalls? "Let me think." Land on "I am working right now", am working clean. I am working in Pune every day sounds temporary. For a permanent job, say I work in Pune.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Slip aloud once, fix twice. Tomorrow's pull: dropping am makes right now sound like a habit. Am working needs pass two.
 
 ### 5.1 The slip and the fix
 
@@ -88,129 +90,129 @@ voice: en-US
 line: I am working right now | The ing form alone is not enough. Without am, is, or are, the line stays broken.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Speaker first, your voice in the gap, ears on am working. Next line stays unread.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak along, slightly behind, line by line. Five clean am working right now lines at 0.75× beat ten rushed ones at 1×.
 
 :::speak
 voice: en-US
 line: I am working right now. | You are in the middle of the work at this minute.
-line: I am reviewing the pull request right now. | Use this with a teammate or a manager.
-line: I am in a cab. I will reach in ten minutes. | Use this outside, with a driver, a shop, or a stranger.
-line: I am cooking. Can I call you back? | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Are you free right now? | Ask this back so the other person has a turn.
-line: I am looking at the logs. | The second line of the short turn. Add it only if they are still listening.
+line: I am reviewing the pull request right now. | At work, for the teammate waiting on the pull request review.
+line: I am in a cab. I will reach in ten minutes. | Outside version: in a cab, ten minutes from reaching.
+line: I am cooking. Can I call you back? | Home version: at home, cooking and asking for a callback.
+line: Let me think. | A breath before am working right now lands; finish the line.
+line: Are you free right now? | Hand over the turn; their answer buys time on am working right now.
+line: I am looking at the logs. | Turn detail; add only while they follow am working right now.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Three checks: am before working: I am working, comma pause, clean ending. Note what slipped, close the drill.
 
 ## Summary
 
 - **1. Say the pattern first.** Say this first: "I am working right now". You are in the middle of the work at this minute.
 - **2. How the line is built.** Am, is, or are, then verb-ing.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The four-line am working right now turn, from memory.
 - **4. The mistake and the repair.** Do not keep "I working right now". Keep "I am working right now".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep right now in this pass; this minute is the point.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say the main line — am working right now — as yourself.
 
 :::answer
-**Answer:** Model: I am working right now. Do not change your city or your job in this first pass.
+**Answer:** Model: I am working right now. Keep right now in this pass; this minute is the point.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly, ears on am working.
+2. Talking speed, am working right now as real talk.
 3. Keep this wording: I am working right now
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish with am working intact.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep right now in this pass; this minute is the point.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Same am working right now fact, about someone else.
 
 :::answer
-**Answer:** Model: She is working right now. If an ending drops, say the line twice.
+**Answer:** Model: She is working right now. If am working slips, say it twice more.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass, am working through the change.
+2. Normal pace on am working right now, no pause before the change.
 3. Keep this wording: She is working right now
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, same am working right now line again.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If am working slips, say it twice more.
 :::
 
-3. Say the negative, so the no is clear.
+3. Negative next; the no in am working right now, unmistakable.
 
 :::answer
-**Answer:** Model: I am not working right now. A head shake is not a sentence.
+**Answer:** Model: I am not working right now. Say the no in words; am working right now needs them.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly; make am working right now unmissable.
+2. Talking speed, as you would for the teammate waiting on the pull request review.
 3. Keep this wording: I am not working right now
-4. If you stall, say Let me think, then finish the line.
+4. Word missing? Let me think, finish am working right now plainly.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no in words; am working right now needs them.
 :::
 
-4. Turn it into a question.
+4. Turn am working right now into a question.
 
 :::answer
-**Answer:** Model: Are you working right now? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Are you working right now? Stop after asking on am working right now; let them answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask am working right now slowly, same care.
+2. Ask am working right now at talking speed; actually wait.
 3. Keep this wording: Are you working right now?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, ask "Are you free right now?" whole.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Stop after asking on am working right now; let them answer.
 :::
 
-5. Repair the wrong line.
+5. Repair the wrong am working right now line.
 
 :::answer
 **Answer:** Model: I am working right now. The ing form alone is not enough. Without am, is, or are, the line stays broken.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow repaired line, am working clean.
+2. Normal pace; hear am working right now fixed.
 3. Keep this wording: I am working right now
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, "I am working right now" again.
 
 **Edges:** The ing form alone is not enough. Without am, is, or are, the line stays broken.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Two lines on am working right now: fact, then detail.
 
 :::answer
 **Answer:** Model: I am working right now. I am looking at the logs. I am working in Pune every day sounds temporary. For a permanent job, say I work in Pune.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Both am working right now lines slowly, pause between.
+2. Both am working right now lines, talking speed, no rush.
 3. Keep this wording: I am working right now. I am looking at the logs.
-4. If you stall, say Let me think, then finish the line.
+4. Line two stalls? Let me think, land am working right now detail.
 
 **Edges:** I am working in Pune every day sounds temporary. For a permanent job, say I work in Pune.
 :::
 
 ## Assignment
 
-Today, say "I am working right now" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. I am working in Pune every day sounds temporary. For a permanent job, say I work in Pune.
+Today use "I am working right now" for real: a ping that lands while you are working right now. Add one detail; record, check am working. I am working in Pune every day sounds temporary. For a permanent job, say I work in Pune.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze on am working right now. Which line stays ready?
 ---
 Keep this line ready: "I am working right now". You are in the middle of the work at this minute. Use it for what is happening now, or for a temporary plan today. I am working from home today. Keep a daily habit in the simple present.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall mid-line? "Let me think." Back to "I am working right now"; no new am working right now story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order do am working right now pieces come in?
 ---
 Am, is, or are, then verb-ing. I am working. She is working. They are working. Do not drop am or are. I working is unfinished.
 
@@ -218,34 +220,34 @@ Right now, at the moment, and a temporary today belong here. For a permanent hab
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People understand my wrong am working right now line. Why change?
 ---
 The ing form alone is not enough. Without am, is, or are, the line stays broken. The line to keep is: "I am working right now".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing costs listeners effort: dropping am makes right now sound like a habit. Right line spares them.
 :::
 
 :::qa
-What is one version of this line at work?
+What does am working right now sound like at work?
 ---
-Use this with a teammate or a manager. The line is: "I am reviewing the pull request right now".
+Built for the teammate waiting on the pull request review. The line is: "I am reviewing the pull request right now".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Standup or message: one line, for the teammate waiting on the pull request review. Blocker only if real.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Am working right now outside work, no office words — how?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I am in a cab. I will reach in ten minutes". Use this at home, with family or the people you live with. Say: "I am cooking. Can I call you back?"
+For outside: in a cab, ten minutes from reaching. Say: "I am in a cab. I will reach in ten minutes". For home: at home, cooking and asking for a callback. Say: "I am cooking. Can I call you back?"
 
-You can also use the short turn: I am working right now I am looking at the logs She is in a meeting I am not free until four
+Short turn, am working right now without office words: I am working right now I am looking at the logs She is in a meeting I am not free until four
 :::
 
 :::qa
-What do I say if I forget a word?
+Word in am working right now goes missing — what then?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Plain word for am working right now; perfect noun later.
 
-You can also ask: "Are you free right now?" Giving the other person a turn buys you a second.
+Or hand it over: "Are you free right now?" Asking "Are you free right now?" buys you that second.
 :::
 

@@ -16,7 +16,7 @@ interview:
 
 Ek job card socho jisme sirf kaam likha hai, aur ek worker socho jo woh card utha sakta hai. Card likhne se kaam nahi hota, aur card khud padhna use worker ko dene jaisa nahi hai. `Runnable` woh job card hai, aur `Thread` woh worker hai jo use alag se chalata hai.
 
-Beginner ki zyada tar thread galtiyaan teen calls ko mix karne se hoti hain: `run()`, `start()` aur `join()`. Galat call ya to kaam aapki apni thread par chala deti hai, ya exception throw karti hai, ya worker ke likhne se pehle result padh leti hai. Interviewer thread states ke exact naam aur interrupt ka matlab poochta hai. Asli job mein request ka kaam ek task object mein rehta hai, isliye baad mein wahi task thread pool ko de sakte ho bina use dobara likhe.
+Zyada tar beginner galtiyaan teen calls mix karne se hoti hain: `run()`, `start()`, `join()`. Galat call kaam aapki thread par chalati hai, exception throw karti hai, ya worker ke likhne se pehle result padhti hai. Interviewer states ke exact naam aur interrupt poochta hai. Asli job mein kaam task object mein rehta hai, isliye wahi task baad mein thread pool ko de sakte ho.
 
 ## Definition
 
@@ -26,11 +26,11 @@ Beginner ki zyada tar thread galtiyaan teen calls ko mix karne se hoti hain: `ru
 
 ### Pehle object banta hai, schedule baad mein aata hai
 
-Constructor task ko store karta hai aur thread ko `NEW` state mein chhod deta hai. `start()` use `NEW` se bahar nikaalta hai aur runtime ko ek nayi thread schedule karne ko kehta hai jo task ki `run()` call karegi. Usi object par doosra `start()` `IllegalThreadStateException` throw karta hai, kyunki ek `Thread` object zyada se zyada ek baar start ho sakta hai. Jab task return hota hai to thread `TERMINATED` ho jaati hai aur kabhi restart nahi ho sakti; kaam dobara chalane ke liye naya `Thread` object chahiye, halanki wahi `Runnable` dobara use ho sakta hai.
+Constructor task store karke thread ko `NEW` mein chhodta hai. `start()` runtime ko nayi thread schedule karne ko kehta hai jo task ki `run()` call karegi. Doosra `start()` `IllegalThreadStateException` throw karta hai: ek `Thread` object ek hi baar start hota hai. Task return par thread `TERMINATED` hai, restart kabhi nahi; dobara chalane ke liye naya `Thread` chahiye, wahi `Runnable` chalega.
 
-`Thread` khud `Runnable` implement karta hai, aur uski `run()` store kiye hue task ko call karti hai. Isliye `worker.run()` seedha call karna caller ke stack par ek aam method call hai: nayi thread nahi, naya stack nahi, aur state `NEW` hi rehti hai, isliye baad wala `start()` abhi bhi legal hai. Pehla example thread ke naam print karne ke bajaye thread references compare karta hai, isliye output har run mein ek jaisa hai.
+`Thread` khud `Runnable` hai; uski `run()` store kiye task ko call karti hai. Isliye `worker.run()` caller ke stack par aam method call hai: nayi thread nahi, state `NEW` hi rehti hai, baad wala `start()` legal hai. Pehla example naam ke bajaye thread references compare karta hai, isliye output har run ek jaisa hai.
 
-Caller ne `start()` se pehle jo kuch likha, woh nayi thread ki pehli action se pehle happen-before hota hai, isliye task `start()` se pehle set kiye hue fields surakshit padhta hai. Lekin `start()` yeh promise nahi karta ki worker kab asal mein chalega. Agli line par ho sakta hai worker ne abhi kuch likha hi na ho.
+`start()` se pehle caller ka likha nayi thread ki pehli action se pehle happen-before hota hai, isliye task woh fields surakshit padhta hai. Lekin `start()` nahi batata worker kab chalega; agli line par usne shayad kuch likha hi na ho.
 
 ### Chhah thread states, exact naam
 
@@ -43,25 +43,25 @@ Caller ne `start()` se pehle jo kuch likha, woh nayi thread ki pehli action se p
 - `TIMED_WAITING`: time limit ke saath intezaar kar rahi hai, jaise `Thread.sleep(...)`, `join(millis)` ya `wait(millis)` mein.
 - `TERMINATED`: `run()` khatam ho chuki hai, normal tareeke se ya throw karke.
 
-Sirf do states deterministic program mein print karna surakshit hai: `start()` se pehle `NEW` aur `join()` ke baad `TERMINATED`. Beech wali states timing par depend karti hain, isliye yeh chapter unhe kabhi print nahi karta. Pehla example bilkul wahi do print karta hai.
+Sirf do states print karna surakshit hai: `start()` se pehle `NEW`, `join()` ke baad `TERMINATED`. Beech wali timing par depend karti hain, isliye chapter unhe print nahi karta.
 
 ### join woh wait hai jo print ko stable rakhta hai
 
-`join()` worker ki `run()` khatam hone ke baad return hota hai, chahe woh normal return ho ya throw kare, aur worker ne jo kuch kiya woh `join()` ke return hone se pehle happen-before hota hai. `JoinSequence` isi par tika hai: worker `"saved"` jodta hai, aur `main` `" sent"` sirf `join()` ke baad jodta hai. `StringBuilder` concurrent calls ke liye surakshit nahi hai, isliye doosra append `join()` ke upar le jaane se `" sent"` pehle print ho sakta hai ya builder beech mein kharab ho sakta hai. Saada `join()` bina time limit ke intezaar karta hai; `join(millis)` utne milliseconds ke baad haar maan leta hai, aur phir happens-before ki guarantee tabhi rehti hai jab worker asal mein khatam ho chuka ho. Yeh chapter timed join se bachta hai taaki output kabhi clock par depend na kare.
+`join()` worker ki `run()` khatam hone ke baad return hota hai, normal ya throw, aur worker ka kiya sab usse pehle happen-before hota hai. `JoinSequence` isi par tika hai: worker `"saved"`, `main` `" sent"` sirf `join()` ke baad jodta hai. `StringBuilder` concurrent calls ke liye surakshit nahi; append upar le jaane se `" sent"` pehle aa sakta hai ya builder kharab ho sakta hai. `join(millis)` time ke baad haar maan leta hai, phir guarantee tabhi hai jab worker asal mein khatam ho. Chapter timed join se bachta hai taaki output clock par depend na kare.
 
-Worker mein uncaught exception `main` tak nahi pahunchta. Worker khatam ho jaati hai, `join()` phir bhi return hota hai, aur caller ko exception object nahi milta. Result aur exception saath paana `Future` ka kaam hai, thread pool mein, is section mein aage. `join()` khud `InterruptedException` throw kar sakta hai, isliye examples mein `main` `throws Exception` likhta hai.
+Worker ka uncaught exception `main` tak nahi pahunchta: worker khatam, `join()` phir bhi return, exception object nahi milta. Result aur exception saath paana `Future` ka kaam hai, aage pool mein. `join()` khud `InterruptedException` throw kar sakta hai, isliye `main` `throws Exception` likhta hai.
 
 ### Daemon threads process ko zinda nahi rakhti
 
-`setDaemon(true)`, jo `start()` se pehle call hota hai, thread ko **daemon** banata hai: background madad jo JVM ko zinda nahi rakhti. Jab sirf daemon threads bachi hon to JVM exit kar jaata hai, chahe daemon `run()` ke beech mein hi kyun na ho. Non-daemon threads JVM ko tab tak chalati hain jab tak woh khatam na hon, isliye bhooli hui non-daemon worker us program ko latka sakti hai jo khatam lag raha tha. `start()` ke baad `setDaemon(true)` call karna `IllegalThreadStateException` throw karta hai. Daemon us kaam ke liye rakho jise kho sakte ho, jaise background logger. Us kaam ke liye kabhi nahi jiska result chahiye, kyunki exit use beech likhne mein kaat sakta hai.
+`setDaemon(true)`, `start()` se pehle, thread ko **daemon** banata hai: background madad jo JVM zinda nahi rakhti. Sirf daemon bachein to JVM exit kar jaata hai, chahe daemon `run()` ke beech ho. Non-daemon khatam hone tak JVM chalati hain, isliye bhooli worker program latka sakti hai. `start()` ke baad `setDaemon(true)` `IllegalThreadStateException` throw karta hai. Daemon sirf kho sakne wale kaam ke liye, jaise background logger; result wale kaam ke liye kabhi nahi, exit use beech mein kaat sakta hai.
 
 `Thread` subclass karne ke bajaye `Runnable` pass karna behtar hai. Task phir worker se alag rehta hai, isliye wahi task baad mein pool mein ja sakta hai. `Runnable` ki ek hi abstract method hai, isliye lambda seedha `Runnable` ban jaata hai.
 
 ### Interrupt: request karo, zabardasti nahi
 
-Java mein thread ko surakshit tareeke se maarne ka koi raasta nahi hai. `worker.interrupt()` sirf worker ka **interrupt status** flag set karta hai, rukne ki ek polite request. Agar worker `sleep()`, `join()` ya `wait()` mein blocked hai to woh call `InterruptedException` throw karti hai aur flag clear kar deti hai. Agar worker normal chal rahi hai to kuch throw nahi hota; worker ko khud `Thread.currentThread().isInterrupted()` check karke rukne ka faisla karna padta hai.
+Thread ko surakshit maarne ka raasta nahi hai. `worker.interrupt()` sirf **interrupt status** flag set karta hai, rukne ki polite request. Worker `sleep()`/`join()`/`wait()` mein blocked ho to woh call `InterruptedException` throw karke flag clear kar deti hai. Normal chal rahi ho to kuch throw nahi hota; use khud `isInterrupted()` check karke rukna padta hai.
 
-Rule yeh hai: `InterruptedException` ko kabhi niglo mat. Khaali `catch` block rukne ki request mita deta hai, aur thread chalti rehti hai jab use khatam hona tha. Ya to exception ko aage jaane do, ya `Thread.currentThread().interrupt()` se flag restore karo taaki aapke upar wala caller request dekh sake, aur phir apna kaam roko. Teesra example flag ka set hona, exception se clear hona aur restore hona dikhata hai, sab ek hi thread par, isliye output pakka hai.
+Rule: `InterruptedException` kabhi niglo mat. Khaali `catch` rukne ki request mita deta hai. Ya exception aage jaane do, ya `Thread.currentThread().interrupt()` se flag restore karke kaam roko, taaki upar wala caller request dekhe. Teesra example set, clear aur restore ek hi thread par dikhata hai, isliye output pakka hai.
 
 | | `run()` | `start()` | `join()` |
 | --- | --- | --- | --- |
@@ -75,15 +75,15 @@ Kaun sa chunoon? Doosre stack par kaam chahiye to `start()` call karo, phir `joi
 
 ### Production trade-offs
 
-Har task ke liye raw `Thread` simple hai aur ek-do workers ke liye theek hai. Woh scale nahi karta: har thread stack reserve karti hai, banana muft nahi, aur count par cap ya reuse kuch nahi. Pool fixed threads reuse karke yeh theek karta hai; keemat yeh hai ki saare workers busy hon to kaam queue mein khada rehta hai. Pool ExecutorService chapter mein aayega; yahan ka task-worker split hi use mumkin banata hai.
+Raw `Thread` ek-do workers ke liye theek hai, scale nahi karta: har thread stack reserve karti hai, cap ya reuse kuch nahi. Pool fixed threads reuse karta hai; keemat, saare busy hon to kaam queue mein khada rehta hai. Pool ExecutorService chapter mein aayega; yahi task-worker split use mumkin banata hai.
 
 ### Failure modes aur mitigations
 
 | Failure | Kya hota hai | Mitigation |
 | --- | --- | --- |
-| `start()` ke bajaye `run()` call karna | Kaam caller par chalta hai; parallelism nahi, aur caller block rehta hai | Nayi thread ke liye `start()` call karo; `run()` tests ke liye rakho |
+| `start()` ke bajaye `run()` | Kaam caller par; parallelism nahi, caller block | Nayi thread ke liye `start()`; `run()` tests ke liye |
 | `start()` do baar call karna | `IllegalThreadStateException` aata hai | Task ke har run ke liye naya `Thread` object banao |
-| `join()` ke bina result padhna | Worker ne shayad abhi likha hi na ho; purana ya khaali result milta hai | Padhne se pehle `join()` karo, ya pool se `Future` use karo |
+| `join()` ke bina result padhna | Worker ne shayad likha hi na ho; purana result | Padhne se pehle `join()`, ya pool se `Future` |
 | `InterruptedException` nigal jaana | Rukne ki request mit jaati hai aur thread chalti rehti hai | `interrupt()` se flag restore karo ya exception aage jaane do |
 | Non-daemon worker kabhi khatam na ho | `main` return hone ke baad bhi JVM zinda rehta hai | Workers ko join karo, ya asal background kaam ko `start()` se pehle daemon banao |
 
@@ -118,7 +118,7 @@ false
 TERMINATED
 ```
 
-`start()` se pehle state `NEW` hai. `worker.run()` lambda ko `main` par chalata hai, isliye comparison `true` hai aur state `NEW` hi rehti hai. Phir `start()` wahi lambda worker par chalata hai, comparison `false` ho jaata hai, aur `join()` us write ko print se pehle visible kar deta hai. `join()` ke baad state `TERMINATED` hai. Koi line timing par depend nahi karti.
+`start()` se pehle `NEW`. `worker.run()` lambda `main` par chalata hai, comparison `true`, state `NEW` hi. `start()` wahi lambda worker par chalata hai, comparison `false`, aur `join()` write ko print se pehle visible karta hai. Baad mein state `TERMINATED`. Koi line timing par depend nahi karti.
 
 Worker `saved` likhta hai. `main` `join()` return hone ke baad ` sent` jodta hai. Poori line guess karo.
 
@@ -142,7 +142,7 @@ public class JoinSequence {
 saved sent
 ```
 
-Worker apne stack par `saved` jodta hai. `join()` us append ke khatam aur visible hone ke baad hi return hota hai. Tabhi `main` ` sent` jodta hai. Dono appends kabhi overlap nahi karte, isliye yahan `StringBuilder` surakshit hai aur line har run mein `saved sent` hai.
+Worker `saved` jodta hai; `join()` append khatam aur visible hone ke baad hi return hota hai, tab `main` ` sent` jodta hai. Appends overlap nahi karte, isliye line har run `saved sent` hai.
 
 Teesra program khud ko interrupt karta hai, phir sone ki koshish karta hai. Dono lines guess karo.
 
@@ -170,11 +170,11 @@ interrupted, flag now false
 restored, flag now true
 ```
 
-Flag `sleep(10_000)` se pehle set hai, isliye `sleep` dus second intezaar karne ke bajaye turant `InterruptedException` throw karta hai, aur throw karne se flag clear ho jaata hai, isliye pehli line `false` par khatam hoti hai. Phir `catch` block `interrupt()` se flag restore karta hai, isliye doosri line `true` par khatam hoti hai. Yeh restore woh hissa hai jo beginners chhod dete hain, aur use chhodna rukne ki request ko nigal jaana hai.
+Flag pehle set hai, isliye `sleep(10_000)` turant `InterruptedException` throw karta hai aur flag clear ho jaata hai: pehli line `false`. `catch` `interrupt()` se flag restore karta hai: doosri line `true`. Yeh restore chhodna hi request nigalna hai.
 
 ### Dry run
 
-`StartVersusRun` ko trace karo. Constructor lambda store karta hai aur state `NEW` hai, isliye pehli line `NEW` hai. `worker.run()` ek saada method call hai: lambda `main` par chalta hai, `Thread.currentThread() == caller` `true` hai, aur state abhi bhi `NEW` hai. `start()` worker ko schedule karta hai, jo lambda apne stack par chala kar `false` store karta hai. `join()` worker ke khatam hone ka intezaar karta hai aur `false` ko visible kar deta hai, isliye teesri line `false` hai. Khatam hui thread `TERMINATED` batati hai, jo chauthi line hai. Har line calls se pakki hai, scheduler se nahi.
+Trace: constructor lambda store karta hai, state `NEW`, pehli line `NEW`. `worker.run()` saada call hai: lambda `main` par, comparison `true`, state abhi `NEW`. `start()` worker schedule karta hai, jo `false` store karta hai; `join()` use visible karta hai, teesri line `false`. Khatam thread `TERMINATED`, chauthi line. Har line calls se pakki hai, scheduler se nahi.
 
 Try it yourself. `StartVersusRun` mein `start()` aur `join()` wali lines hata do aur sirf `run()` rakho. Kya print hoga, aur task kis thread par chala?
 

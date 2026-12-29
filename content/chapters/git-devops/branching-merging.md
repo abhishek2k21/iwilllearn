@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Branch shared notebook mein lage bookmark ribbon jaisi hoti hai, poori notebook ki photocopy jaisi nahi. Ribbon hilana sasta hai, aur merge karna yeh tay karna hai ki do ribbons ke notes ek kahani mein kahan judenge.
+
 Branch banana project ki copy banana nahi hota, aur merge hamesha naya commit nahi banata. Agar yeh farq clear na ho, to aap har feature ke liye alag folder banayenge ya har merge par ek extra commit ki ummeed rakhenge. Interviews mein fast-forward aur three-way merge ka farq, aur first parent ka matlab poocha jaata hai. Asli kaam mein do log alag labels par kaam karte hain aur phir unhein ek history mein jodte hain—yeh chapter wahi join samjhata hai.
 
 ## Definition

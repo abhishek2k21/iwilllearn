@@ -18,6 +18,8 @@ Agar aapko teen pods chahiye hon to teen alag Pod files banana jaldi toot jaata 
 
 ## Definition
 
+Ek analogy se shuru karte hain: manager kehta hai ki teen counter hamesha khule rakho, aur ek band ho jaaye to woh khud naya khol deta hai. Deployment wahi manager hai: template counter ka setup hai, aur `replicas: 3` woh teen counter hain jo hamesha khule rehne chahiye.
+
 Deployment (English mein **Deployment**) woh Kubernetes object hai jo ek hi pod template se fixed number of pods zinda rakhta hai. `replicas: 3` likhne ka matlab hai ki ek hi template—same image aur same labels—se teen pods chalenge, teen alag Pod files nahi banani padengi. Agar ek pod mar jaaye to controller turant naya pod bana deta hai; yeh count ka self-heal hai, image ke andar ka bug theek nahi karta.
 
 Ek chhota example dekho: naam `demo-web`, `replicas: 3`, label `app: demo-web`, aur image `nginx:1.27`. Isme pod ka naam cluster khud banata hai, jaise `demo-web-7d9f8b6c4-aaaaa`.

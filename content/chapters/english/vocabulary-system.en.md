@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I will keep ten lines, not fifty loose words". Keep ten lines. Loose words do not stay. The line is what you can say. When a new word appears, write three things: the word, one line where it does work, and who will hear it. Say that line tomorrow. Do not reread a list. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+Your notebook holds fifty new words and you remember none of them, because they stand alone. Keep ten lines, not words: "I will keep ten lines, not fifty loose words." A word sticks when it rides in a line.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will memorise fifty words tonight and use none of them" into "I will say ten lines this week, one each day where I can". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Ten lines, not fifty words — the line is: "I will keep ten lines, not fifty loose words". Keep ten lines. Loose words do not stay. The line is what you can say. When a new word appears, write three things: the word, one line where it does work, and who will hear it. Say that line tomorrow. Do not reread a list. Mouth first, rule after: choosing ten lines you will actually say this week — no chart speaks there.
+
+Mouth first on ten lines, not fifty words, structure second, three situations third. Then repair "I will memorise fifty words tonight and use none of them" into "I will say ten lines this week, one each day where I can". One phone take, one listen for ten spoken lines, redo the rushed part. No tenth take.
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I will keep ten lines, not fifty loose words". Keep ten lines. Loose words do not stay. The line is what you can say.
 
-When a new word appears, write three things: the word, one line where it does work, and who will hear it. Say that line tomorrow. Do not reread a list. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+When a new word appears, write three things: the word, one line where it does work, and who will hear it. Say that line tomorrow. Do not reread a list. One real use beats silent reads: choosing ten lines you will actually say this week. Keep ten spoken lines clean, no lecture.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Find your flow point first. For ten lines, not fifty words, the wrong point sounds off.
 
-Word: One new word. Line: One line that uses the word. Who: Who will hear it. Tomorrow: Say the same line tomorrow. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I will keep ten lines, not fifty loose words" again.
+Word: One new word. Line: One line that uses the word. Who: Who will hear it. Tomorrow: Say the same line tomorrow. The matching point gives the line; take it. Stall? "Let me think." Then "I will keep ten lines, not fifty loose words", ten spoken lines first.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Not deadline alone, meet a deadline. Not receipt alone, I need a receipt. One wo
 
 Ten lines is the limit for a week.
 
-Ten lines is the limit for a week. When an eleventh arrives, drop the weakest line. Collecting more is a way to forget. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I will keep ten lines, not fifty loose words".
+Ten lines is the limit for a week. When an eleventh arrives, drop the weakest line. Collecting more is a way to forget. Slowly, then talking speed, ten spoken lines clean. Stall? "Let me think." Back to "I will keep ten lines, not fifty loose words".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep ten lines, not fifty words to four spoken lines. Looking down breaks it.
 
-Here is the turn: I met the deadline. I need a receipt. I will follow up on Friday. Could you look into this? Then ask: Which ten lines are you actually saying this week? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I met the deadline. I need a receipt. I will follow up on Friday. Could you look into this? Then ask: Which ten lines are you actually saying this week? Four lines, then the question. Choosing ten lines you will actually say this week needs no more.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Ten lines, not fifty words: three listeners, line bends, fact does not.
 
-Office: "I raised a bug and I will follow up tomorrow." Street: "I missed the bus, so I took a cab." Home: "I have an appointment at six." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I raised a bug and I will follow up tomorrow." Street: "I missed the bus, so I took a cab." Home: "I have an appointment at six." Office line, for the bug you raised and will follow up tomorrow. Street line: for the missed bus and the cab after it. Home line: at home, an appointment at six. One situation today; stacking all ten lines, not fifty words versions teaches none.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I raised a bug and I will follow up tomorrow." Street: "I missed the bu
 
 Do not keep "I will memorise fifty words tonight and use none of them". Keep "I will say ten lines this week, one each day where I can".
 
-A memorised list does not arrive when your mouth freezes. A line you have said does.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+A memorised list does not arrive when your mouth freezes. A line you have said does.  Blame translating first: fifty memorised words with no sentence die by Friday. Swap in "I will say ten lines this week, one each day where I can".
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong once, right twice; listen only for ten spoken lines.
 
-If you stall on the repair, say "Let me think." and then "I will keep ten lines, not fifty loose words". Do not keep a crowd of synonyms. One pair, one scene.
+Repair stalls? "Let me think." Land on "I will keep ten lines, not fifty loose words", ten spoken lines clean. Do not keep a crowd of synonyms. One pair, one scene.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Slip aloud once, fix twice. Tomorrow's pull: fifty memorised words with no sentence die by Friday. Ten spoken lines needs pass two.
 
 ### 5.1 The slip and the fix
 
@@ -88,130 +90,130 @@ voice: en-US
 line: I will say ten lines this week, one each day where I can | A memorised list does not arrive when your mouth freezes. A line you have said does.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Speaker first, your voice in the gap, ears on ten spoken lines. Next line stays unread.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak along, slightly behind, line by line. Five clean ten lines, not fifty words lines at 0.75× beat ten rushed ones at 1×.
 
 :::speak
 voice: en-US
 line: I will keep ten lines, not fifty loose words. | Keep ten lines. Loose words do not stay. The line is what you can say.
-line: I raised a bug and I will follow up tomorrow. | Use this with a teammate or a manager.
-line: I missed the bus, so I took a cab. | Use this outside, with a driver, a shop, or a stranger.
-line: I have an appointment at six. | Use this at home, with family or the people you live with.
+line: I raised a bug and I will follow up tomorrow. | At work, for the bug you raised and will follow up tomorrow.
+line: I missed the bus, so I took a cab. | Outside version: for the missed bus and the cab after it.
+line: I have an appointment at six. | Home version: at home, an appointment at six.
 line: I will say ten lines this week, one each day where I can. | A memorised list does not arrive when your mouth freezes. A line you have said does.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Which ten lines are you actually saying this week? | Ask this back so the other person has a turn.
-line: I need a receipt. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | A breath before ten lines, not fifty words lands; finish the line.
+line: Which ten lines are you actually saying this week? | Hand over the turn; their answer buys time on ten lines, not fifty words.
+line: I need a receipt. | Turn detail; add only while they follow ten lines, not fifty words.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Three checks: ten lines, each with a day to say it, comma pause, clean ending. Note what slipped, close the drill.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "I will keep ten lines, not fifty loose words". Keep ten lines. Loose words do not stay. The line is what you can say.
 - **2. How the line is built.** Keep the collocation with the word.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The four-line ten lines, not fifty words turn, from memory.
 - **4. The mistake and the repair.** Do not keep "I will memorise fifty words tonight and use none of them". Keep "I will say ten lines this week, one each day where I can".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep ten lines in this pass; small and spoken beats big and silent.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say the main line — ten lines, not fifty words — as yourself.
 
 :::answer
-**Answer:** Model: I will keep ten lines, not fifty loose words. Do not change your city or your job in this first pass.
+**Answer:** Model: I will keep ten lines, not fifty loose words. Keep ten lines in this pass; small and spoken beats big and silent.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly, ears on ten spoken lines.
+2. Talking speed, ten lines, not fifty words as real talk.
 3. Keep this wording: I will keep ten lines, not fifty loose words
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish with ten spoken lines intact.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep ten lines in this pass; small and spoken beats big and silent.
 :::
 
-2. Say the office version of the line.
+2. Office version of ten lines, not fifty words, out loud.
 
 :::answer
-**Answer:** Model: I raised a bug and I will follow up tomorrow. If an ending drops, say the line twice.
+**Answer:** Model: I raised a bug and I will follow up tomorrow. If ten spoken lines slips, say it twice more.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass, ten spoken lines through the change.
+2. Normal pace on ten lines, not fifty words, no pause before the change.
 3. Keep this wording: I raised a bug and I will follow up tomorrow
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, same ten lines, not fifty words line again.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If ten spoken lines slips, say it twice more.
 :::
 
-3. Say the right line, clearly.
+3. Right line on ten lines, not fifty words, clearly.
 
 :::answer
-**Answer:** Model: I will say ten lines this week, one each day where I can. Say it once, clearly, and stop.
+**Answer:** Model: I will say ten lines this week, one each day where I can. Once, clearly, stop; ten lines, not fifty words needs no detail.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly; make ten lines, not fifty words unmissable.
+2. Talking speed, as you would for the bug you raised and will follow up tomorrow.
 3. Keep this wording: I will say ten lines this week, one each day where I can
-4. If you stall, say Let me think, then finish the line.
+4. Word missing? Let me think, finish ten lines, not fifty words plainly.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** Once, clearly, stop; ten lines, not fifty words needs no detail.
 :::
 
-4. Turn it into a question.
+4. Turn ten lines, not fifty words into a question.
 
 :::answer
-**Answer:** Model: Which ten lines are you actually saying this week? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Which ten lines are you actually saying this week? Stop after asking on ten lines, not fifty words; let them answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask ten lines, not fifty words slowly, same care.
+2. Ask ten lines, not fifty words at talking speed; actually wait.
 3. Keep this wording: Which ten lines are you actually saying this week?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, ask "Which ten lines are you actually saying this week?" whole.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Stop after asking on ten lines, not fifty words; let them answer.
 :::
 
-5. Repair the wrong line.
+5. Repair the wrong ten lines, not fifty words line.
 
 :::answer
 **Answer:** Model: I will say ten lines this week, one each day where I can. A memorised list does not arrive when your mouth freezes. A line you have said does.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow repaired line, ten spoken lines clean.
+2. Normal pace; hear ten lines, not fifty words fixed.
 3. Keep this wording: I will say ten lines this week, one each day where I can
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, "I will say ten lines this week, one each day where I can" again.
 
 **Edges:** A memorised list does not arrive when your mouth freezes. A line you have said does.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Two lines on ten lines, not fifty words: fact, then detail.
 
 :::answer
 **Answer:** Model: I will keep ten lines, not fifty loose words. I need a receipt. Do not keep a crowd of synonyms. One pair, one scene.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Both ten lines, not fifty words lines slowly, pause between.
+2. Both ten lines, not fifty words lines, talking speed, no rush.
 3. Keep this wording: I will keep ten lines, not fifty loose words. I need a receipt.
-4. If you stall, say Let me think, then finish the line.
+4. Line two stalls? Let me think, land ten lines, not fifty words detail.
 
 **Edges:** Do not keep a crowd of synonyms. One pair, one scene.
 :::
 
 ## Assignment
 
-Today, say "I will keep ten lines, not fifty loose words" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not keep a crowd of synonyms. One pair, one scene.
+Today use "I will keep ten lines, not fifty loose words" for real: choosing ten lines you will actually say this week. Add one detail; record, check ten spoken lines. Do not keep a crowd of synonyms. One pair, one scene.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze on ten lines, not fifty words. Which line stays ready?
 ---
 Keep this line ready: "I will keep ten lines, not fifty loose words". Keep ten lines. Loose words do not stay. The line is what you can say. When a new word appears, write three things: the word, one line where it does work, and who will hear it. Say that line tomorrow. Do not reread a list.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall mid-line? "Let me think." Back to "I will keep ten lines, not fifty loose words"; no new ten lines, not fifty words story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order do ten lines, not fifty words pieces come in?
 ---
 Keep the collocation with the word. Not deadline alone, meet a deadline. Not receipt alone, I need a receipt. One word, one pair.
 
@@ -219,34 +221,34 @@ Ten lines is the limit for a week. When an eleventh arrives, drop the weakest li
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People understand my wrong ten lines, not fifty words line. Why change?
 ---
 A memorised list does not arrive when your mouth freezes. A line you have said does. The line to keep is: "I will say ten lines this week, one each day where I can".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing costs listeners effort: fifty memorised words with no sentence die by Friday. Right line spares them.
 :::
 
 :::qa
-What is one version of this line at work?
+What does ten lines, not fifty words sound like at work?
 ---
-Use this with a teammate or a manager. The line is: "I raised a bug and I will follow up tomorrow".
+Built for the bug you raised and will follow up tomorrow. The line is: "I raised a bug and I will follow up tomorrow".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Standup or message: one line, for the bug you raised and will follow up tomorrow. Blocker only if real.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Ten lines, not fifty words outside work, no office words — how?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I missed the bus, so I took a cab". Use this at home, with family or the people you live with. Say: "I have an appointment at six".
+For outside: for the missed bus and the cab after it. Say: "I missed the bus, so I took a cab". For home: at home, an appointment at six. Say: "I have an appointment at six".
 
-You can also use the short turn: I met the deadline I need a receipt I will follow up on Friday Could you look into this?
+Short turn, ten lines, not fifty words without office words: I met the deadline I need a receipt I will follow up on Friday Could you look into this?
 :::
 
 :::qa
-What do I say if I forget a word?
+Word in ten lines, not fifty words goes missing — what then?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Plain word for ten lines, not fifty words; perfect noun later.
 
-You can also ask: "Which ten lines are you actually saying this week?" Giving the other person a turn buys you a second.
+Or hand it over: "Which ten lines are you actually saying this week?" Asking "Which ten lines are you actually saying this week?" buys you that second.
 :::
 

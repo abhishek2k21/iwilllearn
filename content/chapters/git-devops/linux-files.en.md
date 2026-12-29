@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A path is like directions to a room: starting from the building gate always lands in the same room, while starting from wherever you stand depends on where you are. The nameplate on the door is not the room itself.
+
 On a server, a wrong path opens the wrong file, and `rm` never sends anything to a trash bin. Without a clear mental model, a relative path writes files into the wrong directory or an empty variable expands to `/`. Interviewers ask how absolute paths differ from relative ones, how `find` differs from `grep`, and how a hard link differs from a symlink. In production, you always verify a log or config path with `pwd` and `ls` first rather than guessing—this chapter covers files on disk, not Git objects.
 
 ## Definition

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The accessibility tree woh idea hai jiska naam pehle lena chahiye. Accessibility tree woh simplified tree hai jo browser DOM se assistive technology ke liye banata hai. Control nodes role, name, aur state dikhate hain jahan woh apply hon. IRCTC search button:Search, khaali label ke liye nameless, aur div ke liye rejected print karta hai. Tab order sirf visible controls pe jaata hai. from, hidden, search se from,search banta hai. Error ko text chahiye, sirf red border nahi. Focus ring rehti hai taaki keyboard user position dekh sake. Bolte waqt role ko name se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Sirf seedhi aur bina naam ke darwaze kuch visitors ko building se bahar rok dete hain. Ramp aur sign board madad karte hain; page par role, name aur state assistive technology ko wahi raasta dikhate hain.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Search ek div hai jisme click handler hai aur naam nahi. Accessibility tree ko button role ya naam nahi milta, aur keyboard shayad kabhi wahan pahunchta hi nahi. Search naam ka button use karo, fields ke baad tab order mein. IRCTC ko us div ko reject karna chahiye jo Search banne ki koshish kare. Control ka role aur naam hota hai. Click wala div button nahi hai.
+Accessibility tree woh simplified tree hai jo browser DOM se assistive technology ke liye banata hai. Control nodes role, name, aur state dikhate hain jahan woh apply hon. IRCTC search button:Search, khaali label ke liye nameless, aur div ke liye rejected print karta hai. Tab order sirf visible controls pe jaata hai. from, hidden, search se from,search banta hai. Error ko text chahiye, sirf red border nahi. Focus ring rehti hai taaki keyboard user position dekh sake.
+
+Search ek div hai jisme click handler hai aur naam nahi. Accessibility tree ko button role ya naam nahi milta, aur keyboard shayad kabhi wahan pahunchta hi nahi. Search naam ka button use karo, fields ke baad tab order mein. IRCTC ko us div ko reject karna chahiye jo Search banne ki koshish kare. Control ka role aur naam hota hai. Click wala div button nahi hai.
 
 ## 1. Role aur naam
 

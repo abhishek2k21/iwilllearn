@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Login is down for about 10 percent of users. I am checking the token service. Next update at 3". Impact, what you are doing, when the next update comes. Three lines. The same shape works in a team chat. Not a long story. A link if you have one. The question in its own line. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+Login is down, your manager is asking for an update on Slack, and you stopped after writing "checking." Write three parts: how many users, what you are checking, when the next update comes. "Login is down for about 10 percent of users. I am checking the token service. Next update at 3."
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Hey team just checking in, lots of stuff happening, will update" into "Login is down for about 10 percent of users. Next update at 3". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The line to carry for status, scope, update time is: "Login is down for about 10 percent of users. I am checking the token service. Next update at 3". Impact, what you are doing, when the next update comes. Three lines. The same shape works in a team chat. Not a long story. A link if you have one. The question in its own line. Say 'update at 3' before you explain status, scope, update time. The refunds-watching team will not wait for a chart.
+
+Practice order: 'update at 3', status, scope, update time, three listeners, "Hey team just checking in, lots of stuff happening, will update" repaired as "Login is down for about 10 percent of users. Next update at 3". One take; judge the update time.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "Login is down for about 10 percent of users. I am checking the token service. Next update at 3". Impact, what you are doing, when the next update comes. Three lines.
+Open with status, scope, update time: "Login is down for about 10 percent of users. I am checking the token service. Next update at 3". Impact, what you are doing, when the next update comes. Three lines.
 
-The same shape works in a team chat. Not a long story. A link if you have one. The question in its own line. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+The same shape works in a team chat. Not a long story. A link if you have one. The question in its own line. Try it today on the refunds-watching team: the line, then silence. What must land is down, how much, next update. If you start translating, restart at 'update at 3' instead of explaining status, scope, update time.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Walk the flow until status, scope, update time is the point you are on. One point off and 'update at 3' misleads the refunds-watching team.
 
-Impact: How many users, which flow. Action: What you are doing now. Next: The time of the next update. Ask: If you need help, a direct line. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Login is down for about 10 percent of users. I am checking the token service. Next update at 3" again.
+Impact: How many users, which flow. Action: What you are doing now. Next: The time of the next update. Ask: If you need help, a direct line. One point, one line. If the update time slips, pause with "Let me think." and re-enter at "Login is down for about 10 percent of users. I am checking the token service. Next update at 3".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Impact: who is hit. Action: what you are doing. Next: a time. Help: ask directly
 
 Do not rely on a colour alone. Say the state in words.
 
-Do not rely on a colour alone. Say the state in words. Login is healthy. Login is slow for some users. Login is down. The colour name is not enough if the reader cannot see the colour. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Login is down for about 10 percent of users. I am checking the token service. Next update at 3".
+Do not rely on a colour alone. Say the state in words. Login is healthy. Login is slow for some users. Login is down. The colour name is not enough if the reader cannot see the colour. One slow pass, one natural pass. If status, scope, update time wobbles, "Let me think." and back to "Login is down for about 10 percent of users. I am checking the token service. Next update at 3".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+The turn is four lines: enough for down, how much, next update, no notes.
 
-Here is the turn: Login is down for about 10 percent of users. I am checking the token service. Next update at 3. I need someone on the logs. Then ask: Do you need me on the logs, or only the update at 3? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Said to the refunds-watching team, it runs: Login is down for about 10 percent of users. I am checking the token service. Next update at 3. I need someone on the logs. Then ask: Do you need me on the logs, or only the update at 3? Stop there: The refunds-watching team now has down, how much, next update. More detail waits for a question.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Down, how much, next update does not change. The wording bends for the refunds-watching team, the stuck-cab driver, then family told 7-to-8 offline.
 
-Office: "Refunds are slow, not down. I am watching the queue. Next update at 5." Street: "I am at the gate. The cab has not moved. I will cancel at 4:10." Home: "I will be offline from 7 to 8. Ping me after." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "Refunds are slow, not down. I am watching the queue. Next update at 5." Street: "I am at the gate. The cab has not moved. I will cancel at 4:10." Home: "I will be offline from 7 to 8. Ping me after." That version is for the refunds-watching team. Outside work, that one fits the stuck-cab driver. At home, save that one for family told 7-to-8 offline. Today, use only the line for the stuck-cab driver. Stacking all three teaches none of them.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "Refunds are slow, not down. I am watching the queue. Next update at 5."
 
 Do not keep "Hey team just checking in, lots of stuff happening, will update". Keep "Login is down for about 10 percent of users. Next update at 3".
 
-Checking in gives nobody an action. Impact and a time do.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Checking in gives nobody an action. Impact and a time do.  That slip is the old habit. Keep 'update at 3' loaded so the update time survives.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+One slip pass, two right passes. End on the update time, clean.
 
-If you stall on the repair, say "Let me think." and then "Login is down for about 10 percent of users. I am checking the token service. Next update at 3". If the percentage is a rough figure, say about. Do not write a fake exact number.
+If the repair stalls, "Let me think." covers the gap before "Login is down for about 10 percent of users. I am checking the token service. Next update at 3". If the percentage is a rough figure, say about. Do not write a fake exact number.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+One loud slip, two right passes. The reason guards the update time when tired.
 
 ### 5.1 The slip and the fix
 
@@ -88,130 +90,130 @@ voice: en-US
 line: Login is down for about 10 percent of users. Next update at 3 | Checking in gives nobody an action. Impact and a time do.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Speaker first, your voice after. Repeat 'update at 3' before reading on.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak just behind the recording, line by line, through status, scope, update time. Do not wait for a whole paragraph. Slow to 0.75× when you freeze; finish at 1×.
 
 :::speak
 voice: en-US
 line: Login is down for about 10 percent of users. I am checking the token service. Next update at 3. | Impact, what you are doing, when the next update comes. Three lines.
-line: Refunds are slow, not down. I am watching the queue. Next update at 5. | Use this with a teammate or a manager.
-line: I am at the gate. The cab has not moved. I will cancel at 4:10. | Use this outside, with a driver, a shop, or a stranger.
-line: I will be offline from 7 to 8. Ping me after. | Use this at home, with family or the people you live with.
+line: Refunds are slow, not down. I am watching the queue. Next update at 5. | For the refunds-watching team.
+line: I am at the gate. The cab has not moved. I will cancel at 4:10. | For the stuck-cab driver.
+line: I will be offline from 7 to 8. Ping me after. | For family told 7-to-8 offline.
 line: Login is down for about 10 percent of users. Next update at 3. | Checking in gives nobody an action. Impact and a time do.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Do you need me on the logs, or only the update at 3? | Ask this back so the other person has a turn.
-line: I am checking the token service. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | A pause before 'update at 3', then finish it.
+line: Do you need me on the logs, or only the update at 3? | Hand the turn to the stuck-cab driver.
+line: I am checking the token service. | Extra detail on down, how much, next update; add it if asked.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+For status, scope, update time, the checklist is short: steady pace, the update time landed, commas breathed at. Note one thing and stop.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "Login is down for about 10 percent of users. I am checking the token service. Next update at 3". Impact, what you are doing, when the next update comes. Three lines.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **1. Say the line first.** 'update at 3', like this: "Login is down for about 10 percent of users. I am checking the token service. Next update at 3". Impact, what you are doing, when the next update comes. Three lines.
+- **3. Three situations, one fact.** The turn is four lines: enough for down, how much, next update, no notes.
 - **4. The mistake and the repair.** Do not keep "Hey team just checking in, lots of stuff happening, will update". Keep "Login is down for about 10 percent of users. Next update at 3".
-- **4. Edge.** Do not change your city or your job in this first pass.
-- **5. Edge.** If an ending drops, say the line twice.
+- **4. Edge.** Keep 'update at 3' unchanged this pass.
+- **5. Edge.** Blurred the update time? Repeat once, slower.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'update at 3' to the refunds-watching team.
 
 :::answer
-**Answer:** Model: Login is down for about 10 percent of users. I am checking the token service. Next update at 3. Do not change your city or your job in this first pass.
+**Answer:** Model: Login is down for about 10 percent of users. I am checking the token service. Next update at 3. Keep 'update at 3' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'update at 3', slowly; watch the update time.
+2. Talking pace, for the refunds-watching team.
 3. Keep this wording: Login is down for about 10 percent of users. I am checking the token service. Next update at 3
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'update at 3'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'update at 3' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the refunds-watching team.
 
 :::answer
-**Answer:** Model: Refunds are slow, not down. I am watching the queue. Next update at 5. If an ending drops, say the line twice.
+**Answer:** Model: Refunds are slow, not down. I am watching the queue. Next update at 5. Blurred the update time? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the refunds-watching team.
+2. Normal pace; status, scope, update time unchanged.
 3. Keep this wording: Refunds are slow, not down. I am watching the queue. Next update at 5
-4. If you stall, say Let me think, then finish the line.
+4. Stall on status, scope, update time? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred the update time? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean status, scope, update time line, once.
 
 :::answer
-**Answer:** Model: Login is down for about 10 percent of users. Next update at 3. Say it once, clearly, and stop.
+**Answer:** Model: Login is down for about 10 percent of users. Next update at 3. One clean pass at status, scope, update time, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land the update time.
+2. Normal pace; do not rush the update time.
 3. Keep this wording: Login is down for about 10 percent of users. Next update at 3
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the update time? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at status, scope, update time, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the stuck-cab driver; hand over the turn.
 
 :::answer
-**Answer:** Model: Do you need me on the logs, or only the update at 3? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Do you need me on the logs, or only the update at 3? After the question, let the stuck-cab driver answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the stuck-cab driver again at normal pace; leave the gap empty.
 3. Keep this wording: Do you need me on the logs, or only the update at 3?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on status, scope, update time? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the stuck-cab driver answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "Hey team just checking in, lots of stuff happening, will update" out loud.
 
 :::answer
 **Answer:** Model: Login is down for about 10 percent of users. Next update at 3. Checking in gives nobody an action. Impact and a time do.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: Login is down for about 10 percent of users. Next update at 3
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair the update time.
 
 **Edges:** Checking in gives nobody an action. Impact and a time do.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Down, how much, next update, plus one detail.
 
 :::answer
 **Answer:** Model: Login is down for about 10 percent of users. I am checking the token service. Next update at 3. I am checking the token service. If the percentage is a rough figure, say about. Do not write a fake exact number.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Down, how much, next update, slowly, two lines.
+2. Both lines at talking pace: down, how much, next update.
 3. Keep this wording: Login is down for about 10 percent of users. I am checking the token service. Next update at 3. I am checking the token service.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land the update time.
 
 **Edges:** If the percentage is a rough figure, say about. Do not write a fake exact number.
 :::
 
 ## Assignment
 
-Today, say "Login is down for about 10 percent of users. I am checking the token service. Next update at 3" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. If the percentage is a rough figure, say about. Do not write a fake exact number.
+Today's rep: "Login is down for about 10 percent of users. I am checking the token service. Next update at 3" out loud to the refunds-watching team, one detail after it, one recording. Judge the update time and stop. If the percentage is a rough figure, say about. Do not write a fake exact number.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'update at 3'. First line?
 ---
 Keep this line ready: "Login is down for about 10 percent of users. I am checking the token service. Next update at 3". Impact, what you are doing, when the next update comes. Three lines. The same shape works in a team chat. Not a long story. A link if you have one. The question in its own line.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+A freeze is not a failure: "Let me think.", then 'update at 3' again. The refunds-watching team would rather wait than hear a new story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does status, scope, update time sit?
 ---
 Status: what broke. Impact: who is hit. Action: what you are doing. Next: a time. Help: ask directly if you need it.
 
@@ -219,34 +221,34 @@ Do not rely on a colour alone. Say the state in words. Login is healthy. Login i
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"Hey team just checking in, lots of stuff happening, will update" feels close enough. Why change it?
 ---
 Checking in gives nobody an action. Impact and a time do. The line to keep is: "Login is down for about 10 percent of users. Next update at 3".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Being understood through the slip costs the stuck-cab driver a guess every time. 'update at 3' spends that effort once, on the update time.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use status, scope, update time with the refunds-watching team?
 ---
-Use this with a teammate or a manager. The line is: "Refunds are slow, not down. I am watching the queue. Next update at 5".
+That version is for the refunds-watching team. The line is: "Refunds are slow, not down. I am watching the queue. Next update at 5".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Send the refunds-watching team that line and stop. Extra lines dilute the update time.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the stuck-cab driver or family told 7-to-8 offline, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I am at the gate. The cab has not moved. I will cancel at 4:10". Use this at home, with family or the people you live with. Say: "I will be offline from 7 to 8. Ping me after".
+Outside work, that one fits the stuck-cab driver. Say: "I am at the gate. The cab has not moved. I will cancel at 4:10". At home, save that one for family told 7-to-8 offline. Say: "I will be offline from 7 to 8. Ping me after".
 
 You can also use the short turn: Login is down for about 10 percent of users I am checking the token service Next update at 3 I need someone on the logs
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'update at 3'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." first; then a simple word that keeps down, how much, next update moving. The exact noun can arrive later.
 
-You can also ask: "Do you need me on the logs, or only the update at 3?" Giving the other person a turn buys you a second.
+You can also ask: "Do you need me on the logs, or only the update at 3?" Handing the stuck-cab driver that turn also buys you a second to find the update time.
 :::
 

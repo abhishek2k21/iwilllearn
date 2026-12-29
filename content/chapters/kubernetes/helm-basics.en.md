@@ -18,6 +18,8 @@ Copying the same Deployment and Service manifests across three environments forc
 
 ## Definition
 
+Start with an analogy: a chart is a blank form with empty fields, values are the details you fill in, and a release is one filled form. Many filled forms can come from one blank form — many releases come from one chart the same way.
+
 **Helm** is a package manager that generates Kubernetes manifests from reusable templates. A **chart** is the bundle of templates and default values, while a **release** is one installed instance of that chart (such as `demo`), allowing multiple releases of the same chart to run with different configurations. Helm does not replace Kubernetes—it simply builds YAML so the cluster can run standard Deployments and Services.
 
 As a small example, running `helm install demo ./demo-web` creates a release named `demo` with `replicaCount: 2` read from its values file.

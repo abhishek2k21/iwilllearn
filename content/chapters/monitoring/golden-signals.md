@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Chaar golden signals doctor ki buniyaadi jaanch jaise hain: nabz, saans, taapmaan, aur blood pressure. Saath mil kar woh batate hain ki mareez theek hai ya nahi, isse pehle ki koi beemari ka naam le.
+
 Golden signals char core sawal poochhte hain: latency (request mein kitna time laga), traffic (system par kitni demand hai), errors (kitni requests fail hui), aur saturation (resources kitne full hain). Yeh concept Google SRE book se liya gaya hai ([monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/)). Yahan Swiggy ka koi live latency number nahi hai, aur rule simple hai: alert tabhi bajna chahiye jab engineer us par action le sake, har chhote fluctuation par nahi.
 
 Sample text mein `checkout_errors_total 1` aur `http_requests_total 3` dono seekhne ke liye lesson lines hain. Ismein ek `histogram` `TYPE` comment hai lekin buckets nahi hain, jiska matlab hai latency ka type alag hai aur yahan koi `p99` value nahi di gayi hai. Hamesha yaad rakho ki SLI ek measurement hai aur SLO ek target, aur is page ke numbers ko live production scrape mat samajhna.

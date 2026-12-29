@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Interviewer poochta hai, aapki taakat aur kamzori kya hai, aur aap "main perfect hoon" bolne wale ho. Dono seedha rakho aur saath mein kaam bhi: failing case dhoondhna taakat hai, system design kamzor hai, hafte mein ek problem kar raha hoon.
+
 Is chapter ki pehli line yeh hai: "I am strong at finding the failing case. I am weak at system design. I am doing one problem a week". Strength: failing case. Gap: system design. Ab kya kar rahe ho: hafte mein ek problem. Strength ke saath ek example. Gap ke saath course ya practice, excuse nahi. Perfect insaan mat bano. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "My weakness is I work too hard" ki jagah "I am weak at whiteboard design. I practise one problem a week out loud". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

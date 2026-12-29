@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The call stack is the list of functions that are running right now. The function on top is the one executing. When it returns, it leaves the stack. A microtask is a small job that runs after the current stack is empty, before timers. The code after await, and a then callback, are microtasks. Order.js prints sync first, then microtask. The stack finishes first. The queue runs after.
+One cook finishes the dish in hand before starting another, and clears small garnish slips before the next big order. The event loop works that way: the stack empties first, then microtasks run before timers.
 
-JavaScript runs your code on one call stack. The next line starts when the function above has returned, or when it has paused at await. await takes the function off the stack and makes the rest a microtask. That is why Around.js prints before, start, after, later. before and after are sync. start is also sync, before the await. later is a microtask. This order is stable without a timer.
+The call stack is the list of functions that are running right now. The function on top is the one executing. When it returns, it leaves the stack. A microtask is a small job that runs after the current stack is empty, before timers. The code after await, and a then callback, are microtasks.
+
+The next line starts when the function above has returned, or when it has paused at await. await takes the function off the stack and makes the rest a microtask. That is why Around.js prints before, start, after, later. start is also sync, before the await. later is a microtask.
 
 ## 1. The call stack
 

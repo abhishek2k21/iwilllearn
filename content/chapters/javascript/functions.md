@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Function ek naam wala kaam hai jo aap call karte ho. Aap use ek baar likhte ho aur kai numbers ke saath chala sakte ho. area(4, 5) 20 deta hai. area(2, 2) 4 deta hai. Wahi body, alag inputs. Is chapter mein declaration, parameters, return, aur arrow function hain. Return woh value hai jo call ke jagah aa jati hai. Bina return ke function undefined deti hai.
+Recipe card ek baar likha jata hai, phir aaj do andon aur kal chaar andon ke saath banta hai. Function wahi card hai: same body, alag inputs, aur return natija wapas deta hai.
 
-Parameter woh naam hai jo call ki value pakadta hai. width aur height parameters hain. 4 aur 5 arguments hain. Argument woh value hai jo aap bhejte ho. Default parameter tab lagta hai jab aap argument chhod do. Arrow function chhota syntax hai. Uska apna this nahi hota. this woh object hai jiske aage dot laga kar method call hota hai. Objects chapter isko poora karega. Abhi arrow ko return ke liye use karo.
+Aap use ek baar likhte ho aur kai numbers ke saath chala sakte ho. area(4, 5) 20 deta hai. area(2, 2) 4 deta hai. Wahi body, alag inputs. Return woh value hai jo call ke jagah aa jati hai. Bina return ke function undefined deti hai.
+
+Parameter woh naam hai jo call ki value pakadta hai. width aur height parameters hain. 4 aur 5 arguments hain. Argument woh value hai jo aap bhejte ho. Default parameter tab lagta hai jab aap argument chhod do. Arrow function chhota syntax hai. Uska apna this nahi hota. this woh object hai jiske aage dot laga kar method call hota hai.
 
 ## 1. Declare aur call
 

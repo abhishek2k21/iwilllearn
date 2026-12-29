@@ -18,6 +18,8 @@ Agar aap image tag badalte hi saare purane pods ek saath band kar doge, to beech
 
 ## Definition
 
+Ek analogy se shuru karte hain: pul (bridge) ke hisse ek-ek karke badle jaate hain taaki traffic chalta rahe — naya hissa ready ho tabhi purana hat-ta hai. Rolling update bhi aisa hi hai: naya pod `Ready` ho tabhi purana pod jaata hai.
+
 **Rolling update** (strategy `RollingUpdate`) purane template ke pods ko dheere-dheere naye template ke pods se replace karta hai. `maxSurge` batata hai ki desired `replicas` count se upar kitne extra pods ban sakte hain, jabki `maxUnavailable` batata hai ki ek saath kitne pods unavailable reh sakte hain. Controller tabhi aage badhta hai jab naya pod `Ready` ho jaaye—agar readiness fail ho to rollout ruk jaata hai aur purane pods traffic chalate rehte hain.
 
 Ek chhota example dekho: `replicas: 3`, `maxUnavailable: 1`, aur `maxSurge: 1` hone par update ke dauran total pods `4` tak ja sakte hain, aur available pods `2` tak gir sakte hain.

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Call stack woh list hai jispe abhi chal rahi functions rakhi hoti hain. Sabse upar wali function execute ho rahi hai. Jab woh return karti hai, stack se hat jati hai. Microtask ek chhota job hai jo current stack khali hone ke baad chalta hai, timer se pehle. await ke baad ka code aur then ka callback microtask hain. Order.js pehle sync print karti hai, phir microtask. Stack pehle khatam hota hai, queue baad mein.
+Ek cook haath ki dish khatam karke hi doosri shuru karta hai, chhoti garnish slips pehle niptakar. Event loop bhi aisa hai: pehle stack khaali, phir timers se pehle microtasks.
 
-JavaScript aapka code ek hi call stack pe chalata hai. Doosri line tab start hoti hai jab upar wali function return kar chuki ho, ya await pe ruk gayi ho. await function ko stack se hata kar baaki hissa microtask bana deta hai. Around.js isliye before, start, after, later print karti hai. before aur after sync hain. start bhi sync hai, await se pehle. later microtask hai. Yeh order timer ke bina stable hai.
+Call stack woh list hai jispe abhi chal rahi functions rakhi hoti hain. Sabse upar wali function execute ho rahi hai. Jab woh return karti hai, stack se hat jati hai. Microtask ek chhota job hai jo current stack khali hone ke baad chalta hai, timer se pehle. await ke baad ka code aur then ka callback microtask hain.
+
+Doosri line tab start hoti hai jab upar wali function return kar chuki ho, ya await pe ruk gayi ho. await function ko stack se hata kar baaki hissa microtask bana deta hai. Around.js isliye before, start, after, later print karti hai. start bhi sync hai, await se pehle. later microtask hai.
 
 ## 1. Call stack
 

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-State ownership woh idea hai jiska naam pehle lena chahiye. State ownership ka matlab hai yeh decide karna ki value kahan rehti hai taaki har reader same cheez dekhe. Uber screen open panel ke liye local, pickup ke liye lifted, aur theme ke liye context print karti hai. Fare server state hai. Draft address client state hai. Secret rejected hai, state bankar store nahi. City URL mein reh sakti hai taaki refresh use rakhe. Panel flag ya token query mein mat daalo. Bolte waqt ek owner ko doosri copy se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Fridge par laga ek calendar poore parivaar ko ek date par rakhta hai; paanch alag diaries jald paanch alag dates dikhayengi. State ownership wahi ek calendar chunta hai, taaki har screen same value padhe.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Map aur list dono apna pickup rakhte hain, isliye do alag corners dikhte hain. Do owners the. Pickup ko shared parent mein lift karo, ya server se padho. Uber ko map aur list mein ek pickup dikhana chahiye. Ek value ka ek owner hota hai. Doosri screen use padhti hai.
+State ownership ka matlab hai yeh decide karna ki value kahan rehti hai taaki har reader same cheez dekhe. Uber screen open panel ke liye local, pickup ke liye lifted, aur theme ke liye context print karti hai. Fare server state hai. Draft address client state hai. Secret rejected hai, state bankar store nahi. City URL mein reh sakti hai taaki refresh use rakhe. Panel flag ya token query mein mat daalo.
+
+Map aur list dono apna pickup rakhte hain, isliye do alag corners dikhte hain. Do owners the. Pickup ko shared parent mein lift karo, ya server se padho. Uber ko map aur list mein ek pickup dikhana chahiye. Ek value ka ek owner hota hai. Doosri screen use padhti hai.
 
 ## 1. Kaun rakhe
 

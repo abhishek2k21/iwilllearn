@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Responsive ka matlab hai layout screen ke hisaab se badle, user ko zoom chhodne ke bina. Mobile browser default mein purani sites ko lagbhag 980 pixels chauda maan kar chhota dikhata hai. Viewport meta use rokta hai aur width ko device ki width bataata hai. Uske baad CSS media queries bolti hain kab ek column ko do columns banana hai. Chhoti screen pe kaam karne wala layout pehle likho. Badi screen usme jodti hai.
+Bazaar ki dukaan tang gali mein sikudti hai, khule maidan mein phailti hai, saaman wahi rehta hai. Responsive layout screen ke saath wahi karta hai, content ko fit hone ke liye dobara bichhakar.
 
-Units bhi responsive hain. `px` fixed hai. `rem` root font size ka multiple hai, isliye user apna font badhaye to spacing bhi badh sakti hai. `em` current element ke font ka multiple hai. Percent containing block ke hisaab se hai. Image ko `max-width: 100%` aur `height: auto` dena sabse sasta fluid fix hai. Zoom band karna, `user-scalable=no`, accessibility ko todta hai. Use mat likho.
+Responsive ka matlab hai layout screen ke hisaab se badle, user ko zoom chhodne ke bina. Viewport meta use rokta hai aur width ko device ki width bataata hai. Uske baad CSS media queries bolti hain kab ek column ko do columns banana hai. Chhoti screen pe kaam karne wala layout pehle likho. Badi screen usme jodti hai.
+
+`px` fixed hai. `rem` root font size ka multiple hai, isliye user apna font badhaye to spacing bhi badh sakti hai. `em` current element ke font ka multiple hai. Percent containing block ke hisaab se hai. Image ko `max-width: 100%` aur `height: auto` dena sabse sasta fluid fix hai.
 
 ## 1. Viewport
 

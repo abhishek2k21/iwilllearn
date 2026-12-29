@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A function is a named job you call. You write it once and run it with many numbers. area(4, 5) gives 20. area(2, 2) gives 4. Same body, different inputs. This chapter covers a declaration, parameters, return, and an arrow function. Return is the value that shows up where the call was. Without return, the function gives undefined.
+A recipe card is written once, then cooked with two eggs today and four tomorrow. A function is that card: same body, different inputs, and return hands back the result.
 
-A parameter is the name that catches the call's value. width and height are parameters. 4 and 5 are arguments. An argument is the value you send. A default parameter applies when you skip the argument. An arrow function is a shorter syntax. It does not get its own this. this is the object in front of the dot when a method is called. The objects chapter will finish that idea. For now, use an arrow to return a value.
+You write it once and run it with many numbers. area(4, 5) gives 20. area(2, 2) gives 4. Same body, different inputs. Return is the value that shows up where the call was. Without return, the function gives undefined.
+
+A parameter is the name that catches the call's value. width and height are parameters. 4 and 5 are arguments. An argument is the value you send. A default parameter applies when you skip the argument. An arrow function is a shorter syntax. It does not get its own this. this is the object in front of the dot when a method is called.
 
 ## 1. Declare and call
 

@@ -13,25 +13,27 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Could you spell that? V as in Victor". On a call, ask for the spelling, then give a letter with a clear word. Several sounds that are separate in English sit close together in many Indian languages, especially v and w, and th and t. On a call, a name, a ticket id, or a time gets typed wrong for that reason. The aim is a clear sound. The aim is not to erase your accent. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+You have to spell a name on a call and the sounds of V and W keep mixing up. Attach a fixed word to the letter: "Could you spell that? V as in Victor." One word removes the room for error.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I sent the build at tree on Wensday" into "I sent the build at three on Wednesday". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Hold v/w and th/t apart in one line: "Could you spell that? V as in Victor". On a call, ask for the spelling, then give a letter with a clear word. Several sounds that are separate in English sit close together in many Indian languages, especially v and w, and th and t. On a call, a name, a ticket id, or a time gets typed wrong for that reason. The aim is a clear sound. The aim is not to erase your accent.
+
+Work through: main line, v/w and th/t apart, three situations, "I sent the build at tree on Wensday" to "I sent the build at three on Wednesday". Record once; check the th in 'three'.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "Could you spell that? V as in Victor". On a call, ask for the spelling, then give a letter with a clear word.
+Open with v/w and th/t apart: "Could you spell that? V as in Victor". On a call, ask for the spelling, then give a letter with a clear word.
 
-Several sounds that are separate in English sit close together in many Indian languages, especially v and w, and th and t. On a call, a name, a ticket id, or a time gets typed wrong for that reason. The aim is a clear sound. The aim is not to erase your accent. Today, in a phone call, say only that line to a client and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Several sounds that are separate in English sit close together in many Indian languages, especially v and w, and th and t. On a call, a name, a ticket id, or a time gets typed wrong for that reason. The aim is a clear sound. The aim is not to erase your accent. One real use today: say it to the 'three'-hearing reviewer and stop. Exact letter/time/direction is the whole payload. A translated first draft means one more pass at 'as in Victor', not a grammar lecture.
 
 Do not insert a vowel inside a cluster. Do not say split as saplit, screen as sucreen, or street as istreet. The s and the next consonant start together.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Each point below guards one part of v/w and th/t apart. Pick the point your sentence needs, or 'as in Victor' lands wrong.
 
-Hear: Hear the word before you copy your old sound. Teeth: For v, teeth touch the lip. For w, both lips are round and the teeth stay off. Tongue: For th, put the tongue on the edge of the teeth. Quiet: The l in walk and the k in know stay quiet. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Could you spell that? V as in Victor" again.
+Hear: Hear the word before you copy your old sound. Teeth: For v, teeth touch the lip. For w, both lips are round and the teeth stay off. Tongue: For th, put the tongue on the edge of the teeth. Quiet: The l in walk and the k in know stay quiet. Match point to line, nothing more. A stall is fine: "Let me think.", then "Could you spell that? V as in Victor" from the top.
 
 ## 2. How the line is built
 
@@ -47,21 +49,21 @@ The name of a letter and the sound inside a word are different. The name of A is
 
 Unstressed syllables use a short relaxed uh, as in the first part of support and about, and the second part of problem.
 
-Unstressed syllables use a short relaxed uh, as in the first part of support and about, and the second part of problem. Teachers call that short sound a schwa. Do not give every vowel a full strong sound. Say support as suh-PORT. Silent letters: the l in walk, the k in know, the b in debt, the h in honest, the p in receipt. Say Wednesday as WENZ-day. Keep the last consonant in sent, hold, and test. If you drop it, the word collapses. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Could you spell that? V as in Victor".
+Unstressed syllables use a short relaxed uh, as in the first part of support and about, and the second part of problem. Teachers call that short sound a schwa. Do not give every vowel a full strong sound. Say support as suh-PORT. Silent letters: the l in walk, the k in know, the b in debt, the h in honest, the p in receipt. Say Wednesday as WENZ-day. Keep the last consonant in sent, hold, and test. If you drop it, the word collapses. Say it slowly enough to hear the th in 'three', then normally. A stall earns "Let me think." and a restart at "Could you spell that? V as in Victor".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep the turn to four lines and leave the notes shut; exact letter/time/direction is the load.
 
-Here is the turn: Could you spell that for me? V as in Victor. I sent the build at three. The walkthrough is on Wednesday. Then ask: Could you say that name again, slowly? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+For exact letter/time/direction, the turn is: Could you spell that for me? V as in Victor. I sent the build at three. The walkthrough is on Wednesday. Then ask: Could you say that name again, slowly? Exact letter/time/direction has landed; do not pad the turn for the 'three'-hearing reviewer.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Watch v/w and th/t apart change clothes: one line for the 'three'-hearing reviewer, one for the west-gate driver, one for family hearing Wednesday rent.
 
-Office: "The review is at three. I sent the notes." Street: "Please go west, toward the big gate." Home: "I know the rent is due on Wednesday." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "The review is at three. I sent the notes." Street: "Please go west, toward the big gate." Home: "I know the rent is due on Wednesday." That version is for the 'three'-hearing reviewer. Outside work, that one fits the west-gate driver. At home, save that one for family hearing Wednesday rent. Choose family hearing Wednesday rent today, or one of the others, but only one; v/w and th/t apart settles one room at a time.
 
 ## 4. The mistake and the repair
 
@@ -69,17 +71,17 @@ Office: "The review is at three. I sent the notes." Street: "Please go west, tow
 
 Do not keep "I sent the build at tree on Wensday". Keep "I sent the build at three on Wednesday".
 
-Tree and three are different words. For three, the tongue is on the teeth. Wednesday is said WENZ-day. The extra letters in the spelling stay quiet. Do not say "This is a wery old bug". Say "This is a very old bug". In very, the teeth touch the lip. Starting it with a rounded w is the wrong sound for this word. Do not say "Please sit in your sit". Say "Please sit in your seat". Sit has a short i. Seat has a long ee. The place is a seat. The action is to sit. The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Tree and three are different words. For three, the tongue is on the teeth. Wednesday is said WENZ-day. The extra letters in the spelling stay quiet. Do not say "This is a wery old bug". Say "This is a very old bug". In very, the teeth touch the lip. Starting it with a rounded w is the wrong sound for this word. Do not say "Please sit in your sit". Say "Please sit in your seat". Sit has a short i. Seat has a long ee. The place is a seat. The action is to sit. The old habit built the slip. 'as in Victor' protects exact letter/time/direction.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Hear the slip once. Then 'as in Victor' twice for the 'three'-hearing reviewer, slower second time.
 
-If you stall on the repair, say "Let me think." and then "Could you spell that? V as in Victor". If you rush a spelling, they will ask again. Letter, then a word, then a pause.
+A pause is allowed: "Let me think.", then straight back to "Could you spell that? V as in Victor" for the 'three'-hearing reviewer. If you rush a spelling, they will ask again. Letter, then a word, then a pause.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Hear the slip, then outnumber it with 'as in Victor' twice. That ratio sticks v/w and th/t apart.
 
 ### 5.1 The slip and the fix
 
@@ -98,130 +100,130 @@ line: This is a very old bug | In very, the teeth touch the lip. Starting it wit
 line: Please sit in your seat | Sit has a short i. Seat has a long ee. The place is a seat. The action is to sit.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Listen once, fill the gap with the th in 'three'. Do not read ahead.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadowing here means chasing 'as in Victor' and its neighbours at 0.75×, then 1×. One sitting is these lines only, ears on the th in 'three'.
 
 :::speak
 voice: en-US
 line: Could you spell that? V as in Victor. | On a call, ask for the spelling, then give a letter with a clear word.
-line: The review is at three. I sent the notes. | Use this with a teammate or a manager.
-line: Please go west, toward the big gate. | Use this outside, with a driver, a shop, or a stranger.
-line: I know the rent is due on Wednesday. | Use this at home, with family or the people you live with.
+line: The review is at three. I sent the notes. | For the 'three'-hearing reviewer.
+line: Please go west, toward the big gate. | For the west-gate driver.
+line: I know the rent is due on Wednesday. | For family hearing Wednesday rent.
 line: I sent the build at three on Wednesday. | Tree and three are different words. For three, the tongue is on the teeth. Wednesday is said WENZ-day. The extra letters in the spelling stay quiet.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Could you say that name again, slowly? | Ask this back so the other person has a turn.
-line: V as in Victor. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | A pause before 'as in Victor', then finish it.
+line: Could you say that name again, slowly? | Hand the turn to the west-gate driver.
+line: V as in Victor. | Extra detail on exact letter/time/direction; add it if asked.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Judge the take on the th in 'three' and on whether exact letter/time/direction arrived. One note is enough; more notes become delay.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "Could you spell that? V as in Victor". On a call, ask for the spelling, then give a letter with a clear word.
+- **1. Say the line first.** 'as in Victor', like this: "Could you spell that? V as in Victor". On a call, ask for the spelling, then give a letter with a clear word.
 - **2. How the line is built.** For v, the upper teeth touch the lower lip, with voice, as in very, review, and have.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Keep the turn to four lines and leave the notes shut; exact letter/time/direction is the load.
 - **4. The mistake and the repair.** Do not keep "I sent the build at tree on Wensday". Keep "I sent the build at three on Wednesday".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep 'as in Victor' unchanged this pass.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'as in Victor' to the 'three'-hearing reviewer.
 
 :::answer
-**Answer:** Model: Could you spell that? V as in Victor. Do not change your city or your job in this first pass.
+**Answer:** Model: Could you spell that? V as in Victor. Keep 'as in Victor' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'as in Victor', slowly; watch the th in 'three'.
+2. Talking pace, for the 'three'-hearing reviewer.
 3. Keep this wording: Could you spell that? V as in Victor
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'as in Victor'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'as in Victor' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the 'three'-hearing reviewer.
 
 :::answer
-**Answer:** Model: The review is at three. I sent the notes. If an ending drops, say the line twice.
+**Answer:** Model: The review is at three. I sent the notes. Blurred the th in 'three'? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the 'three'-hearing reviewer.
+2. Normal pace; v/w and th/t apart unchanged.
 3. Keep this wording: The review is at three. I sent the notes
-4. If you stall, say Let me think, then finish the line.
+4. Stall on v/w and th/t apart? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred the th in 'three'? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean v/w and th/t apart line, once.
 
 :::answer
-**Answer:** Model: I sent the build at three on Wednesday. Say it once, clearly, and stop.
+**Answer:** Model: I sent the build at three on Wednesday. One clean pass at v/w and th/t apart, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land the th in 'three'.
+2. Normal pace; do not rush the th in 'three'.
 3. Keep this wording: I sent the build at three on Wednesday
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the th in 'three'? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at v/w and th/t apart, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the west-gate driver; hand over the turn.
 
 :::answer
-**Answer:** Model: Could you say that name again, slowly? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Could you say that name again, slowly? After the question, let the west-gate driver answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the west-gate driver again at normal pace; leave the gap empty.
 3. Keep this wording: Could you say that name again, slowly?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on v/w and th/t apart? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the west-gate driver answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "I sent the build at tree on Wensday" out loud.
 
 :::answer
 **Answer:** Model: I sent the build at three on Wednesday. Tree and three are different words. For three, the tongue is on the teeth. Wednesday is said WENZ-day. The extra letters in the spelling stay quiet.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: I sent the build at three on Wednesday
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair the th in 'three'.
 
 **Edges:** Tree and three are different words. For three, the tongue is on the teeth. Wednesday is said WENZ-day. The extra letters in the spelling stay quiet.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Exact letter/time/direction, plus one detail.
 
 :::answer
 **Answer:** Model: Could you spell that? V as in Victor. V as in Victor. If you rush a spelling, they will ask again. Letter, then a word, then a pause.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Exact letter/time/direction, slowly, two lines.
+2. Both lines at talking pace: exact letter/time/direction.
 3. Keep this wording: Could you spell that? V as in Victor. V as in Victor.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land the th in 'three'.
 
 **Edges:** If you rush a spelling, they will ask again. Letter, then a word, then a pause.
 :::
 
 ## Assignment
 
-Today, say "Could you spell that? V as in Victor" to a client in a phone call, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. If you rush a spelling, they will ask again. Letter, then a word, then a pause.
+Say "Could you spell that? V as in Victor" today, add a detail, and record the pair. Play it once; fix the th in 'three' if it blurred. If you rush a spelling, they will ask again. Letter, then a word, then a pause.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'as in Victor'. First line?
 ---
 Keep this line ready: "Could you spell that? V as in Victor". On a call, ask for the spelling, then give a letter with a clear word. Several sounds that are separate in English sit close together in many Indian languages, especially v and w, and th and t. On a call, a name, a ticket id, or a time gets typed wrong for that reason. The aim is a clear sound. The aim is not to erase your accent.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stuck midway, buy a second with "Let me think." and return to 'as in Victor'. The line, not a fresh anecdote, is the rescue.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does v/w and th/t apart sit?
 ---
 For v, the upper teeth touch the lower lip, with voice, as in very, review, and have. For w, both lips are round and the teeth stay off, as in we, west, and wish. If very sounds like wary, put the teeth on the lip and say it again. In think, three, and month, the tongue touches the edge of the teeth and air passes, with no voice. In this, that, and then, the same place is used with voice. A hard t or d becomes a different word for many listeners.
 
@@ -229,34 +231,34 @@ Unstressed syllables use a short relaxed uh, as in the first part of support and
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"I sent the build at tree on Wensday" feels close enough. Why change it?
 ---
 Tree and three are different words. For three, the tongue is on the teeth. Wednesday is said WENZ-day. The extra letters in the spelling stay quiet. The line to keep is: "I sent the build at three on Wednesday".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Yes, people decode the slip. They should not have to. 'as in Victor' makes v/w and th/t apart clear on first hearing.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use v/w and th/t apart with the 'three'-hearing reviewer?
 ---
-Use this with a teammate or a manager. The line is: "The review is at three. I sent the notes".
+That version is for the 'three'-hearing reviewer. The line is: "The review is at three. I sent the notes".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That is the whole message for the 'three'-hearing reviewer; a follow-up earns its place only by adding exact letter/time/direction.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the west-gate driver or family hearing Wednesday rent, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "Please go west, toward the big gate". Use this at home, with family or the people you live with. Say: "I know the rent is due on Wednesday".
+Outside work, that one fits the west-gate driver. Say: "Please go west, toward the big gate". At home, save that one for family hearing Wednesday rent. Say: "I know the rent is due on Wednesday".
 
 You can also use the short turn: Could you spell that for me? V as in Victor I sent the build at three The walkthrough is on Wednesday
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'as in Victor'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Buy the second with "Let me think." and downgrade the missing word. V/w and th/t apart survives a plain substitute.
 
-You can also ask: "Could you say that name again, slowly?" Giving the other person a turn buys you a second.
+You can also ask: "Could you say that name again, slowly?" Handing the west-gate driver that turn also buys you a second to find the th in 'three'.
 :::
 

@@ -18,6 +18,8 @@ Without health checks, a crashed or deadlocked process keeps receiving traffic, 
 
 ## Definition
 
+Start with an analogy: a guard asks two questions every minute — "are you alive?" and "can I send customers?" No answer to the first means the person is replaced; no to the second only holds the customers back. Liveness and readiness are exactly those two questions.
+
 A **probe** is a repeated health check that the kubelet runs against a container. Each of the three probe types leads to a different action: a failed **liveness** probe means the process is stuck, so the kubelet restarts the container; a failed **readiness** probe means the pod should not take traffic yet, so it is removed from Service endpoints while the process stays running; and a **startup** probe gives a slow-booting container time to initialize by holding off liveness and readiness until startup succeeds.
 
 As a small example, an `httpGet` probe on path `/health` and port `8080` treats HTTP `200` as success and `500` or a timeout as failure.

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+File permissions are like three separate keys for the owner, the family, and strangers, each key cut for reading, writing, or entering. Handing everyone the master key because one lock is stuck invites trouble.
+
 A wrong file mode can expose a secret to other users or block you from running your own script. If you only reach for `chmod 777`, you leave scripts world-writable for anyone on the machine to alter. Interviewers ask what `644` and `755` mean and what `x` means on a directory. In production, SSH rejects a private key with loose permissions, and a shared directory without the sticky bit lets one user delete another user's files—this chapter explains how the kernel checks those bits.
 
 ## Definition

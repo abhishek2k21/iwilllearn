@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-class is syntax that writes the prototype pattern in a shorter way. The constructor sets fields on the new object. You write a method in the class body, and it lives once on Cart.prototype. new Cart("Asha") builds an instance. this is that instance. The sample prints owner Asha, then 2 and 3 from add. This is the next step after objects and prototypes, not a new kind of magic.
+One house blueprint can build many houses, each with its own owner and furniture. A class is that blueprint, and each object built with new is one house from it.
 
-extends joins a subclass to a parent. Captain extends Rider means the chain of Captain.prototype meets Rider.prototype. super(name) runs the parent constructor. super.label() runs the parent method. Using this before super() is an error. The sample prints Ravi / bike. A class declaration cannot be used earlier, the way let cannot. It is not hoisted like a function declaration.
+class is syntax that writes the prototype pattern in a shorter way. The constructor sets fields on the new object. You write a method in the class body, and it lives once on Cart.prototype. new Cart("Asha") builds an instance. this is that instance.
+
+extends joins a subclass to a parent. Captain extends Rider means the chain of Captain.prototype meets Rider.prototype. super(name) runs the parent constructor. super.label() runs the parent method. Using this before super() is an error. A class declaration cannot be used earlier, the way let cannot. It is not hoisted like a function declaration.
 
 ## 1. The constructor
 

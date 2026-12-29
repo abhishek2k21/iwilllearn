@@ -18,6 +18,8 @@ If a pod is stuck in `Pending` and you jump straight to `kubectl exec`, the comm
 
 ## Definition
 
+Start with an analogy: when the power goes, an electrician checks the meter first, then the fuse box, then the wire — opening the appliance is never the first step. `kubectl` debugging is the same: context and status first, then events and logs, `exec` last.
+
 **`kubectl` debugging** is a step-by-step workflow for finding out why a pod is not serving traffic. First verify `current-context` and the namespace, then check the status in `get pods`, inspect events in `describe`, and read `logs` (or `logs --previous` for a crash loop). Only use `exec` when the pod is `Running`, use `port-forward` as a temporary local tunnel, and run `auth can-i` whenever the API returns `Forbidden`.
 
 As a small example, the first warning in `kubectl describe pod demo-web` events usually reveals the root cause.

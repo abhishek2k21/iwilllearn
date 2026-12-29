@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+The HR call has started and the first question is to talk about yourself. Keep four facts straight: name, city, work, notice. "I am Kabir, a tester in Pune. My notice period is thirty days."
+
 The first line in this chapter is: "I am Kabir, a tester in Pune. My notice period is thirty days". Kabir, a tester in Pune, thirty days notice. Plain, with no long apology. HR asks name, city, role, notice, location, and why you are leaving. Salary only when they ask. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "My manager is toxic so I want out" into "I want a role with more automation. The current work is mostly manual". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

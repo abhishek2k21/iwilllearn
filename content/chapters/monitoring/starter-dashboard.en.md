@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+A starter dashboard is like the first single dial you mount before building a full panel: one honest reading you can read at a glance. More dials earn their place only after the first one proves useful.
+
 This starter dashboard contains a single panel with one PromQL query: `sum(rate(http_requests_total[5m]))`, which represents a request rate. The file intentionally holds no datapoints or live values like `12.4`, and the `5m` window is simply a lesson choice rather than Amazon's live traffic. Keep in mind that an SLI is a measurement while an SLO is a target.
 
 Earlier, we built an empty dashboard structure; now we add one query, still without inventing fake output. No Grafana process is running here, so once you connect your own Prometheus instance, real numbers will appear—just avoid pasting those live values back into these static examples.

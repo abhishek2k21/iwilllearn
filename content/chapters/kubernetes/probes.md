@@ -18,6 +18,8 @@ Bina health check ke crash ya hang hua process traffic leta rehta hai, ya phir s
 
 ## Definition
 
+Ek analogy se shuru karte hain: guard har minute do sawal poochta hai — "zinda ho?" aur "customer bhej sakta hoon?" Pehle ka jawab na mile to aadmi badla jaata hai, doosre ka na mile to sirf customer roka jaata hai. Liveness aur readiness bilkul yahi do sawal hain.
+
 **Probe** ek health check hai jo kubelet container ke upar baar-baar chalata hai. Teeno probes ke alag kaam hain: **liveness** fail hone ka matlab hai process atak gayi hai, isliye kubelet container restart karta hai; **readiness** fail hone ka matlab hai abhi traffic mat bhejo, isliye pod Service endpoints se hat jaata hai aur process chalta rehta hai; aur **startup** probe slow boot hone wali app ko time deta hai aur tab tak liveness aur readiness ko rok kar rakhta hai.
 
 Ek chhota example dekho: `httpGet` path `/health` aur port `8080` pe `200` ko success aur `500` ya timeout ko fail maanta hai.

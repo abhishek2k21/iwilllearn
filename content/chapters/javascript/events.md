@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Event ek signal hai ki kuch hua: click, submit, ya keydown. Listener woh function hai jo signal pe chalti hai. Asli browser mein button.addEventListener("click", fn) listener lagata hai. Event object mein type aur target hote hain. Target woh node hai jahan signal shuru hua. Is chapter ki files wohi idea plain objects se chalti hain. // concept-model pehli line hai. document yahan nahi hai.
+Fire alarm sirf awaaz karta hai; use sunkar kaam karne wala koi tay hona chahiye. Event wahi awaaz hai, aur listener woh tay insaan hai jo awaaz hote hi kaam karta hai.
 
-Bubbling ka matlab hai signal target se upar parents tak jata hai. Child button ka click parent card bhi sun sakta hai. stopPropagation us chain ko rokta hai. Model mein parent field aur while loop yahi chain hai. Output pehle buy, phir card. Asli DOM mein order yahi hai: target, phir ancestors. Capture phase ulta hai aur shuruat mein use nahi karte. Pehle bubble samjho.
+Event ek signal hai ki kuch hua: click, submit, ya keydown. Listener woh function hai jo signal pe chalti hai. Asli browser mein button.addEventListener("click", fn) listener lagata hai. Event object mein type aur target hote hain. Target woh node hai jahan signal shuru hua. document yahan nahi hai.
+
+Bubbling ka matlab hai signal target se upar parents tak jata hai. Child button ka click parent card bhi sun sakta hai. stopPropagation us chain ko rokta hai. Model mein parent field aur while loop yahi chain hai. Asli DOM mein order yahi hai: target, phir ancestors.
 
 ## 1. Signal
 

@@ -16,7 +16,7 @@ interview:
 
 Think of a job card that only lists the work to be done, and a worker who can pick that card up. Writing the card does no work, and reading it yourself is not the same as handing it over. `Runnable` is the job card, and `Thread` is the worker who runs it separately.
 
-Most beginner thread bugs come from mixing up three calls: `run()`, `start()`, and `join()`. Calling the wrong one either runs the work on your own thread, throws an exception, or reads a result before the worker has written it. Interviewers ask for the exact thread state names and what an interrupt does. Where you'll see this in a real job: a request's work lives in a task object, so you can later hand the same task to a thread pool without rewriting it.
+Most beginner bugs mix up three calls: `run()`, `start()`, `join()`. The wrong one runs work on your own thread, throws, or reads a result before the worker writes it. Interviewers ask for the exact state names and what an interrupt does. Where you'll see this in a real job: work lives in a task object, so the same task can later go to a thread pool unchanged.
 
 ## Definition
 
@@ -26,11 +26,11 @@ Think of a `Runnable` as an order slip that says what work to do, and a `Thread`
 
 ### The object comes first, the schedule comes after
 
-The constructor stores the task and leaves the thread in state `NEW`. `start()` moves it out of `NEW` and asks the runtime to schedule a new thread that will call the task's `run()`. A second `start()` on the same object throws `IllegalThreadStateException`, because a `Thread` object can be started at most once. When the task returns, the thread is `TERMINATED` and can never restart; running the work again needs a new `Thread` object, though the same `Runnable` can be reused.
+The constructor stores the task, leaving the thread `NEW`. `start()` asks the runtime to schedule a new thread that calls the task's `run()`. A second `start()` throws `IllegalThreadStateException`: a `Thread` object starts at most once. When the task returns, the thread is `TERMINATED`, never restartable; rerunning needs a new `Thread`, though the same `Runnable` can be reused.
 
-`Thread` itself implements `Runnable`, and its `run()` delegates to the stored task. Calling `worker.run()` directly is therefore an ordinary method call on the caller's stack: no new thread, no new stack, and the state stays `NEW`, so a later `start()` is still legal. The first example compares thread references instead of printing thread names, so the output is the same on every run.
+`Thread` itself implements `Runnable`; its `run()` delegates to the stored task. So `worker.run()` is an ordinary call on the caller's stack: no new thread, state stays `NEW`, a later `start()` is still legal. The first example compares thread references, not names, so output is identical every run.
 
-Everything the caller wrote before `start()` happens-before the new thread's first action, so the task safely reads fields set up before `start()`. But `start()` does not promise when the worker will actually run. On the next line, the worker may not have written anything yet.
+What the caller wrote before `start()` happens-before the new thread's first action, so the task reads those fields safely. But `start()` does not promise when the worker runs; on the next line it may have written nothing.
 
 ### The six thread states, exact names
 
@@ -43,25 +43,25 @@ Everything the caller wrote before `start()` happens-before the new thread's fir
 - `TIMED_WAITING`: waiting with a time limit, for example in `Thread.sleep(...)`, `join(millis)`, or `wait(millis)`.
 - `TERMINATED`: `run()` has finished, normally or by throwing.
 
-Only two states are safe to print in a deterministic program: `NEW` before `start()` and `TERMINATED` after `join()`. The middle states depend on timing, so this chapter never prints them. The first example prints exactly those two.
+Only two states are safe to print: `NEW` before `start()`, `TERMINATED` after `join()`. The middle ones depend on timing, so the chapter never prints them.
 
 ### join is the wait that keeps the print stable
 
-`join()` returns after the worker's `run()` finishes, whether it returns normally or throws, and everything the worker did happens-before `join()` returns. `JoinSequence` relies on this: the worker appends `"saved"`, and `main` appends `" sent"` only after `join()`. `StringBuilder` is not safe for concurrent calls, so moving the second append above `join()` could print `" sent"` first or corrupt the builder mid-write. A bare `join()` waits without a time limit; `join(millis)` gives up after that many milliseconds, and then the happens-before guarantee holds only if the worker actually finished. This chapter avoids timed joins so output never depends on a clock.
+`join()` returns after the worker's `run()` finishes, normally or by throwing, and everything the worker did happens-before it returns. `JoinSequence` relies on this: worker appends `"saved"`, `main` appends `" sent"` only after `join()`. `StringBuilder` is unsafe for concurrent calls, so moving that append up could print `" sent"` first or corrupt the builder. `join(millis)` gives up after a timeout, and then the guarantee holds only if the worker actually finished; the chapter avoids timed joins so output never depends on a clock.
 
-An uncaught exception in the worker does not travel to `main`. The worker thread ends, `join()` still returns, and the caller never receives the exception object. Getting a result and its exception back together is what `Future` does in a thread pool, later in this section. `join()` itself can throw `InterruptedException`, which is why `main` declares `throws Exception` in the examples.
+An uncaught worker exception does not reach `main`: the worker ends, `join()` still returns, no exception object arrives. Getting result and exception together is `Future`'s job, later with pools. `join()` itself can throw `InterruptedException`, hence `throws Exception` on `main`.
 
 ### Daemon threads do not keep the process alive
 
-`setDaemon(true)`, called before `start()`, marks a thread as a **daemon**: background help that does not keep the JVM alive. When only daemon threads remain, the JVM exits even if a daemon is halfway through `run()`. Non-daemon threads keep the JVM running until they finish, which is why a forgotten non-daemon worker can hang a program that looks done. Calling `setDaemon(true)` after `start()` throws `IllegalThreadStateException`. Use daemons for work you can lose, like a background logger. Never use one for work whose result you need, because exit can cut it off mid-write.
+`setDaemon(true)`, before `start()`, marks a **daemon**: background help that does not keep the JVM alive. When only daemons remain, the JVM exits, even mid-`run()`. Non-daemons keep it running until they finish, so a forgotten worker can hang a finished-looking program. `setDaemon(true)` after `start()` throws `IllegalThreadStateException`. Use daemons only for losable work, like a background logger, never for results you need.
 
 Prefer passing a `Runnable` over subclassing `Thread`. The task then stays separate from the worker, so the same task can move to a pool later. Because `Runnable` has one abstract method, a lambda works as a `Runnable` directly.
 
 ### Interrupts: ask, do not force
 
-Java has no safe way to kill a thread. `worker.interrupt()` only sets the worker's **interrupt status** flag, a polite request to stop. If the worker is blocked in `sleep()`, `join()`, or `wait()`, that call throws `InterruptedException` and clears the flag. If the worker is running normally, nothing throws; the worker must check `Thread.currentThread().isInterrupted()` itself and decide to stop.
+There is no safe way to kill a thread. `worker.interrupt()` only sets the **interrupt status** flag, a polite stop request. Blocked in `sleep()`/`join()`/`wait()`, that call throws `InterruptedException` and clears the flag. Running normally, nothing throws; the worker must check `isInterrupted()` itself and stop.
 
-The rule is: never swallow `InterruptedException`. An empty `catch` block erases the stop request, and the thread keeps running when it was asked to end. Either let the exception propagate, or restore the flag with `Thread.currentThread().interrupt()` so the caller above you can see the request, then stop your work. The third example shows the flag being set, cleared by the exception, and restored, all on one thread so the output is certain.
+Never swallow `InterruptedException`: an empty `catch` erases the stop request. Propagate it, or restore the flag with `Thread.currentThread().interrupt()` and stop, so the caller above sees the request. The third example shows set, clear, and restore on one thread, so output is certain.
 
 | | `run()` | `start()` | `join()` |
 | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ Which one should you pick? For work on another stack, call `start()`, then `join
 
 ### Production trade-offs
 
-A raw `Thread` per task is simple and fine for one or two workers. It does not scale: each thread reserves a stack, creation is not free, and nothing caps the count or reuses workers. A pool fixes that by reusing a fixed set of threads, at the cost of queueing when all workers are busy. You will learn pools in the ExecutorService chapter; the task-versus-worker split here is what makes pools possible.
+A raw `Thread` per task suits one or two workers but does not scale: each reserves a stack, with no cap or reuse. A pool reuses fixed threads, at the cost of queueing when all are busy. Pools come in the ExecutorService chapter; this task-worker split makes them possible.
 
 ### Failure modes and mitigations
 
@@ -118,7 +118,7 @@ false
 TERMINATED
 ```
 
-Before `start()`, the state is `NEW`. `worker.run()` runs the lambda on `main`, so the comparison is `true` and the state stays `NEW`. Then `start()` runs the same lambda on the worker, the comparison becomes `false`, and `join()` makes that write visible before the print. After `join()`, the state is `TERMINATED`. No line depends on timing.
+Before `start()`: `NEW`. `worker.run()` runs the lambda on `main`, comparison `true`, state still `NEW`. `start()` runs it on the worker, comparison `false`, and `join()` makes the write visible before the print. After `join()`: `TERMINATED`. No line depends on timing.
 
 The worker writes `saved`. `main` adds ` sent` after `join()` returns. Guess the whole line.
 
@@ -142,7 +142,7 @@ public class JoinSequence {
 saved sent
 ```
 
-The worker appends `saved` on its own stack. `join()` returns only after that append is done and visible. Only then does `main` append ` sent`. The two appends never overlap, so the `StringBuilder` is safe here and the line is `saved sent` on every run.
+The worker appends `saved`; `join()` returns only once that is done and visible, then `main` appends ` sent`. The appends never overlap, so the line is `saved sent` every run.
 
 The third program interrupts itself, then tries to sleep. Guess both lines.
 
@@ -170,11 +170,11 @@ interrupted, flag now false
 restored, flag now true
 ```
 
-The flag is set before `sleep(10_000)`, so `sleep` throws `InterruptedException` immediately instead of waiting ten seconds, and throwing clears the flag, which is why the first line ends with `false`. The `catch` block then restores the flag with `interrupt()`, so the second line ends with `true`. That restore is the part beginners skip, and skipping it swallows the stop request.
+The flag is preset, so `sleep(10_000)` throws at once and clears it: first line `false`. The `catch` restores it with `interrupt()`: second line `true`. Skipping that restore is swallowing the request.
 
 ### Dry run
 
-Trace `StartVersusRun`. The constructor stores the lambda and the state is `NEW`, so the first line is `NEW`. `worker.run()` is a plain method call: the lambda runs on `main`, `Thread.currentThread() == caller` is `true`, and the state is still `NEW`. `start()` schedules the worker, which runs the lambda on its own stack and stores `false`. `join()` waits for the worker to finish and makes the `false` visible, so the third line is `false`. A finished thread reports `TERMINATED`, the fourth line. Every line is fixed by the calls, not by the scheduler.
+Trace: constructor stores the lambda, state `NEW`, first line `NEW`. `worker.run()` is a plain call on `main`, comparison `true`, state still `NEW`. `start()` schedules the worker, which stores `false`; `join()` makes it visible, third line `false`. Finished: `TERMINATED`, fourth line. Every line is fixed by the calls, not the scheduler.
 
 Try it yourself. In `StartVersusRun`, delete the `start()` and `join()` lines and keep only `run()`. What prints, and on which thread did the task run?
 

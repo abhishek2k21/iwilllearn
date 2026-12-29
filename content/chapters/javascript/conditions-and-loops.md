@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Program seedhi line mein nahi chalta jab faisla ya repeat hota hai. if ek branch chunta hai. Loop ek kaam ko tab tak dohrata hai jab tak condition true rahe. Is chapter mein aap if, else if, switch, for, aur while likhoge. Break loop ko turant rokta hai. Continue sirf is iteration ko chhod kar agli pe chala jata hai. Sample files fare aur fares ki list pe yeh dono dikhati hain.
+Raaste ka mod aapko ek disha chunne par majboor karta hai, aur gol chakkar aapko apne exit tak ghumata hai. if wahi mod hai, aur loop wohi chakkar hain, condition true rehne tak dohraaye jaane wale.
 
-Condition ko boolean chahiye, lekin JavaScript koi bhi value ko truthy ya falsy maan leta hai. 0, -0, 0n, khali string, null, undefined, NaN, aur false falsy hain. Baaki values truthy hain, khali array bhi. Isliye if (fare) tab galat hai jab fare 0 valid ho. if (fare > 0) likho. Switch strict equality use karta hai. For loop ka index let hona chahiye, var nahi, taaki block har iteration ka apna ho.
+if ek branch chunta hai. Loop ek kaam ko tab tak dohrata hai jab tak condition true rahe. Break loop ko turant rokta hai. Continue sirf is iteration ko chhod kar agli pe chala jata hai.
+
+Condition ko boolean chahiye, lekin JavaScript koi bhi value ko truthy ya falsy maan leta hai. 0, -0, 0n, khali string, null, undefined, NaN, aur false falsy hain. Baaki values truthy hain, khali array bhi. Isliye if (fare) tab galat hai jab fare 0 valid ho. if (fare > 0) likho. For loop ka index let hona chahiye, var nahi, taaki block har iteration ka apna ho.
 
 ## 1. if aur else
 

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-An infinite feed is the idea to name first. An infinite feed appends the next page when the user nears the end, using a cursor instead of a shifting offset. A LinkedIn feed prints stale for the older request, ok:2:c3 for the latest page, and empty when there are no rows and no cursor. Client state holds items, the next cursor, a status, and the latest request id. A view with zero items is loading, error, or empty. If items already exist, an error keeps them and offers retry. No next cursor means stop, not another spinner. When you speak, keep the cursor separate from an offset.
+A photo ribbon unrolls a little at a time, with a bookmark where you stopped. An infinite feed appends pages the same way, using a cursor as that bookmark.
 
-Retire this slip before it becomes a habit. A slow first response arrives after a newer page and replaces the list. The client applied a stale id. Keep the latest id and ignore every other response, including a stale error. LinkedIn should keep the page for c3 and drop the late page for the first id. I apply only the latest request. An older response is stale.
+An infinite feed appends the next page when the user nears the end, using a cursor instead of a shifting offset. A LinkedIn feed prints stale for the older request, ok:2:c3 for the latest page, and empty when there are no rows and no cursor. Client state holds items, the next cursor, a status, and the latest request id. A view with zero items is loading, error, or empty. If items already exist, an error keeps them and offers retry. No next cursor means stop, not another spinner.
+
+A slow first response arrives after a newer page and replaces the list. The client applied a stale id. Keep the latest id and ignore every other response, including a stale error. LinkedIn should keep the page for c3 and drop the late page for the first id. I apply only the latest request. An older response is stale.
 
 ## 1. Requirements
 

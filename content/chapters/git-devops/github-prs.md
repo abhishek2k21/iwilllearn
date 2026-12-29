@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Pull request apna essay editor ki desk pe jama karne jaisa hota hai: essay khud aapke folder mein rehta hai, jabki comments, approvals, aur aakhri haan editor ke register mein rehte hain. Folder mein page bhejna review nahi hai.
+
 `git push` sirf objects aur refs bhejta hai, woh code review nahi kholta. Agar yeh farq clear na ho, to aap `git log` mein pull request number dhoondhenge ya host ke merge button ko Git ka koi chhupa command samajh baithenge. Interviews mein poocha jaata hai ki pull request ek Git object hai ya nahi, aur squash history ko kaise badalta hai. Asli kaam mein protected branch tab tak direct push reject karti hai jab tak approval aur green CI check na mile—yeh chapter usi host-side workflow ko samjhata hai.
 
 ## Definition

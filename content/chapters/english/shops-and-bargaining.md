@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "What is your best price for this?" Iske liye aapki best price kya hai. Polite, firm. Market ya dukaan. Rate poochho, budget bolo, decide karo. Chillane ki zaroorat nahi. Online order alag hai, wahan price fixed hoti hai. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Bazaar mein kurta pasand aaya hai par daam zyada lag raha hai, aur dukaan wala aapko dekh raha hai. Izzat ke saath daam poochho: "What is your best price for this?" Phir chup chaap uske jawab ka wait karo.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Bhai give me best price only no" ki jagah "What is your best price for this?" Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Bina-dabav price-maang ke liye pehli line yeh hai: "What is your best price for this?" Iske liye aapki best price kya hai. Polite, firm. Market ya dukaan. Rate poochho, budget bolo, decide karo. Chillane ki zaroorat nahi. Online order alag hai, wahan price fixed hoti hai.
+
+Order: 'your best price', bina-dabav price-maang, teen jagah ki line, phir "Bhai give me best price only no" se "What is your best price for this?". Ek take; sirf ant wala 'for this' suno.
 
 ## 1. Pehle line bolo
 
 ### 1.1 Muh ki line
 
-Pehle yeh bolo: "What is your best price for this?" Iske liye aapki best price kya hai. Polite, firm.
+Bina-dabav price-maang aise bolo: "What is your best price for this?" Iske liye aapki best price kya hai. Polite, firm.
 
-Market ya dukaan. Rate poochho, budget bolo, decide karo. Chillane ki zaroorat nahi. Online order alag hai, wahan price fixed hoti hai. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Market ya dukaan. Rate poochho, budget bolo, decide karo. Chillane ki zaroorat nahi. Online order alag hai, wahan price fixed hoti hai. Aaj budget-se-upar wala vendor ko sirf yeh line bolo aur ruk jao. Unke paas price, kharidna ya nahi jana chahiye. Hindi order ghus aaye to 'your best price' dobara bolo; grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Bolne se pehle flow mein bina-dabav price-maang wala point dhoondho. Galat point pe 'your best price' bigad jayega.
 
-Price: How much is this? Best: What is your best price? Budget: I can pay 800. Walk: Nahi to chhod do. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Price: How much is this? Best: What is your best price? Budget: I can pay 800. Walk: Nahi to chhod do. Us point ki line bolo, bas. Atak jao to "Let me think." se 'your best price' pe wapas aane ka rasta banta hai.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ What is your best price? I can pay 800. If that does not work, I will leave it. 
 
 Last price bolne ke baad ruko.
 
-Last price bolne ke baad ruko. Doosri baar mat girao agar aap chal sakte ho. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "What is your best price for this?" pe wapas aao.
+Last price bolne ke baad ruko. Doosri baar mat girao agar aap chal sakte ho. Ant wala 'for this' ke liye ek baar dheere, phir bolne wali raftaar pe. Atak jao to "Let me think." bolo aur "What is your best price for this?" pe wapas aao.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line price, kharidna ya nahi le jaati hain. Bina notes bolo.
 
 Shirt kitne ki hai, best price, 800 de sakta hoon, alteration ho to le lunga. English mein wahi turn: How much is this shirt? What is your best price? I can pay 800. I will take it if you include the alteration. Phir sawal: Does that include a bag? Bag shamil hai?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Wahi price, kharidna ya nahi, teen sunne wale: budget-se-upar wala vendor, sirf-dekhte-waqt dukaan-daar, aur sirf price chahta parivaar.
 
-Office: "The quote is higher than our budget. What can you do on the price?" — Quote budget se upar hai. Price pe kya kar sakte ho. Street: "I am looking, not buying yet." — Dekh raha hoon, abhi kharid nahi raha. Home: "We already have one. I only needed the price." — Ek pehle se hai. Sirf price chahiye thi. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "The quote is higher than our budget. What can you do on the price?" — Quote budget se upar hai. Price pe kya kar sakte ho. Street: "I am looking, not buying yet." — Dekh raha hoon, abhi kharid nahi raha. Home: "We already have one. I only needed the price." — Ek pehle se hai. Sirf price chahiye thi. Aaj ek sunne wala chuno — maan lo budget-se-upar wala vendor — baaki do line kal ke liye chhodo.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "The quote is higher than our budget. What can you do on the price?" —
 
 "Bhai give me best price only no" mat bolo. "What is your best price for this?" bolo.
 
-Bhai aur only no dukaan ko clear number nahi dete.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Bhai aur only no dukaan ko clear number nahi dete.  Slip safe lagta hai. 'your best price' budget-se-upar wala vendor ke liye ready rakho.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Slip ek baar, phir 'your best price' do baar; doosra pass rukna chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "What is your best price for this?" bolo. Online fixed price pe bargain mat karo. Dukaan pe karo jahan rate likha na ho.
+Repair ke beech atak jao? "Let me think.", phir "What is your best price for this?" — bina-dabav price-maang ki vyakhya dobara mat shuru karo. Online fixed price pe bargain mat karo. Dukaan pe karo jahan rate likha na ho.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip zor se ek baar, 'your best price' do baar. Beech ka reason kal bina-dabav price-maang ko fisalne se rokta hai.
 
 ### 5.1 Slip aur fix
 
@@ -94,11 +96,11 @@ line: How much is this? | What is the rate per-unit price ke liye sahi hai. Ek c
 line: I will think about it and come back. | Come back poora hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Chalao, gap mein repeat karo. Agli line mat padho; nishana ant wala 'for this'.
 
 ## 6. Ek asli dialogue
 
-Yeh woh baat hai jo aap aaj kar sakte ho. Naam ordinary hain. Yeh kisi company ka private script nahi hai. Dono side padho, phir ek side dhak kar yaad se jawab do.
+Yeh baarah-sau-se-850 wali sauda-baazi hai, ordinary naamon ke saath, kisi company ke script ke bina. Dono side padho, ek dhako, yaad se jawab do — ant wala 'for this' dekho.
 
 ### 6.1 Suno, phir bolo
 
@@ -127,7 +129,7 @@ line: Shop: I will pack it. | Pack kar deta hoon.
 
 ## 7. Hindi se English ke traps
 
-Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah ek English shabd aa gaya. Sunne wala phir bhi atakta hai. Left column nahi, right column bolo.
+Yeh trap Hindi sentence hain jinpe English shabd chipkaye gaye hain; sirf-dekhte-waqt dukaan-daar phir bhi atakta hai. Natural line bolo, khaas kar 'your best price' ke aas-paas.
 
 ### 7.1 Left line mat bolo
 
@@ -168,11 +170,11 @@ line: Buyer: I will take it. | Le leta hoon.
 
 ### 8.2 Kal side badlo
 
-Phone ke voice memo pe record karo. Ek baar suno. Ek jaldi word aur ek missing pause mark karo. Dus baar dubara record mat karo. Ek saaf doosra take kaafi hai.
+Baarah-sau-se-850 wali sauda-baazi ki dono side phone pe record karo. Ek baar suno, mark karo kahan ant wala 'for this' jaldi hua ya pause gayab hua, aur ek saaf doosra take lo.
 
 ## 9. Ise teen tarah bolo
 
-Fact wahi rehta hai. Tone badalti hai. Casual dost ke liye hai. Neutral padosi ya colleague ke liye safe line hai. Polite stranger, doctor, bank, ya client ke liye hai.
+Price, kharidna ya nahi wahi rehta hai; sirf tone mudti hai. Casual dost ke liye, neutral sirf-dekhte-waqt dukaan-daar ke liye, aur polite jab respect raftaar se zyada zaroori ho.
 
 ### 9.1 Wahi fact, teen tone
 
@@ -180,36 +182,36 @@ Price kam karo.
 
 :::speak
 voice: en-US
-line: Any less? | Casual, dost ke saath.
-line: What is your best price? | Neutral, roz ki line.
-line: Is there any room on the price? | Polite, jab respect chahiye.
+line: Any less? | Casual dost: Price kam karo.
+line: What is your best price? | Neutral roz: Price kam karo.
+line: Is there any room on the price? | Polite respect: Price kam karo.
 :::
 
 Yeh mere budget se bahar hai.
 
 :::speak
 voice: en-US
-line: Too much for me. | Casual, dost ke saath.
-line: That is above my budget. | Neutral, roz ki line.
-line: That is more than I can spend today. | Polite, jab respect chahiye.
+line: Too much for me. | Casual dost: Yeh mere budget se bahar hai.
+line: That is above my budget. | Neutral roz: Yeh mere budget se bahar hai.
+line: That is more than I can spend today. | Polite respect: Yeh mere budget se bahar hai.
 :::
 
 Main soch ke aata hoon.
 
 :::speak
 voice: en-US
-line: I will think about it. | Casual, dost ke saath.
-line: I will think about it and come back. | Neutral, roz ki line.
-line: I would like to think about it. I will come back if I decide. | Polite, jab respect chahiye.
+line: I will think about it. | Casual dost: Main soch ke aata hoon.
+line: I will think about it and come back. | Neutral roz: Main soch ke aata hoon.
+line: I would like to think about it. I will come back if I decide. | Polite respect: Main soch ke aata hoon.
 :::
 
 ### 9.2 Bolne se pehle chuno
 
-Bolne se pehle dimagh mein sunne wale ka naam lo: dost, colleague, ya stranger. Phir teen mein se ek line chuno. Ek hi saans mein casual opener aur polite request mat milao.
+Pehle sunne wale ka naam lo — dost, sirf-dekhte-waqt dukaan-daar, ya jise respect dena hai — phir 'your best price' ke liye wahi tone chuno. Casual kholo aur polite band karo, aisa mat karo.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+In lines ko shadow karo: awaaz se ek saans peeche bolo, 'your best price' se shuru karke. Paanch se dus line ek sitting hai; ant wala 'for this' freeze kare to pehle 0.75×, phir 1×.
 
 :::speak
 voice: en-US
@@ -223,112 +225,112 @@ line: I will leave it. | Chhodta hoon.
 line: I am looking, not buying yet. | Abhi sirf dekh raha hoon.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Sirf yeh drill check karo: 'your best price' se pehle pause, ant wala 'for this' saaf, lamba umm nahi. Phone pe ek note, phir ruk jao.
 
 ## Summary
 
-- **1. Pehle line bolo.** Pehle yeh bolo: "What is your best price for this?" Iske liye aapki best price kya hai. Polite, firm.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **1. Pehle line bolo.** 'your best price' aise: "What is your best price for this?" Iske liye aapki best price kya hai. Polite, firm.
+- **3. Teen jagah, ek fact.** Char line price, kharidna ya nahi le jaati hain. Bina notes bolo.
 - **4. Galti aur repair.** "Bhai give me best price only no" mat bolo. "What is your best price for this?" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** 'your best price' is pass mein mat badlo.
+- **5. Edge.** Ant wala 'for this' dhundla? Ek baar dheere repeat karo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. 'your best price' budget-se-upar wala vendor ko bolo.
 
 :::answer
-**Jawab:** Model: What is your best price for this? Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: What is your best price for this? 'your best price' is pass mein mat badlo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. 'your best price' dheere; ant wala 'for this' dekho.
+2. Bolne wali raftaar, budget-se-upar wala vendor ke liye.
 3. Yeh shabd clear rakho: What is your best price for this?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko? Let me think, phir 'your best price'.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** 'your best price' is pass mein mat badlo.
 :::
 
-2. Office wali line bolo.
+2. Budget-se-upar wala vendor ke liye kaam wali line.
 
 :::answer
-**Jawab:** Model: The quote is higher than our budget. What can you do on the price? Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: The quote is higher than our budget. What can you do on the price? Ant wala 'for this' dhundla? Ek baar dheere repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Budget-se-upar wala vendor ke liye pehle dheere.
+2. Normal raftaar; bina-dabav price-maang mat badlo.
 3. Yeh shabd clear rakho: The quote is higher than our budget. What can you do on the price?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Bina-dabav price-maang atke? Let me think, poora karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Ant wala 'for this' dhundla? Ek baar dheere repeat karo.
 :::
 
-3. Sahi line saaf bolo.
+3. Bina-dabav price-maang ki saaf line, ek baar.
 
 :::answer
-**Jawab:** Model: What is your best price for this? Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: What is your best price for this? Bina-dabav price-maang ka ek saaf pass, phir ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere saaf pass; ant wala 'for this' land karo.
+2. Normal raftaar; ant wala 'for this' jaldi mat karo.
 3. Yeh shabd clear rakho: What is your best price for this?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Ant wala 'for this' pe atko? Let me think, saaf repeat.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Bina-dabav price-maang ka ek saaf pass, phir ruk jao.
 :::
 
-4. Sawal banao.
+4. Sirf-dekhte-waqt dukaan-daar se sawal; turn unhe do.
 
 :::answer
-**Jawab:** Model: Does that include a bag? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Does that include a bag? Sawal ke baad sirf-dekhte-waqt dukaan-daar ko jawab dene do.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere poochho, phir ruko.
+2. Sirf-dekhte-waqt dukaan-daar se normal raftaar pe dobara poochho; gap khaali chhodo.
 3. Yeh shabd clear rakho: Does that include a bag?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Bina-dabav price-maang atke? Let me think, sawal poochh hi do.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad sirf-dekhte-waqt dukaan-daar ko jawab dene do.
 :::
 
-5. Galat line ko repair karo.
+5. "Bhai give me best price only no" ko zor se repair karo.
 
 :::answer
 **Jawab:** Model: What is your best price for this? Bhai aur only no dukaan ko clear number nahi dete.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Slip ek baar dheere suno.
+2. Sahi line normal raftaar pe.
 3. Yeh shabd clear rakho: What is your best price for this?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Slip wapas? Let me think, ant wala 'for this' repair karo.
 
 **Edges:** Bhai aur only no dukaan ko clear number nahi dete.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Price, kharidna ya nahi, aur ek detail.
 
 :::answer
 **Jawab:** Model: What is your best price for this? What is your best price? Online fixed price pe bargain mat karo. Dukaan pe karo jahan rate likha na ho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Price, kharidna ya nahi dheere, do line mein.
+2. Dono line bolne wali raftaar pe: price, kharidna ya nahi.
 3. Yeh shabd clear rakho: What is your best price for this? What is your best price?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Lineon ke beech atko? Let me think, ant wala 'for this' land karo.
 
 **Edges:** Online fixed price pe bargain mat karo. Dukaan pe karo jahan rate likha na ho.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "What is your best price for this?" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Online fixed price pe bargain mat karo. Dukaan pe karo jahan rate likha na ho.
+Aaj "What is your best price for this?" wahan use karo jahan bina-dabav price-maang matter karta hai, phir turn ki ek detail jodo. Record karo aur sirf ant wala 'for this' suno. Online fixed price pe bargain mat karo. Dukaan pe karo jahan rate likha na ho.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main 'your best price' se pehle freeze hota hoon. Pehli line?
 ---
 Pehli line yeh rakho: "What is your best price for this?" Iske liye aapki best price kya hai. Polite, firm. Market ya dukaan. Rate poochho, budget bolo, decide karo. Chillane ki zaroorat nahi. Online order alag hai, wahan price fixed hoti hai.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Ruk jao to "Let me think." bolo aur 'your best price' se dobara ghuso. Bina-dabav price-maang ki nayi vyakhya mat shuru karo.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Bina-dabav price-maang kahan baithta hai?
 ---
 How much is this? What is your best price? I can pay 800. If that does not work, I will leave it.
 
@@ -336,23 +338,23 @@ Last price bolne ke baad ruko. Doosri baar mat girao agar aap chal sakte ho.
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"Bhai give me best price only no" itna bura nahi lagta. Kyun badlun?
 ---
 Bhai aur only no dukaan ko clear number nahi dete. Sahi line: "What is your best price for this?"
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Budget-se-upar wala vendor aksar slip ke paar guess kar sakta hai, lekin guess woh kaam hai jo aap unhe de rahe ho. 'your best price' price, kharidna ya nahi bina unki madad ke le jaata hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Bina-dabav price-maang ko budget-se-upar wala vendor ke saath kaise use karun?
 ---
 Quote budget se upar hai. Price pe kya kar sakte ho. Line: "The quote is higher than our budget. What can you do on the price?"
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Budget-se-upar wala vendor ke liye yahi line price, kharidna ya nahi le jaati hai. Blocker ya sawal tabhi jodo jab asli ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Sirf-dekhte-waqt dukaan-daar ya sirf price chahta parivaar ke saath, kaam se door?
 ---
 Dekh raha hoon, abhi kharid nahi raha. Ek pehle se hai. Sirf price chahiye thi.
 
@@ -360,10 +362,10 @@ Shirt kitne ki hai, best price, 800 de sakta hoon, alteration ho to le lunga.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+'your best price' ke baad shabd kho jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think." bolo, phir bina-dabav price-maang ke sabse paas wala simple shabd use karo. Budget-se-upar wala vendor ke wait karte perfect noun ka wait mat karo.
 
-Bag shamil hai? Doosre insaan ko turn dene se aap ko ek second milta hai.
+Bag shamil hai? Sirf-dekhte-waqt dukaan-daar ko woh turn dene se aap ko ant wala 'for this' dhoondhne ka ek second bhi milta hai.
 :::
 

@@ -18,6 +18,8 @@ A fixed `replicas` count can be too small during evening traffic peaks and leave
 
 ## Definition
 
+Start with an analogy: when the crowd grows, a shop manager opens extra counters, and when it thins, closes them — but never beyond a set limit. The HPA is that manager, and `minReplicas` and `maxReplicas` are the limit.
+
 The **Horizontal Pod Autoscaler** (**HPA**) automatically scales a Deployment's replica count up or down based on an observed metric. CPU utilization is measured as the percentage of a pod's CPU **request** that it is currently using—never its limit, and if the request is missing, the percentage cannot be calculated. `minReplicas` and `maxReplicas` set the lower and upper bounds for how far the HPA can scale.
 
 As a small example, a CPU request of `100m` (`0.1` CPU) with `averageUtilization: 70` sets a target of roughly `70m` per pod, bounded by `minReplicas: 2` and `maxReplicas: 6`.

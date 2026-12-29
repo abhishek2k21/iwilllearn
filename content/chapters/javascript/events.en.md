@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-An event is a signal that something happened: a click, a submit, or a keydown. A listener is the function that runs on that signal. In a real browser, button.addEventListener("click", fn) attaches the listener. The event object has a type and a target. The target is the node where the signal started. This chapter's files run that idea with plain objects. The first line is // concept-model. There is no document here.
+A fire alarm only makes a sound; someone assigned to hear it must still act. An event is that sound, and a listener is the assigned person who runs when it happens.
 
-Bubbling means the signal goes from the target up through the parents. A click on a child button can also be heard by the parent card. stopPropagation stops that chain. In the model, a parent field and a while loop are that chain. The output is buy, then card. In the real DOM the order is the same: the target, then the ancestors. The capture phase is the reverse, and you do not use it at the start. Learn bubble first.
+An event is a signal that something happened: a click, a submit, or a keydown. A listener is the function that runs on that signal. In a real browser, button.addEventListener("click", fn) attaches the listener. The event object has a type and a target. The target is the node where the signal started. There is no document here.
+
+Bubbling means the signal goes from the target up through the parents. A click on a child button can also be heard by the parent card. stopPropagation stops that chain. In the model, a parent field and a while loop are that chain. In the real DOM the order is the same: the target, then the ancestors.
 
 ## 1. The signal
 

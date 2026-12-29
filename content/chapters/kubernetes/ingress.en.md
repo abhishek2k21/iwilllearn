@@ -18,6 +18,8 @@ Inside the cluster, a Service name is enough, but from outside, a client needs a
 
 ## Definition
 
+Start with an analogy: a building's reception hears a visitor's name and purpose and sends them to the right flat, but the reception is not itself a flat. Ingress is that reception: it reads host and path and sends the request to the right Service, not to pods.
+
 An Ingress (the English term is **Ingress**) is the Kubernetes object that routes external HTTP and HTTPS requests to a Service by host and path. It does not replace the Service: the Service still selects pods by label, while the Ingress simply says which Service port should receive traffic for a given host and path. Without an ingress controller running in the cluster, the Ingress object sits idle and no traffic arrives.
 
 As a small example, a rule for host `shop.example.com` and path `/api` with `pathType: Prefix` forwards traffic to backend Service `demo-web` on port `80`. Here, `example.com` is a standard documentation domain, not a real company site.

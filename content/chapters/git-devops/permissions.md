@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+File permissions malik, parivaar, aur ajnabiyon ke liye teen alag chaabiyon jaise hain, har chaabi padhne, likhne, ya andar jaane ke liye bani hai. Ek taala atka hai isliye sabko master key de dena museebat ko bulawa hai.
+
 Galat file mode rakhne se koi aur user aapka secret padh sakta hai, ya aap khud apni script nahi chala paate. Agar aap sirf `chmod 777` use karte hain, to script world-writable ho jaati hai aur koi bhi use badal sakta hai. Interviews mein `644`, `755`, aur directory par `x` ka matlab poocha jaata hai. Asli kaam mein loose permissions par SSH private key reject ho jaati hai, aur bina sticky bit wale shared folder mein koi bhi doosre ki file delete kar sakta hai—yeh chapter kernel ke usi check ko samjhata hai.
 
 ## Definition

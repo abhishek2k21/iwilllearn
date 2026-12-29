@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-An infinite feed woh idea hai jiska naam pehle lena chahiye. Infinite feed agli page tab jodta hai jab user end ke kareeb ho, shifting offset ki jagah cursor se. LinkedIn feed purani request ke liye stale, latest page ke liye ok:2:c3, aur bina rows aur cursor ke empty print karta hai. Client state items, next cursor, status, aur latest request id rakhta hai. Zero items wali view loading, error, ya empty hai. Agar items pehle se hon, error unhe rakhta hai aur retry deta hai. next cursor na ho to ruko, ek aur spinner nahi. Bolte waqt cursor ko offset se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Photos ki lambi ribbon thoda-thoda kholi ja sakti hai, aur jahan ruke wahan bookmark lag jata hai. Infinite feed bhi agli page isi tarah jodta hai, jisme cursor wahi bookmark hota hai.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Slow pehli response nayi page ke baad aati hai aur list ko replace kar deti hai. Client ne stale id apply kar di. Latest id rakho aur baaki har response ignore karo, stale error bhi. LinkedIn ko c3 wali page rakhni chahiye aur pehli id ki late page chhodni chahiye. Main sirf latest request apply karta hoon. Purani response stale hai.
+Infinite feed agli page tab jodta hai jab user end ke kareeb ho, shifting offset ki jagah cursor se. LinkedIn feed purani request ke liye stale, latest page ke liye ok:2:c3, aur bina rows aur cursor ke empty print karta hai. Client state items, next cursor, status, aur latest request id rakhta hai. Zero items wali view loading, error, ya empty hai. Agar items pehle se hon, error unhe rakhta hai aur retry deta hai. next cursor na ho to ruko, ek aur spinner nahi.
+
+Slow pehli response nayi page ke baad aati hai aur list ko replace kar deti hai. Client ne stale id apply kar di. Latest id rakho aur baaki har response ignore karo, stale error bhi. LinkedIn ko c3 wali page rakhni chahiye aur pehli id ki late page chhodni chahiye. Main sirf latest request apply karta hoon. Purani response stale hai.
 
 ## 1. Requirements
 

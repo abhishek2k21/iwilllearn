@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-First paint woh idea hai jiska naam pehle lena chahiye. First paint pehla text ya image hai; LCP tab hai jab main content paint ho. Late hero LCP ko der karta hai, aur blocking script dono ko der kar sakta hai. Myntra product page hero:late, script:blocking, aur ready print karti hai. Byte budget lesson limit hai, publish hua company size nahi. Is sample mein 400000 bytes ki image large:image hai. Route split karo taaki home checkout download na kare. Chat widget ko tab tak defer karo jab tak product dikh na jaaye. Bolte waqt hero ko widget se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Dukaan ka shutter band ho to andar ka saaman kitna bhi achha ho, bikri nahi hoti. Page bhi aisa hi hai: extra widgets se pehle first paint aur main content dikhna chahiye.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Chat widget head mein load hota hai, isliye product image us script ka intezar karti hai jo shop ki nahi. First paint us kaam se ruki jo product nahi hai. Hero jaldi bhejo. Widget ko product dikhne ke baad load karo. Myntra ko chat box se pehle product dikhana chahiye. Main first paint ko bachata hoon. Third-party kaam baad mein aata hai.
+First paint pehla text ya image hai; LCP tab hai jab main content paint ho. Late hero LCP ko der karta hai, aur blocking script dono ko der kar sakta hai. Myntra product page hero:late, script:blocking, aur ready print karti hai. Byte budget lesson limit hai, publish hua company size nahi. Is sample mein 400000 bytes ki image large:image hai. Route split karo taaki home checkout download na kare. Chat widget ko tab tak defer karo jab tak product dikh na jaaye.
+
+Chat widget head mein load hota hai, isliye product image us script ka intezar karti hai jo shop ki nahi. First paint us kaam se ruki jo product nahi hai. Hero jaldi bhejo. Widget ko product dikhne ke baad load karo. Myntra ko chat box se pehle product dikhana chahiye. Main first paint ko bachata hoon. Third-party kaam baad mein aata hai.
 
 ## 1. Pehli cheez
 

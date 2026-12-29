@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+SSH key login is like a lock that recognises your key's shape without you ever handing the key over. The public half can sit on the server's door; the private half never leaves your pocket.
+
 With password login, your secret travels to the server on every connection; with key login, the private key never leaves your laptop. Missing that distinction leads to pasting a private key into chat or leaving it at mode `644`, which causes SSH to reject it silently. Interviewers ask about public versus private keys, `700` versus `600`, and jump hosts. In production, you reach private servers through a bastion while keeping your private key strictly on your own machine—this chapter walks through that session.
 
 ## Definition

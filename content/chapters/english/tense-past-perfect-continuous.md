@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I had been debugging for two hours before the standup". Standup se pehle do ghante se debug chal raha tha. Past ke ek point tak duration. I had been tracking the parcel for two days before it arrived. Kitni der, aur kis past moment tak. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Standup se pehle do ghante se bug ke peeche pade the, aur ab woh lambi mehnat batani hai. Waqt gin kar bolo: "I had been debugging for two hours before the standup."
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I had debugging for two hours before the standup" ki jagah "I had been debugging for two hours before the standup". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Do ghante debugging ki pehli line yeh hai: "I had been debugging for two hours before the standup". Standup se pehle do ghante se debug chal raha tha. Past ke ek point tak duration. I had been tracking the parcel for two days before it arrived. Kitni der, aur kis past moment tak. Explanation ek saans ruk sakti hai. Yeh chapter is pal ke liye hai: standup mein batana ki usse pehle do ghante debugging hui.
+
+Teen pass: do ghante debugging, uske hisse, teen jagah jahan tikna hai. Phir galat line ko sahi line mein badlo: "I had debugging for two hours before the standup" ki jagah "I had been debugging for two hours before the standup". Ek take. Had been debugging suno, woh dubara bolo, ruko.
 
 ## 1. Pehle pattern bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I had been debugging for two hours before the standup". Standup se pehle do ghante se debug chal raha tha.
 
-Past ke ek point tak duration. I had been tracking the parcel for two days before it arrived. Kitni der, aur kis past moment tak. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Past ke ek point tak duration. I had been tracking the parcel for two days before it arrived. Kitni der, aur kis past moment tak. Aaj ka test: standup mein batana ki usse pehle do ghante debugging hui. Ek baar bolo, had been debugging land karo, ruko.
 
 ### 1.2 Timeline dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Shabdon se pehle point chuno. Do ghante debugging sirf apne point se chalta hai.
 
-Start: Debug pehle shuru hua. Duration: For two hours. Kitni der. Until: Standup tak chalta raha. Then: Phir standup shuru hua. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Start: Debug pehle shuru hua. Duration: For two hours. Kitni der. Until: Standup tak chalta raha. Then: Phir standup shuru hua. Woh line chuno jidhar point ishara kare. Atko to Let me think, phir "I had been debugging for two hours before the standup". Khamoshi mein do ghante debugging kho jaayega.
 
 ## 2. Line kaise banti hai
 
@@ -41,23 +43,23 @@ I had been debugging. I had debugging mat bolo. Been zaroori hai. For two hours 
 
 ### 2.2 Paanch roop
 
-Insaan badlo, fact mat badlo.
+Insaan badlo, do ghante debugging mat badlo.
 
-Fact wahi rakho, insaan badlo. Khud ke liye: I had been debugging for two hours. She ke liye: She had been debugging for two hours. They ke liye: They had been debugging for two hours. Sawal: Had you been debugging for long? Negative: I had not been debugging for long. Paanchon line zor se bolo. Agar she wali line ka ant gir jaye to us line ko do baar aur bolo. Nervous hone pe yahi hissa girta hai.
+Do ghante debugging wahi rakho, insaan badlo. Khud ke liye: I had been debugging for two hours. She ke liye: She had been debugging for two hours. They ke liye: They had been debugging for two hours. Sawal: Had you been debugging for long? Negative: I had not been debugging for long. Paanchon line zor se bolo. She wali line mein had been debugging gire to do baar aur bolo. Nervous mein yahi girta hai.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line do ghante debugging sambhalti hain. Notes band, muh yaad rakhe.
 
 Do ghante se debug chal raha tha, phir standup shuru hua. Woh 8 baje se wait kar rahi thi. English mein wahi turn: I had been debugging for two hours. Then the standup started. She had been waiting since 8. The cab had been circling the block. Phir sawal: How long had you been debugging before the standup? How long had you been se duration poochho.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Office, street, ghar: do ghante debugging teen line pehenta hai.
 
-Office: "I had been reading the logs for an hour before I found the error." — Error milne se pehle ek ghanta logs padh raha tha. Street: "I had been walking for twenty minutes before I found the gate." — Gate milne se pehle bees minute chal raha tha. Home: "The rice had been cooking for thirty minutes before I checked it." — Check karne se pehle chaawal tees minute se pak rahe the. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I had been reading the logs for an hour before I found the error." — Error milne se pehle ek ghanta logs padh raha tha. Street: "I had been walking for twenty minutes before I found the gate." — Gate milne se pehle bees minute chal raha tha. Home: "The rice had been cooking for thirty minutes before I checked it." — Check karne se pehle chaawal tees minute se pak rahe the. Aaj ek sunne wala. Baaki do ghante debugging version kal.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I had been reading the logs for an hour before I found the error." — 
 
 "I had debugging for two hours before the standup" mat bolo. "I had been debugging for two hours before the standup" bolo.
 
-Had ke baad been aur ing chahiye. Had debugging beech ka hissa gira deta hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Had ke baad been aur ing chahiye. Had debugging beech ka hissa gira deta hai.  Translate ne line banayi, aur been girne se chhup jaata hai debugging kab se chal rahi thi. "I had been debugging for two hours before the standup" loaded rakho.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Ek galat, do sahi; doosra pass had been debugging baithata hai.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I had been debugging for two hours before the standup" bolo. Agar duration nahi batani, past perfect kaafi hai: I had found the bug before the standup.
+Repair pe atko to Let me think, phir had been debugging saaf karke poori karo. Phir "I had been debugging for two hours before the standup" bolo. Agar duration nahi batani, past perfect kaafi hai: I had found the bug before the standup.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Jaan bujh ke galat ek baar, sahi do baar; contrast had been debugging bachata hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: I had been debugging for two hours before the standup | Had ke baad been aur ing chahiye. Had debugging beech ka hissa gira deta hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Play, pause, repeat. Had been debugging rakho, agli line bina padhe.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Do ghante debugging shadow karo: aawaz se ek saans peeche. Paanch-dus line; had been debugging toote to 0.75×, phir 1×.
 
 :::speak
 voice: en-US
@@ -100,117 +102,117 @@ line: I had been debugging for two hours before the standup. | Standup se pehle 
 line: I had been reading the logs for an hour before I found the error. | Error milne se pehle ek ghanta logs padh raha tha.
 line: I had been walking for twenty minutes before I found the gate. | Gate milne se pehle bees minute chal raha tha.
 line: The rice had been cooking for thirty minutes before I checked it. | Check karne se pehle chaawal tees minute se pak rahe the.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Do ghante debugging se pehle ek saans; phir main line poori karo.
 line: How long had you been debugging before the standup? | How long had you been se duration poochho.
-line: Then the standup started. | Turn ki doosri line, detail ke liye.
+line: Then the standup started. | Turn detail; tabhi jodo jab woh do ghante debugging pe saath hon.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Do ghante debugging playback: had been debugging saaf, pace steady, key shabd pe stress. Ek fix note karo.
 
 ## Summary
 
 - **1. Pehle pattern bolo.** Pehle yeh bolo: "I had been debugging for two hours before the standup". Standup se pehle do ghante se debug chal raha tha.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Do ghante debugging ka char-line turn, yaad se.
 - **4. Galti aur repair.** "I had debugging for two hours before the standup" mat bolo. "I had been debugging for two hours before the standup" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** Yahan for two hours aur before the standup saath rakho.
+- **5. Edge.** Had been debugging fisle to line do baar aur bolo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Apni line — do ghante debugging — khud ki tarah bolo.
 
 :::answer
-**Jawab:** Model: I had been debugging for two hours before the standup. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I had been debugging for two hours before the standup. Yahan for two hours aur before the standup saath rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere, kaan had been debugging pe.
+2. Normal raftaar, do ghante debugging asli baat jaisa.
 3. Yeh shabd clear rakho: I had been debugging for two hours before the standup
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, had been debugging saaf khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Yahan for two hours aur before the standup saath rakho.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Wahi baat kisi aur par, had been debugging saaf.
 
 :::answer
-**Jawab:** Model: She had been debugging for two hours. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: She had been debugging for two hours. Had been debugging fisle to line do baar aur bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere pass, badlaav mein had been debugging saaf.
+2. Normal pace do ghante debugging par, badlaav se pehle pause nahi.
 3. Yeh shabd clear rakho: She had been debugging for two hours
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, wahi do ghante debugging line dubara.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Had been debugging fisle to line do baar aur bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Negative bolo; naa shabdon mein, had been debugging saaf.
 
 :::answer
-**Jawab:** Model: I had not been debugging for long. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I had not been debugging for long. Naa shabdon mein bolo; do ghante debugging ko shabd chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere; do ghante debugging miss na ho.
+2. Normal raftaar, do ghante debugging jaise office mein bologe.
 3. Yeh shabd clear rakho: I had not been debugging for long
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Shabd gayab? Let me think, do ghante debugging plain khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa shabdon mein bolo; do ghante debugging ko shabd chahiye.
 :::
 
-4. Sawal banao.
+4. Do ghante debugging ka sawal banao.
 
 :::answer
-**Jawab:** Model: Had you been debugging for long? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Had you been debugging for long? Do ghante debugging ka sawal poochh ke ruko; jawab unka.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere, wahi care.
+2. Do ghante debugging ka sawal normal raftaar pe; sach mein ruko.
 3. Yeh shabd clear rakho: Had you been debugging for long?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "How long had you been debugging before the standup?" poora poochho.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Do ghante debugging ka sawal poochh ke ruko; jawab unka.
 :::
 
-5. Galat line ko repair karo.
+5. Galat do ghante debugging line repair karo.
 
 :::answer
 **Jawab:** Model: I had been debugging for two hours before the standup. Had ke baad been aur ing chahiye. Had debugging beech ka hissa gira deta hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Repair line dheere, had been debugging saaf.
+2. Normal pace; suno do ghante debugging theek hua.
 3. Yeh shabd clear rakho: I had been debugging for two hours before the standup
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "I had been debugging for two hours before the standup" dubara.
 
 **Edges:** Had ke baad been aur ing chahiye. Had debugging beech ka hissa gira deta hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Do ghante debugging pe do line: fact, phir detail.
 
 :::answer
 **Jawab:** Model: I had been debugging for two hours before the standup. Then the standup started. Agar duration nahi batani, past perfect kaafi hai: I had found the bug before the standup.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dono line dheere, beech pause.
+2. Dono do ghante debugging line normal raftaar, jaldi nahi.
 3. Yeh shabd clear rakho: I had been debugging for two hours before the standup. Then the standup started.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Doosri line atke? Let me think, do ghante debugging detail land karo.
 
 **Edges:** Agar duration nahi batani, past perfect kaafi hai: I had found the bug before the standup.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I had been debugging for two hours before the standup" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Agar duration nahi batani, past perfect kaafi hai: I had found the bug before the standup.
+Assignment: "I had been debugging for two hours before the standup" asli zindagi mein, standup mein batana ki usse pehle do ghante debugging hui, ek detail. Ek take, had been debugging check. Agar duration nahi batani, past perfect kaafi hai: I had found the bug before the standup.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main do ghante debugging pe freeze hota hoon. Kaun si line taiyaar rakhun?
 ---
 Pehli line yeh rakho: "I had been debugging for two hours before the standup". Standup se pehle do ghante se debug chal raha tha. Past ke ek point tak duration. I had been tracking the parcel for two days before it arrived. Kitni der, aur kis past moment tak.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Line beech atko to "Let me think." Wapas "I had been debugging for two hours before the standup"; do ghante debugging ki nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Do ghante debugging ke hisse kis order mein aate hain?
 ---
 Had been plus verb-ing. I had been debugging. I had debugging mat bolo. Been zaroori hai.
 
@@ -218,23 +220,23 @@ For two hours duration hai. Before the standup woh past point hai jahan tak dura
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log meri galat do ghante debugging line samajh jaate hain. Kyun badlun?
 ---
 Had ke baad been aur ing chahiye. Had debugging beech ka hissa gira deta hai. Sahi line: "I had been debugging for two hours before the standup".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess mein sunne wale ki mehnat lagti hai: been girne se chhup jaata hai debugging kab se chal rahi thi. Sahi line woh bachati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Do ghante debugging office mein kaisa sunta hai?
 ---
 Error milne se pehle ek ghanta logs padh raha tha. Line: "I had been reading the logs for an hour before I found the error".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Standup ya message: ek line — standup mein batana ki usse pehle do ghante debugging hui. Blocker sirf asli ho to.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Do ghante debugging ghar-bahar kaise bolun, office shabd bina?
 ---
 Gate milne se pehle bees minute chal raha tha. Check karne se pehle chaawal tees minute se pak rahe the.
 
@@ -242,10 +244,10 @@ Do ghante se debug chal raha tha, phir standup shuru hua. Woh 8 baje se wait kar
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Do ghante debugging ka shabd gayab ho to kya bolun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Shabd bhoolo to Let me think, phir do ghante debugging ka plain shabd. Khamoshi nahi. Phir do ghante debugging ka plain shabd; perfect noun baad mein.
 
-How long had you been se duration poochho. Doosre insaan ko turn dene se aap ko ek second milta hai.
+How long had you been se duration poochho. "How long had you been debugging before the standup?" poochhna aapko woh second deta hai.
 :::
 

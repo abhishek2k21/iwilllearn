@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Grid do direction ka layout hai. Aap rows aur columns ek saath define karte ho. Flex ek line todta hai. Grid tracks banata hai jo agli row mein bhi seedhe rehte hain. Container pe `display: grid` hota hai. Direct children grid items hote hain. `grid-template-columns` columns ki list hai. `gap` tracks ke beech ki fixed doori hai, jo collapse nahi karti. Shows ka board isi se teen columns mein aa sakta hai.
+Ande ki tray andon ko ek saath rows aur columns mein rakhti hai, har khaana apne padosiyon ki line mein. Grid page ko isi tarah rakhta hai, dono dishaon mein tracks ke saath.
 
-`1fr` free space ka ek hissa hai. Teen `1fr` columns bachi jagah barabar baantte hain, gaps nikalne ke baad. `minmax(0, 1fr)` column ko zero tak chhota hone deta hai, taaki lambi text row ko na tode. Lines tracks ke beech hoti hain aur 1 se ginti hain. Teen columns ki chaar lines hoti hain. `grid-column: span 2` item ko do tracks deta hai. Yeh chapter in numbers ko sample ke saath chalata hai.
+Grid do direction ka layout hai. Grid tracks banata hai jo agli row mein bhi seedhe rehte hain. Container pe `display: grid` hota hai. Direct children grid items hote hain. `grid-template-columns` columns ki list hai. `gap` tracks ke beech ki fixed doori hai, jo collapse nahi karti.
+
+`1fr` free space ka ek hissa hai. Teen `1fr` columns bachi jagah barabar baantte hain, gaps nikalne ke baad. `minmax(0, 1fr)` column ko zero tak chhota hone deta hai, taaki lambi text row ko na tode. Lines tracks ke beech hoti hain aur 1 se ginti hain. Teen columns ki chaar lines hoti hain. `grid-column: span 2` item ko do tracks deta hai.
 
 ## 1. Tracks
 

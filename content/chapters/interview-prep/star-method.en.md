@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+The interviewer asks for a story of hard work and you jump straight to the result; the middle goes missing. Tell it in three steps: the suite took forty minutes, you split the flaky cases, it took eighteen.
+
 The first line in this chapter is: "The suite took forty minutes. I split the flaky cases. It took eighteen". Forty minutes, you split the flaky cases, eighteen minutes. Situation, action, result. STAR is situation, task, action, result. Do not make the task a lecture. Your work sits in the action. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "We as a team synergised to optimise the framework" into "I split the flaky cases out of the nightly run. It went from forty minutes to eighteen". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

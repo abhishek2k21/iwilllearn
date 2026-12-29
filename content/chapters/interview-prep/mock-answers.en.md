@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+The interview is tomorrow and today you are practising answers in front of the mirror, but every answer stalls midway. Keep ready answers for four questions on your tongue; the first is about yourself: Kabir, Pune, tester, checkout regression is mine.
+
 The first line in this chapter is: "Tell me about yourself. I am Kabir, a tester in Pune. I own checkout regression". About you: Kabir, Pune, a tester, you own checkout regression. Four model answers sit here. Do not copy them if the fact is not yours. Keep the shape. Change the fact. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I am a passionate rockstar ninja" into "I am a tester. I own checkout regression. Last quarter the nightly run went from forty minutes to eighteen". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

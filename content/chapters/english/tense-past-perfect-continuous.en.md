@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I had been debugging for two hours before the standup". The debugging went on for two hours, and then the standup arrived. Use it for a duration up to a past moment. I had been tracking the parcel for two days before it arrived. How long, and up to which past moment. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+Before standup you had been chasing a bug for two hours, and now that long effort must be told. Count the time and say it: "I had been debugging for two hours before the standup."
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I had debugging for two hours before the standup" into "I had been debugging for two hours before the standup". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Had been debugging two hours — the line is: "I had been debugging for two hours before the standup". The debugging went on for two hours, and then the standup arrived. Use it for a duration up to a past moment. I had been tracking the parcel for two days before it arrived. How long, and up to which past moment. Explanation can wait a breath. This chapter is for standup, explaining two hours of debugging before it.
+
+Three passes: had been debugging two hours, its pieces, three places it must survive. Then repair "I had debugging for two hours before the standup" into "I had been debugging for two hours before the standup". One take on your phone. Listen once for had been debugging, redo only that, stop.
 
 ## 1. Say the pattern first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I had been debugging for two hours before the standup". The debugging went on for two hours, and then the standup arrived.
 
-Use it for a duration up to a past moment. I had been tracking the parcel for two days before it arrived. How long, and up to which past moment. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Use it for a duration up to a past moment. I had been tracking the parcel for two days before it arrived. How long, and up to which past moment. Today's test: standup, explaining two hours of debugging before it. Say it once, land had been debugging, stop.
 
 ### 1.2 Walk the timeline
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Choose the point before words. Had been debugging two hours works only from its point.
 
-Start: The debugging started earlier. Duration: For two hours. The length. Until: It went on until the standup. Then: Then the standup started. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I had been debugging for two hours before the standup" again.
+Start: The debugging started earlier. Duration: For two hours. The length. Until: It went on until the standup. Then: Then the standup started. Pick the line the point points to. Stall? "Let me think." Then "I had been debugging for two hours before the standup", had been debugging first.
 
 ## 2. How the line is built
 
@@ -41,23 +43,23 @@ I had been debugging. Do not say I had debugging. Been is required. For two hour
 
 ### 2.2 Five shapes
 
-Change the person, not the fact.
+Person changes; had been debugging two hours stays.
 
-Keep the fact and change the person. For yourself: I had been debugging for two hours. For she: She had been debugging for two hours. For they: They had been debugging for two hours. As a question: Had you been debugging for long? As a negative: I had not been debugging for long. Say all five out loud. If the she-line loses its ending, say that line two more times. That ending is the one speakers drop when they are nervous.
+Keep had been debugging two hours; change the person. For yourself: I had been debugging for two hours. For she: She had been debugging for two hours. For they: They had been debugging for two hours. As a question: Had you been debugging for long? As a negative: I had not been debugging for long. Say all five out loud. If the she-line drops had been debugging, repeat it twice. Nervous speakers lose that piece.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four lines carry had been debugging two hours. Notes closed; mouth holds them.
 
-Here is the turn: I had been debugging for two hours. Then the standup started. She had been waiting since 8. The cab had been circling the block. Then ask: How long had you been debugging before the standup? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I had been debugging for two hours. Then the standup started. She had been waiting since 8. The cab had been circling the block. Then ask: How long had you been debugging before the standup? Stop there: standup, explaining two hours of debugging before it needs no fifth line.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Office, street, home: had been debugging two hours wears three lines.
 
-Office: "I had been reading the logs for an hour before I found the error." Street: "I had been walking for twenty minutes before I found the gate." Home: "The rice had been cooking for thirty minutes before I checked it." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I had been reading the logs for an hour before I found the error." Street: "I had been walking for twenty minutes before I found the gate." Home: "The rice had been cooking for thirty minutes before I checked it." Office line, for whoever asks how long the logs took. Street line: for someone you kept waiting at the gate for twenty minutes. Home line: at home, rice cooking thirty minutes before you checked. One listener today. Other had been debugging two hours versions wait a day.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I had been reading the logs for an hour before I found the error." Stre
 
 Do not keep "I had debugging for two hours before the standup". Keep "I had been debugging for two hours before the standup".
 
-After had, you need been and the ing form. Had debugging drops the middle piece.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+After had, you need been and the ing form. Had debugging drops the middle piece.  Translation built that line, and dropping been hides how long the debugging had already run. Keep "I had been debugging for two hours before the standup" loaded.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Once wrong, twice right; pass two settles had been debugging.
 
-If you stall on the repair, say "Let me think." and then "I had been debugging for two hours before the standup". If you do not need the duration, the past perfect is enough: I had found the bug before the standup.
+Repair stalls? "Let me think." Land on "I had been debugging for two hours before the standup", had been debugging clean. If you do not need the duration, the past perfect is enough: I had found the bug before the standup.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Wrong on purpose once, right twice; that contrast saves had been debugging.
 
 ### 5.1 The slip and the fix
 
@@ -88,129 +90,129 @@ voice: en-US
 line: I had been debugging for two hours before the standup | After had, you need been and the ing form. Had debugging drops the middle piece.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Play, pause, repeat in the gap. Keep had been debugging clean; leave the next line unread.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadow had been debugging two hours: a breath behind the voice, not after the paragraph. Five to ten lines is one sitting; 0.75× if had been debugging breaks, then 1×.
 
 :::speak
 voice: en-US
 line: I had been debugging for two hours before the standup. | The debugging went on for two hours, and then the standup arrived.
-line: I had been reading the logs for an hour before I found the error. | Use this with a teammate or a manager.
-line: I had been walking for twenty minutes before I found the gate. | Use this outside, with a driver, a shop, or a stranger.
-line: The rice had been cooking for thirty minutes before I checked it. | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: How long had you been debugging before the standup? | Ask this back so the other person has a turn.
-line: Then the standup started. | The second line of the short turn. Add it only if they are still listening.
+line: I had been reading the logs for an hour before I found the error. | At work, for whoever asks how long the logs took.
+line: I had been walking for twenty minutes before I found the gate. | Outside version: for someone you kept waiting at the gate for twenty minutes.
+line: The rice had been cooking for thirty minutes before I checked it. | Home version: at home, rice cooking thirty minutes before you checked.
+line: Let me think. | A breath before had been debugging two hours lands; finish the line.
+line: How long had you been debugging before the standup? | Hand over the turn; their answer buys time on had been debugging two hours.
+line: Then the standup started. | Turn detail; add only while they follow had been debugging two hours.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Check had been debugging two hours playback: had been debugging before for two hours intact, steady pace, stress on the meaning word. Note one fix and stop.
 
 ## Summary
 
 - **1. Say the pattern first.** Say this first: "I had been debugging for two hours before the standup". The debugging went on for two hours, and then the standup arrived.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The four-line had been debugging two hours turn, from memory.
 - **4. The mistake and the repair.** Do not keep "I had debugging for two hours before the standup". Keep "I had been debugging for two hours before the standup".
-- **4. Edge.** Do not change your city or your job in this first pass.
-- **5. Edge.** If an ending drops, say the line twice.
+- **4. Edge.** Keep for two hours and before the standup together here.
+- **5. Edge.** If had been debugging slips, say it twice more.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say the main line — had been debugging two hours — as yourself.
 
 :::answer
-**Answer:** Model: I had been debugging for two hours before the standup. Do not change your city or your job in this first pass.
+**Answer:** Model: I had been debugging for two hours before the standup. Keep for two hours and before the standup together here.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly, ears on had been debugging.
+2. Talking speed, had been debugging two hours as real talk.
 3. Keep this wording: I had been debugging for two hours before the standup
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish with had been debugging intact.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep for two hours and before the standup together here.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Same had been debugging two hours fact, about someone else.
 
 :::answer
-**Answer:** Model: She had been debugging for two hours. If an ending drops, say the line twice.
+**Answer:** Model: She had been debugging for two hours. If had been debugging slips, say it twice more.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass, had been debugging through the change.
+2. Normal pace on had been debugging two hours, no pause before the change.
 3. Keep this wording: She had been debugging for two hours
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, same had been debugging two hours line again.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If had been debugging slips, say it twice more.
 :::
 
-3. Say the negative, so the no is clear.
+3. Negative next; the no in had been debugging two hours, unmistakable.
 
 :::answer
-**Answer:** Model: I had not been debugging for long. A head shake is not a sentence.
+**Answer:** Model: I had not been debugging for long. Say the no in words; had been debugging two hours needs them.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slowly; make had been debugging two hours unmissable.
+2. Talking speed, as you would for whoever asks how long the logs took.
 3. Keep this wording: I had not been debugging for long
-4. If you stall, say Let me think, then finish the line.
+4. Word missing? Let me think, finish had been debugging two hours plainly.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no in words; had been debugging two hours needs them.
 :::
 
-4. Turn it into a question.
+4. Turn had been debugging two hours into a question.
 
 :::answer
-**Answer:** Model: Had you been debugging for long? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Had you been debugging for long? Stop after asking on had been debugging two hours; let them answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask had been debugging two hours slowly, same care.
+2. Ask had been debugging two hours at talking speed; actually wait.
 3. Keep this wording: Had you been debugging for long?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, ask "How long had you been debugging before the standup?" whole.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Stop after asking on had been debugging two hours; let them answer.
 :::
 
-5. Repair the wrong line.
+5. Repair the wrong had been debugging two hours line.
 
 :::answer
 **Answer:** Model: I had been debugging for two hours before the standup. After had, you need been and the ing form. Had debugging drops the middle piece.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow repaired line, had been debugging clean.
+2. Normal pace; hear had been debugging two hours fixed.
 3. Keep this wording: I had been debugging for two hours before the standup
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, "I had been debugging for two hours before the standup" again.
 
 **Edges:** After had, you need been and the ing form. Had debugging drops the middle piece.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Two lines on had been debugging two hours: fact, then detail.
 
 :::answer
 **Answer:** Model: I had been debugging for two hours before the standup. Then the standup started. If you do not need the duration, the past perfect is enough: I had found the bug before the standup.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Both had been debugging two hours lines slowly, pause between.
+2. Both had been debugging two hours lines, talking speed, no rush.
 3. Keep this wording: I had been debugging for two hours before the standup. Then the standup started.
-4. If you stall, say Let me think, then finish the line.
+4. Line two stalls? Let me think, land had been debugging two hours detail.
 
 **Edges:** If you do not need the duration, the past perfect is enough: I had found the bug before the standup.
 :::
 
 ## Assignment
 
-Today, say "I had been debugging for two hours before the standup" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. If you do not need the duration, the past perfect is enough: I had found the bug before the standup.
+Assignment: "I had been debugging for two hours before the standup" in real life, standup, explaining two hours of debugging before it, one detail added. One take, check had been debugging. If you do not need the duration, the past perfect is enough: I had found the bug before the standup.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze on had been debugging two hours. Which line stays ready?
 ---
 Keep this line ready: "I had been debugging for two hours before the standup". The debugging went on for two hours, and then the standup arrived. Use it for a duration up to a past moment. I had been tracking the parcel for two days before it arrived. How long, and up to which past moment.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall mid-line? "Let me think." Back to "I had been debugging for two hours before the standup"; no new had been debugging two hours story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order do had been debugging two hours pieces come in?
 ---
 Had been plus verb-ing. I had been debugging. Do not say I had debugging. Been is required.
 
@@ -218,34 +220,34 @@ For two hours is the duration. Before the standup is the past point the duration
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People understand my wrong had been debugging two hours line. Why change?
 ---
 After had, you need been and the ing form. Had debugging drops the middle piece. The line to keep is: "I had been debugging for two hours before the standup".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing costs listeners effort: dropping been hides how long the debugging had already run. Right line spares them.
 :::
 
 :::qa
-What is one version of this line at work?
+What does had been debugging two hours sound like at work?
 ---
-Use this with a teammate or a manager. The line is: "I had been reading the logs for an hour before I found the error".
+Built for whoever asks how long the logs took. The line is: "I had been reading the logs for an hour before I found the error".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Standup or message: one line, for whoever asks how long the logs took. Blocker only if real.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Had been debugging two hours outside work, no office words — how?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I had been walking for twenty minutes before I found the gate". Use this at home, with family or the people you live with. Say: "The rice had been cooking for thirty minutes before I checked it".
+For outside: for someone you kept waiting at the gate for twenty minutes. Say: "I had been walking for twenty minutes before I found the gate". For home: at home, rice cooking thirty minutes before you checked. Say: "The rice had been cooking for thirty minutes before I checked it".
 
-You can also use the short turn: I had been debugging for two hours Then the standup started She had been waiting since 8 The cab had been circling the block
+Short turn, had been debugging two hours without office words: I had been debugging for two hours Then the standup started She had been waiting since 8 The cab had been circling the block
 :::
 
 :::qa
-What do I say if I forget a word?
+Word in had been debugging two hours goes missing — what then?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Plain word for had been debugging two hours; perfect noun later.
 
-You can also ask: "How long had you been debugging before the standup?" Giving the other person a turn buys you a second.
+Or hand it over: "How long had you been debugging before the standup?" Asking "How long had you been debugging before the standup?" buys you that second.
 :::
 

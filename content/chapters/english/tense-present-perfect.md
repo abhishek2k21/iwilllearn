@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I have finished the report". Report khatam ho chuki hai, aur uska result abhi maayne rakhta hai. Pehle hua, ab result hai. I have sent the receipt. I have never worked in Delhi. Yesterday mat lagana. Yesterday simple past hai. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Manager ne poochha report hua kya, aur report abhi abhi khatam hui hai. Khatam kaam ka asar abhi hai, isliye bolo: "I have finished the report." Waqt nahi, natija zaroori hai.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I have finished the report yesterday" ki jagah "I finished the report yesterday". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Report khatam aur result taiyaar ki pehli line yeh hai: "I have finished the report". Report khatam ho chuki hai, aur uska result abhi maayne rakhta hai. Pehle hua, ab result hai. I have sent the receipt. I have never worked in Delhi. Yesterday mat lagana. Yesterday simple past hai. Explanation ek saans ruk sakti hai. Yeh chapter is pal ke liye hai: manager ko batana report khatam aur bhej di hai.
+
+Teen pass: report khatam aur result taiyaar, uske hisse, teen jagah jahan tikna hai. Phir galat line ko sahi line mein badlo: "I have finished the report yesterday" ki jagah "I finished the report yesterday". Ek take. Yesterday bina have finished suno, woh dubara bolo, ruko.
 
 ## 1. Pehle pattern bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I have finished the report". Report khatam ho chuki hai, aur uska result abhi maayne rakhta hai.
 
-Pehle hua, ab result hai. I have sent the receipt. I have never worked in Delhi. Yesterday mat lagana. Yesterday simple past hai. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Pehle hua, ab result hai. I have sent the receipt. I have never worked in Delhi. Yesterday mat lagana. Yesterday simple past hai. Aaj ka test: manager ko batana report khatam aur bhej di hai. Ek baar bolo, yesterday bina have finished land karo, ruko.
 
 ### 1.2 Timeline dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Shabdon se pehle point chuno. Report khatam aur result taiyaar sirf apne point se chalta hai.
 
-Earlier: Kaam pehle hua. Result: Result abhi hai: report ready hai. Open: Yet ka matlab abhi bhi open hai. No day: Yesterday mat jodo. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Earlier: Kaam pehle hua. Result: Result abhi hai: report ready hai. Open: Yet ka matlab abhi bhi open hai. No day: Yesterday mat jodo. Woh line chuno jidhar point ishara kare. Atko to Let me think, phir "I have finished the report". Khamoshi mein report khatam aur result taiyaar kho jaayega.
 
 ## 2. Line kaise banti hai
 
@@ -41,23 +43,23 @@ I have finished. She has finished. Sawal: Have you finished? Negative: I have no
 
 ### 2.2 Paanch roop
 
-Insaan badlo, fact mat badlo.
+Insaan badlo, report khatam aur result taiyaar mat badlo.
 
-Fact wahi rakho, insaan badlo. Khud ke liye: I have finished the report. She ke liye: She has finished the report. They ke liye: They have finished the report. Sawal: Have you finished the report? Negative: I have not finished the report. Paanchon line zor se bolo. Agar she wali line ka ant gir jaye to us line ko do baar aur bolo. Nervous hone pe yahi hissa girta hai.
+Report khatam aur result taiyaar wahi rakho, insaan badlo. Khud ke liye: I have finished the report. She ke liye: She has finished the report. They ke liye: They have finished the report. Sawal: Have you finished the report? Negative: I have not finished the report. Paanchon line zor se bolo. She wali line mein yesterday bina have finished gire to do baar aur bolo. Nervous mein yahi girta hai.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line report khatam aur result taiyaar sambhalti hain. Notes band, muh yaad rakhe.
 
 Report khatam hai, bhej chuka hoon, build green hai, ticket abhi band nahi ki. English mein wahi turn: I have finished the report. I have already sent it. The build is green. I have not closed the ticket yet. Phir sawal: Have you finished the report? Have you finished se poochho.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Office, street, ghar: report khatam aur result taiyaar teen line pehenta hai.
 
-Office: "I have raised the pull request." — Pull request raise ho chuki hai. Result ab hai. Street: "I have reached the gate." — Gate pe pahunch chuka hoon. Home: "I have paid the rent." — Rent de chuka hoon. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I have raised the pull request." — Pull request raise ho chuki hai. Result ab hai. Street: "I have reached the gate." — Gate pe pahunch chuka hoon. Home: "I have paid the rent." — Rent de chuka hoon. Aaj ek sunne wala. Baaki report khatam aur result taiyaar version kal.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I have raised the pull request." — Pull request raise ho chuki hai. R
 
 "I have finished the report yesterday" mat bolo. "I finished the report yesterday" bolo.
 
-Yesterday clock time hai. Present perfect clock day nahi letaa. Ya yesterday hatao, ya have hatao.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Yesterday clock time hai. Present perfect clock day nahi letaa. Ya yesterday hatao, ya have hatao.  Translate ne line banayi, aur have finished ke saath yesterday finished time aur present result mila deta hai. "I finished the report yesterday" loaded rakho.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Ek galat, do sahi; doosra pass yesterday bina have finished baithata hai.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I have finished the report" bolo. Agar result ab matter nahi karta aur din ka naam hai, simple past bolo.
+Repair pe atko to Let me think, phir yesterday bina have finished saaf karke poori karo. Phir "I have finished the report" bolo. Agar result ab matter nahi karta aur din ka naam hai, simple past bolo.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Jaan bujh ke galat ek baar, sahi do baar; contrast yesterday bina have finished bachata hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: I finished the report yesterday | Yesterday clock time hai. Present perfect clock day nahi letaa. Ya yesterday hatao, ya have hatao.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Play, pause, repeat. Yesterday bina have finished rakho, agli line bina padhe.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Report khatam aur result taiyaar shadow karo: aawaz se ek saans peeche. Paanch-dus line; yesterday bina have finished toote to 0.75×, phir 1×.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: I have raised the pull request. | Pull request raise ho chuki hai. Result 
 line: I have reached the gate. | Gate pe pahunch chuka hoon.
 line: I have paid the rent. | Rent de chuka hoon.
 line: I finished the report yesterday. | Yesterday clock time hai. Present perfect clock day nahi letaa. Ya yesterday hatao, ya have hatao.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Report khatam aur result taiyaar se pehle ek saans; phir main line poori karo.
 line: Have you finished the report? | Have you finished se poochho.
-line: I have already sent it. | Turn ki doosri line, detail ke liye.
+line: I have already sent it. | Turn detail; tabhi jodo jab woh report khatam aur result taiyaar pe saath hon.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Report khatam aur result taiyaar playback: yesterday bina have finished saaf, pace steady, key shabd pe stress. Ek fix note karo.
 
 ## Summary
 
 - **1. Pehle pattern bolo.** Pehle yeh bolo: "I have finished the report". Report khatam ho chuki hai, aur uska result abhi maayne rakhta hai.
 - **2. Line kaise banti hai.** Have ya has, phir past participle.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Report khatam aur result taiyaar ka char-line turn, yaad se.
 - **4. Galti aur repair.** "I have finished the report yesterday" mat bolo. "I finished the report yesterday" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Pehle pass mein is line mein yesterday mat lagao.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Apni line — report khatam aur result taiyaar — khud ki tarah bolo.
 
 :::answer
-**Jawab:** Model: I have finished the report. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I have finished the report. Pehle pass mein is line mein yesterday mat lagao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere, kaan yesterday bina have finished pe.
+2. Normal raftaar, report khatam aur result taiyaar asli baat jaisa.
 3. Yeh shabd clear rakho: I have finished the report
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, yesterday bina have finished saaf khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Pehle pass mein is line mein yesterday mat lagao.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Wahi baat kisi aur par, yesterday bina have finished saaf.
 
 :::answer
-**Jawab:** Model: She has finished the report. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: She has finished the report. Yesterday bina have finished fisle to line do baar aur bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere pass, badlaav mein yesterday bina have finished saaf.
+2. Normal pace report khatam aur result taiyaar par, badlaav se pehle pause nahi.
 3. Yeh shabd clear rakho: She has finished the report
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, wahi report khatam aur result taiyaar line dubara.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Yesterday bina have finished fisle to line do baar aur bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Negative bolo; naa shabdon mein, yesterday bina have finished saaf.
 
 :::answer
-**Jawab:** Model: I have not finished the report. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I have not finished the report. Naa shabdon mein bolo; report khatam aur result taiyaar ko shabd chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere; report khatam aur result taiyaar miss na ho.
+2. Normal raftaar, report khatam aur result taiyaar jaise office mein bologe.
 3. Yeh shabd clear rakho: I have not finished the report
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Shabd gayab? Let me think, report khatam aur result taiyaar plain khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa shabdon mein bolo; report khatam aur result taiyaar ko shabd chahiye.
 :::
 
-4. Sawal banao.
+4. Report khatam aur result taiyaar ka sawal banao.
 
 :::answer
-**Jawab:** Model: Have you finished the report? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Have you finished the report? Report khatam aur result taiyaar ka sawal poochh ke ruko; jawab unka.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere, wahi care.
+2. Report khatam aur result taiyaar ka sawal normal raftaar pe; sach mein ruko.
 3. Yeh shabd clear rakho: Have you finished the report?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "Have you finished the report?" poora poochho.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Report khatam aur result taiyaar ka sawal poochh ke ruko; jawab unka.
 :::
 
-5. Galat line ko repair karo.
+5. Galat report khatam aur result taiyaar line repair karo.
 
 :::answer
 **Jawab:** Model: I finished the report yesterday. Yesterday clock time hai. Present perfect clock day nahi letaa. Ya yesterday hatao, ya have hatao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Repair line dheere, yesterday bina have finished saaf.
+2. Normal pace; suno report khatam aur result taiyaar theek hua.
 3. Yeh shabd clear rakho: I finished the report yesterday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "I finished the report yesterday" dubara.
 
 **Edges:** Yesterday clock time hai. Present perfect clock day nahi letaa. Ya yesterday hatao, ya have hatao.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Report khatam aur result taiyaar pe do line: fact, phir detail.
 
 :::answer
 **Jawab:** Model: I have finished the report. I have already sent it. Agar result ab matter nahi karta aur din ka naam hai, simple past bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dono line dheere, beech pause.
+2. Dono report khatam aur result taiyaar line normal raftaar, jaldi nahi.
 3. Yeh shabd clear rakho: I have finished the report. I have already sent it.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Doosri line atke? Let me think, report khatam aur result taiyaar detail land karo.
 
 **Edges:** Agar result ab matter nahi karta aur din ka naam hai, simple past bolo.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I have finished the report" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Agar result ab matter nahi karta aur din ka naam hai, simple past bolo.
+Assignment: "I have finished the report" asli zindagi mein, manager ko batana report khatam aur bhej di hai, ek detail. Ek take, yesterday bina have finished check. Agar result ab matter nahi karta aur din ka naam hai, simple past bolo.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main report khatam aur result taiyaar pe freeze hota hoon. Kaun si line taiyaar rakhun?
 ---
 Pehli line yeh rakho: "I have finished the report". Report khatam ho chuki hai, aur uska result abhi maayne rakhta hai. Pehle hua, ab result hai. I have sent the receipt. I have never worked in Delhi. Yesterday mat lagana. Yesterday simple past hai.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Line beech atko to "Let me think." Wapas "I have finished the report"; report khatam aur result taiyaar ki nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Report khatam aur result taiyaar ke hisse kis order mein aate hain?
 ---
 Have ya has, phir past participle. I have finished. She has finished. Sawal: Have you finished? Negative: I have not finished. Already, yet, just, ever iske saath aate hain.
 
@@ -219,23 +221,23 @@ Just abhi-abhi: I have just sent it. Yet sawal aur negative mein: Have you finis
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log meri galat report khatam aur result taiyaar line samajh jaate hain. Kyun badlun?
 ---
 Yesterday clock time hai. Present perfect clock day nahi letaa. Ya yesterday hatao, ya have hatao. Sahi line: "I finished the report yesterday".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess mein sunne wale ki mehnat lagti hai: have finished ke saath yesterday finished time aur present result mila deta hai. Sahi line woh bachati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Report khatam aur result taiyaar office mein kaisa sunta hai?
 ---
 Pull request raise ho chuki hai. Result ab hai. Line: "I have raised the pull request".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Standup ya message: ek line — manager ko batana report khatam aur bhej di hai. Blocker sirf asli ho to.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Report khatam aur result taiyaar ghar-bahar kaise bolun, office shabd bina?
 ---
 Gate pe pahunch chuka hoon. Rent de chuka hoon.
 
@@ -243,10 +245,10 @@ Report khatam hai, bhej chuka hoon, build green hai, ticket abhi band nahi ki.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Report khatam aur result taiyaar ka shabd gayab ho to kya bolun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Shabd bhoolo to Let me think, phir report khatam aur result taiyaar ka plain shabd. Khamoshi nahi. Phir report khatam aur result taiyaar ka plain shabd; perfect noun baad mein.
 
-Have you finished se poochho. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Have you finished se poochho. "Have you finished the report?" poochhna aapko woh second deta hai.
 :::
 

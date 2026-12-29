@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Flexbox ek direction ka layout hai. Aap container pe `display: flex` likhte ho, aur uske seedhe bacche flex items ban jaate hain. Woh ek main axis pe line mein baithte hain. Doosri direction cross axis hai, jo alignment ke liye hai. Yeh block flow se alag hai. Flex items ke margins collapse nahi karte. Gap hamesha add hota hai. Isliye cart ki teen cheezein barabar gap ke saath ek row mein aa sakti hain, bina float ke.
+Ek kataar mein khade log ek hi disha mein line banate hain, beech mein barabar jagah ke saath. Flexbox items ko isi tarah rakhta hai, ek main axis par, aur doosri disha mein align karke.
 
-Flex container ke andar ka HTML wahi rehta hai. List HTML mein ab bhi list hai, chahe `list-style: none` bullets hata de; ek caveat hai ki Safari VoiceOver ke saath list-style none par list semantics hata sakta hai, isliye woh announcement matter kare to role=list wapas jodo. CSS dikhawa badalti hai, ul ka matlab nahi. Items ko size dene ke liye `flex` shorthand hai: grow, shrink, aur basis. `flex: 1` ka matlab `1 1 0%` hai, grow ek, shrink ek, basis zero. Yeh chapter un teen numbers ko alag se samjhata hai, taaki aap shorthand ko andha copy na karo.
+Flexbox ek direction ka layout hai. Aap container pe `display: flex` likhte ho, aur uske seedhe bacche flex items ban jaate hain. Woh ek main axis pe line mein baithte hain. Doosri direction cross axis hai, jo alignment ke liye hai. Yeh block flow se alag hai. Flex items ke margins collapse nahi karte. Gap hamesha add hota hai.
+
+Flex container ke andar ka HTML wahi rehta hai. List HTML mein ab bhi list hai, chahe `list-style: none` bullets hata de; ek caveat hai ki Safari VoiceOver ke saath list-style none par list semantics hata sakta hai, isliye woh announcement matter kare to role=list wapas jodo. CSS dikhawa badalti hai, ul ka matlab nahi. Items ko size dene ke liye `flex` shorthand hai: grow, shrink, aur basis. `flex: 1` ka matlab `1 1 0%` hai, grow ek, shrink ek, basis zero.
 
 ## 1. Flex container
 

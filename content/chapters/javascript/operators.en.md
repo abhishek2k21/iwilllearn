@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-An operator is the mark that adds values, compares them, or combines them. Plus adds two numbers and also sticks two strings together. That double job creates bugs. In this chapter you will see arithmetic, strict equality, logical and and or, and nullish coalescing. Strict equality === does not change types. Loose equality == does. Keep === in an everyday file.
+Calculator keys are small marks, but each mark orders a different action: add, compare, or choose. Operators are those marks in code, and plus even does two jobs, which causes bugs.
 
-Nullish means null or undefined. ?? gives a fallback only for those two. || gives a fallback for every falsy value, such as 0 and an empty string. An amount of 0 can be valid, so || puts the wrong default on it. The sample file prints that difference. Arithmetic first, then comparison. Both files run in Node and the output is fixed.
+An operator is the mark that adds values, compares them, or combines them. Plus adds two numbers and also sticks two strings together. That double job creates bugs. Strict equality === does not change types. Loose equality == does. Keep === in an everyday file.
+
+Nullish means null or undefined. ?? gives a fallback only for those two. || gives a fallback for every falsy value, such as 0 and an empty string. An amount of 0 can be valid, so || puts the wrong default on it. Arithmetic first, then comparison.
 
 ## 1. Arithmetic
 

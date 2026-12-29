@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "The project cut the nightly run from forty minutes to eighteen". The project cut a nightly run from forty minutes to eighteen. One result. Three scripts: project, HR, client. Project is problem, action, result. HR is notice period and city. Client is status and the ask. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+HR asks you to talk about your project, and you start listing features. Begin with the result: "The project cut the nightly run from forty minutes to eighteen." One number speaks louder than the whole story.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "It was a challenging project where I wore many hats" into "I split the flaky cases. The run went from forty minutes to eighteen". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Hold the proving number in one line: "The project cut the nightly run from forty minutes to eighteen". The project cut a nightly run from forty minutes to eighteen. One result. Three scripts: project, HR, client. Project is problem, action, result. HR is notice period and city. Client is status and the ask. The proving number is easier in the mouth than on a chart. Start with 'to eighteen' and let the result in numbers land.
+
+Work through: main line, the proving number, three situations, "It was a challenging project where I wore many hats" to "I split the flaky cases. The run went from forty minutes to eighteen". Record once; check 'forty to eighteen'.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "The project cut the nightly run from forty minutes to eighteen". The project cut a nightly run from forty minutes to eighteen. One result.
+Open with the proving number: "The project cut the nightly run from forty minutes to eighteen". The project cut a nightly run from forty minutes to eighteen. One result.
 
-Three scripts: project, HR, client. Project is problem, action, result. HR is notice period and city. Client is status and the ask. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Three scripts: project, HR, client. Project is problem, action, result. HR is notice period and city. Client is status and the ask. One real use today: say it to the Friday-decision client and stop. The result in numbers is the whole payload. A translated first draft means one more pass at 'to eighteen', not a grammar lecture.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Each point below guards one part of the proving number. Pick the point your sentence needs, or 'to eighteen' lands wrong.
 
-Project: Problem, action, number. HR: Notice, city. Salary when they ask. Client: Status, then the decision. Plain: No slang. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "The project cut the nightly run from forty minutes to eighteen" again.
+Project: Problem, action, number. HR: Notice, city. Salary when they ask. Client: Status, then the decision. Plain: No slang. Match point to line, nothing more. A stall is fine: "Let me think.", then "The project cut the nightly run from forty minutes to eighteen" from the top.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ I split the flaky cases. The run went from forty minutes to eighteen. HR: thirty
 
 In the HR script, say salary only when they ask.
 
-In the HR script, say salary only when they ask. In the client script, no slang. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "The project cut the nightly run from forty minutes to eighteen".
+In the HR script, say salary only when they ask. In the client script, no slang. Say it slowly enough to hear 'forty to eighteen', then normally. A stall earns "Let me think." and a restart at "The project cut the nightly run from forty minutes to eighteen".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep the turn to four lines and leave the notes shut; the result in numbers is the load.
 
-Here is the turn: Checkout was slow to test. I split the flaky cases. The run took eighteen minutes. I need a decision on the ship date. Then ask: What was the result, in one number? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+For the result in numbers, the turn is: Checkout was slow to test. I split the flaky cases. The run took eighteen minutes. I need a decision on the ship date. Then ask: What was the result, in one number? The result in numbers has landed; do not pad the turn for the Friday-decision client.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Watch the proving number change clothes: one line for the Friday-decision client, one for the notice-period HR caller, one for family hearing tonight's practice.
 
-Office: "The fix is in. I need a yes or a no on Friday." Street: "I can join after thirty days. I live in Pune." Home: "I will practise the project script once tonight." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "The fix is in. I need a yes or a no on Friday." Street: "I can join after thirty days. I live in Pune." Home: "I will practise the project script once tonight." That version is for the Friday-decision client. Outside work, that one fits the notice-period HR caller. At home, save that one for family hearing tonight's practice. Choose family hearing tonight's practice today, or one of the others, but only one; the proving number settles one room at a time.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "The fix is in. I need a yes or a no on Friday." Street: "I can join aft
 
 Do not keep "It was a challenging project where I wore many hats". Keep "I split the flaky cases. The run went from forty minutes to eighteen".
 
-Many hats cannot be checked. Eighteen minutes can.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Many hats cannot be checked. Eighteen minutes can.  The old habit built the slip. 'to eighteen' protects the result in numbers.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Hear the slip once. Then 'to eighteen' twice for the Friday-decision client, slower second time.
 
-If you stall on the repair, say "Let me think." and then "The project cut the nightly run from forty minutes to eighteen". If you do not remember the number, drop it. Keep the name of the work.
+A pause is allowed: "Let me think.", then straight back to "The project cut the nightly run from forty minutes to eighteen" for the Friday-decision client. If you do not remember the number, drop it. Keep the name of the work.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Hear the slip, then outnumber it with 'to eighteen' twice. That ratio sticks the proving number.
 
 ### 5.1 The slip and the fix
 
@@ -88,130 +90,130 @@ voice: en-US
 line: I split the flaky cases. The run went from forty minutes to eighteen | Many hats cannot be checked. Eighteen minutes can.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Listen once, fill the gap with 'forty to eighteen'. Do not read ahead.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadowing here means chasing 'to eighteen' and its neighbours at 0.75×, then 1×. One sitting is these lines only, ears on 'forty to eighteen'.
 
 :::speak
 voice: en-US
 line: The project cut the nightly run from forty minutes to eighteen. | The project cut a nightly run from forty minutes to eighteen. One result.
-line: The fix is in. I need a yes or a no on Friday. | Use this with a teammate or a manager.
-line: I can join after thirty days. I live in Pune. | Use this outside, with a driver, a shop, or a stranger.
-line: I will practise the project script once tonight. | Use this at home, with family or the people you live with.
+line: The fix is in. I need a yes or a no on Friday. | For the Friday-decision client.
+line: I can join after thirty days. I live in Pune. | For the notice-period HR caller.
+line: I will practise the project script once tonight. | For family hearing tonight's practice.
 line: I split the flaky cases. The run went from forty minutes to eighteen. | Many hats cannot be checked. Eighteen minutes can.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: What was the result, in one number? | Ask this back so the other person has a turn.
-line: I split the flaky cases. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | A pause before 'to eighteen', then finish it.
+line: What was the result, in one number? | Hand the turn to the notice-period HR caller.
+line: I split the flaky cases. | Extra detail on the result in numbers; add it if asked.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Judge the take on 'forty to eighteen' and on whether the result in numbers arrived. One note is enough; more notes become delay.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "The project cut the nightly run from forty minutes to eighteen". The project cut a nightly run from forty minutes to eighteen. One result.
+- **1. Say the line first.** 'to eighteen', like this: "The project cut the nightly run from forty minutes to eighteen". The project cut a nightly run from forty minutes to eighteen. One result.
 - **2. How the line is built.** Project: checkout was slow to test.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Keep the turn to four lines and leave the notes shut; the result in numbers is the load.
 - **4. The mistake and the repair.** Do not keep "It was a challenging project where I wore many hats". Keep "I split the flaky cases. The run went from forty minutes to eighteen".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep 'to eighteen' unchanged this pass.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'to eighteen' to the Friday-decision client.
 
 :::answer
-**Answer:** Model: The project cut the nightly run from forty minutes to eighteen. Do not change your city or your job in this first pass.
+**Answer:** Model: The project cut the nightly run from forty minutes to eighteen. Keep 'to eighteen' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'to eighteen', slowly; watch 'forty to eighteen'.
+2. Talking pace, for the Friday-decision client.
 3. Keep this wording: The project cut the nightly run from forty minutes to eighteen
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'to eighteen'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'to eighteen' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the Friday-decision client.
 
 :::answer
-**Answer:** Model: The fix is in. I need a yes or a no on Friday. If an ending drops, say the line twice.
+**Answer:** Model: The fix is in. I need a yes or a no on Friday. Blurred 'forty to eighteen'? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the Friday-decision client.
+2. Normal pace; the proving number unchanged.
 3. Keep this wording: The fix is in. I need a yes or a no on Friday
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the proving number? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred 'forty to eighteen'? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean the proving number line, once.
 
 :::answer
-**Answer:** Model: I split the flaky cases. The run went from forty minutes to eighteen. Say it once, clearly, and stop.
+**Answer:** Model: I split the flaky cases. The run went from forty minutes to eighteen. One clean pass at the proving number, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land 'forty to eighteen'.
+2. Normal pace; do not rush 'forty to eighteen'.
 3. Keep this wording: I split the flaky cases. The run went from forty minutes to eighteen
-4. If you stall, say Let me think, then finish the line.
+4. Stall on 'forty to eighteen'? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at the proving number, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the notice-period HR caller; hand over the turn.
 
 :::answer
-**Answer:** Model: What was the result, in one number? Stop after the question. Do not answer it yourself.
+**Answer:** Model: What was the result, in one number? After the question, let the notice-period HR caller answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the notice-period HR caller again at normal pace; leave the gap empty.
 3. Keep this wording: What was the result, in one number?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the proving number? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the notice-period HR caller answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "It was a challenging project where I wore many hats" out loud.
 
 :::answer
 **Answer:** Model: I split the flaky cases. The run went from forty minutes to eighteen. Many hats cannot be checked. Eighteen minutes can.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: I split the flaky cases. The run went from forty minutes to eighteen
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair 'forty to eighteen'.
 
 **Edges:** Many hats cannot be checked. Eighteen minutes can.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. The result in numbers, plus one detail.
 
 :::answer
 **Answer:** Model: The project cut the nightly run from forty minutes to eighteen. I split the flaky cases. If you do not remember the number, drop it. Keep the name of the work.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. The result in numbers, slowly, two lines.
+2. Both lines at talking pace: the result in numbers.
 3. Keep this wording: The project cut the nightly run from forty minutes to eighteen. I split the flaky cases.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land 'forty to eighteen'.
 
 **Edges:** If you do not remember the number, drop it. Keep the name of the work.
 :::
 
 ## Assignment
 
-Today, say "The project cut the nightly run from forty minutes to eighteen" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. If you do not remember the number, drop it. Keep the name of the work.
+Say "The project cut the nightly run from forty minutes to eighteen" today, add a detail, and record the pair. Play it once; fix 'forty to eighteen' if it blurred. If you do not remember the number, drop it. Keep the name of the work.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'to eighteen'. First line?
 ---
 Keep this line ready: "The project cut the nightly run from forty minutes to eighteen". The project cut a nightly run from forty minutes to eighteen. One result. Three scripts: project, HR, client. Project is problem, action, result. HR is notice period and city. Client is status and the ask.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stuck midway, buy a second with "Let me think." and return to 'to eighteen'. The line, not a fresh anecdote, is the rescue.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does the proving number sit?
 ---
 Project: checkout was slow to test. I split the flaky cases. The run went from forty minutes to eighteen. HR: thirty days notice, based in Pune. Client: the fix is in, I need a decision on the ship date.
 
@@ -219,34 +221,34 @@ In the HR script, say salary only when they ask. In the client script, no slang.
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"It was a challenging project where I wore many hats" feels close enough. Why change it?
 ---
 Many hats cannot be checked. Eighteen minutes can. The line to keep is: "I split the flaky cases. The run went from forty minutes to eighteen".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Yes, people decode the slip. They should not have to. 'to eighteen' makes the proving number clear on first hearing.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use the proving number with the Friday-decision client?
 ---
-Use this with a teammate or a manager. The line is: "The fix is in. I need a yes or a no on Friday".
+That version is for the Friday-decision client. The line is: "The fix is in. I need a yes or a no on Friday".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That is the whole message for the Friday-decision client; a follow-up earns its place only by adding the result in numbers.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the notice-period HR caller or family hearing tonight's practice, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I can join after thirty days. I live in Pune". Use this at home, with family or the people you live with. Say: "I will practise the project script once tonight".
+Outside work, that one fits the notice-period HR caller. Say: "I can join after thirty days. I live in Pune". At home, save that one for family hearing tonight's practice. Say: "I will practise the project script once tonight".
 
 You can also use the short turn: Checkout was slow to test I split the flaky cases The run took eighteen minutes I need a decision on the ship date
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'to eighteen'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Buy the second with "Let me think." and downgrade the missing word. The proving number survives a plain substitute.
 
-You can also ask: "What was the result, in one number?" Giving the other person a turn buys you a second.
+You can also ask: "What was the result, in one number?" Handing the notice-period HR caller that turn also buys you a second to find 'forty to eighteen'.
 :::
 

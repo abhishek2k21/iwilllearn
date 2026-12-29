@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-CSS woh language hai jo HTML elements ko dikhti hai, unka matlab nahi badalti. Ek selector batata hai kaun se elements pe rule lagega. Selector ka matlab hai pattern jo tree ke nodes se match karta hai. Is chapter mein aap type, class, aur id selectors seekhoge, phir cascade aur specificity. Cascade woh process hai jisse browser ek hi property ke kai rules mein se ek winner chunta hai. Specificity us winner ko tai karne ka ek hissa hai, poora cascade nahi.
+Daak poori gali, ek building, ya ek naam wale flat ko ja sakti hai. CSS selector elements ko aise hi chunta hai, type, class ya id se; cascade jeetne wala rule tay karta hai.
 
-Browser pehle se ek user agent stylesheet lata hai. Isi liye h1 bada dikhta hai aur link neela, chahe aapne CSS na likhi ho. Aapki file un defaults ko override karti hai jab aapka selector match kare aur aap wahi property set karo. Agar aap color set nahi karte, to dusra rule color nahi jeetta. Har property alag decide hoti hai. Yeh idea abhi pakad lo, taaki baad mein flex aur grid mein confusion na ho.
+CSS woh language hai jo HTML elements ka look badalti hai. Ek selector batata hai kaun se elements pe rule lagega. Selector ka matlab hai pattern jo tree ke nodes se match karta hai. Cascade woh process hai jisse browser ek hi property ke kai rules mein se ek winner chunta hai. Specificity us winner ko tai karne ka ek hissa hai, poora cascade nahi.
+
+Browser pehle se ek user agent stylesheet lata hai. Isi liye h1 bada dikhta hai aur link neela, chahe aapne CSS na likhi ho. Aapki file un defaults ko override karti hai jab aapka selector match kare aur aap wahi property set karo. Agar aap color set nahi karte, to dusra rule color nahi jeetta. Har property alag decide hoti hai.
 
 ## 1. Selector kya hota hai
 

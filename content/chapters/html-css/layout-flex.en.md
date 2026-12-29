@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Flexbox is layout in one direction. You write display: flex on the container, and its direct children become flex items. They sit in a line on the main axis. The other direction is the cross axis, which is for alignment. This is different from block flow. Margins of flex items do not collapse. Gap always adds. That is why three things in a cart can sit in one row with an even gap, without floats.
+People standing in one queue line up along a single direction, with even gaps between them. Flexbox arranges items that way, along one main axis, aligning them across the other.
 
-The HTML inside a flex container stays what it was. A list is still a list in the HTML, even if list-style: none removes the bullets; one caveat is that Safari with VoiceOver can drop list semantics when list-style is none, so add role=list back if that announcement matters. CSS changes the look, not the meaning of ul. The flex shorthand gives items a size: grow, shrink, and basis. flex: 1 means 1 1 0%, grow one, shrink one, basis zero. This chapter explains those three numbers separately, so you do not copy the shorthand blind.
+Flexbox is layout in one direction. You write display: flex on the container, and its direct children become flex items. They sit in a line on the main axis. The other direction is the cross axis, which is for alignment. This is different from block flow. Margins of flex items do not collapse. Gap always adds.
+
+The HTML inside a flex container stays what it was. A list is still a list in the HTML, even if list-style: none removes the bullets; one caveat is that Safari with VoiceOver can drop list semantics when list-style is none, so add role=list back if that announcement matters. CSS changes the look, not the meaning of ul. The flex shorthand gives items a size: grow, shrink, and basis. flex: 1 means 1 1 0%, grow one, shrink one, basis zero.
 
 ## 1. The flex container
 

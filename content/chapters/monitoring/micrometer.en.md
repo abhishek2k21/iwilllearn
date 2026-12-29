@@ -12,6 +12,8 @@ interview:
 
 ## Introduction
 
+Micrometer is like fitting standard measuring dials inside a machine, whatever brand of dashboard later reads them. The machine records honestly once; each reader connects in its own way.
+
 Micrometer is a Java instrumentation library that lets an application record counters, gauges, and timers so that systems like Prometheus can scrape them. Because this site does not include the Micrometer JAR, two plain Java programs model the core idea instead. You can check the official [Micrometer](https://docs.micrometer.io/micrometer/reference/) documentation for the full API, and always verify the metric type before interpreting any number.
 
 In our examples, `PlainCounter` increments twice and prints `orders_placed_total 2`, where `2` is a hardcoded choice rather than a live payment count. Similarly, `PlainTimer` prints `checkout_ms 40`, where `40` is a static sample value and the name is a model shortcut: real Prometheus exposition from a timer uses seconds, as `_count`, `_sum`, and `_bucket` series, not a `_ms` gauge; the Paytm card is just a homepage reference, and no Grafana or Prometheus process is running here.

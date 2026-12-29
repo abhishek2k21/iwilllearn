@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A promise is an object that represents a later success value or a failure reason. It starts pending, then becomes fulfilled or rejected. Promise.resolve("paid") gives a promise that is already fulfilled. then attaches a callback to that value. The callback runs after the current synchronous lines finish, not in the middle of them. That is why the sample prints placed first, then paid. This is not a timer delay.
+A parcel counter gives you a receipt now; the parcel itself arrives later, or a failure note does. A promise is that receipt: pending first, then fulfilled with a value or rejected with a reason.
 
-Promise.reject(new Error("declined")) is a rejected promise. catch takes that reason. Without catch, the rejection can stay unhandled. The sample prints the message declined. Both then and catch return a new promise. The next chapter will read the same promise value with await. For now, the callback style. Both files are deterministic in Node.
+A promise is an object that represents a later success value or a failure reason. It starts pending, then becomes fulfilled or rejected. Promise.resolve("paid") gives a promise that is already fulfilled. then attaches a callback to that value. The callback runs after the current synchronous lines finish, not in the middle of them. This is not a timer delay.
+
+Promise.reject(new Error("declined")) is a rejected promise. catch takes that reason. Without catch, the rejection can stay unhandled. Both then and catch return a new promise.
 
 ## 1. The state
 

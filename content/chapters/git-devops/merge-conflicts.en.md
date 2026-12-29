@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A merge conflict is like two editors rewriting the same sentence in different ways on the same page. Git hands the page back to a human instead of guessing which sentence you meant.
+
 A conflict does not mean Git broke—it means both branches edited the same region differently, and Git refuses to guess the final text. If you commit leftover conflict markers, Git treats them as ordinary text and ships them straight to production. In production, two developers edit the same file and code review only moves forward once the resolved file preserves the intent of both changes—this chapter explains how that pause and resolution work.
 
 ## Definition

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I am in a meeting". Main meeting mein hoon. Yahan am zaroori hai. I in a meeting adhuri line hai. Be identity, place, aur state ke liye hai. I am a tester. The order is out for delivery. I am not free. He are mat bolo. He is bolo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Call aaya hai aur aap meeting ke beech mein ho, bolna hai abhi baat nahi ho sakti. Chhoti si line bolo: "I am in a meeting." Am hi batata hai aap is pal kahan ho.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "He are on the call" ki jagah "He is on the call". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Am in a meeting ki pehli line yeh hai: "I am in a meeting". Main meeting mein hoon. Yahan am zaroori hai. I in a meeting adhuri line hai. Be identity, place, aur state ke liye hai. I am a tester. The order is out for delivery. I am not free. He are mat bolo. He is bolo. Rule line natural hone ke baad. Socho: meeting ke beech ping, batana ki meeting mein ho. Chart ka wait koi nahi karega.
+
+Am in a meeting passes mein practice karo: line, build, phir kahan bologe. Phir galat line ko sahi line mein badlo: "He are on the call" ki jagah "He is on the call". Ek recording lo, am/is/are ki jagah check karo, phone rakh do.
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I am in a meeting". Main meeting mein hoon. Yahan am zaroori hai. I in a meeting adhuri line hai.
 
-Be identity, place, aur state ke liye hai. I am a tester. The order is out for delivery. I am not free. He are mat bolo. He is bolo. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Be identity, place, aur state ke liye hai. I am a tester. The order is out for delivery. I am not free. He are mat bolo. He is bolo. Aaj try karo: meeting ke beech ping, batana ki meeting mein ho. Ek line, am/is/are ki jagah saaf, phir ruko — grammar ka naam nahi.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Yeh flow am in a meeting ka map hai. Wahi se shuru karo jahan sentence hai.
 
-I am: I am in a meeting. Am yahin hai. She is: She is the on-call. He aur it bhi is lete hain. They are: They are in the war room. You aur we bhi are lete hain. Was: I was late yesterday. They were on time. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+I am: I am in a meeting. Am yahin hai. She is: She is the on-call. He aur it bhi is lete hain. They are: They are in the war room. You aur we bhi are lete hain. Was: I was late yesterday. They were on time. Sahi point se am in a meeting wali line saaf dikhti hai. Atko to Let me think, phir "I am in a meeting". Khamoshi mein am in a meeting kho jaayega.
 
 ## 2. Line kaise banti hai
 
@@ -41,23 +43,23 @@ Past: I was, they were. Future: I will be. Sawal: Are you free? Negative: I am n
 
 ### 2.2 Paanch roop
 
-Insaan badlo, fact mat badlo.
+Insaan badlo, am in a meeting mat badlo.
 
-Fact wahi rakho, insaan badlo. Khud ke liye: I am in a meeting. She ke liye: She is in a meeting. They ke liye: They are in a meeting. Sawal: Are you in a meeting? Negative: I am not in a meeting. Paanchon line zor se bolo. Agar she wali line ka ant gir jaye to us line ko do baar aur bolo. Nervous hone pe yahi hissa girta hai.
+Am in a meeting wahi rakho, insaan badlo. Khud ke liye: I am in a meeting. She ke liye: She is in a meeting. They ke liye: They are in a meeting. Sawal: Are you in a meeting? Negative: I am not in a meeting. Paanchon line zor se bolo. She wali line mein am/is/are ki jagah gire to do baar aur bolo. Nervous mein yahi girta hai.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Am in a meeting ki char boli line notes ke page se behtar.
 
 Main meeting mein hoon, order late hai, woh on-call hai, aur team war room mein hai. Char states. English mein wahi turn: I am in a meeting. The order is late. She is the on-call. They are in the war room. Phir sawal: Are you free after four? Are se sawal shuru karo.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Sunne wala am in a meeting ke shabd badalta hai, sach nahi.
 
-Office: "I am the on-call for payments today." — Aaj payments ki on-call meri hai. I am. Street: "The gate is on the left." — Gate left side pe hai. The gate is. Home: "I am home. Dinner is ready." — Main ghar pe hoon. Dinner ready hai. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I am the on-call for payments today." — Aaj payments ki on-call meri hai. I am. Street: "The gate is on the left." — Gate left side pe hai. The gate is. Home: "I am home. Dinner is ready." — Main ghar pe hoon. Dinner ready hai. Aaj ki asli jagah chuno; sirf wahi am in a meeting line bolo.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I am the on-call for payments today." — Aaj payments ki on-call meri 
 
 "He are on the call" mat bolo. "He is on the call" bolo.
 
-He, she, it ke saath is aata hai. Are you, we, they ke saath hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+He, she, it ke saath is aata hai. Are you, we, they ke saath hai.  Shabd-dar-shabd aadat, asli keemat: he are usi verb ko todta hai jis pe har status line tiki hai. "He is on the call" rakho.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Galat ek baar, suno ki he are usi verb ko todta hai jis pe har status line tiki hai; sahi do baar, am/is/are ki jagah tike.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I am in a meeting" bolo. Past mein was aur were alag hain. I was late. They were late. Past fact ke liye I was bolo, I were nahi. If I were you ek special fixed shape hai.
+Repair pe atko to Let me think, phir am/is/are ki jagah saaf karke poori karo. Phir "I am in a meeting" bolo. Past mein was aur were alag hain. I was late. They were late. Past fact ke liye I was bolo, I were nahi. If I were you ek special fixed shape hai.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Ek zor galat, do zor sahi. Kal ka guard: he are usi verb ko todta hai jis pe har status line tiki hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: He is on the call | He, she, it ke saath is aata hai. Are you, we, they ke saath hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Uske baad echo karo; aage padhna am/is/are ki jagah ki rep churata hai.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Aawaz ke just peeche am in a meeting chalo; freeze ho to pehle dheere.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: I am the on-call for payments today. | Aaj payments ki on-call meri hai. I
 line: The gate is on the left. | Gate left side pe hai. The gate is.
 line: I am home. Dinner is ready. | Main ghar pe hoon. Dinner ready hai.
 line: He is on the call. | He, she, it ke saath is aata hai. Are you, we, they ke saath hai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Am in a meeting se pehle ek saans; phir main line poori karo.
 line: Are you free after four? | Are se sawal shuru karo.
-line: The order is late. | Turn ki doosri line, detail ke liye.
+line: The order is late. | Turn detail; tabhi jodo jab woh am in a meeting pe saath hon.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Playback check: am/is/are ki jagah, comma pause, lamba umm nahi. Ek note, ruko.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "I am in a meeting". Main meeting mein hoon. Yahan am zaroori hai. I in a meeting adhuri line hai.
 - **2. Line kaise banti hai.** I am, you are, he is, she is, it is, we are, they are.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Am in a meeting ka char-line turn, yaad se.
 - **4. Galti aur repair.** "He are on the call" mat bolo. "He is on the call" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Is pass mein in a meeting rakho, status hi point hai.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Apni line — am in a meeting — khud ki tarah bolo.
 
 :::answer
-**Jawab:** Model: I am in a meeting. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I am in a meeting. Is pass mein in a meeting rakho, status hi point hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere, kaan am/is/are ki jagah pe.
+2. Normal raftaar, am in a meeting asli baat jaisa.
 3. Yeh shabd clear rakho: I am in a meeting
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, am/is/are ki jagah saaf khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Is pass mein in a meeting rakho, status hi point hai.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Wahi baat kisi aur par, am/is/are ki jagah saaf.
 
 :::answer
-**Jawab:** Model: She is in a meeting. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: She is in a meeting. Am/is/are ki jagah fisle to line do baar aur bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere pass, badlaav mein am/is/are ki jagah saaf.
+2. Normal pace am in a meeting par, badlaav se pehle pause nahi.
 3. Yeh shabd clear rakho: She is in a meeting
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, wahi am in a meeting line dubara.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Am/is/are ki jagah fisle to line do baar aur bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Negative bolo; naa shabdon mein, am/is/are ki jagah saaf.
 
 :::answer
-**Jawab:** Model: I am not in a meeting. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I am not in a meeting. Naa shabdon mein bolo; am in a meeting ko shabd chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere; am in a meeting miss na ho.
+2. Normal raftaar, am in a meeting jaise office mein bologe.
 3. Yeh shabd clear rakho: I am not in a meeting
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Shabd gayab? Let me think, am in a meeting plain khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa shabdon mein bolo; am in a meeting ko shabd chahiye.
 :::
 
-4. Sawal banao.
+4. Am in a meeting ka sawal banao.
 
 :::answer
-**Jawab:** Model: Are you in a meeting? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Are you in a meeting? Am in a meeting ka sawal poochh ke ruko; jawab unka.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere, wahi care.
+2. Am in a meeting ka sawal normal raftaar pe; sach mein ruko.
 3. Yeh shabd clear rakho: Are you in a meeting?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "Are you free after four?" poora poochho.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Am in a meeting ka sawal poochh ke ruko; jawab unka.
 :::
 
-5. Galat line ko repair karo.
+5. Galat am in a meeting line repair karo.
 
 :::answer
 **Jawab:** Model: He is on the call. He, she, it ke saath is aata hai. Are you, we, they ke saath hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Repair line dheere, am/is/are ki jagah saaf.
+2. Normal pace; suno am in a meeting theek hua.
 3. Yeh shabd clear rakho: He is on the call
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "He is on the call" dubara.
 
 **Edges:** He, she, it ke saath is aata hai. Are you, we, they ke saath hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Am in a meeting pe do line: fact, phir detail.
 
 :::answer
 **Jawab:** Model: I am in a meeting. The order is late. Past mein was aur were alag hain. I was late. They were late. Past fact ke liye I was bolo, I were nahi. If I were you ek special fixed shape hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dono line dheere, beech pause.
+2. Dono am in a meeting line normal raftaar, jaldi nahi.
 3. Yeh shabd clear rakho: I am in a meeting. The order is late.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Doosri line atke? Let me think, am in a meeting detail land karo.
 
 **Edges:** Past mein was aur were alag hain. I was late. They were late. Past fact ke liye I was bolo, I were nahi. If I were you ek special fixed shape hai.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I am in a meeting" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Past mein was aur were alag hain. I was late. They were late. Past fact ke liye I was bolo, I were nahi. If I were you ek special fixed shape hai.
+"I am in a meeting" wahi bolo jahan kaam ki hai — meeting ke beech ping, batana ki meeting mein ho — ek detail ke saath. Record; am/is/are ki jagah suno. Past mein was aur were alag hain. I was late. They were late. Past fact ke liye I was bolo, I were nahi. If I were you ek special fixed shape hai.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main am in a meeting pe freeze hota hoon. Kaun si line taiyaar rakhun?
 ---
 Pehli line yeh rakho: "I am in a meeting". Main meeting mein hoon. Yahan am zaroori hai. I in a meeting adhuri line hai. Be identity, place, aur state ke liye hai. I am a tester. The order is out for delivery. I am not free. He are mat bolo. He is bolo.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Line beech atko to "Let me think." Wapas "I am in a meeting"; am in a meeting ki nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Am in a meeting ke hisse kis order mein aate hain?
 ---
 I am, you are, he is, she is, it is, we are, they are. Past: I was, they were. Future: I will be. Sawal: Are you free? Negative: I am not free. Am, is, are ko chhodna sabse common freeze hai.
 
@@ -219,23 +221,23 @@ Meeting ke liye I am in a meeting bolo. I am having a meeting bhi sunai deta hai
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log meri galat am in a meeting line samajh jaate hain. Kyun badlun?
 ---
 He, she, it ke saath is aata hai. Are you, we, they ke saath hai. Sahi line: "He is on the call".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess mein sunne wale ki mehnat lagti hai: he are usi verb ko todta hai jis pe har status line tiki hai. Sahi line woh bachati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Am in a meeting office mein kaisa sunta hai?
 ---
 Aaj payments ki on-call meri hai. I am. Line: "I am the on-call for payments today".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Standup ya message: ek line — meeting ke beech ping, batana ki meeting mein ho. Blocker sirf asli ho to.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Am in a meeting ghar-bahar kaise bolun, office shabd bina?
 ---
 Gate left side pe hai. The gate is. Main ghar pe hoon. Dinner ready hai.
 
@@ -243,10 +245,10 @@ Main meeting mein hoon, order late hai, woh on-call hai, aur team war room mein 
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Am in a meeting ka shabd gayab ho to kya bolun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Shabd bhoolo to Let me think, phir am in a meeting ka plain shabd. Khamoshi nahi. Phir am in a meeting ka plain shabd; perfect noun baad mein.
 
-Are se sawal shuru karo. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Are se sawal shuru karo. "Are you free after four?" poochhna aapko woh second deta hai.
 :::
 

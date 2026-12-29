@@ -18,6 +18,8 @@ If you bake log levels and API tokens directly into a container image, every sma
 
 ## Definition
 
+Start with an analogy: a ConfigMap is a notice board, where ordinary things like timings can be read by everyone. A Secret is a sealed envelope — but an envelope has no lock, so whoever opens it can read it. Base64 is exactly that: sealed, not hidden.
+
 A **ConfigMap** holds plain configuration keys outside the container image, and a **Secret** holds sensitive bytes such as tokens or passwords. Pods read both as environment variables or as mounted files so you never hardcode values into the image itself. Remember that a Secret stores its `data` in base64—which is encoding, not encryption—so anyone with permission to `get` the Secret can easily decode it.
 
 As a small example, a ConfigMap can hold key `LOG_LEVEL` with value `info`, and a Secret can hold key `TOKEN` with value `demo` (whose base64 representation is `ZGVtbw==`).

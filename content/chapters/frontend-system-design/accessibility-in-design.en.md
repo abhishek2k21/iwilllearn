@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The accessibility tree is the idea to name first. The accessibility tree is a simplified tree the browser builds from the DOM for assistive technology. Control nodes expose a role, a name, and state where they apply. An IRCTC search prints button:Search, nameless for an empty label, and rejected for a div. Tab order visits visible controls only. from, hidden, search becomes from,search. An error needs text, not only a red border. The focus ring stays so a keyboard user can see the position. When you speak, keep the role separate from the name.
+Stairs-only entry and unlabelled doors shut some visitors out of a building. Ramps and signs fix that; role, name, and state give assistive technology the same guidance on a page.
 
-Retire this slip before it becomes a habit. Search is a div with a click handler and no name. The accessibility tree does not get a button role or a name, and the keyboard may never reach it. Use a button named Search, in tab order after the fields. IRCTC should reject a div that pretends to be Search. A control has a role and a name. A div with a click is not a button.
+The accessibility tree is a simplified tree the browser builds from the DOM for assistive technology. Control nodes expose a role, a name, and state where they apply. An IRCTC search prints button:Search, nameless for an empty label, and rejected for a div. Tab order visits visible controls only. from, hidden, search becomes from,search. An error needs text, not only a red border. The focus ring stays so a keyboard user can see the position.
+
+Search is a div with a click handler and no name. The accessibility tree does not get a button role or a name, and the keyboard may never reach it. Use a button named Search, in tab order after the fields. IRCTC should reject a div that pretends to be Search. A control has a role and a name. A div with a click is not a button.
 
 ## 1. Role and name
 

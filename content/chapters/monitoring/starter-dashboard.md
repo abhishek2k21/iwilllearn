@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Starter dashboard poora panel banane se pehle lagaya gaya pehla ek dial jaisa hota hai: ek imaandaar reading jise aap ek nazar mein padh sakte ho. Baaki dials apni jagah tabhi kamaate hain jab pehla kaam ka saabit ho.
+
 Is starter dashboard mein ek single panel hai jismein sirf ek PromQL query rakhi gayi hai: `sum(rate(http_requests_total[5m]))`, jo request rate dikhati hai. Is file mein koi datapoint ya `12.4` jaisi live value nahi hai, aur `5m` window sirf seekhne ke liye ek choice hai, Amazon ka traffic nahi. Hamesha yaad rakho ki SLI ek measurement hai aur SLO ek target.
 
 Pehle humne ek khali dashboard structure dekha tha; ab usmein ek query jodi gayi hai, phir bhi bina kisi fake output ke. Yahan koi Grafana process start nahi hua hai, aur jab aap apna Prometheus connect karoge tab live numbers aayenge—unhe is static page par wapas mat likhna.

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Form woh jagah hai jahan visitor text aur choices bhejta hai. Ek bill pay karte waqt aap UPI id likhte ho aur amount chunte ho. Yeh words page pe sirf dikhte nahi, woh server tak jaate hain. Isliye har control ka naam hota hai. Bina naam ke browser ko pata nahi hota ki value kis key ke saath bhejni hai. Is chapter mein aap label, input, radio, aur submit button ko zero se jodoge.
+Kagaz ke form mein naam wale khaane hote hain; bhara form daftar jaata hai, har khaana naam se padha jata hai. HTML form bhi aisa hi hai, naam wali values server ko bhejkar.
 
-Browser kuch checks khud kar sakta hai, jaise khali required field. Yeh checks helpful hain, lekin yeh security nahi hain. Koi bhi request ko browser ke bahar se bhej sakta hai. Asli check server pe hota hai. Yahan aap HTML ke controls seekh rahe ho, taaki sahi cheez submit ho aur galat cheez jaldi dikhe. CSS sirf un controls ko padhne layak banati hai.
+Form woh jagah hai jahan visitor text aur choices bhejta hai. Ek bill pay karte waqt aap UPI id likhte ho aur amount chunte ho. Yeh words page pe sirf dikhte nahi, woh server tak jaate hain. Isliye har control ka naam hota hai. Bina naam ke browser ko pata nahi hota ki value kis key ke saath bhejni hai.
+
+Browser kuch checks khud kar sakta hai, jaise khali required field. Yeh checks helpful hain, lekin yeh security nahi hain. Koi bhi request ko browser ke bahar se bhej sakta hai. Asli check server pe hota hai. CSS sirf un controls ko padhne layak banati hai.
 
 ## 1. Form element
 

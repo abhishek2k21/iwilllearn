@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-First paint is the idea to name first. First paint is the first text or image; LCP is when the main content paints. A late hero delays LCP, and a blocking script can delay both. A Myntra product page prints hero:late, script:blocking, and ready. A byte budget is a lesson limit, not a published company size. 400000 bytes of image is large:image in this sample. Split a route so home does not download checkout. Defer a chat widget until the product is visible. When you speak, keep the hero separate from a widget.
+A closed shutter earns a shop nothing, however good the stock inside. A page is similar: first paint and main content must appear before extra widgets load.
 
-Retire this slip before it becomes a habit. A chat widget is loaded in the head, so the product image waits on a script the shop does not own. The first paint was blocked by work that is not the product. Send the hero early. Load the widget after the product is visible. Myntra should show the product before a chat box. I protect the first paint. Third-party work comes later.
+First paint is the first text or image; LCP is when the main content paints. A late hero delays LCP, and a blocking script can delay both. A Myntra product page prints hero:late, script:blocking, and ready. A byte budget is a lesson limit, not a published company size. 400000 bytes of image is large:image in this sample. Split a route so home does not download checkout. Defer a chat widget until the product is visible.
+
+A chat widget is loaded in the head, so the product image waits on a script the shop does not own. The first paint was blocked by work that is not the product. Send the hero early. Load the widget after the product is visible. Myntra should show the product before a chat box. I protect the first paint. Third-party work comes later.
 
 ## 1. The first thing
 

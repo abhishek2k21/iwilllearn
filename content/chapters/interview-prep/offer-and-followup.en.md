@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+The offer letter has arrived and HR wants to hear yes on the phone right now. Do not say yes in the first minute; take time: "Thank you for the conversation. I am interested. I will read the offer and reply by tomorrow evening."
+
 The first line in this chapter is: "Thank you for the conversation. I am interested. I will read the offer and reply by tomorrow evening". Thanks for the conversation. You are interested. You will read the offer and reply by tomorrow evening. A short note after the interview. When the offer comes, read it fully, ask for the deadline in writing if none is given, and answer in writing. Check conditions (background check, joining date, bond) before resigning. Do not say yes on the phone. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I accept, send the letter whenever" into "Thank you. I will read the offer and reply by tomorrow evening". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "The word I want is the paper that proves I paid". Jo shabd nahi aa raha, use describe karo. Receipt bhool jao to paper that proves I paid. Yeh emergency hai, level 4 wali das minute ki aadat nahi. Freeze ke second mein chhoti English line banao, Hindi paragraph translate mat karo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Dukaan par receipt wala shabd yaad nahi aa raha aur aap Hindi mein soch kar atak gaye. Cheez ko ghuma kar bolo: "The word I want is the paper that proves I paid." Matlab English mein socho, shabd peeche aayega.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I will translate the whole thought and then speak" ki jagah "The word I want is the paper that proves I paid". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Receipt ka naam kaam se ki pehli line yeh hai: "The word I want is the paper that proves I paid". Jo shabd nahi aa raha, use describe karo. Receipt bhool jao to paper that proves I paid. Yeh emergency hai, level 4 wali das minute ki aadat nahi. Freeze ke second mein chhoti English line banao, Hindi paragraph translate mat karo. Explanation ek saans ruk sakti hai. Yeh chapter is pal ke liye hai: counter pe woh kagaz chahiye jo payment prove kare.
+
+Teen pass: receipt ka naam kaam se, uske hisse, teen jagah jahan tikna hai. Phir galat line ko sahi line mein badlo: "I will translate the whole thought and then speak" ki jagah "The word I want is the paper that proves I paid". Ek take. The word-I-want opening suno, woh dubara bolo, ruko.
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "The word I want is the paper that proves I paid". Jo shabd nahi aa raha, use describe karo. Receipt bhool jao to paper that proves I paid.
 
-Yeh emergency hai, level 4 wali das minute ki aadat nahi. Freeze ke second mein chhoti English line banao, Hindi paragraph translate mat karo. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Yeh emergency hai, level 4 wali das minute ki aadat nahi. Freeze ke second mein chhoti English line banao, Hindi paragraph translate mat karo. Aaj ka test: counter pe woh kagaz chahiye jo payment prove kare. Ek baar bolo, the word-I-want opening land karo, ruko.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Shabdon se pehle point chuno. Receipt ka naam kaam se sirf apne point se chalta hai.
 
-See: Jo dikhe uska English naam. Need: I need the logs. Describe: Paper that proves I paid. Stop: Ek line, phir ruko. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+See: Jo dikhe uska English naam. Need: I need the logs. Describe: Paper that proves I paid. Stop: Ek line, phir ruko. Woh line chuno jidhar point ishara kare. Atko to Let me think, phir "The word I want is the paper that proves I paid". Khamoshi mein receipt ka naam kaam se kho jaayega.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ Phir need: I need the badge. Phir kaam: The build is red. Galat article chalega.
 
 Galat article chalega.
 
-Galat article chalega. I need badge bhi sunai dega. Ruk ke the dhundhna freeze hai. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "The word I want is the paper that proves I paid" pe wapas aao.
+Galat article chalega. I need badge bhi sunai dega. Ruk ke the dhundhna freeze hai. Dheere, phir normal raftaar, the word-I-want opening saaf. Atko to "Let me think." Wapas "The word I want is the paper that proves I paid".
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line receipt ka naam kaam se sambhalti hain. Notes band, muh yaad rakhe.
 
 Build red, logs chahiye, shabd receipt hai, maine pay kiya, paper chahiye. English mein wahi turn: The build is red. I need the logs. The word I want is receipt. I paid. I need the paper. Phir sawal: What is the next small action? Agla chhota kaam kya hai?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Office, street, ghar: receipt ka naam kaam se teen line pehenta hai.
 
-Office: "I am looking at the ticket. The ask is a refund." — Ticket dekh raha hoon. Ask refund hai. Street: "I am at the gate. I need a cab." — Gate pe hoon. Cab chahiye. Home: "I am heating water. Tea in five minutes." — Paani garam. Paanch minute mein chai. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I am looking at the ticket. The ask is a refund." — Ticket dekh raha hoon. Ask refund hai. Street: "I am at the gate. I need a cab." — Gate pe hoon. Cab chahiye. Home: "I am heating water. Tea in five minutes." — Paani garam. Paanch minute mein chai. Aaj ek sunne wala. Baaki receipt ka naam kaam se version kal.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I am looking at the ticket. The ask is a refund." — Ticket dekh raha 
 
 "I will translate the whole thought and then speak" mat bolo. "The word I want is the paper that proves I paid" bolo.
 
-Poora thought translate hote hote turn chala jaata hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Poora thought translate hote hote turn chala jaata hai.  Translate ne line banayi, aur poori soch pehle translate karne se counter khamoshi mein ruk jaata hai. "The word I want is the paper that proves I paid" loaded rakho.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Ek galat, do sahi; doosra pass the word-I-want opening baithata hai.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "The word I want is the paper that proves I paid" bolo. Badi speech ka anuvad mat karo. Ek cheez, ek line.
+Repair pe atko to Let me think, phir the word-I-want opening saaf karke poori karo. Phir "The word I want is the paper that proves I paid" bolo. Badi speech ka anuvad mat karo. Ek cheez, ek line.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Jaan bujh ke galat ek baar, sahi do baar; contrast the word-I-want opening bachata hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: The word I want is the paper that proves I paid | Poora thought translate hote hote turn chala jaata hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Play, pause, repeat. The word-I-want opening rakho, agli line bina padhe.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Receipt ka naam kaam se shadow karo: aawaz se ek saans peeche. Paanch-dus line; the word-I-want opening toote to 0.75×, phir 1×.
 
 :::speak
 voice: en-US
@@ -100,117 +102,117 @@ line: The word I want is the paper that proves I paid. | Jo shabd nahi aa raha, 
 line: I am looking at the ticket. The ask is a refund. | Ticket dekh raha hoon. Ask refund hai.
 line: I am at the gate. I need a cab. | Gate pe hoon. Cab chahiye.
 line: I am heating water. Tea in five minutes. | Paani garam. Paanch minute mein chai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Receipt ka naam kaam se se pehle ek saans; phir main line poori karo.
 line: What is the next small action? | Agla chhota kaam kya hai?
-line: I need the logs. | Turn ki doosri line, detail ke liye.
+line: I need the logs. | Turn detail; tabhi jodo jab woh receipt ka naam kaam se pe saath hon.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Receipt ka naam kaam se playback: the word-I-want opening saaf, pace steady, key shabd pe stress. Ek fix note karo.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "The word I want is the paper that proves I paid". Jo shabd nahi aa raha, use describe karo. Receipt bhool jao to paper that proves I paid.
 - **2. Line kaise banti hai.** Jo saamne hai uska naam English mein: door, badge, red build.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Receipt ka naam kaam se ka char-line turn, yaad se.
 - **4. Galti aur repair.** "I will translate the whole thought and then speak" mat bolo. "The word I want is the paper that proves I paid" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Is pass mein receipt aur paid rakho, description hi bridge hai.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Apni line — receipt ka naam kaam se — khud ki tarah bolo.
 
 :::answer
-**Jawab:** Model: The word I want is the paper that proves I paid. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: The word I want is the paper that proves I paid. Is pass mein receipt aur paid rakho, description hi bridge hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere, kaan the word-I-want opening pe.
+2. Normal raftaar, receipt ka naam kaam se asli baat jaisa.
 3. Yeh shabd clear rakho: The word I want is the paper that proves I paid
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, the word-I-want opening saaf khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Is pass mein receipt aur paid rakho, description hi bridge hai.
 :::
 
-2. Office wali line bolo.
+2. Office wali line, the word-I-want opening saaf, zor se.
 
 :::answer
-**Jawab:** Model: I am looking at the ticket. The ask is a refund. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: I am looking at the ticket. The ask is a refund. The word-I-want opening fisle to line do baar aur bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere pass, badlaav mein the word-I-want opening saaf.
+2. Normal pace receipt ka naam kaam se par, badlaav se pehle pause nahi.
 3. Yeh shabd clear rakho: I am looking at the ticket. The ask is a refund
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, wahi receipt ka naam kaam se line dubara.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** The word-I-want opening fisle to line do baar aur bolo.
 :::
 
-3. Sahi line saaf bolo.
+3. Sahi line saaf, the word-I-want opening ke saath.
 
 :::answer
-**Jawab:** Model: The word I want is the paper that proves I paid. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: The word I want is the paper that proves I paid. Ek baar saaf, phir ruko; receipt ka naam kaam se ko detail nahi chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere; receipt ka naam kaam se miss na ho.
+2. Normal raftaar, receipt ka naam kaam se jaise office mein bologe.
 3. Yeh shabd clear rakho: The word I want is the paper that proves I paid
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Shabd gayab? Let me think, receipt ka naam kaam se plain khatam karo.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Ek baar saaf, phir ruko; receipt ka naam kaam se ko detail nahi chahiye.
 :::
 
-4. Sawal banao.
+4. Receipt ka naam kaam se ka sawal banao.
 
 :::answer
-**Jawab:** Model: What is the next small action? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: What is the next small action? Receipt ka naam kaam se ka sawal poochh ke ruko; jawab unka.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere, wahi care.
+2. Receipt ka naam kaam se ka sawal normal raftaar pe; sach mein ruko.
 3. Yeh shabd clear rakho: What is the next small action?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "What is the next small action?" poora poochho.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Receipt ka naam kaam se ka sawal poochh ke ruko; jawab unka.
 :::
 
-5. Galat line ko repair karo.
+5. Galat receipt ka naam kaam se line repair karo.
 
 :::answer
 **Jawab:** Model: The word I want is the paper that proves I paid. Poora thought translate hote hote turn chala jaata hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Repair line dheere, the word-I-want opening saaf.
+2. Normal pace; suno receipt ka naam kaam se theek hua.
 3. Yeh shabd clear rakho: The word I want is the paper that proves I paid
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "The word I want is the paper that proves I paid" dubara.
 
 **Edges:** Poora thought translate hote hote turn chala jaata hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Receipt ka naam kaam se pe do line: fact, phir detail.
 
 :::answer
 **Jawab:** Model: The word I want is the paper that proves I paid. I need the logs. Badi speech ka anuvad mat karo. Ek cheez, ek line.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dono line dheere, beech pause.
+2. Dono receipt ka naam kaam se line normal raftaar, jaldi nahi.
 3. Yeh shabd clear rakho: The word I want is the paper that proves I paid. I need the logs.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Doosri line atke? Let me think, receipt ka naam kaam se detail land karo.
 
 **Edges:** Badi speech ka anuvad mat karo. Ek cheez, ek line.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "The word I want is the paper that proves I paid" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Badi speech ka anuvad mat karo. Ek cheez, ek line.
+Assignment: "The word I want is the paper that proves I paid" asli zindagi mein, counter pe woh kagaz chahiye jo payment prove kare, ek detail. Ek take, the word-I-want opening check. Badi speech ka anuvad mat karo. Ek cheez, ek line.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main receipt ka naam kaam se pe freeze hota hoon. Kaun si line taiyaar rakhun?
 ---
 Pehli line yeh rakho: "The word I want is the paper that proves I paid". Jo shabd nahi aa raha, use describe karo. Receipt bhool jao to paper that proves I paid. Yeh emergency hai, level 4 wali das minute ki aadat nahi. Freeze ke second mein chhoti English line banao, Hindi paragraph translate mat karo.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Line beech atko to "Let me think." Wapas "The word I want is the paper that proves I paid"; receipt ka naam kaam se ki nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Receipt ka naam kaam se ke hisse kis order mein aate hain?
 ---
 Jo saamne hai uska naam English mein: door, badge, red build. Phir need: I need the badge. Phir kaam: The build is red.
 
@@ -218,23 +220,23 @@ Galat article chalega. I need badge bhi sunai dega. Ruk ke the dhundhna freeze h
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log meri galat receipt ka naam kaam se line samajh jaate hain. Kyun badlun?
 ---
 Poora thought translate hote hote turn chala jaata hai. Sahi line: "The word I want is the paper that proves I paid".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess mein sunne wale ki mehnat lagti hai: poori soch pehle translate karne se counter khamoshi mein ruk jaata hai. Sahi line woh bachati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Receipt ka naam kaam se office mein kaisa sunta hai?
 ---
 Ticket dekh raha hoon. Ask refund hai. Line: "I am looking at the ticket. The ask is a refund".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Standup ya message: ek line — counter pe woh kagaz chahiye jo payment prove kare. Blocker sirf asli ho to.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Receipt ka naam kaam se ghar-bahar kaise bolun, office shabd bina?
 ---
 Gate pe hoon. Cab chahiye. Paani garam. Paanch minute mein chai.
 
@@ -242,10 +244,10 @@ Build red, logs chahiye, shabd receipt hai, maine pay kiya, paper chahiye.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Receipt ka naam kaam se ka shabd gayab ho to kya bolun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Shabd bhoolo to Let me think, phir receipt ka naam kaam se ka plain shabd. Khamoshi nahi. Phir receipt ka naam kaam se ka plain shabd; perfect noun baad mein.
 
-Agla chhota kaam kya hai? Doosre insaan ko turn dene se aap ko ek second milta hai.
+Agla chhota kaam kya hai? "What is the next small action?" poochhna aapko woh second deta hai.
 :::
 

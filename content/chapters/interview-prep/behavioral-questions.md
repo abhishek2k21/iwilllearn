@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Interviewer poochta hai, kabhi team se asahmati hui hai, aur aap sirf "haan, ho jaati hai" bol kar ruk gaye. Ek asli ghatna sunao: ship date par asahmati hui, red refund test dikhaya, Monday ko ship hua.
+
 Is chapter ki pehli line yeh hai: "We disagreed on the ship date. I showed the red refund test. We shipped on Monday". Ship date pe asahmati. Red test dikhaya. Monday ko ship hua. Conflict, failure, deadline, manager se asahmati. Har jawab mein aapne kya kiya, team ko zero mat karo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I have never failed and I always give 110 percent" ki jagah "I missed a tax case. I added it the next day and wrote the note". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

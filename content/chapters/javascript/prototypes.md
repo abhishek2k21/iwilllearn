@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Har object ke paas ek andar ka link hota hai, prototype. Jab aap koi key padhte ho aur woh object pe nahi hoti, JavaScript us link pe ja kar dhoondhti hai. Object.create(parent) naya object banata hai jiska prototype parent hai. child.name apni key hai. child.city parent se aati hai. Object.hasOwn batata hai ki key isi object pe hai ya nahi. Sample false aur true print karti hai.
+Notebook mein recipe na mile to baccha parent se poochhta hai, parent aage poochh sakta hai. JavaScript missing key ko isi tarah dhoondhti hai, prototype link par chalte hue.
 
-Apni property usi naam ko prototype pe chhupa deti hai. child.plan = "pro" ke baad read pro deta hai, parent.plan free rehta hai. Assignment se parent nahi badalta. Yeh class se pehle ka mechanism hai. class baad mein methods ko prototype pe rakhegi. Abhi Object.create aur hasOwn kaafi hain. Files Node mein chalti hain aur output fixed hai.
+Har object ke paas ek andar ka link hota hai, prototype. Jab aap koi key padhte ho aur woh object pe nahi hoti, JavaScript us link pe ja kar dhoondhti hai. Object.create(parent) naya object banata hai jiska prototype parent hai. child.name apni key hai. child.city parent se aati hai. Object.hasOwn batata hai ki key isi object pe hai ya nahi.
+
+Apni property usi naam ko prototype pe chhupa deti hai. child.plan = "pro" ke baad read pro deta hai, parent.plan free rehta hai. Assignment se parent nahi badalta.
 
 ## 1. Link
 

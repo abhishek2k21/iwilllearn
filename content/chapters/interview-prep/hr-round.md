@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+HR call shuru hua hai aur pehla sawal hai, apne baare mein batao. Naam, sheher, kaam, notice, chaar baatein seedhi rakho: "I am Kabir, a tester in Pune. My notice period is thirty days."
+
 Is chapter ki pehli line yeh hai: "I am Kabir, a tester in Pune. My notice period is thirty days". Kabir, Pune, tester. Notice thirty days. Seedha, lambi apology nahi. HR naam, city, role, notice, location, aur reason of change poochta hai. Salary tab jab woh poochhe. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "My manager is toxic so I want out" ki jagah "I want a role with more automation. The current work is mostly manual". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

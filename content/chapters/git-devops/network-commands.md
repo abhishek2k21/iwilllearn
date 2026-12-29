@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Address aur port building aur uske andar ke flat number jaise hain: building tak pahunchna yeh saabit nahi karta ki us flat mein koi ghar pe hai. Har check ek alag darwaaze ka jawab deta hai.
+
 Kabhi-kabhi sirf port ya listen address galat hone par app band lagti hai, aur log bina soche chalte hue process ko kill kar dete hain. Isi tarah `ping` pass hone se yeh sabit nahi hota ki HTTP port khula hai. Interviews mein connection refused aur timeout ka farq, aur `curl` ke exit code aur HTTP status ka farq poocha jaata hai. Asli kaam mein aksar health endpoint `127.0.0.1` par chalta hai isliye local machine par khulta hai par doosri machine se nahi—yeh chapter unhi do numbers aur teen tools ko samjhata hai.
 
 ## Definition

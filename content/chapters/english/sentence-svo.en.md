@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I sent the build". Who, then what they did, then the thing. That is the usual order of an English statement. Hindi can move pieces around. An English statement puts the doer first. I the build sent is a translation, and the listener is left waiting for the verb. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+On chat you wrote, "Build I sent," and the reader paused for a moment. In English the doer comes first: "I sent the build." Who, did what, to what; that order keeps every line straight.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I the build sent yesterday" into "I sent the build yesterday". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Begin with subject-verb-object order, in one line: "I sent the build". Who, then what they did, then the thing. That is the usual order of an English statement. Hindi can move pieces around. An English statement puts the doer first. I the build sent is a translation, and the listener is left waiting for the verb. Do not study subject-verb-object order first. Say 'sent the build', hear the verb after 'I', then read the rule.
+
+Sequence: 'sent the build', subject-verb-object order, three listeners, "I the build sent yesterday" into "I sent the build yesterday". One phone take, ears on the verb after 'I'.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "I sent the build". Who, then what they did, then the thing. That is the usual order of an English statement.
+Open with subject-verb-object order: "I sent the build". Who, then what they did, then the thing. That is the usual order of an English statement.
 
-Hindi can move pieces around. An English statement puts the doer first. I the build sent is a translation, and the listener is left waiting for the verb. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Hindi can move pieces around. An English statement puts the doer first. I the build sent is a translation, and the listener is left waiting for the verb. Use the line once today, with the bug-tracker reader. Leave them who did what and nothing extra. If the sentence bends toward Hindi, return to 'sent the build'.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Do not start at the top of the flow. Start where subject-verb-object order sits; that is what keeps 'sent the build' clean.
 
-Subject: Who: I, Priya, the driver. Verb: What they did: sent, reviewed, took. Object: The thing: the build, the bug, the turn. Question: A question: Did you send the build? Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I sent the build" again.
+Subject: Who: I, Priya, the driver. Verb: What they did: sent, reviewed, took. Object: The thing: the build, the bug, the turn. Question: A question: Did you send the build? Let the point choose the line. Lost? "Let me think." first, "I sent the build" second.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ The verb is what happened. The object is the thing. I sent the build. If the obj
 
 A time word can open the line.
 
-A time word can open the line. Yesterday usually opens or closes the line, not the middle. Yesterday I sent the build. Do not say I yesterday sent the build. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I sent the build".
+A time word can open the line. Yesterday usually opens or closes the line, not the middle. Yesterday I sent the build. Do not say I yesterday sent the build. First pass for accuracy on the verb after 'I', second for pace. Lost midway: "Let me think.", then "I sent the build".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four spoken lines, from memory, holding who did what.
 
-Here is the turn: I sent the build. Priya reviewed it. The tests failed. We held the release. Then ask: Did you send the build? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Out loud, to the bug-tracker reader: I sent the build. Priya reviewed it. The tests failed. We held the release. Then ask: Did you send the build? End on the question. The bug-tracker reader can pull the next detail out of you.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Three rooms, one load of who did what — the bug-tracker reader first, then the left-turn passenger, then family told the door is locked.
 
-Office: "I raised the bug in the tracker." Street: "The driver took the left turn." Home: "I locked the front door." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I raised the bug in the tracker." Street: "The driver took the left turn." Home: "I locked the front door." That version is for the bug-tracker reader. Outside work, that one fits the left-turn passenger. At home, save that one for family told the door is locked. One room today. The other two versions of subject-verb-object order wait their turn.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I raised the bug in the tracker." Street: "The driver took the left tur
 
 Do not keep "I the build sent yesterday". Keep "I sent the build yesterday".
 
-The verb usually comes soon after the subject. A short adverb can sit between them: I usually send it. When the object jumps in front of the verb, the line still sounds like the other language.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+The verb usually comes soon after the subject. A short adverb can sit between them: I usually send it. When the object jumps in front of the verb, the line still sounds like the other language.  Habit, not carelessness. Answer with 'sent the build' until subject-verb-object order is automatic.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong once, right twice; last sound in your ear: the verb after 'I'.
 
-If you stall on the repair, say "Let me think." and then "I sent the build". Even with a long object, keep the verb near the subject.
+Lost the repair? "Let me think.", breathe, and land "I sent the build". Even with a long object, keep the verb near the subject.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Name the slip once, replace it with 'sent the build' twice. Tomorrow, the bug-tracker reader gets that version.
 
 ### 5.1 The slip and the fix
 
@@ -88,130 +90,130 @@ voice: en-US
 line: I sent the build yesterday | The verb usually comes soon after the subject. A short adverb can sit between them: I usually send it. When the object jumps in front of the verb, the line still sounds like the other language.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+One play, one repeat of 'sent the build', watching the verb after 'I'.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Ride half a second behind the voice for subject-verb-object order. If a line trips you, drop to 0.75×, recover the verb after 'I', and climb back to 1×.
 
 :::speak
 voice: en-US
 line: I sent the build. | Who, then what they did, then the thing. That is the usual order of an English statement.
-line: I raised the bug in the tracker. | Use this with a teammate or a manager.
-line: The driver took the left turn. | Use this outside, with a driver, a shop, or a stranger.
-line: I locked the front door. | Use this at home, with family or the people you live with.
+line: I raised the bug in the tracker. | For the bug-tracker reader.
+line: The driver took the left turn. | For the left-turn passenger.
+line: I locked the front door. | For family told the door is locked.
 line: I sent the build yesterday. | The verb usually comes soon after the subject. A short adverb can sit between them: I usually send it. When the object jumps in front of the verb, the line still sounds like the other language.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Did you send the build? | Ask this back so the other person has a turn.
-line: Priya reviewed it. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | A pause before 'sent the build', then finish it.
+line: Did you send the build? | Hand the turn to the left-turn passenger.
+line: Priya reviewed it. | Extra detail on who did what; add it if asked.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Listen back for the verb after 'I', one rushed word, and one missing pause around 'sent the build'. Write that down and end the drill.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "I sent the build". Who, then what they did, then the thing. That is the usual order of an English statement.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **1. Say the line first.** 'sent the build', like this: "I sent the build". Who, then what they did, then the thing. That is the usual order of an English statement.
+- **3. Three situations, one fact.** Four spoken lines, from memory, holding who did what.
 - **4. The mistake and the repair.** Do not keep "I the build sent yesterday". Keep "I sent the build yesterday".
-- **4. Edge.** Do not change your city or your job in this first pass.
-- **5. Edge.** If an ending drops, say the line twice.
+- **4. Edge.** Keep 'sent the build' unchanged this pass.
+- **5. Edge.** Blurred the verb after 'I'? Repeat once, slower.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'sent the build' to the bug-tracker reader.
 
 :::answer
-**Answer:** Model: I sent the build. Do not change your city or your job in this first pass.
+**Answer:** Model: I sent the build. Keep 'sent the build' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'sent the build', slowly; watch the verb after 'I'.
+2. Talking pace, for the bug-tracker reader.
 3. Keep this wording: I sent the build
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'sent the build'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'sent the build' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the bug-tracker reader.
 
 :::answer
-**Answer:** Model: I raised the bug in the tracker. If an ending drops, say the line twice.
+**Answer:** Model: I raised the bug in the tracker. Blurred the verb after 'I'? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the bug-tracker reader.
+2. Normal pace; subject-verb-object order unchanged.
 3. Keep this wording: I raised the bug in the tracker
-4. If you stall, say Let me think, then finish the line.
+4. Stall on subject-verb-object order? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred the verb after 'I'? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean subject-verb-object order line, once.
 
 :::answer
-**Answer:** Model: I sent the build yesterday. Say it once, clearly, and stop.
+**Answer:** Model: I sent the build yesterday. One clean pass at subject-verb-object order, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land the verb after 'I'.
+2. Normal pace; do not rush the verb after 'I'.
 3. Keep this wording: I sent the build yesterday
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the verb after 'I'? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at subject-verb-object order, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the left-turn passenger; hand over the turn.
 
 :::answer
-**Answer:** Model: Did you send the build? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Did you send the build? After the question, let the left-turn passenger answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the left-turn passenger again at normal pace; leave the gap empty.
 3. Keep this wording: Did you send the build?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on subject-verb-object order? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the left-turn passenger answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "I the build sent yesterday" out loud.
 
 :::answer
 **Answer:** Model: I sent the build yesterday. The verb usually comes soon after the subject. A short adverb can sit between them: I usually send it. When the object jumps in front of the verb, the line still sounds like the other language.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: I sent the build yesterday
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair the verb after 'I'.
 
 **Edges:** The verb usually comes soon after the subject. A short adverb can sit between them: I usually send it. When the object jumps in front of the verb, the line still sounds like the other language.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Who did what, plus one detail.
 
 :::answer
 **Answer:** Model: I sent the build. Priya reviewed it. Even with a long object, keep the verb near the subject.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Who did what, slowly, two lines.
+2. Both lines at talking pace: who did what.
 3. Keep this wording: I sent the build. Priya reviewed it.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land the verb after 'I'.
 
 **Edges:** Even with a long object, keep the verb near the subject.
 :::
 
 ## Assignment
 
-Today, say "I sent the build" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Even with a long object, keep the verb near the subject.
+One assignment: "I sent the build" plus one detail, recorded once. Your only homework in the playback is the verb after 'I'. Even with a long object, keep the verb near the subject.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'sent the build'. First line?
 ---
 Keep this line ready: "I sent the build". Who, then what they did, then the thing. That is the usual order of an English statement. Hindi can move pieces around. An English statement puts the doer first. I the build sent is a translation, and the listener is left waiting for the verb.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Say "Let me think.", find the verb after 'I' in your head, and finish the same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does subject-verb-object order sit?
 ---
 The subject is who. The verb is what happened. The object is the thing. I sent the build. If the object is long, keep the verb next to the subject: I sent the build that failed last night. In a question, the helping verb moves forward: Did you send the build?
 
@@ -219,34 +221,34 @@ A time word can open the line. Yesterday usually opens or closes the line, not t
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"I the build sent yesterday" feels close enough. Why change it?
 ---
 The verb usually comes soon after the subject. A short adverb can sit between them: I usually send it. When the object jumps in front of the verb, the line still sounds like the other language. The line to keep is: "I sent the build yesterday".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+A guessable line is a tax on family told the door is locked. 'sent the build' removes the tax and keeps who did what intact.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use subject-verb-object order with the bug-tracker reader?
 ---
-Use this with a teammate or a manager. The line is: "I raised the bug in the tracker".
+That version is for the bug-tracker reader. The line is: "I raised the bug in the tracker".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+One line to the bug-tracker reader is a complete update here. Padding it buries subject-verb-object order.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the left-turn passenger or family told the door is locked, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "The driver took the left turn". Use this at home, with family or the people you live with. Say: "I locked the front door".
+Outside work, that one fits the left-turn passenger. Say: "The driver took the left turn". At home, save that one for family told the door is locked. Say: "I locked the front door".
 
 You can also use the short turn: I sent the build Priya reviewed it The tests failed We held the release
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'sent the build'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Pause on "Let me think.", pick the everyday word, and finish. Chasing the perfect noun loses the left-turn passenger.
 
-You can also ask: "Did you send the build?" Giving the other person a turn buys you a second.
+You can also ask: "Did you send the build?" Handing the left-turn passenger that turn also buys you a second to find the verb after 'I'.
 :::
 

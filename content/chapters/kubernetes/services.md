@@ -18,6 +18,8 @@ Pod ka IP har naye pod ke saath badal jaata hai, isliye client us address par bh
 
 ## Definition
 
+Ek analogy se shuru karte hain: dukaan ka phone number hamesha wahi rehta hai, peeche staff badalte rehte hain, aur call sirf usi ko jaati hai jo duty par hai. Service wahi number hai: naam aur ClusterIP stable rehte hain, peeche ready pods badalte rehte hain.
+
 Service (English mein **Service**) pods ke aage lagne wala ek stable naam aur virtual IP hai. `app: demo-web` jaisa selector un pods ko chunta hai jinpe woh label laga ho, aur sirf ready pods hi endpoints mein shaamil hote hain. Client Service ke `port` pe request bhejta hai aur traffic container ke `targetPort` pe jaata hai—is tarah pod IP badalte rehne par bhi Service ka naam aur ClusterIP wahi rehte hain.
 
 Ek chhota example dekho: naam `demo-web`, `port: 80`, `targetPort: 8080`, aur selector `app: demo-web` hone par client `http://demo-web` use karta hai aur pod IP config mein nahi likhta.

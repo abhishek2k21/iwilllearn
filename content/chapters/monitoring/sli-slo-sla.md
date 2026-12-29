@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+SLI, SLO, aur SLA thermometer ki reading, ghar mein rakhne ka lakshya taapmaan, aur makaan-malik ke jurmaane wale likhe waade jaise hain. Naap, lakshya, aur waada teen alag kagaz hain.
+
 SLI (Service Level Indicator) woh measurement hai jo batata hai ki aapki service kaisi chal rahi hai—jaise kitni percent requests succeed ho rahi hain. SLO (Service Level Objective) woh internal target hai jo aap SLI par set karte ho, jaise 99.9% success, jabki SLA (Service Level Agreement) customer se kiya gaya ek formal promise hai jiske tootne par aksar credit dena padta hai. Is par Google SRE book ka [Service Level Objectives](https://sre.google/sre-book/service-level-objectives/) chapter padh sakte ho, aur dhyaan rahe ki is site ne Grafana ya Prometheus start nahi kiya hai.
 
 Sample YAML mein `99.9` objective aur `30d` window dono sirf seekhne ke assumptions hain—yeh kisi Razorpay contract ya live account ka data nahi hai. Is page ke numbers ko sirf learning example samjho, production values nahi.

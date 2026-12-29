@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Metric types are like a car's odometer, speedometer, and trip log: one only climbs, one moves up and down, and one records how long each stretch took. Reading the speedometer as total distance misleads every decision.
+
 A metric is a named numeric value that changes over time, and Prometheus organizes metrics into four types: counter, gauge, histogram, and summary. This chapter teaches the first three; a summary computes quantiles on the client side, which cannot be aggregated across instances, so histograms are usually preferred. A counter only increases—tracking cumulative counts like total requests received—while a gauge can move both up and down to reflect current state, such as a queue length. A histogram groups observations into buckets, such as request durations. You can read more in the [metric types](https://prometheus.io/docs/concepts/metric_types/) documentation, and remember that every number here is a static lesson line rather than a live server scrape.
 
 In our sample exposition, `http_requests_total 3` and `checkout_queue 4` are simple lines written to illustrate these types. No server was scraped, these are not Zerodha's live queue sizes, and `3` and `4` are purely placeholder values for learning.

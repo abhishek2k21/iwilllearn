@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+The interviewer asks about your strengths and gaps, and you are about to say "I am perfect." State both straight, with the work beside them: finding the failing case is the strength, system design is the gap, and you are doing one problem a week.
+
 The first line in this chapter is: "I am strong at finding the failing case. I am weak at system design. I am doing one problem a week". A strength with proof, a gap with a name, and what you are doing about the gap. A strength needs an example. A gap needs what you are doing, not an excuse. Do not play a perfect person. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "My weakness is I work too hard" into "I am weak at whiteboard design. I practise one problem a week out loud". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

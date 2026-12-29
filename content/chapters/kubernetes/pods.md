@@ -18,6 +18,8 @@ Pod ke bina aap Kubernetes cluster pe apni app process start nahi kar sakte. Nod
 
 ## Definition
 
+Ek analogy se shuru karte hain: thali ek hoti hai, usmein rakhi katoriyan ek saath serve hoti hain aur ek hi table par jaati hain. Pod wahi thali hai: containers katoriyan hain, woh ek hi IP share karte hain, aur scheduler poori thali uthakar node par rakhta hai.
+
 Pod (English mein **Pod**) sabse chhoti unit hai jo Kubernetes chalata hai. Ek pod ke andar ek ya zyada containers hote hain jo ek hi network namespace share karte hain—yani unka ek hi IP hota hai—aur woh same storage volumes bhi share kar sakte hain. Pod Docker container ka doosra naam nahi hai: container andar chalne wala process hai, jabki pod uske upar schedule hone wali unit hai. Aksar ek pod mein ek hi container hota hai, lekin Kubernetes boundary pod ko hi maanta hai.
 
 Ek chhota example dekho: `kind: Pod`, naam `demo-web`, aur `image: nginx:1.27`. Isme `containerPort: 80` sirf ek jankari hai, yeh khud se traffic publish nahi karta.

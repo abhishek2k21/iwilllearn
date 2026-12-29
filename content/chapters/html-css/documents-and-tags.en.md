@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-HTML is the text where you name what each part of a page means, not what color it is. An element is one piece of that page, such as a heading or a paragraph. An attribute is one fact written on that piece, such as the language of the page. In this chapter you will build a small document from zero. You will see how tags open, how they close, and why a browser turns them into a tree. You do not need an old page to start.
+Labelled boxes in a storeroom say what is inside, whatever colour the box is painted. HTML tags do that naming for a page, marking headings and paragraphs by meaning, not appearance.
 
-A browser does not read your file as a picture. It looks for tags, notes each name, and keeps the content inside them. If you misspell a tag name, the browser guesses, and the guess often differs from what you meant. Learn the words first: element, tag, attribute, and document. Later CSS chapters will select these same pieces. For now, only the structure matters.
+HTML is the text where you name what each part of a page means, not what color it is. An element is one piece of that page, such as a heading or a paragraph. An attribute is one fact written on that piece, such as the language of the page. You will see how tags open, how they close, and why a browser turns them into a tree.
+
+A browser does not read your file as a picture. It looks for tags, notes each name, and keeps the content inside them. If you misspell a tag name, the browser guesses, and the guess often differs from what you meant.
 
 ## 1. A page is a document
 

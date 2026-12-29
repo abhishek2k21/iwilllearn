@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Operator woh nishaan hai jo values ko jodta, compare karta, ya combine karta hai. Plus do numbers ko jodta hai aur do strings ko chipkaata bhi hai. Isi do kaam ki wajah se bug banta hai. Is chapter mein aap arithmetic, strict equality, logical and aur or, aur nullish coalescing dekhenge. Strict equality `===` type ko nahi badalti. Loose equality `==` badal deti hai. Roz ki file mein `===` rakho.
+Calculator ki har key ek chhota nishaan hai, lekin kaam alag hai: jodo, compare karo, chuno. Operators code mein wahi nishaan hain, aur plus do kaam karta hai, jisse bug bante hain.
 
-Nullish ka matlab null ya undefined hai. `??` sirf in dono pe fallback deta hai. `||` har falsy value pe fallback deta hai, jaise 0 aur khali string. Amount 0 valid ho sakti hai, isliye uspe `||` galat default laga deta hai. Sample file yahi farak print karti hai. Pehle hisaab, phir comparison. Dono files Node mein chalti hain aur output fixed hai.
+Operator woh nishaan hai jo values ko jodta, compare karta, ya combine karta hai. Plus do numbers ko jodta hai aur do strings ko chipkaata bhi hai. Isi do kaam ki wajah se bug banta hai. Strict equality `===` type ko nahi badalti. Loose equality `==` badal deti hai. Roz ki file mein `===` rakho.
+
+Nullish ka matlab null ya undefined hai. `??` sirf in dono pe fallback deta hai. `||` har falsy value pe fallback deta hai, jaise 0 aur khali string. Amount 0 valid ho sakti hai, isliye uspe `||` galat default laga deta hai. Pehle hisaab, phir comparison.
 
 ## 1. Arithmetic
 

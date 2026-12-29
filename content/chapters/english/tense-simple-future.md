@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I will send the update after lunch". Lunch ke baad update bhejunga. Decision ab hai, kaam baad mein. Will promise, decision, ya offer ke liye. Going to us plan ke liye jo pehle se soch liya ho. I am going to take Friday off. Dono future hain. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Lunch ke baad update bhejna hai aur manager abhi pooch raha hai kab bhejoge. Aane wala kaam seedha bolo: "I will send the update after lunch." Will ke saath waada pakka lagta hai.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I will to send the update after lunch" ki jagah "I will send the update after lunch". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Will send after lunch ki pehli line yeh hai: "I will send the update after lunch". Lunch ke baad update bhejunga. Decision ab hai, kaam baad mein. Will promise, decision, ya offer ke liye. Going to us plan ke liye jo pehle se soch liya ho. I am going to take Friday off. Dono future hain. Pehle bolo, phir samjho: update lunch ke baad bhejne ka vaada, abhi nahi.
+
+Order: will send after lunch wali line, uske hisse, phir office, street, ghar. Phir galat line ko sahi line mein badlo: "I will to send the update after lunch" ki jagah "I will send the update after lunch". Ek baar record karo; playback mein to bina will send tika to ho gaya.
 
 ## 1. Pehle pattern bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I will send the update after lunch". Lunch ke baad update bhejunga. Decision ab hai, kaam baad mein.
 
-Will promise, decision, ya offer ke liye. Going to us plan ke liye jo pehle se soch liya ho. I am going to take Friday off. Dono future hain. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Will promise, decision, ya offer ke liye. Going to us plan ke liye jo pehle se soch liya ho. I am going to take Friday off. Dono future hain. Aaj will send after lunch samjhao mat. Line use karo — update lunch ke baad bhejne ka vaada, abhi nahi — aur ruko.
 
 ### 1.2 Timeline dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Pehle flow chalo, warna sahi shabdon mein bhi will send after lunch galat lagega.
 
-Now: Ab decide kiya. Will: Will send. Beech mein to nahi. Later: After lunch woh baad ka time hai. If: Future condition mein if wale hisse mein will nahi. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Now: Ab decide kiya. Will: Will send. Beech mein to nahi. Later: After lunch woh baad ka time hai. If: Future condition mein if wale hisse mein will nahi. Usi point wali line bolo, paas wali nahi. Atko to Let me think, phir "I will send the update after lunch". Khamoshi mein will send after lunch kho jaayega.
 
 ## 2. Line kaise banti hai
 
@@ -41,23 +43,23 @@ I will send. She will send. Will to send mat bolo. Sawal: Will you send it? Nega
 
 ### 2.2 Paanch roop
 
-Insaan badlo, fact mat badlo.
+Insaan badlo, will send after lunch mat badlo.
 
-Fact wahi rakho, insaan badlo. Khud ke liye: I will send the update. She ke liye: She will send the update. They ke liye: They will send the update. Sawal: Will you send the update? Negative: I will not send the update today. Paanchon line zor se bolo. Agar she wali line ka ant gir jaye to us line ko do baar aur bolo. Nervous hone pe yahi hissa girta hai.
+Will send after lunch wahi rakho, insaan badlo. Khud ke liye: I will send the update. She ke liye: She will send the update. They ke liye: They will send the update. Sawal: Will you send the update? Negative: I will not send the update today. Paanchon line zor se bolo. She wali line mein to bina will send gire to do baar aur bolo. Nervous mein yahi girta hai.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line will send after lunch ki, yaad se, padhi hui nahi.
 
 Lunch ke baad update bhejunga, logs dalunga, woh kal review karegi, aaj deploy nahi karunga. English mein wahi turn: I will send the update after lunch. I will add the logs. She will review it tomorrow. I will not deploy today. Phir sawal: Will you send the update today? Will you send se promise poochho.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Will send after lunch rakho; in kaanon ke liye line badlo.
 
-Office: "I will raise the pull request before five." — Paanch baje se pehle pull request uthayunga. Street: "I will take a cab if it rains." — Barish hui to cab lunga. Home: "I will call you after dinner." — Dinner ke baad call karunga. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I will raise the pull request before five." — Paanch baje se pehle pull request uthayunga. Street: "I will take a cab if it rains." — Barish hui to cab lunga. Home: "I will call you after dinner." — Dinner ke baad call karunga. Aaj ek chuno, update lunch ke baad bhejne ka vaada, abhi nahi ke paas wali; baaki kal.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I will raise the pull request before five." — Paanch baje se pehle pu
 
 "I will to send the update after lunch" mat bolo. "I will send the update after lunch" bolo.
 
-Will ke baad seedha verb. To extra hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Will ke baad seedha verb. To extra hai.  Character ki galti nahi: will to send vaade ko shuru hone se pehle rok deta hai. Repair "I will send the update after lunch", muh mein taiyaar.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Slip suno, do saaf pass se dabao, to bina will send saaf.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I will send the update after lunch" bolo. Going to tab bolo jab plan pehle se hai. Will tab bolo jab abhi decide kiya.
+Repair pe atko to Let me think, phir to bina will send saaf karke poori karo. Phir "I will send the update after lunch" bolo. Going to tab bolo jab plan pehle se hai. Will tab bolo jab abhi decide kiya.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Zor se: galat ek, sahi do. To bina will send tika to purani line haari.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: I will send the update after lunch | Will ke baad seedha verb. To extra hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Play, ruko, gap mein repeat, to bina will send saaf. Aage mat padho.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Aawaz se ek shabd peeche will send after lunch. Chhota set, hile to 0.75×, to bina will send tike to 1×.
 
 :::speak
 voice: en-US
@@ -100,117 +102,117 @@ line: I will send the update after lunch. | Lunch ke baad update bhejunga. Decis
 line: I will raise the pull request before five. | Paanch baje se pehle pull request uthayunga.
 line: I will take a cab if it rains. | Barish hui to cab lunga.
 line: I will call you after dinner. | Dinner ke baad call karunga.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Will send after lunch se pehle ek saans; phir main line poori karo.
 line: Will you send the update today? | Will you send se promise poochho.
-line: I will add the logs. | Turn ki doosri line, detail ke liye.
+line: I will add the logs. | Turn detail; tabhi jodo jab woh will send after lunch pe saath hon.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Pehle to bina will send suno, phir pace. Ek note; dusvaan take nahi.
 
 ## Summary
 
 - **1. Pehle pattern bolo.** Pehle yeh bolo: "I will send the update after lunch". Lunch ke baad update bhejunga. Decision ab hai, kaam baad mein.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Will send after lunch ka char-line turn, yaad se.
 - **4. Galti aur repair.** "I will to send the update after lunch" mat bolo. "I will send the update after lunch" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** Is pass mein after lunch rakho, baad ka time hi point hai.
+- **5. Edge.** To bina will send fisle to line do baar aur bolo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Apni line — will send after lunch — khud ki tarah bolo.
 
 :::answer
-**Jawab:** Model: I will send the update after lunch. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I will send the update after lunch. Is pass mein after lunch rakho, baad ka time hi point hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere, kaan to bina will send pe.
+2. Normal raftaar, will send after lunch asli baat jaisa.
 3. Yeh shabd clear rakho: I will send the update after lunch
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, to bina will send saaf khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Is pass mein after lunch rakho, baad ka time hi point hai.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Wahi baat kisi aur par, to bina will send saaf.
 
 :::answer
-**Jawab:** Model: She will send the update. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: She will send the update. To bina will send fisle to line do baar aur bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere pass, badlaav mein to bina will send saaf.
+2. Normal pace will send after lunch par, badlaav se pehle pause nahi.
 3. Yeh shabd clear rakho: She will send the update
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, wahi will send after lunch line dubara.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** To bina will send fisle to line do baar aur bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Negative bolo; naa shabdon mein, to bina will send saaf.
 
 :::answer
-**Jawab:** Model: I will not send the update today. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I will not send the update today. Naa shabdon mein bolo; will send after lunch ko shabd chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere; will send after lunch miss na ho.
+2. Normal raftaar, will send after lunch jaise office mein bologe.
 3. Yeh shabd clear rakho: I will not send the update today
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Shabd gayab? Let me think, will send after lunch plain khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa shabdon mein bolo; will send after lunch ko shabd chahiye.
 :::
 
-4. Sawal banao.
+4. Will send after lunch ka sawal banao.
 
 :::answer
-**Jawab:** Model: Will you send the update? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Will you send the update? Will send after lunch ka sawal poochh ke ruko; jawab unka.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere, wahi care.
+2. Will send after lunch ka sawal normal raftaar pe; sach mein ruko.
 3. Yeh shabd clear rakho: Will you send the update?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "Will you send the update today?" poora poochho.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Will send after lunch ka sawal poochh ke ruko; jawab unka.
 :::
 
-5. Galat line ko repair karo.
+5. Galat will send after lunch line repair karo.
 
 :::answer
 **Jawab:** Model: I will send the update after lunch. Will ke baad seedha verb. To extra hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Repair line dheere, to bina will send saaf.
+2. Normal pace; suno will send after lunch theek hua.
 3. Yeh shabd clear rakho: I will send the update after lunch
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "I will send the update after lunch" dubara.
 
 **Edges:** Will ke baad seedha verb. To extra hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Will send after lunch pe do line: fact, phir detail.
 
 :::answer
 **Jawab:** Model: I will send the update after lunch. I will add the logs. Going to tab bolo jab plan pehle se hai. Will tab bolo jab abhi decide kiya.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dono line dheere, beech pause.
+2. Dono will send after lunch line normal raftaar, jaldi nahi.
 3. Yeh shabd clear rakho: I will send the update after lunch. I will add the logs.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Doosri line atke? Let me think, will send after lunch detail land karo.
 
 **Edges:** Going to tab bolo jab plan pehle se hai. Will tab bolo jab abhi decide kiya.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I will send the update after lunch" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Going to tab bolo jab plan pehle se hai. Will tab bolo jab abhi decide kiya.
+"I will send the update after lunch" aaj dimagh mein nahi: update lunch ke baad bhejne ka vaada, abhi nahi. Detail, recording, sirf to bina will send repair. Going to tab bolo jab plan pehle se hai. Will tab bolo jab abhi decide kiya.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main will send after lunch pe freeze hota hoon. Kaun si line taiyaar rakhun?
 ---
 Pehli line yeh rakho: "I will send the update after lunch". Lunch ke baad update bhejunga. Decision ab hai, kaam baad mein. Will promise, decision, ya offer ke liye. Going to us plan ke liye jo pehle se soch liya ho. I am going to take Friday off. Dono future hain.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Line beech atko to "Let me think." Wapas "I will send the update after lunch"; will send after lunch ki nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Will send after lunch ke hisse kis order mein aate hain?
 ---
 Will plus base verb. I will send. She will send. Will to send mat bolo. Sawal: Will you send it? Negative: I will not send it today.
 
@@ -218,23 +220,23 @@ After lunch, tomorrow, next week time words hain. Future condition mein if wale 
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log meri galat will send after lunch line samajh jaate hain. Kyun badlun?
 ---
 Will ke baad seedha verb. To extra hai. Sahi line: "I will send the update after lunch".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess mein sunne wale ki mehnat lagti hai: will to send vaade ko shuru hone se pehle rok deta hai. Sahi line woh bachati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Will send after lunch office mein kaisa sunta hai?
 ---
 Paanch baje se pehle pull request uthayunga. Line: "I will raise the pull request before five".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Standup ya message: ek line — update lunch ke baad bhejne ka vaada, abhi nahi. Blocker sirf asli ho to.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Will send after lunch ghar-bahar kaise bolun, office shabd bina?
 ---
 Barish hui to cab lunga. Dinner ke baad call karunga.
 
@@ -242,10 +244,10 @@ Lunch ke baad update bhejunga, logs dalunga, woh kal review karegi, aaj deploy n
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Will send after lunch ka shabd gayab ho to kya bolun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Shabd bhoolo to Let me think, phir will send after lunch ka plain shabd. Khamoshi nahi. Phir will send after lunch ka plain shabd; perfect noun baad mein.
 
-Will you send se promise poochho. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Will you send se promise poochho. "Will you send the update today?" poochhna aapko woh second deta hai.
 :::
 

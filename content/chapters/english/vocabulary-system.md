@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I will keep ten lines, not fifty loose words". Das lines rakho, pachaas alag shabd nahi. Line hi yaad rehti hai. Naya shabd aaye to teen cheezein likho: shabd, ek line jismein woh kaam kare, aur kaun sunega. Kal woh line bolo. List mat padho. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Notebook mein pachaas naye shabd likhe hain aur ek bhi yaad nahi, kyunki woh akele khade hain. Das lines rakho, shabd nahi: "I will keep ten lines, not fifty loose words." Line ke saath shabd chipak jaata hai.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I will memorise fifty words tonight and use none of them" ki jagah "I will say ten lines this week, one each day where I can". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Das line wala system ki pehli line yeh hai: "I will keep ten lines, not fifty loose words". Das lines rakho, pachaas alag shabd nahi. Line hi yaad rehti hai. Naya shabd aaye to teen cheezein likho: shabd, ek line jismein woh kaam kare, aur kaun sunega. Kal woh line bolo. List mat padho. Pehle muh se bolo, rule baad mein: das line chunna jo is hafte sach mein bologe — wahan chart nahi bolega.
+
+Das line wala system pe pehle muh, phir structure, phir teen jagah. Phir galat line ko sahi line mein badlo: "I will memorise fifty words tonight and use none of them" ki jagah "I will say ten lines this week, one each day where I can". Phone pe ek take, das boli hui line ke liye ek sunna. Dusvaan nahi.
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I will keep ten lines, not fifty loose words". Das lines rakho, pachaas alag shabd nahi. Line hi yaad rehti hai.
 
-Naya shabd aaye to teen cheezein likho: shabd, ek line jismein woh kaam kare, aur kaun sunega. Kal woh line bolo. List mat padho. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Naya shabd aaye to teen cheezein likho: shabd, ek line jismein woh kaam kare, aur kaun sunega. Kal woh line bolo. List mat padho. Ek asli use chup reads se behtar: das line chunna jo is hafte sach mein bologe. Das boli hui line saaf, lecture nahi.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Pehle flow ka point dhundho. Das line wala system mein galat point ajeeb lagta hai.
 
-Word: Ek naya shabd. Line: Us shabd wali ek line. Who: Kaun sunega. Tomorrow: Kal wahi line bolo. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Word: Ek naya shabd. Line: Us shabd wali ek line. Who: Kaun sunega. Tomorrow: Kal wahi line bolo. Matching point line deta hai, wahi lo. Atko to Let me think, phir "I will keep ten lines, not fifty loose words". Khamoshi mein das line wala system kho jaayega.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ Deadline akela nahi, meet a deadline. Receipt akela nahi, I need a receipt. Ek s
 
 Das lines ek hafte ki limit hai.
 
-Das lines ek hafte ki limit hai. Gyarahvi aaye to sabse kamzor line hatao. Zyada collect karna bhoolne ka tarika hai. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I will keep ten lines, not fifty loose words" pe wapas aao.
+Das lines ek hafte ki limit hai. Gyarahvi aaye to sabse kamzor line hatao. Zyada collect karna bhoolne ka tarika hai. Dheere, phir normal raftaar, das boli hui line saaf. Atko to "Let me think." Wapas "I will keep ten lines, not fifty loose words".
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Das line wala system char boli line tak rakho. Neeche dekhna todta hai.
 
 Deadline mili, receipt chahiye, Friday ko follow up, isme look into karo. Char lines, char pairs. English mein wahi turn: I met the deadline. I need a receipt. I will follow up on Friday. Could you look into this? Phir sawal: Which ten lines are you actually saying this week? Is hafte kaun si das lines sach mein bol rahe ho.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Wahi das line wala system, teen sunne wale; line jhukti hai, fact nahi.
 
-Office: "I raised a bug and I will follow up tomorrow." — Bug raise kiya, kal follow up. Street: "I missed the bus, so I took a cab." — Bus miss hui, cab li. Home: "I have an appointment at six." — Chhe baje appointment hai. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I raised a bug and I will follow up tomorrow." — Bug raise kiya, kal follow up. Street: "I missed the bus, so I took a cab." — Bus miss hui, cab li. Home: "I have an appointment at six." — Chhe baje appointment hai. Aaj ek jagah; das line wala system ke teenon version ek saath koi nahi sikhata.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I raised a bug and I will follow up tomorrow." — Bug raise kiya, kal 
 
 "I will memorise fifty words tonight and use none of them" mat bolo. "I will say ten lines this week, one each day where I can" bolo.
 
-Ratta us waqt nahi aata jab muh freeze hota hai. Boli hui line aati hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Ratta us waqt nahi aata jab muh freeze hota hai. Boli hui line aati hai.  Translate ki aadat doshi hai: bina sentence ke pachaas yaad shabd Friday tak mar jaate hain. "I will say ten lines this week, one each day where I can" badlo.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Galat ek, sahi do; sirf das boli hui line suno.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I will keep ten lines, not fifty loose words" bolo. Synonym ki bheed mat rakho. Ek pair, ek scene.
+Repair pe atko to Let me think, phir das boli hui line saaf karke poori karo. Phir "I will keep ten lines, not fifty loose words" bolo. Synonym ki bheed mat rakho. Ek pair, ek scene.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip zor se ek baar, fix do baar. Kal ki kheench: bina sentence ke pachaas yaad shabd Friday tak mar jaate hain. Das boli hui line ko doosra pass chahiye.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: I will say ten lines this week, one each day where I can | Ratta us waqt nahi aata jab muh freeze hota hai. Boli hui line aati hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Pehle speaker, gap mein aapki aawaz, kaan das boli hui line pe.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Saath bolo, thoda peeche. 0.75× pe paanch saaf das line wala system line dus jaldi se behtar.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: I raised a bug and I will follow up tomorrow. | Bug raise kiya, kal follow
 line: I missed the bus, so I took a cab. | Bus miss hui, cab li.
 line: I have an appointment at six. | Chhe baje appointment hai.
 line: I will say ten lines this week, one each day where I can. | Ratta us waqt nahi aata jab muh freeze hota hai. Boli hui line aati hai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Das line wala system se pehle ek saans; phir main line poori karo.
 line: Which ten lines are you actually saying this week? | Is hafte kaun si das lines sach mein bol rahe ho.
-line: I need a receipt. | Turn ki doosri line, detail ke liye.
+line: I need a receipt. | Turn detail; tabhi jodo jab woh das line wala system pe saath hon.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Teen check: das boli hui line, comma pause, saaf ending. Note karo, drill band.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "I will keep ten lines, not fifty loose words". Das lines rakho, pachaas alag shabd nahi. Line hi yaad rehti hai.
 - **2. Line kaise banti hai.** Collocation ke saath rakho.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Das line wala system ka char-line turn, yaad se.
 - **4. Galti aur repair.** "I will memorise fifty words tonight and use none of them" mat bolo. "I will say ten lines this week, one each day where I can" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Is pass mein ten lines rakho, chhota aur bola hua bade aur chup se behtar hai.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Apni line — das line wala system — khud ki tarah bolo.
 
 :::answer
-**Jawab:** Model: I will keep ten lines, not fifty loose words. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I will keep ten lines, not fifty loose words. Is pass mein ten lines rakho, chhota aur bola hua bade aur chup se behtar hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere, kaan das boli hui line pe.
+2. Normal raftaar, das line wala system asli baat jaisa.
 3. Yeh shabd clear rakho: I will keep ten lines, not fifty loose words
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, das boli hui line saaf khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Is pass mein ten lines rakho, chhota aur bola hua bade aur chup se behtar hai.
 :::
 
-2. Office wali line bolo.
+2. Office wali line, das boli hui line saaf, zor se.
 
 :::answer
-**Jawab:** Model: I raised a bug and I will follow up tomorrow. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: I raised a bug and I will follow up tomorrow. Das boli hui line fisle to line do baar aur bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere pass, badlaav mein das boli hui line saaf.
+2. Normal pace das line wala system par, badlaav se pehle pause nahi.
 3. Yeh shabd clear rakho: I raised a bug and I will follow up tomorrow
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, wahi das line wala system line dubara.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Das boli hui line fisle to line do baar aur bolo.
 :::
 
-3. Sahi line saaf bolo.
+3. Sahi line saaf, das boli hui line ke saath.
 
 :::answer
-**Jawab:** Model: I will say ten lines this week, one each day where I can. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: I will say ten lines this week, one each day where I can. Ek baar saaf, phir ruko; das line wala system ko detail nahi chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere; das line wala system miss na ho.
+2. Normal raftaar, das line wala system jaise office mein bologe.
 3. Yeh shabd clear rakho: I will say ten lines this week, one each day where I can
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Shabd gayab? Let me think, das line wala system plain khatam karo.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Ek baar saaf, phir ruko; das line wala system ko detail nahi chahiye.
 :::
 
-4. Sawal banao.
+4. Das line wala system ka sawal banao.
 
 :::answer
-**Jawab:** Model: Which ten lines are you actually saying this week? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Which ten lines are you actually saying this week? Das line wala system ka sawal poochh ke ruko; jawab unka.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere, wahi care.
+2. Das line wala system ka sawal normal raftaar pe; sach mein ruko.
 3. Yeh shabd clear rakho: Which ten lines are you actually saying this week?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "Which ten lines are you actually saying this week?" poora poochho.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Das line wala system ka sawal poochh ke ruko; jawab unka.
 :::
 
-5. Galat line ko repair karo.
+5. Galat das line wala system line repair karo.
 
 :::answer
 **Jawab:** Model: I will say ten lines this week, one each day where I can. Ratta us waqt nahi aata jab muh freeze hota hai. Boli hui line aati hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Repair line dheere, das boli hui line saaf.
+2. Normal pace; suno das line wala system theek hua.
 3. Yeh shabd clear rakho: I will say ten lines this week, one each day where I can
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, "I will say ten lines this week, one each day where I can" dubara.
 
 **Edges:** Ratta us waqt nahi aata jab muh freeze hota hai. Boli hui line aati hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Das line wala system pe do line: fact, phir detail.
 
 :::answer
 **Jawab:** Model: I will keep ten lines, not fifty loose words. I need a receipt. Synonym ki bheed mat rakho. Ek pair, ek scene.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dono line dheere, beech pause.
+2. Dono das line wala system line normal raftaar, jaldi nahi.
 3. Yeh shabd clear rakho: I will keep ten lines, not fifty loose words. I need a receipt.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Doosri line atke? Let me think, das line wala system detail land karo.
 
 **Edges:** Synonym ki bheed mat rakho. Ek pair, ek scene.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I will keep ten lines, not fifty loose words" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Synonym ki bheed mat rakho. Ek pair, ek scene.
+Aaj "I will keep ten lines, not fifty loose words" sach mein use karo: das line chunna jo is hafte sach mein bologe. Ek detail jodo; record karo, das boli hui line check karo. Synonym ki bheed mat rakho. Ek pair, ek scene.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main das line wala system pe freeze hota hoon. Kaun si line taiyaar rakhun?
 ---
 Pehli line yeh rakho: "I will keep ten lines, not fifty loose words". Das lines rakho, pachaas alag shabd nahi. Line hi yaad rehti hai. Naya shabd aaye to teen cheezein likho: shabd, ek line jismein woh kaam kare, aur kaun sunega. Kal woh line bolo. List mat padho.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Line beech atko to "Let me think." Wapas "I will keep ten lines, not fifty loose words"; das line wala system ki nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Das line wala system ke hisse kis order mein aate hain?
 ---
 Collocation ke saath rakho. Deadline akela nahi, meet a deadline. Receipt akela nahi, I need a receipt. Ek shabd, ek pair.
 
@@ -219,23 +221,23 @@ Das lines ek hafte ki limit hai. Gyarahvi aaye to sabse kamzor line hatao. Zyada
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log meri galat das line wala system line samajh jaate hain. Kyun badlun?
 ---
 Ratta us waqt nahi aata jab muh freeze hota hai. Boli hui line aati hai. Sahi line: "I will say ten lines this week, one each day where I can".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess mein sunne wale ki mehnat lagti hai: bina sentence ke pachaas yaad shabd Friday tak mar jaate hain. Sahi line woh bachati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Das line wala system office mein kaisa sunta hai?
 ---
 Bug raise kiya, kal follow up. Line: "I raised a bug and I will follow up tomorrow".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Standup ya message: ek line — das line chunna jo is hafte sach mein bologe. Blocker sirf asli ho to.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Das line wala system ghar-bahar kaise bolun, office shabd bina?
 ---
 Bus miss hui, cab li. Chhe baje appointment hai.
 
@@ -243,10 +245,10 @@ Deadline mili, receipt chahiye, Friday ko follow up, isme look into karo. Char l
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Das line wala system ka shabd gayab ho to kya bolun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Shabd bhoolo to Let me think, phir das line wala system ka plain shabd. Khamoshi nahi. Phir das line wala system ka plain shabd; perfect noun baad mein.
 
-Is hafte kaun si das lines sach mein bol rahe ho. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Is hafte kaun si das lines sach mein bol rahe ho. "Which ten lines are you actually saying this week?" poochhna aapko woh second deta hai.
 :::
 

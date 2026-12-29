@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I sent the BUILD". The force is on BUILD. You sent the build, not the notes. Word stress: de-VEL-op, the force on vel. The noun record is RE-cord. The verb is re-CORD. Sentence stress changes the meaning. I SENT the build means I really did send it. Stress on I means nobody else did. I sent the BUILD means not the notes. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+You said, "I sent the build," but your teammate understood someone else sent it. Move the stress and the meaning moves: "I sent the BUILD." Stress on one word shows what the point is about.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "i sent the build?" into "I sent the build". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The line to carry for the one stressed word is: "I sent the BUILD". The force is on BUILD. You sent the build, not the notes. Word stress: de-VEL-op, the force on vel. The noun record is RE-cord. The verb is re-CORD. Sentence stress changes the meaning. I SENT the build means I really did send it. Stress on I means nobody else did. I sent the BUILD means not the notes. Say 'sent the BUILD' before you explain the one stressed word. The meeting-recording team will not wait for a chart.
+
+Practice order: 'sent the BUILD', the one stressed word, three listeners, "i sent the build?" repaired as "I sent the build". One take; judge stress on 'BUILD'.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "I sent the BUILD". The force is on BUILD. You sent the build, not the notes.
+Open with the one stressed word: "I sent the BUILD". The force is on BUILD. You sent the build, not the notes.
 
-Word stress: de-VEL-op, the force on vel. The noun record is RE-cord. The verb is re-CORD. Sentence stress changes the meaning. I SENT the build means I really did send it. Stress on I means nobody else did. I sent the BUILD means not the notes. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Word stress: de-VEL-op, the force on vel. The noun record is RE-cord. The verb is re-CORD. Sentence stress changes the meaning. I SENT the build means I really did send it. Stress on I means nobody else did. I sent the BUILD means not the notes. Try it today on the meeting-recording team: the line, then silence. What must land is the meaning-carrying word. If you start translating, restart at 'sent the BUILD' instead of explaining the one stressed word.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Walk the flow until the one stressed word is the point you are on. One point off and 'sent the BUILD' misleads the meeting-recording team.
 
-Word: Force on vel. Not DEvelop. Sentence: I sent the BUILD. Not the notes. Fall: The end of a statement falls. Link: Send it can join. It does not vanish. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I sent the BUILD" again.
+Word: Force on vel. Not DEvelop. Sentence: I sent the BUILD. Not the notes. Fall: The end of a statement falls. Link: Send it can join. It does not vanish. One point, one line. If stress on 'BUILD' slips, pause with "Let me think." and re-enter at "I sent the BUILD".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ A yes-no question can rise at the end: Are you FREE? A statement falls. Do not s
 
 Linking: send it can sound like sen-dit.
 
-Linking: send it can sound like sen-dit. With a client, keep want to, not wanna. Linking joins words. It does not delete them. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I sent the BUILD".
+Linking: send it can sound like sen-dit. With a client, keep want to, not wanna. Linking joins words. It does not delete them. One slow pass, one natural pass. If the one stressed word wobbles, "Let me think." and back to "I sent the BUILD".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+The turn is four lines: enough for the meaning-carrying word, no notes.
 
-Here is the turn: I sent the BUILD. de-VEL-op the fix. Where do you sit? Are you free at four? Then ask: Did you mean the build or the notes? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Said to the meeting-recording team, it runs: I sent the BUILD. de-VEL-op the fix. Where do you sit? Are you free at four? Then ask: Did you mean the build or the notes? Stop there: The meeting-recording team now has the meaning-carrying word. More detail waits for a question.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+The meaning-carrying word does not change. The wording bends for the meeting-recording team, the WEST-gate driver, then family told AFTER eight.
 
-Office: "I will reCORD the meeting. The REcord is in the doc." Street: "The WEST gate, please." Home: "Call me AFTER eight." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I will reCORD the meeting. The REcord is in the doc." Street: "The WEST gate, please." Home: "Call me AFTER eight." That version is for the meeting-recording team. Outside work, that one fits the WEST-gate driver. At home, save that one for family told AFTER eight. Today, use only the line for the WEST-gate driver. Stacking all three teaches none of them.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I will reCORD the meeting. The REcord is in the doc." Street: "The WEST
 
 Do not keep "i sent the build?" Keep "I sent the build".
 
-If the end of a statement rises, the listener hears a question. Let the end fall.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+If the end of a statement rises, the listener hears a question. Let the end fall.  That slip is the old habit. Keep 'sent the BUILD' loaded so stress on 'BUILD' survives.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+One slip pass, two right passes. End on stress on 'BUILD', clean.
 
-If you stall on the repair, say "Let me think." and then "I sent the BUILD". Do not stress every word. One line, one stressed word.
+If the repair stalls, "Let me think." covers the gap before "I sent the BUILD". Do not stress every word. One line, one stressed word.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+One loud slip, two right passes. The reason guards stress on 'BUILD' when tired.
 
 ### 5.1 The slip and the fix
 
@@ -88,130 +90,130 @@ voice: en-US
 line: I sent the build | If the end of a statement rises, the listener hears a question. Let the end fall.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Speaker first, your voice after. Repeat 'sent the BUILD' before reading on.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak just behind the recording, line by line, through the one stressed word. Do not wait for a whole paragraph. Slow to 0.75× when you freeze; finish at 1×.
 
 :::speak
 voice: en-US
 line: I sent the BUILD. | The force is on BUILD. You sent the build, not the notes.
-line: I will reCORD the meeting. The REcord is in the doc. | Use this with a teammate or a manager.
-line: The WEST gate, please. | Use this outside, with a driver, a shop, or a stranger.
-line: Call me AFTER eight. | Use this at home, with family or the people you live with.
+line: I will reCORD the meeting. The REcord is in the doc. | For the meeting-recording team.
+line: The WEST gate, please. | For the WEST-gate driver.
+line: Call me AFTER eight. | For family told AFTER eight.
 line: I sent the build. | If the end of a statement rises, the listener hears a question. Let the end fall.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Did you mean the build or the notes? | Ask this back so the other person has a turn.
-line: de-VEL-op the fix. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | A pause before 'sent the BUILD', then finish it.
+line: Did you mean the build or the notes? | Hand the turn to the WEST-gate driver.
+line: de-VEL-op the fix. | Extra detail on the meaning-carrying word; add it if asked.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+For the one stressed word, the checklist is short: steady pace, stress on 'BUILD' landed, commas breathed at. Note one thing and stop.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "I sent the BUILD". The force is on BUILD. You sent the build, not the notes.
+- **1. Say the line first.** 'sent the BUILD', like this: "I sent the BUILD". The force is on BUILD. You sent the build, not the notes.
 - **2. How the line is built.** A question that starts with a question word falls at the end: Where do you SIT.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The turn is four lines: enough for the meaning-carrying word, no notes.
 - **4. The mistake and the repair.** Do not keep "i sent the build?" Keep "I sent the build".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep 'sent the BUILD' unchanged this pass.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'sent the BUILD' to the meeting-recording team.
 
 :::answer
-**Answer:** Model: I sent the BUILD. Do not change your city or your job in this first pass.
+**Answer:** Model: I sent the BUILD. Keep 'sent the BUILD' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'sent the BUILD', slowly; watch stress on 'BUILD'.
+2. Talking pace, for the meeting-recording team.
 3. Keep this wording: I sent the BUILD
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'sent the BUILD'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'sent the BUILD' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the meeting-recording team.
 
 :::answer
-**Answer:** Model: I will reCORD the meeting. The REcord is in the doc. If an ending drops, say the line twice.
+**Answer:** Model: I will reCORD the meeting. The REcord is in the doc. Blurred stress on 'BUILD'? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the meeting-recording team.
+2. Normal pace; the one stressed word unchanged.
 3. Keep this wording: I will reCORD the meeting. The REcord is in the doc
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the one stressed word? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred stress on 'BUILD'? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean the one stressed word line, once.
 
 :::answer
-**Answer:** Model: I sent the build. Say it once, clearly, and stop.
+**Answer:** Model: I sent the build. One clean pass at the one stressed word, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land stress on 'BUILD'.
+2. Normal pace; do not rush stress on 'BUILD'.
 3. Keep this wording: I sent the build
-4. If you stall, say Let me think, then finish the line.
+4. Stall on stress on 'BUILD'? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at the one stressed word, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the WEST-gate driver; hand over the turn.
 
 :::answer
-**Answer:** Model: Did you mean the build or the notes? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Did you mean the build or the notes? After the question, let the WEST-gate driver answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the WEST-gate driver again at normal pace; leave the gap empty.
 3. Keep this wording: Did you mean the build or the notes?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the one stressed word? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the WEST-gate driver answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "i sent the build?" out loud.
 
 :::answer
 **Answer:** Model: I sent the build. If the end of a statement rises, the listener hears a question. Let the end fall.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: I sent the build
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair stress on 'BUILD'.
 
 **Edges:** If the end of a statement rises, the listener hears a question. Let the end fall.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. The meaning-carrying word, plus one detail.
 
 :::answer
 **Answer:** Model: I sent the BUILD. de-VEL-op the fix. Do not stress every word. One line, one stressed word.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. The meaning-carrying word, slowly, two lines.
+2. Both lines at talking pace: the meaning-carrying word.
 3. Keep this wording: I sent the BUILD. de-VEL-op the fix.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land stress on 'BUILD'.
 
 **Edges:** Do not stress every word. One line, one stressed word.
 :::
 
 ## Assignment
 
-Today, say "I sent the BUILD" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not stress every word. One line, one stressed word.
+Today's rep: "I sent the BUILD" out loud to the meeting-recording team, one detail after it, one recording. Judge stress on 'BUILD' and stop. Do not stress every word. One line, one stressed word.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'sent the BUILD'. First line?
 ---
 Keep this line ready: "I sent the BUILD". The force is on BUILD. You sent the build, not the notes. Word stress: de-VEL-op, the force on vel. The noun record is RE-cord. The verb is re-CORD. Sentence stress changes the meaning. I SENT the build means I really did send it. Stress on I means nobody else did. I sent the BUILD means not the notes.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+A freeze is not a failure: "Let me think.", then 'sent the BUILD' again. The meeting-recording team would rather wait than hear a new story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does the one stressed word sit?
 ---
 A question that starts with a question word falls at the end: Where do you SIT. A yes-no question can rise at the end: Are you FREE? A statement falls. Do not send every line upward, or it sounds like a question.
 
@@ -219,34 +221,34 @@ Linking: send it can sound like sen-dit. With a client, keep want to, not wanna.
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"i sent the build?" feels close enough. Why change it?
 ---
 If the end of a statement rises, the listener hears a question. Let the end fall. The line to keep is: "I sent the build".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Being understood through the slip costs the WEST-gate driver a guess every time. 'sent the BUILD' spends that effort once, on stress on 'BUILD'.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use the one stressed word with the meeting-recording team?
 ---
-Use this with a teammate or a manager. The line is: "I will reCORD the meeting. The REcord is in the doc".
+That version is for the meeting-recording team. The line is: "I will reCORD the meeting. The REcord is in the doc".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Send the meeting-recording team that line and stop. Extra lines dilute stress on 'BUILD'.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the WEST-gate driver or family told AFTER eight, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "The WEST gate, please". Use this at home, with family or the people you live with. Say: "Call me AFTER eight".
+Outside work, that one fits the WEST-gate driver. Say: "The WEST gate, please". At home, save that one for family told AFTER eight. Say: "Call me AFTER eight".
 
 You can also use the short turn: I sent the BUILD de-VEL-op the fix Where do you sit? Are you free at four?
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'sent the BUILD'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." first; then a simple word that keeps the meaning-carrying word moving. The exact noun can arrive later.
 
-You can also ask: "Did you mean the build or the notes?" Giving the other person a turn buys you a second.
+You can also ask: "Did you mean the build or the notes?" Handing the WEST-gate driver that turn also buys you a second to find stress on 'BUILD'.
 :::
 

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-An object is a group of fields. Each field has a key and a value. order.id reads with a dot. order["id"] reads with brackets, when the key is a variable. A method is a function stored inside the object. In cart.add(2), this is cart, because the call used a dot. If you pull the function off the dot, this is no longer cart. This chapter shows that difference with a print.
+A wallet has named pockets: one for cash, one for cards, each reached by its name. An object is that wallet, holding values under keys you read with a dot or brackets.
 
-const does not allow reassignment of the object. It allows field changes. order.qty = 3 is valid. Keys are strings. A number key becomes a string too. A missing key gives undefined, not an error. A field can be a nested object or an array. A list of objects can pull price with map. The sample files run in Node. There is no browser here.
+Each field has a key and a value. order.id reads with a dot. order["id"] reads with brackets, when the key is a variable. A method is a function stored inside the object. In cart.add(2), this is cart, because the call used a dot. If you pull the function off the dot, this is no longer cart.
+
+const does not allow reassignment of the object. It allows field changes. order.qty = 3 is valid. Keys are strings. A number key becomes a string too. A missing key gives undefined, not an error. A field can be a nested object or an array.
 
 ## 1. A literal
 

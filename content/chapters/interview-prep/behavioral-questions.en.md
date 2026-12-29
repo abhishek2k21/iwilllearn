@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+The interviewer asks whether you have ever disagreed with your team, and you stop after "yes, it happens." Tell one real event: you disagreed on the ship date, showed the red refund test, and shipped on Monday.
+
 The first line in this chapter is: "We disagreed on the ship date. I showed the red refund test. We shipped on Monday". A disagreement on the ship date, the red test as evidence, Monday as the result. Conflict, failure, a deadline, a disagreement with a manager. In every answer, what you did. Do not set the team to zero. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I have never failed and I always give 110 percent" into "I missed a tax case. I added it the next day and wrote the note". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

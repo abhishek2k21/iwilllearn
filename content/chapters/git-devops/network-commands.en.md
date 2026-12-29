@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+An address and port are like a building and a flat number inside it: reaching the building does not prove anyone is home in that flat. Each check answers a different door.
+
 An app can look down when only the port or listen address is wrong, tempting you to kill a healthy process. Likewise, a passing `ping` never proves an HTTP port is open. Interviewers ask how connection refused differs from a timeout, and how `curl`'s exit code differs from the HTTP status code. In production, a health endpoint often binds to `127.0.0.1` so it works locally yet fails from every other machine—this chapter covers those two numbers and three core tools.
 
 ## Definition

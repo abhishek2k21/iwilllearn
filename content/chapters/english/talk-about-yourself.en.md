@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I am Kabir. I work in Pune as a software tester". Name, city, and work. Stop at four lines unless they ask for more. A recruiter, a neighbour, or a new teammate. Not a life story. One line on the current project. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The first interview line arrives, "Tell me about yourself," and you start telling your whole life. Three lines are enough: "I am Kabir. I work in Pune as a software tester." Name, city, work, then stop.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I am basically into software and all, like many things" into "I am a software tester. I work on checkout". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Hold name, city, work, stop in one line: "I am Kabir. I work in Pune as a software tester". Name, city, and work. Stop at four lines unless they ask for more. A recruiter, a neighbour, or a new teammate. Not a life story. One line on the current project.
+
+Work through: main line, name, city, work, stop, three situations, "I am basically into software and all, like many things" to "I am a software tester. I work on checkout". Record once; check the stop after 'tester'.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "I am Kabir. I work in Pune as a software tester". Name, city, and work. Stop at four lines unless they ask for more.
+Open with name, city, work, stop: "I am Kabir. I work in Pune as a software tester". Name, city, and work. Stop at four lines unless they ask for more.
 
-A recruiter, a neighbour, or a new teammate. Not a life story. One line on the current project. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+A recruiter, a neighbour, or a new teammate. Not a life story. One line on the current project. One real use today: say it to the two-year teammate and stop. Who you are, what you test is the whole payload. A translated first draft means one more pass at 'software tester', not a grammar lecture.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Each point below guards one part of name, city, work, stop. Pick the point your sentence needs, or 'software tester' lands wrong.
 
-Name: I am Kabir. City: I live in Pune. Work: I am a software tester. Now: I work on refunds. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I am Kabir. I work in Pune as a software tester" again.
+Name: I am Kabir. City: I live in Pune. Work: I am a software tester. Now: I work on refunds. Match point to line, nothing more. A stall is fine: "Let me think.", then "I am Kabir. I work in Pune as a software tester" from the top.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ I live in Pune. I test checkout flows. This quarter I am on refunds. Wait for th
 
 Wait for their question.
 
-Wait for their question. What do you work on? Then one detail. Do not take five minutes on your own. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I am Kabir. I work in Pune as a software tester".
+Wait for their question. What do you work on? Then one detail. Do not take five minutes on your own. Say it slowly enough to hear the stop after 'tester', then normally. A stall earns "Let me think." and a restart at "I am Kabir. I work in Pune as a software tester".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep the turn to four lines and leave the notes shut; who you are, what you test is the load.
 
-Here is the turn: I am Kabir. I live in Pune. I am a software tester. I work on checkout refunds. Then ask: What do you work on? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+For who you are, what you test, the turn is: I am Kabir. I live in Pune. I am a software tester. I work on checkout refunds. Then ask: What do you work on? Who you are, what you test has landed; do not pad the turn for the two-year teammate.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Watch name, city, work, stop change clothes: one line for the two-year teammate, one for the Kharadi-metro neighbour, one for family hearing cooking and weekends.
 
-Office: "I have been on this team for two years." Street: "I live near the metro, in Kharadi." Home: "I cook on weeknights. Weekends I go out." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I have been on this team for two years." Street: "I live near the metro, in Kharadi." Home: "I cook on weeknights. Weekends I go out." That version is for the two-year teammate. Outside work, that one fits the Kharadi-metro neighbour. At home, save that one for family hearing cooking and weekends. Choose family hearing cooking and weekends today, or one of the others, but only one; name, city, work, stop settles one room at a time.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I have been on this team for two years." Street: "I live near the metro
 
 Do not keep "I am basically into software and all, like many things". Keep "I am a software tester. I work on checkout".
 
-Basically and and all never name the work.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Basically and and all never name the work.  The old habit built the slip. 'software tester' protects who you are, what you test.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Hear the slip once. Then 'software tester' twice for the two-year teammate, slower second time.
 
-If you stall on the repair, say "Let me think." and then "I am Kabir. I work in Pune as a software tester". Say notice period and salary only when they ask. Leave them out of the introduction.
+A pause is allowed: "Let me think.", then straight back to "I am Kabir. I work in Pune as a software tester" for the two-year teammate. Say notice period and salary only when they ask. Leave them out of the introduction.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Hear the slip, then outnumber it with 'software tester' twice. That ratio sticks name, city, work, stop.
 
 ### 5.1 The slip and the fix
 
@@ -94,11 +96,11 @@ line: I am Kabir. | I am, not myself.
 line: I have been a tester since 2022. | Since takes have been.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Listen once, fill the gap with the stop after 'tester'. Do not read ahead.
 
 ## 6. A real dialogue
 
-This is a conversation you can have today. Names are ordinary. Nothing here is a private script from a company. Read both parts, then cover one side and answer from memory.
+This exchange runs through the what-do-you-do chat, with ordinary names and no company script. Read both sides, cover one, and answer from memory — watch the stop after 'tester'.
 
 ### 6.1 Listen, then speak
 
@@ -127,7 +129,7 @@ line: Kabir: Then we should compare notes sometime. | A light next step.
 
 ## 7. Hindi-to-English traps
 
-A trap is a line that is grammatical in your head because each English word replaced a Hindi word. Listeners still stumble. Say the right column, not the left.
+These traps are Hindi sentences with English words pasted in; the Kharadi-metro neighbour still stumbles over them. Say the natural line, especially around 'software tester'.
 
 ### 7.1 Do not say the left line
 
@@ -167,11 +169,11 @@ line: Kabir: Good to meet you. I should let you get back. | End it.
 
 ### 8.2 Swap tomorrow
 
-Record yourself on the phone voice memo. Play it once. Mark one rushed word and one missing pause. Do not re-record ten times. One clean second take is enough.
+Record both sides of the what-do-you-do chat on the phone. Play it once, mark where the stop after 'tester' rushed or a pause vanished, and do one clean second take.
 
 ## 9. Say it in three ways
 
-The fact stays the same. The tone changes. Casual is for a friend. Neutral is the line you can use with a neighbour or a colleague. Polite is for a stranger, a doctor, a bank, or a client.
+Who you are, what you test stays fixed; only the tone moves. Casual suits a friend, neutral suits the Kharadi-metro neighbour, and polite is for when respect matters more than speed.
 
 ### 9.1 Same fact, three tones
 
@@ -179,36 +181,36 @@ Say you are a tester.
 
 :::speak
 voice: en-US
-line: I test software. | Casual, with a friend.
-line: I am a software tester. | Neutral, the everyday line.
-line: I work as a software tester on checkout. | Polite, when you need respect.
+line: I test software. | Casual, to say you are a tester with a friend.
+line: I am a software tester. | Neutral, to say you are a tester every day.
+line: I work as a software tester on checkout. | Polite, to say you are a tester with respect.
 :::
 
 Say you live in Pune.
 
 :::speak
 voice: en-US
-line: I am in Pune. | Casual, with a friend.
-line: I live in Pune. | Neutral, the everyday line.
-line: I am based in Pune. | Polite, when you need respect.
+line: I am in Pune. | Casual, to say you live in Pune with a friend.
+line: I live in Pune. | Neutral, to say you live in Pune every day.
+line: I am based in Pune. | Polite, to say you live in Pune with respect.
 :::
 
 Say this quarter is refunds.
 
 :::speak
 voice: en-US
-line: Refunds, this quarter. | Casual, with a friend.
-line: This quarter I am on refunds. | Neutral, the everyday line.
-line: My current work is the refund flow. | Polite, when you need respect.
+line: Refunds, this quarter. | Casual, to say this quarter is refunds with a friend.
+line: This quarter I am on refunds. | Neutral, to say this quarter is refunds every day.
+line: My current work is the refund flow. | Polite, to say this quarter is refunds with respect.
 :::
 
 ### 9.2 Pick before you speak
 
-Before you speak, name the listener in your head: friend, colleague, or stranger. Then pick one of the three lines. Do not mix a casual opener with a polite request in the same breath.
+Name the listener first — friend, the Kharadi-metro neighbour, or someone you must respect — then pick that tone for 'software tester'. Do not open casual and close polite.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadowing here means chasing 'software tester' and its neighbours at 0.75×, then 1×. One sitting is these lines only, ears on the stop after 'tester'.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: What do you work on? | Return the question.
 line: Good to meet you. | A close.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Judge the take on the stop after 'tester' and on whether who you are, what you test arrived. One note is enough; more notes become delay.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "I am Kabir. I work in Pune as a software tester". Name, city, and work. Stop at four lines unless they ask for more.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **1. Say the line first.** 'software tester', like this: "I am Kabir. I work in Pune as a software tester". Name, city, and work. Stop at four lines unless they ask for more.
+- **3. Three situations, one fact.** Keep the turn to four lines and leave the notes shut; who you are, what you test is the load.
 - **4. The mistake and the repair.** Do not keep "I am basically into software and all, like many things". Keep "I am a software tester. I work on checkout".
-- **4. Edge.** Do not change your city or your job in this first pass.
-- **5. Edge.** If an ending drops, say the line twice.
+- **4. Edge.** Keep 'software tester' unchanged this pass.
+- **5. Edge.** Blurred the stop after 'tester'? Repeat once, slower.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'software tester' to the two-year teammate.
 
 :::answer
-**Answer:** Model: I am Kabir. I work in Pune as a software tester. Do not change your city or your job in this first pass.
+**Answer:** Model: I am Kabir. I work in Pune as a software tester. Keep 'software tester' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'software tester', slowly; watch the stop after 'tester'.
+2. Talking pace, for the two-year teammate.
 3. Keep this wording: I am Kabir. I work in Pune as a software tester
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'software tester'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'software tester' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the two-year teammate.
 
 :::answer
-**Answer:** Model: I have been on this team for two years. If an ending drops, say the line twice.
+**Answer:** Model: I have been on this team for two years. Blurred the stop after 'tester'? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the two-year teammate.
+2. Normal pace; name, city, work, stop unchanged.
 3. Keep this wording: I have been on this team for two years
-4. If you stall, say Let me think, then finish the line.
+4. Stall on name, city, work, stop? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred the stop after 'tester'? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean name, city, work, stop line, once.
 
 :::answer
-**Answer:** Model: I am a software tester. I work on checkout. Say it once, clearly, and stop.
+**Answer:** Model: I am a software tester. I work on checkout. One clean pass at name, city, work, stop, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land the stop after 'tester'.
+2. Normal pace; do not rush the stop after 'tester'.
 3. Keep this wording: I am a software tester. I work on checkout
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the stop after 'tester'? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at name, city, work, stop, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the Kharadi-metro neighbour; hand over the turn.
 
 :::answer
-**Answer:** Model: What do you work on? Stop after the question. Do not answer it yourself.
+**Answer:** Model: What do you work on? After the question, let the Kharadi-metro neighbour answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the Kharadi-metro neighbour again at normal pace; leave the gap empty.
 3. Keep this wording: What do you work on?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on name, city, work, stop? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the Kharadi-metro neighbour answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "I am basically into software and all, like many things" out loud.
 
 :::answer
 **Answer:** Model: I am a software tester. I work on checkout. Basically and and all never name the work.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: I am a software tester. I work on checkout
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair the stop after 'tester'.
 
 **Edges:** Basically and and all never name the work.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Who you are, what you test, plus one detail.
 
 :::answer
 **Answer:** Model: I am Kabir. I work in Pune as a software tester. I live in Pune. Say notice period and salary only when they ask. Leave them out of the introduction.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Who you are, what you test, slowly, two lines.
+2. Both lines at talking pace: who you are, what you test.
 3. Keep this wording: I am Kabir. I work in Pune as a software tester. I live in Pune.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land the stop after 'tester'.
 
 **Edges:** Say notice period and salary only when they ask. Leave them out of the introduction.
 :::
 
 ## Assignment
 
-Today, say "I am Kabir. I work in Pune as a software tester" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Say notice period and salary only when they ask. Leave them out of the introduction.
+Say "I am Kabir. I work in Pune as a software tester" today, add a detail, and record the pair. Play it once; fix the stop after 'tester' if it blurred. Say notice period and salary only when they ask. Leave them out of the introduction.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'software tester'. First line?
 ---
 Keep this line ready: "I am Kabir. I work in Pune as a software tester". Name, city, and work. Stop at four lines unless they ask for more. A recruiter, a neighbour, or a new teammate. Not a life story. One line on the current project.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stuck midway, buy a second with "Let me think." and return to 'software tester'. The line, not a fresh anecdote, is the rescue.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does name, city, work, stop sit?
 ---
 I am Kabir. I live in Pune. I test checkout flows. This quarter I am on refunds.
 
@@ -335,34 +337,34 @@ Wait for their question. What do you work on? Then one detail. Do not take five 
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"I am basically into software and all, like many things" feels close enough. Why change it?
 ---
 Basically and and all never name the work. The line to keep is: "I am a software tester. I work on checkout".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Yes, people decode the slip. They should not have to. 'software tester' makes name, city, work, stop clear on first hearing.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use name, city, work, stop with the two-year teammate?
 ---
-Use this with a teammate or a manager. The line is: "I have been on this team for two years".
+For the two-year teammate. The line is: "I have been on this team for two years".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That is the whole message for the two-year teammate; a follow-up earns its place only by adding who you are, what you test.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the Kharadi-metro neighbour or family hearing cooking and weekends, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I live near the metro, in Kharadi". Use this at home, with family or the people you live with. Say: "I cook on weeknights. Weekends I go out".
+For the Kharadi-metro neighbour. Say: "I live near the metro, in Kharadi". For family hearing cooking and weekends. Say: "I cook on weeknights. Weekends I go out".
 
 You can also use the short turn: I am Kabir I live in Pune I am a software tester I work on checkout refunds
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'software tester'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Buy the second with "Let me think." and downgrade the missing word. Name, city, work, stop survives a plain substitute.
 
-You can also ask: "What do you work on?" Giving the other person a turn buys you a second.
+You can also ask: "What do you work on?" Handing the Kharadi-metro neighbour that turn also buys you a second to find the stop after 'tester'.
 :::
 
