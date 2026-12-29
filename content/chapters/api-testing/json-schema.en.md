@@ -20,13 +20,13 @@ Status 200 and the name Meera can both show up, and the fee can still be missing
 
 A JSON schema is the document that names the required fields and their types. The English term is JSON schema. The response status can be 200 and the schema can still fail.
 
-On this page `card-schema.json` treats name as a string and fee as an integer. Both are required. `additionalProperties` is true, so an extra city does not break the schema. A small example: the name Meera and the fee 40 match the schema. If the body has only the name and the fee is missing, the schema fails. This is not a hand-rolled key loop. It is `matchesJsonSchemaInClasspath`.
+On this page `card-schema.json` treats name as a non-empty string and fee as an integer of 1 or more. Both are required. `additionalProperties` is true, so an extra city does not break the schema. A small example: the name Meera and the fee 40 match the schema. If the body has only the name and the fee is missing, the schema fails. This is not a hand-rolled key loop. It is `matchesJsonSchemaInClasspath`.
 
 ## How it works
 
 ### The schema is written before the response
 
-A schema is not built by looking at one body. It says first which key must arrive and what type that key has. The `required` array holds `name` and `fee`. `properties` holds the type of those keys. The type of name is `string`, because the screen needs a word. The type of fee is `integer`, because the amount is added. The string `"40"` is not an integer. If the client adds it as a number, the total goes wrong, so the schema stops that shape in the test.
+A schema is not built by looking at one body. It says first which key must arrive and what type that key has. The `required` array holds `name` and `fee`. `properties` holds the type of those keys. The type of name is `string` with `minLength: 1`, because the screen needs a word, not an empty value. The type of fee is `integer` with `minimum: 1`, because the amount is added and a negative fee is not a shape this API sends. The string `"40"` is not an integer, and `null` is not an integer either, even though the key is present. If the client adds it as a number, the total goes wrong, so the schema stops that shape in the test.
 
 `additionalProperties` is true because the client does not rely on every new key. If the server adds `city`, such as Pune, the client does not break. Calling an extra key a fail is the wrong list. Keep the required list short: only the keys the next step reads. True means an extra key is allowed. If you set it to false, a body with city fails even when name and fee are right. That is a different contract. In this lesson the extra key is allowed.
 
@@ -38,13 +38,22 @@ A schema is not built by looking at one body. It says first which key must arriv
 
 A hand-rolled loop looks only at the key name. If the fee key is present and the value is the text `"40"`, the loop can call it a pass. The schema asks for an integer, so the text fails. The loop forgets the type. The schema keeps the type in the list. That is why the main example is not a loop. The matcher matches the schema file to the body. Do not write the keys as Java `if` statements when the file already holds required and type.
 
-A missing fee and a wrong type are different tickets. On missing, `required` breaks, because fee is in the array and the key is not in the body. On a wrong type, `properties.fee.type` breaks, because the key is present and the value is not an integer. Do not give both one word, invalid. The sample on this page shows a missing fee, so the required fail stays clear. The name Meera does not stop that fail. An extra city does not stop it either, because an extra key does not bring a required key back.
+A missing fee and a wrong type are different tickets. On missing, `required` breaks, because fee is in the array and the key is not in the body. On a wrong type, `properties.fee.type` breaks, because the key is present and the value is not an integer. On `fee: -1`, `minimum` breaks instead. Do not give all three one word, invalid. Copy the keyword from the message into the report.
+
+| Keyword | Failing body | What it proves |
+| --- | --- | --- |
+| `required` | `{"name": "Meera"}` | The fee key is absent |
+| `type` | `{"name": "Meera", "fee": "40"}` | The fee is text, not an integer |
+| `minimum` | `{"name": "Meera", "fee": -1}` | The fee is below 1 |
+| `additionalProperties` | `{"name": "Meera", "fee": 40, "city": "Pune"}` passes here | Extra keys are allowed in this lesson |
+
+The sample on this page shows a missing fee, so the required fail stays clear. The name Meera does not stop that fail. An extra city does not stop it either, because an extra key does not bring a required key back.
 
 ### Status does not take the place of the schema
 
-A schema does not read the status code. It reads the shape of the body. You can keep `statusCode(200)` on the same `then()` when you need both questions. The schema alone does not say the server accepted the request. The status alone does not say the fee is an integer. The previous chapter kept the number and the path apart. Here the list keeps the types of those paths in one file, so each test does not repeat its own `equalTo`.
+A schema does not read the status code. It reads the shape of the body. You can keep `statusCode(200)` on the same `then()` when you need both questions. The same schema also validates the body a `POST /cards` create returns with 201, because the shape rule does not change with the status. The schema alone does not say the server accepted the request. The status alone does not say the fee is an integer. The previous chapter kept the number and the path apart. Here the list keeps the types of those paths in one file, so each test does not repeat its own `equalTo`.
 
-Do not turn the file into a copy of one response. Today's body can have city and tomorrow's body can omit it. The schema keeps required stable. If you save a sample JSON in place of the schema, city becomes required and the next response without city fails. `additionalProperties` true stops that lie. The required array holds only name and fee.
+Schema proves shape, not values. A body with fee 999 and the wrong name passes this schema, because both fields have the right type. The exact fee and the state still need value assertions such as `body("fee", equalTo(40))`. Do not turn the file into a copy of one response. Today's body can have city and tomorrow's body can omit it. The schema keeps required stable. If you save a sample JSON in place of the schema, city becomes required and the next response without city fails. `additionalProperties` true stops that lie. The required array holds only name and fee.
 
 | | Schema file | equalTo on name only |
 | --- | --- | --- |
@@ -58,21 +67,23 @@ Pick the schema for the shape, because a missing fee and a wrong type are both c
 
 ## Example
 
-The schema file keeps name as a string, fee as an integer, and extra keys allowed.
+The schema file keeps name as a non-empty string, fee as an integer of 1 or more, and extra keys allowed. The `$schema` line names the draft the keywords come from, so another validator reads the file the same way.
 
 ```json
 {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Card",
   "type": "object",
   "required": ["name", "fee"],
   "properties": {
-    "name": { "type": "string" },
-    "fee": { "type": "integer" }
+    "name": { "type": "string", "minLength": 1 },
+    "fee": { "type": "integer", "minimum": 1 }
   },
   "additionalProperties": true
 }
 ```
 
-The check matches that classpath file to the whole body. The file name is `card-schema.json`.
+The check matches that classpath file to the whole body, together with the expected status. The file name is `card-schema.json`.
 
 ```java
 import static io.restassured.RestAssured.given;
@@ -85,12 +96,22 @@ class CardSchemaTest {
     void bodyMatchesCardSchema() {
         given().baseUri("https://example.com")
             .when().get("/cards/1")
-            .then().body(matchesJsonSchemaInClasspath("card-schema.json"));
+            .then().statusCode(200)
+                .body(matchesJsonSchemaInClasspath("card-schema.json"));
     }
 }
 ```
 
-The body below is a sample, and this page does not call a server. This body is missing fee. The name is Meera. The schema fails on this body.
+A reply that satisfies the schema looks like this:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"id": 1, "name": "Meera", "fee": 40, "state": "paid"}
+```
+
+The body below is a sample, and this page does not call a server. This body is missing fee. The name is Meera. The schema fails on this body, even if it arrived with status 200.
 
 ```json
 {
@@ -121,10 +142,11 @@ City is extra and `additionalProperties` is true, fee is an integer, and name is
 - Treating the fee string `"40"` as an integer.
 - Keeping the schema file outside `src/test/resources`, so the classpath cannot find it.
 - Writing a hand-rolled loop over keys and skipping the type check.
+- Treating a schema pass as proof the values are right. Shape is not the correct fee or state.
 
 ## Summary
 
-- **Schema.** A document of required fields and their types. Name is a string, and fee is an integer.
+- **Schema.** A document of required fields and their types. Name is a non-empty string, and fee is an integer of 1 or more. It proves shape, not values.
 - **Matcher.** `matchesJsonSchemaInClasspath("card-schema.json")` matches the whole body to the classpath file.
 - **Extra.** `additionalProperties` is true, so city still passes.
 - **Missing fee.** A body with only the name fails on required.
@@ -137,7 +159,7 @@ The next chapter is Auth Headers. The Authorization header and 401 come there.
 1. Which types does `card-schema.json` give name and fee, and why does an extra city pass?
 
 :::answer
-Name is a string and fee is an integer. Both are in `required`. `additionalProperties` is true, so city passes even though it is not in the required list. An extra key fails when that flag is false.
+Name is a non-empty string and fee is an integer with `minimum: 1`. Both are in `required`. `additionalProperties` is true, so city passes even though it is not in the required list. An extra key fails when that flag is false.
 :::
 
 2. The body is only `{"name":"Meera"}`. What does the schema say?
@@ -151,7 +173,7 @@ The schema fails, because fee is required and the body has no fee. The message s
 :::qa
 What does a JSON schema name?
 ---
-A JSON schema names the required fields and their types. On this page name is a string and fee is an integer. Both are required. `additionalProperties` is true, so an extra city does not fail. A schema is not written by looking at a response. It is written first, so a missing field shows up in the test.
+A JSON schema names the required fields and their types. On this page name is a non-empty string and fee is an integer of 1 or more. Both are required. `additionalProperties` is true, so an extra city does not fail. A schema is not written by looking at a response. It is written first, so a missing field shows up in the test.
 :::
 
 :::qa

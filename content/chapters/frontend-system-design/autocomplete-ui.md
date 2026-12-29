@@ -112,6 +112,8 @@ closed
 
 Tools se pehle picture ka naam lo. Naam A status hai. Assistive tech ko batao kitni hits aayi aur kaun active hai. Loading result nahi hai. Google Maps teen places announce kar sakta hai, phir arrows pe active naam. aria-activedescendant input pe rehta hai aur active option ko point karta hai. Plain div list kaafi nahi. Jab tak list khuli na ho, input se arrow keys mat chheeno. Bolte waqt count ko loading se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
+Is pattern ka naam combobox hai: input par `role="combobox"`, `aria-expanded` aur `aria-controls` list ki id ko point karte hain; list `role="listbox"` hai aur har hit `role="option"` with `aria-selected`. Focus input par hi rehta hai, isliye `aria-activedescendant` active option ki id batata hai — arrow dabane par focus list mein nahi jaata, sirf yeh pointer badalta hai.
+
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. List clicks ka div hai, isliye arrows kuch nahi karte aur naam nahi hai. Control aisi list nahi thi jise keyboard use kar sake. Names wali list use karo, active index ke saath, aur escape se band karo. Google Maps suggestion pointer ke bina pahunchne layak honi chahiye. List ke naam hain aur keyboard path hai. Loading hit nahi hai.
 
 ## 4. Edges
@@ -119,6 +121,8 @@ Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. List clicks ka div hai, is
 ### 4.1 Stale
 
 Agar aap ek case dobara suna sako to samajh aa gaya hai ki Stale hits kya hai. Sirf latest id hits replace kar sakti hai. Purani error nayi list clear nahi karti, aur nayi error typed query delete nahi karti. Google Maps del ko drop kar deta hai jab Delhi ki request latest ho. Ids compare karo, yeh nahi ki kaun si response aakhir mein aayi. Agar user box clear kare, latest aage badha kar purani ids ka matlab hatao aur empty-query dikhao. Bolte waqt latest id ko arrival order se alag rakho, kyunki yeh dono ek cheez nahi hote.
+
+Purani request ko rokne ka asal tool `AbortController` hai: har request ke liye controller banao, uska `signal` fetch ko do, aur nayi query aane par purane par `abort()` bulao — browser woh request cancel kar deta hai aur promise `AbortError` se reject hota hai, jise error screen nahi banana. Phir bhi sequence id guard rakho, kyunki response abort se pehle aa chuka ho sakta hai; dono saath mein stale ko pakka rokte hain.
 
 Galat move likh lo, phir use badal do. Yeh isliye karo. Jo packet aakhir mein aaye woh jeetega, isliye slow del Delhi ko overwrite kar deta hai. Arrival order query order nahi hai. Request ke saath id store karo aur mismatch ignore karo. Google Maps ko del ki cities nahi dikhani chahiye jab user Delhi likh chuka ho. Main response ko latest id se match karta hoon. Arrival time decide nahi karti.
 
@@ -150,7 +154,8 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **2. API aur state.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki The response kya hai. Hit list pehle label ke saath ok return karti hai. Khaali list empty hai. Null error hai. Blank query search nahi banti. Google Maps stale, ok:Delhi, aur empty-query print karta hai. Khaali list ko network error mat maano. Server order rakho. Pehla hit server ka pehla hit hai. Bolte waqt empty hits ko error se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Keyboard.** The keys woh idea hai jiska naam pehle lena chahiye. Down aage badhta hai aur last item pe rukta hai. Up zero pe rukta hai. Escape list band karta hai aur query waise hi chhodta hai jaise type hui. Google Maps active:1, active:0, aur closed print karta hai. Khaali list kisi bhi arrow pe empty return karti hai. Band list pe Enter raw query submit kar sakta hai. Khuli list pe Enter active hit commit karta hai. Bolte waqt escape ko enter se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Edges.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Stale hits kya hai. Sirf latest id hits replace kar sakti hai. Purani error nayi list clear nahi karti, aur nayi error typed query delete nahi karti. Google Maps del ko drop kar deta hai jab Delhi ki request latest ho. Ids compare karo, yeh nahi ki kaun si response aakhir mein aayi. Agar user box clear kare, latest aage badha kar purani ids ka matlab hatao aur empty-query dikhao. Bolte waqt latest id ko arrival order se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **5. Edge.** Bahut tez typing purani city dikha sakti hai.
+- **5. Edge.** Bahut tez typing purani city dikha sakti hai. Nayi query purani ko `AbortController` se cancel kare, sequence id phir bhi guard rakhe; input combobox hai, list listbox, focus input par rehta hai.
+
 
 ## Practice Questions
 

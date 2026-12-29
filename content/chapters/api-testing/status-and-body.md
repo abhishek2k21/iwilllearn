@@ -2,14 +2,14 @@
 title: "Status and Body"
 slug: status-and-body
 section: api-testing
-description: "Status aur body ek response ke do checks hain. Status 200 ho aur state draft ho, to paid wala assert phir bhi fail hota hai."
+description: "Status aur body ek response ke do checks hain. Status 200 ho aur state draft ho, to paid wala assert phir bhi fail hota hai, aur create 200 nahi, Location ke saath 201 assert karta hai."
 tags: ["status", "body"]
 code: none
 template: concept
 interview:
   prompt: "An order endpoint returns 200 with state draft when the test expected paid. In 90 seconds: why is asserting status alone dangerous, and how do you structure the two checks?"
   junior: "Status 200 means API is working fine. If state is draft, that is backend logic issue, we will check manually and raise bug if needed."
-  senior: "Status answers whether the call was accepted; body answers whether the business result is right, so I assert both on every response with a matcher per path. A 200 carrying draft fails the paid assertion, which is exactly the silent-corruption case status-only suites miss. I keep expected values from the test's own setup data, not copied from a previous response, otherwise the test just agrees with whatever the server said."
+  senior: "Status answers whether the call was accepted; body answers whether the business result is right, so I assert both on every response with a matcher per path. A 200 carrying draft fails the paid assertion, which is exactly the silent-corruption case status-only suites miss. I keep expected values from the test's own setup data, not copied from a previous response, otherwise the test just agrees with whatever the server said. The exact code matters too: create is 201 with a Location header, read and login actions are 200."
 ---
 
 ## Why it matters
@@ -46,10 +46,14 @@ State aur name alag fields hain. Meera sahi ho to bhi draft galat reh sakta hai.
 
 Missing key alag fail hai. Agar body mein `state` ho hi nahi, to path ka matcher value paid nahi paata aur fail hota hai. Draft ka matlab key hai aur value galat hai. Missing ka matlab key gayab hai. Dono tickets alag hain. Is page ka sample draft dikhata hai, missing nahi, taaki 200 ke saath galat value saaf rahe. Developer ko pata chalna chahiye ki value badalni hai, key jodni nahi.
 
+### Create 201 maangta hai, read aur action 200 maangte hain
+
+Status ka sawal call ke saath badalta hai. `GET /cards/1` 200 maangta hai, kyunki woh maujood card ko padhta hai. `POST /cards` 201 maangta hai, kyunki woh card banata hai, aur woh `Location` header bhi maangta hai jo naye card ka naam deta hai. `POST /cards/1/pay` aur `POST /login` 200 maangte hain, kyunki woh action chalate hain aur kuch banate nahi. Create chain pe `statusCode(200)` likhna bekaar ka shortcut nahi hai: woh sahi API ko fail karta hai, aur use koi bhi 2xx tak dheela karna us API ko pass kar deta hai jo create pe galti se 200 deti hai. Exact number contract ka hissa hai, create pe bhi utna hi jitna state field hai.
+
 | | Status check | Body check |
 | --- | --- | --- |
 | Kya hai | Response ke number ka compare | Ek JSON path ki value ka compare |
-| Syntax | `statusCode(200)` | `body("name", equalTo("Meera"))` aur `body("fee", equalTo(40))` |
+| Syntax | Read pe `statusCode(200)`, create pe `statusCode(201)` | `body("name", equalTo("Meera"))` aur `body("fee", equalTo(40))` |
 | Kab use karo | Jab yeh poochna ho ki request accept hui | Jab yeh poochna ho ki field sahi hai |
 | Speed ya memory | Ek integer compare | Har path ek matcher, poori string nahi |
 | Common pitfall | 200 ko poora pass maan lena | Poori body ko ek string se equal karna |
@@ -78,12 +82,10 @@ class PaidCardTest {
 }
 ```
 
-Neeche ka result sample hai, aur yeh page kisi server ko call nahi karti.
+Neeche ka result sample test-runner line hai, aur yeh page kisi server ko call nahi karti. Pass hoti REST Assured chain khud kuch print nahi karti; runner method ko pass batata hai.
 
 ```output
-status 200
-name Meera
-fee 40
+PaidCardTest > nameAndFee() PASSED
 ```
 
 `statusCode(200)` number dekhta hai. Pehla `body` path `name` ko Meera se milata hai. Doosra `body` path `fee` ko number 40 se milata hai. Teeno pass hon to method pass hoti hai. State is chain mein nahi hai, isliye draft is method ko nahi todta.
@@ -123,6 +125,32 @@ Expected: paid
 ```
 
 Status 200 sample body ke saath aa sakta hai. `equalTo("paid")` draft ko accept nahi karta, isliye assertion fail hoti hai. Name Meera aur fee 40 is fail ko nahi rokte, kyunki yeh chain un paths ko nahi dekhti. Fail ka path `state` hai. Expected paid hai. Actual draft hai.
+Teesri chain card ko pehle banati hai. Uska status sawal 201 hai, 200 nahi, kyunki `POST /cards` naya resource banata hai, aur uska header sawal us resource ka `Location` hai. Body ke sawal naam aur shuru wali state draft hain, wahi draft jahan se doosri chain ka draft aaya tha.
+
+```java
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.equalTo;
+
+import io.restassured.http.ContentType;
+import org.junit.jupiter.api.Test;
+
+class CreateCardStatusTest {
+    @Test
+    void createIs201WithLocation() {
+        given().baseUri("https://example.com")
+                .contentType(ContentType.JSON)
+                .body("{\"name\": \"Meera\", \"fee\": 40}")
+            .when().post("/cards")
+            .then().statusCode(201)
+                .header("Location", "/cards/1")
+                .body("name", equalTo("Meera"))
+                .body("state", equalTo("draft"));
+    }
+}
+```
+
+Sample create response pe yeh chain pass hoti hai. Agar API wahi body 200 ke saath deti to `statusCode(201)` fail hota, aur woh fail sahi hai: body ka sahi hona galat status ko theek nahi karta, jaise sahi status galat state ko theek nahi karta. Dono checks dono taraf kaat te hain. `POST /cards/1/pay` ya `POST /login` jaisa action iske bajaye 200 maangta hai, kyunki woh kuch naya nahi banata.
+
 
 Khud try karo. Status 200 hai, name Meera hai, fee 40 hai, aur state draft hai. Pehli chain kya karti hai, aur doosri chain kya karti hai?
 
@@ -133,6 +161,7 @@ Pehli chain pass hoti hai, kyunki woh status, name, aur fee dekhti hai, state na
 ## Common mistakes
 
 - Sirf `statusCode(200)` ko pass kehna jab state draft ho.
+- Create pe `statusCode(200)` maangna, ya wahan koi bhi 2xx accept karna. Create `Location` header ke saath 201 hai.
 - Poori JSON ko ek string se `equalTo` karna, taaki field ka order test tod de.
 - Fee ko string `"40"` se milana jab body mein number 40 ho.
 - Status aur body ko ek line mein jod dena, phir 200 ko field padh lena.
@@ -144,7 +173,7 @@ Pehli chain pass hoti hai, kyunki woh status, name, aur fee dekhti hai, state na
 - **Teen facts.** Pehli chain status 200, name Meera, aur fee 40 ek saath maangti hai.
 - **Draft.** Doosri chain state paid maangti hai, sample body draft rakhti hai, aur assertion fail hoti hai.
 - **Path.** Har `body` call ek path ka naam rakhti hai, poori string ka order nahi.
-- **200 kaafi nahi.** Green status galat state ko pass nahi banata.
+- **200 kaafi nahi.** Green status galat state ko pass nahi banata, aur sahi body us 200 ko theek nahi karti jahan create pe 201 banta tha.
 
 Agla chapter JSON Schema hai. Wahan required fields aur unke types ek schema file se check hote hain.
 
@@ -156,10 +185,10 @@ Agla chapter JSON Schema hai. Wahan required fields aur unke types ek schema fil
 Status 200, name Meera, aur fee 40. `statusCode(200)` number dekhta hai. `body("name", equalTo("Meera"))` naam dekhta hai. `body("fee", equalTo(40))` number fee dekhta hai. State is chain mein nahi hai.
 :::
 
-2. Sample body mein state draft hai aur chain `equalTo("paid")` maangti hai. Result kya hai?
+2. Sample body mein state draft hai aur chain `equalTo("paid")` maangti hai. Result kya hai? Aur create chain kya maangti hai?
 
 :::answer
-Assertion fail hoti hai. Message path `state` likhta hai, expected paid dikhata hai, aur actual draft dikhata hai. Status 200 is fail ko nahi rokta. Name Meera aur fee 40 bhi nahi rokte, kyunki yeh assert unhe nahi dekhta.
+Assertion fail hoti hai. Message path `state` likhta hai, expected paid dikhata hai, aur actual draft dikhata hai. Status 200 is fail ko nahi rokta. Name Meera aur fee 40 bhi nahi rokte, kyunki yeh assert unhe nahi dekhta. Create chain `statusCode(201)`, `Location` header `/cards/1`, name Meera, aur state draft maangti hai, kyunki `POST /cards` naya resource banata hai.
 :::
 
 ## Interview Q&A
@@ -186,4 +215,10 @@ Server fields ka order badal sakta hai aur ek naya field jod sakta hai, jabki na
 Fee 40 string kyun nahi hai?
 ---
 Sample body mein fee JSON number 40 hai. `equalTo(40)` wahi number maangta hai. String `"40"` type alag hai, isliye number wala matcher use pass nahi karta. Status 200 type ko theek nahi karta. Path `fee` ka message batata hai ki value mili kis type ki. Report mein actual number likho, quotes mein text nahi.
+:::
+
+:::qa
+Create chain 201 kyun maangti hai jabki read chain 200 maangti hai?
+---
+`POST /cards` naya resource banata hai, isliye uska contract status 201 Created hai, naye card ka naam dene wale `Location` header ke saath, aur body check naam aur shuru wali state draft padhta hai. `GET /cards/1` sirf padhta hai, aur pay aur login jaise action kuch banate nahi, isliye woh 200 maangte hain. Exact code assert hota hai, koi bhi 2xx nahi, isliye create pe 200 dene wali API test fail karti hai.
 :::

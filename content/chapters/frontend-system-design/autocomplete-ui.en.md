@@ -112,6 +112,8 @@ closed
 
 Give the picture a name before you touch the tools. The name is A status. Tell assistive tech how many hits arrived and which one is active. Loading is not a result. Google Maps can announce three places, then the active name as arrows move. aria-activedescendant sits on the input and points at the active option. A plain div list is not enough. Do not steal arrow keys from the input until the list is open. When you speak, keep the count separate from loading.
 
+This pattern is called a combobox: the input carries `role="combobox"`, `aria-expanded`, and `aria-controls` pointing at the list id; the list is `role="listbox"` and each hit is `role="option"` with `aria-selected`. Focus stays on the input, so `aria-activedescendant` names the active option id. Pressing an arrow moves that pointer, not the focus.
+
 Say the trap out loud so you can hear it. The list is a div of clicks, so arrows do nothing and there is no name. The control was not a list the keyboard could use. Use a list with names, an active index, and escape to close. A Google Maps suggestion should be reachable without a pointer. The list has names and a keyboard path. Loading is not a hit.
 
 ## 4. Edges
@@ -119,6 +121,8 @@ Say the trap out loud so you can hear it. The list is a div of clicks, so arrows
 ### 4.1 Stale
 
 One case you can retell is enough to show that you understand Stale hits. Only the latest id may replace hits. An older error must not clear a newer list, and a newer error must not delete the typed query. Google Maps drops del once Delhi's request is latest. Compare ids, not which response happened to arrive last. If the user clears the box, cancel the meaning of older ids by moving latest forward and showing empty-query. When you speak, keep the latest id separate from arrival order.
+
+The real tool for stopping an old request is `AbortController`: create one per request, pass its `signal` to fetch, and call `abort()` on the previous one when a new query arrives. The browser cancels that request and the promise rejects with `AbortError`, which must not become an error screen. Keep the sequence-id guard anyway, because a response may already have arrived before the abort; together they reliably stop stale results.
 
 Write the wrong move down, then replace it. The last packet to arrive wins, so a slow del overwrites Delhi. Arrival order is not query order. Store the id with the request and ignore mismatches. Google Maps must not show del's cities after the user finished Delhi. I match the response to the latest id. Arrival time does not decide.
 
@@ -150,7 +154,8 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 - **2. API and state.** One case you can retell is enough to show that you understand The response. A hit list returns ok with the first label. An empty list is empty. Null is an error. A blank query never becomes a search. Google Maps prints stale, ok:Delhi, and empty-query. Do not treat an empty list as a network error. Keep the server order. The first hit is the server's first hit. When you speak, keep empty hits separate from an error.
 - **3. Keyboard.** The keys is the idea to name first. Down moves forward and stops at the last item. Up stops at zero. Escape closes the list and leaves the query as typed. Google Maps prints active:1, active:0, and closed. An empty list returns empty for any arrow. Enter on a closed list can submit the raw query. Enter on an open list commits the active hit. When you speak, keep escape separate from enter.
 - **4. Edges.** One case you can retell is enough to show that you understand Stale hits. Only the latest id may replace hits. An older error must not clear a newer list, and a newer error must not delete the typed query. Google Maps drops del once Delhi's request is latest. Compare ids, not which response happened to arrive last. If the user clears the box, cancel the meaning of older ids by moving latest forward and showing empty-query. When you speak, keep the latest id separate from arrival order.
-- **5. Edge.** Very fast typing can show an older city.
+- **5. Edge.** Very fast typing can show an older city. A new query cancels the old with `AbortController`, the sequence id still guards; the input is a combobox, the list a listbox, focus stays on the input.
+
 
 ## Practice Questions
 

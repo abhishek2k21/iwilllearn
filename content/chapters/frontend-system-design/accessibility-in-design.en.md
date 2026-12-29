@@ -97,6 +97,8 @@ In review, hunt for this pattern first. The stylesheet sets outline to none so t
 
 An error message is the idea to name first. An error message is text tied to the field. Colour can support it. Colour cannot be the only signal. IRCTC should say the station was not found, not only turn the box red. Move focus to the first error or announce it, so the user does not hunt. Do not put the only message in a placeholder. When you speak, keep text separate from colour.
 
+To announce a status change without moving focus, use an `aria-live` region: the element must already be on the page, then changing its text makes the screen reader announce the new text. `polite` waits its turn and fits everyday updates; `assertive` interrupts, so keep it for truly urgent errors. Check contrast as a number too: at least 4.5:1 for normal text and 3:1 for large text and UI parts like buttons. Light grey text on white often falls below that, so "it looks visible" is not enough.
+
 Retire this slip before it becomes a habit. The box turns red and there is no sentence, so the user does not know what to fix. Colour was the only channel. Write the sentence next to the field and link it. An IRCTC date error should say the date is in the past. Errors are text tied to the field. Colour is extra.
 
 ### 3.2 Keyboard first
@@ -141,7 +143,8 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 - **2. Keyboard.** One case you can retell is enough to show that you understand Tab order. Tab order is the sequence of visible controls. Hidden items are skipped. The sequence should match the visual top to bottom. IRCTC prints from,search, empty, and from,to,search. Do not use a positive tab index to force a clever order. Fix the source order. A modal dialog should contain tab until it closes, then return focus to the button that opened it. When you speak, keep visual order separate from tab order.
 - **3. Errors.** An error message is the idea to name first. An error message is text tied to the field. Colour can support it. Colour cannot be the only signal. IRCTC should say the station was not found, not only turn the box red. Move focus to the first error or announce it, so the user does not hunt. Do not put the only message in a placeholder. When you speak, keep text separate from colour.
 - **4. How to say it.** One case you can retell is enough to show that you understand Three points. Define the accessibility tree, say the tab order, and say errors are text. IRCTC's two files show the name and the tab sequence. Mention the focus ring if they ask what not to remove. Do not quote a company accessibility score. When you speak, keep the tree separate from a score.
-- **5. Edge.** A node without a name stays nameless.
+- **5. Edge.** A node without a name stays nameless. Announce status with `aria-live="polite"` without moving focus; text contrast at least 4.5:1, and 3:1 for large text and UI parts.
+
 
 ## Practice Questions
 

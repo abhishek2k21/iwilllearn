@@ -2,14 +2,14 @@
 title: "REST Assured"
 slug: rest-assured
 section: api-testing
-description: "REST Assured Java library hai jo request bhejti hai aur test method mein status aur body check karti hai. Chain given, when, aur then se padhi jaati hai."
+description: "REST Assured Java library hai jo request bhejti hai aur test method mein status aur body check karti hai: read pe 200, create pe Location ke saath 201. Chain given, when, aur then se padhi jaati hai."
 tags: ["rest-assured", "given-when-then"]
 code: none
 template: concept
 interview:
   prompt: "You must move API checks from Postman into the Java CI build. In 90 seconds: how does a REST Assured test read, and where do its assertions give separate blame?"
   junior: "REST Assured is a Java library for API testing. We write given when then and check status code. It is better than Postman because it runs in CI."
-  senior: "The chain reads given for setup like auth header and body, when for the call, then for assertions, so one method shows request and expectation together. Status and body get separate matchers, meaning a 200 with state draft fails only the state assert and blame stays precise. It sits on the test classpath and runs under Maven, so the trade-off versus Postman is slower authoring but a suite that gates every merge."
+  senior: "The chain reads given for setup like auth header and body, when for the call, then for assertions, so one method shows request and expectation together. Status and body get separate matchers, meaning a 200 with state draft fails only the state assert and blame stays precise. Create asserts 201 plus the Location header and extracts the id; a pay or login action asserts 200. It sits on the test classpath and runs under Maven, so the trade-off versus Postman is slower authoring but a suite that gates every merge."
 ---
 
 ## Why it matters
@@ -28,7 +28,7 @@ Chhota example base `https://example.com` rakhta hai, path `/cards/1` padhta hai
 
 `given()` request ki taiyari shuru karta hai. `baseUri` host aur scheme rakhta hai, jaise `https://example.com`. Path is call mein nahi hota, kyunki host kai tests mein same rehta hai aur path har card pe badalta hai. `when()` action shuru karta hai. `get("/cards/1")` us card ko padhta hai. Yeh naya card nahi banata. `then()` response aane ke baad check shuru karta hai. `statusCode(200)` exact number maangta hai. `body("name", equalTo("Meera"))` JSON path `name` padhta hai aur Hamcrest se value milata hai.
 
-Order isliye fixed hai kyunki then ko response chahiye, response when se aata hai, aur when ko base given se chahiye. Aap then ko given se pehle nahi chala sakte. Har dot agle stage ka object lautata hai: `given()` setup, `when()` action, `get` response, aur `then()` check wala object. Isliye aap line tod sakte ho aur padhne wala phir bhi upar se neeche chalta hai. Beech ki value tab milti hai jab aap `extract()` lagate ho; woh khud screen pe kuch nahi likhta. Is chapter ka check extract nahi maangta. Woh `then()` pe rukta hai, kyunki sawal result ka hai, beech ki copy ka nahi.
+Order isliye fixed hai kyunki then ko response chahiye, response when se aata hai, aur when ko base given se chahiye. Aap then ko given se pehle nahi chala sakte. Har dot agle stage ka object lautata hai: `given()` setup, `when()` action, `get` response, aur `then()` check wala object. Isliye aap line tod sakte ho aur padhne wala phir bhi upar se neeche chalta hai. Beech ki value tab milti hai jab aap `extract()` lagate ho; woh khud screen pe kuch nahi likhta. Read wala check `then()` pe rukta hai, kyunki sawal result ka hai. Neeche wali create method `extract()` use karti hai, kyunki agli request ko woh id chahiye jo server ne abhi di hai.
 
 `equalTo` wahi value maangta hai jo aap likhte ho. Meera aur meera alag hain, kyunki letter ka case bhi value ka hissa hai. Server chhote letters bheje to matcher fail karta hai, aur yeh fail sahi hai jab contract bade M se Meera likhta hai. Path `/cards/1` ko body mat samjho. `name` response ke andar ka field hai. Dono ko ek string mein jodoge to aap address ko naam padh loge.
 
@@ -37,6 +37,10 @@ Order isliye fixed hai kyunki then ko response chahiye, response when se aata ha
 Server 500 de to `statusCode(200)` fail hota hai. Host sahi ho sakta hai aur path sahi ho sakta hai. Fail check pe hota hai, base pe nahi. Isliye aap given ko tab blame nahi karte jab number galat ho. Server 200 de aur naam Asha ho to status wala hissa pass hota hai aur `body` wala hissa fail hota hai. Message path `name` likhta hai. Aap poori body ko aankh se mat padho jab matcher expected aur actual dikha de. Matcher Meera maangta hai aur Asha paata hai, to ticket field ka hai.
 
 Dono checks ek hi `then()` pe isliye hain taaki pehla green doosre bug ko chhupa na sake. Sirf `statusCode(200)` likhoge to galat naam nikal jaayega. Sirf naam likhoge to 500 ke saath purana naam pass ban sakta hai, kyunki server ne purani copy bhej di aur khud fail ho gaya. Chain dono maangti hai. `given()` pe `log().all()` request dikhata hai aur `then()` pe wahi call response dikhata hai. Dono sirf log hain, check nahi. Log ko assert ki jagah mat rakho, kyunki log kuch compare nahi karta; galat naam bhi log mein chhap kar nikal jaayega.
+
+### Create body wala POST hai, aur woh 201 expect karta hai
+
+Padhne ko body nahi chahiye, isliye `given` sirf base rakhta hai. Banana data bhejta hai, isliye `given` `.contentType(ContentType.JSON)` aur JSON text ke saath `.body(...)` bhi rakhta hai, aur `when` `get` ke bajaye `post("/cards")` call karta hai. Asserts contract ke saath badalte hain: `statusCode(201)` kyunki naya resource bana hai, `.header("Location", "/cards/1")` kyunki response ko batana hai ki naya card kahan rehta hai, aur naam aur shuru wali state draft ke body matchers. Yahan `statusCode(200)` likhna sahi API ko fail kar dega, aur koi bhi 2xx accept karna us API ko bhi pass kar dega jo create pe galti se 200 deti hai. Wahi exact code assert karo jo contract waada karta hai.
 
 ### Library test classpath pe aati hai
 
@@ -97,14 +101,42 @@ class ReadCardTest {
 }
 ```
 
-Neeche ka result sample hai, aur yeh page kisi server ko call nahi karti.
+Neeche ka result sample test-runner line hai, aur yeh page kisi server ko call nahi karti. Pass hoti chain khud kuch print nahi karti; runner method ko pass batata hai.
 
 ```output
-status 200
-name Meera
+ReadCardTest > nameIsMeera() PASSED
 ```
 
 `baseUri` host set karta hai, isliye `get` sirf path likhta hai. `statusCode(200)` pehla assert hai. `body("name", equalTo("Meera"))` doosra assert hai. Dono pass hon to method khatam hoti hai aur runner use pass kehta hai. Naam Asha ho to doosra assert fail hota hai, chahe status 200 ho. Status 500 ho to pehla assert fail hota hai, chahe naam Meera ho.
+Doosri method card banati hai. `given` ab `Content-Type` header aur JSON body bhi rakhta hai, `when` `/cards` pe post karta hai, aur `then` 201, `Location` header, aur shuru wali state draft maangta hai. `extract()` phir nayi id test ko wapas de deta hai, isliye aage wali read copy kiye number ke bajaye use use kar sakti hai.
+
+```java
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.equalTo;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import io.restassured.http.ContentType;
+import org.junit.jupiter.api.Test;
+
+class CreateCardTest {
+    @Test
+    void createReturns201() {
+        int id = given().baseUri("https://example.com")
+                .contentType(ContentType.JSON)
+                .body("{\"name\": \"Meera\", \"fee\": 40}")
+            .when().post("/cards")
+            .then().statusCode(201)
+                .header("Location", "/cards/1")
+                .body("name", equalTo("Meera"))
+                .body("state", equalTo("draft"))
+                .extract().path("id");
+        assertEquals(1, id);
+    }
+}
+```
+
+Sample result pass hai: status 201, `Location` `/cards/1`, name Meera, state draft, aur extract ki hui id 1 hai. Agar yeh API create pe 200 deti to sahi body ke saath bhi `statusCode(201)` fail hota, kyunki naya resource bana hai. Action alag hai: `post("/cards/1/pay")` `statusCode(200)` aur `body("state", equalTo("paid"))` maangta hai, kyunki pay maujood card ko badalta hai aur kuch banata nahi. Login bhi wahi shape hai: `post("/login")` 200 aur token field expect karta hai.
+
 
 Khud try karo. Status 200 hai aur JSON path `name` ki value Asha hai. Kaun sa matcher fail karta hai, aur given kyun blame nahi hota?
 
@@ -116,6 +148,7 @@ Khud try karo. Status 200 hai aur JSON path `name` ki value Asha hai. Kaun sa ma
 
 - `given()` ke upar `statusCode` likh dena. Status response ka hissa hai, setup ka nahi.
 - Sirf `statusCode(200)` rakhna aur `name` chhod dena, taaki Asha pass ban jaaye.
+- Create pe `statusCode(200)` maangna. Naya resource `Location` header ke saath 201 hai; 200 read, login, aur pay ke liye hai.
 - Meera aur meera ko same maan lena. `equalTo` case bhi dekhta hai.
 - Static import bhool jaana, phir `given` aur `equalTo` compile nahi hote.
 - Dono artifacts ka version alag rakhna. Schema ki class baad mein chain se alag pad jaati hai.
@@ -124,7 +157,7 @@ Khud try karo. Status 200 hai aur JSON path `name` ki value Asha hai. Kaun sa ma
 
 - **Library.** REST Assured request bhejti hai aur response ko test method ke `then()` pe check karti hai.
 - **Teen calls.** Given base rakhta hai, when path padhta hai, aur then status aur name maangta hai.
-- **Dono asserts.** Status 200 aur name Meera ek saath chahiye, warna galat field green ho jaati hai.
+- **Dono asserts.** Status aur body ek saath chahiye: read pe Meera ke saath 200, create pe `Location` aur draft ke saath 201, warna galat field green ho jaati hai.
 - **Version.** `rest-assured` aur `json-schema-validator` dono 5.5.0 hain, scope test hai.
 - **Blame.** Galat number ya galat naam `then()` pe fail hota hai, base pe nahi.
 
@@ -138,10 +171,10 @@ Agla chapter Status and Body hai. Wahan ek chain status, name, aur fee teenon ko
 `statusCode(200)` aur `body("name", equalTo("Meera"))` likhe jaate hain. Dono `then()` pe hain. Given sirf base rakhta hai. When sirf path padhta hai. Check response aane ke baad chalta hai.
 :::
 
-2. Server naam Asha bheje aur status 200 ho. Method pass hoti hai ya fail, aur wajah kya hai?
+2. Server read pe naam Asha bheje aur status 200 ho. Method pass hoti hai ya fail, aur wajah kya hai? Create method iske bajaye kaun sa status maangti hai?
 
 :::answer
-Method fail hoti hai. `equalTo("Meera")` Asha ko accept nahi karta. Status wala assert pass ho sakta hai. Naam wala assert chain ko fail karta hai, isliye galat field chhupti nahi.
+Method fail hoti hai. `equalTo("Meera")` Asha ko accept nahi karta. Status wala assert pass ho sakta hai. Naam wala assert chain ko fail karta hai, isliye galat field chhupti nahi. Create method `Location` header ke saath `statusCode(201)` maangti hai, kyunki `POST /cards` naya resource banata hai; pay aur login action 200 maangte hain.
 :::
 
 ## Interview Q&A
@@ -168,4 +201,10 @@ Yeh JSON path `name` ki value ko Meera se milata hai. Hamcrest `equalTo` wahi le
 Dono jars ka scope test kyun hai?
 ---
 `rest-assured` aur `json-schema-validator` version 5.5.0 test run mein chahiye, app ke users ko nahi. Scope test unhe test classpath pe rakhta hai. Dono ka version same rakho, warna compile ya run ke time class mismatch aa sakta hai. Is chapter ki chain schema class call nahi karti. Version pom mein ek jagah likha rehta hai.
+:::
+
+:::qa
+REST Assured mein create test read test se kaise alag hai?
+---
+`given` `.contentType(ContentType.JSON)` aur JSON `.body(...)` jodta hai, `when` `post("/cards")` call karta hai, aur `then` `statusCode(201)`, `Location` header, aur body fields assert karta hai, kyunki naya resource bana hai. `extract().path("id")` nayi id agli call ke liye test ko de deta hai. Read, login, ya pay action iske bajaye 200 assert karta hai, kyunki kuch naya nahi banta.
 :::

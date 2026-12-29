@@ -52,6 +52,8 @@ rejected
 
 Tools se pehle picture ka naam lo. Naam Static HTML hai. Static HTML build time pe banta hai aur reuse hota hai. SSR us moment pe dubara chal sakta hai jab data us waqt pe depend kare. Netflix help article static ho sakta hai. Jo titles ki row aaj badle woh SSR ho sakti hai. Dono hydrate ho sakte hain agar page pe buttons hon. Ek title ke liye poori site rebuild mat karo agar tag ya request-time read us hisse ko refresh kar sake. Bolte waqt static ko request SSR se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
+Static page ko samay-samay par taaza karne ko ISR (Incremental Static Regeneration) kehte hain: page build par banta hai, revalidation window ke baad pehli request purana page paati hai jabki peeche naya ban jaata hai, isliye catalogue sasta bhi hai aur ghanto purana bhi nahi. SEO isiliye static aur SSR ko pasand karta hai: search crawler ko taiyaar HTML aur meta tags milte hain, khaali shell aur JavaScript ka intezar nahi.
+
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Title list ek mahine ke liye static hai, isliye naya show dikhta hi nahi. HTML content ke badalne se zyada der jam gaya. Jab list badle rebuild ya revalidate karo, ya us list ko request pe render karo. Netflix row ko naya title dikhane ke liye mahina nahi rukna chahiye. Static us content ke liye hai jo ruk sake. Fresh rows request-time ya revalidated hain.
 
 ## 2. Hydration
@@ -59,6 +61,8 @@ Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Title list ek mahine ke li
 ### 2.1 Handlers
 
 Agar aap ek case dobara suna sako to samajh aa gaya hai ki Hydration kya hai. Hydration woh step hai jisme browser handlers aur state us HTML pe chipkaata hai jo pehle aa chuka hai. Netflix hydrated, html-only, aur rejected print karta hai. Jo text dikhe woh server ke bheje text se milna chahiye, warna attach step fail ho sakta hai. html-only us page ke liye theek hai jisme buttons na hon. Play button ko handlers chahiye. Bolte waqt hydrated ko html-only se alag rakho, kyunki yeh dono ek cheez nahi hote.
+
+Hydration ka kharcha kam karne ke do raaste hain. Islands mein page ka zyada hissa static HTML rehta hai aur sirf interactive hisse — search box, cart button — hydrate hote hain. Edge rendering mein SSR user ke kareeb wale CDN server par hota hai, isliye pehla byte jaldi aata hai; par data door ho to woh fayda database ki doori kha sakti hai, isliye edge tab jab page halka ho aur data kareeb ya cache ho.
 
 Galat move likh lo, phir use badal do. Yeh isliye karo. Server local time print karta hai aur browser alag time, isliye hydration warn karta hai. Dono HTML strings same nahi thi. Time sirf client pe render karo, ya server se ek agreed string bhejo. Netflix row ka text server aur browser ke beech nahi badalna chahiye. Main tabhi hydrate karta hoon jab HTML mile. Do alag text render nahi karta.
 
@@ -140,7 +144,8 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **2. Hydration.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Hydration kya hai. Hydration woh step hai jisme browser handlers aur state us HTML pe chipkaata hai jo pehle aa chuka hai. Netflix hydrated, html-only, aur rejected print karta hai. Jo text dikhe woh server ke bheje text se milna chahiye, warna attach step fail ho sakta hai. html-only us page ke liye theek hai jisme buttons na hon. Play button ko handlers chahiye. Bolte waqt hydrated ko html-only se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Kya share na karein.** Shared or private woh idea hai jiska naam pehle lena chahiye. SSR HTML tabhi share karo jab har viewer same bytes dekh sake. Naam, continue list, ya cookie use private bana deti hai. Netflix public title page cache kar sakta hai aur continue row ko per user render kar sakta hai. Agar sure na ho, us HTML ko shared cache mein mat daalo. Login ke baad CSR ek valid choice hai poori private screen ke liye. Bolte waqt public title ko account page se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki The sentence kya hai. Mode ka naam lo, kaho hydration kya karti hai, aur kaho kya share nahi karna. Netflix ki do files paint label aur hydrate label dikhati hain. SSR ko pehli baar yeh define karo: server HTML browser ke draw se pehle. Company ka render time invent mat karo. Bolte waqt mode ko metric se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **5. Edge.** Server HTML slow data pe bhi late ho sakta hai.
+- **5. Edge.** Server HTML slow data pe bhi late ho sakta hai. ISR static ko revalidation se taaza rakhta hai, crawler ko taiyaar HTML milta hai; edge kareeb render karta hai, islands sirf interactive hisse hydrate karte hain.
+
 
 ## Practice Questions
 

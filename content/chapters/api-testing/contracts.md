@@ -18,7 +18,7 @@ Client name padhta hai aur state paid ya draft samajh kar agla step chalata hai.
 
 ## Definition
 
-Contract woh list hai jisme required keys aur allowed values hain jinpe client tik sakta hai. English mein ise contract kehte hain. Required key gayab ho to client tootta hai. Allowed value ke bahar ki state bhi client ko todti hai.
+Contract woh list hai jisme required keys aur allowed values hain jinpe client tik sakta hai. English mein ise contract kehte hain. Response padhne wala client consumer hai; use bhejne wali API provider hai. Required key gayab ho to consumer tootta hai. Allowed value ke bahar ki state bhi consumer ko todti hai.
 
 Is page pe name required hai. State ka enum `paid` aur `draft` hai. Mystery us enum mein nahi hai, isliye check fail hota hai. Chhota example schema file required name aur state rakhti hai, aur REST Assured `matchesJsonSchemaInClasspath` se poori body milati hai. `containsString("paid")` yahi check nahi hai, kyunki text `not paid` un letters ko chhupa leta hai.
 
@@ -26,15 +26,15 @@ Is page pe name required hai. State ka enum `paid` aur `draft` hai. Mystery us e
 
 ### List sample se pehle likhi jaati hai
 
-Contract ek sample response nahi hai. Sample aaj paid dikha sakta hai aur kal mystery. Client us sample ko yaad karke code likhta hai, phir producer nayi state bhej deta hai. Test jo sirf kal ki body save kare, woh mystery ko tab pakdega jab user pehle toot chuka ho. Contract pehle likha jaata hai. Is page pe do cheezein hain jinpe client tikta hai. Name hona chahiye, kyunki screen word padhti hai. State sirf paid ya draft hona chahiye, kyunki agla step in do values pe likha hai.
+Contract ek sample response nahi hai. Sample aaj paid dikha sakta hai aur kal mystery. Client us sample ko yaad karke code likhta hai, phir provider nayi state bhej deta hai. Test jo sirf kal ki body save kare, woh mystery ko tab pakdega jab user pehle toot chuka ho. Contract pehle likha jaata hai. Is page pe do cheezein hain jinpe client tikta hai. Name hona chahiye, kyunki screen word padhti hai. State sirf paid ya draft hona chahiye, kyunki agla step in do values pe likha hai.
 
-`card-contract.json` `required` mein name aur state rakhta hai. `state` ki `enum` array `paid` aur `draft` hai. Paid pass hota hai. Draft bhi pass hota hai. Mystery fail hota hai. Dono allowed values prove honi chahiye, sirf reject nahi dikhate. Agar aap sirf mystery chalaoge to yeh pata nahi chalega ki paid ab bhi list mein hai. Happy body aur unknown body dono is chapter ke sample hain.
+`card-contract.json` consumer ki expectation hai, schema file ke roop mein likhi hui. Woh `required` mein name aur state rakhta hai. `state` ki `enum` array `paid` aur `draft` hai. Yahi check CI mein provider ke against chalana renamed field ya nayi state ko release se pehle pakadta hai, consumer tootne ke baad nahi. Paid pass hota hai. Draft bhi pass hota hai. Mystery fail hota hai. Dono allowed values prove honi chahiye, sirf reject nahi dikhate. Agar aap sirf mystery chalaoge to yeh pata nahi chalega ki paid ab bhi list mein hai. Happy body aur unknown body dono is chapter ke sample hain.
 
 ### Matcher poori value maangta hai, containsString nahi
 
 `body(matchesJsonSchemaInClasspath("card-contract.json"))` file ko poori body se milata hai. File classpath pe `src/test/resources` mein rehti hai, jaise JSON Schema chapter ki file. Enum keyword state ki poori value dekhta hai. `paid` match hota hai. `draft` match hota hai. `mystery` list mein nahi hai, isliye validator fail karta hai.
 
-Rule ka ek hissa Hamcrest se bhi likha jaata hai, bina substring matcher ke. `body("name", notNullValue())` sirf kehta hai ki name null nahi hai; number ya khaali string bhi isse pass ho jaayegi, isliye yeh schema ke `type: string` se kamzor hai. `body("state", anyOf(equalTo("paid"), equalTo("draft")))` kehta hai ki state in do values mein se ek hai. Mystery `anyOf` se bahar hai, isliye matcher fail hota hai. `containsString("paid")` galat tool hai. Body `"state":"not paid"` un letters ko andar rakhti hai, aur containsString pass ho jaata hai. Client `not paid` ko paid nahi maanta. Poori value ka `equalTo` ya enum yeh jhoot rokta hai.
+Rule ka ek hissa Hamcrest se bhi likha jaata hai, bina substring matcher ke. `body("name", notNullValue())` sirf kehta hai ki name null nahi hai; number ya khaali string bhi isse pass ho jaayegi, isliye yeh schema ke `type: string` aur `minLength: 1` se kamzor hai, jo khaali naam bhi reject karta hai. `body("state", anyOf(equalTo("paid"), equalTo("draft")))` kehta hai ki state in do values mein se ek hai. Mystery `anyOf` se bahar hai, isliye matcher fail hota hai. `containsString("paid")` galat tool hai. Body `"state":"not paid"` un letters ko andar rakhti hai, aur containsString pass ho jaata hai. Client `not paid` ko paid nahi maanta. Poori value ka `equalTo` ya enum yeh jhoot rokta hai.
 
 Missing name aur unknown state alag todte hain. Missing name ka matlab key hai hi nahi. Client ko value milegi hi nahi. Unknown state ka matlab key hai aur value enum se bahar hai. Developer ko pata chalna chahiye ki field jodni hai ya value hatani hai. Ek shabd fail yeh nahi kehta. Schema ka message keyword likhta hai: required, ya enum. Report mein woh keyword copy karo.
 
@@ -42,7 +42,7 @@ Missing name aur unknown state alag todte hain. Missing name ka matlab key hai h
 
 Client key ke naam se padhta hai, byte ke order se nahi padhta. Name pehle aaye ya state pehle, contract tab tak theek hai jab required key maujood ho aur state enum mein ho. Order badalne se client nahi tootta. Key hatne se tootta hai. Value list se bahar jaane se bhi tootta hai. Isliye aap poori JSON string ko `equalTo` nahi karte. Path aur schema key se padhte hain.
 
-`additionalProperties` true rakho jab client extra key pe na tike. Nayi key, jaise city, contract ko nahi todti. State ki enum ko city ki tarah mat khol dena. State pe agla step hai, isliye list band hai. Name ki value Meera ho ya Asha, type string hone se required pass hota hai. State pe type ke saath enum hai, isliye har string pass nahi hoti. Mystery string hai, phir bhi fail hai. Type akela allowed value nahi hai.
+`additionalProperties` true rakho jab client extra key pe na tike. Nayi key, jaise city, contract ko nahi todti. State ki enum ko city ki tarah mat khol dena. State pe agla step hai, isliye list band hai. Name ki value Meera ho ya Asha, non-empty string hone se required pass hota hai; `"name": ""` `minLength` pe fail hota hai. State pe type ke saath enum hai, isliye har string pass nahi hoti. Mystery string hai, phir bhi fail hai. Type akela allowed value nahi hai.
 
 | | Required key | Allowed enum |
 | --- | --- | --- |
@@ -56,15 +56,17 @@ Required key tab chuno jab field gayab ho, kyunki client ko value milegi hi nahi
 
 ## Example
 
-Contract file name ko required rakhti hai aur state ko paid ya draft tak rakhti hai.
+Contract file name ko required aur non-empty rakhti hai, aur state ko paid ya draft tak rakhti hai.
 
 ```json
 {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CardContract",
   "type": "object",
   "required": ["name", "state"],
   "properties": {
-    "name": { "type": "string" },
-    "state": { "enum": ["paid", "draft"] }
+    "name": { "type": "string", "minLength": 1 },
+    "state": { "type": "string", "enum": ["paid", "draft"] }
   },
   "additionalProperties": true
 }
@@ -86,7 +88,7 @@ class CardContractTest {
     void nameAndStateStayInContract() {
         given().baseUri("https://example.com")
             .when().get("/cards/1")
-            .then()
+            .then().statusCode(200)
                 .body(matchesJsonSchemaInClasspath("card-contract.json"))
                 .body("name", notNullValue())
                 .body("state", anyOf(equalTo("paid"), equalTo("draft")));
@@ -94,7 +96,16 @@ class CardContractTest {
 }
 ```
 
-Neeche ki body sample hai, aur yeh page kisi server ko call nahi karti. State mystery hai.
+Contract ko satisfy karne wala provider reply aisa dikhta hai. Ek card padhna 200 hai. `POST /cards` se card banana 201 deta hai, naye card ke `Location` header ke saath, aur body ko wahi contract satisfy karna hota hai; status bhi contract ka hissa hai, sirf keys nahi.
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"id": 1, "name": "Meera", "fee": 40, "state": "paid"}
+```
+
+Neeche ki body sample hai, aur yeh page kisi server ko call nahi karti. State mystery hai, isliye yeh provider reply contract todta hai.
 
 ```json
 {
@@ -125,10 +136,11 @@ Khud try karo. Body `{"state":"paid"}` ho, name gayab ho. Kaun sa hissa fail hot
 - Mystery ko default paid maan lena.
 - Missing name aur unknown state ko ek shabd fail mein jod dena.
 - State ki enum ko khol dena sirf isliye ki `additionalProperties` true hai.
+- Provider pe field rename karna ya nayi state jodna, consumer contract ko usi change mein update kiye bina. Nayi enum value us consumer ke liye breaking change hai jo state pe switch karta hai.
 
 ## Summary
 
-- **Contract.** Required keys aur allowed values ki list hai jinpe client tikta hai.
+- **Contract.** Consumer ki required keys, allowed values, aur expected status ki list hai jo provider ko rakhni hai.
 - **Enum.** State sirf `paid` ya `draft` ho sakta hai. Dono pass hain.
 - **Mystery.** Unknown state list mein nahi hai, isliye schema aur `anyOf` fail hote hain.
 - **Poori value.** `equalTo` aur enum poori state maangte hain. `containsString` letters se jhoot pass karta hai.
@@ -155,7 +167,7 @@ Mystery `paid` ya `draft` nahi hai. Schema ka enum pehli `body(...)` call mein f
 :::qa
 API contract kya hai?
 ---
-Contract woh list hai jisme required keys aur allowed values hain jinpe client tik sakta hai. Is page pe name required hai aur state ka enum paid aur draft hai. Sample response contract nahi hai, kyunki kal producer nayi state bhej sakta hai. List pehle likhi jaati hai. REST Assured use schema file ya body matchers se check karti hai.
+Contract consumer ki required keys aur allowed values ki list hai jo provider ko rakhni hai. Is page pe name required aur non-empty hai, aur state ka enum paid aur draft hai. Sample response contract nahi hai, kyunki kal provider nayi state bhej sakta hai. List pehle likhi jaati hai, aur use CI mein provider ke against chalana rename ya nayi enum value ko release se pehle pakadta hai. REST Assured use schema file ya body matchers se check karti hai, expected status ke saath.
 :::
 
 :::qa

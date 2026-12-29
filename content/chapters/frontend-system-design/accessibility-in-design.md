@@ -97,6 +97,8 @@ Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Stylesh
 
 An error message woh idea hai jiska naam pehle lena chahiye. Error message field se juda text hai. Colour use support kar sakta hai. Colour akela signal nahi ho sakta. IRCTC ko kehna chahiye station nahi mila, sirf box laal nahi karna. Focus pehli error pe lao ya use announce karo, taaki user khoje nahi. Akela message placeholder mein mat rakho. Bolte waqt text ko colour se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
+Status change bina focus ghumaye sunana ho to `aria-live` region use karo: woh element pehle se page par ho, phir uska text badlo, screen reader naya text announce karega. `polite` apni baari ka intezar karta hai, roz ke updates ke liye wahi sahi hai; `assertive` beech mein tokta hai, sirf asal urgent error ke liye rakho. Contrast bhi number se check karo: aam text ke liye kam se kam 4.5:1, bade text aur button jaise UI hisso ke liye 3:1 — halka grey text safed par aksar isse neeche girta hai, isliye sirf "dikhta to hai" kaafi nahi.
+
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Box laal ho jaata hai aur koi sentence nahi, isliye user ko nahi pata kya theek kare. Colour akela channel tha. Sentence field ke paas likho aur use link karo. IRCTC date error ko kehna chahiye date past mein hai. Errors field se juda text hain. Colour extra hai.
 
 ### 3.2 Keyboard pehle
@@ -141,7 +143,8 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **2. Keyboard.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Tab order kya hai. Tab order visible controls ki sequence hai. Hidden items skip hote hain. Sequence visual upar se neeche se milni chahiye. IRCTC from,search, empty, aur from,to,search print karta hai. Positive tab index se chaalak order mat banao. Source order theek karo. Modal dialog tab ko andar rakhega jab tak woh band na ho, phir focus us button pe lautega jisne use khola. Bolte waqt visual order ko tab order se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Errors.** An error message woh idea hai jiska naam pehle lena chahiye. Error message field se juda text hai. Colour use support kar sakta hai. Colour akela signal nahi ho sakta. IRCTC ko kehna chahiye station nahi mila, sirf box laal nahi karna. Focus pehli error pe lao ya use announce karo, taaki user khoje nahi. Akela message placeholder mein mat rakho. Bolte waqt text ko colour se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Accessibility tree define karo, tab order kaho, aur kaho errors text hain. IRCTC ki do files naam aur tab sequence dikhati hain. Agar woh poochein kya nahi hatana, to focus ring ka zikr karo. Company ka accessibility score quote mat karo. Bolte waqt tree ko score se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **5. Edge.** Bina name ke node nameless rehta hai.
+- **5. Edge.** Bina name ke node nameless rehta hai. Status `aria-live="polite"` se announce karo bina focus ghumaye; text contrast kam se kam 4.5:1, bade text aur UI hisso ke liye 3:1.
+
 
 ## Practice Questions
 

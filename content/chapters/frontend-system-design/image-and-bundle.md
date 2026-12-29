@@ -23,6 +23,8 @@ Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Har product photo 1600
 
 A sized file woh idea hai jiska naam pehle lena chahiye. Woh sabse chhoti file chuno jo us width pe sharp lage. Teen naam lesson buckets hain, kisi company ka CDN nahi. Flipkart img-400, img-800, aur img-1600 print karta hai. High density screen agla bucket chahe to theek hai. Use original camera file nahi chahiye. Kaho built file measure karoge. Byte count invent mat karo. Bolte waqt sized file ko original se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
+Asal HTML mein yeh `srcset` aur `sizes` se hota hai: `srcset` har file ki width batata hai (jaise `img-400.jpg 400w, img-800.jpg 800w`), `sizes` batata hai image screen par kitni chaudi dikhegi, aur browser dono milakar file chunta hai. Chunte waqt woh DPR (device pixel ratio) bhi dekhta hai: DPR 2 wale phone par 400 CSS pixel chaudi jagah ke liye lagbhag 800 pixel ki file sharp lagti hai. Format mein WebP ya AVIF aam taur par JPEG se chhote hote hain, purane browser ke liye fallback rakho.
+
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Interview jawab kehta hai Flipkart 1600 pixels serve karta hai kyunki sample ki last bucket 1600 hai. Number isliye hai taaki teen widths teen labels print karein. Rule kaho: screen se milao. Lesson number ko fact mat banao. Flipkart answer unki asli image width ke bina sahi ho sakta hai. Main file ko screen se milata hoon. Sample widths lesson hain.
 
 Yeh file plain Node hai. Chhoti screen chhoti file leti hai. Yeh widths lesson hain, shop ka asli CDN size nahi. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
@@ -90,6 +92,8 @@ split
 
 Pehle definition rakho, phir use asli screen pe baithao. Yeh definition One priority hai. Priority kam hai. Pehli screen ki photo mark karo aur gallery ko chhod do. Flipkart ki pehli product image eager ho sakti hai jabki colour thumbnails lazy rahein. Banner, widget, aur har thumbnail ko bhi eager-load mat karo. Yahi idea scripts pe hai: ek critical file, baaki baad mein. Bolte waqt ek hero ko har image se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
+Hero ko browser ko saaf batao: `fetchpriority="high"` sirf usi ek image par, baaki neeche wali par `loading="lazy"`. Har image par high lagana signal ko hi khatam kar deta hai, bilkul har image eager karne ki tarah.
+
 Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Team har image ko eager mark karti hai taaki koi slow na lage. Browser ko phir signal nahi milta ki pehle kya matter karta hai. Pehli screen ki ek photo chuno. Flipkart gallery ko main photo se compete nahi karna chahiye. Priority ek image hai. Baaki lazy hain.
 
 ## 3. Layout aur bundle
@@ -98,11 +102,15 @@ Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Team ha
 
 Reserved space woh idea hai jiska naam pehle lena chahiye. Image box ko width aur height, ya aspect ratio, file aane se pehle do. Phir neeche ka text apni jagah rehta hai. Flipkart price ko neeche nahi kudna chahiye jab shoe photo aaye. Height ya aspect ratio na ho to box baad mein badh sakta hai. Galat ratio crop kar sakta hai. Yeh buy button ko hilane se behtar hai. Bolte waqt reserved box ko jump se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
+CSS mein yeh `aspect-ratio: 4 / 3` jaisi property se, ya img par width-height attribute dekar hota hai. Page ke kudne ko CLS (Cumulative Layout Shift) kehte hain; achha score 0.1 ya usse kam mana jaata hai, aur reserved box use zero ke kareeb rakhta hai.
+
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Photo ki height nahi, isliye image load hote hi add button neeche sarak jaata hai. Layout ko box ka size nahi pata tha. Box pe aspect ratio set karo. Flipkart buy button photo load hote hue sthir rehna chahiye. Main box reserve karta hoon. File aane pe page nahi kudti.
 
 ### 3.2 Split
 
 Tools se pehle picture ka naam lo. Naam A route split hai. Route split checkout ko tab download karta hai jab checkout khule. Product page us code ka paisa shuru mein nahi deti. Flipkart product payment form ke script ke bina khulna chahiye. Agar har page payment library import kare, split kuch nahi karta. Images aur scripts dono bytes hain. Pehle use theek karo jo first paint rokta hai. Bolte waqt product page ko checkout se alag rakho, kyunki yeh dono ek cheez nahi hote.
+
+Code-split ka matlab hai bundle ko chunks mein todna taaki route apna chunk hi download kare; heavy widget, jaise chart ya editor, modal khulne par dynamic import se aaye. Size hamesha gzipped (ya brotli) transfer size mein napo, raw size mein nahi, aur budget CI mein fail kare to hi woh budget asal hai — jaise home route ke liye 200 KB gzipped ki limit ek lesson number hai, apni limit measure karke rakho.
 
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Product page card form import karti hai taaki button preload kar sake, aur bundle badh jaata hai. Import ne checkout ko pehli download mein daal diya. Woh module sirf checkout route pe load karo. Flipkart product view ko card form nahi le jaana chahiye. Main checkout ko product page se split karta hoon. Shared code chhota rehta hai.
 
@@ -142,7 +150,8 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **2. Kab load karein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Eager, lazy, split kya hai. Eager hero ko ab load karta hai. Lazy neeche ki images ka intezar karta hai. Split code ko tab tak download nahi karta jab tak woh route na khule. Flipkart eager, lazy, aur split print karta hai. Sirf ek hero eager hona chahiye. Fold ke neeche gallery lazy hai. Widget image lazy hai chahe script baad mein aaye. Bolte waqt eager ko lazy se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Layout aur bundle.** Reserved space woh idea hai jiska naam pehle lena chahiye. Image box ko width aur height, ya aspect ratio, file aane se pehle do. Phir neeche ka text apni jagah rehta hai. Flipkart price ko neeche nahi kudna chahiye jab shoe photo aaye. Height ya aspect ratio na ho to box baad mein badh sakta hai. Galat ratio crop kar sakta hai. Yeh buy button ko hilane se behtar hai. Bolte waqt reserved box ko jump se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Size ka rule kaho, eager versus lazy kaho, aur kaho kaun sa code apne route ka intezar karta hai. Agar jump poochein to reserved box ka zikr karo. Flipkart ki do files width label aur load label cover karti hain. Agar woh naam poochein to product photo ka alt jod do. Company ka byte size quote mat karo. Bolte waqt rule ko byte count se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **5. Edge.** Lesson width ko company CDN fact mat banao.
+- **5. Edge.** Lesson width ko company CDN fact mat banao. `srcset`/`sizes` DPR ke saath file chunte hain, hero par `fetchpriority="high"`, `aspect-ratio` CLS ko 0.1 ke neeche rakhta hai, budget gzipped size mein CI se bandha ho.
+
 
 ## Practice Questions
 

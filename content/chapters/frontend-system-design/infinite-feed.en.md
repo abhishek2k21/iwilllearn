@@ -29,6 +29,8 @@ Retire this slip before it becomes a habit. The design only describes the happy 
 
 Give the picture a name before you touch the tools. The name is The trigger. A sentinel near the bottom starts the next request. If a request is already running, do not start another. At the end, remove the spinner. LinkedIn can fetch the next posts when the last card is near the viewport. The lock is released when the latest request settles, not when a stale one settles. Do not use a timer that fires every second. Tie the load to the sentinel. When you speak, keep the sentinel separate from a timer.
 
+The real tool for watching the sentinel is IntersectionObserver: put an empty div at the end of the list, the observer calls back when it enters the viewport, and `rootMargin` lets it trigger a few hundred pixels before it is visible so the page loads early. It is cheaper and cleaner than computing on every scroll event; disconnect the observer once the end is reached.
+
 Say the trap out loud so you can hear it. Every scroll event fires a request, so the same cursor is fetched many times. There was no in-flight lock. One request at a time for the next cursor, plus a latest id. A LinkedIn scroll should not download the same page five times. I load from a sentinel, one request at a time, and I stop at the end.
 
 ## 2. The API
@@ -79,6 +81,8 @@ In review, hunt for this pattern first. Each response mints new keys, so the sam
 ### 3.1 The view
 
 The view state is the idea to name first. Status plus count picks the screen: loading, error, error-keep, empty, or ready. Empty is a successful page with no items. LinkedIn prints loading, error-keep, and empty. Do not show an empty illustration while the first request is still loading. error-keep leaves the posts on screen and puts retry under the list. When you speak, keep empty separate from error.
+
+Keeping thousands of rows in the DOM makes scrolling sluggish, so a large feed uses virtualization (windowed rendering): only the visible rows plus a few extra render, and spacer divs hold the height of the rest, protecting the frame budget (about 16.7 ms per frame at 60 fps). While loading, a skeleton of grey boxes shaped like the card keeps layout stable instead of a bare spinner. To stop duplicates, keep a `Set` of seen ids and never append an id already present.
 
 Retire this slip before it becomes a habit. The first load shows empty, then the posts pop in, so the user thinks there was nothing. Loading and empty were the same screen. Show loading until the first response, then empty only if the count is still zero. A LinkedIn feed should not flash an empty state before posts arrive. Loading, empty, and error are different. I do not reuse one picture.
 
@@ -149,7 +153,8 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 - **2. The API.** One case you can retell is enough to show that you understand The response. The response is items plus an optional next cursor. Null rows are an error. No rows and no cursor on the first page is empty. No cursor after rows is the end. LinkedIn prints stale, ok:2:c3, and empty. An offset repeats a post when a new post is inserted at the top, and can skip one after a deletion. The cursor is opaque. The client stores it and sends it back. It does not parse it. When you speak, keep a cursor separate from an offset.
 - **3. Client state.** The view state is the idea to name first. Status plus count picks the screen: loading, error, error-keep, empty, or ready. Empty is a successful page with no items. LinkedIn prints loading, error-keep, and empty. Do not show an empty illustration while the first request is still loading. error-keep leaves the posts on screen and puts retry under the list. When you speak, keep empty separate from error.
 - **4. Edges.** One case you can retell is enough to show that you understand A stale response. A stale response is any reply whose id is not latest. Drop it whether it is data or an error. LinkedIn drops the first id once the second request has started. Compare ids. Do not compare arrival time alone if you already stored the latest id. A filter change should bump the id and clear items, or you will append the new filter under the old posts. When you speak, keep the latest id separate from a late reply.
-- **5. Edge.** A fast scroll can send two requests at once.
+- **5. Edge.** A fast scroll can send two requests at once. IntersectionObserver with `rootMargin` watches the sentinel; a large list renders virtualized, loading shows a skeleton, and a `Set` stops duplicates.
+
 
 ## Practice Questions
 

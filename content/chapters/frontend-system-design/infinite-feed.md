@@ -29,6 +29,8 @@ Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Design sirf happy scro
 
 Tools se pehle picture ka naam lo. Naam The trigger hai. Neeche ka sentinel agli request start karta hai. Agar request chal rahi ho to doosri mat shuru karo. End pe spinner hata do. LinkedIn agli posts tab la sakta hai jab last card viewport ke kareeb ho. Lock tab khulta hai jab latest request settle ho, stale wali pe nahi. Har second chalne wala timer mat use karo. Load ko sentinel se jodo. Bolte waqt sentinel ko timer se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
+Sentinel ko dekhne ka asal tool IntersectionObserver hai: ek khaali div list ke end par rakho, observer uske viewport mein aate hi callback deta hai, aur `rootMargin` se tum use screen par aane se kuch sau pixel pehle hi trigger kar sakte ho taaki page pehle se load ho. Scroll event par har pixel hisaab karne se yeh sasta aur saaf hai; end aa jaye to observer ko disconnect kar do.
+
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Har scroll event request bhejta hai, isliye same cursor kai baar fetch hota hai. In-flight lock nahi tha. Next cursor ke liye ek waqt pe ek request, plus latest id. LinkedIn scroll ko same page paanch baar download nahi karni chahiye. Main sentinel se load karta hoon, ek waqt pe ek request, aur end pe rukta hoon.
 
 ## 2. API
@@ -79,6 +81,8 @@ Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Har res
 ### 3.1 View
 
 The view state woh idea hai jiska naam pehle lena chahiye. Status plus count screen chunta hai: loading, error, error-keep, empty, ya ready. Empty successful page hai jisme items nahi. LinkedIn loading, error-keep, aur empty print karta hai. Pehli request chalte hue empty illustration mat dikhao. error-keep posts screen pe chhodta hai aur retry list ke neeche rakhta hai. Bolte waqt empty ko error se alag rakho, kyunki yeh dono ek cheez nahi hote.
+
+Hazaaron rows DOM mein rakhna scroll ko sust karta hai, isliye badi feed mein virtualization (windowed rendering) use hoti hai: sirf dikhne wali rows aur kuch extra render hoti hain, baaki jagah spacer divs height sambhalte hain, taaki frame budget (60 fps par lagbhag 16.7 ms per frame) bacha rahe. Loading mein khaali spinner ki jagah skeleton — card ke aakar ke grey box — layout ko sthir rakhta hai. Duplicate rokne ke liye dekhe hue ids ka `Set` rakho aur jo id pehle se hai use dobara mat jodo.
 
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Pehli load empty dikhati hai, phir posts aa jaate hain, isliye user samajhta hai kuch nahi tha. Loading aur empty same screen the. Pehli response tak loading dikhao, phir empty sirf tab jab count zero ho. LinkedIn feed ko posts aane se pehle empty state flash nahi karna chahiye. Loading, empty, aur error alag hain. Main ek picture reuse nahi karta.
 
@@ -149,7 +153,8 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **2. API.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki The response kya hai. Response items plus optional next cursor hai. Null rows error hain. Pehli page pe bina rows aur cursor empty hai. Rows ke baad bina cursor end hai. LinkedIn stale, ok:2:c3, aur empty print karta hai. Offset upar naya post aane pe ek post repeat karta hai, aur deletion ke baad ek skip kar sakta hai. Cursor opaque hai. Client use store karke wapas bhejta hai. Use parse nahi karta. Bolte waqt cursor ko offset se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Client state.** The view state woh idea hai jiska naam pehle lena chahiye. Status plus count screen chunta hai: loading, error, error-keep, empty, ya ready. Empty successful page hai jisme items nahi. LinkedIn loading, error-keep, aur empty print karta hai. Pehli request chalte hue empty illustration mat dikhao. error-keep posts screen pe chhodta hai aur retry list ke neeche rakhta hai. Bolte waqt empty ko error se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Edges.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki A stale response kya hai. Stale response woh reply hai jiski id latest nahi. Use drop karo chahe data ho ya error. LinkedIn pehli id drop kar deta hai jab doosri request start ho chuki ho. Ids compare karo. Sirf arrival time mat compare karo agar latest id pehle se store hai. Filter change id badlaye aur items clear kare, warna naya filter purane posts ke neeche jud jaayega. Bolte waqt latest id ko late reply se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **5. Edge.** Fast scroll do requests ek saath bhej sakta hai.
+- **5. Edge.** Fast scroll do requests ek saath bhej sakta hai. Sentinel ko IntersectionObserver `rootMargin` ke saath dekhta hai; badi list virtualized render hoti hai, loading mein skeleton, duplicate `Set` se rukta hai.
+
 
 ## Practice Questions
 

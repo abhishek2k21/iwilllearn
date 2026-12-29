@@ -2,43 +2,47 @@
 title: "Postman Collections"
 slug: postman-collections
 section: api-testing
-description: "Collection requests ki named list hai. Folder ek job ko group karta hai, aur uska order default run order hai."
+description: "Collection requests ki named list hai. Folder ek job ko group karta hai, folder ka order default run order hai, aur variables base URL aur bane hue card ki id requests ke beech le jaate hain."
 tags: ["postman", "collection"]
-code: java
+code: none
 template: concept
 interview:
   prompt: "A teammate cannot run your Postman requests in the right order. In 90 seconds: how do you structure a collection so login, create, and verify run repeatably for anyone?"
   junior: "I will save all requests in one collection and share it. They can run requests one by one in the order I tell them on call."
-  senior: "I group by job into folders, because folder order is the default run order: auth first, then create, then read-back, with ids passed through collection or environment variables instead of copy-paste. Each request carries its own tests so a green run means assertions passed, not just calls sent. Secrets stay out of the collection JSON and out of exported environment initial values, because either file can leak a token when shared."
+  senior: "I group by job into folders, because folder order is the default run order: login first at 200, then create at 201 saving the id into a collection variable, then read-back at 200 using that variable, so nobody copy-pastes ids. Each request carries its own tests so a green run means assertions passed, not just calls sent. Secrets stay out of the collection JSON and out of exported environment initial values, because either file can leak a token when shared."
 ---
 
 ## Why it matters
 
-Teen requests alag files mein gum ho jaati hain jab unka ek shared naam na ho. Create, read, aur delete ek hi card job hain, phir bhi order likhe bina delete pehle chal sakta hai. Collection us list ka naam hai, aur folder us ek job ko ek saath rakhta hai. Folder ka order default run order hai, kyunki runner upar se neeche chalta hai, jab tak aap runner mein order badlo ya script se agli request chuno. Asli job mein delete create se pehle aa jaaye to hatane ke liye card hota hi nahi, isliye check reject kehta hai.
+Teen requests alag tabs mein gum ho jaati hain jab unka ek shared naam na ho. Create, read, aur delete ek hi card job hain, phir bhi order likhe bina delete pehle chal sakta hai. Collection us list ka naam hai, aur folder us ek job ko saath rakhta hai. Folder ka order hi default run order hai, kyunki runner upar se neeche chalta hai, jab tak aap runner mein order na badlo ya script agli request na chune. Asli job mein saathi ek collection file import karta hai, environment chunta hai, aur folder chalata hai; create wala step nayi id save kar deta hai, isliye read aur delete ko wahi card milta hai.
 
 ## Definition
 
-Collection requests ki named list hai. English mein ise collection kehte hain. Folder us list ke andar ek job ka group hai. Is page pe collection ka naam desk-cards hai, aur folder ka naam cards hai. Us folder mein teen requests hain: create, read, phir delete. Order wahi hai jo default mein chalta hai. Delete create se pehle ho to result reject hai, kyunki card abhi bana hi nahi. Chhota example: pehli line create hai, doosri read hai, teesri delete hai. Doosra program delete ko pehle rakh kar reject print karta hai. Yeh list ek model hai. Postman ki window yahan nahi khulti.
+Collection requests ki named list hai. English mein ise collection kehte hain. Folder us list ke andar ek job ka group hai. Is page pe collection ka naam desk-cards hai, aur folder ka naam cards hai. Folder mein teen requests hain: create, phir read, phir delete. Create `POST /cards` hai aur 201 expect karta hai. Read `GET /cards/{{cardId}}` hai aur 200 expect karta hai. Delete `DELETE /cards/{{cardId}}` hai aur 204 expect karta hai. Chhota example: pehli request card banati hai, doosri woh id padhti hai jo pehli ne save ki, aur teesri wahi card hatati hai.
 
 ## How it works
 
 ### Naam list ko ghar deta hai
 
-Bina naam ke teen requests teen alag notes hain. Koi doosra tester nahi jaanta ki yeh ek job hai. Collection ka naam desk-cards unhe ek list mein baandhta hai. Naam behaviour se aata hai, request1 se nahi, kyunki request1 yeh nahi kehta ki card banta hai ya hataata hai. Create card banata hai. Read usi card ko padhta hai. Delete usi card ko hataata hai. Teen naam ek folder mein hain, kyunki teenon ek job hain. Doosra job, jaise login, alag folder maangta hai. Ek folder mein do jobs mila doge to order ka matlab khatam ho jaata hai. Reader ko pata nahi chalta kaun si line kis kaam ki hai.
+Bina naam ke teen requests teen alag notes hain. Agla tester nahi jaanta ki yeh ek job hai. Collection ka naam desk-cards unhe ek list mein baandhta hai. Har request ka naam uske kaam se rakho: create, read, delete. request1 jaisa naam nahi batata ki card banta hai ya hatata hai. Teenon requests ek folder mein hain, kyunki teenon ek hi job hain. Doosra job, jaise login, apna folder maangta hai. Ek folder mein do jobs mila doge to order ka matlab khatam ho jaata hai, kyunki reader nahi bata sakta ki kaun si line kis job ki hai.
 
-Collection test plan nahi hai. Plan yeh kehta hai ki is round mein kaun sa folder chalega. Collection woh requests hain. Dono ko ek shabd mat do. Plan mein poori JSON mat chipkao. Naam kaafi hai. JSON shape neeche example hai, run nahi.
+Collection test plan nahi hai. Plan batata hai ki is round mein kaun sa folder chalega. Collection khud woh requests hain, save ki hui taaki share, import, aur dubara run ho sakein. Dono ideas ko ek shabd mat do.
 
 ### Folder ka order default run order hai
 
-Runner folder ko default mein upar se neeche padhta hai. Koi hidden sort nahi hai, par runner mein aap order badal sakte ho aur script `pm.execution.setNextRequest` se agli request chun sakti hai. Array mein pehla naam pehle chalta hai. Isliye create, read, delete likhna hi order likhna hai. Read create ke baad hai, kyunki id create se aati hai. Delete aakhir mein hai, kyunki card pehle banna chahiye, phir hatna. Delete ko upar khinch doge to agli run pehle delete karegi. Hatane ke liye card nahi hai. Check do naam dekhta hai. Pehla delete ho aur doosra create ho to method reject lautaata hai. Yeh network ka jawab nahi hai. Yeh order ka faisla hai, jo har machine pe same rehta hai.
+Runner folder ko default mein upar se neeche padhta hai. Koi hidden sort nahi hai, par runner mein aap order badal sakte ho aur script `pm.execution.setNextRequest` se agli request chun sakti hai. Create, read, delete likhna hi order likhna hai. Read create ke baad aata hai, kyunki id create ke response se aati hai. Delete aakhir mein hai, kyunki card pehle maujood hona chahiye tabhi hat sakta hai, aur delete ke baad read 404 dega.
 
-Sahi order pe method ok lauta sakta hai. Program woh line print nahi karta, kyunki sawal galat order ka hai. Aap ok tab expect karo jab create pehle ho. Reject tab expect karo jab delete pehle ho. Dono results ek hi method mein hain, taaki rule ek jagah rahe. Output mein sirf reject hai, kyunki wahi case chalaya gaya hai.
+Agar delete pehle chale to hatane ke liye card hi nahi hai. Is API pe kisi create se pehle `DELETE /cards/1` 404 deta hai, kyunki card 1 abhi maujood nahi hai. Woh 404 server ka asli jawab hai, aur woh batata hai ki order galat hai, yeh nahi ki delete toota hai. Create se pehle read ke saath bhi wahi hota hai. Order test ka hissa hai, isliye folder use wahan likhta hai jahan sab dekh sakein.
 
-### JSON shape example hai, call nahi
+### Variables values ko requests ke beech le jaate hain
 
-Neeche ki JSON collection ka chhota shape hai. `info.name` list ka naam hai aur `info.schema` format ka version batata hai, jo import ke liye chahiye. Bahar wala `item` folder hai. Andar wale teen items requests hain, kyunki har ek ke paas `request` hai; sirf `name` wala item request nahi banta. Yahi order file mein likha hai. Postman is file ko yahan import nahi karti. Shape isliye dikhai hai taaki aap naam aur order ko file mein dekh sako, sirf Java array mein nahi. Response ka check agle chapter mein aayega. Yahan ghar hai, check nahi.
+Do values har run aur har machine pe badalti hain: base URL aur card ki id. Variables unhe rakhte hain. `{{baseUrl}}` yahan `https://example.com` hai; test server pe wahi collection ek environment value badalne se us server ki taraf ishara karti hai, har request badalne se nahi. Environment aisi values ka named set hai, aur run se pehle aap ek chunte ho. `{{cardId}}` khaali shuru hota hai. Create request ki test script uske 201 response se id us variable mein save kar deti hai, aur read aur delete phir path mein `{{cardId}}` use karte hain. Koi id copy-paste nahi karta, isliye folder tab bhi chalta hai jab server id 1 ke bajaye id 7 de. Script khud agla chapter hai; yahan sirf yeh idea chahiye ki value variable se safar karti hai.
 
-Ek akeli saved request order yaad nahi rakhti. Create ko alag save karo, read ko alag, aur delete ko alag, to agli baar koi bhi pehle chal sakta hai. Folder isliye hai kyunki teen calls ka sequence ek jagah likha rehta hai. Sequence tootne pe doosra case pehle case ka card nahi dekh pata. Yahi wajah hai ki delete pehle reject hai. Collection ka naam desk-cards sirf list ko bulata hai. Woh yeh nahi kehta ki card bana ya nahi. Naam dhoondhne ke liye hai. Order chalane ke liye hai. Dono ko ek line mein mat likho, warna reader naam ko result samajh baithta hai.
+Secrets ko collection se bahar rakho. Login token us environment value mein rehta hai jo file ke saath export nahi hoti, kyunki shared collection JSON use leak kar sakti hai. Collection requests ka shape rakhti hai; environment rakhta hai ki woh kahan chalengi aur kya private rehna chahiye.
+
+### Collection JSON save hua shape hai
+
+Postman collection ko JSON mein save karti hai, aur wahi file aap share aur import karte ho. Neeche desk-cards collection hai. Use upar ki baaton se milakar padho: naam, folder, teen methods, read aur delete ke path mein variable, aur create pe JSON body.
 
 ```json
 {
@@ -50,131 +54,102 @@ Ek akeli saved request order yaad nahi rakhti. Create ko alag save karo, read ko
     {
       "name": "cards",
       "item": [
-        { "name": "create", "request": { "method": "POST", "header": [], "url": { "raw": "https://example.com/cards", "protocol": "https", "host": ["example", "com"], "path": ["cards"] } } },
-        { "name": "read", "request": { "method": "GET", "header": [], "url": { "raw": "https://example.com/cards/1", "protocol": "https", "host": ["example", "com"], "path": ["cards", "1"] } } },
-        { "name": "delete", "request": { "method": "DELETE", "header": [], "url": { "raw": "https://example.com/cards/1", "protocol": "https", "host": ["example", "com"], "path": ["cards", "1"] } } }
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"name\": \"Meera\", \"fee\": 40}" },
+            "url": { "raw": "{{baseUrl}}/cards", "host": ["{{baseUrl}}"], "path": ["cards"] }
+          }
+        },
+        {
+          "name": "read",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/cards/{{cardId}}", "host": ["{{baseUrl}}"], "path": ["cards", "{{cardId}}"] }
+          }
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/cards/{{cardId}}", "host": ["{{baseUrl}}"], "path": ["cards", "{{cardId}}"] }
+          }
+        }
       ]
     }
   ]
 }
 ```
 
-Read request ka shape alag hai. Method GET hai aur url card 1 hai.
-
-```json
-{
-  "name": "read",
-  "request": {
-    "method": "GET",
-    "header": [],
-    "url": {
-      "raw": "https://example.com/cards/1",
-      "protocol": "https",
-      "host": ["example", "com"],
-      "path": ["cards", "1"]
-    }
-  }
-}
-```
+`info.name` list ka naam hai aur `info.schema` format ka version batata hai, jo import ke liye chahiye. Bahar wala `item` cards naam ka folder hai. Andar wale teen items requests hain, kyunki har ek ke paas `method` aur `url` wala `request` hai; jis item ke paas sirf `name` aur andar ki `item` list ho, woh folder hai. Create ke paas `header` aur raw `body` hai, kyunki woh JSON bhejta hai. Read aur delete ke paas body nahi hai, kyunki woh card ka naam sirf path mein lete hain. Andar wale items ka order hi default run order hai, bilkul jaise file mein likha hai.
 
 | | Collection | Folder |
 | --- | --- | --- |
-| Kya hai | Requests ki named list | Ek job ke requests ka group |
+| Kya hai | Requests ki named list | Ek job ki requests |
 | Syntax | `info.name` desk-cards | Andar create, read, delete |
-| Kab use karo | Jab poori list ka naam chahiye | Jab ek job ka order chalana ho |
-| Speed ya memory | Ek chhoti JSON file | Teen naam, order likha hua |
+| Kab use karo | Jab poori list ko naam aur share karne ki file chahiye | Jab ek job ko order chahiye |
+| Speed ya memory | Import ke liye ek JSON file | Teen requests, upar se neeche run |
 | Common pitfall | Naam ko check samajh lena | Delete ko create se pehle rakhna |
 
-Order ke liye folder chuno, kyunki folder ka order hi default run order hai. Collection us list ka naam hai, check nahi.
+Order matter kare to folder chuno, kyunki folder ka order hi default run order hai. Collection naam aur file hai, check nahi; check har request ki test script mein rehta hai.
 
 ## Example
 
-Pehla program folder ke teen naam print karta hai. Output se pehle guess karo: kaun sa naam pehle aayega, aur kaun sa aakhir mein.
+Cards folder ko `baseUrl` ko `https://example.com` set karke chalao. Sample result padhne se pehle guess karo: teen status codes kis order mein aayenge.
 
-```java RequestNames.java run
-public class RequestNames {
-    public static void main(String[] args) {
-        // a folder runs create, then read, then delete
-        String[] names = {"create", "read", "delete"};
-        for (String name : names) {
-            System.out.println(name);
-        }
-    }
-}
-```
-
-**Expected output**
+Neeche ka result is lesson ki cards API ka sample run hai.
 
 ```output
-create
-read
-delete
+create  POST   {{baseUrl}}/cards            201 Created
+read    GET    {{baseUrl}}/cards/{{cardId}} 200 OK
+delete  DELETE {{baseUrl}}/cards/{{cardId}} 204 No Content
 ```
 
-Pehli line create hai, kyunki card pehle banta hai. Doosri read hai, kyunki id create ke baad aati hai. Teesri delete hai, kyunki card baad mein hataata hai. Array ka order hi default run order hai.
+Create 201 deta hai, kyunki naya card bana hai, aur uski script lauti hui `id` ko `cardId` mein save kar deti hai. Read 200 aur card ki body deta hai, kyunki card ab us id pe maujood hai. Delete khaali body ke saath 204 deta hai, kyunki card gaya aur wapas bhejne ko kuch nahi hai. Wahi folder dubara chalao to woh phir chalta hai: create naya card banata hai, shayad nayi id ke saath, aur variable woh nayi id read aur delete tak le jaata hai. Yahi dubara chalna folder aur variable ka saath wala maksad hai.
 
-Doosra program delete ko create se pehle rakhta hai. Output se pehle guess karo: ok aayega ya reject.
+Ab delete ko upar kheench kar dubara chalao. Delete woh card maangta hai jo is run mein kabhi bana hi nahi, isliye server 404 deta hai. Request sahi likhi hai; order galat hai. Delete ko wapas neeche rakho aur folder phir green hai.
 
-```java DeleteFirst.java run
-public class DeleteFirst {
-    static String check(String first, String second) {
-        if (first.equals("delete") && second.equals("create")) {
-            return "reject";
-        }
-        return "ok";
-    }
-
-    public static void main(String[] args) {
-        // delete before create has no card to remove
-        System.out.println(check("delete", "create"));
-    }
-}
-```
-
-**Expected output**
-
-```output
-reject
-```
-
-Pehla naam delete hai aur doosra create hai, isliye method reject lautaata hai. Hatane ke liye card abhi nahi bana. Sahi order create phir delete hota, aur woh call yahan nahi hai. Postman ki window nahi khuli.
-
-Khud try karo. Folder ka order delete, phir create ho. Check kya print karega, aur create pehle ho to rule kya kehta hai?
+Khud try karo. Folder ka order read, create, delete hai, aur shuru mein `cardId` khaali hai. Pehli request pe kya hoga, aur fix kya hai?
 
 :::answer
-Delete pehle ho to print reject hai, kyunki card bana hi nahi. Create pehle ho to wahi method ok lautaata hai, kyunki delete ke paas hatane ke liye card hota hai. Program sirf reject wala call chalata hai.
+Read pehle khaali `cardId` ke saath chalta hai, isliye path kisi asli card ka naam nahi leta aur server bana hua card nahi de sakta; is API pe woh read 200 dene ke bajaye fail hota hai. Fix order hai, nayi request nahi: pehle create taaki uska 201 response id save kare, phir read, phir delete.
 :::
 
 ## Common mistakes
 
-- Collection ke naam ko test maan lena. Naam list hai, status ka check nahi.
-- Delete ko folder ke upar rakhna, phir bhi pass expect karna.
-- Requests ko request1, request2 naam dena, kyunki naam kaam nahi batata.
-- JSON ko live run samajhna. Yeh shape hai. Postman yahan nahi chalti.
-- Do jobs ko ek folder mein mila dena, taaki order ka matlab khatam ho jaaye.
+- Collection ke naam ko test samajh lena. Naam list hai, status check nahi.
+- Delete ko folder ke upar rakhna aur phir bhi pass expect karna. Create se pehle delete 404 deta hai.
+- Read aur delete mein `/cards/1` hard-code karna, phir folder tab toot ta hai jab create doosri id de. `{{cardId}}` use karo.
+- Har request mein host hard-code karna `{{baseUrl}}` ke bajaye, phir test server pe jaane ka matlab har request badalna hai.
+- Login token collection JSON ke andar save karna, jahan file paane wala har insaan use padh sakta hai.
+- Ek folder mein do jobs mila dena, phir order ka matlab khatam ho jaata hai.
 
 ## Summary
 
-- **Collection.** Yeh requests ki named list hai. Is page pe naam desk-cards hai.
-- **Folder.** Folder ek job ko group karta hai. Cards job mein teen requests hain.
-- **Order.** Folder ka order default run order hai. Create, phir read, phir delete.
-- **Reject.** Delete create se pehle ho to card nahi hota, isliye check reject kehta hai.
-- **Shape.** Chhoti JSON naam aur order dikhati hai.
+- **Collection.** Yeh JSON mein save requests ki named list hai. Is page pe naam desk-cards hai.
+- **Folder.** Folder ek job ko group karta hai. Cards job mein create, read, aur delete hain.
+- **Order.** Folder ka order default run order hai. Create 201 pe, phir read 200 pe, phir delete 204 pe.
+- **Variables.** `{{baseUrl}}` server chunta hai aur `{{cardId}}` bani hui id ko read aur delete tak le jaata hai.
+- **Galat order.** Create se pehle delete 404 deta hai, kyunki hatane ke liye card abhi hai hi nahi.
 
 Agla chapter Postman Tests hai. Wahan request pe status aur name ka script check aata hai.
 
 ## Practice
 
-1. Folder ke teen naam kis order mein print hote hain, aur read beech mein kyun hai?
+1. Teen requests kis order mein chalti hain, har ek kaun sa status expect karti hai, aur read beech mein kyun hai?
 
 :::answer
-Order create, read, delete hai. Create card banata hai. Read usi card ko padhta hai, isliye beech mein hai. Delete aakhir mein hai, kyunki card pehle banna chahiye. Array ka order hi default run order hai.
+Create, read, delete. Create `POST /cards` hai aur 201 expect karta hai, kyunki naya card banta hai aur uski id `cardId` mein save hoti hai. Read `GET /cards/{{cardId}}` hai aur 200 expect karta hai; woh beech mein hai kyunki id create ke baad hi maujood hoti hai, aur delete ke baad card gaya hota hai. Delete khaali body ke saath 204 expect karta hai.
 :::
 
-2. Delete create se pehle ho to kya print hota hai, aur wajah kya hai?
+2. Saathi delete pehle chalata hai aur 404 paata hai. Kya delete toota hai? Aap kya badloge?
 
 :::answer
-Print reject hai. Delete ko hatane ke liye card chahiye, aur create abhi chala hi nahi. Method do naam compare karti hai. Yeh server ka jawab nahi hai.
+Delete toota nahi hai. Us run mein abhi koi card bana hi nahi tha, isliye id kisi cheez ka naam nahi leti aur 404 server ka sahi jawab hai. Order badlo: pehle create, phir read, phir delete, aur `{{cardId}}` ko woh id le jaane do jo create ne lautaayi.
 :::
 
 ## Interview Q&A
@@ -182,23 +157,23 @@ Print reject hai. Delete ko hatane ke liye card chahiye, aur create abhi chala h
 :::qa
 Postman collection kya hai?
 ---
-Collection requests ki named list hai. Is page pe naam desk-cards hai. Yeh test plan nahi hai, aur yeh status ka check bhi nahi hai. Plan yeh kehta hai ki kaun sa folder chalega. Collection woh requests rakhti hai jinhe aap ek naam se bulata ho.
+Collection requests ki named list hai, JSON mein save ki hui taaki share aur import ho sake. Is page pe naam desk-cards hai. Yeh test plan nahi hai, aur status check bhi nahi hai. Plan batata hai ki is round mein kaun sa folder chalega; collection requests, unke methods, urls, headers, aur bodies rakhti hai.
 :::
 
 :::qa
-Folder ek job ko kaise group karta hai?
+Folder ek job ko kaise group karta hai, aur uska order kyun matter karta hai?
 ---
-Folder ek job ke requests ko ek saath rakhta hai. Cards folder mein create, read, aur delete hain. Doosra job alag folder maangta hai. Ek folder mein do jobs mila doge to order ka matlab khatam ho jaata hai, kyunki reader ko pata nahi chalta kaun si line kis kaam ki hai.
+Folder ek job ki requests saath rakhta hai, aur runner default mein use upar se neeche chalta hai. Cards folder mein create, read, aur delete usi order mein hain, kyunki read ko woh id chahiye jo create lautaata hai aur delete ko card ka maujood hona chahiye. Login jaisa doosra job apna folder maangta hai, warna order ka matlab khatam ho jaata hai.
 :::
 
 :::qa
-Folder ka order default run order kyun hai?
+Bani hui id read aur delete requests tak kaise pahunchti hai?
 ---
-Runner list ko default mein upar se neeche padhta hai. Koi hidden sort nahi hai, par runner mein order badal sakta hai aur script agli request chun sakti hai. Create pehle hai kyunki card banta hai. Read baad mein hai kyunki id create se aati hai. Delete aakhir mein hai kyunki card pehle banna chahiye. Delete upar ho to agli run pehle delete karti hai.
+Variable se. Create request ki test script 201 response ki `id` ko `{{cardId}}` mein save kar deti hai, aur read aur delete path mein `{{cardId}}` likhte hain. Koi id copy-paste nahi karta, isliye folder tab bhi chalta hai jab server id 1 ke bajaye id 7 de. Wahi idea `{{baseUrl}}` pe bhi hai, jise environment har server ke hisaab se set karta hai.
 :::
 
 :::qa
-Request JSON mein method aur url kyun likhte ho?
+Request JSON method, url, aur body kyun likhti hai?
 ---
-Folder ka naam list ko bulata hai. Woh yeh nahi kehta ki call GET hai ya path `/cards/1` hai. Request ke andar method aur url likhe rehte hain, isliye doosra insaan wahi card padh sakta hai. Sirf naam read kaafi nahi hai, kyunki naam behaviour nahi batata.
+Folder ka naam sirf list ko bulata hai. Woh nahi batata ki call `POST` hai, path `/cards` hai, ya body `{"name": "Meera", "fee": 40}` hai. Method, url, headers, aur body har request ke andar rehte hain, isliye agla insaan file import karke bilkul wahi calls bhejta hai. Sirf request ka naam behaviour nahi batata.
 :::

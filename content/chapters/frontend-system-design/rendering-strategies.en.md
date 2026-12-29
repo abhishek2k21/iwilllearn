@@ -52,6 +52,8 @@ rejected
 
 Give the picture a name before you touch the tools. The name is Static HTML. Static HTML is produced at build time and reused. SSR can run again on the request when the data depends on that moment. A Netflix help article can be static. A row of titles that changes today can be SSR. Both can still hydrate if the page has buttons. Do not rebuild the whole site for one title if a tag or a request-time read can refresh that part. When you speak, keep static separate from request SSR.
 
+Refreshing a static page from time to time is ISR (Incremental Static Regeneration): the page is built once, and after the revalidation window the first request still gets the old page while a fresh one builds behind it, so a catalogue stays cheap without being hours stale. This is also why SEO favours static and SSR: the search crawler receives ready HTML and meta tags instead of an empty shell waiting on JavaScript.
+
 Say the trap out loud so you can hear it. A title list is static for a month, so a new show stays invisible. The HTML was frozen longer than the content changes. Rebuild or revalidate when the list changes, or render that list on the request. A Netflix row should not wait a month to show a new title. Static is for content that can wait. Fresh rows are request-time or revalidated.
 
 ## 2. Hydration
@@ -59,6 +61,8 @@ Say the trap out loud so you can hear it. A title list is static for a month, so
 ### 2.1 Handlers
 
 One case you can retell is enough to show that you understand Hydration. Hydration is the step where the browser attaches handlers and state to HTML that already arrived. Netflix prints hydrated, html-only, and rejected. The visible text should match what the server sent, or the attach step can fail. html-only is fine for a page with no buttons. A play button needs handlers. When you speak, keep hydrated separate from html-only.
+
+There are two ways to cut hydration cost. With islands, most of the page stays static HTML and only the interactive parts, like the search box and cart button, hydrate. With edge rendering, SSR runs on a CDN server near the user, so the first byte arrives sooner; but if the data is far away, database distance can eat that gain, so edge fits when the page is light and its data is near or cached.
 
 Write the wrong move down, then replace it. The server prints a local time and the browser prints a different time, so hydration warns. The two HTML strings were not the same. Render the time only on the client, or send one agreed string from the server. A Netflix row should not change its text between server and browser. I hydrate only when the HTML matches. I do not render two different texts.
 
@@ -140,7 +144,8 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 - **2. Hydration.** One case you can retell is enough to show that you understand Hydration. Hydration is the step where the browser attaches handlers and state to HTML that already arrived. Netflix prints hydrated, html-only, and rejected. The visible text should match what the server sent, or the attach step can fail. html-only is fine for a page with no buttons. A play button needs handlers. When you speak, keep hydrated separate from html-only.
 - **3. What not to share.** Shared or private is the idea to name first. Share SSR HTML only when every viewer can see the same bytes. A name, a list of continues, or a cookie makes it private. Netflix can cache a public title page and still render the continue row per user. If you are unsure, do not put that HTML in a shared cache. CSR after login is a valid choice for a fully private screen. When you speak, keep a public title separate from an account page.
 - **4. How to say it.** One case you can retell is enough to show that you understand The sentence. Name the mode, say what hydration does, and say what must not be shared. Netflix's two files show the paint label and the hydrate label. Define SSR as server HTML before the browser draws, the first time you say it. Do not invent a company's render time. When you speak, keep the mode separate from a metric.
-- **5. Edge.** Server HTML can still be late when the data is slow.
+- **5. Edge.** Server HTML can still be late when the data is slow. ISR keeps static pages fresh by revalidation and the crawler gets ready HTML; edge renders nearby, islands hydrate only the interactive parts.
+
 
 ## Practice Questions
 

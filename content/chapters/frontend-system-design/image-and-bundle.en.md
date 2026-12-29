@@ -23,6 +23,8 @@ Retire this slip before it becomes a habit. Every product photo is the 1600 file
 
 A sized file is the idea to name first. Pick the smallest file that still looks sharp at that width. The three names are lesson buckets, not a company's CDN. Flipkart prints img-400, img-800, and img-1600. A high density screen may want the next bucket. It still should not want the original camera file. Say you would measure the built file. Do not invent a byte count. When you speak, keep a sized file separate from the original.
 
+In real HTML this is `srcset` plus `sizes`: `srcset` lists each file with its width (like `img-400.jpg 400w, img-800.jpg 800w`), `sizes` says how wide the image will display, and the browser combines both to pick a file. It also weighs DPR (device pixel ratio): on a DPR 2 phone, a slot 400 CSS pixels wide looks sharp with roughly an 800-pixel file. WebP or AVIF are usually smaller than JPEG, with a fallback for older browsers.
+
 Retire this slip before it becomes a habit. The interview answer says Flipkart serves 1600 pixels because the sample's last bucket is 1600. The number exists so three widths print three labels. Say the rule: match the screen. Do not quote the lesson number as a fact. A Flipkart answer can be right without their real image width. I match the file to the screen. The sample widths are a lesson.
 
 This file is plain Node. A small screen takes a small file. These widths are a lesson, not a shop's real CDN size. The comment states the compile-time idea, and the print is the runtime result, so match the two.
@@ -90,6 +92,8 @@ split
 
 Start with the definition, then place it on a real screen. This definition is One priority. Priority is scarce. Mark the first-screen photo and leave the gallery alone. Flipkart's first product image can be eager while the colour thumbnails stay lazy. Do not also eager-load a banner, a widget, and every thumbnail. The same idea applies to scripts: one critical file, the rest later. When you speak, keep one hero separate from every image.
 
+Tell the browser plainly which image is the hero: `fetchpriority="high"` on that one image only, and `loading="lazy"` on the ones below. Putting high on every image destroys the signal, exactly like making every image eager.
+
 In review, hunt for this pattern first. The team marks every image eager so none of them feel slow. The browser then has no signal for what matters first. Pick the one photo on the first screen. A Flipkart gallery should not compete with the main photo. Priority is one image. The rest are lazy.
 
 ## 3. Layout and the bundle
@@ -98,11 +102,15 @@ In review, hunt for this pattern first. The team marks every image eager so none
 
 Reserved space is the idea to name first. Give the image box a width and a height, or an aspect ratio, before the file arrives. Then the text below stays put. A Flipkart price should not jump down when the shoe photo arrives. Width with no height or aspect ratio still lets the box grow later. A wrong ratio may crop. That is better than moving the buy button. When you speak, keep a reserved box separate from a jump.
 
+In CSS this is a property like `aspect-ratio: 4 / 3`, or width and height attributes on the img. The page jumping is measured as CLS (Cumulative Layout Shift); 0.1 or below counts as good, and a reserved box keeps it near zero.
+
 Retire this slip before it becomes a habit. The photo has no height, so the add button slides down as the image loads. The layout did not know the box size. Set the aspect ratio on the box. A Flipkart buy button should stay still while the photo loads. I reserve the box. The page does not jump when the file arrives.
 
 ### 3.2 The split
 
 Give the picture a name before you touch the tools. The name is A route split. A route split downloads checkout when checkout opens. The product page does not pay for that code up front. Flipkart product should open without the payment form script. If every page imports the payment library, the split does nothing. Images and scripts are both bytes. Fix the one that blocks the first paint first. When you speak, keep the product page separate from checkout.
+
+Code-splitting means breaking the bundle into chunks so a route downloads only its own chunk; a heavy widget like a chart or editor loads by dynamic import when the modal opens. Always measure gzipped (or brotli) transfer size, not raw size, and a budget is only real if CI fails when it breaks, like a 200 KB gzipped limit for the home route as a lesson number. Set your own limit from measurement.
 
 Say the trap out loud so you can hear it. The product page imports the card form so the button can preload it, and the bundle grows. The import put checkout into the first download. Load that module on the checkout route only. A Flipkart product view should not carry the card form. I split checkout off the product page. Shared code stays small.
 
@@ -142,7 +150,8 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 - **2. When to load.** One case you can retell is enough to show that you understand Eager, lazy, split. Eager loads the hero now. Lazy waits for images below. Split waits to download code until that route opens. Flipkart prints eager, lazy, and split. Only one hero should be eager. A gallery under the fold is lazy. A widget image is lazy even if the script arrives later. When you speak, keep eager separate from lazy.
 - **3. Layout and the bundle.** Reserved space is the idea to name first. Give the image box a width and a height, or an aspect ratio, before the file arrives. Then the text below stays put. A Flipkart price should not jump down when the shoe photo arrives. Width with no height or aspect ratio still lets the box grow later. A wrong ratio may crop. That is better than moving the buy button. When you speak, keep a reserved box separate from a jump.
 - **4. How to say it.** One case you can retell is enough to show that you understand Three points. Say the size rule, say eager versus lazy, and say which code waits for its route. Mention the reserved box if they ask about jump. Flipkart's two files cover the width label and the load label. Add alt for the product photo if they ask about the name. Do not quote a byte size for the company. When you speak, keep the rule separate from a byte count.
-- **5. Edge.** Do not turn a lesson width into a company CDN fact.
+- **5. Edge.** Do not turn a lesson width into a company CDN fact. `srcset`/`sizes` pick the file with DPR, `fetchpriority="high"` on the hero, `aspect-ratio` keeps CLS under 0.1, and the budget binds gzipped size in CI.
+
 
 ## Practice Questions
 

@@ -20,13 +20,13 @@ Status 200 aur name Meera dikh sakte hain, phir bhi fee gayab ho sakti hai. Clie
 
 JSON schema woh document hai jo required fields aur unke types ka naam leta hai. English mein ise JSON schema kehte hain. Response ka status 200 ho sakta hai aur schema phir bhi fail ho sakti hai.
 
-Is page pe `card-schema.json` name ko string maanti hai aur fee ko integer maanti hai. Dono required hain. `additionalProperties` true hai, isliye extra city schema ko nahi todti. Chhota example: name Meera aur fee 40 schema se milte hain. Body mein sirf name ho aur fee missing ho, to schema fail hoti hai. Yeh hand-rolled key loop nahi hai. Yeh `matchesJsonSchemaInClasspath` hai.
+Is page pe `card-schema.json` name ko non-empty string maanti hai aur fee ko 1 ya usse bada integer maanti hai. Dono required hain. `additionalProperties` true hai, isliye extra city schema ko nahi todti. Chhota example: name Meera aur fee 40 schema se milte hain. Body mein sirf name ho aur fee missing ho, to schema fail hoti hai. Yeh hand-rolled key loop nahi hai. Yeh `matchesJsonSchemaInClasspath` hai.
 
 ## How it works
 
 ### Schema response se pehle likhi jaati hai
 
-Schema body dekh kar nahi banti. Woh pehle kehti hai kaun si key aani hi hai aur uska type kya hai. `required` array mein `name` aur `fee` hain. `properties` un keys ka type rakhti hai. Name ka type `string` hai, kyunki screen pe word chahiye. Fee ka type `integer` hai, kyunki amount add hota hai. String `"40"` integer nahi hai. Client use number se jodega to hisaab galat ho jaayega, isliye schema us shape ko test mein rok deti hai.
+Schema body dekh kar nahi banti. Woh pehle kehti hai kaun si key aani hi hai aur uska type kya hai. `required` array mein `name` aur `fee` hain. `properties` un keys ka type rakhti hai. Name ka type `string` hai `minLength: 1` ke saath, kyunki screen pe word chahiye, khaali value nahi. Fee ka type `integer` hai `minimum: 1` ke saath, kyunki amount add hota hai aur negative fee woh shape nahi hai jo yeh API bhejti hai. String `"40"` integer nahi hai, aur `null` bhi integer nahi hai, chahe key maujood ho. Client use number se jodega to hisaab galat ho jaayega, isliye schema us shape ko test mein rok deti hai.
 
 `additionalProperties` true isliye hai kyunki client har nayi key pe nahi tikta. Server `city` jod de, jaise Pune, to client nahi tootta. Extra key ko fail kehna galat list hai. Required list chhoti rakho: sirf woh keys jinpe agla step chalta hai. True ka matlab extra key allowed hai. Ise false kar doge to city wala body fail ho jaayega, chahe name aur fee sahi hon. Woh alag contract hai. Is lesson mein extra allowed hai.
 
@@ -38,13 +38,22 @@ Schema body dekh kar nahi banti. Woh pehle kehti hai kaun si key aani hi hai aur
 
 Hand-rolled loop sirf key ka naam dekhta hai. Fee ki key maujood ho aur value `"40"` text ho, to loop pass keh sakta hai. Schema integer maangti hai, isliye text fail hota hai. Loop type bhoolta hai. Schema type ko list mein rakhti hai. Isliye main example loop nahi hai. Matcher schema file ko body se milata hai. Aap keys ko Java `if` mein mat likho jab file pehle se required aur type rakh chuki ho.
 
-Missing fee aur galat type alag tickets hain. Missing pe `required` tootta hai, kyunki array mein fee hai aur body mein key nahi hai. Galat type pe `properties.fee.type` tootta hai, kyunki key hai aur value integer nahi hai. Dono ko ek shabd invalid mat do. Sample is page pe missing fee dikhata hai, taaki required ka fail saaf rahe. Name Meera us fail ko nahi rokta. City extra ho to bhi missing fee fail hi rehta hai, kyunki extra key required key ko wapas nahi laati.
+Missing fee aur galat type alag tickets hain. Missing pe `required` tootta hai, kyunki array mein fee hai aur body mein key nahi hai. Galat type pe `properties.fee.type` tootta hai, kyunki key hai aur value integer nahi hai. `fee: -1` pe `minimum` tootta hai. Teeno ko ek shabd invalid mat do. Message ka keyword report mein copy karo.
+
+| Keyword | Fail hone wali body | Yeh kya prove karta hai |
+| --- | --- | --- |
+| `required` | `{"name": "Meera"}` | Fee key gayab hai |
+| `type` | `{"name": "Meera", "fee": "40"}` | Fee text hai, integer nahi |
+| `minimum` | `{"name": "Meera", "fee": -1}` | Fee 1 se chhota hai |
+| `additionalProperties` | `{"name": "Meera", "fee": 40, "city": "Pune"}` yahan pass hai | Is lesson mein extra keys allowed hain |
+
+Sample is page pe missing fee dikhata hai, taaki required ka fail saaf rahe. Name Meera us fail ko nahi rokta. City extra ho to bhi missing fee fail hi rehta hai, kyunki extra key required key ko wapas nahi laati.
 
 ### Status schema ki jagah nahi leta
 
-Schema status code nahi padhti. Woh body ka shape padhti hai. Aap `statusCode(200)` ko usi `then()` pe rakh sakte ho jab dono sawal chahiye. Schema akeli yeh nahi kehti ki server ne request accept ki. Status akela yeh nahi kehta ki fee integer hai. Pichhle chapter ne number aur path alag rakhe the. Yahan list un paths ke types ko ek file mein rakhti hai, taaki har test apna `equalTo` dobara na likhe.
+Schema status code nahi padhti. Woh body ka shape padhti hai. Aap `statusCode(200)` ko usi `then()` pe rakh sakte ho jab dono sawal chahiye. Wahi schema us body ko bhi validate karti hai jo `POST /cards` create 201 ke saath deta hai, kyunki shape ka rule status ke saath nahi badalta. Schema akeli yeh nahi kehti ki server ne request accept ki. Status akela yeh nahi kehta ki fee integer hai. Pichhle chapter ne number aur path alag rakhe the. Yahan list un paths ke types ko ek file mein rakhti hai, taaki har test apna `equalTo` dobara na likhe.
 
-File ko response ki copy mat banao. Aaj ki body mein city ho sakti hai aur kal nahi hoti. Schema required ko stable rakhti hai. Agar aap sample JSON ko schema ki jagah save karoge, to extra city required ban jaayegi aur agla response bina city fail ho jaayega. `additionalProperties` true us jhoot ko rokta hai. Required array sirf name aur fee rakhta hai.
+Schema shape prove karti hai, values nahi. Fee 999 aur galat naam wali body is schema ko pass kar degi, kyunki dono fields ka type sahi hai. Exact fee aur state ko ab bhi value assertions chahiye, jaise `body("fee", equalTo(40))`. File ko response ki copy mat banao. Aaj ki body mein city ho sakti hai aur kal nahi hoti. Schema required ko stable rakhti hai. Agar aap sample JSON ko schema ki jagah save karoge, to extra city required ban jaayegi aur agla response bina city fail ho jaayega. `additionalProperties` true us jhoot ko rokta hai. Required array sirf name aur fee rakhta hai.
 
 | | Schema file | Sirf name ka equalTo |
 | --- | --- | --- |
@@ -58,21 +67,23 @@ Shape ke liye schema chuno, kyunki missing fee aur galat type dono file se pakde
 
 ## Example
 
-Schema file name ko string, fee ko integer, aur extra keys ko allowed rakhti hai.
+Schema file name ko non-empty string, fee ko 1 ya usse bada integer, aur extra keys ko allowed rakhti hai. `$schema` line us draft ka naam leti hai jisse keywords aate hain, taaki doosra validator file ko waisi hi padhe.
 
 ```json
 {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Card",
   "type": "object",
   "required": ["name", "fee"],
   "properties": {
-    "name": { "type": "string" },
-    "fee": { "type": "integer" }
+    "name": { "type": "string", "minLength": 1 },
+    "fee": { "type": "integer", "minimum": 1 }
   },
   "additionalProperties": true
 }
 ```
 
-Check classpath ki usi file ko poori body se milata hai. File ka naam `card-schema.json` hai.
+Check classpath ki usi file ko poori body se milata hai, expected status ke saath. File ka naam `card-schema.json` hai.
 
 ```java
 import static io.restassured.RestAssured.given;
@@ -85,12 +96,22 @@ class CardSchemaTest {
     void bodyMatchesCardSchema() {
         given().baseUri("https://example.com")
             .when().get("/cards/1")
-            .then().body(matchesJsonSchemaInClasspath("card-schema.json"));
+            .then().statusCode(200)
+                .body(matchesJsonSchemaInClasspath("card-schema.json"));
     }
 }
 ```
 
-Neeche ki body sample hai, aur yeh page kisi server ko call nahi karti. Is body mein fee missing hai. Name Meera hai. Schema is body pe fail hoti hai.
+Schema ko satisfy karne wala reply aisa dikhta hai:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"id": 1, "name": "Meera", "fee": 40, "state": "paid"}
+```
+
+Neeche ki body sample hai, aur yeh page kisi server ko call nahi karti. Is body mein fee missing hai. Name Meera hai. Schema is body pe fail hoti hai, chahe woh status 200 ke saath aayi ho.
 
 ```json
 {
@@ -121,10 +142,11 @@ City extra hai aur `additionalProperties` true hai, fee integer hai, name string
 - Fee ki string `"40"` ko integer maan lena.
 - Schema file ko `src/test/resources` ke bahar rakhna, taaki classpath use na dhundhe.
 - Keys ka hand-rolled loop likhna aur type check chhod dena.
+- Schema pass ko values sahi hone ka proof maan lena. Shape sahi fee ya state nahi hai.
 
 ## Summary
 
-- **Schema.** Required fields aur unke types ka document hai. Name string hai, fee integer hai.
+- **Schema.** Required fields aur unke types ka document hai. Name non-empty string hai, fee 1 ya usse bada integer hai. Yeh shape prove karti hai, values nahi.
 - **Matcher.** `matchesJsonSchemaInClasspath("card-schema.json")` classpath ki file se poori body milata hai.
 - **Extra.** `additionalProperties` true hai, isliye city pass rehti hai.
 - **Missing fee.** Sirf name wali body required pe fail hoti hai.
@@ -137,7 +159,7 @@ Agla chapter Auth Headers hai. Wahan Authorization header aur 401 aate hain.
 1. `card-schema.json` name aur fee ko kaun se types deti hai, aur extra city kyun pass hoti hai?
 
 :::answer
-Name string hai aur fee integer hai. Dono `required` mein hain. `additionalProperties` true hai, isliye city required list mein na hokar bhi pass hoti hai. Extra key tab fail hoti jab yeh flag false ho.
+Name non-empty string hai aur fee `minimum: 1` ke saath integer hai. Dono `required` mein hain. `additionalProperties` true hai, isliye city required list mein na hokar bhi pass hoti hai. Extra key tab fail hoti jab yeh flag false ho.
 :::
 
 2. Body mein sirf `{"name":"Meera"}` ho. Schema kya kehti hai?
@@ -151,7 +173,7 @@ Schema fail hoti hai, kyunki fee required hai aur body mein fee nahi hai. Messag
 :::qa
 JSON schema kya naam leti hai?
 ---
-JSON schema required fields aur unke types ka naam leti hai. Is page pe name string hai aur fee integer hai. Dono required hain. `additionalProperties` true hai, isliye extra city fail nahi hoti. Schema response dekh kar nahi likhi jaati. Woh pehle likhi jaati hai, taaki gayab field test mein dikhe.
+JSON schema required fields aur unke types ka naam leti hai. Is page pe name non-empty string hai aur fee 1 ya usse bada integer hai. Dono required hain. `additionalProperties` true hai, isliye extra city fail nahi hoti. Schema response dekh kar nahi likhi jaati. Woh pehle likhi jaati hai, taaki gayab field test mein dikhe.
 :::
 
 :::qa

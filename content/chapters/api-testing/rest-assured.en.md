@@ -2,14 +2,14 @@
 title: "REST Assured"
 slug: rest-assured
 section: api-testing
-description: "REST Assured is a Java library that sends a request and checks the status and the body in the test method. The chain is read as given, when, and then."
+description: "REST Assured is a Java library that sends a request and checks the status and the body in the test method: 200 on read, 201 with Location on create. The chain is read as given, when, and then."
 tags: ["rest-assured", "given-when-then"]
 code: none
 template: concept
 interview:
   prompt: "You must move API checks from Postman into the Java CI build. In 90 seconds: how does a REST Assured test read, and where do its assertions give separate blame?"
   junior: "REST Assured is a Java library for API testing. We write given when then and check status code. It is better than Postman because it runs in CI."
-  senior: "The chain reads given for setup like auth header and body, when for the call, then for assertions, so one method shows request and expectation together. Status and body get separate matchers, meaning a 200 with state draft fails only the state assert and blame stays precise. It sits on the test classpath and runs under Maven, so the trade-off versus Postman is slower authoring but a suite that gates every merge."
+  senior: "The chain reads given for setup like auth header and body, when for the call, then for assertions, so one method shows request and expectation together. Status and body get separate matchers, meaning a 200 with state draft fails only the state assert and blame stays precise. Create asserts 201 plus the Location header and extracts the id; a pay or login action asserts 200. It sits on the test classpath and runs under Maven, so the trade-off versus Postman is slower authoring but a suite that gates every merge."
 ---
 
 ## Why it matters
@@ -28,7 +28,7 @@ A small example keeps the base `https://example.com`, reads the path `/cards/1`,
 
 `given()` starts the request setup. `baseUri` keeps the host and the scheme, such as `https://example.com`. The path does not belong in that call, because the host stays the same across tests and the path changes per card. `when()` starts the action. `get("/cards/1")` reads that card. It does not create a card. `then()` starts the check after the response arrives. `statusCode(200)` asks for the exact number. `body("name", equalTo("Meera"))` reads the JSON path `name` and matches the value with Hamcrest.
 
-The order stays fixed because then needs the response, the response comes from when, and when needs the base from given. You cannot run then before given. Each dot returns the next stage's object: `given()` the setup, `when()` the action, `get` the response, and `then()` the checking object. That is why you can break the line and a reader still walks from top to bottom. The middle value comes back when you call `extract()`; extract itself prints nothing. The check in this chapter does not need extract. It stops on `then()`, because the question is the result, not a copy of the middle.
+The order stays fixed because then needs the response, the response comes from when, and when needs the base from given. You cannot run then before given. Each dot returns the next stage's object: `given()` the setup, `when()` the action, `get` the response, and `then()` the checking object. That is why you can break the line and a reader still walks from top to bottom. The middle value comes back when you call `extract()`; extract itself prints nothing. The read check stops on `then()`, because the question is the result. The create method below does use `extract()`, because the next request needs the id the server just gave.
 
 `equalTo` asks for the value you wrote. Meera and meera differ, because letter case is part of the value. If the server sends small letters, the matcher fails, and that fail is right when the contract writes Meera with a capital M. Do not treat the path `/cards/1` as the body. `name` is a field inside the response. If you join them into one string, you will read the address as the name.
 
@@ -37,6 +37,10 @@ The order stays fixed because then needs the response, the response comes from w
 If the server returns 500, `statusCode(200)` fails. The host can be right and the path can be right. The fail is on the check, not on the base. You do not blame given when the number is wrong. If the server returns 200 and the name is Asha, the status part passes and the `body` part fails. The message names the path `name`. Do not read the whole body by eye when the matcher can show expected and actual. The matcher asks for Meera and finds Asha, so the ticket is about the field.
 
 Both checks sit on one `then()` so the first green does not hide the second bug. If you write only `statusCode(200)`, the wrong name slips through. If you write only the name, a 500 can still carry an old name and look like a pass, because the server sent a stale copy and then failed. The chain asks for both. `log().all()` on `given()` shows the request, and the same call on `then()` shows the response. Both are only logs, not checks. Do not put the log in the place of the assert, because a log compares nothing; a wrong name prints and slips through.
+
+### Create is a POST with a body, and it expects 201
+
+Reading needs no body, so `given` carries only the base. Creating sends data, so `given` also carries `.contentType(ContentType.JSON)` and `.body(...)` with the JSON text, and `when` calls `post("/cards")` instead of `get`. The asserts change with the contract: `statusCode(201)` because a new resource came into being, `.header("Location", "/cards/1")` because the response must say where the new card lives, and body matchers for the name and the starting state draft. Writing `statusCode(200)` here would fail a correct API, and accepting any 2xx would pass an API that wrongly answers 200 on create. Assert the exact code the contract promises.
 
 ### The library lands on the test classpath
 
@@ -97,14 +101,42 @@ class ReadCardTest {
 }
 ```
 
-The result below is a sample, and this page does not call a server.
+The result below is a sample test-runner line, and this page does not call a server. A passing chain prints nothing itself; the runner reports the method as passed.
 
 ```output
-status 200
-name Meera
+ReadCardTest > nameIsMeera() PASSED
 ```
 
 `baseUri` sets the host, so `get` writes only the path. `statusCode(200)` is the first assert. `body("name", equalTo("Meera"))` is the second assert. If both pass, the method ends and the runner calls it a pass. If the name is Asha, the second assert fails, even when the status is 200. If the status is 500, the first assert fails, even when the name is Meera.
+The second method creates a card. `given` now also carries the `Content-Type` header and the JSON body, `when` posts to `/cards`, and `then` asks for 201, the `Location` header, and the starting state draft. `extract()` then hands the new id back to the test, so a later read can use it instead of a copied number.
+
+```java
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.equalTo;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import io.restassured.http.ContentType;
+import org.junit.jupiter.api.Test;
+
+class CreateCardTest {
+    @Test
+    void createReturns201() {
+        int id = given().baseUri("https://example.com")
+                .contentType(ContentType.JSON)
+                .body("{\"name\": \"Meera\", \"fee\": 40}")
+            .when().post("/cards")
+            .then().statusCode(201)
+                .header("Location", "/cards/1")
+                .body("name", equalTo("Meera"))
+                .body("state", equalTo("draft"))
+                .extract().path("id");
+        assertEquals(1, id);
+    }
+}
+```
+
+The sample result is a pass: status 201, `Location` `/cards/1`, name Meera, state draft, and the extracted id is 1. If this API returned 200 for the create, `statusCode(201)` would fail even with the right body, because a new resource was created. An action is different: `post("/cards/1/pay")` asks for `statusCode(200)` and `body("state", equalTo("paid"))`, because pay changes the card that already exists and creates nothing. Login is the same shape: `post("/login")` expects 200 and a token field.
+
 
 Try it yourself. The status is 200 and the JSON path `name` is Asha. Which matcher fails, and why is given not to blame?
 
@@ -116,6 +148,7 @@ Try it yourself. The status is 200 and the JSON path `name` is Asha. Which match
 
 - Writing `statusCode` above `given()`. The status is part of the response, not part of the setup.
 - Keeping only `statusCode(200)` and dropping `name`, so Asha becomes a pass.
+- Asking for `statusCode(200)` on create. A new resource is 201 with a `Location` header; 200 is for read, login, and pay.
 - Treating Meera and meera as the same value. `equalTo` checks case too.
 - Forgetting the static imports, so `given` and `equalTo` do not compile.
 - Pinning two different versions. The schema class later drifts away from the chain.
@@ -124,7 +157,7 @@ Try it yourself. The status is 200 and the JSON path `name` is Asha. Which match
 
 - **Library.** REST Assured sends the request and checks the response on `then()` inside the test method.
 - **Three calls.** Given keeps the base, when reads the path, and then asks for the status and the name.
-- **Both asserts.** Status 200 and the name Meera belong together, or a wrong field turns green.
+- **Both asserts.** Status and body belong together: 200 with Meera on read, 201 with `Location` and draft on create, or a wrong field turns green.
 - **Version.** `rest-assured` and `json-schema-validator` are both 5.5.0, with test scope.
 - **Blame.** A wrong number or a wrong name fails on `then()`, not on the base.
 
@@ -138,10 +171,10 @@ The next chapter is Status and Body. There one chain checks the status, the name
 `statusCode(200)` and `body("name", equalTo("Meera"))` are written there. Both sit on `then()`. Given only keeps the base. When only reads the path. The check runs after the response arrives.
 :::
 
-2. The server sends the name Asha and status 200. Does the method pass or fail, and why?
+2. The server sends the name Asha and status 200 on read. Does the method pass or fail, and why? What status does the create method ask for instead?
 
 :::answer
-The method fails. `equalTo("Meera")` does not accept Asha. The status assert can pass. The name assert fails the chain, so the wrong field does not stay hidden.
+The method fails. `equalTo("Meera")` does not accept Asha. The status assert can pass. The name assert fails the chain, so the wrong field does not stay hidden. The create method asks for `statusCode(201)` with the `Location` header, because `POST /cards` makes a new resource; pay and login actions ask for 200.
 :::
 
 ## Interview Q&A
@@ -168,4 +201,10 @@ It matches the value at the JSON path `name` to Meera. Hamcrest `equalTo` asks f
 Why is the scope of both jars test?
 ---
 `rest-assured` and `json-schema-validator` at version 5.5.0 are needed when tests run, not by the users of the app. Test scope keeps them on the test classpath. Keep both versions the same, or a class mismatch can appear at compile time or at run time. The chain in this chapter does not call the schema class. The version stays written in one place in the pom.
+:::
+
+:::qa
+How does a create test differ from a read test in REST Assured?
+---
+`given` adds `.contentType(ContentType.JSON)` and a JSON `.body(...)`, `when` calls `post("/cards")`, and `then` asserts `statusCode(201)`, the `Location` header, and the body fields, because a new resource was created. `extract().path("id")` hands the new id to the test for the next call. A read, a login, or a pay action asserts 200 instead, because nothing new is created.
 :::

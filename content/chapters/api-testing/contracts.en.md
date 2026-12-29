@@ -18,7 +18,7 @@ The client reads the name and takes the next step from state paid or draft. If t
 
 ## Definition
 
-A contract is the list of required keys and allowed values the client can rely on. The English term is contract. If a required key is missing, the client breaks. A state outside the allowed values breaks the client too.
+A contract is the list of required keys and allowed values the client can rely on. The English term is contract. The client that reads the response is the consumer; the API that sends it is the provider. If a required key is missing, the consumer breaks. A state outside the allowed values breaks the consumer too.
 
 On this page the name is required. The enum for state is `paid` and `draft`. Mystery is not in that enum, so the check fails. A small example keeps the required name and state in a schema file, and REST Assured matches the whole body with `matchesJsonSchemaInClasspath`. `containsString("paid")` is not this check, because the text `not paid` hides those letters.
 
@@ -26,15 +26,15 @@ On this page the name is required. The enum for state is `paid` and `draft`. Mys
 
 ### The list is written before the sample
 
-A contract is not one sample response. The sample can show paid today and mystery tomorrow. The client remembers that sample and writes code, and then the producer sends a new state. A test that only saved yesterday's body catches mystery after the user has already broken. The contract is written first. This page has two things the client relies on. The name must be present, because the screen reads a word. The state must be only paid or draft, because the next step is written on those two values.
+A contract is not one sample response. The sample can show paid today and mystery tomorrow. The client remembers that sample and writes code, and then the provider sends a new state. A test that only saved yesterday's body catches mystery after the user has already broken. The contract is written first. This page has two things the client relies on. The name must be present, because the screen reads a word. The state must be only paid or draft, because the next step is written on those two values.
 
-`card-contract.json` keeps name and state in `required`. The `enum` array on `state` is `paid` and `draft`. Paid passes. Draft passes too. Mystery fails. Both allowed values should be proved, not only the reject. If you run only mystery, you will not know that paid is still in the list. A happy body and an unknown body are both samples in this chapter.
+`card-contract.json` is the consumer's expectation, written as a schema file. It keeps name and state in `required`. The `enum` array on `state` is `paid` and `draft`. Running this same check against the provider in CI is what catches a renamed field or a new state before release, instead of after the consumer breaks. Paid passes. Draft passes too. Mystery fails. Both allowed values should be proved, not only the reject. If you run only mystery, you will not know that paid is still in the list. A happy body and an unknown body are both samples in this chapter.
 
 ### The matcher asks for the whole value, not containsString
 
 `body(matchesJsonSchemaInClasspath("card-contract.json"))` matches the file to the whole body. The file lives on the classpath under `src/test/resources`, like the file in the JSON Schema chapter. The enum keyword reads the whole value of state. `paid` matches. `draft` matches. `mystery` is not in the list, so the validator fails.
 
-Part of the rule is also written with Hamcrest, without a substring matcher. `body("name", notNullValue())` only says the name is not null; a number or an empty string passes it too, so it is weaker than the schema's `type: string`. `body("state", anyOf(equalTo("paid"), equalTo("draft")))` says the state is one of those two values. Mystery sits outside `anyOf`, so the matcher fails. `containsString("paid")` is the wrong tool. A body with `"state":"not paid"` keeps those letters inside, and containsString passes. The client does not treat `not paid` as paid. A whole-value `equalTo` or an enum stops that lie.
+Part of the rule is also written with Hamcrest, without a substring matcher. `body("name", notNullValue())` only says the name is not null; a number or an empty string passes it too, so it is weaker than the schema's `type: string` with `minLength: 1`, which also rejects an empty name. `body("state", anyOf(equalTo("paid"), equalTo("draft")))` says the state is one of those two values. Mystery sits outside `anyOf`, so the matcher fails. `containsString("paid")` is the wrong tool. A body with `"state":"not paid"` keeps those letters inside, and containsString passes. The client does not treat `not paid` as paid. A whole-value `equalTo` or an enum stops that lie.
 
 A missing name and an unknown state break in different ways. A missing name means the key is not there. The client gets no value at all. An unknown state means the key is present and the value is outside the enum. A developer should know whether to add the field or to remove the value. One word, fail, does not say that. The schema message writes the keyword: required, or enum. Copy that keyword into the report.
 
@@ -42,7 +42,7 @@ A missing name and an unknown state break in different ways. A missing name mean
 
 The client reads by key name, not by byte order. Name can arrive first or state can arrive first, and the contract stays fine while the required key is present and the state is in the enum. A change in order does not break the client. A removed key does. A value outside the list does too. That is why you do not `equalTo` the whole JSON string. The path and the schema read by key.
 
-Keep `additionalProperties` true when the client does not rely on an extra key. A new key, such as city, does not break the contract. Do not open the state enum the way you open city. The next step depends on state, so the list stays closed. The name can be Meera or Asha, and required passes as long as the type is string. State has an enum on top of the type, so every string does not pass. Mystery is a string, and it still fails. A type alone is not an allowed value.
+Keep `additionalProperties` true when the client does not rely on an extra key. A new key, such as city, does not break the contract. Do not open the state enum the way you open city. The next step depends on state, so the list stays closed. The name can be Meera or Asha, and required passes as long as it is a non-empty string; `"name": ""` fails `minLength`. State has an enum on top of the type, so every string does not pass. Mystery is a string, and it still fails. A type alone is not an allowed value.
 
 | | Required key | Allowed enum |
 | --- | --- | --- |
@@ -56,15 +56,17 @@ Pick the required key when the field is absent, because the client gets no value
 
 ## Example
 
-The contract file keeps name required and keeps state to paid or draft.
+The contract file keeps name required and non-empty, and keeps state to paid or draft.
 
 ```json
 {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CardContract",
   "type": "object",
   "required": ["name", "state"],
   "properties": {
-    "name": { "type": "string" },
-    "state": { "enum": ["paid", "draft"] }
+    "name": { "type": "string", "minLength": 1 },
+    "state": { "type": "string", "enum": ["paid", "draft"] }
   },
   "additionalProperties": true
 }
@@ -86,7 +88,7 @@ class CardContractTest {
     void nameAndStateStayInContract() {
         given().baseUri("https://example.com")
             .when().get("/cards/1")
-            .then()
+            .then().statusCode(200)
                 .body(matchesJsonSchemaInClasspath("card-contract.json"))
                 .body("name", notNullValue())
                 .body("state", anyOf(equalTo("paid"), equalTo("draft")));
@@ -94,7 +96,16 @@ class CardContractTest {
 }
 ```
 
-The body below is a sample, and this page does not call a server. The state is mystery.
+A provider reply that satisfies the contract looks like this. Reading one card is 200. Creating one with `POST /cards` returns 201 with a `Location` header for the new card, and the body must satisfy the same contract; the status is part of the contract too, not only the keys.
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"id": 1, "name": "Meera", "fee": 40, "state": "paid"}
+```
+
+The body below is a sample, and this page does not call a server. The state is mystery, so this provider reply breaks the contract.
 
 ```json
 {
@@ -125,10 +136,11 @@ Try it yourself. The body is `{"state":"paid"}`, and the name is missing. Which 
 - Treating mystery as a default paid.
 - Joining a missing name and an unknown state into one word, fail.
 - Opening the state enum only because `additionalProperties` is true.
+- Renaming a field or adding a state on the provider without updating the consumer contract in the same change. A new enum value is a breaking change for a consumer that switches on state.
 
 ## Summary
 
-- **Contract.** A list of required keys and allowed values the client relies on.
+- **Contract.** The consumer's list of required keys, allowed values, and expected status that the provider must keep.
 - **Enum.** State can only be `paid` or `draft`. Both pass.
 - **Mystery.** An unknown state is not in the list, so the schema and `anyOf` fail.
 - **Whole value.** `equalTo` and the enum ask for the whole state. `containsString` passes a lie on letters.
@@ -155,7 +167,7 @@ Mystery is not `paid` or `draft`. The schema enum fails in the first `body(...)`
 :::qa
 What is an API contract?
 ---
-A contract is the list of required keys and allowed values the client can rely on. On this page the name is required and the enum for state is paid and draft. A sample response is not the contract, because the producer can send a new state tomorrow. The list is written first. REST Assured checks it with a schema file or with body matchers.
+A contract is the consumer's list of required keys and allowed values that the provider must keep. On this page the name is required and non-empty, and the enum for state is paid and draft. A sample response is not the contract, because the provider can send a new state tomorrow. The list is written first, and running it against the provider in CI catches a rename or a new enum value before release. REST Assured checks it with a schema file or with body matchers, together with the expected status.
 :::
 
 :::qa

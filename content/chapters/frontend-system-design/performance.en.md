@@ -103,6 +103,8 @@ Retire this slip before it becomes a habit. The widget script is slow in the hea
 
 Give the picture a name before you touch the tools. The name is A trace. A trace shows which file blocked the paint on a real device. A guess is not that trace. For a Myntra page I would trace the hero image and the first script, not invent a score. Check a slow phone, not only a fast laptop. Published guidance such as a good LCP target lives in public docs. Do not attach a fake number to a company. When you speak, keep a trace separate from a guess.
 
+Remember three numbers by name. LCP is when the main content paints, good at 2.5 seconds or less. INP (Interaction to Next Paint) is how long the screen takes to respond after a tap or click, good at 200 ms or less; JavaScript work longer than 50 ms is a long task and is what ruins INP, so break it up and let the browser paint in between. Take these numbers from field data, real users' phones, not one lab test, and read p75, meaning 75% of visits were faster; an average hides one slow phone. A `preload` with `fetchpriority="high"` for the hero, and first-screen CSS inline (critical CSS) with the rest later, is what pulls paint earlier.
+
 Say the trap out loud so you can hear it. The answer says the shop's largest paint is 1.2 seconds because it sounds precise. The number was invented. Say what you would measure and what you would move off the first paint. A Myntra answer is stronger when it names the hero and the widget. I measure with a trace. I do not invent a company timing.
 
 ## 4. How to say it
@@ -141,7 +143,8 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 - **2. Bytes.** One case you can retell is enough to show that you understand A byte budget. A byte budget flags a file that is larger than a chosen lesson limit. The image limit and the script limit are different. Myntra's sample prints large:image, ok:script, and large:script. These numbers are not a company's published budget. They only teach the check. A large image needs a smaller file or a later load. A large script needs a split or a removal. When you speak, keep an image budget separate from a script budget.
 - **3. Later work.** A third party is the idea to name first. A third-party script is code you do not own. It should not block the product, and a failure should stay inside the widget. A Myntra chat box can load after the product photo. Ask what the widget sends. A tracker is a privacy choice, not only a speed choice. Put it after the first paint, not in the head. When you speak, keep the product separate from the widget.
 - **4. How to say it.** One case you can retell is enough to show that you understand Three points. Say what the first paint needs, say the budget is a lesson, and say which code waits for its route. Myntra's two files cover the paint labels and the byte labels. Mention the fallback font and the deferred widget if the interviewer asks what else waits. Stop before you invent a score. When you speak, keep the hero separate from a score.
-- **5. Edge.** The hero can still be late even when a small text is ready.
+- **5. Edge.** The hero can still be late even when a small text is ready. LCP 2.5s, INP 200 ms, CLS 0.1, measured at p75 of field data; work over 50 ms is a long task, break it up.
+
 
 ## Practice Questions
 

@@ -61,6 +61,8 @@ Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Access token query mein st
 
 Agar aap ek case dobara suna sako to samajh aa gaya hai ki Server state kya hai. Server state woh fact hai jo server decide karta hai, jaise fare. Client state woh draft hai jise server ne accept nahi kiya. Uber server, client, aur rejected print karta hai. Server reply ke baad client guess ko us reply se replace karo. Secret woh state field nahi hai jise aap render karo. Bolte waqt server state ko draft se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
+Server data ka sahi ghar query cache hai: woh library jo har key ke liye response rakhti hai, ek hi request ko do jagah se aane par ek bana deti hai (dedupe), stale hone par background mein refetch karti hai, aur mutation ke baad entry invalidate kar deti hai. Isiliye fare ko global store mein copy karna doosra owner banana hai — query cache pehle se uska owner hai, store sirf theme ya cart jaisi asal client state ke liye rakho.
+
 Galat move likh lo, phir use badal do. Yeh isliye karo. Client fare final dikhayi jaati hai jab rider pin hilaata hai. Server ne naye pickup ki price nahi nikali thi. Draft pin local dikhao aur server fare ka intezar karo. Uber ko woh fare charge nahi karna chahiye jo server ne return nahi ki. Pin draft ho sakta hai. Fare server state rehti hai.
 
 Yeh file plain Node hai. Fare server se aata hai. Draft client pe rehta hai. Secret state nahi hai. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.
@@ -142,7 +144,8 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **2. Server ya client.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Server state kya hai. Server state woh fact hai jo server decide karta hai, jaise fare. Client state woh draft hai jise server ne accept nahi kiya. Uber server, client, aur rejected print karta hai. Server reply ke baad client guess ko us reply se replace karo. Secret woh state field nahi hai jise aap render karo. Bolte waqt server state ko draft se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Ek owner.** One owner woh idea hai jiska naam pehle lena chahiye. Agar do jagah copy badal sakein, woh disagree karenge. Ek owner chuno aur baaki sab ko padhne do. Uber ka map aur list dono lifted pickup padhein. Derived label, jaise formatted fare, doosra owner nahi hai. Use compute karo. Jab owner na pata ho, design ready nahi hai. Bolte waqt owner ko copy se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Owner ka naam lo, server fact ka naam lo, aur kaho URL mein kya allowed hai. Uber ki do files owner aur source cover karti hain. Kaho theme context kyun hai aur pickup kyun nahi. Agar woh moving pin poochein to late reply ka zikr karo. Bolte waqt owner ko source se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **5. Edge.** Baad mein do screens chahiye to tab lift karo.
+- **5. Edge.** Baad mein do screens chahiye to tab lift karo. Server data ka owner query cache hai — dedupe, stale refetch, mutation par invalidation; store sirf asal client state ke liye.
+
 
 ## Practice Questions
 

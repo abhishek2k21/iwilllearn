@@ -103,6 +103,8 @@ Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Widget script head mei
 
 Tools se pehle picture ka naam lo. Naam A trace hai. Trace dikhati hai kaun si file ne asli device pe paint roka. Guess woh trace nahi hai. Myntra page ke liye main hero image aur pehla script trace karunga, score invent nahi karunga. Slow phone check karo, sirf fast laptop nahi. Public docs mein LCP jaisa target rehta hai. Company pe nakli number mat chipkao. Bolte waqt trace ko guess se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
+Teen number naam se yaad rakho. LCP main content ke paint ka time hai, achha 2.5 second ya kam. INP (Interaction to Next Paint) tap ya click ke baad screen ke jawab dene ka time hai, achha 200 ms ya kam; 50 ms se lamba JavaScript kaam long task kehlata hai aur wohi INP ko bigaadta hai, isliye use todkar beech mein browser ko paint ka mauka do. Yeh number lab ke ek test se nahi, field data se lo — asal users ke phone se — aur p75 dekho, matlab 75% visits isse tez thi; average ek slow phone ko chhupa deta hai. Hero ke liye `preload` aur `fetchpriority="high"`, aur pehli screen ki CSS inline (critical CSS) jabki baaki CSS baad mein, yahi paint ko aage laata hai.
+
 Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Jawab kehta hai shop ki sabse badi paint 1.2 seconds hai kyunki woh precise lagti hai. Number banaya hua tha. Kaho kya measure karoge aur kya first paint se hataoge. Myntra answer tab mazboot hai jab woh hero aur widget ka naam le. Main trace se measure karta hoon. Company timing invent nahi karta.
 
 ## 4. Kaise bolein
@@ -141,7 +143,8 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **2. Bytes.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki A byte budget kya hai. Byte budget us file ko flag karta hai jo chuni hui lesson limit se badi ho. Image limit aur script limit alag hain. Myntra ka sample large:image, ok:script, aur large:script print karta hai. Yeh numbers kisi company ka publish hua budget nahi. Yeh sirf check sikhate hain. Badi image ko chhoti file ya baad ka load chahiye. Bade script ko split ya removal chahiye. Bolte waqt image budget ko script budget se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Baad ka kaam.** A third party woh idea hai jiska naam pehle lena chahiye. Third-party script woh code hai jo aapka nahi. Woh product ko nahi rokna chahiye, aur failure widget ke andar rehni chahiye. Myntra chat box product photo ke baad load ho sakta hai. Poocho widget kya bhejta hai. Tracker speed choice nahi, privacy choice bhi hai. Use first paint ke baad rakho, head mein nahi. Bolte waqt product ko widget se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Kaho first paint ko kya chahiye, kaho budget lesson hai, aur kaho kaun sa code apne route ka intezar karta hai. Myntra ki do files paint labels aur byte labels cover karti hain. Agar interviewer pooche aur kya rukta hai, to fallback font aur deferred widget ka zikr karo. Score invent karne se pehle ruk jao. Bolte waqt hero ko score se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **5. Edge.** Chhota text ready ho to bhi hero late reh sakta hai.
+- **5. Edge.** Chhota text ready ho to bhi hero late reh sakta hai. LCP 2.5s, INP 200 ms, CLS 0.1 — field data ke p75 par napo; 50 ms se lamba kaam long task hai, use todo.
+
 
 ## Practice Questions
 

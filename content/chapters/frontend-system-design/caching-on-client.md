@@ -101,6 +101,8 @@ Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Logout 
 
 Stale while revalidate woh idea hai jiska naam pehle lena chahiye. Cached body dikhao, naya fetch karo, aur result replace ya label karo. Fail refresh ko naya mat banao. Swiggy pichhla menu dikha kar aaj ki prices swap kar sakta hai. Agar galat price nuksaan kare, stale ki jagah spinner dikhao. Jab purani price matter kare, user ko batao refresh chal raha hai. Bolte waqt purana menu ko fresh read se alag rakho, kyunki yeh dono ek cheez nahi hote.
 
+Server data ke liye query cache yahi kaam library ke roop mein karta hai: har key ki entry, ek `staleTime` window jisme data fresh mana jaata hai aur refetch nahi hota, uske baad mount ya window focus par background revalidation, aur mutation ke baad us key ki invalidation. TTL is expiry window ka aam naam hai — price jaisi cheez ka TTL chhota, catalogue ka lamba. Static files ke liye HTTP cache alag hai: hashed naam wali file par `Cache-Control: public, max-age=31536000, immutable`, aur badalti file par `ETag` ke saath revalidation, jisme server `304` bhejkar body dobara nahi bhejta. Personal response par `private` ya `no-store`, warna shared cache use doosre user ko de sakta hai.
+
 Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Stale price bina label dikhti hai aur user galat amount order kar deta hai. UI ne expire data ko current maan liya. Use label karo ya order ko tab tak roko jab tak fresh price na aaye. Swiggy checkout ko stale menu price se charge nahi karna chahiye. Main list ke liye stale data dikha sakta hoon. Usse charge nahi karta.
 
 ### 3.2 Writes
@@ -145,7 +147,8 @@ Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress,
 - **2. Kahan rakhein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki The store kya hai. Local storage reload ke baad rehti hai aur origin ki koi script use padh sakti hai. Memory page ke saath jaati hai; memory wala token page jeete hue XSS se phir bhi exposed hai, isliye httpOnly cookie behtar hai. Password store nahi hota. Swiggy local, memory, aur rejected print karta hai. Draft address local storage mein theek hai. Card number nahi. Session storage bhi page ki scripts padh sakti hain. Yeh secret box nahi hai. Bolte waqt local storage ko memory se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **3. Stale dikhana.** Stale while revalidate woh idea hai jiska naam pehle lena chahiye. Cached body dikhao, naya fetch karo, aur result replace ya label karo. Fail refresh ko naya mat banao. Swiggy pichhla menu dikha kar aaj ki prices swap kar sakta hai. Agar galat price nuksaan kare, stale ki jagah spinner dikhao. Jab purani price matter kare, user ko batao refresh chal raha hai. Bolte waqt purana menu ko fresh read se alag rakho, kyunki yeh dono ek cheez nahi hote.
 - **4. Kaise bolein.** Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three points kya hai. Hit versus stale versus miss kaho, kaho secret kahan nahi rehta, aur kaho write cached success nahi hai. Swiggy ki do files clock aur store dikhati hain. Agar menu city se badle to key mein city ka zikr karo. Hit rate quote mat karo. Bolte waqt read ko write se alag rakho, kyunki yeh dono ek cheez nahi hote.
-- **5. Edge.** Stale menu purana price dikha sakta hai.
+- **5. Edge.** Stale menu purana price dikha sakta hai. Server data query cache mein `staleTime` aur invalidation ke saath; hashed static file `immutable`, badalti file `ETag`/`304`, personal response `private` ya `no-store`.
+
 
 ## Practice Questions
 

@@ -2,14 +2,14 @@
 title: "Postman Tests"
 slug: postman-tests
 section: api-testing
-description: "A Postman test is JavaScript that runs on the request response. It checks status 200 and the name Meera, not the collection title."
+description: "A Postman test is JavaScript that runs on the request response. It checks status 200 and the name Meera on read, 201 and the saved id on create, not the collection title."
 tags: ["postman", "test-script"]
 code: none
 template: concept
 interview:
   prompt: "Your Postman request returns 200 but the name in the body is wrong and nobody notices. In 90 seconds: what tests do you attach, and how do you make failures readable?"
   junior: "I will add a test script to check status is 200. If response is coming fine in Postman, mostly data will also be correct."
-  senior: "The test script lives on the request and asserts status plus exact body values with eql, so name Meera is checked as a whole value, not a substring that also matches Meerabai. Each assertion names the field, so a failure message points at the broken field instead of a generic mismatch. I keep one behaviour per test block; the cost is more lines, but a red run tells the next engineer exactly what regressed."
+  senior: "The test script lives on the request and asserts status plus exact body values with eql, so name Meera is checked as a whole value, not a substring that also matches Meerabai. Each assertion names the field, so a failure message points at the broken field instead of a generic mismatch. I keep one behaviour per test block; the cost is more lines, but a red run tells the next engineer exactly what regressed. On create I assert 201, not 200, and save the returned id to a variable for the read that follows."
 ---
 
 ## Why it matters
@@ -39,6 +39,10 @@ Status 200 alone is not a pass, because a wrong name can arrive with a 200. The 
 The expected name is written inside the script, not copied from the title. The title can change when you clean up the folder name. The body name should still be Meera. If you turn the title into the expected value, a rename breaks the test even when the response is right. The next person learns the expected value by reading the script, not the folder name.
 
 The sandbox is not a browser page. `pm.response` is the answer of the request that just ran. Another request's JSON does not arrive here. Do not join `pm.response.json().name` to the previous request. In this chapter each request keeps its own script, though a shared check can also live at collection or folder level. If you store the name in a shared global, the next request will read the first Meera, the same bug as a shared id. Use a global when you deliberately pass one value forward, and write that name in the report.
+
+### Create expects 201, and saves the id
+
+The create request carries a different script, because its contract differs. `POST /cards` creates a resource, so the status test asks for 201, not 200. A script that asks for 200 on create fails on a correct API, and a script that accepts any 2xx would pass an API that wrongly returns 200. Ask for the exact code. The same script reads the `Location` header with `pm.response.headers.get("Location")` and saves the new id with `pm.collectionVariables.set("cardId", pm.response.json().id)`, so the read and delete requests use `{{cardId}}` instead of a copied number. Login is the opposite case: `POST /login` runs an action and creates no card, so its script asks for 200 and checks that a token field came back. Same method, different contract, different expected code.
 
 ### The fail message names the field
 
@@ -85,6 +89,20 @@ name is Meera failed: AssertionError: expected 'Asha' to deeply equal 'Meera'
 
 `pm.response.to.have.status(200)` passes, because the number is 200. `to.eql("Meera")` fails, because Asha is not Meera. The collection title is not in this script. The fee 40 does not stop this fail, because expect reads only `name`. If the name is Meera and the status is 200, both lines pass.
 
+The create request in the same folder carries this script. It asks for 201, checks the `Location` header, and saves the id for the read request above.
+
+```js
+pm.test("status is 201", function () {
+  pm.response.to.have.status(201);
+});
+pm.test("location points at the new card", function () {
+  pm.expect(pm.response.headers.get("Location")).to.eql("/cards/1");
+});
+pm.collectionVariables.set("cardId", pm.response.json().id);
+```
+
+On the sample create response, `{"id": 1, "name": "Meera", "fee": 40, "state": "draft"}` with `Location: /cards/1`, both tests pass and `cardId` becomes 1. If the API returned 200 for that create, the first test fails even though the body looks right, because creating a resource is 201 on this contract.
+
 Try it yourself. The status is 500 and the name is Meera. Which line fails, and why does the title not enter it?
 
 :::answer
@@ -95,6 +113,7 @@ Try it yourself. The status is 500 and the name is Meera. Which line fails, and 
 
 - Treating the collection name as a pass when the body name differs.
 - Checking only status 200 and dropping `pm.expect`.
+- Asking for 200 on create. Creating a resource is 201, so the create script asks for 201 and saves the id.
 - Copying the expected name from the title instead of writing it in the script.
 - Calling `pm.response.json()` when the body is not JSON, and calling that a name error.
 - Treating Meera and meera as the same value. `eql` asks for the exact value.
@@ -102,7 +121,7 @@ Try it yourself. The status is 500 and the name is Meera. Which line fails, and 
 ## Summary
 
 - **Script.** A Postman test runs on the request response, in the Post-response tab.
-- **Status.** `pm.test` asks for the number 200 and shows its name in the report.
+- **Status.** `pm.test` asks for the exact number: 200 on read and login, 201 on create, and shows its name in the report.
 - **Name.** `pm.expect(...name).to.eql("Meera")` matches the field to Meera.
 - **Asha.** The name Asha with status 200 fails the expect.
 - **Not the title.** The collection name is not the expected value. It calls the list.
@@ -111,10 +130,10 @@ The next chapter is REST Assured. The same status and name are written there as 
 
 ## Practice
 
-1. How does the sample script check the status and the name?
+1. How does the read script check the status and the name, and how does the create script differ?
 
 :::answer
-Inside `pm.test("status is 200")`, `pm.response.to.have.status(200)` asks for the number. `pm.expect(pm.response.json().name).to.eql("Meera")` matches the JSON name to Meera. Both are the script of the request. The collection title does not enter these calls.
+Inside `pm.test("status is 200")`, `pm.response.to.have.status(200)` asks for the number. `pm.expect(pm.response.json().name).to.eql("Meera")` matches the JSON name to Meera. Both are the script of the request. The collection title does not enter these calls. The create script asks for 201 instead of 200, checks the `Location` header, and saves the returned id with `pm.collectionVariables.set("cardId", ...)` for the read that follows.
 :::
 
 2. The status is 200 and the name is Asha. Which line passes, and which line fails?
@@ -147,4 +166,10 @@ The first argument is the label of the check. On a fail the report shows `status
 Why can the collection name not become the expected name?
 ---
 The collection name can change when you clean up the folder. The body name should still be Meera. If you turn the title into the expected value, a rename breaks the test even when the response is right. Write the expected value inside `eql`. The list name does a different job. It does not read the response at all.
+:::
+
+:::qa
+What does the create request's script assert, and why is login different?
+---
+Create asserts 201 with `pm.response.to.have.status(201)`, because a new resource came into being, checks the `Location` header, and saves the returned id into `cardId` for read and delete. Login asserts 200, because it runs an action and returns a token without creating a card. The method is `POST` in both cases; the contract decides the code.
 :::
