@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -165,7 +165,7 @@
 <p>Simple rule yeh hai: jab text fixed ho to <code>String</code> rakho, loops ya multiple steps mein text jodna ho to default <code>StringBuilder</code> chuno, aur <code>StringBuffer</code> sirf tab use karo jab multiple threads ek saath ek hi buffer ko mutate kar rahe hon. Yeh bhi yaad rakho ki <code>StringBuilder</code> ne <code>Object.equals()</code> override nahi kiya hai—isliye <code>sb1.equals(sb2)</code> text nahi balki object identity (<code>==</code>) check karta hai; text compare karne ke liye <code>.toString().equals(...)</code> lagao.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle array ke names jodne ke liye <code>+</code> aur <code>StringBuilder</code> ko compare karo.</p>
-<figure class="code"><figcaption><span>JoinNames.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JoinNames {
+<figure class="code code--runnable"><figcaption><span>JoinNames.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JoinNames {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// + builds a new String each pass; append keeps one buffer</span>
         String[] names = {<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-s">&quot;Rahul&quot;</span>, <span class="tok-s">&quot;Aman&quot;</span>};
@@ -187,14 +187,14 @@
         System.out.println(box.toString());
         System.out.println(plus.equals(box.toString()));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera, Rahul, Aman
 Meera, Rahul, Aman
 true</code></pre></figure>
 <p>Dono <code>&quot;Meera, Rahul, Aman&quot;</code> print karte hain aur <code>plus.equals(box.toString())</code> <code>true</code> hai, lekin <code>box</code> ne har iteration par naye <code>String</code> objects banane ke bajaye ek hi internal buffer reuse kiya.</p>
 <p>Ab dekho <code>insert</code>, <code>delete</code>, <code>append</code>, aur <code>reverse</code> kaise ek hi buffer ko seedha mutate karte hain.</p>
-<figure class="code"><figcaption><span>EditSlip.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> EditSlip {
+<figure class="code code--runnable"><figcaption><span>EditSlip.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> EditSlip {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// insert, delete, and reverse edit this buffer</span>
         StringBuilder slip = <span class="tok-k">new</span> StringBuilder(<span class="tok-s">&quot;paneer&quot;</span>);
@@ -206,14 +206,14 @@ true</code></pre></figure>
         slip.reverse();
         System.out.println(slip.toString());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>extra paneer
 paneer roll
 llor reenap</code></pre></figure>
 <p>Dhyan do <code>slip.delete(0, 6)</code> indexes <code>0</code> se <code>5</code> (<code>&quot;extra &quot;</code>) hatata hai aur <code>&quot;paneer&quot;</code> chhodta hai—<code>substring</code> ki tarah yahan bhi end index exclusive hai. Aur <code>String</code> methods ke ulat, aapko <code>slip = slip.reverse();</code> likhne ki zaroorat nahi hai kyunki <code>slip</code> khud in-place badal jaata hai.</p>
 <p>Aakhir mein <code>length()</code> aur <code>capacity()</code> ko <code>16</code> cross karte hue dekho, saath mein ek <code>StringBuffer</code> example bhi.</p>
-<figure class="code"><figcaption><span>CapacityNote.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CapacityNote {
+<figure class="code code--runnable"><figcaption><span>CapacityNote.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CapacityNote {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// capacity is the room; length is how much text sits in it</span>
         StringBuilder box = <span class="tok-k">new</span> StringBuilder();
@@ -231,7 +231,7 @@ llor reenap</code></pre></figure>
         twin.append(<span class="tok-s">&quot; A&quot;</span>);
         System.out.println(twin.toString());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>16
 6
@@ -242,7 +242,7 @@ llor reenap</code></pre></figure>
 gate A</code></pre></figure>
 <p>Numbers trace karo: <code>&quot;samosa&quot;</code> <code>16</code> mein se <code>6</code> slots leta hai, isliye <code>capacity()</code> <code>16</code> hi rehti hai. Phir <code>&quot;0123456789!&quot;</code> (11 characters) jodne par <code>length()</code> <code>17</code> ho jaati hai, jo <code>16</code> ko cross karke OpenJDK ke resize formula <code>(16 * 2) + 2 = 34</code> ko trigger karti hai (jabki ek saath 100 characters append karne par capacity <code>&gt;= 100</code> ho jaati).</p>
 <p>Ek classic trap yaad rakho: <strong><code>StringBuilder</code> ne <code>Object.equals()</code> override nahi kiya hai</strong>, isliye <code>a.equals(b)</code> text nahi balki reference identity (<code>==</code>) check karta hai. Content compare karne ke liye <code>a.toString().equals(b.toString())</code> likho:</p>
-<figure class="code"><figcaption><span>BuilderEquals.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BuilderEquals {
+<figure class="code code--runnable"><figcaption><span>BuilderEquals.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BuilderEquals {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// StringBuilder inherits Object.equals() -&gt; checks identity, not text</span>
         StringBuilder a = <span class="tok-k">new</span> StringBuilder(<span class="tok-s">&quot;java&quot;</span>);
@@ -250,7 +250,7 @@ gate A</code></pre></figure>
         System.out.println(a.equals(b));
         System.out.println(a.toString().equals(b.toString()));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 true</code></pre></figure>
@@ -324,7 +324,7 @@ true</code></pre></figure>
 <p>Use <code>String</code> for fixed text. Default to <code>StringBuilder</code> whenever you build text in loops or multiple steps. Save <code>StringBuffer</code> for rare cases where two threads share one buffer. Also remember: <code>StringBuilder</code> does <strong>not</strong> override <code>Object.equals()</code>, so <code>sb1.equals(sb2)</code> checks object identity (<code>==</code>) rather than text content—convert with <code>.toString().equals(...)</code> first.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, compare <code>+</code> against <code>StringBuilder</code> when joining an array of names.</p>
-<figure class="code"><figcaption><span>JoinNames.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JoinNames {
+<figure class="code code--runnable"><figcaption><span>JoinNames.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JoinNames {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// + builds a new String each pass; append keeps one buffer</span>
         String[] names = {<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-s">&quot;Rahul&quot;</span>, <span class="tok-s">&quot;Aman&quot;</span>};
@@ -346,14 +346,14 @@ true</code></pre></figure>
         System.out.println(box.toString());
         System.out.println(plus.equals(box.toString()));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera, Rahul, Aman
 Meera, Rahul, Aman
 true</code></pre></figure>
 <p>Both produce <code>&quot;Meera, Rahul, Aman&quot;</code>, and <code>plus.equals(box.toString())</code> is <code>true</code>, but <code>box</code> reused one internal buffer instead of throwing away intermediate <code>String</code> objects on every pass.</p>
 <p>Next, watch how <code>insert</code>, <code>delete</code>, <code>append</code>, and <code>reverse</code> mutate the same buffer directly.</p>
-<figure class="code"><figcaption><span>EditSlip.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> EditSlip {
+<figure class="code code--runnable"><figcaption><span>EditSlip.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> EditSlip {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// insert, delete, and reverse edit this buffer</span>
         StringBuilder slip = <span class="tok-k">new</span> StringBuilder(<span class="tok-s">&quot;paneer&quot;</span>);
@@ -365,14 +365,14 @@ true</code></pre></figure>
         slip.reverse();
         System.out.println(slip.toString());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>extra paneer
 paneer roll
 llor reenap</code></pre></figure>
 <p>Notice <code>slip.delete(0, 6)</code> removes indexes <code>0</code> through <code>5</code> (<code>&quot;extra &quot;</code>), leaving <code>&quot;paneer&quot;</code>—just like <code>substring</code>, the end index is exclusive. And unlike <code>String</code> methods, you do not need to write <code>slip = slip.reverse();</code> because <code>slip</code> itself is mutated in place.</p>
 <p>Finally, watch <code>length()</code> and <code>capacity()</code> as the buffer crosses <code>16</code>, along with a <code>StringBuffer</code> example.</p>
-<figure class="code"><figcaption><span>CapacityNote.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CapacityNote {
+<figure class="code code--runnable"><figcaption><span>CapacityNote.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CapacityNote {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// capacity is the room; length is how much text sits in it</span>
         StringBuilder box = <span class="tok-k">new</span> StringBuilder();
@@ -390,7 +390,7 @@ llor reenap</code></pre></figure>
         twin.append(<span class="tok-s">&quot; A&quot;</span>);
         System.out.println(twin.toString());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>16
 6
@@ -401,7 +401,7 @@ llor reenap</code></pre></figure>
 gate A</code></pre></figure>
 <p>Trace the numbers: <code>&quot;samosa&quot;</code> uses <code>6</code> of the <code>16</code> slots, so <code>capacity()</code> stays <code>16</code>. Appending <code>&quot;0123456789!&quot;</code> (11 characters) brings <code>length()</code> to <code>17</code>, which overflows <code>16</code> and triggers OpenJDK's resize formula <code>(16 * 2) + 2 = 34</code> (whereas appending 100 characters at once would jump capacity to <code>&gt;= 100</code>).</p>
 <p>Watch out for one classic trap: <strong><code>StringBuilder</code> does NOT override <code>Object.equals()</code></strong>, so <code>a.equals(b)</code> compares object references (<code>==</code>), not characters. Compare via <code>a.toString().equals(b.toString())</code> instead:</p>
-<figure class="code"><figcaption><span>BuilderEquals.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BuilderEquals {
+<figure class="code code--runnable"><figcaption><span>BuilderEquals.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BuilderEquals {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// StringBuilder inherits Object.equals() -&gt; checks identity, not text</span>
         StringBuilder a = <span class="tok-k">new</span> StringBuilder(<span class="tok-s">&quot;java&quot;</span>);
@@ -409,7 +409,7 @@ gate A</code></pre></figure>
         System.out.println(a.equals(b));
         System.out.println(a.toString().equals(b.toString()));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 true</code></pre></figure>
@@ -459,6 +459,6 @@ true</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

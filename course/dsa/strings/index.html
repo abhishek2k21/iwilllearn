@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -164,7 +164,7 @@
 <p>Yeh <code>26</code>-slot indexing tab toot jaati hai—correctness bigadti hai ya index out-of-bounds crash hota hai—jab alphabet fixed na ho (jiski baat ant wale section mein hogi), isliye abhi wada sirf <code>a</code> se <code>z</code> ka hai.</p>
 <h4 id="hi-12-read-a-word"><a href="#hi-12-read-a-word" tabindex="-1">1.2 Read a word</a></h4>
 <p>Word <code>aabbc</code> hai, jahan loop <code>charAt(i)</code> se har letter padhta hai (<code>String</code> par <code>length()</code> method hota hai, array wala field nahi). Khali word par loop nahi chalta aur teeno counts <code>0</code> rehte hain.</p>
-<figure class="code"><figcaption><span>CharFreq.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CharFreq {
+<figure class="code code--runnable"><figcaption><span>CharFreq.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CharFreq {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample</span>
         String s = <span class="tok-s">&quot;aabbc&quot;</span>;
@@ -174,7 +174,7 @@
         System.out.println(count[<span class="tok-n">1</span>]);
         System.out.println(count[<span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 2
@@ -189,7 +189,7 @@
 <figure class="code code--out"><figcaption><span>Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>count[a.charAt(i) - 'a']++;
 count[b.charAt(i) - 'a']--;</code></pre></figure>
 <p>Dhyan rahe ki <code>println</code> boolean ko <code>true</code> ya <code>false</code> print karta hai (<code>1</code> ya <code>0</code> nahi), aur bina quotes ke kyunki yeh boolean values hain, strings nahi.</p>
-<figure class="code"><figcaption><span>AnagramCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AnagramCheck {
+<figure class="code code--runnable"><figcaption><span>AnagramCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AnagramCheck {
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> isAnagram(String a, String b) {
         <span class="tok-k">if</span> (a.length() != b.length()) <span class="tok-k">return</span> <span class="tok-l">false</span>;
         <span class="tok-k">int</span>[] count = <span class="tok-k">new</span> <span class="tok-k">int</span>[<span class="tok-n">26</span>];
@@ -205,7 +205,7 @@ count[b.charAt(i) - 'a']--;</code></pre></figure>
         System.out.println(isAnagram(<span class="tok-s">&quot;listen&quot;</span>, <span class="tok-s">&quot;silent&quot;</span>));
         System.out.println(isAnagram(<span class="tok-s">&quot;rat&quot;</span>, <span class="tok-s">&quot;car&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
@@ -216,7 +216,7 @@ false</code></pre></figure>
 <h4 id="hi-32-string-immutability-and-stringbuilder"><a href="#hi-32-string-immutability-and-stringbuilder" tabindex="-1">3.2 String immutability and StringBuilder</a></h4>
 <p>Java mein <code>String</code> immutable (patthar par likhi) hoti hai—use badla nahi ja sakta. Loop mein <code>res = res + ch</code> karne par har step par poori purani string nayi jagah copy hoti hai, jo <code>n</code> steps mein <code>1 + 2 + ... + n = O(n²)</code> time le leta hai.</p>
 <p>Iske bajaye <code>StringBuilder</code> ek whiteboard ki tarah hai jiske end mein aap characters <code>append</code> karte ho aur ant mein ek baar <code>toString()</code> banate ho—kul <code>O(n)</code> time.</p>
-<figure class="code"><figcaption><span>StringBuildDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StringBuildDemo {
+<figure class="code code--runnable"><figcaption><span>StringBuildDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StringBuildDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// StringBuilder avoids O(n^2) copying in loops</span>
         StringBuilder sb = <span class="tok-k">new</span> StringBuilder();
@@ -226,7 +226,7 @@ false</code></pre></figure>
         }
         System.out.println(sb.toString());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>asd</code></pre></figure>
 <h2 id="hi-dry-run"><a href="#hi-dry-run" tabindex="-1">Dry run</a></h2>
@@ -238,7 +238,7 @@ false</code></pre></figure>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li><code>'d' - 'a'</code> kaun sa index hai? <code>count</code> us index pe kya rakhta hai, letter ya ginti?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> index <code>3</code> hai. <code>count</code> us slot pe ginti rakhta hai, letter nahi. <code>'d' - 'a'</code> char codes ka farq hai. <code>a</code> slot <code>0</code>, <code>b</code> slot <code>1</code>, <code>c</code> slot <code>2</code>, <code>d</code> slot <code>3</code>. Slot ke andar <code>++</code> ek number badhata hai.</p>
-<figure class="code"><figcaption><span>Dsa03Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa03Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa03Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa03Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// 'd' lands in slot 3, and the slot stores a tally</span>
         <span class="tok-k">int</span> index = <span class="tok-s">'d'</span> - <span class="tok-s">'a'</span>;
@@ -247,13 +247,13 @@ false</code></pre></figure>
         System.out.println(index);
         System.out.println(count[index]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 1</code></pre></figure></div></details>
 <ol start="2"><li><code>&quot;banana&quot;</code> mein <code>count[1]</code> (<code>'b'</code>) aur <code>count[0]</code> (<code>'a'</code>) kitne hain, aur <code>count[2]</code> (<code>'c'</code>) zero kyun hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>&quot;banana&quot;</code> mein <code>count[1]</code> (<code>'b'</code>) <code>1</code> hai aur <code>count[0]</code> (<code>'a'</code>) <code>3</code> hai. <code>count[2]</code> (<code>'c'</code>) <code>0</code> hai kyunki <code>'c'</code> aaya hi nahi.</p>
-<figure class="code"><figcaption><span>Dsa03Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa03Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa03Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa03Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// banana has 3 'a', 1 'b', and 0 'c'</span>
         String s = <span class="tok-s">&quot;banana&quot;</span>;
@@ -263,14 +263,14 @@ false</code></pre></figure>
         System.out.println(count[<span class="tok-n">1</span>]);
         System.out.println(count[<span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 1
 0</code></pre></figure></div></details>
 <ol start="3"><li><code>&quot;earth&quot;</code> aur <code>&quot;heart&quot;</code> anagram hain. Ek letter ki position alag hone se count kyun nahi bigadta?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> position count ko nahi bigaadti. Jawab <code>true</code> hai. Pehle characters <code>e</code> aur <code>h</code> alag hain, phir bhi slots zero pe laut aate hain. <code>&quot;earth&quot;</code> ka <code>'e'</code> index <code>0</code> pe hai, jabki <code>&quot;heart&quot;</code> ka <code>'e'</code> index <code>1</code> pe hai.</p>
-<figure class="code"><figcaption><span>Dsa03Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa03Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa03Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa03Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// position never enters the slot math</span>
         String a = <span class="tok-s">&quot;earth&quot;</span>;
@@ -286,7 +286,7 @@ false</code></pre></figure>
         System.out.println(a.charAt(<span class="tok-n">0</span>));
         System.out.println(b.charAt(<span class="tok-n">0</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 e
@@ -351,7 +351,7 @@ h</code></pre></figure></div></details>
 <h4 id="en-12-read-a-word"><a href="#en-12-read-a-word" tabindex="-1">1.2 Read a word</a></h4>
 <p>For the word <code>aabbc</code>, the loop runs from <code>i = 0</code> up to <code>length()</code>, and <code>charAt(i)</code> reads the letter at each index. Remember that a string has a <code>length()</code> method rather than an array's <code>length</code> field, so forgetting the parentheses is a compile error.</p>
 <p>Printing three separate lines lets you read each letter's count on its own; a single string <code>&quot;2 2 1&quot;</code> would also work, but this course prints one value per line with <code>println</code>.</p>
-<figure class="code"><figcaption><span>CharFreq.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CharFreq {
+<figure class="code code--runnable"><figcaption><span>CharFreq.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CharFreq {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample</span>
         String s = <span class="tok-s">&quot;aabbc&quot;</span>;
@@ -361,7 +361,7 @@ h</code></pre></figure></div></details>
         System.out.println(count[<span class="tok-n">1</span>]);
         System.out.println(count[<span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 2
@@ -378,7 +378,7 @@ h</code></pre></figure></div></details>
 count[b.charAt(i) - 'a']--;</code></pre></figure>
 <p>After plus and minus on an anagram, every slot returns to zero—all letters of <code>listen</code> cancel out, and position never enters the slot.</p>
 <p>Notice that <code>println</code> prints a boolean as <code>true</code> or <code>false</code> rather than <code>1</code> or <code>0</code>, without quotes around them because they are boolean values, not strings.</p>
-<figure class="code"><figcaption><span>AnagramCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AnagramCheck {
+<figure class="code code--runnable"><figcaption><span>AnagramCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AnagramCheck {
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> isAnagram(String a, String b) {
         <span class="tok-k">if</span> (a.length() != b.length()) <span class="tok-k">return</span> <span class="tok-l">false</span>;
         <span class="tok-k">int</span>[] count = <span class="tok-k">new</span> <span class="tok-k">int</span>[<span class="tok-n">26</span>];
@@ -394,7 +394,7 @@ count[b.charAt(i) - 'a']--;</code></pre></figure>
         System.out.println(isAnagram(<span class="tok-s">&quot;listen&quot;</span>, <span class="tok-s">&quot;silent&quot;</span>));
         System.out.println(isAnagram(<span class="tok-s">&quot;rat&quot;</span>, <span class="tok-s">&quot;car&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
@@ -405,7 +405,7 @@ false</code></pre></figure>
 <h4 id="en-32-string-immutability-and-stringbuilder"><a href="#en-32-string-immutability-and-stringbuilder" tabindex="-1">3.2 String immutability and StringBuilder</a></h4>
 <p>In Java, a <code>String</code> is immutable—like a stone tablet you cannot edit in place. Writing <code>res = res + ch</code> inside a loop copies the entire string so far on every step, costing <code>1 + 2 + ... + n = O(n²)</code> total work.</p>
 <p>Instead, <code>StringBuilder</code> acts like a whiteboard: you <code>append</code> characters at the end and call <code>toString()</code> once when done, keeping the whole loop <code>O(n)</code>.</p>
-<figure class="code"><figcaption><span>StringBuildDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StringBuildDemo {
+<figure class="code code--runnable"><figcaption><span>StringBuildDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StringBuildDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// StringBuilder avoids O(n^2) copying in loops</span>
         StringBuilder sb = <span class="tok-k">new</span> StringBuilder();
@@ -415,7 +415,7 @@ false</code></pre></figure>
         }
         System.out.println(sb.toString());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>asd</code></pre></figure>
 <h2 id="en-dry-run"><a href="#en-dry-run" tabindex="-1">Dry run</a></h2>
@@ -427,7 +427,7 @@ false</code></pre></figure>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Which index is <code>'d' - 'a'</code>? Does <code>count</code> store the letter at that index, or the count?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The index is <code>3</code>. <code>count</code> stores a tally there, not the letter. <code>'d' - 'a'</code> is a gap between character codes. <code>a</code> is slot <code>0</code>, <code>b</code> is slot <code>1</code>, <code>c</code> is slot <code>2</code>, and <code>d</code> is slot <code>3</code>. The <code>++</code> inside the slot increases a number.</p>
-<figure class="code"><figcaption><span>Dsa03Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa03Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa03Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa03Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// 'd' lands in slot 3, and the slot stores a tally</span>
         <span class="tok-k">int</span> index = <span class="tok-s">'d'</span> - <span class="tok-s">'a'</span>;
@@ -436,13 +436,13 @@ false</code></pre></figure>
         System.out.println(index);
         System.out.println(count[index]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 1</code></pre></figure></div></details>
 <ol start="2"><li>In <code>&quot;banana&quot;</code>, what are <code>count[0]</code> (<code>'a'</code>) and <code>count[1]</code> (<code>'b'</code>), and why is <code>count[2]</code> (<code>'c'</code>) zero?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> In <code>&quot;banana&quot;</code>, <code>count[0]</code> (<code>'a'</code>) is <code>3</code> and <code>count[1]</code> (<code>'b'</code>) is <code>1</code>. <code>count[2]</code> (<code>'c'</code>) is <code>0</code> because <code>'c'</code> never appears.</p>
-<figure class="code"><figcaption><span>Dsa03Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa03Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa03Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa03Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// banana has 3 'a', 1 'b', and 0 'c'</span>
         String s = <span class="tok-s">&quot;banana&quot;</span>;
@@ -452,14 +452,14 @@ false</code></pre></figure>
         System.out.println(count[<span class="tok-n">1</span>]);
         System.out.println(count[<span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 1
 0</code></pre></figure></div></details>
 <ol start="3"><li><code>&quot;earth&quot;</code> and <code>&quot;heart&quot;</code> are anagrams. Why does a different position for one letter not spoil the count?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> Position does not spoil the count. The result is <code>true</code>. The first characters are <code>e</code> and <code>h</code>, and the slots still return to zero. In <code>&quot;earth&quot;</code>, <code>'e'</code> is at index <code>0</code>. In <code>&quot;heart&quot;</code>, <code>'e'</code> is at index <code>1</code>.</p>
-<figure class="code"><figcaption><span>Dsa03Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa03Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa03Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa03Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// position never enters the slot math</span>
         String a = <span class="tok-s">&quot;earth&quot;</span>;
@@ -475,7 +475,7 @@ false</code></pre></figure>
         System.out.println(a.charAt(<span class="tok-n">0</span>));
         System.out.println(b.charAt(<span class="tok-n">0</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 e
@@ -516,6 +516,6 @@ h</code></pre></figure></div></details>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -192,7 +192,7 @@ CREATE UNIQUE INDEX users_email_active
   ON users (email) WHERE deleted_at IS NULL;</code></pre></figure>
 <h3 id="hi-code-mein-hot-partition"><a href="#hi-code-mein-hot-partition" tabindex="-1">Code mein hot partition</a></h3>
 <p>Yeh program date se keyed 1,000 writes bhejta hai, phir 10 partitions par user se keyed 1,000. Guess karo har case mein sabse vyast partition kitna lega.</p>
-<figure class="code"><figcaption><span>HotPartitionDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Key choice decides whether writes spread or pile up.</span>
+<figure class="code code--runnable"><figcaption><span>HotPartitionDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Key choice decides whether writes spread or pile up.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> HotPartitionDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> partitions = <span class="tok-n">10</span>;
@@ -212,12 +212,12 @@ CREATE UNIQUE INDEX users_email_active
         System.out.println(<span class="tok-s">&quot;key=date: busiest partition=&quot;</span> + maxDate);
         System.out.println(<span class="tok-s">&quot;key=user_id: busiest partition=&quot;</span> + maxUser);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>key=date: busiest partition=1000
 key=user_id: busiest partition=100</code></pre></figure>
 <p>Doosra program soft delete ke do tax dikhata hai: bhoola hua filter aur ruka hua re-register.</p>
-<figure class="code"><figcaption><span>SoftDeleteDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>SoftDeleteDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-c">// Soft delete: every query must remember the filter.</span>
@@ -243,7 +243,7 @@ key=user_id: busiest partition=100</code></pre></figure>
             .anyMatch(u -&gt; u.email.equals(<span class="tok-s">&quot;a@x.com&quot;</span>) &amp;&amp; !u.deleted);
         System.out.println(<span class="tok-s">&quot;with partial unique index blocked: &quot;</span> + activeTaken);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>query without filter sees: 1
 query with filter sees: 0
@@ -353,7 +353,7 @@ CREATE UNIQUE INDEX users_email_active
   ON users (email) WHERE deleted_at IS NULL;</code></pre></figure>
 <h3 id="en-hot-partition-in-code"><a href="#en-hot-partition-in-code" tabindex="-1">Hot partition in code</a></h3>
 <p>This program sends 1,000 writes keyed by date, then 1,000 keyed by user across 10 partitions. Guess the busiest partition in each case.</p>
-<figure class="code"><figcaption><span>HotPartitionDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Key choice decides whether writes spread or pile up.</span>
+<figure class="code code--runnable"><figcaption><span>HotPartitionDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Key choice decides whether writes spread or pile up.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> HotPartitionDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> partitions = <span class="tok-n">10</span>;
@@ -373,12 +373,12 @@ CREATE UNIQUE INDEX users_email_active
         System.out.println(<span class="tok-s">&quot;key=date: busiest partition=&quot;</span> + maxDate);
         System.out.println(<span class="tok-s">&quot;key=user_id: busiest partition=&quot;</span> + maxUser);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>key=date: busiest partition=1000
 key=user_id: busiest partition=100</code></pre></figure>
 <p>The second program shows soft delete's two taxes: the forgotten filter and the blocked re-register.</p>
-<figure class="code"><figcaption><span>SoftDeleteDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>SoftDeleteDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-c">// Soft delete: every query must remember the filter.</span>
@@ -404,7 +404,7 @@ key=user_id: busiest partition=100</code></pre></figure>
             .anyMatch(u -&gt; u.email.equals(<span class="tok-s">&quot;a@x.com&quot;</span>) &amp;&amp; !u.deleted);
         System.out.println(<span class="tok-s">&quot;with partial unique index blocked: &quot;</span> + activeTaken);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>query without filter sees: 1
 query with filter sees: 0
@@ -463,6 +463,6 @@ with partial unique index blocked: false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -167,7 +167,7 @@ worker.join();  <span class="tok-c">// caller yahan rukta hai jab tak worker kha
 <p><code>enter()</code> par <code>synchronized</code> lagane se <code>Gate</code> object (<code>this</code>) par ek tala lag jaata hai. Ab <code>Thread-0</code> chaabi lekar <code>0</code> padhega, <code>1</code> likhega, aur chaabi chhodega—uske baad hi <code>Thread-1</code> andar aakar <code>1</code> padhega aur <code>2</code> likhega. Ek baat hamesha yaad rakhna: lock <strong>har object instance ka alag</strong> hota hai; do alag <code>Gate</code> objects ke paas apni alag chaabi hoti hai aur woh ek doosre ko nahi rokte.</p>
 <h3 id="hi-static-synchronized-aur-reentrancy"><a href="#hi-static-synchronized-aur-reentrancy" tabindex="-1"><code>static synchronized</code> aur reentrancy</a></h3>
 <p><code>static synchronized</code> method ke paas <code>this</code> nahi hota, isliye woh <strong><code>Class</code> object</strong> (<code>LockRules.class</code>) ko lock karta hai. Har class ka aisa ek hi lock hota hai jo saare callers share karte hain. Intrinsic locks <strong>reentrant</strong> bhi hote hain: jo thread pehle se lock pakde hai woh use dobara le sakta hai, isliye ek <code>synchronized</code> method usi object ke doosre <code>synchronized</code> method ko bina khud ko deadlock kiye call kar sakta hai.</p>
-<figure class="code"><figcaption><span>LockRules.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LockRules {
+<figure class="code code--runnable"><figcaption><span>LockRules.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LockRules {
     <span class="tok-k">static</span> <span class="tok-k">int</span> total;
 
     <span class="tok-c">// static synchronized locks LockRules.class, not an instance</span>
@@ -196,7 +196,7 @@ worker.join();  <span class="tok-c">// caller yahan rukta hai jab tak worker kha
         showClassLock();
         <span class="tok-k">new</span> LockRules().outer();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>total=2000
 class lock held: true
@@ -212,7 +212,7 @@ re-entered same lock: true</code></pre></figure>
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>Runnable</code></th><th scope="col"><code>Callable&lt;V&gt;</code></th><th scope="col"><code>synchronized</code></th><th scope="col"><code>volatile</code></th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Bina return value wala task</td><td>Value return karne wala task</td><td>Mutual-exclusion lock + visibility</td><td>Visibility + <em>happens-before</em> (bina lock)</td></tr><tr><th scope="row">Signature</th><td><code>void run()</code></td><td><code>V call() throws Exception</code></td><td><code>synchronized void enter()</code></td><td><code>private volatile boolean ready</code></td></tr><tr><th scope="row">Kab use karo</th><td>Side effects, logging, workers</td><td>Asynchronously result nikaalna</td><td>Compound updates (<code>count++</code>)</td><td>Threads ke beech status flags</td></tr><tr><th scope="row">Common pitfall</th><td><code>start()</code> ki jagah <code>run()</code> call karna</td><td>Sochna ki <code>call()</code> khud thread banayega</td><td>Alag instances par lock lagana</td><td>Maanna ki <code>volatile</code> se <code>count++</code> atomic hoga</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle <code>worker.run()</code> (<code>main</code> par chalta hai) aur <code>worker.start()</code> + <code>join()</code> (<code>Thread-0</code> par chalta hai) ka farak dekho.</p>
-<figure class="code"><figcaption><span>WhoRuns.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WhoRuns {
+<figure class="code code--runnable"><figcaption><span>WhoRuns.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WhoRuns {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// run stays on main; start uses the new thread</span>
         Thread worker = <span class="tok-k">new</span> Thread(<span class="tok-k">new</span> Runnable() {
@@ -224,13 +224,13 @@ re-entered same lock: true</code></pre></figure>
         worker.start();
         worker.join();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>main
 Thread-0</code></pre></figure>
 <ul><li><code>worker.run()</code> <code>main</code> par chala; <code>worker.start()</code> ne <code>Thread-0</code> banaya, aur <code>join()</code> ne uska intezaar kiya.</li></ul>
 <p>Ab do threads <code>synchronized</code> ke saath ek shared <code>Gate</code> counter safely badhate hain.</p>
-<figure class="code"><figcaption><span>SafeCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SafeCount {
+<figure class="code code--runnable"><figcaption><span>SafeCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SafeCount {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// both enters finish before the print</span>
         Gate gate = <span class="tok-k">new</span> Gate();
@@ -248,12 +248,12 @@ Thread-0</code></pre></figure>
     <span class="tok-k">private</span> <span class="tok-k">int</span> inside;
     <span class="tok-k">synchronized</span> <span class="tok-k">void</span> enter() { inside = inside + <span class="tok-n">1</span>; }
     <span class="tok-k">int</span> inside() { <span class="tok-k">return</span> inside; }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <ul><li><code>gate::enter</code> dono threads ko usi <code>Gate</code> instance se jodta hai, aur <code>synchronized</code> guarantee karta hai ki <code>inside()</code> <code>2</code> ho.</li></ul>
 <p>Aakhir mein, thread pools se pehle <code>Callable.call()</code> current thread par <code>21</code> return karta hai.</p>
-<figure class="code"><figcaption><span>CallNow.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.Callable;
+<figure class="code code--runnable"><figcaption><span>CallNow.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.Callable;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> CallNow {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
@@ -266,12 +266,12 @@ Thread-0</code></pre></figure>
         System.out.println(task.call());
         System.out.println(Thread.currentThread().getName());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>21
 main</code></pre></figure>
 <p>Aur yahan ek <code>volatile boolean</code> flag <em>happens-before</em> ke zariye <code>writer</code> se <code>reader</code> tak <code>payload = 42</code> safely pahunchata hai.</p>
-<figure class="code"><figcaption><span>VolatileFlagDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> VolatileFlagDemo {
+<figure class="code code--runnable"><figcaption><span>VolatileFlagDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> VolatileFlagDemo {
     <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">int</span> payload = <span class="tok-n">0</span>;
     <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">volatile</span> <span class="tok-k">boolean</span> ready = <span class="tok-l">false</span>;
 
@@ -292,7 +292,7 @@ main</code></pre></figure>
         writer.join();
         reader.join();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>ready=true, payload=42</code></pre></figure>
 <ul><li>Kyunki <code>ready</code> <code>volatile</code> hai, <code>payload = 42</code> <code>ready = true</code> se <em>happens-before</em> hota hai, aur woh <code>reader</code> ke <code>ready == true</code> padhne se <em>happens-before</em> hota hai—isliye <code>payload</code> hamesha <code>42</code> milta hai.</li></ul>
@@ -370,7 +370,7 @@ worker.join();  <span class="tok-c">// caller pauses here until worker finishes<
 <p>Adding <code>synchronized</code> to <code>enter()</code> puts an intrinsic lock on the <code>Gate</code> instance (<code>this</code>). Now <code>Thread-0</code> grabs the key, reads <code>0</code>, writes <code>1</code>, and hands the key back—only then can <code>Thread-1</code> enter, read <code>1</code>, and write <code>2</code>. Keep in mind that locks are <strong>per object instance</strong>: two different <code>Gate</code> objects have two separate keys and never block each other.</p>
 <h3 id="en-static-synchronized-and-reentrancy"><a href="#en-static-synchronized-and-reentrancy" tabindex="-1"><code>static synchronized</code> and reentrancy</a></h3>
 <p>A <code>static synchronized</code> method has no <code>this</code>, so it locks the <strong><code>Class</code> object</strong> (<code>LockRules.class</code>). There is one such lock per class, shared by every caller. Intrinsic locks are also <strong>reentrant</strong>: a thread that already holds a lock can acquire it again, so a <code>synchronized</code> method can call another <code>synchronized</code> method on the same object without deadlocking itself.</p>
-<figure class="code"><figcaption><span>LockRules.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LockRules {
+<figure class="code code--runnable"><figcaption><span>LockRules.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LockRules {
     <span class="tok-k">static</span> <span class="tok-k">int</span> total;
 
     <span class="tok-c">// static synchronized locks LockRules.class, not an instance</span>
@@ -399,7 +399,7 @@ worker.join();  <span class="tok-c">// caller pauses here until worker finishes<
         showClassLock();
         <span class="tok-k">new</span> LockRules().outer();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>total=2000
 class lock held: true
@@ -415,7 +415,7 @@ re-entered same lock: true</code></pre></figure>
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>Runnable</code></th><th scope="col"><code>Callable&lt;V&gt;</code></th><th scope="col"><code>synchronized</code></th><th scope="col"><code>volatile</code></th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Task with no return value</td><td>Task returning a value</td><td>Mutual-exclusion lock + visibility</td><td>Visibility + <em>happens-before</em> (no lock)</td></tr><tr><th scope="row">Signature</th><td><code>void run()</code></td><td><code>V call() throws Exception</code></td><td><code>synchronized void enter()</code></td><td><code>private volatile boolean ready</code></td></tr><tr><th scope="row">Typical use</th><td>Background work, logging</td><td>Computing a result asynchronously</td><td>Compound updates (<code>count++</code>)</td><td>Status flags read across threads</td></tr><tr><th scope="row">Common pitfall</th><td>Calling <code>run()</code> instead of <code>start()</code></td><td>Expecting <code>call()</code> to spawn a thread</td><td>Synchronizing on different instances</td><td>Assuming <code>volatile</code> makes <code>count++</code> atomic</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, compare <code>worker.run()</code> (runs on <code>main</code>) against <code>worker.start()</code> + <code>join()</code> (runs on <code>Thread-0</code>).</p>
-<figure class="code"><figcaption><span>WhoRuns.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WhoRuns {
+<figure class="code code--runnable"><figcaption><span>WhoRuns.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WhoRuns {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// run stays on main; start uses the new thread</span>
         Thread worker = <span class="tok-k">new</span> Thread(<span class="tok-k">new</span> Runnable() {
@@ -427,13 +427,13 @@ re-entered same lock: true</code></pre></figure>
         worker.start();
         worker.join();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>main
 Thread-0</code></pre></figure>
 <ul><li><code>worker.run()</code> executed on <code>main</code>; <code>worker.start()</code> launched <code>Thread-0</code>, and <code>join()</code> waited for it.</li></ul>
 <p>Next, two threads safely increment a shared <code>Gate</code> counter using <code>synchronized</code>.</p>
-<figure class="code"><figcaption><span>SafeCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SafeCount {
+<figure class="code code--runnable"><figcaption><span>SafeCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SafeCount {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// both enters finish before the print</span>
         Gate gate = <span class="tok-k">new</span> Gate();
@@ -451,12 +451,12 @@ Thread-0</code></pre></figure>
     <span class="tok-k">private</span> <span class="tok-k">int</span> inside;
     <span class="tok-k">synchronized</span> <span class="tok-k">void</span> enter() { inside = inside + <span class="tok-n">1</span>; }
     <span class="tok-k">int</span> inside() { <span class="tok-k">return</span> inside; }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <ul><li><code>gate::enter</code> binds both threads to the same <code>Gate</code> instance, and <code>synchronized</code> guarantees <code>inside()</code> reaches <code>2</code>.</li></ul>
 <p>Finally, <code>Callable.call()</code> returns <code>21</code> on the current thread before introducing thread pools.</p>
-<figure class="code"><figcaption><span>CallNow.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.Callable;
+<figure class="code code--runnable"><figcaption><span>CallNow.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.Callable;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> CallNow {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
@@ -469,12 +469,12 @@ Thread-0</code></pre></figure>
         System.out.println(task.call());
         System.out.println(Thread.currentThread().getName());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>21
 main</code></pre></figure>
 <p>And here, a <code>volatile boolean</code> flag hands off <code>payload = 42</code> safely from <code>writer</code> to <code>reader</code> via <em>happens-before</em>.</p>
-<figure class="code"><figcaption><span>VolatileFlagDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> VolatileFlagDemo {
+<figure class="code code--runnable"><figcaption><span>VolatileFlagDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> VolatileFlagDemo {
     <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">int</span> payload = <span class="tok-n">0</span>;
     <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">volatile</span> <span class="tok-k">boolean</span> ready = <span class="tok-l">false</span>;
 
@@ -495,7 +495,7 @@ main</code></pre></figure>
         writer.join();
         reader.join();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>ready=true, payload=42</code></pre></figure>
 <ul><li>Because <code>ready</code> is <code>volatile</code>, <code>payload = 42</code> happens-before <code>ready = true</code>, which happens-before <code>reader</code> seeing <code>ready == true</code>—guaranteeing <code>payload</code> prints <code>42</code>.</li></ul>
@@ -547,6 +547,6 @@ main</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

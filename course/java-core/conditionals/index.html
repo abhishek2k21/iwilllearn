@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -155,7 +155,7 @@
 <p>Condition ek sawal hai jiska jawab <code>true</code> ya <code>false</code> hota hai, jaise <code>marks &gt;= 50</code>. Yeh <code>if</code> ke baad brackets me likhte hain. Jawab <code>true</code> hai to <code>if</code> ke <code>{ }</code> wala code chalta hai. Jawab <code>false</code> hai to woh skip hota hai aur <code>else</code> wala code chalta hai. <code>else if</code> se aur conditions check kar sakte hain. Sirf pehla <code>true</code> wala block chalta hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
 <p>Age 18 ya zyada hai to vote de sakte ho, warna nahi.</p>
-<figure class="code"><figcaption><span>Vote.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Vote {
+<figure class="code code--runnable"><figcaption><span>Vote.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Vote {
         <span class="tok-c">// chhota program, output neeche hai</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> age = <span class="tok-n">20</span>;
@@ -165,7 +165,7 @@
             System.out.println(<span class="tok-s">&quot;Vote nahi de sakte&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Vote de sakte ho</code></pre></figure>
 <p>Har line ka matlab:</p>
 <ul><li><code>int age = 20;</code> — <code>age</code> me <code>20</code> store hua.</li><li><code>if (age &gt;= 18) {</code> — condition check hui: kya <code>20</code> , <code>18</code> ke barabar ya usse bada hai? Jawab <code>true</code> hai.</li><li><code>System.out.println(&quot;Vote de sakte ho&quot;);</code> — condition <code>true</code> thi, isliye yeh line chali.</li><li><code>} else {</code> — condition <code>false</code> hoti to yahan wala code chalta. <code>age</code> me <code>16</code> hota to <code>Vote nahi de sakte</code> print hota.</li></ul>
@@ -179,7 +179,7 @@
 <p>Yahan dono baatein sahi honi chahiye. <code>age &lt; 5 || age &gt; 60</code> me ek baat sahi hona kaafi hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Ab <code>else if</code> se marks ke hisaab se grade print karo.</p>
-<figure class="code"><figcaption><span>Grade.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Grade {
+<figure class="code code--runnable"><figcaption><span>Grade.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Grade {
         <span class="tok-c">// chhota program, output neeche hai</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> marks = <span class="tok-n">72</span>;
@@ -196,7 +196,7 @@
             System.out.println(<span class="tok-s">&quot;Pass ho, aur mehnat karo&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Grade C
 Pass ho, aur mehnat karo</code></pre></figure>
 <p>Har line ka matlab:</p>
@@ -209,7 +209,7 @@ Pass ho, aur mehnat karo</code></pre></figure>
 
 <p class="next-pointer">Agla chapter: <a href="../loops/"><strong>Loops</strong></a> — Loops condition true rehne tak block repeat karte hain—for counter sambhalta hai, while event check karta hai, aur break/continue flow control karte hain.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Khud try karo: <code>int number = -5;</code> rakho. <code>0</code> se bada hai to <code>Positive</code>, barabar hai to <code>Zero</code>, warna <code>Negative</code> print karo.</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code"><figcaption><span>NumberCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NumberCheck {
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>NumberCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NumberCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// khud try wala program</span>
         <span class="tok-k">int</span> number = -<span class="tok-n">5</span>;
@@ -221,7 +221,7 @@ Pass ho, aur mehnat karo</code></pre></figure>
             System.out.println(<span class="tok-s">&quot;Negative&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Negative</code></pre></figure>
 <p>Dono conditions galat hain, isliye <code>else</code> wala <code>Negative</code> print hua.</p></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -269,7 +269,7 @@ Pass ho, aur mehnat karo</code></pre></figure>
 <p>A condition is a question whose answer is <code>true</code> or <code>false</code>, like <code>marks &gt;= 50</code>. You write it in brackets after <code>if</code>. If the answer is <code>true</code>, the code inside the <code>{ }</code> of <code>if</code> runs. If it is <code>false</code>, that code is skipped and the <code>else</code> code runs. <code>else if</code> lets you check more conditions. Only the first <code>true</code> block runs.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
 <p>If age is 18 or more, you can vote. Otherwise, you cannot.</p>
-<figure class="code"><figcaption><span>Vote.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Vote {
+<figure class="code code--runnable"><figcaption><span>Vote.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Vote {
         <span class="tok-c">// small program, output is below</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> age = <span class="tok-n">20</span>;
@@ -279,7 +279,7 @@ Pass ho, aur mehnat karo</code></pre></figure>
             System.out.println(<span class="tok-s">&quot;You cannot vote&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>You can vote</code></pre></figure>
 <p>What each new line means:</p>
 <ul><li><code>int age = 20;</code> — the value <code>20</code> is stored in <code>age</code>.</li><li><code>if (age &gt;= 18) {</code> — the condition is checked: is <code>20</code> equal to <code>18</code> or bigger? The answer is <code>true</code>.</li><li><code>System.out.println(&quot;You can vote&quot;);</code> — the condition was <code>true</code>, so this line ran.</li><li><code>} else {</code> — if the condition had been <code>false</code>, the code here would run. If <code>age</code> held <code>16</code>, <code>You cannot vote</code> would print.</li></ul>
@@ -293,7 +293,7 @@ Pass ho, aur mehnat karo</code></pre></figure>
 <p>Here <code>age</code> must be between 18 and 60, so both parts must be true. In <code>age &lt; 5 || age &gt; 60</code>, one true part is enough.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Now print a grade from marks with <code>else if</code>.</p>
-<figure class="code"><figcaption><span>Grade.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Grade {
+<figure class="code code--runnable"><figcaption><span>Grade.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Grade {
         <span class="tok-c">// small program, output is below</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> marks = <span class="tok-n">72</span>;
@@ -310,7 +310,7 @@ Pass ho, aur mehnat karo</code></pre></figure>
             System.out.println(<span class="tok-s">&quot;You passed, work harder&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Grade C
 You passed, work harder</code></pre></figure>
 <p>What each line means:</p>
@@ -323,7 +323,7 @@ You passed, work harder</code></pre></figure>
 
 <p class="next-pointer">Next chapter: <a href="../loops/"><strong>Loops</strong></a> — Loops repeat a block while a condition holds—for manages a counter, while checks an event condition, and break/continue control flow.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Try it yourself: set <code>int number = -5;</code>. Bigger than <code>0</code> prints <code>Positive</code>, equal to <code>0</code> prints <code>Zero</code>, otherwise <code>Negative</code>.</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code"><figcaption><span>NumberCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NumberCheck {
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>NumberCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NumberCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// try-it-yourself program</span>
         <span class="tok-k">int</span> number = -<span class="tok-n">5</span>;
@@ -335,7 +335,7 @@ You passed, work harder</code></pre></figure>
             System.out.println(<span class="tok-s">&quot;Negative&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Negative</code></pre></figure>
 <p>Both conditions are false, so the <code>Negative</code> in <code>else</code> prints.</p></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -369,6 +369,6 @@ You passed, work harder</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

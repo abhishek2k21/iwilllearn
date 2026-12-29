@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -168,7 +168,7 @@ total = rule.apply(<span class="tok-n">100</span>);     <span class="tok-c">// 1
 <p>Jab rules waqt ke saath badalte ya badhte rahein—jaise payment gateways, tax rules, ya retry policies—tab <strong>Strategy</strong> lagao. Agar sirf ek chhota fixed rule hai jo kabhi nahi badlega, to seedha <code>if</code> likho; bina wajah 4 classes mat banao.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle <code>100</code> par do alag <code>Discount</code> implementations (<code>FlatDiscount</code> aur <code>NoDiscount</code>) lagao.</p>
-<figure class="code"><figcaption><span>PriceRule.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PriceRule {
+<figure class="code code--runnable"><figcaption><span>PriceRule.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PriceRule {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// price 100, flat subtracts 15, none returns 100</span>
         Discount flat = <span class="tok-k">new</span> FlatDiscount();
@@ -192,13 +192,13 @@ total = rule.apply(<span class="tok-n">100</span>);     <span class="tok-c">// 1
     <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
         <span class="tok-k">return</span> price;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>85
 100</code></pre></figure>
 <p>Yahan <code>FlatDiscount</code> <code>15</code> ghata kar <code>85</code> deta hai, aur <code>NoDiscount</code> <code>100</code> wapas karta hai.</p>
 <p>Ab dekho, hum wahi <code>rule</code> variable reuse karke sirf uska object reference swap karte hain—<code>rule.apply(100)</code> bilkul same rehta hai.</p>
-<figure class="code"><figcaption><span>SwapRule.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SwapRule {
+<figure class="code code--runnable"><figcaption><span>SwapRule.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SwapRule {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the same apply call; only the reference changes</span>
         Discount rule = <span class="tok-k">new</span> FlatDiscount();
@@ -222,7 +222,7 @@ total = rule.apply(<span class="tok-n">100</span>);     <span class="tok-c">// 1
     <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
         <span class="tok-k">return</span> price;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>85
 100</code></pre></figure>
@@ -301,7 +301,7 @@ total = rule.apply(<span class="tok-n">100</span>);     <span class="tok-c">// 1
 <p>Use <strong>Strategy</strong> when rules vary or keep growing over time—like payment gateways, tax calculators, or retry policies. If you genuinely have one simple rule that will never change, a plain <code>if</code> is totally fine; do not create four files just to feel architectural.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, apply two different <code>Discount</code> implementations (<code>FlatDiscount</code> and <code>NoDiscount</code>) to <code>100</code>.</p>
-<figure class="code"><figcaption><span>PriceRule.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PriceRule {
+<figure class="code code--runnable"><figcaption><span>PriceRule.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PriceRule {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// price 100, flat subtracts 15, none returns 100</span>
         Discount flat = <span class="tok-k">new</span> FlatDiscount();
@@ -325,13 +325,13 @@ total = rule.apply(<span class="tok-n">100</span>);     <span class="tok-c">// 1
     <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
         <span class="tok-k">return</span> price;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>85
 100</code></pre></figure>
 <p>Here, <code>FlatDiscount</code> subtracts <code>15</code> and returns <code>85</code>, while <code>NoDiscount</code> returns <code>100</code> untouched.</p>
 <p>Next, watch what happens when we reuse the exact same <code>rule</code> variable and swap the object it points to—<code>rule.apply(100)</code> stays identical.</p>
-<figure class="code"><figcaption><span>SwapRule.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SwapRule {
+<figure class="code code--runnable"><figcaption><span>SwapRule.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SwapRule {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the same apply call; only the reference changes</span>
         Discount rule = <span class="tok-k">new</span> FlatDiscount();
@@ -355,7 +355,7 @@ total = rule.apply(<span class="tok-n">100</span>);     <span class="tok-c">// 1
     <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
         <span class="tok-k">return</span> price;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>85
 100</code></pre></figure>
@@ -407,6 +407,6 @@ total = rule.apply(<span class="tok-n">100</span>);     <span class="tok-c">// 1
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

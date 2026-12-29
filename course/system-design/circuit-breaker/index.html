@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -184,7 +184,7 @@
 <h3 id="hi-estimation-threads-hi-mudra-hain"><a href="#hi-estimation-threads-hi-mudra-hain" tabindex="-1">Estimation: threads hi mudra hain</a></h3>
 <p>400 requests per second par healthy 50 ms dependency lagbhag 400 × 0.05 = 20 threads rakhti hai; atki hui, 2-second timeout wali lagbhag 800 — chaalis guna, zero kaam ke liye. Ek dependency par atke threads un requests ko nahi chala sakte jo use chhooti bhi nahi; yahi faasla cascade karta hai.</p>
 <p>Pehla program window ka niyam dikhata hai: minimum 10 calls, threshold 50%, aur ek tay nateeja sequence. Output se pehle andaza lagao breaker kis call par khulega.</p>
-<figure class="code"><figcaption><span>BreakerWindowDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// The failure rate is judged only after a minimum number of calls.</span>
+<figure class="code code--runnable"><figcaption><span>BreakerWindowDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// The failure rate is judged only after a minimum number of calls.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> BreakerWindowDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         String outcomes = <span class="tok-s">&quot;FFFFSSFFSF&quot;</span>; <span class="tok-c">// F = failure, S = success</span>
@@ -203,7 +203,7 @@
                 + <span class="tok-s">&quot;, state=&quot;</span> + (open ? <span class="tok-s">&quot;OPEN&quot;</span> : <span class="tok-s">&quot;CLOSED&quot;</span>));
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (haath se trace kiya; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>call 1: failures=1/1, rate=100%, judged=false, state=CLOSED
 call 2: failures=2/2, rate=100%, judged=false, state=CLOSED
@@ -216,7 +216,7 @@ call 8: failures=6/8, rate=75%, judged=false, state=CLOSED
 call 9: failures=6/9, rate=66%, judged=false, state=CLOSED
 call 10: failures=7/10, rate=70%, judged=true, state=OPEN</code></pre></figure>
 <p>Doosra program half-open permits dikhata hai. Teen probes exception phenkte hain; ek version permit wapas karna bhool jaata hai, doosra <code>finally</code> mein release karta hai. Pehle permit counts ka andaza lagao.</p>
-<figure class="code"><figcaption><span>HalfOpenPermitDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// A probe permit must be released in finally, even when the probe throws.</span>
+<figure class="code code--runnable"><figcaption><span>HalfOpenPermitDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// A probe permit must be released in finally, even when the probe throws.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> HalfOpenPermitDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> probe() {
         <span class="tok-k">throw</span> <span class="tok-k">new</span> RuntimeException(<span class="tok-s">&quot;dependency still down&quot;</span>);
@@ -251,7 +251,7 @@ call 10: failures=7/10, rate=70%, judged=true, state=OPEN</code></pre></figure>
             + <span class="tok-s">&quot;, probe failures=&quot;</span> + probeFailures
             + <span class="tok-s">&quot;, decision=&quot;</span> + (probeFailures &gt; <span class="tok-n">0</span> ? <span class="tok-s">&quot;reopen&quot;</span> : <span class="tok-s">&quot;close&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (haath se trace kiya; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>leaky version: permits left=0, next probe allowed=false
 fixed version: permits left=3, probe failures=3, decision=reopen</code></pre></figure>
@@ -352,7 +352,7 @@ fixed version: permits left=3, probe failures=3, decision=reopen</code></pre></f
 <h3 id="en-estimation-threads-are-the-currency"><a href="#en-estimation-threads-are-the-currency" tabindex="-1">Estimation: threads are the currency</a></h3>
 <p>At 400 requests per second, a healthy 50 ms dependency occupies about 400 × 0.05 = 20 threads; a hanging one with a 2-second timeout occupies about 800 — forty times as many, for zero useful work. Threads stuck on one dependency cannot serve requests that never touch it; that gap is what cascades.</p>
 <p>The first program simulates the window rule: minimum 10 calls, threshold 50%, and a fixed outcome sequence. Guess at which call the breaker opens before reading the output.</p>
-<figure class="code"><figcaption><span>BreakerWindowDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// The failure rate is judged only after a minimum number of calls.</span>
+<figure class="code code--runnable"><figcaption><span>BreakerWindowDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// The failure rate is judged only after a minimum number of calls.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> BreakerWindowDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         String outcomes = <span class="tok-s">&quot;FFFFSSFFSF&quot;</span>; <span class="tok-c">// F = failure, S = success</span>
@@ -371,7 +371,7 @@ fixed version: permits left=3, probe failures=3, decision=reopen</code></pre></f
                 + <span class="tok-s">&quot;, state=&quot;</span> + (open ? <span class="tok-s">&quot;OPEN&quot;</span> : <span class="tok-s">&quot;CLOSED&quot;</span>));
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>call 1: failures=1/1, rate=100%, judged=false, state=CLOSED
 call 2: failures=2/2, rate=100%, judged=false, state=CLOSED
@@ -384,7 +384,7 @@ call 8: failures=6/8, rate=75%, judged=false, state=CLOSED
 call 9: failures=6/9, rate=66%, judged=false, state=CLOSED
 call 10: failures=7/10, rate=70%, judged=true, state=OPEN</code></pre></figure>
 <p>The second program models half-open permits. Three probes throw; one version forgets to release permits, the other releases in <code>finally</code>. Guess the permit counts before reading.</p>
-<figure class="code"><figcaption><span>HalfOpenPermitDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// A probe permit must be released in finally, even when the probe throws.</span>
+<figure class="code code--runnable"><figcaption><span>HalfOpenPermitDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// A probe permit must be released in finally, even when the probe throws.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> HalfOpenPermitDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> probe() {
         <span class="tok-k">throw</span> <span class="tok-k">new</span> RuntimeException(<span class="tok-s">&quot;dependency still down&quot;</span>);
@@ -419,7 +419,7 @@ call 10: failures=7/10, rate=70%, judged=true, state=OPEN</code></pre></figure>
             + <span class="tok-s">&quot;, probe failures=&quot;</span> + probeFailures
             + <span class="tok-s">&quot;, decision=&quot;</span> + (probeFailures &gt; <span class="tok-n">0</span> ? <span class="tok-s">&quot;reopen&quot;</span> : <span class="tok-s">&quot;close&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>leaky version: permits left=0, next probe allowed=false
 fixed version: permits left=3, probe failures=3, decision=reopen</code></pre></figure>
@@ -477,6 +477,6 @@ fixed version: permits left=3, probe failures=3, decision=reopen</code></pre></f
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

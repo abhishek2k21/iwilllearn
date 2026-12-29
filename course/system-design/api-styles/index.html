@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -190,7 +190,7 @@ message Card { int64 id = 1; string name = 2; int64 fee = 3; }</code></pre></fig
 <p>Polling ka hisaab: 1,00,000 client har 10 second mein poochhen to 10,000 requests per second, zyada tar khaali jawab ke saath. WebSocket ya SSE mein wahi 1,00,000 connections khule rahenge; ek par lagbhag 10 KB maan lo to lagbhag 1 GB sirf connections ke liye. Dono taraf kharcha hai, bas alag jagah: polling mein requests, connection mein memory.</p>
 <h3 id="hi-code-mein-n1"><a href="#hi-code-mein-n1" tabindex="-1">Code mein N+1</a></h3>
 <p>GraphQL mein 50 posts maango aur har post ke author ka naam bhi. Seedha resolver har post ke liye alag query chalata hai: 1 query posts ke liye, phir 50 author ke liye. DataLoader saari author ids ikatthi karke ek query chalata hai. Guess karo: kul queries kitni hongi dono tarikon mein?</p>
-<figure class="code"><figcaption><span>NPlusOneDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>NPlusOneDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-c">// Naive resolver: one query per post for its author (N+1).</span>
@@ -221,7 +221,7 @@ message Card { int64 id = 1; string name = 2; int64 fee = 3; }</code></pre></fig
         System.out.println(<span class="tok-s">&quot;batched queries: &quot;</span> + queries);
         System.out.println(<span class="tok-s">&quot;batched time at 2 ms each: &quot;</span> + queries * <span class="tok-n">2</span> + <span class="tok-s">&quot; ms&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>naive queries: 51
 naive time at 2 ms each: 102 ms
@@ -229,7 +229,7 @@ batched queries: 2
 batched time at 2 ms each: 4 ms</code></pre></figure>
 <p>2 ms per query bhi lesson ka input hai, aur asal mein queries ek saath bhi chal sakti hain. Seekh number nahi, ginna hai: posts 50 se 500 ho jayen to naive queries 501 hongi, batched phir bhi 2.</p>
 <p>Doosra program webhook receiver ko event id se duplicate chhodte dikhata hai.</p>
-<figure class="code"><figcaption><span>WebhookDedupDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<figure class="code code--runnable"><figcaption><span>WebhookDedupDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 <span class="tok-k">import</span> java.util.Set;
 
 <span class="tok-c">// At-least-once delivery can repeat an event; drop repeats by event id.</span>
@@ -246,7 +246,7 @@ batched time at 2 ms each: 4 ms</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;processed: &quot;</span> + seen.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>process evt_1
 process evt_2
@@ -362,7 +362,7 @@ message Card { int64 id = 1; string name = 2; int64 fee = 3; }</code></pre></fig
 <p>Polling math: 100,000 clients asking every 10 seconds make 10,000 requests per second, most with empty replies. With WebSocket or SSE those 100,000 connections stay open; at roughly 10 KB each, that is about 1 GB just for connections. Both cost, in different places: polling in requests, connections in memory.</p>
 <h3 id="en-n1-in-code"><a href="#en-n1-in-code" tabindex="-1">N+1 in code</a></h3>
 <p>A GraphQL query asks for 50 posts and each author's name. A naive resolver runs a separate query per post: 1 for the posts, then 50 for the authors. DataLoader collects all author ids and runs one query. Guess first: how many queries in total, each way?</p>
-<figure class="code"><figcaption><span>NPlusOneDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>NPlusOneDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-c">// Naive resolver: one query per post for its author (N+1).</span>
@@ -393,7 +393,7 @@ message Card { int64 id = 1; string name = 2; int64 fee = 3; }</code></pre></fig
         System.out.println(<span class="tok-s">&quot;batched queries: &quot;</span> + queries);
         System.out.println(<span class="tok-s">&quot;batched time at 2 ms each: &quot;</span> + queries * <span class="tok-n">2</span> + <span class="tok-s">&quot; ms&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>naive queries: 51
 naive time at 2 ms each: 102 ms
@@ -401,7 +401,7 @@ batched queries: 2
 batched time at 2 ms each: 4 ms</code></pre></figure>
 <p>The 2 ms per query is also a lesson input, and real queries can run in parallel. The lesson is the counting, not the number: at 500 posts the naive way runs 501 queries, the batched way still 2.</p>
 <p>A second program shows the webhook receiver dropping duplicate events by id.</p>
-<figure class="code"><figcaption><span>WebhookDedupDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<figure class="code code--runnable"><figcaption><span>WebhookDedupDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 <span class="tok-k">import</span> java.util.Set;
 
 <span class="tok-c">// At-least-once delivery can repeat an event; drop repeats by event id.</span>
@@ -418,7 +418,7 @@ batched time at 2 ms each: 4 ms</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;processed: &quot;</span> + seen.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>process evt_1
 process evt_2
@@ -485,6 +485,6 @@ processed: 3</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

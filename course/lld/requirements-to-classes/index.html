@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -182,7 +182,7 @@
 <ul><li>Ek <code>OrderManager</code> class customer, payment, kitchen, aur receipt sab rakhe, to har change wahi file kholta hai aur koi alag job toot sakti hai. Use us data ke hisaab se baanto jo har job rakhta hai.</li><li>Sirf fields aur getters wali classes, jinka saara kaam ek service class mein ho, iska ulta jaal hai. Order cancel karne ka rule phir us order data se door rehta hai jise woh jaanchta hai. Rule ko us data ke paas rakho jiski woh raksha karta hai.</li><li><code>account</code> ya <code>system</code> jaisa dhundla noun do matlab chhupata hai. Uske naam par class banane se pehle poochho ki woh kaun sa data rakhta hai. Agar koi uske fields gin hi nahi sakta, to woh abhi class nahi hai.</li><li>Agle saal ki features abhi model karna, jaise loyalty points jo kisi ne maange hi nahi, aise fields jodta hai jo har test ko bharne padte hain. Jo requirement saamne hai wahi likho. YAGNI pehle design ko itna chhota rakhta hai ki woh badal sake.</li></ul>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Chaar words class, method, ya skip mein kya girenge? Output se pehle char lines guess karo.</p>
-<figure class="code"><figcaption><span>NounPick.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NounPick {
+<figure class="code code--runnable"><figcaption><span>NounPick.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NounPick {
     <span class="tok-k">static</span> String kind(String word) {
         <span class="tok-k">if</span> (word.equals(<span class="tok-s">&quot;customer&quot;</span>) || word.equals(<span class="tok-s">&quot;restaurant&quot;</span>) || word.equals(<span class="tok-s">&quot;dish&quot;</span>) || word.equals(<span class="tok-s">&quot;order&quot;</span>)) {
             <span class="tok-k">return</span> <span class="tok-s">&quot;class&quot;</span>;
@@ -200,7 +200,7 @@
             System.out.println(word + <span class="tok-s">&quot; &quot;</span> + kind(word));
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>customer class
 place method
@@ -208,7 +208,7 @@ quickly skip
 order class</code></pre></figure>
 <p><code>customer</code> aur <code>order</code> list ke class words hain. <code>place</code> method list mein hai. <code>quickly</code> dono lists mein nahi hai, isliye <code>skip</code>. <code>kind</code> object nahi banata. Woh sirf label return karta hai.</p>
 <p>Ab ek ticket. Id <code>12</code>, dish <code>idli</code>, price <code>40</code>. Line kya hogi? Output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>DeskOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> PlateItem {
+<figure class="code code--runnable"><figcaption><span>DeskOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> PlateItem {
     <span class="tok-k">final</span> String name;
     <span class="tok-k">final</span> <span class="tok-k">int</span> price;
 
@@ -239,7 +239,7 @@ order class</code></pre></figure>
         FoodTicket ticket = <span class="tok-k">new</span> FoodTicket(<span class="tok-n">12</span>, plate);
         System.out.println(ticket.line());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>order 12 idli 40</code></pre></figure>
 <p><code>line</code> pehle <code>order </code>, phir id <code>12</code>, phir space, phir <code>idli</code>, phir space, phir <code>40</code> jodti hai. Naam aur price plate ke fields hain. Id ticket ka field hai. Price apni class nahi hai. <code>quickly</code> is line mein kahin nahi hai, kyunki pehle program ne use skip kiya.</p>
@@ -329,7 +329,7 @@ order class</code></pre></figure>
 <ul><li>One <code>OrderManager</code> class holds the customer, the payment, the kitchen, and the receipt. Every change opens the same file and can break an unrelated job. Split it by the data each job owns.</li><li>Classes that hold only fields and getters, with all the work in one service class, are the opposite trap. The rule for cancelling an order then lives far from the order data it checks. Keep a rule near the data it guards.</li><li>A vague noun like <code>account</code> or <code>system</code> hides two meanings. Ask which data it holds before naming a class after it. If nobody can list its fields, it is not a class yet.</li><li>Modelling next year's features now, like loyalty points nobody requested, adds fields every test must fill. Write the requirement you have. YAGNI keeps the first design small enough to change.</li></ul>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Which of the four words falls into class, method, or skip? Guess the four lines before the output.</p>
-<figure class="code"><figcaption><span>NounPick.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NounPick {
+<figure class="code code--runnable"><figcaption><span>NounPick.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NounPick {
     <span class="tok-k">static</span> String kind(String word) {
         <span class="tok-k">if</span> (word.equals(<span class="tok-s">&quot;customer&quot;</span>) || word.equals(<span class="tok-s">&quot;restaurant&quot;</span>) || word.equals(<span class="tok-s">&quot;dish&quot;</span>) || word.equals(<span class="tok-s">&quot;order&quot;</span>)) {
             <span class="tok-k">return</span> <span class="tok-s">&quot;class&quot;</span>;
@@ -347,7 +347,7 @@ order class</code></pre></figure>
             System.out.println(word + <span class="tok-s">&quot; &quot;</span> + kind(word));
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>customer class
 place method
@@ -355,7 +355,7 @@ quickly skip
 order class</code></pre></figure>
 <p><code>customer</code> and <code>order</code> are class words on the list. <code>place</code> is on the method list. <code>quickly</code> is on neither list, so it is <code>skip</code>. <code>kind</code> does not build an object. It only returns a label.</p>
 <p>Now one ticket. Id <code>12</code>, dish <code>idli</code>, price <code>40</code>. What is the line? Guess it before the output.</p>
-<figure class="code"><figcaption><span>DeskOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> PlateItem {
+<figure class="code code--runnable"><figcaption><span>DeskOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> PlateItem {
     <span class="tok-k">final</span> String name;
     <span class="tok-k">final</span> <span class="tok-k">int</span> price;
 
@@ -386,7 +386,7 @@ order class</code></pre></figure>
         FoodTicket ticket = <span class="tok-k">new</span> FoodTicket(<span class="tok-n">12</span>, plate);
         System.out.println(ticket.line());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>order 12 idli 40</code></pre></figure>
 <p><code>line</code> joins <code>order </code>, then id <code>12</code>, a space, <code>idli</code>, a space, and <code>40</code>. The name and the price are fields of the plate. The id is a field of the ticket. Price is not its own class. <code>quickly</code> is nowhere on this line, because the first program skipped it.</p>
@@ -435,6 +435,6 @@ order class</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

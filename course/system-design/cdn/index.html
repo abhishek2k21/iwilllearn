@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -177,7 +177,7 @@
 <p>Latency doori ke saath chalti hai: paas wala PoP lagbhag 15 ms aur cross-region origin lagbhag 180 ms le, toh har hit lagbhag 165 ms bachaata hai.</p>
 <h3 id="hi-code-mein-edge-behaviour"><a href="#hi-code-mein-edge-behaviour" tabindex="-1">Code mein edge behaviour</a></h3>
 <p>Yeh program ek PoP ko model karta hai: cache map, simulated clock, aisi cache key jo <code>lang</code> rakhti hai lekin <code>utm_source</code> girati hai, stale-while-revalidate, private bypass, aur signed-URL expiry check. Signature check aakaar dikhane ke liye toy comparison hai; asli edge cryptographic signature verify karta hai. Pehle guess karo: kaun si requests origin tak jaati hain?</p>
-<figure class="code"><figcaption><span>EdgeCacheDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>EdgeCacheDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// One edge PoP: cache key, TTL, stale-while-revalidate, private bypass.</span>
@@ -228,7 +228,7 @@
         System.out.println(<span class="tok-s">&quot;signed url at t=110 -&gt; &quot;</span> + (<span class="tok-n">110</span> &lt; expiresAt ? <span class="tok-s">&quot;allowed&quot;</span> : <span class="tok-s">&quot;denied&quot;</span>));
         System.out.println(<span class="tok-s">&quot;origin fetches: &quot;</span> + originFetches);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>MISS /menu?lang=en -&gt; menu-v1
 HIT /menu?lang=en -&gt; menu-v1
@@ -240,7 +240,7 @@ signed url at t=90 -&gt; allowed
 signed url at t=110 -&gt; denied
 origin fetches: 4</code></pre></figure>
 <p>Doosra program dikhata hai purge turant kyun nahi hota aur origin shield kya bachaata hai. Chaar PoPs ko purge alag-alag seconds par milta hai; bees PoPs ek asset par shield ke saath aur bina miss hote hain. Guess karo second 6 par kitne PoPs abhi purani copy serve kar rahe hain.</p>
-<figure class="code"><figcaption><span>PurgeShieldDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Purge propagation delay and origin-shield request collapsing.</span>
+<figure class="code code--runnable"><figcaption><span>PurgeShieldDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Purge propagation delay and origin-shield request collapsing.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> PurgeShieldDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         String[] pops = {<span class="tok-s">&quot;Mumbai&quot;</span>, <span class="tok-s">&quot;Delhi&quot;</span>, <span class="tok-s">&quot;Singapore&quot;</span>, <span class="tok-s">&quot;Frankfurt&quot;</span>};
@@ -261,7 +261,7 @@ origin fetches: 4</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;origin fetches with shield: 1&quot;</span>);
         System.out.println(<span class="tok-s">&quot;fetches saved: &quot;</span> + (missingPops - <span class="tok-n">1</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Mumbai at t=6 -&gt; purged
 Delhi at t=6 -&gt; purged
@@ -360,7 +360,7 @@ fetches saved: 19</code></pre></figure>
 <p>Latency follows distance: if a nearby PoP answers in about 15 ms and a cross-region origin in about 180 ms, each hit saves about 165 ms. Exact numbers vary by city; hits being much faster is the point.</p>
 <h3 id="en-edge-behaviour-in-code"><a href="#en-edge-behaviour-in-code" tabindex="-1">Edge behaviour in code</a></h3>
 <p>This program models one PoP: a cache map, a simulated clock, a cache key that keeps <code>lang</code> but drops <code>utm_source</code>, stale-while-revalidate, a private bypass, and a signed-URL expiry check. The signature check is a toy comparison to show the shape; a real edge verifies a cryptographic signature. Guess first: which requests reach the origin?</p>
-<figure class="code"><figcaption><span>EdgeCacheDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>EdgeCacheDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// One edge PoP: cache key, TTL, stale-while-revalidate, private bypass.</span>
@@ -411,7 +411,7 @@ fetches saved: 19</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;signed url at t=110 -&gt; &quot;</span> + (<span class="tok-n">110</span> &lt; expiresAt ? <span class="tok-s">&quot;allowed&quot;</span> : <span class="tok-s">&quot;denied&quot;</span>));
         System.out.println(<span class="tok-s">&quot;origin fetches: &quot;</span> + originFetches);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>MISS /menu?lang=en -&gt; menu-v1
 HIT /menu?lang=en -&gt; menu-v1
@@ -423,7 +423,7 @@ signed url at t=90 -&gt; allowed
 signed url at t=110 -&gt; denied
 origin fetches: 4</code></pre></figure>
 <p>The second program shows why a purge is not instant and what an origin shield saves. Four PoPs receive the purge at different seconds; twenty PoPs miss on one asset with and without a shield. Guess how many PoPs still serve the old copy at second 6.</p>
-<figure class="code"><figcaption><span>PurgeShieldDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Purge propagation delay and origin-shield request collapsing.</span>
+<figure class="code code--runnable"><figcaption><span>PurgeShieldDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Purge propagation delay and origin-shield request collapsing.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> PurgeShieldDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         String[] pops = {<span class="tok-s">&quot;Mumbai&quot;</span>, <span class="tok-s">&quot;Delhi&quot;</span>, <span class="tok-s">&quot;Singapore&quot;</span>, <span class="tok-s">&quot;Frankfurt&quot;</span>};
@@ -444,7 +444,7 @@ origin fetches: 4</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;origin fetches with shield: 1&quot;</span>);
         System.out.println(<span class="tok-s">&quot;fetches saved: &quot;</span> + (missingPops - <span class="tok-n">1</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Mumbai at t=6 -&gt; purged
 Delhi at t=6 -&gt; purged
@@ -507,6 +507,6 @@ fetches saved: 19</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -158,13 +158,13 @@
 <h3 id="hi-12-the-pattern"><a href="#hi-12-the-pattern" tabindex="-1">1.2 The pattern</a></h3>
 <p><code>%level cid=%X{cid} %msg</code> jaisa common Logback pattern <code>cid</code> ko MDC (Mapped Diagnostic Context) se nikalta hai, jo active request ka thread-local map hota hai. MDC khud SLF4J API ka hissa hai (<code>org.slf4j.MDC</code>); Logback use pattern ke liye sirf padhta hai. Hamare hand-rolled program ke paas SLF4J jar nahi hai, isliye woh seedha <code>cid</code> print karta hai. Asli code mein string jodne ke bajaye <code>log.info(&quot;order placed id={}&quot;, id)</code> placeholder ke saath likhte ho, aur request ki shuruat mein <code>MDC.put(&quot;cid&quot;, cid)</code> ke saath <code>finally</code> mein <code>MDC.clear()</code> karte ho, kyunki pooled thread purana cid rakhe to woh agle request mein leak ho jaata hai; async handoff mein context explicitly copy karna padta hai. Pattern ko chhota rakho—<code>level</code>, <code>cid</code>, <code>service</code>, aur <code>msg</code> kaafi hain—aur stack traces sirf <code>ERROR</code> lines par rakho, har <code>INFO</code> par nahi.</p>
 <p>Yeh hand-rolled logger hai. Logback ka jar is site pe nahi hai, isliye program seedha ek line print karta hai.</p>
-<figure class="code"><figcaption><span>CorrLog.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CorrLog {
+<figure class="code code--runnable"><figcaption><span>CorrLog.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CorrLog {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// hand-rolled logger, no logback jar</span>
         String cid = <span class="tok-s">&quot;ord-1042&quot;</span>;
         System.out.println(<span class="tok-s">&quot;INFO cid=&quot;</span> + cid + <span class="tok-s">&quot; order placed&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>INFO cid=ord-1042 order placed</code></pre></figure>
 <h2 id="hi-2-jdk-stand-in"><a href="#hi-2-jdk-stand-in" tabindex="-1">2. JDK stand-in</a></h2>
@@ -174,7 +174,7 @@
 <p><code>JulLine</code> <code>Logger.getLogger(&quot;pay&quot;)</code> se logger leta hai aur parent handlers band kar deta hai taaki default console handler duplicate line na print kare. Iska custom <code>Formatter</code> sirf level aur message likhta hai, aur <code>handler.flush()</code> buffered output ko turant print karta hai.</p>
 <p>Humne <code>SimpleFormatter</code> isliye nahi lagaya kyunki woh har run par badalta hua timestamp jodta hai. Output <code>INFO cid=pay-77 captured</code> mein <code>pay-77</code> sirf ek placeholder correlation ID hai.</p>
 <p>Yeh java.util.logging hai, JDK ke saath aata hai. Formatter time nahi likhta, isliye output stable rehta hai.</p>
-<figure class="code"><figcaption><span>JulLine.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.logging.Formatter;
+<figure class="code code--runnable"><figcaption><span>JulLine.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.logging.Formatter;
 <span class="tok-k">import</span> java.util.logging.Level;
 <span class="tok-k">import</span> java.util.logging.LogRecord;
 <span class="tok-k">import</span> java.util.logging.Logger;
@@ -197,7 +197,7 @@
         log.info(<span class="tok-s">&quot;pay-77 captured&quot;</span>);
         handler.flush();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>INFO cid=pay-77 captured</code></pre></figure>
 <h2 id="hi-3-what-not-to-log"><a href="#hi-3-what-not-to-log" tabindex="-1">3. What not to log</a></h2>
@@ -325,13 +325,13 @@
 <h3 id="en-12-the-pattern"><a href="#en-12-the-pattern" tabindex="-1">1.2 The pattern</a></h3>
 <p>A standard Logback pattern like <code>%level cid=%X{cid} %msg</code> pulls <code>cid</code> from MDC (Mapped Diagnostic Context), a thread-local map for the active request. MDC is part of the SLF4J API itself (<code>org.slf4j.MDC</code>); Logback only reads it for the pattern. Our hand-rolled program has no SLF4J jar, so it prints <code>cid</code> directly. In real code you write <code>log.info(&quot;order placed id={}&quot;, id)</code> with placeholders instead of string joining, and <code>MDC.put(&quot;cid&quot;, cid)</code> at the request start with <code>MDC.clear()</code> in a <code>finally</code>, because a pooled thread that keeps the old cid leaks it into the next request; async handoffs must copy the context explicitly. Keep your pattern concise—<code>level</code>, <code>cid</code>, <code>service</code>, and <code>msg</code> are enough—and save stack traces for <code>ERROR</code> lines rather than every <code>INFO</code>.</p>
 <p>This is a hand-rolled logger. The site does not ship a Logback jar, so the program prints one line directly.</p>
-<figure class="code"><figcaption><span>CorrLog.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CorrLog {
+<figure class="code code--runnable"><figcaption><span>CorrLog.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CorrLog {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// hand-rolled logger, no logback jar</span>
         String cid = <span class="tok-s">&quot;ord-1042&quot;</span>;
         System.out.println(<span class="tok-s">&quot;INFO cid=&quot;</span> + cid + <span class="tok-s">&quot; order placed&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>INFO cid=ord-1042 order placed</code></pre></figure>
 <h2 id="en-2-jdk-stand-in"><a href="#en-2-jdk-stand-in" tabindex="-1">2. JDK stand-in</a></h2>
@@ -341,7 +341,7 @@
 <p><code>JulLine</code> obtains a logger via <code>Logger.getLogger(&quot;pay&quot;)</code> and disables parent handlers so the default console handler does not print a duplicate line. Its custom <code>Formatter</code> outputs only the level and message, and <code>handler.flush()</code> ensures buffered output appears immediately.</p>
 <p>We skip <code>SimpleFormatter</code> because it prepends a changing timestamp on every run. The output <code>INFO cid=pay-77 captured</code> uses <code>pay-77</code> purely as a placeholder correlation ID.</p>
 <p>This is java.util.logging, which ships with the JDK. The formatter skips the time, so the output stays stable.</p>
-<figure class="code"><figcaption><span>JulLine.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.logging.Formatter;
+<figure class="code code--runnable"><figcaption><span>JulLine.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.logging.Formatter;
 <span class="tok-k">import</span> java.util.logging.Level;
 <span class="tok-k">import</span> java.util.logging.LogRecord;
 <span class="tok-k">import</span> java.util.logging.Logger;
@@ -364,7 +364,7 @@
         log.info(<span class="tok-s">&quot;pay-77 captured&quot;</span>);
         handler.flush();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>INFO cid=pay-77 captured</code></pre></figure>
 <h2 id="en-3-what-not-to-log"><a href="#en-3-what-not-to-log" tabindex="-1">3. What not to log</a></h2>
@@ -467,6 +467,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

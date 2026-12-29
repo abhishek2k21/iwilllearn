@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -167,7 +167,7 @@ ArrayList::<span class="tok-k">new</span>        <span class="tok-c">// construc
 <p>Jab lambda apne arguments ko bina chhed-chhad kiye seedha ek method ko pass kar de, tab <code>::</code> use karo. Jaise hi null check, <code>+ 1</code> jaisa math, ya doosra step aaye (<code>s -&gt; s == null ? 0 : s.length()</code>), turant normal lambda likho.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle <code>String::length</code> (unbound instance) aur <code>System.out::println</code> (bound instance) use karein.</p>
-<figure class="code"><figcaption><span>RefUse.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>RefUse.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.function.Function;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> RefUse {
@@ -180,14 +180,14 @@ ArrayList::<span class="tok-k">new</span>        <span class="tok-c">// construc
         names.add(<span class="tok-s">&quot;Meera&quot;</span>);
         names.forEach(System.out::println);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>5
 Aman
 Meera</code></pre></figure>
 <ul><li><code>names</code> ek <code>ArrayList</code> hai, isliye <code>forEach(System.out::println)</code> insertion order mein pehle <code>&quot;Aman&quot;</code> aur phir <code>&quot;Meera&quot;</code> visit karta hai.</li></ul>
 <p>Agla, dono arguments ko ek static method reference (<code>Integer::sum</code>) mein pass karein.</p>
-<figure class="code"><figcaption><span>SumRef.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SumRef {
+<figure class="code code--runnable"><figcaption><span>SumRef.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SumRef {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// static method, both numbers arrive as arguments</span>
         Add add = Integer::sum;
@@ -197,7 +197,7 @@ Meera</code></pre></figure>
 
 <span class="tok-k">interface</span> Add {
     <span class="tok-k">int</span> apply(<span class="tok-k">int</span> left, <span class="tok-k">int</span> right);
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>50</code></pre></figure>
 <h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
@@ -273,7 +273,7 @@ ArrayList::<span class="tok-k">new</span>        <span class="tok-c">// construc
 <p>Use <code>::</code> whenever the lambda forwards its arguments straight into one method without touching them. The moment you need a null check, an offset like <code>+ 1</code>, or a second statement (<code>s -&gt; s == null ? 0 : s.length()</code>), write a regular lambda instead of forcing a helper method just to use <code>::</code>.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, use <code>String::length</code> (unbound instance) and <code>System.out::println</code> (bound instance).</p>
-<figure class="code"><figcaption><span>RefUse.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>RefUse.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.function.Function;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> RefUse {
@@ -286,14 +286,14 @@ ArrayList::<span class="tok-k">new</span>        <span class="tok-c">// construc
         names.add(<span class="tok-s">&quot;Meera&quot;</span>);
         names.forEach(System.out::println);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>5
 Aman
 Meera</code></pre></figure>
 <ul><li><code>names</code> is an <code>ArrayList</code>, so <code>forEach(System.out::println)</code> visits <code>&quot;Aman&quot;</code> then <code>&quot;Meera&quot;</code> in insertion order.</li></ul>
 <p>Next, pass both arguments into a static method reference (<code>Integer::sum</code>).</p>
-<figure class="code"><figcaption><span>SumRef.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SumRef {
+<figure class="code code--runnable"><figcaption><span>SumRef.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SumRef {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// static method, both numbers arrive as arguments</span>
         Add add = Integer::sum;
@@ -303,7 +303,7 @@ Meera</code></pre></figure>
 
 <span class="tok-k">interface</span> Add {
     <span class="tok-k">int</span> apply(<span class="tok-k">int</span> left, <span class="tok-k">int</span> right);
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>50</code></pre></figure>
 <h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
@@ -353,6 +353,6 @@ Meera</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

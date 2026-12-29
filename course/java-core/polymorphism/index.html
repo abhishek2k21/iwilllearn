@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -181,7 +181,7 @@ card.gate() <span class="tok-c">// &quot;staff&quot;   (runtime object StaffPass
 <p>Agar <code>Pass</code> aur <code>StaffPass</code> dono <code>static String type()</code> declare karte hain, to child ka version parent ke version ko <strong>hide</strong> karta hai, override nahi. Static methods class ke hote hain, object ke nahi, isliye unpar dynamic dispatch nahi hota. Call compile time par <strong>reference type</strong> se resolve hoti hai: <code>Pass card = new StaffPass(); card.type()</code> <code>Pass.type()</code> chalata hai. Confusion se bachne ke liye static methods hamesha class name se call karo (<code>StaffPass.type()</code>).</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle runtime dispatch dekhte hain: do <code>Pass</code> variables heap mein alag objects ko point kar rahe hain, aur <code>gate()</code> apne aap sahi body chunta hai.</p>
-<figure class="code"><figcaption><span>GatePass.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GatePass {
+<figure class="code code--runnable"><figcaption><span>GatePass.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GatePass {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the variable type is Pass; the object decides gate</span>
         Pass plain = <span class="tok-k">new</span> Pass();
@@ -202,13 +202,13 @@ card.gate() <span class="tok-c">// &quot;staff&quot;   (runtime object StaffPass
     String gate() {
         <span class="tok-k">return</span> <span class="tok-s">&quot;staff&quot;</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>student
 staff</code></pre></figure>
 <ul><li><code>plain</code> aur <code>staff</code> dono ka variable type <code>Pass</code> hai, isliye <code>javac</code> dono par <code>.gate()</code> allow karta hai. Runtime par <code>staff</code> ek <code>StaffPass</code> object ko point kar raha hai, isliye JVM <code>StaffPass.gate()</code> chalati hai.</li></ul>
 <p>Ab ek hi <code>StaffPass</code> object par hidden field aur overridden method ka farak dekho.</p>
-<figure class="code"><figcaption><span>FieldHide.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FieldHide {
+<figure class="code code--runnable"><figcaption><span>FieldHide.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FieldHide {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the field follows the variable type; the method follows the object</span>
         StaffPass staff = <span class="tok-k">new</span> StaffPass();
@@ -234,14 +234,14 @@ staff</code></pre></figure>
     String gate() {
         <span class="tok-k">return</span> <span class="tok-s">&quot;staff&quot;</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>student
 staff
 staff</code></pre></figure>
 <ul><li>Dhyan do ki <code>card</code> aur <code>staff</code> memory mein bilkul ek hi object ko point kar rahe hain! Phir bhi <code>card.kind</code> <code>&quot;student&quot;</code> print karta hai kyunki <code>card</code> ka type <code>Pass</code> hai, jabki <code>card.gate()</code> <code>&quot;staff&quot;</code> print karta hai kyunki methods object ko follow karte hain.</li></ul>
 <p>Ab dekho ki parameter badalne se override ki jagah overload kaise ban jaata hai.</p>
-<figure class="code"><figcaption><span>ExtraGate.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ExtraGate {
+<figure class="code code--runnable"><figcaption><span>ExtraGate.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ExtraGate {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// gate(int) is an overload, so the Pass variable does not see it</span>
         StaffPass staff = <span class="tok-k">new</span> StaffPass();
@@ -261,13 +261,13 @@ staff</code></pre></figure>
     String gate(<span class="tok-k">int</span> desk) {
         <span class="tok-k">return</span> <span class="tok-s">&quot;desk &quot;</span> + desk;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>student
 desk 2</code></pre></figure>
 <ul><li><code>StaffPass</code> ne bina parameter wala <code>gate()</code> override hi nahi kiya, isliye <code>card.gate()</code> <code>Pass.gate()</code> par chala jaata hai. <code>card.gate(2)</code> to compile bhi nahi hoga kyunki <code>Pass</code> ke paas <code>gate(int)</code> hai hi nahi.</li></ul>
 <p>Interviews mein dono naam saaf bolo: method <strong>overloading</strong> <strong>compile-time polymorphism</strong> hai, aur method <strong>overriding</strong> <strong>runtime polymorphism</strong> (dynamic dispatch) hai. Ab <strong>casting</strong> dekho: <code>Shape</code> mein upcast implicit aur safe hai, galat explicit downcast runtime par <code>ClassCastException</code> deta hai, aur <code>instanceof</code> pattern check downcast ko safe bana deta hai:</p>
-<figure class="code"><figcaption><span>CastTrap.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CastTrap {
+<figure class="code code--runnable"><figcaption><span>CastTrap.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CastTrap {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// upcasting is implicit and safe; wrong downcast fails at runtime</span>
         Shape s = <span class="tok-k">new</span> Circle();
@@ -290,12 +290,12 @@ desk 2</code></pre></figure>
         <span class="tok-k">return</span> <span class="tok-s">&quot;circle&quot;</span>;
     }
 }
-<span class="tok-k">class</span> Square <span class="tok-k">extends</span> Shape {}</code></pre></figure>
+<span class="tok-k">class</span> Square <span class="tok-k">extends</span> Shape {}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Bad downcast caught
 Safe downcast: circle</code></pre></figure>
 <p>Aakhir mein static method hiding dekho: static call reference type ko follow karti hai, jabki instance method ab bhi object ko follow karta hai.</p>
-<figure class="code"><figcaption><span>StaticHide.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticHide {
+<figure class="code code--runnable"><figcaption><span>StaticHide.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticHide {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// static methods are hidden, so the reference type decides</span>
         Pass card = <span class="tok-k">new</span> StaffPass();
@@ -323,7 +323,7 @@ Safe downcast: circle</code></pre></figure>
     String gate() {
         <span class="tok-k">return</span> <span class="tok-s">&quot;staff&quot;</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Pass.type
 StaffPass.type
@@ -417,7 +417,7 @@ card.gate() <span class="tok-c">// &quot;staff&quot;   (resolved from runtime ob
 <p>If <code>Pass</code> and <code>StaffPass</code> both declare <code>static String type()</code>, the child version <strong>hides</strong> the parent version; it does not override it. Static methods belong to the class, not to an object, so there is no dynamic dispatch. The call is resolved at compile time from the <strong>reference type</strong>: <code>Pass card = new StaffPass(); card.type()</code> runs <code>Pass.type()</code>. Always call static methods through the class name (<code>StaffPass.type()</code>) to avoid this confusion.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Let's trace runtime dispatch first: two <code>Pass</code> variables hold different objects on the heap, and <code>gate()</code> picks the right body automatically.</p>
-<figure class="code"><figcaption><span>GatePass.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GatePass {
+<figure class="code code--runnable"><figcaption><span>GatePass.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GatePass {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the variable type is Pass; the object decides gate</span>
         Pass plain = <span class="tok-k">new</span> Pass();
@@ -438,13 +438,13 @@ card.gate() <span class="tok-c">// &quot;staff&quot;   (resolved from runtime ob
     String gate() {
         <span class="tok-k">return</span> <span class="tok-s">&quot;staff&quot;</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>student
 staff</code></pre></figure>
 <ul><li>Both <code>plain</code> and <code>staff</code> are declared as <code>Pass</code>, so <code>javac</code> allows <code>.gate()</code> on both. At runtime, <code>staff</code> points to a <code>StaffPass</code> object, so the JVM invokes <code>StaffPass.gate()</code>.</li></ul>
 <p>Next, watch what happens on the exact same <code>StaffPass</code> object when you access a hidden field versus an overridden method.</p>
-<figure class="code"><figcaption><span>FieldHide.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FieldHide {
+<figure class="code code--runnable"><figcaption><span>FieldHide.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FieldHide {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the field follows the variable type; the method follows the object</span>
         StaffPass staff = <span class="tok-k">new</span> StaffPass();
@@ -470,14 +470,14 @@ staff</code></pre></figure>
     String gate() {
         <span class="tok-k">return</span> <span class="tok-s">&quot;staff&quot;</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>student
 staff
 staff</code></pre></figure>
 <ul><li>Notice <code>card</code> and <code>staff</code> point to the exact same object in memory! Yet <code>card.kind</code> prints <code>&quot;student&quot;</code> because <code>card</code> has type <code>Pass</code>, while <code>card.gate()</code> prints <code>&quot;staff&quot;</code> because methods dispatch on the object.</li></ul>
 <p>Next, see how adding a parameter turns an intended override into an overload.</p>
-<figure class="code"><figcaption><span>ExtraGate.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ExtraGate {
+<figure class="code code--runnable"><figcaption><span>ExtraGate.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ExtraGate {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// gate(int) is an overload, so the Pass variable does not see it</span>
         StaffPass staff = <span class="tok-k">new</span> StaffPass();
@@ -497,13 +497,13 @@ staff</code></pre></figure>
     String gate(<span class="tok-k">int</span> desk) {
         <span class="tok-k">return</span> <span class="tok-s">&quot;desk &quot;</span> + desk;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>student
 desk 2</code></pre></figure>
 <ul><li><code>StaffPass</code> never overrode the zero-argument <code>gate()</code>, so <code>card.gate()</code> falls back to <code>Pass.gate()</code>. Calling <code>card.gate(2)</code> wouldn't even compile because <code>Pass</code> has no <code>gate(int)</code> method.</li></ul>
 <p>In interviews, name both kinds explicitly: method <strong>overloading</strong> is <strong>compile-time polymorphism</strong>, whereas method <strong>overriding</strong> (dispatched on the runtime object) is <strong>runtime polymorphism</strong>. Now look at <strong>casting</strong>: the upcast to <code>Shape</code> is implicit and safe, a wrong explicit downcast throws <code>ClassCastException</code> at runtime, and an <code>instanceof</code> pattern check makes the downcast safe:</p>
-<figure class="code"><figcaption><span>CastTrap.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CastTrap {
+<figure class="code code--runnable"><figcaption><span>CastTrap.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CastTrap {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// upcasting is implicit and safe; wrong downcast fails at runtime</span>
         Shape s = <span class="tok-k">new</span> Circle();
@@ -526,12 +526,12 @@ desk 2</code></pre></figure>
         <span class="tok-k">return</span> <span class="tok-s">&quot;circle&quot;</span>;
     }
 }
-<span class="tok-k">class</span> Square <span class="tok-k">extends</span> Shape {}</code></pre></figure>
+<span class="tok-k">class</span> Square <span class="tok-k">extends</span> Shape {}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Bad downcast caught
 Safe downcast: circle</code></pre></figure>
 <p>Finally, see static method hiding: the call follows the reference type, while the instance method still follows the object.</p>
-<figure class="code"><figcaption><span>StaticHide.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticHide {
+<figure class="code code--runnable"><figcaption><span>StaticHide.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticHide {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// static methods are hidden, so the reference type decides</span>
         Pass card = <span class="tok-k">new</span> StaffPass();
@@ -559,7 +559,7 @@ Safe downcast: circle</code></pre></figure>
     String gate() {
         <span class="tok-k">return</span> <span class="tok-s">&quot;staff&quot;</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Pass.type
 StaffPass.type
@@ -613,6 +613,6 @@ staff</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

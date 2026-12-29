@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -185,7 +185,7 @@
 <figure class="code"><figcaption><span>JSON</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{ &quot;type&quot;: &quot;send&quot;, &quot;conversationId&quot;: &quot;c1&quot;, &quot;clientMsgId&quot;: &quot;a-17&quot;, &quot;body&quot;: &quot;hello&quot; }</code></pre></figure>
 <figure class="code"><figcaption><span>JSON</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{ &quot;type&quot;: &quot;ack&quot;, &quot;clientMsgId&quot;: &quot;a-17&quot;, &quot;seq&quot;: 42, &quot;state&quot;: &quot;sent&quot; }</code></pre></figure>
 <p>Yeh program per-conversation sequences deta hai aur <code>clientMsgId</code> se retry safe banata hai. Do conversations ke counter alag hain, aur dobara bhejne par pehli sequence wapas milti hai.</p>
-<figure class="code"><figcaption><span>ConversationSequencer.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>ConversationSequencer.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ConversationSequencer {
     <span class="tok-c">// Next sequence per conversation; each conversation counts on its own</span>
@@ -213,7 +213,7 @@
         send(<span class="tok-s">&quot;c1&quot;</span>, <span class="tok-s">&quot;a-1&quot;</span>, <span class="tok-s">&quot;hello&quot;</span>); <span class="tok-c">// network retry, same clientMsgId</span>
         send(<span class="tok-s">&quot;c1&quot;</span>, <span class="tok-s">&quot;a-2&quot;</span>, <span class="tok-s">&quot;are you coming?&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>c1 seq 1: hello
 c1 seq 2: hi there
@@ -222,7 +222,7 @@ retry a-1 -&gt; seq 1 (no copy)
 c1 seq 3: are you coming?</code></pre></figure>
 <p>Dekho, <code>c2</code> 1 se shuru hota hai: sequences har conversation ki apni hoti hain, global nahi.</p>
 <p>Dusra program group ke delivered aur read watermarks rakhta hai. Har member ka ek number, har message ki receipt row ki jagah leta hai.</p>
-<figure class="code"><figcaption><span>ReadWatermark.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>ReadWatermark.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ReadWatermark {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -251,7 +251,7 @@ c1 seq 3: are you coming?</code></pre></figure>
         lastRead.put(<span class="tok-s">&quot;Bala&quot;</span>, <span class="tok-n">10</span>);
         System.out.println(<span class="tok-s">&quot;Bala unread after reading: &quot;</span> + (latestSeq - lastRead.get(<span class="tok-s">&quot;Bala&quot;</span>)));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Asha unread: 0
 Bala unread: 3
@@ -354,7 +354,7 @@ Bala unread after reading: 0</code></pre></figure>
 <figure class="code"><figcaption><span>JSON</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{ &quot;type&quot;: &quot;send&quot;, &quot;conversationId&quot;: &quot;c1&quot;, &quot;clientMsgId&quot;: &quot;a-17&quot;, &quot;body&quot;: &quot;hello&quot; }</code></pre></figure>
 <figure class="code"><figcaption><span>JSON</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{ &quot;type&quot;: &quot;ack&quot;, &quot;clientMsgId&quot;: &quot;a-17&quot;, &quot;seq&quot;: 42, &quot;state&quot;: &quot;sent&quot; }</code></pre></figure>
 <p>This program assigns per-conversation sequences and makes retries safe with <code>clientMsgId</code>. Two conversations have independent counters, and a repeated send returns the first sequence.</p>
-<figure class="code"><figcaption><span>ConversationSequencer.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>ConversationSequencer.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ConversationSequencer {
     <span class="tok-c">// Next sequence per conversation; each conversation counts on its own</span>
@@ -382,7 +382,7 @@ Bala unread after reading: 0</code></pre></figure>
         send(<span class="tok-s">&quot;c1&quot;</span>, <span class="tok-s">&quot;a-1&quot;</span>, <span class="tok-s">&quot;hello&quot;</span>); <span class="tok-c">// network retry, same clientMsgId</span>
         send(<span class="tok-s">&quot;c1&quot;</span>, <span class="tok-s">&quot;a-2&quot;</span>, <span class="tok-s">&quot;are you coming?&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>c1 seq 1: hello
 c1 seq 2: hi there
@@ -391,7 +391,7 @@ retry a-1 -&gt; seq 1 (no copy)
 c1 seq 3: are you coming?</code></pre></figure>
 <p>Note <code>c2</code> starts at 1: sequences are per conversation, not global.</p>
 <p>The second program tracks delivered and read watermarks for a group. One number per member replaces one receipt row per message.</p>
-<figure class="code"><figcaption><span>ReadWatermark.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>ReadWatermark.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ReadWatermark {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -420,7 +420,7 @@ c1 seq 3: are you coming?</code></pre></figure>
         lastRead.put(<span class="tok-s">&quot;Bala&quot;</span>, <span class="tok-n">10</span>);
         System.out.println(<span class="tok-s">&quot;Bala unread after reading: &quot;</span> + (latestSeq - lastRead.get(<span class="tok-s">&quot;Bala&quot;</span>)));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Asha unread: 0
 Bala unread: 3
@@ -479,6 +479,6 @@ Bala unread after reading: 0</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

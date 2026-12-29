@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -179,7 +179,7 @@ A jaaga, khud ko leader samjha -&gt; write(41) REJECTED (41 &lt; 42)</code></pre
 <ul><li><strong>Split brain.</strong> Partition ya pause se do nodes khud ko leader samajh lete hain. Majority voting ek term mein do <em>elected</em> leader rokta hai; fencing purane ke write ko storage tak pahunchne se rokta hai.</li><li><strong>Lease expiry se lamba GC pause.</strong> Upar wala purana-leader write. Ilaj: storage par fencing token check, aur leader ka monotonic clock se expiry se pehle khud ruk jaana — madad karta hai, par akela kabhi kaafi nahi.</li><li><strong>Clock skew.</strong> Wall clocks par expiry alag dikhegi. Expiry coordination service ke paas rakho; duration monotonic clock se naapo.</li><li><strong>Flapping.</strong> Chhoti lease har hiccup par naya leader elect karati hai. Lease ke andar renew karo (10-second par har 3 second), asal pause dekh kar margin rakho.</li><li><strong>Minority partition mein leader nahi.</strong> Yeh design hai, bug nahi: doosra raasta do leader hai. Kaam dono side chalna hi chahiye toh aage wala <code>crdts</code> chapter dekho.</li><li><strong>Downstream par fencing check hi nahi.</strong> Jo token koi check na kare, woh kuch nahi bachaata. Wahan idempotency key use karo (<code>idempotency</code> chapter), taaki duplicate action be-nuksaan ho.</li></ul>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle fencing check. Andaaza lagao kaun se write lagenge: A token 41 se, B 42 se, phir purana A 41 se, phir B 42 se.</p>
-<figure class="code"><figcaption><span>FencingStore.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FencingStore {
+<figure class="code code--runnable"><figcaption><span>FencingStore.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FencingStore {
     <span class="tok-k">static</span> <span class="tok-k">long</span> highestToken = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> String value = <span class="tok-s">&quot;(empty)&quot;</span>;
 
@@ -202,7 +202,7 @@ A jaaga, khud ko leader samjha -&gt; write(41) REJECTED (41 &lt; 42)</code></pre
         write(<span class="tok-s">&quot;B&quot;</span>, <span class="tok-n">42</span>, <span class="tok-s">&quot;balance=800&quot;</span>);          <span class="tok-c">// same leader, same token: fine</span>
         System.out.println(<span class="tok-s">&quot;final value=&quot;</span> + value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A token 41 accepted, value=balance=900
 B token 42 accepted, value=balance=850
@@ -211,7 +211,7 @@ B token 42 accepted, value=balance=800
 final value=balance=800</code></pre></figure>
 <p>Line by line: <code>highestToken</code> storage ki yaad hai ki sabse naya leader kaun sa dekha. <code>if</code> hi poora fence hai — chhota token, write reject. Barabar token chal jaata hai, kyunki ek leader ek term mein kai baar likhta hai. (Output haath se trace kiye gaye hain; logic chhota hai.)</p>
 <p>Doosra, partition mein elect kaun kar sakta hai. 3-node cluster <code>[A]</code> aur <code>[B, C]</code> mein bant jaata hai.</p>
-<figure class="code"><figcaption><span>QuorumElection.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> QuorumElection {
+<figure class="code code--runnable"><figcaption><span>QuorumElection.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> QuorumElection {
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> canElect(<span class="tok-k">int</span> reachable, <span class="tok-k">int</span> total) {
         <span class="tok-k">return</span> reachable &gt;= total / <span class="tok-n">2</span> + <span class="tok-n">1</span>; <span class="tok-c">// a majority must be reachable</span>
     }
@@ -224,7 +224,7 @@ final value=balance=800</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;partition of 2 can elect: &quot;</span> + canElect(<span class="tok-n">2</span>, <span class="tok-n">5</span>));
         System.out.println(<span class="tok-s">&quot;partition of 3 can elect: &quot;</span> + canElect(<span class="tok-n">3</span>, <span class="tok-n">5</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3 nodes, majority=2
 partition [A] can elect: false
@@ -323,7 +323,7 @@ A wakes, still thinks it leads -&gt; write(41) REJECTED (41 &lt; 42)</code></pre
 <ul><li><strong>Split brain.</strong> A partition or pause leaves two nodes believing they lead. Majority voting prevents two <em>elected</em> leaders in one term; fencing stops the older one's writes from landing.</li><li><strong>GC pause past lease expiry.</strong> The classic stale-leader write above. Mitigation: fencing tokens checked at storage, and a leader that stops itself before expiry using a monotonic clock — helpful, but never sufficient alone.</li><li><strong>Clock skew.</strong> Lease expiry judged on different machines' wall clocks disagrees. Let the coordination service own expiry, and measure durations with monotonic clocks, not wall time.</li><li><strong>Flapping.</strong> Too-short leases elect a new leader on every hiccup; the cluster elects instead of working. Renew well inside the lease (every 3 seconds for 10) with margin for observed pauses.</li><li><strong>Minority partition has no leader.</strong> By design, not a bug: the alternative is two leaders. If the job must keep running on both sides, it is not a leader-election problem — look at the <code>crdts</code> chapter later in this section.</li><li><strong>Fencing not enforced downstream.</strong> A token that storage, or an external API, never checks protects nothing. If the downstream cannot check tokens, use idempotency keys (the <code>idempotency</code> chapter) so a duplicate action is harmless.</li></ul>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, the fencing check. Guess which writes land: A at token 41, B at 42, stale A at 41 again, then B at 42.</p>
-<figure class="code"><figcaption><span>FencingStore.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FencingStore {
+<figure class="code code--runnable"><figcaption><span>FencingStore.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FencingStore {
     <span class="tok-k">static</span> <span class="tok-k">long</span> highestToken = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> String value = <span class="tok-s">&quot;(empty)&quot;</span>;
 
@@ -346,7 +346,7 @@ A wakes, still thinks it leads -&gt; write(41) REJECTED (41 &lt; 42)</code></pre
         write(<span class="tok-s">&quot;B&quot;</span>, <span class="tok-n">42</span>, <span class="tok-s">&quot;balance=800&quot;</span>);          <span class="tok-c">// same leader, same token: fine</span>
         System.out.println(<span class="tok-s">&quot;final value=&quot;</span> + value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A token 41 accepted, value=balance=900
 B token 42 accepted, value=balance=850
@@ -355,7 +355,7 @@ B token 42 accepted, value=balance=800
 final value=balance=800</code></pre></figure>
 <p>Line by line: <code>highestToken</code> is storage's memory of the newest leader it has seen. The <code>if</code> is the whole fence — smaller token, rejected write. Equal tokens pass, because one leader writes many times during its term. (Outputs in this chapter are hand-traced; the logic is small enough to follow exactly.)</p>
 <p>Second, who may elect during a partition. A 3-node cluster splits into <code>[A]</code> and <code>[B, C]</code>.</p>
-<figure class="code"><figcaption><span>QuorumElection.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> QuorumElection {
+<figure class="code code--runnable"><figcaption><span>QuorumElection.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> QuorumElection {
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> canElect(<span class="tok-k">int</span> reachable, <span class="tok-k">int</span> total) {
         <span class="tok-k">return</span> reachable &gt;= total / <span class="tok-n">2</span> + <span class="tok-n">1</span>; <span class="tok-c">// a majority must be reachable</span>
     }
@@ -368,7 +368,7 @@ final value=balance=800</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;partition of 2 can elect: &quot;</span> + canElect(<span class="tok-n">2</span>, <span class="tok-n">5</span>));
         System.out.println(<span class="tok-s">&quot;partition of 3 can elect: &quot;</span> + canElect(<span class="tok-n">3</span>, <span class="tok-n">5</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3 nodes, majority=2
 partition [A] can elect: false
@@ -429,6 +429,6 @@ partition of 3 can elect: true</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

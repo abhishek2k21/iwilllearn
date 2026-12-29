@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -174,7 +174,7 @@
 <p><strong>Ulte fixes.</strong> Do responders ek hi system ko ulti dishaon mein badalte hain. Mitigation: actions channel mein announce karo, IC wide-blast-radius changes approve karta hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle outputs guess karo. Pehla program impact se severity classify karta hai; dusra incident clock padhta hai.</p>
-<figure class="code"><figcaption><span>SeverityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Severity from error ratio and share of users affected.</span>
+<figure class="code code--runnable"><figcaption><span>SeverityDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Severity from error ratio and share of users affected.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> SeverityDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> errorPercent = <span class="tok-n">8.0</span>;
@@ -194,12 +194,12 @@
         System.out.println(<span class="tok-s">&quot;severity=&quot;</span> + severity);
         System.out.println(<span class="tok-s">&quot;action=declare, name IC, mitigate first&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>errors=8.0% users=60%
 severity=SEV2
 action=declare, name IC, mitigate first</code></pre></figure>
-<figure class="code"><figcaption><span>IncidentClockDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Detection, declaration, mitigation, resolution in minutes.</span>
+<figure class="code code--runnable"><figcaption><span>IncidentClockDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Detection, declaration, mitigation, resolution in minutes.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> IncidentClockDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> detectedAt = <span class="tok-n">12</span>;    <span class="tok-c">// minutes after impact began</span>
@@ -213,7 +213,7 @@ action=declare, name IC, mitigate first</code></pre></figure>
             + (mitigatedAt - declaredAt) + <span class="tok-s">&quot; min&quot;</span>);
         System.out.println(<span class="tok-s">&quot;total impact=&quot;</span> + resolvedAt + <span class="tok-s">&quot; min&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>time to detect=12 min
 detect to declare=3 min
@@ -294,7 +294,7 @@ total impact=55 min</code></pre></figure>
 <p><strong>Conflicting fixes.</strong> Two responders change the same system in opposite directions. Mitigation: announce actions in the channel, IC approves wide-blast-radius changes.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Guess the outputs first. The first program classifies severity from impact; the second reads an incident clock.</p>
-<figure class="code"><figcaption><span>SeverityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Severity from error ratio and share of users affected.</span>
+<figure class="code code--runnable"><figcaption><span>SeverityDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Severity from error ratio and share of users affected.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> SeverityDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> errorPercent = <span class="tok-n">8.0</span>;
@@ -314,12 +314,12 @@ total impact=55 min</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;severity=&quot;</span> + severity);
         System.out.println(<span class="tok-s">&quot;action=declare, name IC, mitigate first&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>errors=8.0% users=60%
 severity=SEV2
 action=declare, name IC, mitigate first</code></pre></figure>
-<figure class="code"><figcaption><span>IncidentClockDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Detection, declaration, mitigation, resolution in minutes.</span>
+<figure class="code code--runnable"><figcaption><span>IncidentClockDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Detection, declaration, mitigation, resolution in minutes.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> IncidentClockDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> detectedAt = <span class="tok-n">12</span>;    <span class="tok-c">// minutes after impact began</span>
@@ -333,7 +333,7 @@ action=declare, name IC, mitigate first</code></pre></figure>
             + (mitigatedAt - declaredAt) + <span class="tok-s">&quot; min&quot;</span>);
         System.out.println(<span class="tok-s">&quot;total impact=&quot;</span> + resolvedAt + <span class="tok-s">&quot; min&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>time to detect=12 min
 detect to declare=3 min
@@ -373,6 +373,6 @@ total impact=55 min</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

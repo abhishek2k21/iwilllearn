@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -171,7 +171,7 @@
 <p>Avalanche ke liye maan lo 12,000 keys ek saath ek hi 300-second TTL ke saath load hui, isliye saari 12,000 ek hi second mein expire hoti hain. Jitter expiry ko 60-second window mein faila de toh average refill rate 12,000 ÷ 60 = 200 keys per second hoga, ek 12,000-key spike ki jagah. Jitter load failata hai; kul refills kam nahi karta.</p>
 <h3 id="hi-code-mein-patterns"><a href="#hi-code-mein-patterns" tabindex="-1">Code mein patterns</a></h3>
 <p>Yeh program write patterns ko do maps se model karta hai: ek database hai, ek cache hai, aur ek queue write-behind flushes rakhti hai. Yeh sequence mein chalta hai, isliye writes ka order dikhata hai, asli concurrency nahi. Pehle guess karo: crash wali line ke baad database mein <code>views</code> kya hoga?</p>
-<figure class="code"><figcaption><span>WritePatternsDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>WritePatternsDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// Write patterns: who writes the database, and when.</span>
@@ -213,7 +213,7 @@
         pending.clear();
         System.out.println(<span class="tok-s">&quot;after flush: views in db=&quot;</span> + db.get(<span class="tok-s">&quot;views&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>write-through price: cache=499 db=499
 write-around invoice: cache=null db=77
@@ -223,7 +223,7 @@ write-behind views: cache=1000 db=null pending=1
 after crash: views in db=null
 after flush: views in db=1001</code></pre></figure>
 <p>Doosra program teen guards dikhata hai: stampede ke liye single-flight, penetration ke liye negative caching, aur avalanche aur hot key ke liye TTL jitter aur key splitting. Bheed sequence mein hai; asli system mein per-key lock ya future se waiters sach mein wait karte hain. Guess karo kul kitni database queries chalengi.</p>
-<figure class="code"><figcaption><span>StampedeGuardDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>StampedeGuardDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// Guards: single-flight, negative caching, jitter, hot-key split.</span>
@@ -266,7 +266,7 @@ after flush: views in db=1001</code></pre></figure>
                 + copies.length + <span class="tok-s">&quot; copies&quot;</span>);
         System.out.println(<span class="tok-s">&quot;db queries: &quot;</span> + dbQueries);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>leader loaded menu=40
 waiter shared menu=40
@@ -365,7 +365,7 @@ db queries: 2</code></pre></figure>
 <p>For an avalanche, suppose 12,000 keys were loaded together with the same 300-second TTL, so all 12,000 expire in the same second. With jitter spreading expiry over a 60-second window, the average refill rate is 12,000 ÷ 60 = 200 keys per second instead of one 12,000-key spike. Jitter spreads the load; it does not reduce the total refills.</p>
 <h3 id="en-patterns-in-code"><a href="#en-patterns-in-code" tabindex="-1">Patterns in code</a></h3>
 <p>This program models the write patterns with two maps: one is the database, one is the cache, and a queue holds write-behind flushes. It runs in sequence, so it shows the order of writes, not real concurrency. Guess first: after the crash line, what does the database hold for <code>views</code>?</p>
-<figure class="code"><figcaption><span>WritePatternsDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>WritePatternsDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// Write patterns: who writes the database, and when.</span>
@@ -407,7 +407,7 @@ db queries: 2</code></pre></figure>
         pending.clear();
         System.out.println(<span class="tok-s">&quot;after flush: views in db=&quot;</span> + db.get(<span class="tok-s">&quot;views&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>write-through price: cache=499 db=499
 write-around invoice: cache=null db=77
@@ -417,7 +417,7 @@ write-behind views: cache=1000 db=null pending=1
 after crash: views in db=null
 after flush: views in db=1001</code></pre></figure>
 <p>The second program shows three guards: single-flight for a stampede, negative caching for penetration, and TTL jitter plus key splitting for avalanche and hot keys. The burst runs in sequence; a real system uses a per-key lock or future so the waiters truly wait. Guess how many database queries run in total.</p>
-<figure class="code"><figcaption><span>StampedeGuardDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>StampedeGuardDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// Guards: single-flight, negative caching, jitter, hot-key split.</span>
@@ -460,7 +460,7 @@ after flush: views in db=1001</code></pre></figure>
                 + copies.length + <span class="tok-s">&quot; copies&quot;</span>);
         System.out.println(<span class="tok-s">&quot;db queries: &quot;</span> + dbQueries);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>leader loaded menu=40
 waiter shared menu=40
@@ -529,6 +529,6 @@ db queries: 2</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

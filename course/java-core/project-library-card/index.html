@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -168,7 +168,7 @@
 <p>Neeche ke chaar standalone programs ek hi <code>LibraryCard</code> class par bane hain—har ek apni <code>main</code> mein naya <code>LibraryCard</code> instance banakar ek feature dikhata hai:</p>
 <ol><li><strong><code>IssueCard</code></strong> constructor validation ke saath ek naya valid card banata hai aur khaali slip print karta hai.</li><li><strong><code>BorrowSlip</code></strong> ek card banakar <code>borrow(...)</code> se 3-book limit test karta hai aur <code>StringBuilder</code> se slip jodta hai.</li><li><strong><code>SameReader</code></strong> check karta hai ki do card objects ek hi reader ke hain ya nahi—<code>==</code> nahi, <code>.equals()</code> se ID milakar.</li><li><strong><code>InvalidCardInput</code></strong> usi class ko galat data (<code>&quot;   &quot;</code>, <code>null</code>) dekar prove karta hai ki guards invalid state ko andar nahi jaane dete.</li></ol>
 <p>Pehle ek naya card dekho jis par abhi koi kitaab nahi li gayi hai.</p>
-<figure class="code"><figcaption><span>IssueCard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> IssueCard {
+<figure class="code code--runnable"><figcaption><span>IssueCard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> IssueCard {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// a new card has a name and an id, and no books yet</span>
         LibraryCard card = <span class="tok-k">new</span> LibraryCard(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-s">&quot;L18&quot;</span>);
@@ -220,12 +220,12 @@
     <span class="tok-k">boolean</span> sameId(LibraryCard other) {
         <span class="tok-k">return</span> other != <span class="tok-l">null</span> &amp;&amp; id.equals(other.id);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera L18</code></pre></figure>
 <ul><li>Kyunki <code>count</code> <code>0</code> se shuru hota hai, <code>for</code> loop (<code>i &lt; count</code>) ek baar bhi nahi chalta. <code>titles</code> ke teeno slots <code>null</code> hain, aur <code>slip()</code> unhein cleanly skip kar deta hai.</li></ul>
 <p>Ab 3-slot wali shelf par 4 kitaabein borrow karke dekho ki chauthi request par kya hota hai.</p>
-<figure class="code"><figcaption><span>BorrowSlip.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BorrowSlip {
+<figure class="code code--runnable"><figcaption><span>BorrowSlip.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BorrowSlip {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the fourth borrow is refused; the array does not grow</span>
         LibraryCard card = <span class="tok-k">new</span> LibraryCard(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-s">&quot;L18&quot;</span>);
@@ -282,7 +282,7 @@
     <span class="tok-k">boolean</span> sameId(LibraryCard other) {
         <span class="tok-k">return</span> other != <span class="tok-l">null</span> &amp;&amp; id.equals(other.id);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 true
@@ -292,7 +292,7 @@ false
 Meera L18 | Java | SQL | DSA</code></pre></figure>
 <ul><li>Java, SQL, aur DSA slots <code>0</code>, <code>1</code>, aur <code>2</code> mein jaate hain, jisse <code>count</code> <code>3</code> ho jaata hai. Jab <code>&quot;OS&quot;</code> aata hai, to <code>count == titles.length</code> true hota hai, isliye <code>borrow</code> array ko chhue bina <code>false</code> return kar deta hai.</li></ul>
 <p>Aakhir mein object identity (<code>==</code>) aur id matching (<code>sameId</code>) ka farak dekho jab ek id <code>new String</code> se bani ho.</p>
-<figure class="code"><figcaption><span>SameReader.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameReader {
+<figure class="code code--runnable"><figcaption><span>SameReader.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameReader {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// == is the object; sameId uses equals on the letters</span>
         LibraryCard a = <span class="tok-k">new</span> LibraryCard(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-s">&quot;L18&quot;</span>);
@@ -348,14 +348,14 @@ Meera L18 | Java | SQL | DSA</code></pre></figure>
     <span class="tok-k">boolean</span> sameId(LibraryCard other) {
         <span class="tok-k">return</span> other != <span class="tok-l">null</span> &amp;&amp; id.equals(other.id);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 true
 true</code></pre></figure>
 <ul><li><code>a == b</code> <code>false</code> hai kyunki woh heap par do alag <code>LibraryCard</code> objects hain. <code>a.sameId(b)</code> aur <code>a.sameId(c)</code> dono <code>true</code> dete hain kyunki <code>equals</code> <code>&quot;L18&quot;</code> ke characters match karta hai, bhale hi <code>c</code> ki id pool ke bahar <code>new String(&quot;L18&quot;)</code> se bani ho.</li></ul>
 <p>Ab dekho jab koi blank <code>name</code> ya <code>null</code> book <code>title</code> bhejta hai: <code>LibraryCard</code> turant <code>IllegalArgumentException</code> ke saath fail-fast karta hai.</p>
-<figure class="code"><figcaption><span>InvalidCardInput.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InvalidCardInput {
+<figure class="code code--runnable"><figcaption><span>InvalidCardInput.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InvalidCardInput {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// null or blank name, id, and book title are rejected immediately</span>
         <span class="tok-k">try</span> {
@@ -416,7 +416,7 @@ true</code></pre></figure>
     <span class="tok-k">boolean</span> sameId(LibraryCard other) {
         <span class="tok-k">return</span> other != <span class="tok-l">null</span> &amp;&amp; id.equals(other.id);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Rejected: Name cannot be null or blank
 Rejected: Title cannot be null or blank</code></pre></figure>
@@ -494,7 +494,7 @@ Rejected: Title cannot be null or blank</code></pre></figure>
 <p>The four standalone programs below build on the same <code>LibraryCard</code> class—each creates its own <code>LibraryCard</code> instance(s) in <code>main</code> to demonstrate one aspect:</p>
 <ol><li><strong><code>IssueCard</code></strong> creates a valid card with constructor checks and prints its initial empty slip.</li><li><strong><code>BorrowSlip</code></strong> creates a card, calls <code>borrow(...)</code> across the 3-book cap, and builds the final receipt with <code>StringBuilder</code>.</li><li><strong><code>SameReader</code></strong> checks whether two card objects belong to the same member by comparing IDs with <code>.equals()</code> (never <code>==</code>).</li><li><strong><code>InvalidCardInput</code></strong> feeds bad inputs (<code>&quot;   &quot;</code>, <code>null</code>) into the same class to prove the guardrails reject corrupt state before it enters.</li></ol>
 <p>First, trace a freshly issued card with zero books borrowed.</p>
-<figure class="code"><figcaption><span>IssueCard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> IssueCard {
+<figure class="code code--runnable"><figcaption><span>IssueCard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> IssueCard {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// a new card has a name and an id, and no books yet</span>
         LibraryCard card = <span class="tok-k">new</span> LibraryCard(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-s">&quot;L18&quot;</span>);
@@ -546,12 +546,12 @@ Rejected: Title cannot be null or blank</code></pre></figure>
     <span class="tok-k">boolean</span> sameId(LibraryCard other) {
         <span class="tok-k">return</span> other != <span class="tok-l">null</span> &amp;&amp; id.equals(other.id);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera L18</code></pre></figure>
 <ul><li>Because <code>count</code> starts at <code>0</code>, the <code>for</code> loop (<code>i &lt; count</code>) runs zero times. All three slots in <code>titles</code> hold <code>null</code>, and <code>slip()</code> neatly skips them.</li></ul>
 <p>Next, borrow four titles on a three-slot shelf and watch how the fourth request behaves.</p>
-<figure class="code"><figcaption><span>BorrowSlip.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BorrowSlip {
+<figure class="code code--runnable"><figcaption><span>BorrowSlip.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BorrowSlip {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the fourth borrow is refused; the array does not grow</span>
         LibraryCard card = <span class="tok-k">new</span> LibraryCard(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-s">&quot;L18&quot;</span>);
@@ -608,7 +608,7 @@ Rejected: Title cannot be null or blank</code></pre></figure>
     <span class="tok-k">boolean</span> sameId(LibraryCard other) {
         <span class="tok-k">return</span> other != <span class="tok-l">null</span> &amp;&amp; id.equals(other.id);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 true
@@ -618,7 +618,7 @@ false
 Meera L18 | Java | SQL | DSA</code></pre></figure>
 <ul><li>Java, SQL, and DSA fill slots <code>0</code>, <code>1</code>, and <code>2</code>, bumping <code>count</code> to <code>3</code>. When <code>&quot;OS&quot;</code> arrives, <code>count == titles.length</code> is true, so <code>borrow</code> returns <code>false</code> before touching the array.</li></ul>
 <p>Finally, test identity (<code>==</code>) versus id matching (<code>sameId</code>) when an id is built with <code>new String</code>.</p>
-<figure class="code"><figcaption><span>SameReader.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameReader {
+<figure class="code code--runnable"><figcaption><span>SameReader.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameReader {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// == is the object; sameId uses equals on the letters</span>
         LibraryCard a = <span class="tok-k">new</span> LibraryCard(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-s">&quot;L18&quot;</span>);
@@ -674,14 +674,14 @@ Meera L18 | Java | SQL | DSA</code></pre></figure>
     <span class="tok-k">boolean</span> sameId(LibraryCard other) {
         <span class="tok-k">return</span> other != <span class="tok-l">null</span> &amp;&amp; id.equals(other.id);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 true
 true</code></pre></figure>
 <ul><li><code>a == b</code> is <code>false</code> because they are two separate <code>LibraryCard</code> instances on the heap. <code>a.sameId(b)</code> and <code>a.sameId(c)</code> both return <code>true</code> because <code>equals</code> compares the characters <code>&quot;L18&quot;</code>, even though <code>c</code>'s id is a non-pooled <code>new String(&quot;L18&quot;)</code>.</li></ul>
 <p>Also check what happens when someone passes a blank <code>name</code> or a <code>null</code> book <code>title</code>: <code>LibraryCard</code> fails fast with <code>IllegalArgumentException</code>.</p>
-<figure class="code"><figcaption><span>InvalidCardInput.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InvalidCardInput {
+<figure class="code code--runnable"><figcaption><span>InvalidCardInput.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InvalidCardInput {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// null or blank name, id, and book title are rejected immediately</span>
         <span class="tok-k">try</span> {
@@ -742,7 +742,7 @@ true</code></pre></figure>
     <span class="tok-k">boolean</span> sameId(LibraryCard other) {
         <span class="tok-k">return</span> other != <span class="tok-l">null</span> &amp;&amp; id.equals(other.id);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Rejected: Name cannot be null or blank
 Rejected: Title cannot be null or blank</code></pre></figure>
@@ -793,6 +793,6 @@ Rejected: Title cannot be null or blank</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

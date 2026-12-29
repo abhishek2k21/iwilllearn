@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -164,7 +164,7 @@
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">File</th><th scope="col">List</th><th scope="col">Search</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Disk par ek line mein ek title</td><td>Memory mein working copy</td><td>Scan jo <code>yes</code> ya <code>no</code> de</td></tr><tr><th scope="row">Key call</th><td><code>Files.writeString(note, body)</code></td><td><code>back.add(line)</code></td><td><code>line.equals(want)</code></td></tr><tr><th scope="row">Lifecycle</th><td>Program band hone ke baad bhi rahe</td><td>Sirf RAM mein rehti hai</td><td>Pehli match ya EOF par ruke</td></tr><tr><th scope="row">Common pitfall</th><td>Machine-specific path hardcode karna</td><td>Titles ke beech <code>'\n'</code> bhoolna</td><td><code>.equals()</code> ki jagah <code>==</code> lagana</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Do titles save karke pehla title aur count print karo, phir ek hit (<code>&quot;Mess&quot;</code>) aur ek miss (<code>&quot;Lab&quot;</code>) chalao.</p>
-<figure class="code"><figcaption><span>ReadingLog.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.io.BufferedReader;
+<figure class="code code--runnable"><figcaption><span>ReadingLog.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.io.BufferedReader;
 <span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 <span class="tok-k">import</span> java.util.ArrayList;
@@ -198,11 +198,11 @@
         System.out.println(back.get(<span class="tok-n">0</span>));
         System.out.println(back.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Java
 2</code></pre></figure>
-<figure class="code"><figcaption><span>FindTitle.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.io.BufferedReader;
+<figure class="code code--runnable"><figcaption><span>FindTitle.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.io.BufferedReader;
 <span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 <span class="tok-k">import</span> java.util.ArrayList;
@@ -240,7 +240,7 @@
         }
         <span class="tok-k">return</span> <span class="tok-s">&quot;no&quot;</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>yes
 no</code></pre></figure>
@@ -316,7 +316,7 @@ no</code></pre></figure>
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">The file</th><th scope="col">The list</th><th scope="col">The search</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>One title per line on disk</td><td>Working copy in memory</td><td>Line scan returning <code>yes</code> or <code>no</code></td></tr><tr><th scope="row">Key call</th><td><code>Files.writeString(note, body)</code></td><td><code>back.add(line)</code></td><td><code>line.equals(want)</code></td></tr><tr><th scope="row">Lifecycle</th><td>Outlives the program run</td><td>Lives only in RAM</td><td>Stops at first match or EOF</td></tr><tr><th scope="row">Common pitfall</th><td>Hardcoding a machine-specific path</td><td>Forgetting <code>'\n'</code> between titles</td><td>Using <code>==</code> instead of <code>.equals()</code></td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Save two titles and print the recovered first title and count, then run one hit (<code>&quot;Mess&quot;</code>) and one miss (<code>&quot;Lab&quot;</code>).</p>
-<figure class="code"><figcaption><span>ReadingLog.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.io.BufferedReader;
+<figure class="code code--runnable"><figcaption><span>ReadingLog.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.io.BufferedReader;
 <span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 <span class="tok-k">import</span> java.util.ArrayList;
@@ -350,11 +350,11 @@ no</code></pre></figure>
         System.out.println(back.get(<span class="tok-n">0</span>));
         System.out.println(back.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Java
 2</code></pre></figure>
-<figure class="code"><figcaption><span>FindTitle.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.io.BufferedReader;
+<figure class="code code--runnable"><figcaption><span>FindTitle.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.io.BufferedReader;
 <span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 <span class="tok-k">import</span> java.util.ArrayList;
@@ -392,7 +392,7 @@ no</code></pre></figure>
         }
         <span class="tok-k">return</span> <span class="tok-s">&quot;no&quot;</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>yes
 no</code></pre></figure>
@@ -445,6 +445,6 @@ no</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

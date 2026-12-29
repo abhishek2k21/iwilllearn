@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -187,7 +187,7 @@ VALUES ('evt_901', 'ord_501', 'OrderPlaced', 2,
 COMMIT;</code></pre></figure>
 <h3 id="hi-code-mein-dual-write-banaam-outbox"><a href="#hi-code-mein-dual-write-banaam-outbox" tabindex="-1">Code mein dual write banaam outbox</a></h3>
 <p>Yeh program chaar orders naive dual write se chalata hai, jahan ek publish kho jaata hai, phir outbox se jiska relay ek event duplicate karta hai. Output se pehle dono gap counts guess karo.</p>
-<figure class="code"><figcaption><span>OutboxDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Dual write can lose an event; an outbox can only duplicate it.</span>
+<figure class="code code--runnable"><figcaption><span>OutboxDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Dual write can lose an event; an outbox can only duplicate it.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> OutboxDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] dualWritePublished = {<span class="tok-n">1</span>, <span class="tok-n">1</span>, <span class="tok-n">0</span>, <span class="tok-n">1</span>}; <span class="tok-c">// order 3 crashed</span>
@@ -205,13 +205,13 @@ COMMIT;</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;outbox relay deliveries=&quot;</span> + relayDeliveries
             + <span class="tok-s">&quot;, effects after dedup=&quot;</span> + effectsAfterDedup);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>dual write: orders=4, missing events=1
 outbox: orders=4, missing events=0
 outbox relay deliveries=5, effects after dedup=4</code></pre></figure>
 <p>Doosra program schema versions 1 aur 2 jaanne wale consumer ko teen events se milata hai: jaana hua version, additive naya version, aur breaking naya version.</p>
-<figure class="code"><figcaption><span>SchemaCheckDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Ignore additive fields; park breaking versions, never guess.</span>
+<figure class="code code--runnable"><figcaption><span>SchemaCheckDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Ignore additive fields; park breaking versions, never guess.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> SchemaCheckDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> knownVersion = <span class="tok-n">2</span>;
@@ -229,7 +229,7 @@ outbox relay deliveries=5, effects after dedup=4</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;accepted=&quot;</span> + accepted);
         System.out.println(<span class="tok-s">&quot;parked in DLQ=&quot;</span> + parked);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>accepted=2
 parked in DLQ=1</code></pre></figure>
@@ -332,7 +332,7 @@ VALUES ('evt_901', 'ord_501', 'OrderPlaced', 2,
 COMMIT;</code></pre></figure>
 <h3 id="en-dual-write-versus-outbox-in-code"><a href="#en-dual-write-versus-outbox-in-code" tabindex="-1">Dual write versus outbox in code</a></h3>
 <p>This program runs four orders through a naive dual write, where one publish is lost, then through an outbox whose relay duplicates one event. Guess both gap counts before reading the output.</p>
-<figure class="code"><figcaption><span>OutboxDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Dual write can lose an event; an outbox can only duplicate it.</span>
+<figure class="code code--runnable"><figcaption><span>OutboxDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Dual write can lose an event; an outbox can only duplicate it.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> OutboxDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] dualWritePublished = {<span class="tok-n">1</span>, <span class="tok-n">1</span>, <span class="tok-n">0</span>, <span class="tok-n">1</span>}; <span class="tok-c">// order 3 crashed</span>
@@ -350,13 +350,13 @@ COMMIT;</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;outbox relay deliveries=&quot;</span> + relayDeliveries
             + <span class="tok-s">&quot;, effects after dedup=&quot;</span> + effectsAfterDedup);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>dual write: orders=4, missing events=1
 outbox: orders=4, missing events=0
 outbox relay deliveries=5, effects after dedup=4</code></pre></figure>
 <p>The second program shows a consumer that knows schema versions 1 and 2 meeting three events: a known version, an additive newer version, and a breaking newer version.</p>
-<figure class="code"><figcaption><span>SchemaCheckDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Ignore additive fields; park breaking versions, never guess.</span>
+<figure class="code code--runnable"><figcaption><span>SchemaCheckDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Ignore additive fields; park breaking versions, never guess.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> SchemaCheckDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> knownVersion = <span class="tok-n">2</span>;
@@ -374,7 +374,7 @@ outbox relay deliveries=5, effects after dedup=4</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;accepted=&quot;</span> + accepted);
         System.out.println(<span class="tok-s">&quot;parked in DLQ=&quot;</span> + parked);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>accepted=2
 parked in DLQ=1</code></pre></figure>
@@ -431,6 +431,6 @@ parked in DLQ=1</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

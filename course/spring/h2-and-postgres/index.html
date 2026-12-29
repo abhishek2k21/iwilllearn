@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -334,7 +334,7 @@ docker compose up -d --wait
 # 3) App with profile; profile file supplies URL/user/Flyway/validate.
 SPRING_PROFILES_ACTIVE=postgres ./mvnw spring-boot:run</code></pre></figure>
 <p>Do chhote plain-Java program wahi do rules gin kar dikhate hain, bina kisi database se connect kiye: placeholder ka default aur bina-default wala password, aur pool size ka hisaab.</p>
-<figure class="code"><figcaption><span>EnvPlaceholder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Map;
+<figure class="code code--runnable"><figcaption><span>EnvPlaceholder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> EnvPlaceholder {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -349,12 +349,12 @@ SPRING_PROFILES_ACTIVE=postgres ./mvnw spring-boot:run</code></pre></figure>
                 ? <span class="tok-s">&quot;password=MISSING - app refuses to start&quot;</span>
                 : <span class="tok-s">&quot;password=set&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>url=jdbc:postgresql://localhost:5432/library
 user=library
 password=MISSING - app refuses to start</code></pre></figure>
-<figure class="code"><figcaption><span>PoolSizeMath.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PoolSizeMath {
+<figure class="code code--runnable"><figcaption><span>PoolSizeMath.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PoolSizeMath {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// Starting rule: pool near CPU cores x 2; Hikari default cap is 10, wait is 30 seconds</span>
         <span class="tok-k">int</span> cores = <span class="tok-n">4</span>;
@@ -366,7 +366,7 @@ password=MISSING - app refuses to start</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;default cap=&quot;</span> + defaultCap);
         System.out.println(<span class="tok-s">&quot;thread &quot;</span> + threads + <span class="tok-s">&quot; waits up to 30 seconds&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>cores=4
 suggested pool=8
@@ -612,7 +612,7 @@ docker compose up -d --wait
 # 3) App with profile; profile file supplies URL/user/Flyway/validate.
 SPRING_PROFILES_ACTIVE=postgres ./mvnw spring-boot:run</code></pre></figure>
 <p>Two small plain-Java programs work through those two rules without connecting to any database: the placeholder default and the password with no default, and the pool-size math.</p>
-<figure class="code"><figcaption><span>EnvPlaceholder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Map;
+<figure class="code code--runnable"><figcaption><span>EnvPlaceholder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> EnvPlaceholder {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -627,12 +627,12 @@ SPRING_PROFILES_ACTIVE=postgres ./mvnw spring-boot:run</code></pre></figure>
                 ? <span class="tok-s">&quot;password=MISSING - app refuses to start&quot;</span>
                 : <span class="tok-s">&quot;password=set&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>url=jdbc:postgresql://localhost:5432/library
 user=library
 password=MISSING - app refuses to start</code></pre></figure>
-<figure class="code"><figcaption><span>PoolSizeMath.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PoolSizeMath {
+<figure class="code code--runnable"><figcaption><span>PoolSizeMath.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PoolSizeMath {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// Starting rule: pool near CPU cores x 2; Hikari default cap is 10, wait is 30 seconds</span>
         <span class="tok-k">int</span> cores = <span class="tok-n">4</span>;
@@ -644,7 +644,7 @@ password=MISSING - app refuses to start</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;default cap=&quot;</span> + defaultCap);
         System.out.println(<span class="tok-s">&quot;thread &quot;</span> + threads + <span class="tok-s">&quot; waits up to 30 seconds&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>cores=4
 suggested pool=8
@@ -697,6 +697,6 @@ thread 11 waits up to 30 seconds</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

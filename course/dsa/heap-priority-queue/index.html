@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -165,7 +165,7 @@
 <p>Shuru mein <code>5</code> root banta hai, phir <code>1</code> chhota hone se root ban jaata hai aur <code>3</code> child rehta hai. Pehla poll root <code>1</code> nikaalta hai, arrival order nahi. <code>1</code> ke baad <code>5</code> aur <code>3</code> bachte hain, aur <code>3 &lt; 5</code> hone se naya root <code>3</code> banta hai. Doosra poll <code>3</code> deta hai; <code>5</code> andar rehta hai kyunki program use nahi nikaalta.</p>
 <p>Khali heap par <code>poll</code> karne se <code>null</code> milta hai, jise <code>println</code> zero ki jagah <code>null</code> print karta hai. Is program mein teen numbers aur do poll hain, isliye <code>null</code> nahi aata.</p>
 <h4 id="hi-12-add-and-poll"><a href="#hi-12-add-and-poll" tabindex="-1">1.2 add and poll</a></h4>
-<figure class="code"><figcaption><span>MinHeapDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.PriorityQueue;
+<figure class="code code--runnable"><figcaption><span>MinHeapDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.PriorityQueue;
 <span class="tok-k">public</span> <span class="tok-k">class</span> MinHeapDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample</span>
@@ -176,7 +176,7 @@
         System.out.println(heap.poll());
         System.out.println(heap.poll());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 3</code></pre></figure>
@@ -188,7 +188,7 @@
 <p>Sabse pehle <code>4</code> aata hai aur size <code>1</code> hota hai, isliye poll nahi hota. Phir <code>1</code> aata hai aur size <code>2</code> hota hai; abhi bhi poll nahi hota kyunki size <code>2</code> se bada nahi hua hai, aur heap mein <code>1</code> aur <code>4</code> rehte hain.</p>
 <p>Jab <code>7</code> aata hai to size <code>3</code> ho jaati hai, aur poll <code>1</code> ko nikaal deta hai, jisse <code>4</code> aur <code>7</code> bachte hain. Aakhir mein <code>3</code> aata hai aur size phir <code>3</code> hoti hai, to poll usi iteration mein <code>3</code> ko nikaal deta hai aur <code>4</code> aur <code>7</code> bache rehte hain.</p>
 <p>Loop khatam hone ke baad output ke liye do poll hote hain, jismein min-heap pehle <code>4</code> aur phir <code>7</code> deta hai. Top 2 largest <code>7</code> aur <code>4</code> hain, lekin print bade se chhote ki taraf nahi balki poll order mein hota hai—chhota pehle.</p>
-<figure class="code"><figcaption><span>TopK.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.PriorityQueue;
+<figure class="code code--runnable"><figcaption><span>TopK.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.PriorityQueue;
 <span class="tok-k">public</span> <span class="tok-k">class</span> TopK {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample (guard n &lt; k if array can be shorter than k)</span>
@@ -208,7 +208,7 @@
         System.out.println(smaller);
         System.out.println(larger);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4
 7</code></pre></figure>
@@ -218,7 +218,7 @@
 <h4 id="hi-32-index-math-heapify-and-max-heap-comparator"><a href="#hi-32-index-math-heapify-and-max-heap-comparator" tabindex="-1">3.2 Index math, heapify, and max-heap comparator</a></h4>
 <p>Complete binary tree ko bina pointers ke ek <code>0</code>-indexed array mein packed samjho: index <code>i</code> ke liye <code>parent = (i - 1) / 2</code>, <code>left = 2 * i + 1</code>, aur <code>right = 2 * i + 2</code> hota hai.</p>
 <ul><li><strong>Heapify (<code>O(n)</code>):</strong> Aakhri non-leaf <code>(n / 2) - 1</code> se <code>0</code> tak sift-down karne par poora heap <code>O(n)</code> time mein ban jaata hai kyunki zyada tar nodes neeche hote hain aur mushkil se 1-2 step hilte hain.</li><li><strong>Max-heap:</strong> <code>PriorityQueue</code> ko <code>Collections.reverseOrder()</code> (ya <code>(a, b) -&gt; Integer.compare(b, a)</code>) dene par <code>poll</code> sabse bada element pehle nikaalta hai.</li></ul>
-<figure class="code"><figcaption><span>HeapArrayDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Collections;
+<figure class="code code--runnable"><figcaption><span>HeapArrayDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Collections;
 <span class="tok-k">import</span> java.util.PriorityQueue;
 <span class="tok-k">public</span> <span class="tok-k">class</span> HeapArrayDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> siftDown(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> n, <span class="tok-k">int</span> i) {
@@ -240,7 +240,7 @@
         <span class="tok-k">for</span> (<span class="tok-k">int</span> v : <span class="tok-k">new</span> <span class="tok-k">int</span>[]{<span class="tok-n">3</span>, <span class="tok-n">8</span>, <span class="tok-n">2</span>}) maxHeap.add(v);
         System.out.println(maxHeap.poll());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1 3 7
 8</code></pre></figure>
@@ -257,7 +257,7 @@
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Naye input <code>{3, 8, 2, 10}</code> par max-heap (<code>Collections.reverseOrder()</code>) se pehle do <code>poll()</code> kya return karte hain?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> yeh pehle <code>10</code> phir <code>8</code> return karta hai, kyunki comparator <code>PriorityQueue</code> ko palat kar sabse badi value root par rakhta hai.</p>
-<figure class="code"><figcaption><span>Dsa15Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Collections;
+<figure class="code code--runnable"><figcaption><span>Dsa15Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Collections;
 <span class="tok-k">import</span> java.util.PriorityQueue;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa15Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -267,13 +267,13 @@
         System.out.println(maxHeap.poll());
         System.out.println(maxHeap.poll());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 8</code></pre></figure></div></details>
 <ol start="2"><li>Naye min-heap <code>{9, 2, 6}</code> par doosra <code>poll()</code> <code>6</code> kyun hai, <code>9</code> kyun nahi?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> doosra <code>poll()</code> <code>6</code> hai, <code>9</code> nahi. <code>6 &lt; 9</code>, isliye <code>6</code> pehle nikalta hai. <code>2</code> ke baad <code>9</code> aur <code>6</code> bachte hain, naya root <code>6</code> banta hai aur <code>9</code> <code>peek()</code> par rehta hai.</p>
-<figure class="code"><figcaption><span>Dsa15Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.PriorityQueue;
+<figure class="code code--runnable"><figcaption><span>Dsa15Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.PriorityQueue;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa15Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// after 2 leaves, 6 is smaller than 9</span>
@@ -285,19 +285,19 @@
         System.out.println(heap.poll());
         System.out.println(heap.peek());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>6
 9</code></pre></figure></div></details>
 <ol start="3"><li><code>0</code>-indexed heap array <code>[1, 3, 7, 9, 4]</code> mein index <code>1</code> (<code>3</code>) ke left aur right child indexes kya hain?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Left child <code>2 * 1 + 1 = 3</code> (<code>9</code>) aur right child <code>2 * 1 + 2 = 4</code> (<code>4</code>) hai.</p>
-<figure class="code"><figcaption><span>Dsa15Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa15Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa15Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa15Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// left and right children of index 1</span>
         <span class="tok-k">int</span>[] h = {<span class="tok-n">1</span>, <span class="tok-n">3</span>, <span class="tok-n">7</span>, <span class="tok-n">9</span>, <span class="tok-n">4</span>};
         System.out.println(h[<span class="tok-n">2</span> * <span class="tok-n">1</span> + <span class="tok-n">1</span>] + <span class="tok-s">&quot; &quot;</span> + h[<span class="tok-n">2</span> * <span class="tok-n">1</span> + <span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>9 4</code></pre></figure></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -360,7 +360,7 @@
 <p><code>5</code> starts as the only root, then <code>1</code> arrives and replaces it as the root because <code>1</code> is smaller, while <code>3</code> stays as a child. The first poll removes the root <code>1</code> rather than following arrival order. After <code>1</code> leaves, <code>5</code> and <code>3</code> remain, and <code>3</code> becomes the new root because <code>3 &lt; 5</code>. The second poll returns <code>3</code>, leaving <code>5</code> inside since the program stops after two polls.</p>
 <p>Calling <code>poll</code> on an empty heap returns <code>null</code>, and <code>println</code> prints <code>null</code> rather than zero. This program adds three numbers and polls twice, so <code>null</code> never appears.</p>
 <h4 id="en-12-add-and-poll"><a href="#en-12-add-and-poll" tabindex="-1">1.2 add and poll</a></h4>
-<figure class="code"><figcaption><span>MinHeapDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.PriorityQueue;
+<figure class="code code--runnable"><figcaption><span>MinHeapDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.PriorityQueue;
 <span class="tok-k">public</span> <span class="tok-k">class</span> MinHeapDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample</span>
@@ -371,7 +371,7 @@
         System.out.println(heap.poll());
         System.out.println(heap.poll());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 3</code></pre></figure>
@@ -383,7 +383,7 @@
 <p>First, <code>4</code> arrives (size <code>1</code>, no poll), then <code>1</code> arrives (size <code>2</code>, still no poll since the size has not exceeded <code>2</code>), leaving <code>1</code> and <code>4</code> in the heap.</p>
 <p>When <code>7</code> arrives, size becomes <code>3</code>, so <code>poll</code> removes <code>1</code> and leaves <code>4</code> and <code>7</code>. Finally, <code>3</code> arrives (size <code>3</code> again), and <code>poll</code> removes <code>3</code> in the same iteration, leaving <code>4</code> and <code>7</code>.</p>
 <p>After the loop, two polls print <code>4</code> then <code>7</code>—in poll order (smallest first) rather than largest to smallest, even though the top 2 largest are <code>7</code> and <code>4</code>.</p>
-<figure class="code"><figcaption><span>TopK.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.PriorityQueue;
+<figure class="code code--runnable"><figcaption><span>TopK.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.PriorityQueue;
 <span class="tok-k">public</span> <span class="tok-k">class</span> TopK {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample (guard n &lt; k if array can be shorter than k)</span>
@@ -403,7 +403,7 @@
         System.out.println(smaller);
         System.out.println(larger);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4
 7</code></pre></figure>
@@ -413,7 +413,7 @@
 <h4 id="en-32-index-math-heapify-and-max-heap-comparator"><a href="#en-32-index-math-heapify-and-max-heap-comparator" tabindex="-1">3.2 Index math, heapify, and max-heap comparator</a></h4>
 <p>Think of the complete binary tree packed into a <code>0</code>-indexed array without pointers: for any node at index <code>i</code>, its <code>parent</code> is <code>(i - 1) / 2</code>, its <code>left</code> child is <code>2 * i + 1</code>, and its <code>right</code> child is <code>2 * i + 2</code>.</p>
 <ul><li><strong>Heapify (<code>O(n)</code>):</strong> Sifting down from the last non-leaf <code>(n / 2) - 1</code> back to <code>0</code> builds a heap in <code>O(n)</code> time because most nodes sit near the bottom and move at most a step or two.</li><li><strong>Max-heap:</strong> Pass <code>Collections.reverseOrder()</code> (or <code>(a, b) -&gt; Integer.compare(b, a)</code>) to <code>PriorityQueue</code> so <code>poll</code> removes the largest element first.</li></ul>
-<figure class="code"><figcaption><span>HeapArrayDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Collections;
+<figure class="code code--runnable"><figcaption><span>HeapArrayDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Collections;
 <span class="tok-k">import</span> java.util.PriorityQueue;
 <span class="tok-k">public</span> <span class="tok-k">class</span> HeapArrayDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> siftDown(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> n, <span class="tok-k">int</span> i) {
@@ -435,7 +435,7 @@
         <span class="tok-k">for</span> (<span class="tok-k">int</span> v : <span class="tok-k">new</span> <span class="tok-k">int</span>[]{<span class="tok-n">3</span>, <span class="tok-n">8</span>, <span class="tok-n">2</span>}) maxHeap.add(v);
         System.out.println(maxHeap.poll());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1 3 7
 8</code></pre></figure>
@@ -452,7 +452,7 @@
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>On a new input <code>{3, 8, 2, 10}</code>, what do the first two <code>poll()</code> calls return from a max-heap (<code>Collections.reverseOrder()</code>)?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> They return <code>10</code> then <code>8</code>, because the comparator flips <code>PriorityQueue</code> to keep the largest value at the root.</p>
-<figure class="code"><figcaption><span>Dsa15Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Collections;
+<figure class="code code--runnable"><figcaption><span>Dsa15Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Collections;
 <span class="tok-k">import</span> java.util.PriorityQueue;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa15Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -462,13 +462,13 @@
         System.out.println(maxHeap.poll());
         System.out.println(maxHeap.poll());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 8</code></pre></figure></div></details>
 <ol start="2"><li>On a new min-heap <code>{9, 2, 6}</code>, why is the second <code>poll()</code> <code>6</code> and not <code>9</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The second <code>poll()</code> is <code>6</code>, not <code>9</code>. <code>6 &lt; 9</code>, so <code>6</code> leaves before <code>9</code>. After <code>2</code> leaves, <code>9</code> and <code>6</code> remain, making <code>6</code> the new root while <code>9</code> stays at <code>peek()</code>.</p>
-<figure class="code"><figcaption><span>Dsa15Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.PriorityQueue;
+<figure class="code code--runnable"><figcaption><span>Dsa15Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.PriorityQueue;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa15Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// after 2 leaves, 6 is smaller than 9</span>
@@ -480,19 +480,19 @@
         System.out.println(heap.poll());
         System.out.println(heap.peek());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>6
 9</code></pre></figure></div></details>
 <ol start="3"><li>In a <code>0</code>-indexed heap array <code>[1, 3, 7, 9, 4]</code>, what are the left and right child indexes of index <code>1</code> (<code>3</code>)?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> Left child is <code>2 * 1 + 1 = 3</code> (<code>9</code>) and right child is <code>2 * 1 + 2 = 4</code> (<code>4</code>).</p>
-<figure class="code"><figcaption><span>Dsa15Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa15Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa15Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa15Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// left and right children of index 1</span>
         <span class="tok-k">int</span>[] h = {<span class="tok-n">1</span>, <span class="tok-n">3</span>, <span class="tok-n">7</span>, <span class="tok-n">9</span>, <span class="tok-n">4</span>};
         System.out.println(h[<span class="tok-n">2</span> * <span class="tok-n">1</span> + <span class="tok-n">1</span>] + <span class="tok-s">&quot; &quot;</span> + h[<span class="tok-n">2</span> * <span class="tok-n">1</span> + <span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>9 4</code></pre></figure></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -531,6 +531,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

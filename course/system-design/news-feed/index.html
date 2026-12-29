@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -187,7 +187,7 @@
   &quot;nextCursor&quot;: &quot;p899&quot;
 }</code></pre></figure>
 <p>Yeh program hybrid rule lagata hai: cutoff par ya usse chhote authors fan out on write karte hain, usse bade ek baar store hote hain, aur merge post id se deduplicate karta hai.</p>
-<figure class="code"><figcaption><span>HybridFanout.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>HybridFanout.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.HashSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> HybridFanout {
@@ -222,14 +222,14 @@
         }
         System.out.println(<span class="tok-s">&quot;merged feed: &quot;</span> + feed);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>friend4: push, 200 timeline writes
 celeb1: pull, 1 write, merged at read time
 total writes: 201
 merged feed: [p902, p899, p870]</code></pre></figure>
 <p>Dusra program teen candidate posts ko score karta hai aur ranked order ko chronological order se compare karta hai. Score affinity aur likes ko inaam deta hai, aur likes ko age se divide karta hai taaki purani posts pheeki padein.</p>
-<figure class="code"><figcaption><span>FeedRanker.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>FeedRanker.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-c">// Rank score: affinity dominates, likes decay with age.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> FeedRanker {
@@ -254,7 +254,7 @@ merged feed: [p902, p899, p870]</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;chronological first: p2 (age 1h)&quot;</span>);
         System.out.println(<span class="tok-s">&quot;ranked first: &quot;</span> + posts[ranked[<span class="tok-n">0</span>]]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>p3 score 106
 p1 score 90
@@ -359,7 +359,7 @@ ranked first: p3</code></pre></figure>
   &quot;nextCursor&quot;: &quot;p899&quot;
 }</code></pre></figure>
 <p>This program applies the hybrid rule: authors at or below the cutoff fan out on write, authors above it are stored once, and the merge deduplicates by post id.</p>
-<figure class="code"><figcaption><span>HybridFanout.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>HybridFanout.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.HashSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> HybridFanout {
@@ -394,14 +394,14 @@ ranked first: p3</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;merged feed: &quot;</span> + feed);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>friend4: push, 200 timeline writes
 celeb1: pull, 1 write, merged at read time
 total writes: 201
 merged feed: [p902, p899, p870]</code></pre></figure>
 <p>The second program scores three candidate posts and compares ranked order with chronological order. The score rewards affinity and likes, and divides likes by age so old posts fade.</p>
-<figure class="code"><figcaption><span>FeedRanker.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>FeedRanker.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-c">// Rank score: affinity dominates, likes decay with age.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> FeedRanker {
@@ -426,7 +426,7 @@ merged feed: [p902, p899, p870]</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;chronological first: p2 (age 1h)&quot;</span>);
         System.out.println(<span class="tok-s">&quot;ranked first: &quot;</span> + posts[ranked[<span class="tok-n">0</span>]]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>p3 score 106
 p1 score 90
@@ -485,6 +485,6 @@ ranked first: p3</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

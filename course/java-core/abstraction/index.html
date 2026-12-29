@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -165,7 +165,7 @@
 <p><code>use(Machine machine)</code> ko dekho jo <code>machine.press()</code> call karta hai. Notice karo ki <code>use</code> kahin <code>Atm</code> ya <code>Counter</code> ka naam bhi nahi leta. Runtime par sahi subclass chalana <strong>polymorphism</strong> hai, jabki <code>use</code> ko sirf general <code>Machine</code> contract par depend rakhna <strong>abstraction</strong> hai. Aage Java isi idea ko <code>abstract</code> classes aur <code>interface</code>s se aur pakka banata hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle dekho ki <code>Atm</code> note-counting ka math <code>withdraw(int rupees)</code> ke andar kaise chhupata hai.</p>
-<figure class="code"><figcaption><span>CashOut.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CashOut {
+<figure class="code code--runnable"><figcaption><span>CashOut.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CashOut {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the caller asks for cash; it never counts notes</span>
         Atm atm = <span class="tok-k">new</span> Atm(<span class="tok-n">5</span>);
@@ -195,13 +195,13 @@
         notes = notes - needed;
         <span class="tok-k">return</span> <span class="tok-s">&quot;cash &quot;</span> + rupees;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>cash 200
 no</code></pre></figure>
 <ul><li><code>withdraw(200)</code> andar se <code>needed = 2</code> nikalta hai, <code>2 &lt;= 5</code> check karta hai, aur <code>notes</code> mein <code>3</code> chhodta hai. Jab <code>withdraw(900)</code> <code>9</code> notes maangta hai, to <code>9 &gt; 3</code> dekh kar <code>&quot;no&quot;</code> return hota hai—bina <code>main</code> ko <code>notes</code> dikhaye.</li></ul>
 <p>Ab check karo ki <code>withdraw(-100)</code>, <code>withdraw(50)</code>, aur <code>withdraw(150)</code> teeno turant <code>IllegalArgumentException</code> ke saath reject hote hain—na notes badhte hain aur na hi bacha hua 50 rupaye bina deduct hue milta hai.</p>
-<figure class="code"><figcaption><span>InvalidWithdraw.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InvalidWithdraw {
+<figure class="code code--runnable"><figcaption><span>InvalidWithdraw.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InvalidWithdraw {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// reject negative amounts and non-multiples of 100</span>
         Atm atm = <span class="tok-k">new</span> Atm(<span class="tok-n">5</span>);
@@ -237,7 +237,7 @@ no</code></pre></figure>
         notes = notes - needed;
         <span class="tok-k">return</span> <span class="tok-s">&quot;cash &quot;</span> + rupees;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Rejected: Amount must be a positive multiple of 100
 Rejected: Amount must be a positive multiple of 100
@@ -245,7 +245,7 @@ Rejected: Amount must be a positive multiple of 100
 no</code></pre></figure>
 <ul><li><code>rupees &lt;= 0 || rupees % 100 != 0</code> guard <code>withdraw(-100)</code>, <code>withdraw(50)</code>, aur <code>withdraw(150)</code> ko turant rok deta hai, aur <code>withdraw(900)</code> ab bhi <code>&quot;no&quot;</code> deta hai kyunki machine mein sirf <code>5</code> notes hain.</li></ul>
 <p>Ab dekho <code>use(Machine)</code> sirf <code>Machine.press()</code> par depend karta hai, isliye koi bhi subtype bina dikkat fit ho jaata hai.</p>
-<figure class="code"><figcaption><span>PressButton.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PressButton {
+<figure class="code code--runnable"><figcaption><span>PressButton.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PressButton {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// use knows only Machine</span>
         use(<span class="tok-k">new</span> Atm());
@@ -273,13 +273,13 @@ no</code></pre></figure>
     String press() {
         <span class="tok-k">return</span> <span class="tok-s">&quot;receipt&quot;</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>cash
 receipt</code></pre></figure>
 <ul><li>Kal ko agar aap ek <code>Kiosk</code> subclass jodte ho, to <code>use(Machine)</code> bina ek bhi badlav ke uske saath chalega.</li></ul>
 <p>Aakhiri example mein <code>Car</code> steering-rack ya wheel linkage ke bajay seedha <code>turn(String side)</code> action deti hai. Achha action apna input bhi check karta hai: sirf <code>&quot;left&quot;</code> aur <code>&quot;right&quot;</code> allowed hain, isliye <code>turn(&quot;banana&quot;)</code> aur <code>turn(null)</code> dono <code>IllegalArgumentException</code> ke saath reject hote hain.</p>
-<figure class="code"><figcaption><span>SteerOnly.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SteerOnly {
+<figure class="code code--runnable"><figcaption><span>SteerOnly.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SteerOnly {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// turn hides the wheels and rejects unknown or null directions</span>
         Car car = <span class="tok-k">new</span> Car();
@@ -302,7 +302,7 @@ receipt</code></pre></figure>
         }
         <span class="tok-k">return</span> <span class="tok-s">&quot;turned &quot;</span> + side;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>turned left
 turned right
@@ -380,7 +380,7 @@ Rejected: Unknown direction: null</code></pre></figure>
 <p>Look at <code>use(Machine machine)</code> calling <code>machine.press()</code>. Notice that <code>use</code> never mentions <code>Atm</code> or <code>Counter</code> by name. Polymorphism is the runtime mechanism that dispatches <code>press()</code> to the right subclass, while <strong>abstraction</strong> is the design decision to make <code>use</code> depend only on the general <code>Machine</code> contract. Java later formalizes this exact idea with <code>abstract</code> classes and <code>interface</code>s.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, see how <code>Atm</code> hides the note-counting math inside <code>withdraw(int rupees)</code>.</p>
-<figure class="code"><figcaption><span>CashOut.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CashOut {
+<figure class="code code--runnable"><figcaption><span>CashOut.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CashOut {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the caller asks for cash; it never counts notes</span>
         Atm atm = <span class="tok-k">new</span> Atm(<span class="tok-n">5</span>);
@@ -410,13 +410,13 @@ Rejected: Unknown direction: null</code></pre></figure>
         notes = notes - needed;
         <span class="tok-k">return</span> <span class="tok-s">&quot;cash &quot;</span> + rupees;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>cash 200
 no</code></pre></figure>
 <ul><li><code>withdraw(200)</code> calculates <code>needed = 2</code>, checks <code>2 &lt;= 5</code>, and leaves <code>3</code> notes in <code>notes</code>. When <code>withdraw(900)</code> asks for <code>9</code> notes, <code>9 &gt; 3</code> triggers <code>&quot;no&quot;</code>—all without <code>main</code> ever touching <code>notes</code>.</li></ul>
 <p>Next, verify that <code>withdraw(-100)</code>, <code>withdraw(50)</code>, and <code>withdraw(150)</code> are rejected immediately with <code>IllegalArgumentException</code> instead of adding notes or dispensing cash without deducting the remainder.</p>
-<figure class="code"><figcaption><span>InvalidWithdraw.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InvalidWithdraw {
+<figure class="code code--runnable"><figcaption><span>InvalidWithdraw.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InvalidWithdraw {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// reject negative amounts and non-multiples of 100</span>
         Atm atm = <span class="tok-k">new</span> Atm(<span class="tok-n">5</span>);
@@ -452,7 +452,7 @@ no</code></pre></figure>
         notes = notes - needed;
         <span class="tok-k">return</span> <span class="tok-s">&quot;cash &quot;</span> + rupees;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Rejected: Amount must be a positive multiple of 100
 Rejected: Amount must be a positive multiple of 100
@@ -460,7 +460,7 @@ Rejected: Amount must be a positive multiple of 100
 no</code></pre></figure>
 <ul><li>Guarding <code>rupees &lt;= 0 || rupees % 100 != 0</code> stops <code>withdraw(-100)</code>, <code>withdraw(50)</code>, and <code>withdraw(150)</code> at the door, and <code>withdraw(900)</code> still returns <code>&quot;no&quot;</code> because only <code>5</code> notes exist.</li></ul>
 <p>Next, <code>use(Machine)</code> depends only on <code>Machine.press()</code>, so any subtype plugs right in.</p>
-<figure class="code"><figcaption><span>PressButton.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PressButton {
+<figure class="code code--runnable"><figcaption><span>PressButton.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PressButton {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// use knows only Machine</span>
         use(<span class="tok-k">new</span> Atm());
@@ -488,13 +488,13 @@ no</code></pre></figure>
     String press() {
         <span class="tok-k">return</span> <span class="tok-s">&quot;receipt&quot;</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>cash
 receipt</code></pre></figure>
 <ul><li>If you add a <code>Kiosk</code> subclass tomorrow, <code>use(Machine)</code> works on it immediately with zero edits.</li></ul>
 <p>Finally, <code>Car</code> exposes a simple <code>turn(String side)</code> action instead of steering-rack angles or wheel linkages. A good action also guards its input: only <code>&quot;left&quot;</code> and <code>&quot;right&quot;</code> are allowed, so <code>turn(&quot;banana&quot;)</code> and <code>turn(null)</code> are both rejected with <code>IllegalArgumentException</code>.</p>
-<figure class="code"><figcaption><span>SteerOnly.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SteerOnly {
+<figure class="code code--runnable"><figcaption><span>SteerOnly.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SteerOnly {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// turn hides the wheels and rejects unknown or null directions</span>
         Car car = <span class="tok-k">new</span> Car();
@@ -517,7 +517,7 @@ receipt</code></pre></figure>
         }
         <span class="tok-k">return</span> <span class="tok-s">&quot;turned &quot;</span> + side;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>turned left
 turned right
@@ -571,6 +571,6 @@ Rejected: Unknown direction: null</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

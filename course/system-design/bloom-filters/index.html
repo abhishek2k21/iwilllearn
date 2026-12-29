@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -175,7 +175,7 @@
 <p>Maan lo har second 10,000 requests aisi keys maangti hain jo exist nahi karti — cache-patterns chapter wala cache-penetration pattern. Bina filter ke saari 10,000 database tak jaati hain. <code>p = 1%</code> wale filter ke saath lagbhag 9,900 memory mein 0 bit par reject ho jaati hain, aur lagbhag 100 false positives per second database tak jaakar kuch nahi paate. Filter present keys ke database checks nahi hatata; absent keys ke zyadaatar checks hatata hai. 10 million valid keys ke liye uski memory upar hisaab ki hui 12 MB hai.</p>
 <h3 id="hi-code-mein-bloom-filter"><a href="#hi-code-mein-bloom-filter" tabindex="-1">Code mein bloom filter</a></h3>
 <p>Yeh program definition wala 32-bit, <code>k = 3</code> filter banata hai. Do base hash functions <code>h1 + i × h2</code> ke roop mein judte hain (double hashing), aur positions print hote hain taaki trace haath se check ho sake. Pehle guess karo: chaar queries mein false positive kaun si hai?</p>
-<figure class="code"><figcaption><span>BloomDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.BitSet;
+<figure class="code code--runnable"><figcaption><span>BloomDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.BitSet;
 
 <span class="tok-c">// Standard bloom filter: definitely absent, or probably present.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> BloomDemo {
@@ -227,7 +227,7 @@
         query(<span class="tok-s">&quot;potato&quot;</span>); <span class="tok-c">// never inserted: watch this one</span>
         System.out.println(<span class="tok-s">&quot;bits set: &quot;</span> + bits.cardinality() + <span class="tok-s">&quot; of &quot;</span> + M);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>add apple -&gt; bits [26, 31, 4]
 add banana -&gt; bits [5, 22, 7]
@@ -237,7 +237,7 @@ query mango -&gt; bits [2, 31, 28] : definitely absent
 query potato -&gt; bits [7, 6, 5] : probably present
 bits set: 9 of 32</code></pre></figure>
 <p>Doosra program dikhata hai standard deletion guarantee kyun todti hai, aur counters use kaise theek karte hain. <code>guava</code> aur <code>peach</code> bit 17 share karte hain. Guess karo <code>guava</code> ko dono tarah delete karne par <code>peach</code> ka kya hota hai.</p>
-<figure class="code"><figcaption><span>CountingBloomDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.BitSet;
+<figure class="code code--runnable"><figcaption><span>CountingBloomDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.BitSet;
 
 <span class="tok-c">// Why clearing bits breaks other keys, and counters fix it.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> CountingBloomDemo {
@@ -290,7 +290,7 @@ bits set: 9 of 32</code></pre></figure>
                 + <span class="tok-s">&quot;, guava present? &quot;</span> + guavaCounted);
         System.out.println(<span class="tok-s">&quot;shared counter at bit 17: &quot;</span> + counters[<span class="tok-n">17</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>guava bits [30, 17, 4]
 peach bits [17, 22, 27]
@@ -384,7 +384,7 @@ shared counter at bit 17: 1</code></pre></figure>
 <p>Suppose 10,000 requests per second ask for keys that do not exist — the cache-penetration pattern from the cache-patterns chapter. Without a filter, all 10,000 reach the database. With a filter at <code>p = 1%</code>, about 9,900 are rejected in memory on a 0 bit, and about 100 false positives per second reach the database and find nothing. The filter does not remove database checks for present keys; it removes most checks for absent ones. Its memory for 10 million valid keys is the 12 MB computed above.</p>
 <h3 id="en-bloom-filter-in-code"><a href="#en-bloom-filter-in-code" tabindex="-1">Bloom filter in code</a></h3>
 <p>This program builds the 32-bit, <code>k = 3</code> filter from the definition. Two base hash functions are combined as <code>h1 + i × h2</code> (double hashing), and positions are printed so the trace can be checked by hand. Guess first: which of the four queries is the false positive?</p>
-<figure class="code"><figcaption><span>BloomDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.BitSet;
+<figure class="code code--runnable"><figcaption><span>BloomDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.BitSet;
 
 <span class="tok-c">// Standard bloom filter: definitely absent, or probably present.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> BloomDemo {
@@ -436,7 +436,7 @@ shared counter at bit 17: 1</code></pre></figure>
         query(<span class="tok-s">&quot;potato&quot;</span>); <span class="tok-c">// never inserted: watch this one</span>
         System.out.println(<span class="tok-s">&quot;bits set: &quot;</span> + bits.cardinality() + <span class="tok-s">&quot; of &quot;</span> + M);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>add apple -&gt; bits [26, 31, 4]
 add banana -&gt; bits [5, 22, 7]
@@ -446,7 +446,7 @@ query mango -&gt; bits [2, 31, 28] : definitely absent
 query potato -&gt; bits [7, 6, 5] : probably present
 bits set: 9 of 32</code></pre></figure>
 <p>The second program shows why standard deletion breaks the guarantee, and how counters fix it. <code>guava</code> and <code>peach</code> share bit 17. Guess what happens to <code>peach</code> when <code>guava</code> is deleted each way.</p>
-<figure class="code"><figcaption><span>CountingBloomDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.BitSet;
+<figure class="code code--runnable"><figcaption><span>CountingBloomDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.BitSet;
 
 <span class="tok-c">// Why clearing bits breaks other keys, and counters fix it.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> CountingBloomDemo {
@@ -499,7 +499,7 @@ bits set: 9 of 32</code></pre></figure>
                 + <span class="tok-s">&quot;, guava present? &quot;</span> + guavaCounted);
         System.out.println(<span class="tok-s">&quot;shared counter at bit 17: &quot;</span> + counters[<span class="tok-n">17</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>guava bits [30, 17, 4]
 peach bits [17, 22, 27]
@@ -559,6 +559,6 @@ shared counter at bit 17: 1</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

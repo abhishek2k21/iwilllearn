@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -166,7 +166,7 @@
 <p>Parent type par number chahiye ho to child se number lo, kyunki alag price allowed hai aur throw caller ko todta hai.</p>
 <h3 id="hi-square-aur-rectangle-mashhoor-break"><a href="#hi-square-aur-rectangle-mashhoor-break" tabindex="-1">Square aur rectangle, mashhoor break</a></h3>
 <p>Maths mein square ek rectangle hota hai, isliye <code>Square extends Rectangle</code> sahi lagta hai. Caller ko dekho. Woh width <code>5</code> rakhta hai, phir height <code>4</code>, aur area <code>20</code> expect karta hai, kyunki <code>Rectangle</code> yehi promise karta hai. <code>Square</code> dono setters ko override karke dono sides barabar rakhta hai, isliye doosri call width bhi badal deti hai, aur area <code>16</code> aata hai. Na exception, na compile error, sirf galat number. Yehi chup-chaap wala surprise LSP break hai.</p>
-<figure class="code"><figcaption><span>SquareBreak.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Rectangle {
+<figure class="code code--runnable"><figcaption><span>SquareBreak.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Rectangle {
     <span class="tok-k">int</span> width;
     <span class="tok-k">int</span> height;
 
@@ -205,13 +205,13 @@
         shape.setHeight(<span class="tok-n">4</span>);
         System.out.println(<span class="tok-s">&quot;expected 20 got &quot;</span> + shape.area());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>expected 20 got 16</code></pre></figure>
 <p>Do rules is break ko naam dete hain. Precondition woh hai jo caller ko dena padta hai: child parent se zyada nahi maang sakta, isliye agar <code>Ride.fare</code> <code>0</code> km leta hai to <code>0</code> par throw karne wala child precondition ko sakht kar raha hai. Postcondition woh hai jo method wapas promise karta hai: child kam promise nahi kar sakta, isliye agar parent ka fare kabhi negative nahi hota to <code>-10</code> dene wala child postcondition ko kamzor kar raha hai. Shapes ka fix setters ya inheritance hatana hai: dono ko <code>area()</code> wale <code>Shape</code> interface ko implement karao, ya rectangle ko immutable banao taaki width aur height constructor mein ek baar set hon. Jab child parent ke promise se ladta rahe, to composition ya shared interface aam taur par imaandaar shape hota hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Chaar kilometre par bike aur cab kya denge? Dono numbers output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>FareOk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Ride {
+<figure class="code code--runnable"><figcaption><span>FareOk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Ride {
     <span class="tok-k">int</span> fare(<span class="tok-k">int</span> km) {
         <span class="tok-k">return</span> <span class="tok-n">10</span> * km;
     }
@@ -239,13 +239,13 @@
         System.out.println(bike.fare(<span class="tok-n">4</span>));
         System.out.println(cab.fare(<span class="tok-n">4</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>20
 60</code></pre></figure>
 <p><code>bike</code> ka type <code>Ride</code> hai aur object <code>Bike</code> hai. <code>5 * 4</code> <code>20</code> hai. <code>cab</code> ka object <code>Cab</code> hai. <code>15 * 4</code> <code>60</code> hai. Parent <code>10 * 4</code> yahan nahi chala, kyunki object child hai. Dono lines numbers hain. Caller unhe jod sakta hai. Yeh alag price hai, break nahi.</p>
 <p>Ab parent number deta hai, aur child throw karti hai. Doosri line number hogi ya <code>break</code>, yeh output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>FareBreak.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Ride {
+<figure class="code code--runnable"><figcaption><span>FareBreak.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Ride {
     <span class="tok-k">int</span> fare(<span class="tok-k">int</span> km) {
         <span class="tok-k">return</span> <span class="tok-n">10</span> * km;
     }
@@ -270,7 +270,7 @@
             System.out.println(<span class="tok-s">&quot;break&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
 break</code></pre></figure>
@@ -345,7 +345,7 @@ break</code></pre></figure>
 <p>When the parent type should return a number, take a number from the child, because a different price is allowed and a throw breaks the caller.</p>
 <h3 id="en-square-and-rectangle-the-classic-break"><a href="#en-square-and-rectangle-the-classic-break" tabindex="-1">Square and rectangle, the classic break</a></h3>
 <p>A square is a rectangle in maths, so <code>Square extends Rectangle</code> looks right. Watch the caller. It sets width <code>5</code>, then height <code>4</code>, and expects area <code>20</code>, because that is what <code>Rectangle</code> promises. <code>Square</code> overrides both setters to keep both sides equal, so the second call also changes the width, and the area is <code>16</code>. No exception, no compile error, just a wrong number. That silent surprise is an LSP break.</p>
-<figure class="code"><figcaption><span>SquareBreak.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Rectangle {
+<figure class="code code--runnable"><figcaption><span>SquareBreak.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Rectangle {
     <span class="tok-k">int</span> width;
     <span class="tok-k">int</span> height;
 
@@ -384,13 +384,13 @@ break</code></pre></figure>
         shape.setHeight(<span class="tok-n">4</span>);
         System.out.println(<span class="tok-s">&quot;expected 20 got &quot;</span> + shape.area());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>expected 20 got 16</code></pre></figure>
 <p>Two rules name the break. A precondition is what the caller must give: the child must not demand more than the parent, so if <code>Ride.fare</code> accepts <code>0</code> km, a child that throws on <code>0</code> has strengthened the precondition. A postcondition is what the method promises back: the child must not promise less, so if the parent fare is never negative, a child returning <code>-10</code> has weakened the postcondition. The fix for the shapes is to drop the setters or the inheritance: make both implement a <code>Shape</code> interface with <code>area()</code>, or make the rectangle immutable so width and height are set once in the constructor. When a child keeps fighting the parent's promise, composition or a shared interface is usually the honest shape.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>What will the bike and the cab return at four kilometres? Guess both numbers before the output.</p>
-<figure class="code"><figcaption><span>FareOk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Ride {
+<figure class="code code--runnable"><figcaption><span>FareOk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Ride {
     <span class="tok-k">int</span> fare(<span class="tok-k">int</span> km) {
         <span class="tok-k">return</span> <span class="tok-n">10</span> * km;
     }
@@ -418,13 +418,13 @@ break</code></pre></figure>
         System.out.println(bike.fare(<span class="tok-n">4</span>));
         System.out.println(cab.fare(<span class="tok-n">4</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>20
 60</code></pre></figure>
 <p>The type of <code>bike</code> is <code>Ride</code> and the object is <code>Bike</code>. <code>5 * 4</code> is <code>20</code>. The object of <code>cab</code> is <code>Cab</code>. <code>15 * 4</code> is <code>60</code>. The parent's <code>10 * 4</code> did not run here, because the object is the child. Both lines are numbers. The caller can add them. This is a different price, not a break.</p>
 <p>Now the parent returns a number, and the child throws. Guess whether the second line will be a number or <code>break</code>, before the output.</p>
-<figure class="code"><figcaption><span>FareBreak.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Ride {
+<figure class="code code--runnable"><figcaption><span>FareBreak.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Ride {
     <span class="tok-k">int</span> fare(<span class="tok-k">int</span> km) {
         <span class="tok-k">return</span> <span class="tok-n">10</span> * km;
     }
@@ -449,7 +449,7 @@ break</code></pre></figure>
             System.out.println(<span class="tok-s">&quot;break&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
 break</code></pre></figure>
@@ -499,6 +499,6 @@ break</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

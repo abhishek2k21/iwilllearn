@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -189,7 +189,7 @@ rung_3000/index.m3u8
 rung_6000/index.m3u8</code></pre></figure>
 <h3 id="hi-code-mein-abr-rung-ka-chunav"><a href="#hi-code-mein-abr-rung-ka-chunav" tabindex="-1">Code mein ABR rung ka chunav</a></h3>
 <p>Yeh program upar wala ABR rule hai: naapi gayi bandwidth ka 80% bharosa karo, sabse bada fit rung chuno, aur buffer 4 second se kam ho toh ek rung neeche utar jao. Output padhne se pehle andaaza lagao ki 2,500 kbps par kaunsa rung aayega.</p>
-<figure class="code"><figcaption><span>AbrDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// ABR: pick a rung from measured bandwidth and buffer level.</span>
+<figure class="code code--runnable"><figcaption><span>AbrDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// ABR: pick a rung from measured bandwidth and buffer level.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> AbrDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> pick(<span class="tok-k">int</span> bandwidthKbps, <span class="tok-k">int</span> bufferSec) {
         <span class="tok-k">int</span>[] ladder = {<span class="tok-n">800</span>, <span class="tok-n">1500</span>, <span class="tok-n">3000</span>, <span class="tok-n">6000</span>};
@@ -209,7 +209,7 @@ rung_6000/index.m3u8</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;bw 700 buffer 12 -&gt; &quot;</span> + pick(<span class="tok-n">700</span>, <span class="tok-n">12</span>));
         System.out.println(<span class="tok-s">&quot;bw 6000 buffer 2 -&gt; &quot;</span> + pick(<span class="tok-n">6000</span>, <span class="tok-n">2</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>bw 2500 buffer 12 -&gt; 1500
 bw 4000 buffer 12 -&gt; 3000
@@ -218,7 +218,7 @@ bw 700 buffer 12 -&gt; 800
 bw 6000 buffer 2 -&gt; 1500</code></pre></figure>
 <h3 id="hi-code-mein-segment-aur-cdn-ka-hisaab"><a href="#hi-code-mein-segment-aur-cdn-ka-hisaab" tabindex="-1">Code mein segment aur CDN ka hisaab</a></h3>
 <p>Doosra program estimation ke numbers dobara nikaalta hai, taaki formulas imaandaar rahein.</p>
-<figure class="code"><figcaption><span>SegmentMathDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Segment counts, ladder storage, and CDN origin traffic.</span>
+<figure class="code code--runnable"><figcaption><span>SegmentMathDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Segment counts, ladder storage, and CDN origin traffic.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> SegmentMathDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] ladder = {<span class="tok-n">800</span>, <span class="tok-n">1500</span>, <span class="tok-n">3000</span>, <span class="tok-n">6000</span>};
@@ -239,7 +239,7 @@ bw 6000 buffer 2 -&gt; 1500</code></pre></figure>
         System.out.printf(<span class="tok-s">&quot;origin at 95%% hit: %.1f Gbps%n&quot;</span>, egressGbps * <span class="tok-n">0.05</span>);
         System.out.printf(<span class="tok-s">&quot;origin at 90%% hit: %.1f Gbps%n&quot;</span>, egressGbps * <span class="tok-n">0.10</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>segments per rung: 15
 total segment files: 60
@@ -353,7 +353,7 @@ rung_3000/index.m3u8
 rung_6000/index.m3u8</code></pre></figure>
 <h3 id="en-abr-rung-choice-in-code"><a href="#en-abr-rung-choice-in-code" tabindex="-1">ABR rung choice in code</a></h3>
 <p>This program is the ABR rule from above: trust 80% of measured bandwidth, pick the highest rung that fits, step down one rung if the buffer is under 4 seconds. Guess the rung for 2,500 kbps before reading the output.</p>
-<figure class="code"><figcaption><span>AbrDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// ABR: pick a rung from measured bandwidth and buffer level.</span>
+<figure class="code code--runnable"><figcaption><span>AbrDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// ABR: pick a rung from measured bandwidth and buffer level.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> AbrDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> pick(<span class="tok-k">int</span> bandwidthKbps, <span class="tok-k">int</span> bufferSec) {
         <span class="tok-k">int</span>[] ladder = {<span class="tok-n">800</span>, <span class="tok-n">1500</span>, <span class="tok-n">3000</span>, <span class="tok-n">6000</span>};
@@ -373,7 +373,7 @@ rung_6000/index.m3u8</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;bw 700 buffer 12 -&gt; &quot;</span> + pick(<span class="tok-n">700</span>, <span class="tok-n">12</span>));
         System.out.println(<span class="tok-s">&quot;bw 6000 buffer 2 -&gt; &quot;</span> + pick(<span class="tok-n">6000</span>, <span class="tok-n">2</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>bw 2500 buffer 12 -&gt; 1500
 bw 4000 buffer 12 -&gt; 3000
@@ -382,7 +382,7 @@ bw 700 buffer 12 -&gt; 800
 bw 6000 buffer 2 -&gt; 1500</code></pre></figure>
 <h3 id="en-segment-and-cdn-math-in-code"><a href="#en-segment-and-cdn-math-in-code" tabindex="-1">Segment and CDN math in code</a></h3>
 <p>The second program recomputes the estimation numbers, so the formulas stay honest.</p>
-<figure class="code"><figcaption><span>SegmentMathDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Segment counts, ladder storage, and CDN origin traffic.</span>
+<figure class="code code--runnable"><figcaption><span>SegmentMathDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Segment counts, ladder storage, and CDN origin traffic.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> SegmentMathDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] ladder = {<span class="tok-n">800</span>, <span class="tok-n">1500</span>, <span class="tok-n">3000</span>, <span class="tok-n">6000</span>};
@@ -403,7 +403,7 @@ bw 6000 buffer 2 -&gt; 1500</code></pre></figure>
         System.out.printf(<span class="tok-s">&quot;origin at 95%% hit: %.1f Gbps%n&quot;</span>, egressGbps * <span class="tok-n">0.05</span>);
         System.out.printf(<span class="tok-s">&quot;origin at 90%% hit: %.1f Gbps%n&quot;</span>, egressGbps * <span class="tok-n">0.10</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>segments per rung: 15
 total segment files: 60
@@ -469,6 +469,6 @@ origin at 90% hit: 15.0 Gbps</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

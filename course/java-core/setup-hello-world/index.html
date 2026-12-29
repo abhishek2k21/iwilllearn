@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -166,12 +166,12 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">Command</th><th scope="col">Kaam</th></tr></thead><tbody><tr><th scope="row"><code>javac Hello.java</code></th><td>Code check karke <code>Hello.class</code> file banata hai</td></tr><tr><th scope="row"><code>java Hello</code></th><td><code>Hello.class</code> file ko chalata hai</td></tr><tr><th scope="row"><code>java -version</code></th><td>Install hua Java version dikhata hai</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Code likhne wale app (text editor) mein ek file banao jiska naam <code>Hello.java</code> ho. Usme yeh poora code likho:</p>
-<figure class="code"><figcaption><span>Hello.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Hello {
+<figure class="code code--runnable"><figcaption><span>Hello.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Hello {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// Yeh line screen par text dikhati hai</span>
         System.out.println(<span class="tok-s">&quot;Hello&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p>Output:</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello</code></pre></figure>
 <p>Har line ka matlab:</p>
@@ -181,13 +181,13 @@
 java Hello</code></pre></figure>
 <p>Pehli command <code>Hello.class</code> file banati hai. Dusri command program chalati hai. Dhyaan do: <code>java</code> ke saath sirf <code>Hello</code> likhte hain, <code>Hello.class</code> nahi.</p>
 <p>Ab ek aur program dekho. Isme do <code>println</code> lines hain:</p>
-<figure class="code"><figcaption><span>SetupCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SetupCheck {
+<figure class="code code--runnable"><figcaption><span>SetupCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SetupCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// Dono lines print hui to setup sahi hai</span>
         System.out.println(<span class="tok-s">&quot;Java chal gaya&quot;</span>);
         System.out.println(<span class="tok-s">&quot;Setup sahi hai&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p>Output:</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Java chal gaya
 Setup sahi hai</code></pre></figure>
@@ -260,12 +260,12 @@ Setup sahi hai</code></pre></figure>
 <div class="table-wrap"><table><thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><code>javac Hello.java</code></th><td>Checks the code and makes the <code>Hello.class</code> file</td></tr><tr><th scope="row"><code>java Hello</code></th><td>Runs the <code>Hello.class</code> file</td></tr><tr><th scope="row"><code>java -version</code></th><td>Shows the installed Java version</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>In an app for writing code (a text editor), make a file named <code>Hello.java</code>. Write this full code in it:</p>
-<figure class="code"><figcaption><span>Hello.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Hello {
+<figure class="code code--runnable"><figcaption><span>Hello.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Hello {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// This line shows text on the screen</span>
         System.out.println(<span class="tok-s">&quot;Hello&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p>Output:</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello</code></pre></figure>
 <p>What each line means:</p>
@@ -275,13 +275,13 @@ Setup sahi hai</code></pre></figure>
 java Hello</code></pre></figure>
 <p>The first command makes the <code>Hello.class</code> file. The second command runs the program. Note: with <code>java</code> we write only <code>Hello</code>, not <code>Hello.class</code>.</p>
 <p>Now look at one more program. It has two <code>println</code> lines:</p>
-<figure class="code"><figcaption><span>SetupCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SetupCheck {
+<figure class="code code--runnable"><figcaption><span>SetupCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SetupCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// If both lines print, the setup is correct</span>
         System.out.println(<span class="tok-s">&quot;Java chal gaya&quot;</span>);
         System.out.println(<span class="tok-s">&quot;Setup sahi hai&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p>Output:</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Java chal gaya
 Setup sahi hai</code></pre></figure>
@@ -329,6 +329,6 @@ Setup sahi hai</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

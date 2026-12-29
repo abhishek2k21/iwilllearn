@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -169,7 +169,7 @@
 <p>Jab time zone zaroori ho (jaise alag-alag deshon ke beech meeting schedule karna ya server audit logs), tab <code>ZonedDateTime</code> (wall-clock time + <code>ZoneId</code> jaise <code>Asia/Kolkata</code>) ya <code>Instant</code> (exact UTC timestamp) use karo, aur exact seconds ya nanoseconds ke liye <code>Period</code> ke bajaye <code>Duration</code> lo.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle, <code>TermDay</code> ek fixed <code>LocalDate</code> banata hai, <code>getDayOfWeek()</code> check karta hai, <code>LocalTime</code> format karta hai, aur <code>Period</code> naapta hai.</p>
-<figure class="code"><figcaption><span>TermDay.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
+<figure class="code code--runnable"><figcaption><span>TermDay.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
 <span class="tok-k">import</span> java.time.LocalTime;
 <span class="tok-k">import</span> java.time.Period;
 
@@ -183,7 +183,7 @@
         Period gap = Period.between(LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">1</span>, <span class="tok-n">1</span>), LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">3</span>, <span class="tok-n">1</span>));
         System.out.println(gap.getMonths());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2026-12-09
 WEDNESDAY
@@ -191,7 +191,7 @@ WEDNESDAY
 2</code></pre></figure>
 <ul><li><code>LocalDate.toString()</code> ISO-8601 (<code>yyyy-MM-dd</code>) deta hai, aur <code>getDayOfWeek()</code> <code>java.time.DayOfWeek.WEDNESDAY</code> return karta hai.</li></ul>
 <p>Agle example mein <code>plusDays(1)</code> <code>term</code> ko mutate kiye bina ek naya <code>LocalDate</code> return karta hai.</p>
-<figure class="code"><figcaption><span>NextDay.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
+<figure class="code code--runnable"><figcaption><span>NextDay.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> NextDay {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -200,13 +200,13 @@ WEDNESDAY
         System.out.println(term.plusDays(<span class="tok-n">1</span>));
         System.out.println(term);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2026-12-10
 2026-12-09</code></pre></figure>
 <ul><li>Saare <code>java.time</code> value types immutable aur thread-safe hain.</li></ul>
 <p>Aakhiri example mein <code>DateTimeFormatter</code> se custom date parse karein aur 30 December 2024 par <code>yyyy</code> (calendar year) banaam <code>YYYY</code> (week-based year) ka trap dekhein.</p>
-<figure class="code"><figcaption><span>DateFormatTrap.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
+<figure class="code code--runnable"><figcaption><span>DateFormatTrap.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
 <span class="tok-k">import</span> java.time.format.DateTimeFormatter;
 <span class="tok-k">import</span> java.util.Locale;
 
@@ -222,7 +222,7 @@ WEDNESDAY
         System.out.println(parsed.format(safeYear));
         System.out.println(parsed.format(weekYearTrap));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2024-12-30
 2024-12-30
@@ -304,7 +304,7 @@ WEDNESDAY
 <p>When time zones matter (such as scheduling a meeting across continents or logging server events), pair these with <code>ZonedDateTime</code> (wall-clock time plus a <code>ZoneId</code> like <code>Asia/Kolkata</code>) or <code>Instant</code> (an exact UTC timestamp on the machine timeline), and reach for <code>Duration</code> instead of <code>Period</code> when you need exact seconds or nanoseconds.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, <code>TermDay</code> creates a fixed <code>LocalDate</code>, checks <code>getDayOfWeek()</code>, formats a <code>LocalTime</code>, and measures a <code>Period</code>.</p>
-<figure class="code"><figcaption><span>TermDay.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
+<figure class="code code--runnable"><figcaption><span>TermDay.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
 <span class="tok-k">import</span> java.time.LocalTime;
 <span class="tok-k">import</span> java.time.Period;
 
@@ -318,7 +318,7 @@ WEDNESDAY
         Period gap = Period.between(LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">1</span>, <span class="tok-n">1</span>), LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">3</span>, <span class="tok-n">1</span>));
         System.out.println(gap.getMonths());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2026-12-09
 WEDNESDAY
@@ -326,7 +326,7 @@ WEDNESDAY
 2</code></pre></figure>
 <ul><li><code>LocalDate.toString()</code> outputs ISO-8601 (<code>yyyy-MM-dd</code>), and <code>getDayOfWeek()</code> returns <code>java.time.DayOfWeek.WEDNESDAY</code>.</li></ul>
 <p>Next, <code>plusDays(1)</code> returns a new <code>LocalDate</code> without mutating <code>term</code>.</p>
-<figure class="code"><figcaption><span>NextDay.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
+<figure class="code code--runnable"><figcaption><span>NextDay.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> NextDay {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -335,13 +335,13 @@ WEDNESDAY
         System.out.println(term.plusDays(<span class="tok-n">1</span>));
         System.out.println(term);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2026-12-10
 2026-12-09</code></pre></figure>
 <ul><li>All <code>java.time</code> value types are immutable and thread-safe.</li></ul>
 <p>Finally, parse a custom date with <code>DateTimeFormatter</code> and see the <code>yyyy</code> (calendar year) vs. <code>YYYY</code> (week-based year) trap in action on December 30, 2024.</p>
-<figure class="code"><figcaption><span>DateFormatTrap.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
+<figure class="code code--runnable"><figcaption><span>DateFormatTrap.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
 <span class="tok-k">import</span> java.time.format.DateTimeFormatter;
 <span class="tok-k">import</span> java.util.Locale;
 
@@ -357,7 +357,7 @@ WEDNESDAY
         System.out.println(parsed.format(safeYear));
         System.out.println(parsed.format(weekYearTrap));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2024-12-30
 2024-12-30
@@ -411,6 +411,6 @@ WEDNESDAY
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

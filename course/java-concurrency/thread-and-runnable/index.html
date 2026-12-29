@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -178,7 +178,7 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">Kya hota hai</th><th scope="col">Mitigation</th></tr></thead><tbody><tr><th scope="row"><code>start()</code> ke bajaye <code>run()</code></th><td>Kaam caller par; parallelism nahi, caller block</td><td>Nayi thread ke liye <code>start()</code>; <code>run()</code> tests ke liye</td></tr><tr><th scope="row"><code>start()</code> do baar call karna</th><td><code>IllegalThreadStateException</code> aata hai</td><td>Task ke har run ke liye naya <code>Thread</code> object banao</td></tr><tr><th scope="row"><code>join()</code> ke bina result padhna</th><td>Worker ne shayad likha hi na ho; purana result</td><td>Padhne se pehle <code>join()</code>, ya pool se <code>Future</code></td></tr><tr><th scope="row"><code>InterruptedException</code> nigal jaana</th><td>Rukne ki request mit jaati hai aur thread chalti rehti hai</td><td><code>interrupt()</code> se flag restore karo ya exception aage jaane do</td></tr><tr><th scope="row">Non-daemon worker kabhi khatam na ho</th><td><code>main</code> return hone ke baad bhi JVM zinda rehta hai</td><td>Workers ko join karo, ya asal background kaam ko <code>start()</code> se pehle daemon banao</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Worker object banta hai, <code>run()</code> caller par call hota hai, phir <code>start()</code> aur <code>join()</code> wahi task worker par chalate hain. Chaaron lines guess karo. <code>true</code> ka matlab hai task caller par chala.</p>
-<figure class="code"><figcaption><span>StartVersusRun.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StartVersusRun {
+<figure class="code code--runnable"><figcaption><span>StartVersusRun.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StartVersusRun {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// run stays on the caller; start moves the task off the caller</span>
         Thread caller = Thread.currentThread();
@@ -192,7 +192,7 @@
         System.out.println(onCaller[<span class="tok-n">0</span>]);
         System.out.println(worker.getState());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>NEW
 true
@@ -200,7 +200,7 @@ false
 TERMINATED</code></pre></figure>
 <p><code>start()</code> se pehle <code>NEW</code>. <code>worker.run()</code> lambda <code>main</code> par chalata hai, comparison <code>true</code>, state <code>NEW</code> hi. <code>start()</code> wahi lambda worker par chalata hai, comparison <code>false</code>, aur <code>join()</code> write ko print se pehle visible karta hai. Baad mein state <code>TERMINATED</code>. Koi line timing par depend nahi karti.</p>
 <p>Worker <code>saved</code> likhta hai. <code>main</code> <code>join()</code> return hone ke baad <code> sent</code> jodta hai. Poori line guess karo.</p>
-<figure class="code"><figcaption><span>JoinSequence.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JoinSequence {
+<figure class="code code--runnable"><figcaption><span>JoinSequence.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JoinSequence {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// the second append happens after join, so the text is stable</span>
         StringBuilder box = <span class="tok-k">new</span> StringBuilder();
@@ -210,12 +210,12 @@ TERMINATED</code></pre></figure>
         box.append(<span class="tok-s">&quot; sent&quot;</span>);
         System.out.println(box);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>saved sent</code></pre></figure>
 <p>Worker <code>saved</code> jodta hai; <code>join()</code> append khatam aur visible hone ke baad hi return hota hai, tab <code>main</code> <code> sent</code> jodta hai. Appends overlap nahi karte, isliye line har run <code>saved sent</code> hai.</p>
 <p>Teesra program khud ko interrupt karta hai, phir sone ki koshish karta hai. Dono lines guess karo.</p>
-<figure class="code"><figcaption><span>InterruptFlag.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InterruptFlag {
+<figure class="code code--runnable"><figcaption><span>InterruptFlag.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InterruptFlag {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// sleep throws at once because the flag is already set, and clears it</span>
         Thread.currentThread().interrupt();
@@ -228,7 +228,7 @@ TERMINATED</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;restored, flag now &quot;</span> + Thread.currentThread().isInterrupted());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>interrupted, flag now false
 restored, flag now true</code></pre></figure>
@@ -316,7 +316,7 @@ restored, flag now true</code></pre></figure>
 <div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">What happens</th><th scope="col">Mitigation</th></tr></thead><tbody><tr><th scope="row">Calling <code>run()</code> instead of <code>start()</code></th><td>Work runs on the caller; no parallelism, and the caller blocks</td><td>Call <code>start()</code> for a new thread; reserve <code>run()</code> for tests</td></tr><tr><th scope="row">Calling <code>start()</code> twice</th><td><code>IllegalThreadStateException</code></td><td>Create a new <code>Thread</code> object for each run of the task</td></tr><tr><th scope="row">Reading the result without <code>join()</code></th><td>The worker may not have written yet; stale or empty result</td><td><code>join()</code> before reading, or use a <code>Future</code> from a pool</td></tr><tr><th scope="row">Swallowing <code>InterruptedException</code></th><td>The stop request is erased and the thread runs on</td><td>Restore the flag with <code>interrupt()</code> or propagate the exception</td></tr><tr><th scope="row">A non-daemon worker never ends</th><td>The JVM stays alive after <code>main</code> returns</td><td>Join workers, or mark truly background work as daemon before <code>start()</code></td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>The worker object is created, <code>run()</code> is called on the caller, then <code>start()</code> and <code>join()</code> run the same task on the worker. Guess all four lines. <code>true</code> means the task ran on the caller.</p>
-<figure class="code"><figcaption><span>StartVersusRun.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StartVersusRun {
+<figure class="code code--runnable"><figcaption><span>StartVersusRun.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StartVersusRun {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// run stays on the caller; start moves the task off the caller</span>
         Thread caller = Thread.currentThread();
@@ -330,7 +330,7 @@ restored, flag now true</code></pre></figure>
         System.out.println(onCaller[<span class="tok-n">0</span>]);
         System.out.println(worker.getState());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>NEW
 true
@@ -338,7 +338,7 @@ false
 TERMINATED</code></pre></figure>
 <p>Before <code>start()</code>: <code>NEW</code>. <code>worker.run()</code> runs the lambda on <code>main</code>, comparison <code>true</code>, state still <code>NEW</code>. <code>start()</code> runs it on the worker, comparison <code>false</code>, and <code>join()</code> makes the write visible before the print. After <code>join()</code>: <code>TERMINATED</code>. No line depends on timing.</p>
 <p>The worker writes <code>saved</code>. <code>main</code> adds <code> sent</code> after <code>join()</code> returns. Guess the whole line.</p>
-<figure class="code"><figcaption><span>JoinSequence.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JoinSequence {
+<figure class="code code--runnable"><figcaption><span>JoinSequence.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JoinSequence {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// the second append happens after join, so the text is stable</span>
         StringBuilder box = <span class="tok-k">new</span> StringBuilder();
@@ -348,12 +348,12 @@ TERMINATED</code></pre></figure>
         box.append(<span class="tok-s">&quot; sent&quot;</span>);
         System.out.println(box);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>saved sent</code></pre></figure>
 <p>The worker appends <code>saved</code>; <code>join()</code> returns only once that is done and visible, then <code>main</code> appends <code> sent</code>. The appends never overlap, so the line is <code>saved sent</code> every run.</p>
 <p>The third program interrupts itself, then tries to sleep. Guess both lines.</p>
-<figure class="code"><figcaption><span>InterruptFlag.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InterruptFlag {
+<figure class="code code--runnable"><figcaption><span>InterruptFlag.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InterruptFlag {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// sleep throws at once because the flag is already set, and clears it</span>
         Thread.currentThread().interrupt();
@@ -366,7 +366,7 @@ TERMINATED</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;restored, flag now &quot;</span> + Thread.currentThread().isInterrupted());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>interrupted, flag now false
 restored, flag now true</code></pre></figure>
@@ -417,6 +417,6 @@ restored, flag now true</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

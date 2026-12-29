@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -173,7 +173,7 @@
 <p>Shared fields, constructors, aur common skeleton (<code>line()</code>) ko <code>abstract</code> parent mein rakho, aur sirf badalne wale step (<code>fare()</code>) ko <code>abstract</code> mark karo.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle dekho <code>Ticket</code> kaise <code>name</code> aur <code>line()</code> share karta hai, jabki <code>BusTicket</code> aur <code>MetroTicket</code> apna <code>fare()</code> dete hain.</p>
-<figure class="code"><figcaption><span>BusFare.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BusFare {
+<figure class="code code--runnable"><figcaption><span>BusFare.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BusFare {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// line is shared; fare is filled in by each child</span>
         Ticket bus = <span class="tok-k">new</span> BusTicket(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -215,13 +215,13 @@
     <span class="tok-k">int</span> fare() {
         <span class="tok-k">return</span> <span class="tok-n">40</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 25
 Rahul 40</code></pre></figure>
 <ul><li><code>bus.line()</code> <code>Ticket.line()</code> chalata hai, jo <code>&quot;Meera&quot;</code> padh kar <code>fare()</code> ko <code>BusTicket</code> (<code>25</code>) par dispatch karta hai; <code>metro.line()</code> wahi kaam <code>MetroTicket</code> (<code>40</code>) ke liye karta hai.</li></ul>
 <p>Agle example mein ek aisi <code>abstract</code> class (<code>Gate</code>) dekho jismein ek bhi abstract method nahi hai, phir bhi woh <code>new Gate(...)</code> ko block karti hai.</p>
-<figure class="code"><figcaption><span>NorthOnly.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NorthOnly {
+<figure class="code code--runnable"><figcaption><span>NorthOnly.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NorthOnly {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the abstract class has no abstract method and still cannot be new</span>
         NorthGate gate = <span class="tok-k">new</span> NorthGate(<span class="tok-s">&quot;north&quot;</span>);
@@ -245,12 +245,12 @@ Rahul 40</code></pre></figure>
     NorthGate(String name) {
         <span class="tok-k">super</span>(name);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>north</code></pre></figure>
 <ul><li><code>Gate</code> ke har method ki body likhi hai, phir bhi <code>new Gate(&quot;north&quot;)</code> compile nahi hota kyunki <code>Gate</code> <code>abstract</code> hai. Aapko <code>NorthGate</code> instantiate karna hi padega.</li></ul>
 <p>Aakhir mein <strong>multi-level abstract hierarchy</strong> dekho: beech wali abstract class ek step poora karti hai aur bacha hua step concrete child ke liye chhod deti hai.</p>
-<figure class="code"><figcaption><span>MultiLevelAbstract.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MultiLevelAbstract {
+<figure class="code code--runnable"><figcaption><span>MultiLevelAbstract.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MultiLevelAbstract {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// concrete child finishes the remaining abstract step</span>
         ExpressPass pass = <span class="tok-k">new</span> ExpressPass(<span class="tok-s">&quot;Aman&quot;</span>);
@@ -274,7 +274,7 @@ Rahul 40</code></pre></figure>
 <span class="tok-k">class</span> ExpressPass <span class="tok-k">extends</span> FastPass {
     ExpressPass(String owner) { <span class="tok-k">super</span>(owner); }
     <span class="tok-k">int</span> fee() { <span class="tok-k">return</span> <span class="tok-n">60</span>; }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Aman | fast | 60</code></pre></figure>
 <h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
@@ -355,7 +355,7 @@ Rahul 40</code></pre></figure>
 <p>Put shared fields, constructors, and the common skeleton (<code>line()</code>) in the <code>abstract</code> parent, and mark only the varying step (<code>fare()</code>) <code>abstract</code>. (Access modifiers like <code>protected</code>/<code>private</code> are covered in detail in ch26—just recognize the names for now.)</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, trace how <code>Ticket</code> shares <code>name</code> and <code>line()</code>, while <code>BusTicket</code> and <code>MetroTicket</code> supply <code>fare()</code>.</p>
-<figure class="code"><figcaption><span>BusFare.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BusFare {
+<figure class="code code--runnable"><figcaption><span>BusFare.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BusFare {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// line is shared; fare is filled in by each child</span>
         Ticket bus = <span class="tok-k">new</span> BusTicket(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -397,13 +397,13 @@ Rahul 40</code></pre></figure>
     <span class="tok-k">int</span> fare() {
         <span class="tok-k">return</span> <span class="tok-n">40</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 25
 Rahul 40</code></pre></figure>
 <ul><li><code>bus.line()</code> runs <code>Ticket.line()</code>, which reads <code>&quot;Meera&quot;</code> and dispatches <code>fare()</code> to <code>BusTicket</code> (<code>25</code>); <code>metro.line()</code> does the same for <code>MetroTicket</code> (<code>40</code>).</li></ul>
 <p>Next, see an <code>abstract</code> class with zero abstract methods (<code>Gate</code>) that still blocks <code>new Gate(...)</code>.</p>
-<figure class="code"><figcaption><span>NorthOnly.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NorthOnly {
+<figure class="code code--runnable"><figcaption><span>NorthOnly.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NorthOnly {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the abstract class has no abstract method and still cannot be new</span>
         NorthGate gate = <span class="tok-k">new</span> NorthGate(<span class="tok-s">&quot;north&quot;</span>);
@@ -427,12 +427,12 @@ Rahul 40</code></pre></figure>
     NorthGate(String name) {
         <span class="tok-k">super</span>(name);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>north</code></pre></figure>
 <ul><li>Every method in <code>Gate</code> has a body, yet <code>new Gate(&quot;north&quot;)</code> fails to compile because <code>Gate</code> is marked <code>abstract</code>. You must instantiate <code>NorthGate</code>.</li></ul>
 <p>Finally, see a <strong>multi-level abstract hierarchy</strong>: an intermediate abstract class implements one step and leaves the final step to its concrete child.</p>
-<figure class="code"><figcaption><span>MultiLevelAbstract.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MultiLevelAbstract {
+<figure class="code code--runnable"><figcaption><span>MultiLevelAbstract.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MultiLevelAbstract {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// concrete child finishes the remaining abstract step</span>
         ExpressPass pass = <span class="tok-k">new</span> ExpressPass(<span class="tok-s">&quot;Aman&quot;</span>);
@@ -456,7 +456,7 @@ Rahul 40</code></pre></figure>
 <span class="tok-k">class</span> ExpressPass <span class="tok-k">extends</span> FastPass {
     ExpressPass(String owner) { <span class="tok-k">super</span>(owner); }
     <span class="tok-k">int</span> fee() { <span class="tok-k">return</span> <span class="tok-n">60</span>; }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Aman | fast | 60</code></pre></figure>
 <h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
@@ -506,6 +506,6 @@ Rahul 40</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

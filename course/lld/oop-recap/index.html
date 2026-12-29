@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -169,7 +169,7 @@
 <p>Rule wale number ke liye private field chuno, kyunki <code>spend</code> hi mana kar sakta hai. Public field tab chuno jab value pe koi refusal na ho.</p>
 <h3 id="hi-composition-has-a-hai-inheritance-is-a-hai"><a href="#hi-composition-has-a-hai-inheritance-is-a-hai" tabindex="-1">Composition has-a hai, inheritance is-a hai</a></h3>
 <p>Car ke paas engine hota hai. Car khud engine nahi hoti, isliye <code>Car extends Engine</code> galat shape hai, chahe woh compile ho jaaye aur <code>start()</code> reuse bhi kar le. Composition ka matlab hai ki car ek <code>Engine</code> field rakhti hai aur use call karti hai. Baad mein us field mein doosra engine object aa sakta hai bina car ki class badle, aur engine ko alag se test bhi kar sakte ho. Inheritance tab sahi hai jab har child sach mein parent ho aur parent ki call ka jawab de sake, jaise rides <code>fare</code> ka jawab deti hain. Jab sirf code reuse karna ho to composition chunna behtar hota hai, kyunki parent class child ko apni har public method bhi de deti hai, chahe woh chahiye ho ya na ho.</p>
-<figure class="code"><figcaption><span>CarEngine.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Engine {
+<figure class="code code--runnable"><figcaption><span>CarEngine.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Engine {
     String start() {
         <span class="tok-k">return</span> <span class="tok-s">&quot;engine on&quot;</span>;
     }
@@ -193,14 +193,14 @@
         Car car = <span class="tok-k">new</span> Car(<span class="tok-k">new</span> Engine());
         System.out.println(car.drive());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>engine on car moves</code></pre></figure>
 <p>Dhyan dene wale failure modes yeh hain:</p>
 <ul><li>Getter private list ko hi return kar de, to caller item jod ya hata sakta hai aur woh rule toot jaata hai jise field chhupa raha tha. Iske badle copy ya unmodifiable view return karo.</li><li>Har field ka setter ho to <code>private</code> sirf sajawat reh jaata hai, kyunki koi bhi caller object ko galat haalat mein daal sakta hai. Raw write ke badle <code>spend</code> jaisi action do.</li><li>Jis class ki sirf ek hi implementation kabhi hogi, uske liye interface banane se ek extra file mein ghumna padta hai. Interface tab banao jab doosri implementation ya test double sach mein chahiye ho, usse pehle nahi. Yehi YAGNI hai: jo change saamne hai uske liye banao, jo change sirf socha hai uske liye nahi.</li></ul>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Wallet 100 se shuru hota hai. Pehla <code>spend(40)</code> ke baad kitne paise bachte hain, aur doosra <code>spend(80)</code> field ko 20 pe le jaata hai ya 60 pe chhodta hai? Dono lines output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>AccountBox.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> WalletBox {
+<figure class="code code--runnable"><figcaption><span>AccountBox.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> WalletBox {
     <span class="tok-k">private</span> <span class="tok-k">int</span> paise;
 
     WalletBox(<span class="tok-k">int</span> paise) {
@@ -223,13 +223,13 @@
         System.out.println(wallet.spend(<span class="tok-n">40</span>));
         System.out.println(wallet.spend(<span class="tok-n">80</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>paid 60
 blocked 60</code></pre></figure>
 <p>Pehli line <code>paid 60</code> hai. 100 mein se 40 gaya, 60 bacha. Doosri line <code>blocked 60</code> hai. 80, 60 se bada hai, isliye <code>paise -= cost</code> chala hi nahi. Print mein 60 isliye hai kyunki field ab bhi 60 hai. <code>blocked 20</code> galat hota, kyunki method ne ghataaya nahi.</p>
 <p>Ab char kilometre pe bike aur cab. Dono ka variable type <code>RideKind</code> hai. Numbers same honge ya alag? Output se pehle dono lines guess karo.</p>
-<figure class="code"><figcaption><span>RideFare.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> RideKind {
+<figure class="code code--runnable"><figcaption><span>RideFare.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> RideKind {
     <span class="tok-k">int</span> fare(<span class="tok-k">int</span> km);
 }
 
@@ -253,7 +253,7 @@ blocked 60</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;bike &quot;</span> + bike.fare(<span class="tok-n">4</span>));
         System.out.println(<span class="tok-s">&quot;cab &quot;</span> + cab.fare(<span class="tok-n">4</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>bike 30
 cab 88</code></pre></figure>
@@ -331,7 +331,7 @@ cab 88</code></pre></figure>
 <p>Pick a private field when the number has a rule, because only <code>spend</code> can refuse. Pick a public field when the value has no refusal.</p>
 <h3 id="en-composition-is-has-a-inheritance-is-is-a"><a href="#en-composition-is-has-a-inheritance-is-is-a" tabindex="-1">Composition is has-a, inheritance is is-a</a></h3>
 <p>A car <em>has</em> an engine. A car is not an engine, so <code>Car extends Engine</code> is the wrong shape even if it compiles and reuses <code>start()</code>. Composition means the car holds an <code>Engine</code> field and calls it. That field can later hold a different engine object without changing the car's class, and the engine can be tested on its own. Inheritance fits when every child truly is the parent and can answer the parent's calls, like the rides answering <code>fare</code>. Prefer composition when you only want to reuse code, because a parent class also hands the child every public method, wanted or not.</p>
-<figure class="code"><figcaption><span>CarEngine.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Engine {
+<figure class="code code--runnable"><figcaption><span>CarEngine.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Engine {
     String start() {
         <span class="tok-k">return</span> <span class="tok-s">&quot;engine on&quot;</span>;
     }
@@ -355,14 +355,14 @@ cab 88</code></pre></figure>
         Car car = <span class="tok-k">new</span> Car(<span class="tok-k">new</span> Engine());
         System.out.println(car.drive());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>engine on car moves</code></pre></figure>
 <p>Failure modes to watch for:</p>
 <ul><li>A getter returns the private list itself, so a caller can add or remove items and break the rule the field was hiding. Return a copy or an unmodifiable view instead.</li><li>A setter for every field makes <code>private</code> only decoration, because any caller can still put the object in a bad state. Expose actions like <code>spend</code>, not raw writes.</li><li>Making an interface for a class that will only ever have one implementation adds a file to jump through. Add the interface when a second implementation or a test double is actually needed, not before. That restraint is YAGNI: build for the change you have, not the change you imagine.</li></ul>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>The wallet starts at 100. After the first <code>spend(40)</code>, how many paise remain, and does the second <code>spend(80)</code> move the field to 20 or leave it at 60? Guess both lines before the output.</p>
-<figure class="code"><figcaption><span>AccountBox.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> WalletBox {
+<figure class="code code--runnable"><figcaption><span>AccountBox.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> WalletBox {
     <span class="tok-k">private</span> <span class="tok-k">int</span> paise;
 
     WalletBox(<span class="tok-k">int</span> paise) {
@@ -385,13 +385,13 @@ cab 88</code></pre></figure>
         System.out.println(wallet.spend(<span class="tok-n">40</span>));
         System.out.println(wallet.spend(<span class="tok-n">80</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>paid 60
 blocked 60</code></pre></figure>
 <p>The first line is <code>paid 60</code>. 40 left 100, and 60 remained. The second line is <code>blocked 60</code>. 80 is greater than 60, so <code>paise -= cost</code> did not run. The print shows 60 because the field is still 60. <code>blocked 20</code> would be wrong, because the method did not subtract.</p>
 <p>Now a bike and a cab, both for four kilometres. Both variables have type <code>RideKind</code>. Will the numbers match, or differ? Guess both lines before the output.</p>
-<figure class="code"><figcaption><span>RideFare.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> RideKind {
+<figure class="code code--runnable"><figcaption><span>RideFare.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> RideKind {
     <span class="tok-k">int</span> fare(<span class="tok-k">int</span> km);
 }
 
@@ -415,7 +415,7 @@ blocked 60</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;bike &quot;</span> + bike.fare(<span class="tok-n">4</span>));
         System.out.println(<span class="tok-s">&quot;cab &quot;</span> + cab.fare(<span class="tok-n">4</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>bike 30
 cab 88</code></pre></figure>
@@ -465,6 +465,6 @@ cab 88</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

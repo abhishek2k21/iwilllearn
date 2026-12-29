@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -167,7 +167,7 @@
 <p>Kai baar aap chahte ho ki <code>Student</code> sirf naam se ban jaaye (aur <code>year</code> apne aap <code>1</code> ho), aur kabhi naam aur <code>year</code> dono pass hon. Methods ki tarah aap ek class mein alag parameter lists wale multiple constructors likh sakte ho. Compiler <code>new Student(...)</code> ke arguments dekh kar compile time par hi sahi constructor chun leta hai. (Agle chapter mein aap <code>this(...)</code> se ek constructor ko doosre se chain karna seekhoge taaki assignments repeat na karne padein.)</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle ek constructor chalao jo dono fields set kare aur <code>new</code> return hone se pehle <code>&quot;ready&quot;</code> print kare.</p>
-<figure class="code"><figcaption><span>NewStudent.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NewStudent {
+<figure class="code code--runnable"><figcaption><span>NewStudent.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NewStudent {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the constructor finishes before main uses the object</span>
         Student meera = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">86</span>);
@@ -188,13 +188,13 @@
     String line() {
         <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + marks;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>ready
 Meera 86</code></pre></figure>
 <p>Dhyan do <code>&quot;ready&quot;</code> pehle print hota hai kyunki <code>new</code> ke <code>meera</code> lautane se pehle constructor apna poora kaam khatam karta hai.</p>
 <p>Ab constructors overload karo taaki 1 argument <code>year</code> ko <code>1</code> set kare aur 2 arguments explicit <code>year</code> lein.</p>
-<figure class="code"><figcaption><span>TwoGates.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TwoGates {
+<figure class="code code--runnable"><figcaption><span>TwoGates.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TwoGates {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// one name sets year 1; two arguments set the year you pass</span>
         Student meera = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -221,13 +221,13 @@ Meera 86</code></pre></figure>
     String line() {
         <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + year;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 1
 Rahul 3</code></pre></figure>
 <p><code>&quot;Meera&quot;</code> pass karne par <code>Student(String)</code> chalta hai aur <code>&quot;Rahul&quot;, 3</code> par <code>Student(String, int)</code>—yeh decision compile time par hi ho jaata hai.</p>
 <p>Ab <strong>copy constructor</strong> dekho—ek object ke fields se naya independent object banane ka clean tareeka, taaki copy badalne par original na badle.</p>
-<figure class="code"><figcaption><span>CopyStudent.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CopyStudent {
+<figure class="code code--runnable"><figcaption><span>CopyStudent.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CopyStudent {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// copy constructor creates an independent object with the same initial state</span>
         Member original = <span class="tok-k">new</span> Member(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">2</span>);
@@ -251,7 +251,7 @@ Rahul 3</code></pre></figure>
         name = other.name;
         year = other.year;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 2
 Meera 3</code></pre></figure>
@@ -327,7 +327,7 @@ Meera 3</code></pre></figure>
 <p>Sometimes you want to create a <code>Student</code> with just a name (defaulting <code>year</code> to <code>1</code>), and other times you want to pass both <code>name</code> and <code>year</code>. Just like methods, you can write multiple constructors in the same class as long as their parameter lists differ. The compiler looks at the arguments inside <code>new Student(...)</code> and picks the matching constructor at compile time. (In the next chapter, you will see how one constructor can call another using <code>this(...)</code> so you do not have to repeat assignments.)</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, run a constructor that initializes both fields and prints <code>&quot;ready&quot;</code> before <code>new</code> returns.</p>
-<figure class="code"><figcaption><span>NewStudent.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NewStudent {
+<figure class="code code--runnable"><figcaption><span>NewStudent.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NewStudent {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the constructor finishes before main uses the object</span>
         Student meera = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">86</span>);
@@ -348,13 +348,13 @@ Meera 3</code></pre></figure>
     String line() {
         <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + marks;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>ready
 Meera 86</code></pre></figure>
 <p>Notice <code>&quot;ready&quot;</code> prints before <code>&quot;Meera 86&quot;</code> because the constructor finishes its entire body before <code>new</code> hands the object back to <code>main</code>.</p>
 <p>Next, overload constructors so 1 argument defaults <code>year</code> to <code>1</code> while 2 arguments set <code>year</code> explicitly.</p>
-<figure class="code"><figcaption><span>TwoGates.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TwoGates {
+<figure class="code code--runnable"><figcaption><span>TwoGates.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TwoGates {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// one name sets year 1; two arguments set the year you pass</span>
         Student meera = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -381,13 +381,13 @@ Meera 86</code></pre></figure>
     String line() {
         <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + year;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 1
 Rahul 3</code></pre></figure>
 <p>Passing <code>&quot;Meera&quot;</code> routes to <code>Student(String)</code>, whereas passing <code>&quot;Rahul&quot;, 3</code> routes to <code>Student(String, int)</code>—resolved at compile time.</p>
 <p>Next, see a <strong>copy constructor</strong>—a clean way to copy an object's fields into a brand-new instance so changing a primitive or reassigning a field on the copy does not affect the original.</p>
-<figure class="code"><figcaption><span>CopyStudent.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CopyStudent {
+<figure class="code code--runnable"><figcaption><span>CopyStudent.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CopyStudent {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// copy constructor creates an independent object with the same initial state</span>
         Member original = <span class="tok-k">new</span> Member(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">2</span>);
@@ -411,7 +411,7 @@ Rahul 3</code></pre></figure>
         name = other.name;
         year = other.year;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 2
 Meera 3</code></pre></figure>
@@ -461,6 +461,6 @@ Meera 3</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

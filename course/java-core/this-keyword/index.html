@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -168,7 +168,7 @@
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>this.name</code></th><th scope="col">Parameter <code>name</code></th></tr></thead><tbody><tr><th scope="row">Kis taraf point karta hai</th><td>Heap mein current object ka field</td><td>Stack par call mein aayi local value</td></tr><tr><th scope="row">Kahan likhte hain</th><td><code>this.name = name;</code> ki left side</td><td>Right side ya method calculations mein</td></tr><tr><th scope="row"><code>this.</code> kab zaroori hai</th><td>Jab parameter ya local field ko shadow kare</td><td>Caller ka input padhne ke liye</td></tr><tr><th scope="row">Common pitfall</th><td><code>this.</code> chhod kar field ko <code>null</code> chhodna</td><td>Maanna ki seedha <code>name</code> ab bhi field hai</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle, <code>this</code> constructor mein parameter shadowing solve karta hai.</p>
-<figure class="code"><figcaption><span>ShadowFix.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ShadowFix {
+<figure class="code code--runnable"><figcaption><span>ShadowFix.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ShadowFix {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// this.name is the field; name is the parameter</span>
         Student meera = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">86</span>);
@@ -188,12 +188,12 @@
     String line() {
         <span class="tok-k">return</span> <span class="tok-k">this</span>.name + <span class="tok-s">&quot; &quot;</span> + <span class="tok-k">this</span>.marks;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 86</code></pre></figure>
 <p><code>this.name = name</code> right side ke parameter se <code>&quot;Meera&quot;</code> padh kar left side par <code>meera</code> object ke <code>name</code> field mein store karta hai.</p>
 <p>Agle example mein ek-argument constructor <code>this(name, 1)</code> se do-argument constructor ko call karta hai.</p>
-<figure class="code"><figcaption><span>ChainStart.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ChainStart {
+<figure class="code code--runnable"><figcaption><span>ChainStart.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ChainStart {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the one-argument constructor calls the other one first</span>
         Student meera = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -219,13 +219,13 @@
     String line() {
         <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + year;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 1
 Rahul 3</code></pre></figure>
 <p><code>new Student(&quot;Meera&quot;)</code> ko trace karo: Java <code>Student(String)</code> mein aata hai, <code>this(name, 1)</code> se turant <code>Student(String, int)</code> par jump karta hai, ek hi jagah dono fields set karta hai, aur wapas laut aata hai.</p>
 <p>Aakhiri example mein instance method <code>this</code> ko ek <code>static</code> helper method mein pass karta hai.</p>
-<figure class="code"><figcaption><span>HandCard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> HandCard {
+<figure class="code code--runnable"><figcaption><span>HandCard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> HandCard {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// this is the object print is running on</span>
         Student meera = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -247,7 +247,7 @@ Rahul 3</code></pre></figure>
     <span class="tok-k">static</span> String label(Student card) {
         <span class="tok-k">return</span> card.name;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
 <p>Jab <code>meera.print()</code> chalta hai, <code>this</code> <code>meera</code> ko point karta hai, isliye <code>label(this)</code> wahi object reference <code>static</code> method <code>label</code> ko de deta hai—jiska apna koi <code>this</code> nahi hota.</p>
@@ -325,7 +325,7 @@ Rahul 3</code></pre></figure>
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>this.name</code></th><th scope="col">Parameter <code>name</code></th></tr></thead><tbody><tr><th scope="row">What it refers to</th><td>Field living on the current object in heap</td><td>Local value passed into the call on the stack</td></tr><tr><th scope="row">Where it sits</th><td>Left side of <code>this.name = name;</code></td><td>Right side or method body calculations</td></tr><tr><th scope="row">When <code>this.</code> is needed</th><td>When a parameter or local shadows the field</td><td>Whenever reading caller input</td></tr><tr><th scope="row">Common pitfall</th><td>Dropping <code>this.</code> and leaving the field <code>null</code></td><td>Thinking bare <code>name</code> still reads the field</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, <code>this</code> resolves parameter shadowing in a constructor.</p>
-<figure class="code"><figcaption><span>ShadowFix.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ShadowFix {
+<figure class="code code--runnable"><figcaption><span>ShadowFix.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ShadowFix {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// this.name is the field; name is the parameter</span>
         Student meera = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">86</span>);
@@ -345,12 +345,12 @@ Rahul 3</code></pre></figure>
     String line() {
         <span class="tok-k">return</span> <span class="tok-k">this</span>.name + <span class="tok-s">&quot; &quot;</span> + <span class="tok-k">this</span>.marks;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 86</code></pre></figure>
 <p><code>this.name = name</code> reads <code>&quot;Meera&quot;</code> from the parameter on the right and stores it inside the <code>meera</code> object's <code>name</code> field on the left.</p>
 <p>Next, a one-argument constructor delegates to a two-argument constructor via <code>this(name, 1)</code>.</p>
-<figure class="code"><figcaption><span>ChainStart.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ChainStart {
+<figure class="code code--runnable"><figcaption><span>ChainStart.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ChainStart {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the one-argument constructor calls the other one first</span>
         Student meera = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -376,13 +376,13 @@ Rahul 3</code></pre></figure>
     String line() {
         <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + year;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 1
 Rahul 3</code></pre></figure>
 <p>Trace <code>new Student(&quot;Meera&quot;)</code>: Java enters <code>Student(String)</code>, immediately jumps to <code>Student(String, int)</code> via <code>this(name, 1)</code>, sets both fields in one place, and returns.</p>
 <p>Finally, an instance method passes <code>this</code> to a <code>static</code> helper method.</p>
-<figure class="code"><figcaption><span>HandCard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> HandCard {
+<figure class="code code--runnable"><figcaption><span>HandCard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> HandCard {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// this is the object print is running on</span>
         Student meera = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -404,7 +404,7 @@ Rahul 3</code></pre></figure>
     <span class="tok-k">static</span> String label(Student card) {
         <span class="tok-k">return</span> card.name;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
 <p>When <code>meera.print()</code> runs, <code>this</code> points to <code>meera</code>, so <code>label(this)</code> hands that exact object reference to the <code>static</code> method <code>label</code>, which has no <code>this</code> of its own.</p>
@@ -455,6 +455,6 @@ Rahul 3</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

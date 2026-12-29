@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -169,7 +169,7 @@
 <p>Isliye jab caller ko naya <code>int</code> ya <code>String</code> chahiye ho to <code>return</code> karo; array ya <code>StringBuilder</code> ko tabhi mutate karo jab shared object badalna aapka irada ho.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle value-returning methods (<code>share</code>, <code>leftOver</code>) aur <code>void</code> helper (<code>announce</code>) se bill split karo.</p>
-<figure class="code"><figcaption><span>ShareBill.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ShareBill {
+<figure class="code code--runnable"><figcaption><span>ShareBill.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ShareBill {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// share returns the int; announce only prints</span>
         <span class="tok-k">int</span> each = share(<span class="tok-n">200</span>, <span class="tok-n">3</span>);
@@ -188,13 +188,13 @@
     <span class="tok-k">static</span> <span class="tok-k">void</span> announce(<span class="tok-k">int</span> value) {
         System.out.println(value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>66
 2</code></pre></figure>
 <p>Dekho <code>share(200, 3)</code> <code>66</code> calculate karke <code>main</code> ko wapas deta hai, jise <code>main</code> <code>each</code> mein rakh kar <code>announce</code> ko bhejta hai. Wahin <code>announce</code> <code>void</code> hai—woh sirf print karta hai aur kuch return nahi karta.</p>
 <p>Ab sirf tuition aur tuition-plus-bus ke liye <code>fee</code> overload karo.</p>
-<figure class="code"><figcaption><span>FeeDesk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FeeDesk {
+<figure class="code code--runnable"><figcaption><span>FeeDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FeeDesk {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the argument count picks the method</span>
         System.out.println(fee(<span class="tok-n">40000</span>));
@@ -208,13 +208,13 @@
     <span class="tok-k">static</span> <span class="tok-k">int</span> fee(<span class="tok-k">int</span> tuition, <span class="tok-k">int</span> bus) {
         <span class="tok-k">return</span> tuition + bus;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40000
 42000</code></pre></figure>
 <p>Ek <code>int</code> pass karne par compile time mein <code>fee(int)</code> aur do <code>int</code> pass karne par <code>fee(int, int)</code> select hota hai.</p>
 <p>Aakhir mein <code>int</code>, <code>int[]</code> array, aur <code>StringBuilder</code> par pass-by-value ko live dekho.</p>
-<figure class="code"><figcaption><span>PassCopy.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PassCopy {
+<figure class="code code--runnable"><figcaption><span>PassCopy.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PassCopy {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// int is a copy; the array slot and the builder are shared objects</span>
         <span class="tok-k">int</span> marks = <span class="tok-n">40</span>;
@@ -245,7 +245,7 @@
     <span class="tok-k">static</span> <span class="tok-k">void</span> retitle(StringBuilder name) {
         name = <span class="tok-k">new</span> StringBuilder(<span class="tok-s">&quot;Rahul&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
 45
@@ -325,7 +325,7 @@ Meera</code></pre></figure>
 <p>So if a caller needs an updated <code>int</code> or <code>String</code>, return the new value; only mutate a passed array or <code>StringBuilder</code> when sharing that object is intentional.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, split a bill using value-returning methods (<code>share</code>, <code>leftOver</code>) and a <code>void</code> helper (<code>announce</code>).</p>
-<figure class="code"><figcaption><span>ShareBill.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ShareBill {
+<figure class="code code--runnable"><figcaption><span>ShareBill.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ShareBill {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// share returns the int; announce only prints</span>
         <span class="tok-k">int</span> each = share(<span class="tok-n">200</span>, <span class="tok-n">3</span>);
@@ -344,13 +344,13 @@ Meera</code></pre></figure>
     <span class="tok-k">static</span> <span class="tok-k">void</span> announce(<span class="tok-k">int</span> value) {
         System.out.println(value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>66
 2</code></pre></figure>
 <p>Notice how <code>share(200, 3)</code> computes <code>66</code> and hands it back to <code>main</code>, which stores it in <code>each</code> and passes it to <code>announce</code>. Meanwhile, <code>announce</code> is <code>void</code>—it prints and finishes without returning anything.</p>
 <p>Next, overload <code>fee</code> for tuition-only versus tuition-plus-bus.</p>
-<figure class="code"><figcaption><span>FeeDesk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FeeDesk {
+<figure class="code code--runnable"><figcaption><span>FeeDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FeeDesk {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the argument count picks the method</span>
         System.out.println(fee(<span class="tok-n">40000</span>));
@@ -364,13 +364,13 @@ Meera</code></pre></figure>
     <span class="tok-k">static</span> <span class="tok-k">int</span> fee(<span class="tok-k">int</span> tuition, <span class="tok-k">int</span> bus) {
         <span class="tok-k">return</span> tuition + bus;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40000
 42000</code></pre></figure>
 <p>Passing one <code>int</code> resolves to <code>fee(int)</code>, while passing two <code>int</code>s resolves to <code>fee(int, int)</code> at compile time.</p>
 <p>Finally, watch pass-by-value on an <code>int</code>, an <code>int[]</code> array, and a <code>StringBuilder</code>.</p>
-<figure class="code"><figcaption><span>PassCopy.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PassCopy {
+<figure class="code code--runnable"><figcaption><span>PassCopy.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PassCopy {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// int is a copy; the array slot and the builder are shared objects</span>
         <span class="tok-k">int</span> marks = <span class="tok-n">40</span>;
@@ -401,7 +401,7 @@ Meera</code></pre></figure>
     <span class="tok-k">static</span> <span class="tok-k">void</span> retitle(StringBuilder name) {
         name = <span class="tok-k">new</span> StringBuilder(<span class="tok-s">&quot;Rahul&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
 45
@@ -453,6 +453,6 @@ Meera</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

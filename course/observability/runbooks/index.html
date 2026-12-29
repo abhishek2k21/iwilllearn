@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -173,7 +173,7 @@
 <p><strong>Runbook mein secret.</strong> Paste kiya token ya password git history mein hamesha rehta hai. Mitigation: secret store ko naam se reference karo, value kabhi nahi, aur jo paste hua use rotate karo.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle outputs guess karo. Pehla program RED check chalata hai; dusra rollback decision leta hai.</p>
-<figure class="code"><figcaption><span>RedCheckDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// RED first check: rate, errors, duration against thresholds.</span>
+<figure class="code code--runnable"><figcaption><span>RedCheckDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// RED first check: rate, errors, duration against thresholds.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RedCheckDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> ratePerSec = <span class="tok-n">1200</span>;
@@ -187,13 +187,13 @@
         System.out.println(<span class="tok-s">&quot;users hurt=&quot;</span> + usersHurt);
         System.out.println(<span class="tok-s">&quot;next=check USE saturation&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>error ratio=3.0%
 p99=850 ms
 users hurt=true
 next=check USE saturation</code></pre></figure>
-<figure class="code"><figcaption><span>RollbackDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Errors jumped right after a deploy: roll back or dig deeper?</span>
+<figure class="code code--runnable"><figcaption><span>RollbackDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Errors jumped right after a deploy: roll back or dig deeper?</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RollbackDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> errorBeforePercent = <span class="tok-n">0.2</span>;
@@ -207,7 +207,7 @@ next=check USE saturation</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;rollback=&quot;</span> + rollback);
         System.out.println(<span class="tok-s">&quot;verify=error ratio back under 0.5% for 10 min&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>error jump=12.0x
 minutes since deploy=8
@@ -287,7 +287,7 @@ verify=error ratio back under 0.5% for 10 min</code></pre></figure>
 <p><strong>Secret in the runbook.</strong> A pasted token or password lives forever in git history. Mitigation: reference the secret store by name, never the value, and rotate anything that was pasted.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Guess the outputs first. The first program runs the RED check; the second makes the rollback decision.</p>
-<figure class="code"><figcaption><span>RedCheckDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// RED first check: rate, errors, duration against thresholds.</span>
+<figure class="code code--runnable"><figcaption><span>RedCheckDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// RED first check: rate, errors, duration against thresholds.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RedCheckDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> ratePerSec = <span class="tok-n">1200</span>;
@@ -301,13 +301,13 @@ verify=error ratio back under 0.5% for 10 min</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;users hurt=&quot;</span> + usersHurt);
         System.out.println(<span class="tok-s">&quot;next=check USE saturation&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>error ratio=3.0%
 p99=850 ms
 users hurt=true
 next=check USE saturation</code></pre></figure>
-<figure class="code"><figcaption><span>RollbackDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Errors jumped right after a deploy: roll back or dig deeper?</span>
+<figure class="code code--runnable"><figcaption><span>RollbackDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Errors jumped right after a deploy: roll back or dig deeper?</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RollbackDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> errorBeforePercent = <span class="tok-n">0.2</span>;
@@ -321,7 +321,7 @@ next=check USE saturation</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;rollback=&quot;</span> + rollback);
         System.out.println(<span class="tok-s">&quot;verify=error ratio back under 0.5% for 10 min&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>error jump=12.0x
 minutes since deploy=8
@@ -361,6 +361,6 @@ verify=error ratio back under 0.5% for 10 min</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

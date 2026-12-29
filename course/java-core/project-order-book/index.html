@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -171,7 +171,7 @@
 <p>Is chapter ko ek chhoti order desk ke do kaam samjho:</p>
 <ol><li><strong><code>OrderBook</code> (receipt ledger):</strong> har <code>Order</code> ko <code>ArrayList</code> mein rakhta hai, <code>Comparable</code> se <code>id</code> order mein sort karta hai, aur ek pass mein total nikalta hai.</li><li><strong>Lookup index (<code>HashMap</code>):</strong> unhi orders ko <code>id -&gt; rupees</code> map mein daalta hai taaki <em>&quot;order Z kitne ka tha?&quot;</em> <code>getOrDefault(&quot;Z&quot;, 0)</code> se seedha <code>O(1)</code> mein mile bina list scan kiye.</li></ol>
 <p>Pehle <code>B</code>, <code>A</code>, aur <code>C</code> add karo, <code>id</code> se sort karo, aur ek hi pass mein total nikalo. Run karne se pehle output guess karo.</p>
-<figure class="code"><figcaption><span>OrderBook.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>OrderBook.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> OrderBook {
@@ -211,7 +211,7 @@
     <span class="tok-k">public</span> <span class="tok-k">int</span> compareTo(Order other) {
         <span class="tok-k">return</span> id.compareTo(other.id);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A 25
 B 40
@@ -219,7 +219,7 @@ C 15
 80</code></pre></figure>
 <p>Bhale hi <code>B</code> pehle add hua tha, <code>Collections.sort(book)</code> <code>Order.compareTo</code> chala kar <code>A</code>, <code>B</code>, <code>C</code> order mein laga deta hai, aur <code>25 + 40 + 15 = 80</code>. Dhyan rahe ki sort original list ko hi badal deta hai—agar bolne wala order bhi chahiye, to copy sort karo.</p>
 <p>Agle program mein bina list scan kiye ek ID ka price dekhte hain.</p>
-<figure class="code"><figcaption><span>FindOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>FindOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FindOrder {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -230,7 +230,7 @@ C 15
         System.out.println(book.get(<span class="tok-s">&quot;B&quot;</span>));
         System.out.println(book.getOrDefault(<span class="tok-s">&quot;Z&quot;</span>, <span class="tok-n">0</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
 0</code></pre></figure>
@@ -313,7 +313,7 @@ C 15
 <p>Think of this chapter as one mini order desk with two jobs:</p>
 <ol><li><strong><code>OrderBook</code> (the ledger):</strong> stores every <code>Order</code> in an <code>ArrayList</code>, sorts them by <code>id</code> using <code>Comparable</code>, and totals the rupees once in a single pass.</li><li><strong>The lookup index (<code>HashMap</code>):</strong> takes those exact same orders and maps <code>id -&gt; rupees</code> so answering <em>&quot;what did order Z cost?&quot;</em> takes <code>O(1)</code> time with <code>getOrDefault(&quot;Z&quot;, 0)</code> instead of scanning the list.</li></ol>
 <p>First, add <code>B</code>, <code>A</code>, and <code>C</code>, sort by <code>id</code>, and total the rupees in one pass. Trace the output before running.</p>
-<figure class="code"><figcaption><span>OrderBook.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>OrderBook.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> OrderBook {
@@ -353,7 +353,7 @@ C 15
     <span class="tok-k">public</span> <span class="tok-k">int</span> compareTo(Order other) {
         <span class="tok-k">return</span> id.compareTo(other.id);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A 25
 B 40
@@ -361,7 +361,7 @@ C 15
 80</code></pre></figure>
 <p>Even though <code>B</code> was added first, <code>Collections.sort(book)</code> uses <code>Order.compareTo</code> to place <code>A</code> first, then <code>B</code>, then <code>C</code>, and <code>25 + 40 + 15 = 80</code>. Note that sorting mutates <code>book</code> in place—if you also need the original call-out order, sort a copy.</p>
 <p>Next, look up a single ID without scanning the list.</p>
-<figure class="code"><figcaption><span>FindOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>FindOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FindOrder {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -372,7 +372,7 @@ C 15
         System.out.println(book.get(<span class="tok-s">&quot;B&quot;</span>));
         System.out.println(book.getOrDefault(<span class="tok-s">&quot;Z&quot;</span>, <span class="tok-n">0</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
 0</code></pre></figure>
@@ -425,6 +425,6 @@ C 15
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -162,7 +162,7 @@
 <p>Left shift bit ko higher place par le jaati hai: <code>1</code> se teen moves <code>2</code>, <code>4</code>, phir <code>8</code> par jaate hain, isliye <code>1 &lt;&lt; 3</code> <code>8</code> hota hai. <code>main</code> <code>5 &amp; 3</code>, <code>5 | 3</code>, <code>5 ^ 3</code>, aur <code>1 &lt;&lt; 3</code> print karta hai.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Operator</th><th scope="col">Naam</th><th scope="col">Kaam</th></tr></thead><tbody><tr><th scope="row"><code>&amp;</code></th><td>AND</td><td>Dono <code>1</code> hon to <code>1</code></td></tr><tr><th scope="row"><code>|</code></th><td>OR</td><td>Koi ek <code>1</code> ho to <code>1</code></td></tr><tr><th scope="row"><code>^</code></th><td>XOR</td><td>Dono alag hon to <code>1</code> (<code>x ^ x = 0</code>, <code>x ^ 0 = x</code>)</td></tr><tr><th scope="row"><code>~</code></th><td>NOT</td><td>Har bit palat deta hai</td></tr><tr><th scope="row"><code>&lt;&lt;</code></th><td>Left shift</td><td>Bits left sarkata hai, right mein <code>0</code></td></tr><tr><th scope="row"><code>&gt;&gt;</code></th><td>Signed right shift</td><td>Right sarkata hai, left mein sign bit rakhta hai</td></tr><tr><th scope="row"><code>&gt;&gt;&gt;</code></th><td>Unsigned right shift</td><td>Right sarkata hai, left mein hamesha <code>0</code> bharta hai</td></tr></tbody></table></div>
 <p>XOR identities (<code>x ^ x = 0</code>, <code>x ^ 0 = x</code>, aur order ka farak na padna) pairs ko cancel karke akela number nikaalne mein kaam aati hain.</p>
-<figure class="code"><figcaption><span>BitOps.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BitOps {
+<figure class="code code--runnable"><figcaption><span>BitOps.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BitOps {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample</span>
         System.out.println(<span class="tok-n">5</span> &amp; <span class="tok-n">3</span>);
@@ -170,7 +170,7 @@
         System.out.println(<span class="tok-n">5</span> ^ <span class="tok-n">3</span>);
         System.out.println(<span class="tok-n">1</span> &lt;&lt; <span class="tok-n">3</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 7
@@ -183,7 +183,7 @@
 <p><code>1</code>, <code>2</code>, <code>4</code>, <code>8</code>, <code>16</code> ki bits mein sirf ek <code>1</code> hota hai, lekin agar do <code>1</code> hon to number do alag powers ka jod hota hai: <code>6</code> (<code>4 + 2</code>, bits <code>110</code>) power of two nahi hai, jabki <code>8</code> (<code>1000</code>) mein ek hi <code>1</code> hai, isliye <code>powerOfTwo(8)</code> true aur <code>powerOfTwo(6)</code> false aata hai (pehli line <code>bits(13)</code> ka <code>3</code> print karne ke baad).</p>
 <h4 id="hi-32-n-and-n-1"><a href="#hi-32-n-and-n-1" tabindex="-1">3.2 n and n-1</a></h4>
 <p><code>1</code> ghatane se sabse daayen wala <code>1</code> zero ho jaata hai, isliye agar left mein koi aur <code>1</code> bacha ho to AND zero nahi hota. <code>8</code> (<code>1000</code>) &amp; <code>7</code> (<code>0111</code>) zero hai, jabki <code>6</code> (<code>110</code>) &amp; <code>5</code> (<code>101</code>) <code>4</code> deta hai. Test <code>n &gt; 0</code> bhi maangta hai kyunki <code>0</code> power of two nahi hai.</p>
-<figure class="code"><figcaption><span>BitCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BitCount {
+<figure class="code code--runnable"><figcaption><span>BitCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BitCount {
     <span class="tok-k">static</span> <span class="tok-k">int</span> bits(<span class="tok-k">int</span> n) {
         <span class="tok-k">int</span> c = <span class="tok-n">0</span>;
         <span class="tok-k">while</span> (n != <span class="tok-n">0</span>) {
@@ -202,7 +202,7 @@
         System.out.println(powerOfTwo(<span class="tok-n">8</span>));
         System.out.println(powerOfTwo(<span class="tok-n">6</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 32
@@ -218,21 +218,21 @@ false</code></pre></figure>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li><code>5</code> ki bits <code>101</code> aur <code>3</code> ki bits <code>011</code> hain. <code>&amp;</code>, <code>|</code>, aur <code>^</code> ka decimal jawab kya hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>&amp;</code> ka jawab <code>1</code> hai, <code>|</code> ka <code>7</code>, aur <code>^</code> ka <code>6</code>. <code>5</code> hai <code>101</code>, <code>3</code> hai <code>011</code>. <code>&amp;</code> sirf last column mein dono <code>1</code> hain, <code>001</code> yaani <code>1</code>. <code>|</code> teeno columns mein <code>1</code> hai, <code>111</code> yaani <code>7</code>. <code>^</code> pehle do columns mein farak hai, <code>110</code> yaani <code>6</code>.</p>
-<figure class="code"><figcaption><span>Dsa22Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa22Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa22Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa22Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// 101 and 011, column by column</span>
         System.out.println(<span class="tok-n">5</span> &amp; <span class="tok-n">3</span>);
         System.out.println(<span class="tok-n">5</span> | <span class="tok-n">3</span>);
         System.out.println(<span class="tok-n">5</span> ^ <span class="tok-n">3</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 7
 6</code></pre></figure></div></details>
 <ol start="2"><li><code>1 &lt;&lt; 3</code> ke teen moves likho: <code>1</code> se <code>2</code>, phir kaun se numbers, aur aakhri value kya hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> teen moves <code>1</code> se <code>2</code>, phir <code>4</code>, phir <code>8</code> hain. Aakhri value <code>8</code> hai. <code>1</code> ki bits <code>0001</code>. Ek left <code>0010</code> jo <code>2</code> hai. Doosri <code>0100</code> jo <code>4</code> hai. Teesri <code>1000</code> jo <code>8</code> hai.</p>
-<figure class="code"><figcaption><span>Dsa22Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa22Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa22Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa22Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// three left moves: 1, 2, 4, then 8</span>
         <span class="tok-k">int</span> n = <span class="tok-n">1</span>;
@@ -244,7 +244,7 @@ false</code></pre></figure>
         n = n &lt;&lt; <span class="tok-n">1</span>;
         System.out.println(n);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 2
@@ -252,7 +252,7 @@ false</code></pre></figure>
 8</code></pre></figure></div></details>
 <ol start="3"><li>Naye inputs <code>25</code> aur <code>-2</code> mein kitne set bits hain, aur <code>{4, 1, 2, 1, 2}</code> par XOR se akela number kya milta hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>25</code> (<code>11001</code>) mein <code>3</code> set bits hain, aur <code>-2</code> (32-bit two's complement mein sirf aakhri bit <code>0</code>, baaki <code>31</code> bits <code>1</code>) mein <code>31</code> set bits hain. XOR identities se <code>1 ^ 1 = 0</code>, <code>2 ^ 2 = 0</code>, aur <code>0 ^ 4 = 4</code> milta hai.</p>
-<figure class="code"><figcaption><span>Dsa22Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa22Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa22Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa22Q3 {
     <span class="tok-k">static</span> <span class="tok-k">int</span> bits(<span class="tok-k">int</span> n) {
         <span class="tok-k">int</span> c = <span class="tok-n">0</span>;
         <span class="tok-k">while</span> (n != <span class="tok-n">0</span>) {
@@ -270,7 +270,7 @@ false</code></pre></figure>
         <span class="tok-k">for</span> (<span class="tok-k">int</span> x : nums) single ^= x;
         System.out.println(single);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 31
@@ -332,7 +332,7 @@ false</code></pre></figure>
 <p>A left shift moves each bit to a higher place: three moves from <code>1</code> go to <code>2</code>, then <code>4</code>, then <code>8</code>, which is why <code>1 &lt;&lt; 3</code> equals <code>8</code>. <code>main</code> prints <code>5 &amp; 3</code>, <code>5 | 3</code>, <code>5 ^ 3</code>, and <code>1 &lt;&lt; 3</code>.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Operator</th><th scope="col">Name</th><th scope="col">Effect</th></tr></thead><tbody><tr><th scope="row"><code>&amp;</code></th><td>AND</td><td><code>1</code> only when both bits are <code>1</code></td></tr><tr><th scope="row"><code>|</code></th><td>OR</td><td><code>1</code> when either bit is <code>1</code></td></tr><tr><th scope="row"><code>^</code></th><td>XOR</td><td><code>1</code> when bits differ (<code>x ^ x = 0</code>, <code>x ^ 0 = x</code>)</td></tr><tr><th scope="row"><code>~</code></th><td>NOT</td><td>Flips every bit</td></tr><tr><th scope="row"><code>&lt;&lt;</code></th><td>Left shift</td><td>Shifts left, fills right with <code>0</code></td></tr><tr><th scope="row"><code>&gt;&gt;</code></th><td>Signed right shift</td><td>Shifts right, keeps sign bit on left</td></tr><tr><th scope="row"><code>&gt;&gt;&gt;</code></th><td>Unsigned right shift</td><td>Shifts right, always fills left with <code>0</code></td></tr></tbody></table></div>
 <p>XOR identities (<code>x ^ x = 0</code>, <code>x ^ 0 = x</code>, and order independence) cancel pairs to isolate a single unique number.</p>
-<figure class="code"><figcaption><span>BitOps.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BitOps {
+<figure class="code code--runnable"><figcaption><span>BitOps.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BitOps {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample</span>
         System.out.println(<span class="tok-n">5</span> &amp; <span class="tok-n">3</span>);
@@ -340,7 +340,7 @@ false</code></pre></figure>
         System.out.println(<span class="tok-n">5</span> ^ <span class="tok-n">3</span>);
         System.out.println(<span class="tok-n">1</span> &lt;&lt; <span class="tok-n">3</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 7
@@ -353,7 +353,7 @@ false</code></pre></figure>
 <p>If two <code>1</code> bits appear, the number is a sum of two different powers: <code>6</code> is <code>4 + 2</code> (<code>110</code>), which is not a power of two, whereas <code>8</code> has a single <code>1</code> (<code>1000</code>), so <code>powerOfTwo(8)</code> is <code>true</code> and <code>powerOfTwo(6)</code> is <code>false</code> (after <code>bits(13)</code> prints <code>3</code> on the first line).</p>
 <h4 id="en-32-n-and-n-1"><a href="#en-32-n-and-n-1" tabindex="-1">3.2 n and n-1</a></h4>
 <p>Subtracting <code>1</code> flips the rightmost <code>1</code> to <code>0</code>, so if another <code>1</code> remains to the left, the AND is non-zero. <code>8</code> (<code>1000</code>) &amp; <code>7</code> (<code>0111</code>) is <code>0</code>, while <code>6</code> (<code>110</code>) &amp; <code>5</code> (<code>101</code>) is <code>4</code>. The check also requires <code>n &gt; 0</code> because <code>0</code> is not a power of two.</p>
-<figure class="code"><figcaption><span>BitCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BitCount {
+<figure class="code code--runnable"><figcaption><span>BitCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BitCount {
     <span class="tok-k">static</span> <span class="tok-k">int</span> bits(<span class="tok-k">int</span> n) {
         <span class="tok-k">int</span> c = <span class="tok-n">0</span>;
         <span class="tok-k">while</span> (n != <span class="tok-n">0</span>) {
@@ -372,7 +372,7 @@ false</code></pre></figure>
         System.out.println(powerOfTwo(<span class="tok-n">8</span>));
         System.out.println(powerOfTwo(<span class="tok-n">6</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 32
@@ -388,21 +388,21 @@ false</code></pre></figure>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>The bits of <code>5</code> are <code>101</code> and the bits of <code>3</code> are <code>011</code>. What are the decimal answers of <code>&amp;</code>, <code>|</code>, and <code>^</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>&amp;</code> is <code>1</code>, <code>|</code> is <code>7</code>, and <code>^</code> is <code>6</code>. <code>5</code> is <code>101</code> and <code>3</code> is <code>011</code>. <code>&amp;</code> has both bits <code>1</code> only in the last column, so <code>001</code> is <code>1</code>. <code>|</code> has <code>1</code> in all three columns, so <code>111</code> is <code>7</code>. <code>^</code> differs in the first two columns, so <code>110</code> is <code>6</code>.</p>
-<figure class="code"><figcaption><span>Dsa22Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa22Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa22Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa22Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// 101 and 011, column by column</span>
         System.out.println(<span class="tok-n">5</span> &amp; <span class="tok-n">3</span>);
         System.out.println(<span class="tok-n">5</span> | <span class="tok-n">3</span>);
         System.out.println(<span class="tok-n">5</span> ^ <span class="tok-n">3</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 7
 6</code></pre></figure></div></details>
 <ol start="2"><li>Write the three moves of <code>1 &lt;&lt; 3</code>: from <code>1</code> to <code>2</code>, then which numbers, and what is the final value?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The three moves go from <code>1</code> to <code>2</code>, then <code>4</code>, then <code>8</code>. The final value is <code>8</code>. The bits of <code>1</code> are <code>0001</code>. One step left is <code>0010</code>, which is <code>2</code>. The second is <code>0100</code>, which is <code>4</code>. The third is <code>1000</code>, which is <code>8</code>.</p>
-<figure class="code"><figcaption><span>Dsa22Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa22Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa22Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa22Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// three left moves: 1, 2, 4, then 8</span>
         <span class="tok-k">int</span> n = <span class="tok-n">1</span>;
@@ -414,7 +414,7 @@ false</code></pre></figure>
         n = n &lt;&lt; <span class="tok-n">1</span>;
         System.out.println(n);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 2
@@ -422,7 +422,7 @@ false</code></pre></figure>
 8</code></pre></figure></div></details>
 <ol start="3"><li>On new inputs <code>25</code> and <code>-2</code>, how many set bits are there, and what does XORing <code>{4, 1, 2, 1, 2}</code> return?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>25</code> (<code>11001</code>) has <code>3</code> set bits, and <code>-2</code> (32-bit two's complement with only the lowest bit <code>0</code> and the other <code>31</code> bits <code>1</code>) has <code>31</code> set bits. By XOR identities, <code>1 ^ 1 = 0</code>, <code>2 ^ 2 = 0</code>, and <code>0 ^ 4 = 4</code>.</p>
-<figure class="code"><figcaption><span>Dsa22Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa22Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa22Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa22Q3 {
     <span class="tok-k">static</span> <span class="tok-k">int</span> bits(<span class="tok-k">int</span> n) {
         <span class="tok-k">int</span> c = <span class="tok-n">0</span>;
         <span class="tok-k">while</span> (n != <span class="tok-n">0</span>) {
@@ -440,7 +440,7 @@ false</code></pre></figure>
         <span class="tok-k">for</span> (<span class="tok-k">int</span> x : nums) single ^= x;
         System.out.println(single);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 31
@@ -481,6 +481,6 @@ false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

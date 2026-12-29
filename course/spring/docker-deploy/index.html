@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -367,7 +367,7 @@ library-app-1  | Graceful shutdown complete
 $ docker compose down          # containers stop; pgdata volume keeps the data</code></pre></figure>
 <p><code>docker compose down</code> container hatata hai par <code>pgdata</code> volume rakhta hai, isliye data agle <code>up</code> par wapas milta hai. <code>down -v</code> volume bhi uda deta hai: woh sirf tab jab data sach mein khatam karna ho.</p>
 <p>Do chhote plain-Java program isi chapter ke do faisle model karte hain: environment variable na mile to default value, aur health <code>UP</code> sirf tab jab app aur database dono jawab dein. Yeh Docker ya Actuator nahi chalate; asli proof tumhari machine par upar wala Compose run hai, chapter 28 ke app dene ke baad. Guess: <code>8080</code> aur <code>db</code>, phir <code>UP</code> aur <code>DOWN</code> wala JSON.</p>
-<figure class="code"><figcaption><span>EnvConfig.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
+<figure class="code code--runnable"><figcaption><span>EnvConfig.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
 
 <span class="tok-k">import</span> java.util.Map;
 
@@ -384,11 +384,11 @@ $ docker compose down          # containers stop; pgdata volume keeps the data</
         System.out.println(port);
         System.out.println(host);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>8080
 db</code></pre></figure>
-<figure class="code"><figcaption><span>HealthStatus.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
+<figure class="code code--runnable"><figcaption><span>HealthStatus.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> HealthStatus {
     <span class="tok-k">static</span> String status(<span class="tok-k">boolean</span> appUp, <span class="tok-k">boolean</span> dbUp) {
@@ -403,7 +403,7 @@ db</code></pre></figure>
         System.out.println(status(<span class="tok-l">true</span>, <span class="tok-l">true</span>));
         System.out.println(status(<span class="tok-l">true</span>, <span class="tok-l">false</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{&quot;groups&quot;:[&quot;liveness&quot;,&quot;readiness&quot;],&quot;status&quot;:&quot;UP&quot;}
 {&quot;groups&quot;:[&quot;liveness&quot;,&quot;readiness&quot;],&quot;status&quot;:&quot;DOWN&quot;}</code></pre></figure>
@@ -677,7 +677,7 @@ library-app-1  | Graceful shutdown complete
 $ docker compose down          # containers stop; pgdata volume keeps the data</code></pre></figure>
 <p><code>docker compose down</code> removes containers but keeps the <code>pgdata</code> volume, so the data is back on the next <code>up</code>. <code>down -v</code> deletes the volume too: use it only when the data must really go.</p>
 <p>Two small plain-Java programs model two decisions from this chapter: the default value when an environment variable is missing, and health <code>UP</code> only when both the app and the database answer. They do not run Docker or Actuator; the real proof is the Compose run above on your machine, after chapter 28 supplies the app. Guess: <code>8080</code> and <code>db</code>, then the <code>UP</code> and <code>DOWN</code> JSON.</p>
-<figure class="code"><figcaption><span>EnvConfig.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
+<figure class="code code--runnable"><figcaption><span>EnvConfig.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
 
 <span class="tok-k">import</span> java.util.Map;
 
@@ -694,11 +694,11 @@ $ docker compose down          # containers stop; pgdata volume keeps the data</
         System.out.println(port);
         System.out.println(host);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>8080
 db</code></pre></figure>
-<figure class="code"><figcaption><span>HealthStatus.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
+<figure class="code code--runnable"><figcaption><span>HealthStatus.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> HealthStatus {
     <span class="tok-k">static</span> String status(<span class="tok-k">boolean</span> appUp, <span class="tok-k">boolean</span> dbUp) {
@@ -713,7 +713,7 @@ db</code></pre></figure>
         System.out.println(status(<span class="tok-l">true</span>, <span class="tok-l">true</span>));
         System.out.println(status(<span class="tok-l">true</span>, <span class="tok-l">false</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{&quot;groups&quot;:[&quot;liveness&quot;,&quot;readiness&quot;],&quot;status&quot;:&quot;UP&quot;}
 {&quot;groups&quot;:[&quot;liveness&quot;,&quot;readiness&quot;],&quot;status&quot;:&quot;DOWN&quot;}</code></pre></figure>
@@ -761,6 +761,6 @@ db</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

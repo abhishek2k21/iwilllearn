@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -189,7 +189,7 @@ WHERE driver_id = 'drv_108' AND status = 'AVAILABLE'
 RETURNING driver_id;
 -- 0 rows means another rider claimed the driver first</code></pre></figure>
 <p>Pehla program ek samtal grid par chhota sa geo-index hai. Positions shehar ke kone se purab (x) aur uttar (y) kilometres mein hain, cells 2 km ke chaukor hain, aur search rider ka cell aur uske aath padosi padhti hai.</p>
-<figure class="code"><figcaption><span>GeoCells.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>GeoCells.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.Map;
@@ -231,7 +231,7 @@ RETURNING driver_id;
         }
         System.out.println(<span class="tok-s">&quot;candidates: &quot;</span> + found + <span class="tok-s">&quot; of &quot;</span> + drivers.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>rider cell 2,2
 d3 at 1.56 km
@@ -239,7 +239,7 @@ d1 at 0.22 km
 d2 at 1.70 km
 candidates: 3 of 4</code></pre></figure>
 <p>Doosra program drivers ko seedhi doori ki jagah ETA se rank karta hai, ek driver ko claim karta hai, aur capped surge fare nikaalta hai.</p>
-<figure class="code"><figcaption><span>DispatchClaim.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>DispatchClaim.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Comparator;
 <span class="tok-k">import</span> java.util.List;
 
@@ -273,7 +273,7 @@ candidates: 3 of 4</code></pre></figure>
         <span class="tok-k">long</span> fareMinor = Math.round(baseFareMinor * surge);
         System.out.printf(<span class="tok-s">&quot;surge %.2fx, fare %d paise%n&quot;</span>, surge, fareMinor);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>busyOne not available, skipped
 offered to sameRoad, eta 4 min
@@ -380,7 +380,7 @@ WHERE driver_id = 'drv_108' AND status = 'AVAILABLE'
 RETURNING driver_id;
 -- 0 rows means another rider claimed the driver first</code></pre></figure>
 <p>The first program is a tiny geo-index on a flat grid. Positions are kilometres east (x) and north (y) of a city corner, cells are 2 km squares, and the search reads the rider's cell plus its eight neighbours.</p>
-<figure class="code"><figcaption><span>GeoCells.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>GeoCells.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.Map;
@@ -422,7 +422,7 @@ RETURNING driver_id;
         }
         System.out.println(<span class="tok-s">&quot;candidates: &quot;</span> + found + <span class="tok-s">&quot; of &quot;</span> + drivers.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>rider cell 2,2
 d3 at 1.56 km
@@ -430,7 +430,7 @@ d1 at 0.22 km
 d2 at 1.70 km
 candidates: 3 of 4</code></pre></figure>
 <p>The second program ranks drivers by ETA rather than straight-line distance, claims one driver atomically in effect, and computes a capped surge fare.</p>
-<figure class="code"><figcaption><span>DispatchClaim.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>DispatchClaim.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Comparator;
 <span class="tok-k">import</span> java.util.List;
 
@@ -464,7 +464,7 @@ candidates: 3 of 4</code></pre></figure>
         <span class="tok-k">long</span> fareMinor = Math.round(baseFareMinor * surge);
         System.out.printf(<span class="tok-s">&quot;surge %.2fx, fare %d paise%n&quot;</span>, surge, fareMinor);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>busyOne not available, skipped
 offered to sameRoad, eta 4 min
@@ -523,6 +523,6 @@ surge 2.50x, fare 50000 paise</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

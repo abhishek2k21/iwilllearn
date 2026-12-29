@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -181,7 +181,7 @@
 <figure class="fig"><figcaption><strong>Majority par Raft commit</strong><span>Leader ek log entry replicate karta hai; paanch mein se majority use store kar le toh entry commit ho jaati hai aur kho nahi sakti.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 708 148" role="img" aria-label="Majority par Raft commit"><title>Majority par Raft commit</title><line class="fig__edge" x1="110.0" y1="21.0" x2="135.0" y2="21.0" /><polygon class="fig__head" points="142.0,21.0 135.0,25.0 135.0,17.0" /><line class="fig__edge" x1="326.0" y1="21.0" x2="351.0" y2="21.0" /><polygon class="fig__head" points="358.0,21.0 351.0,25.0 351.0,17.0" /><line class="fig__edge" x1="514.0" y1="21.0" x2="539.0" y2="21.0" /><polygon class="fig__head" points="546.0,21.0 539.0,25.0 539.0,17.0" /><line class="fig__edge" x1="121.0" y1="111.0" x2="146.0" y2="111.0" /><polygon class="fig__head" points="153.0,111.0 146.0,115.0 146.0,107.0" /><line class="fig__edge" x1="287.0" y1="111.0" x2="312.0" y2="111.0" /><polygon class="fig__head" points="319.0,111.0 312.0,115.0 312.0,107.0" /><line class="fig__edge" x1="467.0" y1="111.0" x2="492.0" y2="111.0" /><polygon class="fig__head" points="499.0,111.0 492.0,115.0 492.0,107.0" /><rect class="fig__box" x="0.0" y="0.0" width="108.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="54.0" y="21.0">Client write</tspan></text><rect class="fig__box" x="144.0" y="0.0" width="180.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="234.0" y="21.0">Leader entry jodta hai</tspan></text><rect class="fig__box" x="360.0" y="0.0" width="152.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="436.0" y="13.0">Do followers store</tspan><tspan x="436.0" y="30.0">karte hain</tspan></text><rect class="fig__box" x="548.0" y="0.0" width="144.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="620.0" y="21.0">3 of 5: committed</tspan></text><rect class="fig__box" x="3.0" y="90.0" width="116.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="61.0" y="111.0">Minority side</tspan></text><rect class="fig__box" x="155.0" y="90.0" width="130.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="220.0" y="103.0">Candidate votes</tspan><tspan x="220.0" y="120.0">maangta hai</tspan></text><rect class="fig__box" x="321.0" y="90.0" width="144.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="393.0" y="111.0">Sirf 2 of 5 votes</tspan></text><rect class="fig__box" x="501.0" y="90.0" width="188.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="595.0" y="103.0">Koi leader nahi, writes</tspan><tspan x="595.0" y="120.0">refused</tspan></text></svg></figure>
 <h3 id="hi-code-mein-quorum-math"><a href="#hi-code-mein-quorum-math" tabindex="-1">Code mein quorum math</a></h3>
 <p>Pehle guess karo: neeche ki teen read/write settings mein se kaunsi overlap ki guarantee deti hain?</p>
-<figure class="code"><figcaption><span>QuorumMathDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Majority sizes and the R + W &gt; N overlap rule.</span>
+<figure class="code code--runnable"><figcaption><span>QuorumMathDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Majority sizes and the R + W &gt; N overlap rule.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> QuorumMathDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> cluster(<span class="tok-k">int</span> n) {
         <span class="tok-k">int</span> quorum = n / <span class="tok-n">2</span> + <span class="tok-n">1</span>;
@@ -205,7 +205,7 @@
         check(<span class="tok-n">5</span>, <span class="tok-n">2</span>, <span class="tok-n">2</span>);
         check(<span class="tok-n">5</span>, <span class="tok-n">4</span>, <span class="tok-n">2</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>N=3 quorum=2 tolerates=1
 N=4 quorum=3 tolerates=1
@@ -215,7 +215,7 @@ N=5 W=3 R=3 overlap=true minShared=1
 N=5 W=2 R=2 overlap=false minShared=0
 N=5 W=4 R=2 overlap=true minShared=1</code></pre></figure>
 <p>Doosra program 5-node cluster mein term 7 par ek Raft commit aur ek failed minority election model karta hai.</p>
-<figure class="code"><figcaption><span>RaftCommitDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Commit needs a majority; a minority cannot elect a leader.</span>
+<figure class="code code--runnable"><figcaption><span>RaftCommitDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Commit needs a majority; a minority cannot elect a leader.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RaftCommitDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> n = <span class="tok-n">5</span>, quorum = n / <span class="tok-n">2</span> + <span class="tok-n">1</span>, stored = <span class="tok-n">1</span>; <span class="tok-c">// leader itself</span>
@@ -229,7 +229,7 @@ N=5 W=4 R=2 overlap=true minShared=1</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;minority votes=&quot;</span> + minorityVotes
                 + <span class="tok-s">&quot; leader=&quot;</span> + (minorityVotes &gt;= quorum));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>term 7 leader stored entry 42, count=1
 follower 1 stored, count=2
@@ -328,7 +328,7 @@ minority votes=2 leader=false</code></pre></figure>
 <figure class="fig"><figcaption><strong>Raft commit on a majority</strong><span>The leader replicates one log entry; once a majority of five store it, the entry is committed and cannot be lost.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 722 148" role="img" aria-label="Raft commit on a majority"><title>Raft commit on a majority</title><line class="fig__edge" x1="110.0" y1="21.0" x2="135.0" y2="21.0" /><polygon class="fig__head" points="142.0,21.0 135.0,25.0 135.0,17.0" /><line class="fig__edge" x1="312.0" y1="21.0" x2="337.0" y2="21.0" /><polygon class="fig__head" points="344.0,21.0 337.0,25.0 337.0,17.0" /><line class="fig__edge" x1="528.0" y1="21.0" x2="553.0" y2="21.0" /><polygon class="fig__head" points="560.0,21.0 553.0,25.0 553.0,17.0" /><line class="fig__edge" x1="139.0" y1="111.0" x2="164.0" y2="111.0" /><polygon class="fig__head" points="171.0,111.0 164.0,115.0 164.0,107.0" /><line class="fig__edge" x1="327.0" y1="111.0" x2="352.0" y2="111.0" /><polygon class="fig__head" points="359.0,111.0 352.0,115.0 352.0,107.0" /><line class="fig__edge" x1="507.0" y1="111.0" x2="532.0" y2="111.0" /><polygon class="fig__head" points="539.0,111.0 532.0,115.0 532.0,107.0" /><rect class="fig__box" x="0.0" y="0.0" width="108.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="54.0" y="21.0">Client write</tspan></text><rect class="fig__box" x="144.0" y="0.0" width="166.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="227.0" y="21.0">Leader appends entry</tspan></text><rect class="fig__box" x="346.0" y="0.0" width="180.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="436.0" y="21.0">Two followers store it</tspan></text><rect class="fig__box" x="562.0" y="0.0" width="144.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="634.0" y="21.0">3 of 5: committed</tspan></text><rect class="fig__box" x="21.0" y="90.0" width="116.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="79.0" y="111.0">Minority side</tspan></text><rect class="fig__box" x="173.0" y="90.0" width="152.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="249.0" y="103.0">Candidate asks for</tspan><tspan x="249.0" y="120.0">votes</tspan></text><rect class="fig__box" x="361.0" y="90.0" width="144.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="433.0" y="111.0">Only 2 of 5 votes</tspan></text><rect class="fig__box" x="541.0" y="90.0" width="144.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="613.0" y="103.0">No leader, writes</tspan><tspan x="613.0" y="120.0">refused</tspan></text></svg></figure>
 <h3 id="en-quorum-math-in-code"><a href="#en-quorum-math-in-code" tabindex="-1">Quorum math in code</a></h3>
 <p>Guess first: which of the three read/write settings below guarantee overlap?</p>
-<figure class="code"><figcaption><span>QuorumMathDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Majority sizes and the R + W &gt; N overlap rule.</span>
+<figure class="code code--runnable"><figcaption><span>QuorumMathDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Majority sizes and the R + W &gt; N overlap rule.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> QuorumMathDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> cluster(<span class="tok-k">int</span> n) {
         <span class="tok-k">int</span> quorum = n / <span class="tok-n">2</span> + <span class="tok-n">1</span>;
@@ -352,7 +352,7 @@ minority votes=2 leader=false</code></pre></figure>
         check(<span class="tok-n">5</span>, <span class="tok-n">2</span>, <span class="tok-n">2</span>);
         check(<span class="tok-n">5</span>, <span class="tok-n">4</span>, <span class="tok-n">2</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>N=3 quorum=2 tolerates=1
 N=4 quorum=3 tolerates=1
@@ -362,7 +362,7 @@ N=5 W=3 R=3 overlap=true minShared=1
 N=5 W=2 R=2 overlap=false minShared=0
 N=5 W=4 R=2 overlap=true minShared=1</code></pre></figure>
 <p>The second program models one Raft commit and one failed minority election in a 5-node cluster at term 7.</p>
-<figure class="code"><figcaption><span>RaftCommitDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Commit needs a majority; a minority cannot elect a leader.</span>
+<figure class="code code--runnable"><figcaption><span>RaftCommitDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Commit needs a majority; a minority cannot elect a leader.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RaftCommitDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> n = <span class="tok-n">5</span>, quorum = n / <span class="tok-n">2</span> + <span class="tok-n">1</span>, stored = <span class="tok-n">1</span>; <span class="tok-c">// leader itself</span>
@@ -376,7 +376,7 @@ N=5 W=4 R=2 overlap=true minShared=1</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;minority votes=&quot;</span> + minorityVotes
                 + <span class="tok-s">&quot; leader=&quot;</span> + (minorityVotes &gt;= quorum));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>term 7 leader stored entry 42, count=1
 follower 1 stored, count=2
@@ -435,6 +435,6 @@ minority votes=2 leader=false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

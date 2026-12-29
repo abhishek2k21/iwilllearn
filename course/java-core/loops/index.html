@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -155,14 +155,14 @@
 <p>Loop ek code ko baar-baar chalata hai. Har baar pehle condition check hoti hai. <code>true</code> hai to code chalta hai, phir condition dobara check hoti hai. <code>false</code> hote hi loop ruk jata hai. Kitni baar chalana hai pata ho to <code>for</code> use karte hain. Condition par rukna ho to <code>while</code> use karte hain.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
 <p>Pehle <code>for</code> loop se 1 se 5 tak print karo.</p>
-<figure class="code"><figcaption><span>Count.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Count {
+<figure class="code code--runnable"><figcaption><span>Count.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Count {
         <span class="tok-c">// chhota program, output neeche hai</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">1</span>; i &lt;= <span class="tok-n">5</span>; i++) {
             System.out.println(i);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 2
 3
@@ -181,7 +181,7 @@
 <p>Warning: <code>i++</code> bhool gaye to <code>i</code> hamesha <code>1</code> rahega, condition hamesha <code>true</code> rahegi, aur loop kabhi nahi rukega. Ise infinite loop kehte hain. Aisa ho to program band karke <code>i++</code> check karo.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Ab loop se 1 se 5 ka sum nikalo. Sum matlab total.</p>
-<figure class="code"><figcaption><span>Sum.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Sum {
+<figure class="code code--runnable"><figcaption><span>Sum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Sum {
         <span class="tok-c">// chhota program, output neeche hai</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> sum = <span class="tok-n">0</span>;
@@ -191,7 +191,7 @@
         }
         System.out.println(<span class="tok-s">&quot;Sum: &quot;</span> + sum);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 2
 3
@@ -208,7 +208,7 @@ Sum: 15</code></pre></figure>
 
 <p class="next-pointer">Agla chapter: <a href="../arrays/"><strong>Arrays</strong></a> — Array ek naam ke andar same-type values ki fixed-size, 0-indexed row store karta hai, aur java.util.Arrays helper methods deta hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Khud try karo: <code>while</code> se 5 se 1 tak ulta count print karo. <code>int i = 5;</code> se shuru karo, har baar print karke <code>i--;</code> likho. <code>i--</code> matlab value 1 kam.</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code"><figcaption><span>Countdown.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Countdown {
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>Countdown.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Countdown {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// khud try wala program</span>
         <span class="tok-k">int</span> i = <span class="tok-n">5</span>;
@@ -217,7 +217,7 @@ Sum: 15</code></pre></figure>
             i--;
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>5
 4
 3
@@ -269,14 +269,14 @@ Sum: 15</code></pre></figure>
 <p>A loop runs one piece of code again and again. Each time, the condition is checked first. If it is <code>true</code>, the code runs, then the condition is checked again. When it becomes <code>false</code>, the loop stops. If you know how many times to run, use <code>for</code>. If you stop based on a condition, use <code>while</code>.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
 <p>First, print 1 to 5 with a <code>for</code> loop.</p>
-<figure class="code"><figcaption><span>Count.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Count {
+<figure class="code code--runnable"><figcaption><span>Count.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Count {
         <span class="tok-c">// small program, output is below</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">1</span>; i &lt;= <span class="tok-n">5</span>; i++) {
             System.out.println(i);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 2
 3
@@ -295,7 +295,7 @@ Sum: 15</code></pre></figure>
 <p>Warning: if you forget <code>i++</code>, <code>i</code> stays <code>1</code>, the condition stays <code>true</code>, and the loop never stops. This is an infinite loop. Stop the program and check <code>i++</code>.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Now find the sum of 1 to 5. Sum means total.</p>
-<figure class="code"><figcaption><span>Sum.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Sum {
+<figure class="code code--runnable"><figcaption><span>Sum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Sum {
         <span class="tok-c">// small program, output is below</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> sum = <span class="tok-n">0</span>;
@@ -305,7 +305,7 @@ Sum: 15</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;Sum: &quot;</span> + sum);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 2
 3
@@ -322,7 +322,7 @@ Sum: 15</code></pre></figure>
 
 <p class="next-pointer">Next chapter: <a href="../arrays/"><strong>Arrays</strong></a> — An array stores a fixed-size, 0-indexed row of same-type values under one variable name, with utilities in java.util.Arrays.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Try it yourself: print 5 to 1 in reverse with <code>while</code>. Start with <code>int i = 5;</code>, print each time, then write <code>i--;</code>. <code>i--</code> means decrease by 1.</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code"><figcaption><span>Countdown.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Countdown {
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>Countdown.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Countdown {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// try-it-yourself program</span>
         <span class="tok-k">int</span> i = <span class="tok-n">5</span>;
@@ -331,7 +331,7 @@ Sum: 15</code></pre></figure>
             i--;
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>5
 4
 3
@@ -369,6 +369,6 @@ Sum: 15</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

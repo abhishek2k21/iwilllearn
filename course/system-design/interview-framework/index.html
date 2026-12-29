@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -177,7 +177,7 @@
 <p><strong>Deep dive (15 min).</strong> Code generation chuno, woh hissa jahan correctness ka jaal hai: do creators ko ek hi code kabhi nahi milna chahiye. Options: counter ko base62 mein encode karna (simple, sequential, guess ho sakta hai), random codes uniqueness check aur retry ke saath (guess mushkil, check zaroori), ya URL ko hash karna (ek URL, ek code — requirements ke hisaab se feature ya bug). Apna pick aur uski cost bolo; phir hot redirect path sambhaalo, jahan store ke saamne cache repeat clicks ko soak leta hai.</p>
 <p><strong>Bottlenecks aur trade-offs (5 min).</strong> Pehla bottleneck: clicks 100 guna badhein toh store ka read load, jiska jawab cache aur read replicas hain. Bola gaya trade-off: cached redirect deleted link ko expiry tak serve kar sakta hai. Zyada time mile toh agla step: creation par abuse aur rate limiting.</p>
 <p>Do chhote programs plan ko check karne layak banate hain. Pehla time boxes ko timeline ki tarah print karta hai. Output dekhne se pehle total guess karo.</p>
-<figure class="code"><figcaption><span>InterviewPlanDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Time boxes for a 45-minute design round, printed as a timeline.</span>
+<figure class="code code--runnable"><figcaption><span>InterviewPlanDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Time boxes for a 45-minute design round, printed as a timeline.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> InterviewPlanDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         String[] steps = {<span class="tok-s">&quot;clarify&quot;</span>, <span class="tok-s">&quot;estimate&quot;</span>, <span class="tok-s">&quot;high-level design&quot;</span>,
@@ -190,7 +190,7 @@
         }
         System.out.println(<span class="tok-s">&quot;total: &quot;</span> + clock + <span class="tok-s">&quot; minutes&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0-5 clarify
 5-10 estimate
@@ -200,7 +200,7 @@
 40-45 buffer
 total: 45 minutes</code></pre></figure>
 <p>Dusra program ek mock jawab ko illustrative rubric par score karta hai. Weights is lesson ke hain, kisi company ke nahi; baat yeh hai ki har signal ka weight hai, isliye step skip karne se points dikhte hue katte hain. Scores har signal par 5 mein se hain.</p>
-<figure class="code"><figcaption><span>RubricDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Illustrative rubric: skipping a step costs visible points.</span>
+<figure class="code code--runnable"><figcaption><span>RubricDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Illustrative rubric: skipping a step costs visible points.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RubricDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         String[] signals = {<span class="tok-s">&quot;framing&quot;</span>, <span class="tok-s">&quot;numbers&quot;</span>, <span class="tok-s">&quot;architecture&quot;</span>,
@@ -215,7 +215,7 @@ total: 45 minutes</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;total: &quot;</span> + total + <span class="tok-s">&quot;/100&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>framing: 16/20
 numbers: 9/15
@@ -306,7 +306,7 @@ total: 71/100</code></pre></figure>
 <p><strong>Deep dive (15 min).</strong> Pick code generation, the part with a correctness trap: two creators must never receive the same code. Options: a counter encoded in base62 (simple, sequential, guessable), random codes with a uniqueness check and retry (unguessable, needs the check), or hashing the URL (same URL, same code — a feature or a bug depending on requirements). State the pick and its cost; then handle the hot redirect path, where a cache in front of the store absorbs repeat clicks.</p>
 <p><strong>Bottlenecks and trade-offs (5 min).</strong> First bottleneck: the store's read load if clicks grow 100-fold, answered by the cache and read replicas. Trade-off named: cached redirects can serve a deleted link until expiry. Next step if given more time: abuse and rate limiting on creation.</p>
 <p>Two small programs make the plan checkable. The first prints the time boxes as a timeline. Guess the total before reading the output.</p>
-<figure class="code"><figcaption><span>InterviewPlanDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Time boxes for a 45-minute design round, printed as a timeline.</span>
+<figure class="code code--runnable"><figcaption><span>InterviewPlanDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Time boxes for a 45-minute design round, printed as a timeline.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> InterviewPlanDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         String[] steps = {<span class="tok-s">&quot;clarify&quot;</span>, <span class="tok-s">&quot;estimate&quot;</span>, <span class="tok-s">&quot;high-level design&quot;</span>,
@@ -319,7 +319,7 @@ total: 71/100</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;total: &quot;</span> + clock + <span class="tok-s">&quot; minutes&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0-5 clarify
 5-10 estimate
@@ -329,7 +329,7 @@ total: 71/100</code></pre></figure>
 40-45 buffer
 total: 45 minutes</code></pre></figure>
 <p>The second program scores a mock answer against an illustrative rubric. The weights are this lesson's, not any company's; the point is that every signal carries weight, so skipping a step costs visible points. Scores are out of 5 per signal.</p>
-<figure class="code"><figcaption><span>RubricDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Illustrative rubric: skipping a step costs visible points.</span>
+<figure class="code code--runnable"><figcaption><span>RubricDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Illustrative rubric: skipping a step costs visible points.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RubricDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         String[] signals = {<span class="tok-s">&quot;framing&quot;</span>, <span class="tok-s">&quot;numbers&quot;</span>, <span class="tok-s">&quot;architecture&quot;</span>,
@@ -344,7 +344,7 @@ total: 45 minutes</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;total: &quot;</span> + total + <span class="tok-s">&quot;/100&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>framing: 16/20
 numbers: 9/15
@@ -399,6 +399,6 @@ total: 71/100</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

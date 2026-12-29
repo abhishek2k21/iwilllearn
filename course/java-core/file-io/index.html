@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -171,7 +171,7 @@
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>Path</code></th><th scope="col"><code>writeString</code> / <code>readString</code></th><th scope="col"><code>BufferedReader</code></th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>File/directory ka address</td><td>Ek call mein poora UTF-8 text</td><td>Line-by-line buffered stream</td></tr><tr><th scope="row">Syntax</th><td><code>Path.of(&quot;note.txt&quot;)</code></td><td><code>Files.readString(note)</code></td><td><code>Files.newBufferedReader(note)</code></td></tr><tr><th scope="row">Kab use karo</th><td>Har file operation</td><td>Chhoti configs ya notes</td><td>Bade logs ya early-exit scans</td></tr><tr><th scope="row">Common pitfall</th><td>Maanna ki <code>Path.of</code> file kholta hai</td><td>Badi files par <code>readString</code> chalana</td><td>Try-with-resources bhoolna ya EOF <code>null</code> print karna</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle, <code>NoteFile</code> <code>note.txt</code> mein <code>&quot;hello&quot;</code> likh kar ek call mein wapas padhta hai.</p>
-<figure class="code"><figcaption><span>NoteFile.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.nio.file.Files;
+<figure class="code code--runnable"><figcaption><span>NoteFile.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> NoteFile {
@@ -181,12 +181,12 @@
         Files.writeString(note, <span class="tok-s">&quot;hello&quot;</span>);
         System.out.println(Files.readString(note));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>hello</code></pre></figure>
 <ul><li><code>Files.writeString</code> default mein UTF-8 use karta hai aur agar <code>note.txt</code> pehle se ho to use overwrite kar deta hai.</li></ul>
 <p>Agle example mein <code>LineRead</code> do lines likh kar <code>BufferedReader</code> se ek-ek karke padhta hai.</p>
-<figure class="code"><figcaption><span>LineRead.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.io.BufferedReader;
+<figure class="code code--runnable"><figcaption><span>LineRead.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.io.BufferedReader;
 <span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 
@@ -200,7 +200,7 @@
             System.out.println(reader.readLine());
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 Rahul</code></pre></figure>
@@ -282,7 +282,7 @@ Rahul</code></pre></figure>
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>Path</code></th><th scope="col"><code>writeString</code> / <code>readString</code></th><th scope="col"><code>BufferedReader</code></th></tr></thead><tbody><tr><th scope="row">What it is</th><td>File/directory address</td><td>Whole UTF-8 text in one call</td><td>Line-by-line buffered stream</td></tr><tr><th scope="row">Syntax</th><td><code>Path.of(&quot;note.txt&quot;)</code></td><td><code>Files.readString(note)</code></td><td><code>Files.newBufferedReader(note)</code></td></tr><tr><th scope="row">Best suited for</th><td>Every file operation</td><td>Small configs or notes</td><td>Large logs or early-exit scans</td></tr><tr><th scope="row">Common pitfall</th><td>Thinking <code>Path.of</code> opens the file</td><td>Using <code>readString</code> on huge files</td><td>Skipping try-with-resources or printing EOF <code>null</code></td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, <code>NoteFile</code> writes <code>&quot;hello&quot;</code> to <code>note.txt</code> and reads it back in one call.</p>
-<figure class="code"><figcaption><span>NoteFile.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.nio.file.Files;
+<figure class="code code--runnable"><figcaption><span>NoteFile.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> NoteFile {
@@ -292,12 +292,12 @@ Rahul</code></pre></figure>
         Files.writeString(note, <span class="tok-s">&quot;hello&quot;</span>);
         System.out.println(Files.readString(note));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>hello</code></pre></figure>
 <ul><li><code>Files.writeString</code> defaults to UTF-8 and overwrites existing content if <code>note.txt</code> already exists.</li></ul>
 <p>Next, <code>LineRead</code> writes two lines and reads them back one at a time with <code>BufferedReader</code>.</p>
-<figure class="code"><figcaption><span>LineRead.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.io.BufferedReader;
+<figure class="code code--runnable"><figcaption><span>LineRead.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.io.BufferedReader;
 <span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 
@@ -311,7 +311,7 @@ Rahul</code></pre></figure>
             System.out.println(reader.readLine());
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 Rahul</code></pre></figure>
@@ -363,6 +363,6 @@ Rahul</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

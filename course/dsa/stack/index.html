@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -167,7 +167,7 @@
 <h4 id="hi-11-parentheses"><a href="#hi-11-parentheses" tabindex="-1">1.1 Parentheses</a></h4>
 <p><code>({[]})</code> mein <code>(</code>, <code>{</code>, <code>[</code> push hote hain, aur har closer top opener se match hokar pop karta hai, jisse <code>isEmpty</code> <code>true</code> deta hai.</p>
 <p>Iske ulat <code>(]</code> mein <code>(</code> push hota hai, par <code>]</code> top par <code>[</code> ki jagah <code>(</code> dekhkar turant <code>false</code> return karta hai—agar sirf <code>(</code> push karke har doosre char par pop karein to <code>(]</code> galat tarike se <code>true</code> de dega. Isi tarah <code>(()</code> mein ant mein ek <code>(</code> bach jaata hai, isliye <code>isEmpty</code> <code>false</code> aata hai.</p>
-<figure class="code"><figcaption><span>ValidParens.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>ValidParens.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> ValidParens {
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> ok(String s) {
@@ -194,7 +194,7 @@
         System.out.println(ok(<span class="tok-s">&quot;(]&quot;</span>));
         System.out.println(ok(<span class="tok-s">&quot;(()&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false
@@ -207,7 +207,7 @@ false</code></pre></figure>
 <p>Array <code>2, 1, 3</code> hai. <code>2</code> ka next greater <code>3</code> hai. Beech ka <code>1</code> chhota hai, isliye woh <code>2</code> ka jawab nahi hai. <code>1</code> ka next greater bhi <code>3</code> hai. <code>3</code> ke right mein koi index nahi, isliye <code>-1</code>. Teen <code>println</code> yahi order dikhate hain.</p>
 <h4 id="hi-22-drop-smaller-candidates"><a href="#hi-22-drop-smaller-candidates" tabindex="-1">2.2 Drop smaller candidates</a></h4>
 <p>Scan right se chalta hai: pehle <code>3</code> stack par chadhta hai aur uska jawab <code>-1</code> hota hai kyunki stack khali tha. Phir <code>1</code> aata hai aur top par <code>3</code> ko bada dekhkar apna jawab <code>3</code> rakhta hai aur khud push ho jaata hai. Phir <code>2</code> aata hai: top <code>1</code> chhota hai isliye pop hota hai, aur ab top <code>3</code> bada hai isliye <code>2</code> ka jawab <code>peek</code> se <code>3</code> milta hai. Jo chhota pop ho chuka, woh wapas nahi aata.</p>
-<figure class="code"><figcaption><span>NextGreater.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>NextGreater.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> NextGreater {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -224,7 +224,7 @@ false</code></pre></figure>
         System.out.println(ans[<span class="tok-n">1</span>]);
         System.out.println(ans[<span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 3
@@ -242,7 +242,7 @@ false</code></pre></figure>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Naye input <code>&quot;{[()]}&quot;</code> aur <code>&quot;(]&quot;</code> mein pehla <code>true</code> aur doosra <code>false</code> kyun deta hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>&quot;{[()]}&quot;</code> mein <code>{</code>, <code>[</code>, <code>(</code> push hote hain aur har closer top opener se match hokar pop karta hai, jisse ant mein stack khali (<code>true</code>) rehta hai. <code>&quot;(]&quot;</code> mein <code>(</code> push hota hai, par <code>]</code> usse match nahi hota isliye turant <code>false</code> aata hai.</p>
-<figure class="code"><figcaption><span>Dsa11Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>Dsa11Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa11Q1 {
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> ok(String s) {
@@ -263,13 +263,13 @@ false</code></pre></figure>
         System.out.println(ok(<span class="tok-s">&quot;{[()]}&quot;</span>));
         System.out.println(ok(<span class="tok-s">&quot;(]&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure></div></details>
 <ol start="2"><li>Naye input <code>((()</code> par yeh end pe <code>false</code> kyun hai, jabki ek <code>)</code> ne pop kar liya?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>false</code>, kyunki do <code>(</code> reh jaate hain. Teen push hue the aur ek pop hua. Beech mein close ka open maujood tha, isliye crash nahi. Galti end ki bachi hui cheez hai: <code>isEmpty</code> <code>false</code> hai aur <code>size</code> <code>2</code> hai.</p>
-<figure class="code"><figcaption><span>Dsa11Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>Dsa11Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa11Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -283,13 +283,13 @@ false</code></pre></figure></div></details>
         System.out.println(stack.isEmpty());
         System.out.println(stack.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 2</code></pre></figure></div></details>
 <ol start="3"><li>Khali stack pe <code>)</code> aaye to <code>pop</code> se pehle <code>isEmpty</code> kyun dekhte hain?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>isEmpty</code> pehle isliye hai kyunki khali <code>ArrayDeque</code> pe <code>pop</code> exception deta hai. <code>)</code> ka jawab <code>false</code> hai, crash nahi. Method turant <code>false</code> return karta hai. <code>pop</code> chalta hi nahi.</p>
-<figure class="code"><figcaption><span>Dsa11Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>Dsa11Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa11Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -305,7 +305,7 @@ false</code></pre></figure></div></details>
         <span class="tok-k">if</span> (ok) ok = stack.isEmpty();
         System.out.println(ok);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false</code></pre></figure></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -370,7 +370,7 @@ false</code></pre></figure></div></details>
 <h4 id="en-11-parentheses"><a href="#en-11-parentheses" tabindex="-1">1.1 Parentheses</a></h4>
 <p><code>({[]})</code> pushes <code>(</code>, <code>{</code>, <code>[</code>, then each closer matches and pops the top opener so <code>isEmpty</code> returns <code>true</code>.</p>
 <p>By contrast, <code>(]</code> pushes <code>(</code>, then <code>]</code> sees <code>(</code> on top instead of <code>[</code> and immediately returns <code>false</code>—a naive check that only pushes <code>(</code> and pops on any other character would wrongly return <code>true</code> here. Similarly, <code>(()</code> leaves one <code>(</code> on the stack at the end, so <code>isEmpty</code> returns <code>false</code>.</p>
-<figure class="code"><figcaption><span>ValidParens.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>ValidParens.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> ValidParens {
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> ok(String s) {
@@ -397,7 +397,7 @@ false</code></pre></figure></div></details>
         System.out.println(ok(<span class="tok-s">&quot;(]&quot;</span>));
         System.out.println(ok(<span class="tok-s">&quot;(()&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false
@@ -410,7 +410,7 @@ false</code></pre></figure>
 <p>The array is <code>2, 1, 3</code>. The next greater of <code>2</code> is <code>3</code>. The <code>1</code> in the middle is smaller, so it is not the answer for <code>2</code>. The next greater of <code>1</code> is also <code>3</code>. Nothing sits to the right of <code>3</code>, so the answer is <code>-1</code>. Three prints show that order.</p>
 <h4 id="en-22-drop-smaller-candidates"><a href="#en-22-drop-smaller-candidates" tabindex="-1">2.2 Drop smaller candidates</a></h4>
 <p>The scan starts at the right: <code>3</code> is pushed first with answer <code>-1</code> because the stack is empty. Next, <code>1</code> arrives and sees <code>3</code> on top—since <code>3</code> is bigger, <code>1</code> gets <code>3</code> and is pushed onto the stack. Finally, <code>2</code> arrives and sees <code>1</code> on top: <code>1</code> is smaller so it pops, revealing <code>3</code> which is bigger, so <code>2</code> gets <code>3</code> via <code>peek</code> without removing <code>3</code>. Any smaller value that already popped never comes back.</p>
-<figure class="code"><figcaption><span>NextGreater.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>NextGreater.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> NextGreater {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -427,7 +427,7 @@ false</code></pre></figure>
         System.out.println(ans[<span class="tok-n">1</span>]);
         System.out.println(ans[<span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 3
@@ -446,7 +446,7 @@ false</code></pre></figure>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>On a new input <code>&quot;{[()]}&quot;</code> vs <code>&quot;(]&quot;</code>, why does the first return <code>true</code> while the second returns <code>false</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>&quot;{[()]}&quot;</code> pushes <code>{</code>, <code>[</code>, <code>(</code>, then each closer matches and pops the exact opener on top, leaving the stack empty (<code>true</code>). In <code>&quot;(]&quot;</code>, <code>(</code> is pushed, then <code>]</code> does not match <code>(</code>, so it returns <code>false</code> immediately.</p>
-<figure class="code"><figcaption><span>Dsa11Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>Dsa11Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa11Q1 {
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> ok(String s) {
@@ -467,13 +467,13 @@ false</code></pre></figure>
         System.out.println(ok(<span class="tok-s">&quot;{[()]}&quot;</span>));
         System.out.println(ok(<span class="tok-s">&quot;(]&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure></div></details>
 <ol start="2"><li>On a new input <code>((()</code>, why is it <code>false</code> at the end, even though one <code>)</code> already popped?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> It is <code>false</code> because two <code>(</code> remain. There were three pushes and one pop. The close had an open before it, so nothing crashed. The mistake is the leftover opens at the end: <code>isEmpty</code> is <code>false</code> and <code>size</code> is <code>2</code>.</p>
-<figure class="code"><figcaption><span>Dsa11Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>Dsa11Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa11Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -487,13 +487,13 @@ false</code></pre></figure></div></details>
         System.out.println(stack.isEmpty());
         System.out.println(stack.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 2</code></pre></figure></div></details>
 <ol start="3"><li>When <code>)</code> arrives on an empty stack, why do you check <code>isEmpty</code> before <code>pop</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>isEmpty</code> comes first because <code>pop</code> on an empty <code>ArrayDeque</code> throws. The answer for <code>)</code> is <code>false</code>, not a crash. The method returns <code>false</code> at once. <code>pop</code> never runs.</p>
-<figure class="code"><figcaption><span>Dsa11Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>Dsa11Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa11Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -509,7 +509,7 @@ false</code></pre></figure></div></details>
         <span class="tok-k">if</span> (ok) ok = stack.isEmpty();
         System.out.println(ok);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false</code></pre></figure></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -548,6 +548,6 @@ false</code></pre></figure></div></details>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

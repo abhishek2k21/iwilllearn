@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -161,7 +161,7 @@
 <p><code>40, 20, 40, 10</code> par <code>40</code> ki ginti index <code>0</code> par <code>1</code> aur index <code>2</code> par <code>2</code> hoti hai, jabki <code>20</code> aur <code>10</code> se count nahi badalta, isliye pehli line <code>2</code> print hoti hai.</p>
 <p>Adjacent sums <code>40 + 20 = 60</code>, <code>20 + 40 = 60</code>, aur <code>40 + 10 = 50</code> hain, isliye best <code>60</code> rehta hai aur doosri line <code>60</code> aati hai.</p>
 <p>In-place sort ke baad <code>10, 20, 40, 40</code> par left <code>10</code> par aur right aakhri <code>40</code> par hota hai. <code>10 + 40 = 50</code> <code>60</code> se chhota hone ke kaaran left aage badh kar <code>20</code> par aata hai, jahan <code>20 + 40 = 60</code> milne par <code>1</code> print hota hai. Original unsorted order par two pointers mat chalayein kyunki right end <code>10</code> sabse bada number nahi hai aur rule toot jaata hai—isliye pehle sort karna zaroori hai. Agar sorted array par target <code>100</code> hota to sabse bada pair <code>40 + 40 = 80</code> bhi kam padta aur <code>0</code> print hota.</p>
-<figure class="code"><figcaption><span>MessBoard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>MessBoard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> MessBoard {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -180,12 +180,12 @@
         System.out.println(count);
         System.out.println(best);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 60</code></pre></figure>
 <p><code>MessBoard</code> pehle <code>HashMap</code> se <code>40</code> ki ginti <code>2</code> print karta hai, phir width <code>2</code> ki sliding window se best adjacent sum <code>60</code> print karta hai.</p>
-<figure class="code"><figcaption><span>PairSum.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>PairSum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PairSum {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -203,7 +203,7 @@
         }
         System.out.println(found);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1</code></pre></figure>
 <p><code>PairSum</code> sorted line pe target <code>60</code> dhoondhta hai. Print <code>1</code> matlab pair mila. <code>0</code> hota agar target is line pe na hota.</p>
@@ -282,7 +282,7 @@
 <p>On <code>40, 20, 40, 10</code>, counting <code>40</code> increments at index <code>0</code> (<code>1</code>) and index <code>2</code> (<code>2</code>), while <code>20</code> and <code>10</code> leave it unchanged, printing <code>2</code> on the first line.</p>
 <p>The adjacent sums are <code>40 + 20 = 60</code>, <code>20 + 40 = 60</code>, and <code>40 + 10 = 50</code>, so the best sum stays <code>60</code> on the second line.</p>
 <p>After sorting <code>a</code> in-place to <code>10, 20, 40, 40</code>, left starts at <code>10</code> and right starts at the last <code>40</code>. Since <code>10 + 40 = 50</code> is less than <code>60</code>, left moves forward to <code>20</code>, where <code>20 + 40 = 60</code> matches and prints <code>1</code>. Never run two pointers on the unsorted original array: the right end would be <code>10</code> instead of the largest value, breaking the rule—which is why sorting comes first.</p>
-<figure class="code"><figcaption><span>MessBoard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>MessBoard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> MessBoard {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -301,12 +301,12 @@
         System.out.println(count);
         System.out.println(best);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 60</code></pre></figure>
 <p><code>MessBoard</code> first uses a <code>HashMap</code> to print <code>2</code> (the count of <code>40</code>), then uses a width-<code>2</code> sliding window to print <code>60</code> (the best adjacent sum).</p>
-<figure class="code"><figcaption><span>PairSum.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>PairSum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PairSum {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -324,7 +324,7 @@
         }
         System.out.println(found);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1</code></pre></figure>
 <p><code>PairSum</code> looks for the target <code>60</code> on the sorted line. The print <code>1</code> means a pair was found. It would be <code>0</code> if the target were not on this line.</p>
@@ -384,6 +384,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

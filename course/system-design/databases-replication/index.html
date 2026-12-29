@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -183,7 +183,7 @@
 FROM pg_stat_replication;</code></pre></figure>
 <h3 id="hi-code-mein-lag-aur-read-your-writes"><a href="#hi-code-mein-lag-aur-read-your-writes" tabindex="-1">Code mein lag aur read-your-writes</a></h3>
 <p>Yeh program ek leader aur 40 ms peeche wale ek follower ko simulate karta hai. Clock ek plain counter hai, isliye output kabhi nahi badalta. Guess karo: kin times par replica read &quot;stale&quot; bolega?</p>
-<figure class="code"><figcaption><span>ReplicationLagDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// One leader, one follower 40 ms behind: reads can miss fresh writes.</span>
+<figure class="code code--runnable"><figcaption><span>ReplicationLagDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// One leader, one follower 40 ms behind: reads can miss fresh writes.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ReplicationLagDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> primaryVersion = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">int</span> replicaVersion = <span class="tok-n">0</span>;
@@ -219,7 +219,7 @@ FROM pg_stat_replication;</code></pre></figure>
         readReplica(<span class="tok-n">80</span>);
         readReplica(<span class="tok-n">110</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>t=0 write v1 on primary, replica applies at t=40
 t=10 replica read -&gt; v0 (stale)
@@ -229,7 +229,7 @@ t=60 write v2 on primary, replica applies at t=100
 t=80 replica read -&gt; v1 (stale)
 t=110 replica read -&gt; v2</code></pre></figure>
 <p>Doosra program sync chunne ki keemat batata hai aur fencing dikhata hai: purane epoch wala purana leader mana kar diya jaata hai.</p>
-<figure class="code"><figcaption><span>SyncVsAsyncDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Async vs sync: latency paid per write vs writes lost on failover.</span>
+<figure class="code code--runnable"><figcaption><span>SyncVsAsyncDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Async vs sync: latency paid per write vs writes lost on failover.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> SyncVsAsyncDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> writesPerSecond = <span class="tok-n">5000</span>;
@@ -244,7 +244,7 @@ t=110 replica read -&gt; v2</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;old leader (epoch &quot;</span> + oldLeaderEpoch + <span class="tok-s">&quot;) write accepted: &quot;</span> + (oldLeaderEpoch == currentEpoch));
         System.out.println(<span class="tok-s">&quot;new leader (epoch &quot;</span> + currentEpoch + <span class="tok-s">&quot;) write accepted: &quot;</span> + (currentEpoch == currentEpoch));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>async: commit in 1.5 ms, up to 200 writes lost if leader dies
 sync: commit in 4.0 ms, 0 acknowledged writes lost
@@ -345,7 +345,7 @@ new leader (epoch 2) write accepted: true</code></pre></figure>
 FROM pg_stat_replication;</code></pre></figure>
 <h3 id="en-lag-and-read-your-writes-in-code"><a href="#en-lag-and-read-your-writes-in-code" tabindex="-1">Lag and read-your-writes in code</a></h3>
 <p>This program simulates one leader and one follower with a fixed 40 ms lag. The clock is a plain counter, so the output never changes. Guess first: at which times does the replica read say &quot;stale&quot;?</p>
-<figure class="code"><figcaption><span>ReplicationLagDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// One leader, one follower 40 ms behind: reads can miss fresh writes.</span>
+<figure class="code code--runnable"><figcaption><span>ReplicationLagDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// One leader, one follower 40 ms behind: reads can miss fresh writes.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ReplicationLagDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> primaryVersion = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">int</span> replicaVersion = <span class="tok-n">0</span>;
@@ -381,7 +381,7 @@ FROM pg_stat_replication;</code></pre></figure>
         readReplica(<span class="tok-n">80</span>);
         readReplica(<span class="tok-n">110</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>t=0 write v1 on primary, replica applies at t=40
 t=10 replica read -&gt; v0 (stale)
@@ -391,7 +391,7 @@ t=60 write v2 on primary, replica applies at t=100
 t=80 replica read -&gt; v1 (stale)
 t=110 replica read -&gt; v2</code></pre></figure>
 <p>The second program prices the sync choice and shows fencing: an old leader with a stale epoch is refused.</p>
-<figure class="code"><figcaption><span>SyncVsAsyncDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Async vs sync: latency paid per write vs writes lost on failover.</span>
+<figure class="code code--runnable"><figcaption><span>SyncVsAsyncDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Async vs sync: latency paid per write vs writes lost on failover.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> SyncVsAsyncDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> writesPerSecond = <span class="tok-n">5000</span>;
@@ -406,7 +406,7 @@ t=110 replica read -&gt; v2</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;old leader (epoch &quot;</span> + oldLeaderEpoch + <span class="tok-s">&quot;) write accepted: &quot;</span> + (oldLeaderEpoch == currentEpoch));
         System.out.println(<span class="tok-s">&quot;new leader (epoch &quot;</span> + currentEpoch + <span class="tok-s">&quot;) write accepted: &quot;</span> + (currentEpoch == currentEpoch));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>async: commit in 1.5 ms, up to 200 writes lost if leader dies
 sync: commit in 4.0 ms, 0 acknowledged writes lost
@@ -465,6 +465,6 @@ new leader (epoch 2) write accepted: true</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

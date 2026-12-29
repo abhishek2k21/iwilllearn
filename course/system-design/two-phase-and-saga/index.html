@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -176,7 +176,7 @@
 <p>2PC ke liye keemat lock ke neeche ka samay hai. Coordinator prepare ke baad 10 minutes down rahe toh prepared rows un 10 minutes tak locked rehti hain, aur wahi seat ya account chhoone wala har transaction rukta ya fail hota hai. Blocking keemat coordinator downtime se badhti hai, tumhare traffic se nahi.</p>
 <h3 id="hi-code-mein-2pc-aur-in-doubt-window"><a href="#hi-code-mein-2pc-aur-in-doubt-window" tabindex="-1">Code mein 2PC aur in-doubt window</a></h3>
 <p>Yeh program prepare, lock count, aur coordinator crash model karta hai. Pehle guess karo: crash ke baad kitne locks pakde hain?</p>
-<figure class="code"><figcaption><span>TwoPcDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// 2PC: prepare holds locks; a silent coordinator leaves them held.</span>
+<figure class="code code--runnable"><figcaption><span>TwoPcDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// 2PC: prepare holds locks; a silent coordinator leaves them held.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> TwoPcDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         String[] participants = {<span class="tok-s">&quot;payment&quot;</span>, <span class="tok-s">&quot;seat&quot;</span>};
@@ -194,14 +194,14 @@
         }
         System.out.println(<span class="tok-s">&quot;locks held now = &quot;</span> + locksHeld);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>payment prepared, vote yes, locks held = 1
 seat prepared, vote yes, locks held = 2
 coordinator silent: in-doubt, participants must wait
 locks held now = 2</code></pre></figure>
 <p>Doosra program saga chalata hai jahan seat step fail hota hai aur refund compensation retry hota hai.</p>
-<figure class="code"><figcaption><span>SagaDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Saga: seat fails after payment; refund compensation is idempotent.</span>
+<figure class="code code--runnable"><figcaption><span>SagaDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Saga: seat fails after payment; refund compensation is idempotent.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> SagaDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> refundsDone = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> refundedPayment42 = <span class="tok-l">false</span>;
@@ -225,7 +225,7 @@ locks held now = 2</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;refunds executed = &quot;</span> + refundsDone);
         System.out.println(<span class="tok-s">&quot;seat release not needed: seat was never created&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>step 1: payment charged (pay_42), committed, lock released
 step 2: seat reservation failed
@@ -325,7 +325,7 @@ seat release not needed: seat was never created</code></pre></figure>
 <p>For 2PC, the cost is time under lock. If the coordinator is down for 10 minutes after prepare, the prepared rows stay locked for those 10 minutes, and every transaction touching the same seat or account waits or fails. Blocking cost grows with coordinator downtime, not with your traffic.</p>
 <h3 id="en-2pc-and-the-in-doubt-window-in-code"><a href="#en-2pc-and-the-in-doubt-window-in-code" tabindex="-1">2PC and the in-doubt window in code</a></h3>
 <p>This program models prepare, the lock count, and a coordinator crash. Guess first: after the crash, how many locks are held?</p>
-<figure class="code"><figcaption><span>TwoPcDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// 2PC: prepare holds locks; a silent coordinator leaves them held.</span>
+<figure class="code code--runnable"><figcaption><span>TwoPcDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// 2PC: prepare holds locks; a silent coordinator leaves them held.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> TwoPcDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         String[] participants = {<span class="tok-s">&quot;payment&quot;</span>, <span class="tok-s">&quot;seat&quot;</span>};
@@ -343,14 +343,14 @@ seat release not needed: seat was never created</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;locks held now = &quot;</span> + locksHeld);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>payment prepared, vote yes, locks held = 1
 seat prepared, vote yes, locks held = 2
 coordinator silent: in-doubt, participants must wait
 locks held now = 2</code></pre></figure>
 <p>The second program runs a saga where the seat step fails and the refund compensation is retried.</p>
-<figure class="code"><figcaption><span>SagaDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Saga: seat fails after payment; refund compensation is idempotent.</span>
+<figure class="code code--runnable"><figcaption><span>SagaDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Saga: seat fails after payment; refund compensation is idempotent.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> SagaDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> refundsDone = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> refundedPayment42 = <span class="tok-l">false</span>;
@@ -374,7 +374,7 @@ locks held now = 2</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;refunds executed = &quot;</span> + refundsDone);
         System.out.println(<span class="tok-s">&quot;seat release not needed: seat was never created&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>step 1: payment charged (pay_42), committed, lock released
 step 2: seat reservation failed
@@ -439,6 +439,6 @@ seat release not needed: seat was never created</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -165,7 +165,7 @@
 <p>Har arm mein <code>case Student student -&gt; student.name()</code> ek hi saath do kaam karta hai: runtime par <code>pass instanceof Student</code> check karta hai aur <code>student</code> ko <code>Student</code> type ke saath us arm mein bind kar deta hai. Jin domain models mein fixed variants hon (jaise payment states ya pass types) unhe seal karo, aur plugins ya callbacks ke liye open interfaces rakho.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle pattern matching se har subtype ka label nikalne ke liye <code>Pass</code> par exhaustively switch karein.</p>
-<figure class="code"><figcaption><span>SealedPass.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SealedPass {
+<figure class="code code--runnable"><figcaption><span>SealedPass.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SealedPass {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// every permitted type is named</span>
         Pass pass = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -182,12 +182,12 @@
 
 <span class="tok-k">sealed</span> <span class="tok-k">interface</span> Pass <span class="tok-k">permits</span> Student, Staff {}
 <span class="tok-k">record</span> Student(String name) <span class="tok-k">implements</span> Pass {}
-<span class="tok-k">record</span> Staff(String desk) <span class="tok-k">implements</span> Pass {}</code></pre></figure>
+<span class="tok-k">record</span> Staff(String desk) <span class="tok-k">implements</span> Pass {}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 gate</code></pre></figure>
 <p>Agla, usi closed hierarchy par bina <code>default</code> ke fees calculate karein.</p>
-<figure class="code"><figcaption><span>SealedFee.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SealedFee {
+<figure class="code code--runnable"><figcaption><span>SealedFee.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SealedFee {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the switch names every permitted type</span>
         System.out.println(fee(<span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>)));
@@ -203,7 +203,7 @@ gate</code></pre></figure>
 
 <span class="tok-k">sealed</span> <span class="tok-k">interface</span> Pass <span class="tok-k">permits</span> Student, Staff {}
 <span class="tok-k">record</span> Student(String name) <span class="tok-k">implements</span> Pass {}
-<span class="tok-k">record</span> Staff(String desk) <span class="tok-k">implements</span> Pass {}</code></pre></figure>
+<span class="tok-k">record</span> Staff(String desk) <span class="tok-k">implements</span> Pass {}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
 0</code></pre></figure>
@@ -278,7 +278,7 @@ gate</code></pre></figure>
 <p>In each arm, <code>case Student student -&gt; student.name()</code> does two things in one step: it checks <code>pass instanceof Student</code> at runtime and binds <code>student</code> with type <code>Student</code> inside that arm. Seal domain models that have a fixed set of variants (like payment states or pass types), and leave open interfaces for plugins or callbacks.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, switch exhaustively on <code>Pass</code> to extract each subtype's label with pattern matching.</p>
-<figure class="code"><figcaption><span>SealedPass.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SealedPass {
+<figure class="code code--runnable"><figcaption><span>SealedPass.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SealedPass {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// every permitted type is named</span>
         Pass pass = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -295,12 +295,12 @@ gate</code></pre></figure>
 
 <span class="tok-k">sealed</span> <span class="tok-k">interface</span> Pass <span class="tok-k">permits</span> Student, Staff {}
 <span class="tok-k">record</span> Student(String name) <span class="tok-k">implements</span> Pass {}
-<span class="tok-k">record</span> Staff(String desk) <span class="tok-k">implements</span> Pass {}</code></pre></figure>
+<span class="tok-k">record</span> Staff(String desk) <span class="tok-k">implements</span> Pass {}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 gate</code></pre></figure>
 <p>Next, compute fees over the same closed hierarchy without needing <code>default</code>.</p>
-<figure class="code"><figcaption><span>SealedFee.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SealedFee {
+<figure class="code code--runnable"><figcaption><span>SealedFee.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SealedFee {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the switch names every permitted type</span>
         System.out.println(fee(<span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>)));
@@ -316,7 +316,7 @@ gate</code></pre></figure>
 
 <span class="tok-k">sealed</span> <span class="tok-k">interface</span> Pass <span class="tok-k">permits</span> Student, Staff {}
 <span class="tok-k">record</span> Student(String name) <span class="tok-k">implements</span> Pass {}
-<span class="tok-k">record</span> Staff(String desk) <span class="tok-k">implements</span> Pass {}</code></pre></figure>
+<span class="tok-k">record</span> Staff(String desk) <span class="tok-k">implements</span> Pass {}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
 0</code></pre></figure>
@@ -367,6 +367,6 @@ gate</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

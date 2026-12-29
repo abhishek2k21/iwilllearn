@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -179,7 +179,7 @@
 <p>Arrivals λ = 200 per second, average samay W = 0.5 second: L = 200 × 0.5 = 100 in flight. Slowdown W ko 2 second kare toh L = 200 × 2 = 400 — traffic badle bina chaar guna concurrent kaam. Concurrency 150 par baandho toh extra jaanboojh kar shed ya queue hota hai, galti se 400 tak jama hone ki jagah.</p>
 <p>Drain check: backlog 6,000, service 100 per second, arrivals 80 per second. Net drain 20 per second use 6,000 / 20 = 300 second, 5 minute, mein saaf karta hai. Arrivals 100 per second hon toh net drain zero aur backlog permanent, jab tak capacity ya shedding na badle.</p>
 <p>Pehla program overflow shed karti bounded queue dikhata hai. Guess karo 6 arrivals mein se kitne accept honge.</p>
-<figure class="code"><figcaption><span>BoundedQueueDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>BoundedQueueDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Queue;
 
 <span class="tok-c">// A bounded queue sheds overflow instead of growing without limit.</span>
@@ -205,13 +205,13 @@
         queue.add(<span class="tok-s">&quot;m8&quot;</span>);
         System.out.println(<span class="tok-s">&quot;after 2 more arrivals, queue size=&quot;</span> + queue.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (haath se trace kiya; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>arrivals=6 accepted=4 shed=2 queue size=4
 after processing 2, queue size=2
 after 2 more arrivals, queue size=4</code></pre></figure>
 <p>Doosra program attempts cap karke poison message DLQ mein park karta hai; sehatmand behte rehte hain.</p>
-<figure class="code"><figcaption><span>DlqDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>DlqDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-c">// Poison message goes to the DLQ after 3 attempts; others flow.</span>
@@ -239,7 +239,7 @@ after 2 more arrivals, queue size=4</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;dlq size=&quot;</span> + dlq.size() + <span class="tok-s">&quot; contents=&quot;</span> + dlq);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (haath se trace kiya; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A processed on attempt 1
 B failed attempt 1
@@ -339,7 +339,7 @@ dlq size=1 contents=[B]</code></pre></figure>
 <p>Arrivals λ = 200 per second, average time in system W = 0.5 seconds: L = 200 × 0.5 = 100 in flight. A slowdown stretches W to 2 seconds: L = 200 × 2 = 400 — four times the concurrent work with no traffic change. Bounding concurrency at 150 sheds or queues the excess deliberately instead of piling to 400 by accident.</p>
 <p>Drain check: backlog 6,000, service 100 per second, arrivals 80 per second. Net drain 20 per second clears it in 6,000 / 20 = 300 seconds, 5 minutes. At 100 arrivals per second, net drain is zero and the backlog is permanent until capacity or shedding changes.</p>
 <p>The first program models a bounded queue shedding overflow. Guess how many of the first 6 arrivals are accepted.</p>
-<figure class="code"><figcaption><span>BoundedQueueDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>BoundedQueueDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Queue;
 
 <span class="tok-c">// A bounded queue sheds overflow instead of growing without limit.</span>
@@ -365,13 +365,13 @@ dlq size=1 contents=[B]</code></pre></figure>
         queue.add(<span class="tok-s">&quot;m8&quot;</span>);
         System.out.println(<span class="tok-s">&quot;after 2 more arrivals, queue size=&quot;</span> + queue.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>arrivals=6 accepted=4 shed=2 queue size=4
 after processing 2, queue size=2
 after 2 more arrivals, queue size=4</code></pre></figure>
 <p>The second program caps attempts per message and parks the poison message in a DLQ while healthy messages flow.</p>
-<figure class="code"><figcaption><span>DlqDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>DlqDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-c">// Poison message goes to the DLQ after 3 attempts; others flow.</span>
@@ -399,7 +399,7 @@ after 2 more arrivals, queue size=4</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;dlq size=&quot;</span> + dlq.size() + <span class="tok-s">&quot; contents=&quot;</span> + dlq);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A processed on attempt 1
 B failed attempt 1
@@ -461,6 +461,6 @@ dlq size=1 contents=[B]</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

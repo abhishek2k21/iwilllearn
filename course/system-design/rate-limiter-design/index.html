@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -202,7 +202,7 @@
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <figure class="fig"><figcaption><strong>Shared counter cap ko 10 par rokta hai</strong><span>Chaar gateway nodes caller par bane ek shared counter se poochte hain. Node badalne wala caller wahi ginti dekhta hai aur 10 ke baad reject ho jaata hai.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 507 58" role="img" aria-label="Shared counter cap ko 10 par rokta hai"><title>Shared counter cap ko 10 par rokta hai</title><line class="fig__edge" x1="74.0" y1="21.0" x2="99.0" y2="21.0" /><polygon class="fig__head" points="106.0,21.0 99.0,25.0 99.0,17.0" /><line class="fig__edge" x1="226.0" y1="21.0" x2="251.0" y2="21.0" /><polygon class="fig__head" points="258.0,21.0 251.0,25.0 251.0,17.0" /><line class="fig__edge" x1="385.0" y1="21.0" x2="410.0" y2="21.0" /><polygon class="fig__head" points="417.0,21.0 410.0,25.0 410.0,17.0" /><rect class="fig__box" x="0.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="36.0" y="21.0">caller</tspan></text><rect class="fig__box" x="108.0" y="0.0" width="116.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="166.0" y="21.0">gateway nodes</tspan></text><rect class="fig__box" x="260.0" y="0.0" width="123.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="321.5" y="21.0">shared counter</tspan></text><rect class="fig__box" x="419.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="455.0" y="21.0">backend</tspan></text></svg></figure>
 <p>Yeh program limit 10 ke saath 4 nodes par round-robin 44 requests bhejta hai, pehle private counters ke saath, phir ek shared counter ke saath. Output padhne se pehle dono allowed counts guess karo.</p>
-<figure class="code"><figcaption><span>LocalVsShared.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>LocalVsShared.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-c">// Private counters leak by node count; one shared counter holds the cap.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> LocalVsShared {
@@ -236,14 +236,14 @@
         System.out.println(<span class="tok-s">&quot;shared allowed: &quot;</span> + sharedAllowed
                 + <span class="tok-s">&quot;, rejected: &quot;</span> + (requests - sharedAllowed));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>local per-node counts: [10, 10, 10, 10]
 local allowed: 40, rejected: 4
 shared count: 10
 shared allowed: 10, rejected: 34</code></pre></figure>
 <p>Doosra program race ko step by step chalata hai. Count 9 se shuru hai, limit 10 hai, aur do requests saath aati hain. Pehle woh alag-alag read aur write karti hain; phir check-and-increment ek atomic step mein chalta hai, jaise Lua script chalta hai.</p>
-<figure class="code"><figcaption><span>RaceDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Read-decide-write leaks; atomic check-and-increment does not.</span>
+<figure class="code code--runnable"><figcaption><span>RaceDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Read-decide-write leaks; atomic check-and-increment does not.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RaceDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> limit = <span class="tok-n">10</span>;
@@ -271,7 +271,7 @@ shared allowed: 10, rejected: 34</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;atomic allowed: &quot;</span> + allowed + <span class="tok-s">&quot;, stored count: &quot;</span> + count);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>non-atomic allowed: 11, stored count: 10
 A allow, count 10
@@ -389,7 +389,7 @@ atomic allowed: 10, stored count: 10</code></pre></figure>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <figure class="fig"><figcaption><strong>Shared counter holds the cap at 10</strong><span>Four gateway nodes ask one shared counter keyed by caller. A caller rotating nodes meets the same count and is rejected after 10.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 507 58" role="img" aria-label="Shared counter holds the cap at 10"><title>Shared counter holds the cap at 10</title><line class="fig__edge" x1="74.0" y1="21.0" x2="99.0" y2="21.0" /><polygon class="fig__head" points="106.0,21.0 99.0,25.0 99.0,17.0" /><line class="fig__edge" x1="226.0" y1="21.0" x2="251.0" y2="21.0" /><polygon class="fig__head" points="258.0,21.0 251.0,25.0 251.0,17.0" /><line class="fig__edge" x1="385.0" y1="21.0" x2="410.0" y2="21.0" /><polygon class="fig__head" points="417.0,21.0 410.0,25.0 410.0,17.0" /><rect class="fig__box" x="0.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="36.0" y="21.0">caller</tspan></text><rect class="fig__box" x="108.0" y="0.0" width="116.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="166.0" y="21.0">gateway nodes</tspan></text><rect class="fig__box" x="260.0" y="0.0" width="123.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="321.5" y="21.0">shared counter</tspan></text><rect class="fig__box" x="419.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="455.0" y="21.0">backend</tspan></text></svg></figure>
 <p>This program sends 44 requests round-robin across 4 nodes with a limit of 10, first with private counters, then with one shared counter. Guess both allowed counts before reading the output.</p>
-<figure class="code"><figcaption><span>LocalVsShared.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>LocalVsShared.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-c">// Private counters leak by node count; one shared counter holds the cap.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> LocalVsShared {
@@ -423,14 +423,14 @@ atomic allowed: 10, stored count: 10</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;shared allowed: &quot;</span> + sharedAllowed
                 + <span class="tok-s">&quot;, rejected: &quot;</span> + (requests - sharedAllowed));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>local per-node counts: [10, 10, 10, 10]
 local allowed: 40, rejected: 4
 shared count: 10
 shared allowed: 10, rejected: 34</code></pre></figure>
 <p>The second program replays the race step by step. The count starts at 9, the limit is 10, and two requests arrive together. First they read and write separately; then check-and-increment runs as one atomic step, the way a Lua script executes.</p>
-<figure class="code"><figcaption><span>RaceDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Read-decide-write leaks; atomic check-and-increment does not.</span>
+<figure class="code code--runnable"><figcaption><span>RaceDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Read-decide-write leaks; atomic check-and-increment does not.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RaceDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> limit = <span class="tok-n">10</span>;
@@ -458,7 +458,7 @@ shared allowed: 10, rejected: 34</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;atomic allowed: &quot;</span> + allowed + <span class="tok-s">&quot;, stored count: &quot;</span> + count);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>non-atomic allowed: 11, stored count: 10
 A allow, count 10
@@ -515,6 +515,6 @@ atomic allowed: 10, stored count: 10</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

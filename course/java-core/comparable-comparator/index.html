@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -170,7 +170,7 @@ cards.sort(Comparator.comparingInt(Card::marks).reversed()); <span class="tok-c"
 <p>Ek single natural order—jaise <code>Card</code> ko <code>id</code> se sort karna—<code>Comparable</code> mein rakho, aur baaki har alag ya screen-specific sort order <code>Comparator</code> mein likho.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle <code>Comparable&lt;Card&gt;</code> implement karo taaki <code>Collections.sort</code> cards ko <code>id</code> se order kare.</p>
-<figure class="code"><figcaption><span>SortById.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>SortById.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> SortById {
@@ -216,13 +216,13 @@ cards.sort(Comparator.comparingInt(Card::marks).reversed()); <span class="tok-c"
     <span class="tok-k">public</span> <span class="tok-k">int</span> hashCode() {
         <span class="tok-k">return</span> id.hashCode();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>L18
 L20</code></pre></figure>
 <p>Dhyan do <code>Card</code> <code>id</code> par <code>equals</code> aur <code>hashCode</code> bhi override karta hai taaki <code>compareTo == 0</code> aur <code>equals == true</code> match karein—warna do <code>&quot;L18&quot;</code> cards par <code>compareTo == 0</code> aur <code>equals == false</code> hone se <code>TreeSet</code> unme se ek ko drop kar deta.</p>
 <p>Agla, <code>Card</code> ko badle bina <code>marks</code> se sort karne ke liye ek alag <code>Comparator&lt;Card&gt;</code> (<code>ByMarks</code>) use karo.</p>
-<figure class="code"><figcaption><span>SortByMarks.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>SortByMarks.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Comparator;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> SortByMarks {
@@ -256,7 +256,7 @@ L20</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">int</span> compare(Card a, Card b) {
         <span class="tok-k">return</span> Integer.compare(a.marks(), b.marks());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>70
 90</code></pre></figure>
@@ -337,7 +337,7 @@ cards.sort(Comparator.comparingInt(Card::marks).reversed()); <span class="tok-c"
 <p>Put the single natural order—like sorting <code>Card</code> by <code>id</code>—inside <code>Comparable</code>, and put every alternate or view-specific order in a <code>Comparator</code>.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, implement <code>Comparable&lt;Card&gt;</code> so <code>Collections.sort</code> orders cards by <code>id</code>.</p>
-<figure class="code"><figcaption><span>SortById.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>SortById.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> SortById {
@@ -383,13 +383,13 @@ cards.sort(Comparator.comparingInt(Card::marks).reversed()); <span class="tok-c"
     <span class="tok-k">public</span> <span class="tok-k">int</span> hashCode() {
         <span class="tok-k">return</span> id.hashCode();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>L18
 L20</code></pre></figure>
 <p>Notice <code>Card</code> also overrides <code>equals</code> and <code>hashCode</code> on <code>id</code> so <code>compareTo == 0</code> agrees with <code>equals == true</code>—without that, two <code>&quot;L18&quot;</code> cards would have <code>compareTo == 0</code> while <code>equals == false</code>, causing <code>TreeSet</code> to drop one.</p>
 <p>Next, use a separate <code>Comparator&lt;Card&gt;</code> (<code>ByMarks</code>) to sort by <code>marks</code> without modifying <code>Card</code>.</p>
-<figure class="code"><figcaption><span>SortByMarks.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>SortByMarks.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Comparator;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> SortByMarks {
@@ -423,7 +423,7 @@ L20</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">int</span> compare(Card a, Card b) {
         <span class="tok-k">return</span> Integer.compare(a.marks(), b.marks());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>70
 90</code></pre></figure>
@@ -475,6 +475,6 @@ L20</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

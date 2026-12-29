@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -155,7 +155,7 @@
 <p>Array ek hi naam ke andar kai values rakhta hai. Saari values ek hi type ki hoti hain, jaise saare <code>int</code>. Har value ka ek number hota hai, use index kehte hain. Index <code>0</code> se shuru hota hai, <code>1</code> se nahi. Array banate time jitni values daal di, size utna hi fix ho jata hai. Baad me nayi value jod nahi sakte. <code>length</code> batata hai ki array me kul kitni values hain.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
 <p>Pehle ek chhota array banao aur uski values dekho.</p>
-<figure class="code"><figcaption><span>Marks.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Marks {
+<figure class="code code--runnable"><figcaption><span>Marks.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Marks {
         <span class="tok-c">// chhota program, output neeche hai</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] marks = {<span class="tok-n">80</span>, <span class="tok-n">90</span>, <span class="tok-n">70</span>};
@@ -163,7 +163,7 @@
         System.out.println(marks[<span class="tok-n">1</span>]);
         System.out.println(marks.length);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>80
 90
 3</code></pre></figure>
@@ -175,7 +175,7 @@
 <p>Value badalna bhi easy hai. <code>marks[1] = 95;</code> likhne se dusri value <code>90</code> se badal kar <code>95</code> ho jayegi. Size wahi rahega, sirf value badlegi.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Ab loop laga kar saari values print karo. Yahi array ka sabse zyada use hai.</p>
-<figure class="code"><figcaption><span>PrintMarks.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PrintMarks {
+<figure class="code code--runnable"><figcaption><span>PrintMarks.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PrintMarks {
         <span class="tok-c">// chhota program, output neeche hai</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] marks = {<span class="tok-n">80</span>, <span class="tok-n">90</span>, <span class="tok-n">70</span>, <span class="tok-n">60</span>};
@@ -183,7 +183,7 @@
             System.out.println(marks[i]);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>80
 90
 70
@@ -199,7 +199,7 @@
 
 <p class="next-pointer">Agla chapter: <a href="../marks-report/"><strong>Project Marks Report</strong></a> — Paanch marks padho, phir total, average, highest, lowest, grade, aur har subject ka pass ya fail print karo.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Khud try karo: <code>int[] prices = {10, 20, 30};</code> banao. <code>for</code> loop laga kar teeno prices ek-ek line me print karo. Condition me <code>prices.length</code> use karo.</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code"><figcaption><span>Prices.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Prices {
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>Prices.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Prices {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// khud try wala program</span>
         <span class="tok-k">int</span>[] prices = {<span class="tok-n">10</span>, <span class="tok-n">20</span>, <span class="tok-n">30</span>};
@@ -207,7 +207,7 @@
             System.out.println(prices[i]);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 20
 30</code></pre></figure>
@@ -257,7 +257,7 @@
 <p>An array holds many values inside one name, all of the same type, like all <code>int</code>. Every value has a number, called its index. The index starts from <code>0</code>, not <code>1</code>. The size is fixed when you create it; you cannot add a value later. <code>length</code> tells the total count.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
 <p>First, make a small array and look at its values.</p>
-<figure class="code"><figcaption><span>Marks.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Marks {
+<figure class="code code--runnable"><figcaption><span>Marks.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Marks {
         <span class="tok-c">// small program, output is below</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] marks = {<span class="tok-n">80</span>, <span class="tok-n">90</span>, <span class="tok-n">70</span>};
@@ -265,7 +265,7 @@
         System.out.println(marks[<span class="tok-n">1</span>]);
         System.out.println(marks.length);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>80
 90
 3</code></pre></figure>
@@ -277,7 +277,7 @@
 <p>Changing a value is also easy. Writing <code>marks[1] = 95;</code> changes the second value from <code>90</code> to <code>95</code>. The size stays the same. Only the value changes.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Now print all values with a loop.</p>
-<figure class="code"><figcaption><span>PrintMarks.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PrintMarks {
+<figure class="code code--runnable"><figcaption><span>PrintMarks.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PrintMarks {
         <span class="tok-c">// small program, output is below</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] marks = {<span class="tok-n">80</span>, <span class="tok-n">90</span>, <span class="tok-n">70</span>, <span class="tok-n">60</span>};
@@ -285,7 +285,7 @@
             System.out.println(marks[i]);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>80
 90
 70
@@ -301,7 +301,7 @@
 
 <p class="next-pointer">Next chapter: <a href="../marks-report/"><strong>Project Marks Report</strong></a> — Read five marks, then print the total, average, highest, lowest, grade, and pass or fail for each subject.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Try it yourself: create <code>int[] prices = {10, 20, 30};</code>. Put a <code>for</code> loop and print all three prices, one on each line. Use <code>prices.length</code> in the condition.</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code"><figcaption><span>Prices.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Prices {
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>Prices.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Prices {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// try-it-yourself program</span>
         <span class="tok-k">int</span>[] prices = {<span class="tok-n">10</span>, <span class="tok-n">20</span>, <span class="tok-n">30</span>};
@@ -309,7 +309,7 @@
             System.out.println(prices[i]);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 20
 30</code></pre></figure>
@@ -345,6 +345,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -178,7 +178,7 @@
 <h3 id="hi-estimation-64-guna-worst-case"><a href="#hi-estimation-64-guna-worst-case" tabindex="-1">Estimation: 64 guna worst case</a></h3>
 <p>3 layers, har ek zyada se zyada 3 retries: har layer 4 attempts. Ek original sabse gehri service tak 4 × 4 × 4 = 64 baar pahunch sakta hai; outage mein 100 users par zyada se zyada 6,400 attempts, jab service sabse kam kaabil hai. Do layers se retries hatane par 4 per original, kul 400 — configuration se solah guna kami. 10% budget aur cap karta hai: 100 originals par sirf 10 retries.</p>
 <p>Pehla program woh amplification ginata hai. Output padhne se pehle sabse gehri layer ke attempts guess karo.</p>
-<figure class="code"><figcaption><span>RetryAmplificationDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Retries at stacked layers multiply, they do not add.</span>
+<figure class="code code--runnable"><figcaption><span>RetryAmplificationDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Retries at stacked layers multiply, they do not add.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RetryAmplificationDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> retriesPerLayer = <span class="tok-n">3</span>;
@@ -196,7 +196,7 @@
         System.out.println(<span class="tok-s">&quot;retry at one layer only: worst-case=&quot;</span>
             + originals * attemptsPerLayer);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (haath se trace kiya; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>after layer 1: attempts per original=4
 after layer 2: attempts per original=16
@@ -204,7 +204,7 @@ after layer 3: attempts per original=64
 originals=100, worst-case deepest attempts=6400
 retry at one layer only: worst-case=400</code></pre></figure>
 <p>Doosra program backoff caps aur average full-jitter sleep print karta hai, jo cap ki aadhi hoti hai. Padhne se pehle aakhiri cap guess karo.</p>
-<figure class="code"><figcaption><span>BackoffJitterDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Exponential caps with full jitter: sleep is uniform in [0, cap].</span>
+<figure class="code code--runnable"><figcaption><span>BackoffJitterDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Exponential caps with full jitter: sleep is uniform in [0, cap].</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> BackoffJitterDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> baseMs = <span class="tok-n">100</span>;
@@ -219,7 +219,7 @@ retry at one layer only: worst-case=400</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;total average wait=&quot;</span> + totalAverageMs + <span class="tok-s">&quot;ms&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (haath se trace kiya; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>retry 1: cap=100ms, average sleep=50ms
 retry 2: cap=200ms, average sleep=100ms
@@ -318,7 +318,7 @@ total average wait=2550ms</code></pre></figure>
 <h3 id="en-estimation-the-64-times-worst-case"><a href="#en-estimation-the-64-times-worst-case" tabindex="-1">Estimation: the 64-times worst case</a></h3>
 <p>Assume 3 layers each retry up to 3 times, so each layer makes up to 4 attempts per incoming request. One original request can reach the deepest service 4 × 4 × 4 = 64 times. If 100 users act during an outage, the deepest service can see up to 6,400 attempts while it is least able to serve them. Removing retries from two layers cuts that to 4 attempts per original, 400 total — a sixteen-fold reduction from a configuration change, no new hardware. A 10% retry budget caps it further: 100 originals allow only 10 retries in the window, however the layers are configured.</p>
 <p>The first program computes that amplification. Guess the deepest-layer attempts before reading the output.</p>
-<figure class="code"><figcaption><span>RetryAmplificationDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Retries at stacked layers multiply, they do not add.</span>
+<figure class="code code--runnable"><figcaption><span>RetryAmplificationDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Retries at stacked layers multiply, they do not add.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RetryAmplificationDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> retriesPerLayer = <span class="tok-n">3</span>;
@@ -336,7 +336,7 @@ total average wait=2550ms</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;retry at one layer only: worst-case=&quot;</span>
             + originals * attemptsPerLayer);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>after layer 1: attempts per original=4
 after layer 2: attempts per original=16
@@ -344,7 +344,7 @@ after layer 3: attempts per original=64
 originals=100, worst-case deepest attempts=6400
 retry at one layer only: worst-case=400</code></pre></figure>
 <p>The second program prints backoff caps and the average full-jitter sleep, which is half the cap. Guess the last cap before reading.</p>
-<figure class="code"><figcaption><span>BackoffJitterDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Exponential caps with full jitter: sleep is uniform in [0, cap].</span>
+<figure class="code code--runnable"><figcaption><span>BackoffJitterDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Exponential caps with full jitter: sleep is uniform in [0, cap].</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> BackoffJitterDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> baseMs = <span class="tok-n">100</span>;
@@ -359,7 +359,7 @@ retry at one layer only: worst-case=400</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;total average wait=&quot;</span> + totalAverageMs + <span class="tok-s">&quot;ms&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>retry 1: cap=100ms, average sleep=50ms
 retry 2: cap=200ms, average sleep=100ms
@@ -421,6 +421,6 @@ total average wait=2550ms</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

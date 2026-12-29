@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -168,7 +168,7 @@
 <p>Jab class mein ek hi type ki kai fields hon (khaaskar <code>String</code> ya <code>int</code>) ya bahut saare optional parameters hon—jaise HTTP requests ya config objects—tab <strong>builder</strong> lagao. Agar sirf 2–3 distinct-type arguments hain, to normal <strong>constructor</strong> zyada clean aur chhota rehta hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle <code>size(&quot;medium&quot;)</code> aur <code>cheese(&quot;cheese&quot;)</code> chain karo aur <code>build()</code> se finalize karo.</p>
-<figure class="code"><figcaption><span>DeskLabel.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DeskLabel {
+<figure class="code code--runnable"><figcaption><span>DeskLabel.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DeskLabel {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// builder stores size and cheese, then joins the two words</span>
         String line = <span class="tok-k">new</span> LabelBuilder().size(<span class="tok-s">&quot;medium&quot;</span>).cheese(<span class="tok-s">&quot;cheese&quot;</span>).build();
@@ -199,12 +199,12 @@
         }
         <span class="tok-k">return</span> size + <span class="tok-s">&quot; &quot;</span> + cheese;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>medium cheese</code></pre></figure>
 <p>Har setter apni value store karke <code>this</code> return karta hai, aur <code>build()</code> <code>&quot;medium cheese&quot;</code> deta hai.</p>
 <p>Ab order ulta karke dekho—<code>size(&quot;medium&quot;)</code> se pehle <code>cheese(&quot;cheese&quot;)</code> call karo—<code>build()</code> ab bhi <code>size</code> ko pehle format karega.</p>
-<figure class="code"><figcaption><span>CheeseFirst.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CheeseFirst {
+<figure class="code code--runnable"><figcaption><span>CheeseFirst.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CheeseFirst {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// cheese is set first; build still joins size, a space, then cheese</span>
         String line = <span class="tok-k">new</span> LabelBuilder().cheese(<span class="tok-s">&quot;cheese&quot;</span>).size(<span class="tok-s">&quot;medium&quot;</span>).build();
@@ -235,12 +235,12 @@
         }
         <span class="tok-k">return</span> size + <span class="tok-s">&quot; &quot;</span> + cheese;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>medium cheese</code></pre></figure>
 <p>Setter call order se farak nahi padta kyunki <code>build()</code> hamesha <code>size + &quot; &quot; + cheese</code> jodta hai.</p>
 <p>Aakhir mein dekho jab koi <code>size</code> set kiye bina <code>build()</code> call karta hai: validation <code>&quot;null cheese&quot;</code> return karne ke bajay adhoore object ko turant reject kar deti hai.</p>
-<figure class="code"><figcaption><span>MissingSizeLabel.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MissingSizeLabel {
+<figure class="code code--runnable"><figcaption><span>MissingSizeLabel.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MissingSizeLabel {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// build() rejects missing required fields instead of returning &quot;null cheese&quot;</span>
         <span class="tok-k">try</span> {
@@ -275,7 +275,7 @@
         }
         <span class="tok-k">return</span> size + <span class="tok-s">&quot; &quot;</span> + cheese;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Rejected: size is required</code></pre></figure>
 <p><code>build()</code> ke andar required fields validate karne se missing ya blank values object creation par hi pakdi jaati hain.</p>
@@ -353,7 +353,7 @@
 <p>Reach for a <strong>builder</strong> whenever a class has multiple fields of the same type (especially <code>String</code> or <code>int</code>) or lots of optional parameters—like HTTP requests or config objects. If a class only needs 2 or 3 required fields with distinct types, a plain <strong>constructor</strong> is cleaner and less code.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, chain <code>size(&quot;medium&quot;)</code> and <code>cheese(&quot;cheese&quot;)</code> and finalize with <code>build()</code>.</p>
-<figure class="code"><figcaption><span>DeskLabel.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DeskLabel {
+<figure class="code code--runnable"><figcaption><span>DeskLabel.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DeskLabel {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// builder stores size and cheese, then joins the two words</span>
         String line = <span class="tok-k">new</span> LabelBuilder().size(<span class="tok-s">&quot;medium&quot;</span>).cheese(<span class="tok-s">&quot;cheese&quot;</span>).build();
@@ -384,12 +384,12 @@
         }
         <span class="tok-k">return</span> size + <span class="tok-s">&quot; &quot;</span> + cheese;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>medium cheese</code></pre></figure>
 <p>Each setter stores its value and returns <code>this</code>, and <code>build()</code> returns <code>&quot;medium cheese&quot;</code>.</p>
 <p>Next, flip the order—call <code>cheese(&quot;cheese&quot;)</code> before <code>size(&quot;medium&quot;)</code>—and see that <code>build()</code> still formats <code>size</code> first.</p>
-<figure class="code"><figcaption><span>CheeseFirst.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CheeseFirst {
+<figure class="code code--runnable"><figcaption><span>CheeseFirst.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CheeseFirst {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// cheese is set first; build still joins size, a space, then cheese</span>
         String line = <span class="tok-k">new</span> LabelBuilder().cheese(<span class="tok-s">&quot;cheese&quot;</span>).size(<span class="tok-s">&quot;medium&quot;</span>).build();
@@ -420,12 +420,12 @@
         }
         <span class="tok-k">return</span> size + <span class="tok-s">&quot; &quot;</span> + cheese;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>medium cheese</code></pre></figure>
 <p>Setter call order does not matter because <code>build()</code> always joins <code>size + &quot; &quot; + cheese</code>.</p>
 <p>Finally, verify what happens when a caller forgets to set <code>size</code> before calling <code>build()</code>: validation rejects the incomplete object instead of returning <code>&quot;null cheese&quot;</code>.</p>
-<figure class="code"><figcaption><span>MissingSizeLabel.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MissingSizeLabel {
+<figure class="code code--runnable"><figcaption><span>MissingSizeLabel.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MissingSizeLabel {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// build() rejects missing required fields instead of returning &quot;null cheese&quot;</span>
         <span class="tok-k">try</span> {
@@ -460,7 +460,7 @@
         }
         <span class="tok-k">return</span> size + <span class="tok-s">&quot; &quot;</span> + cheese;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Rejected: size is required</code></pre></figure>
 <p>Validating required fields inside <code>build()</code> catches missing or blank values right at object creation.</p>
@@ -511,6 +511,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

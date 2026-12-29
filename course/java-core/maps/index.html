@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -184,7 +184,7 @@ retries.put(<span class="tok-s">&quot;ORD-101&quot;</span>, <span class="tok-n">
 <p>Agar keys sorted rakhni hon ya range queries karni hon to <code>TreeMap</code> O(log n) mein sorted rakhta hai. Aur jab multiple threads ek saath map par read-write karein, to purane <code>Hashtable</code> ke bajaye <code>ConcurrentHashMap</code> lagao.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle <code>HashMap</code> mein order status update karna aur missing key ko safely read karna dekho.</p>
-<figure class="code"><figcaption><span>OrderCache.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>OrderCache.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> OrderCache {
@@ -198,14 +198,14 @@ retries.put(<span class="tok-s">&quot;ORD-101&quot;</span>, <span class="tok-n">
         System.out.println(statusMap.size());
         System.out.println(statusMap.getOrDefault(<span class="tok-s">&quot;ORD-999&quot;</span>, <span class="tok-s">&quot;NOT_FOUND&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SHIPPED
 2
 NOT_FOUND</code></pre></figure>
 <p><code>&quot;ORD-101&quot;</code> usi key par update hua isliye <code>size()</code> <code>2</code> hi raha, aur <code>getOrDefault</code> ne <code>&quot;ORD-999&quot;</code> par <code>null</code> aane se bacha liya.</p>
 <p>Ab <code>LinkedHashMap</code> (insertion order) aur <code>TreeMap</code> (sorted keys) ka farak dekho.</p>
-<figure class="code"><figcaption><span>MapOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<figure class="code code--runnable"><figcaption><span>MapOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.Map;
 <span class="tok-k">import</span> java.util.TreeMap;
 
@@ -220,13 +220,13 @@ NOT_FOUND</code></pre></figure>
         Map&lt;String, Integer&gt; sorted = <span class="tok-k">new</span> TreeMap&lt;&gt;(ordered);
         System.out.println(sorted);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{lab=500, bus=2000}
 {bus=2000, lab=500}</code></pre></figure>
 <p><code>LinkedHashMap</code> ne <code>{lab=500, bus=2000}</code> ko insertion order mein rakha, jabki <code>TreeMap</code> ne keys ko alphabetically sort kar diya (<code>bus</code> pehle, <code>lab</code> baad mein).</p>
 <p>Aakhiri program mein <code>putIfAbsent</code>, <code>entrySet()</code> loop, <code>computeIfAbsent</code>, <code>merge</code>, aur <code>Map.of</code> ko ek saath dekho.</p>
-<figure class="code"><figcaption><span>MapHelpers.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>MapHelpers.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.Map;
@@ -262,7 +262,7 @@ NOT_FOUND</code></pre></figure>
         Map&lt;String, Integer&gt; ports = Map.of(<span class="tok-s">&quot;HTTP&quot;</span>, <span class="tok-n">80</span>, <span class="tok-s">&quot;HTTPS&quot;</span>, <span class="tok-n">443</span>);
         System.out.println(ports.get(<span class="tok-s">&quot;HTTPS&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>meera -&gt; EDITOR
 aman -&gt; VIEWER
@@ -359,7 +359,7 @@ retries.put(<span class="tok-s">&quot;ORD-101&quot;</span>, <span class="tok-n">
 <p>If you need keys sorted or want range queries, <code>TreeMap</code> keeps them ordered at O(log n) cost. And whenever multiple threads read and write the same map, use <code>ConcurrentHashMap</code> instead of legacy <code>Hashtable</code>.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, update an order status in a <code>HashMap</code> and safely read a missing key.</p>
-<figure class="code"><figcaption><span>OrderCache.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>OrderCache.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> OrderCache {
@@ -373,14 +373,14 @@ retries.put(<span class="tok-s">&quot;ORD-101&quot;</span>, <span class="tok-n">
         System.out.println(statusMap.size());
         System.out.println(statusMap.getOrDefault(<span class="tok-s">&quot;ORD-999&quot;</span>, <span class="tok-s">&quot;NOT_FOUND&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SHIPPED
 2
 NOT_FOUND</code></pre></figure>
 <p><code>&quot;ORD-101&quot;</code> was updated in place, so <code>size()</code> stayed <code>2</code>, and <code>getOrDefault</code> kept <code>&quot;ORD-999&quot;</code> from returning <code>null</code>.</p>
 <p>Next, compare <code>LinkedHashMap</code> (insertion order) and <code>TreeMap</code> (sorted keys).</p>
-<figure class="code"><figcaption><span>MapOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<figure class="code code--runnable"><figcaption><span>MapOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.Map;
 <span class="tok-k">import</span> java.util.TreeMap;
 
@@ -395,13 +395,13 @@ NOT_FOUND</code></pre></figure>
         Map&lt;String, Integer&gt; sorted = <span class="tok-k">new</span> TreeMap&lt;&gt;(ordered);
         System.out.println(sorted);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{lab=500, bus=2000}
 {bus=2000, lab=500}</code></pre></figure>
 <p><code>LinkedHashMap</code> preserved <code>{lab=500, bus=2000}</code> in the order we inserted them, while <code>TreeMap</code> sorted the keys alphabetically (<code>bus</code> before <code>lab</code>).</p>
 <p>Finally, combine <code>putIfAbsent</code>, <code>entrySet()</code> iteration, <code>computeIfAbsent</code>, <code>merge</code>, and <code>Map.of</code> in one workflow.</p>
-<figure class="code"><figcaption><span>MapHelpers.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>MapHelpers.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.Map;
@@ -437,7 +437,7 @@ NOT_FOUND</code></pre></figure>
         Map&lt;String, Integer&gt; ports = Map.of(<span class="tok-s">&quot;HTTP&quot;</span>, <span class="tok-n">80</span>, <span class="tok-s">&quot;HTTPS&quot;</span>, <span class="tok-n">443</span>);
         System.out.println(ports.get(<span class="tok-s">&quot;HTTPS&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>meera -&gt; EDITOR
 aman -&gt; VIEWER
@@ -491,6 +491,6 @@ aman -&gt; VIEWER
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

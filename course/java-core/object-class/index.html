@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -166,7 +166,7 @@
 <p>Identity check ke liye <code>==</code> rakho, logical equality ke liye <code>equals</code>, aur har <code>equals</code> override ke saath wahi fields (ya unhi ka ek subset) use karke <code>hashCode</code> bhi likho. <code>Object</code> par ek <code>getClass()</code> method bhi hota hai jo exact runtime type batata hai, par <code>equals</code> mein <code>instanceof</code> zyada common hai kyunki woh subclasses ko allow karta hai jab tak aapko unhe rokne ki khaas wajah na ho.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle <code>Card</code> par <code>toString</code> override karo aur dekho <code>println</code> use apne aap kaise use karta hai.</p>
-<figure class="code"><figcaption><span>CardPrint.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardPrint {
+<figure class="code code--runnable"><figcaption><span>CardPrint.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardPrint {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// println calls toString</span>
         Card card = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>, <span class="tok-s">&quot;Meera&quot;</span>);
@@ -188,13 +188,13 @@
     <span class="tok-k">public</span> String toString() {
         <span class="tok-k">return</span> id + <span class="tok-s">&quot; &quot;</span> + name;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>L18 Meera
 L18 Meera</code></pre></figure>
 <p>Dono lines ek hi output deti hain kyunki <code>println(card)</code> private fields khud nahi padhta, balki andar se <code>card.toString()</code> call karta hai.</p>
 <p>Ab same <code>id</code> wale do cards aur ek alag <code>id</code> wale card par <code>==</code>, <code>equals</code>, aur <code>hashCode</code> ka farak dekho.</p>
-<figure class="code"><figcaption><span>CardSame.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardSame {
+<figure class="code code--runnable"><figcaption><span>CardSame.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardSame {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// == is the object; equals and hashCode use the id</span>
         Card a = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>);
@@ -231,7 +231,7 @@ L18 Meera</code></pre></figure>
     <span class="tok-k">public</span> String toString() {
         <span class="tok-k">return</span> id;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 true
@@ -239,7 +239,7 @@ false
 true</code></pre></figure>
 <p><code>a</code> aur <code>b</code> heap memory mein do alag objects hain, isliye <code>a == b</code> <code>false</code> aaya. Lekin dono ki <code>id</code> <code>&quot;L18&quot;</code> hai, isliye <code>a.equals(b)</code> <code>true</code> hai aur dono ke <code>hashCode()</code> bhi barabar hain, jabki <code>c</code> (<code>&quot;L19&quot;</code>) ke liye <code>equals</code> <code>false</code> deta hai.</p>
 <p>Aakhiri example mein dekho ki <code>hashCode()</code> ke bina <code>equals()</code> override karne par <code>HashSet</code> <code>size</code> <code>2</code> deta hai, aur <code>@Override public int hashCode()</code> jodne par <code>size</code> <code>1</code> ho jaata hai.</p>
-<figure class="code"><figcaption><span>CardHashSet.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<figure class="code code--runnable"><figcaption><span>CardHashSet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> CardHashSet {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -286,7 +286,7 @@ true</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">int</span> hashCode() {
         <span class="tok-k">return</span> id.hashCode();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (typical run; identity hash collision par <code>BrokenCard</code> <code>1</code> bhi de sakta hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 1</code></pre></figure>
@@ -363,7 +363,7 @@ true</code></pre></figure>
 <p>Keep <code>==</code> for identity checks, <code>equals</code> for logical equality, and pair every <code>equals</code> override with a matching <code>hashCode</code> using the same fields (or a subset of them). You will also see <code>getClass()</code> on <code>Object</code> for checking exact runtime types; in <code>equals</code>, <code>instanceof</code> is usually preferred because it allows subclasses to participate in equality unless you specifically want to forbid them.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, override <code>toString</code> on <code>Card</code> and see how <code>println</code> uses it automatically.</p>
-<figure class="code"><figcaption><span>CardPrint.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardPrint {
+<figure class="code code--runnable"><figcaption><span>CardPrint.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardPrint {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// println calls toString</span>
         Card card = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>, <span class="tok-s">&quot;Meera&quot;</span>);
@@ -385,13 +385,13 @@ true</code></pre></figure>
     <span class="tok-k">public</span> String toString() {
         <span class="tok-k">return</span> id + <span class="tok-s">&quot; &quot;</span> + name;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>L18 Meera
 L18 Meera</code></pre></figure>
 <p>Both lines produce the exact same output because <code>println(card)</code> delegates to <code>card.toString()</code> under the hood instead of reading private fields directly.</p>
 <p>Next, compare <code>==</code>, <code>equals</code>, and <code>hashCode</code> across two cards with the same <code>id</code> and one with a different <code>id</code>.</p>
-<figure class="code"><figcaption><span>CardSame.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardSame {
+<figure class="code code--runnable"><figcaption><span>CardSame.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardSame {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// == is the object; equals and hashCode use the id</span>
         Card a = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>);
@@ -428,7 +428,7 @@ L18 Meera</code></pre></figure>
     <span class="tok-k">public</span> String toString() {
         <span class="tok-k">return</span> id;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 true
@@ -436,7 +436,7 @@ false
 true</code></pre></figure>
 <p><code>a</code> and <code>b</code> are two distinct objects in heap memory, so <code>a == b</code> is <code>false</code>. Because both share <code>&quot;L18&quot;</code>, <code>a.equals(b)</code> is <code>true</code> and their <code>hashCode()</code> values match as well, while <code>c</code> (<code>&quot;L19&quot;</code>) returns <code>false</code>.</p>
 <p>Finally, see what happens in a <code>HashSet</code>: overriding <code>equals</code> without <code>hashCode</code> leaves <code>size()</code> at <code>2</code>, whereas overriding both with <code>@Override</code> collapses it to <code>1</code>.</p>
-<figure class="code"><figcaption><span>CardHashSet.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<figure class="code code--runnable"><figcaption><span>CardHashSet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> CardHashSet {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -483,7 +483,7 @@ true</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">int</span> hashCode() {
         <span class="tok-k">return</span> id.hashCode();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (typical run; an identity hash collision on <code>BrokenCard</code> could theoretically print <code>1</code>)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 1</code></pre></figure>
@@ -535,6 +535,6 @@ true</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

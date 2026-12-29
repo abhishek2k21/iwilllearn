@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -173,7 +173,7 @@
 <ul><li><strong>Sirf average wale dashboards.</strong> Mean latency theek lagti hai jabki p99 users timeout hote hain. Ilaaj: averages ke average par nahi, histograms se p95/p99 par alert karo.</li><li><strong>Fan-out se tail amplification.</strong> Ek dheemi branch poora page rok deti hai. Ilaaj: har call par timeout, tail ke liye hedged requests (extra load ki cost par), aur zaroorat se zyada fan-out nahi.</li><li><strong>Unbounded queue.</strong> Overload minutes ki waiting aur phir memory failure ban jaata hai. Ilaaj: queue ko bound karo; bound ke baad load shed ya reject karo taaki kuch requests jaldi fail hon, sab dheeme nahi.</li><li><strong>Retry storms.</strong> Timeouts retries chalate hain jo pehle se saturated service par load jodti hain. Ilaaj: backoff aur jitter ke saath bounded retries, aur retry budget.</li><li><strong>Head-of-line blocking.</strong> Ek dheemi request shared connection ya thread par peeche ka sab rok deti hai. Ilaaj: dheeme paths ko alag pools (bulkheads) se alag karo aur har dependency par concurrency cap karo.</li><li><strong>Saturation par chalna.</strong> 100% utilisation ke paas queueing delay tez badhta hai, isliye chhoti load badhotri badi latency chhalang laati hai. Ilaaj: headroom targets aur saturation se pehle autoscaling, baad mein nahi.</li></ul>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Bees sampled request latencies, milliseconds mein, pehle se sorted: 12, 15, 18, 20, 22, 25, 28, 30, 34, 38, 42, 47, 52, 58, 65, 74, 85, 95, 140, 300. Mean hai 1,200 / 20 = 60 ms. Nearest-rank se p50 dasvi value hai, 38 ms; p95 unneesvi hai, 140 ms; p99 beesvi hai, 300 ms. &quot;60 ms average&quot; bolna chhupata ki sabse dheeme user ne uska paanch guna wait kiya. Pehle program ka output dekhne se pehle har percentile guess karo.</p>
-<figure class="code"><figcaption><span>PercentileDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>PercentileDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-c">// Percentiles by nearest-rank on sorted samples.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> PercentileDemo {
@@ -194,7 +194,7 @@
         System.out.println(<span class="tok-s">&quot;p95 = &quot;</span> + percentile(ms, <span class="tok-n">95</span>) + <span class="tok-s">&quot; ms&quot;</span>);
         System.out.println(<span class="tok-s">&quot;p99 = &quot;</span> + percentile(ms, <span class="tok-n">99</span>) + <span class="tok-s">&quot; ms&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>n = 20
 mean = 60.0 ms
@@ -202,7 +202,7 @@ p50 = 38 ms
 p95 = 140 ms
 p99 = 300 ms</code></pre></figure>
 <p>Dusra program Little's Law, fan-out tail probability, aur upar wale sections ka queue backlog chalata hai.</p>
-<figure class="code"><figcaption><span>LittleLawDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Little's Law, fan-out tail risk, and queue drain time.</span>
+<figure class="code code--runnable"><figcaption><span>LittleLawDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Little's Law, fan-out tail risk, and queue drain time.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> LittleLawDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> throughput = <span class="tok-n">500</span>;              <span class="tok-c">// requests per second</span>
@@ -214,7 +214,7 @@ p99 = 300 ms</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;backlog after 10 s: &quot;</span> + backlog);
         System.out.println(<span class="tok-s">&quot;drain seconds at 200/s spare: &quot;</span> + backlog / <span class="tok-n">200</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>in flight at 200 ms: 100
 in flight at 400 ms: 200
@@ -306,7 +306,7 @@ drain seconds at 200/s spare: 11</code></pre></figure>
 <ul><li><strong>Average-only dashboards.</strong> Mean latency looks fine while p99 users time out. Mitigation: alert on p95/p99 from histograms, not averages of averages.</li><li><strong>Tail amplification by fan-out.</strong> One slow branch stalls the whole page. Mitigation: per-call timeouts, hedged requests for the tail (at extra load cost), and not fanning out further than needed.</li><li><strong>Unbounded queue.</strong> Overload becomes minutes of waiting and then memory failure. Mitigation: bound the queue; shed or reject load past the bound so some requests fail fast instead of all failing slow.</li><li><strong>Retry storms.</strong> Timeouts trigger retries that add load to an already saturated service. Mitigation: bounded retries with backoff and jitter, plus a retry budget.</li><li><strong>Head-of-line blocking.</strong> One slow request blocks everything behind it on a shared connection or thread. Mitigation: isolate slow paths with separate pools (bulkheads) and cap concurrency per dependency.</li><li><strong>Running at saturation.</strong> Near 100% utilisation, queueing delay grows sharply, so small load increases cause large latency jumps. Mitigation: headroom targets and autoscaling before saturation, not after.</li></ul>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Twenty sampled request latencies, in milliseconds, already sorted: 12, 15, 18, 20, 22, 25, 28, 30, 34, 38, 42, 47, 52, 58, 65, 74, 85, 95, 140, 300. The mean is 1,200 / 20 = 60 ms. By nearest-rank, p50 is the 10th value, 38 ms; p95 is the 19th, 140 ms; p99 is the 20th, 300 ms. Reporting &quot;60 ms average&quot; would hide that the slowest user waited five times that. Guess each percentile before reading the first program's output.</p>
-<figure class="code"><figcaption><span>PercentileDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>PercentileDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-c">// Percentiles by nearest-rank on sorted samples.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> PercentileDemo {
@@ -327,7 +327,7 @@ drain seconds at 200/s spare: 11</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;p95 = &quot;</span> + percentile(ms, <span class="tok-n">95</span>) + <span class="tok-s">&quot; ms&quot;</span>);
         System.out.println(<span class="tok-s">&quot;p99 = &quot;</span> + percentile(ms, <span class="tok-n">99</span>) + <span class="tok-s">&quot; ms&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>n = 20
 mean = 60.0 ms
@@ -335,7 +335,7 @@ p50 = 38 ms
 p95 = 140 ms
 p99 = 300 ms</code></pre></figure>
 <p>The second program runs Little's Law, the fan-out tail probability, and the queue backlog from the sections above.</p>
-<figure class="code"><figcaption><span>LittleLawDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Little's Law, fan-out tail risk, and queue drain time.</span>
+<figure class="code code--runnable"><figcaption><span>LittleLawDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Little's Law, fan-out tail risk, and queue drain time.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> LittleLawDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> throughput = <span class="tok-n">500</span>;              <span class="tok-c">// requests per second</span>
@@ -347,7 +347,7 @@ p99 = 300 ms</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;backlog after 10 s: &quot;</span> + backlog);
         System.out.println(<span class="tok-s">&quot;drain seconds at 200/s spare: &quot;</span> + backlog / <span class="tok-n">200</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>in flight at 200 ms: 100
 in flight at 400 ms: 200
@@ -407,6 +407,6 @@ drain seconds at 200/s spare: 11</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

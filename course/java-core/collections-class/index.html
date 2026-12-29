@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -169,7 +169,7 @@ Collections.reverse(names);                 <span class="tok-c">// ab descending
 <p>Jo container aapke paas pehle se hai, usi ki utility class chuno: <code>List</code> ke liye <code>Collections</code>, aur array ke liye <code>Arrays</code>. Sirf sort karne ke liye <code>List</code> ko array mein copy karna memory aur time dono ki barbaadi hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle names ki list par sort, <code>binarySearch</code>, <code>reverse</code>, <code>frequency</code>, <code>min</code>, aur <code>max</code> chalakar dekho.</p>
-<figure class="code"><figcaption><span>SortNames.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>SortNames.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> SortNames {
@@ -188,7 +188,7 @@ Collections.reverse(names);                 <span class="tok-c">// ab descending
         System.out.println(Collections.min(names));
         System.out.println(Collections.max(names));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>[Aman, Meera, Rahul]
 1
@@ -198,7 +198,7 @@ Aman
 Rahul</code></pre></figure>
 <p><code>binarySearch</code> tab chala jab <code>names</code> ascending sorted tha aur usne <code>1</code> diya, <code>reverse</code> karne se pehle. <code>reverse</code> ke baad bhi <code>min</code> aur <code>max</code> ne <code>&quot;Aman&quot;</code> aur <code>&quot;Rahul&quot;</code> sahi diya kyunki woh poori list scan karte hain.</p>
 <p>Agla, integer marks par <code>max</code>, <code>min</code>, <code>frequency</code>, aur <code>reverse</code> dekho.</p>
-<figure class="code"><figcaption><span>MarkStats.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>MarkStats.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> MarkStats {
@@ -214,14 +214,14 @@ Rahul</code></pre></figure>
         Collections.reverse(marks);
         System.out.println(marks);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>90
 40
 1
 [40, 90, 71]</code></pre></figure>
 <p>Ab <code>Collections.unmodifiableList</code> dekho—yeh copy <strong>nahi</strong> banata, balki ek <strong>read-only view</strong> deta hai, isliye original backing list ke changes view mein bhi dikhte hain.</p>
-<figure class="code"><figcaption><span>ReadOnlyView.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>ReadOnlyView.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 <span class="tok-k">import</span> java.util.List;
 
@@ -239,7 +239,7 @@ Rahul</code></pre></figure>
         backing.add(<span class="tok-s">&quot;DSA&quot;</span>);
         System.out.println(view);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Blocked write on view
 [Java, DSA]</code></pre></figure>
@@ -318,7 +318,7 @@ Collections.reverse(names);                 <span class="tok-c">// now descendin
 <p>Match the utility class to the container you already hold: use <code>Collections</code> for a <code>List</code>, and <code>Arrays</code> for an array. Copying a <code>List</code> into an array just to sort it only wastes memory and time.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, sort, <code>binarySearch</code>, <code>reverse</code>, <code>frequency</code>, <code>min</code>, and <code>max</code> on a list of names.</p>
-<figure class="code"><figcaption><span>SortNames.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>SortNames.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> SortNames {
@@ -337,7 +337,7 @@ Collections.reverse(names);                 <span class="tok-c">// now descendin
         System.out.println(Collections.min(names));
         System.out.println(Collections.max(names));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>[Aman, Meera, Rahul]
 1
@@ -347,7 +347,7 @@ Aman
 Rahul</code></pre></figure>
 <p><code>binarySearch</code> ran while <code>names</code> was sorted ascending and returned <code>1</code>, right before <code>reverse</code> flipped the order. Even after reversing, <code>min</code> and <code>max</code> still returned <code>&quot;Aman&quot;</code> and <code>&quot;Rahul&quot;</code> because they scan the whole list.</p>
 <p>Next, run <code>max</code>, <code>min</code>, <code>frequency</code>, and <code>reverse</code> on integer marks.</p>
-<figure class="code"><figcaption><span>MarkStats.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>MarkStats.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> MarkStats {
@@ -363,14 +363,14 @@ Rahul</code></pre></figure>
         Collections.reverse(marks);
         System.out.println(marks);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>90
 40
 1
 [40, 90, 71]</code></pre></figure>
 <p>Next, see <code>Collections.unmodifiableList</code> in action—it creates a <strong>read-only view</strong>, not a copy, so edits to the backing list still show through.</p>
-<figure class="code"><figcaption><span>ReadOnlyView.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>ReadOnlyView.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 <span class="tok-k">import</span> java.util.List;
 
@@ -388,7 +388,7 @@ Rahul</code></pre></figure>
         backing.add(<span class="tok-s">&quot;DSA&quot;</span>);
         System.out.println(view);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Blocked write on view
 [Java, DSA]</code></pre></figure>
@@ -439,6 +439,6 @@ Rahul</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

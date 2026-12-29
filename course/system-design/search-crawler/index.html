@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -182,7 +182,7 @@
 <p>Seed <code>news.example.com/x</code> ko link karta hai: normalize, Bloom &quot;naya&quot;, frontier score, back queue politeness timer tak rokti hai. Fetcher cached <code>robots.txt</code> aur DNS cache se fetch karta hai; parser text indexer ko aur links dedup se wapas bhejta hai.</p>
 <p>Search ke liye <code>sharding</code> merge se pehle documents 2, 5, 5, 9 mein ho sakta hai: document 5 mein woh do baar aaya. Index har document ki ek entry term frequency ke saath rakhta hai, isliye unique documents 2, 5, 9 hain, aur document 5 ki frequency 2 ranking mein phir bhi kaam aati hai. Query wahi list padhti hai; frontier ko chhooti hi nahi.</p>
 <p>Pehla program frontier ka faisla hai: priority order, robots se roka URL, aur politeness waits. Pehle fetch order ka andaaza lagao.</p>
-<figure class="code"><figcaption><span>FrontierDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>FrontierDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Comparator;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.Map;
@@ -224,7 +224,7 @@
         }
         System.out.println(<span class="tok-s">&quot;fetched: &quot;</span> + fetched + <span class="tok-s">&quot;, waiting: &quot;</span> + waiting);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SKIP robots shop.example.com/private
 WAIT 3s docs.example.org/a
@@ -233,7 +233,7 @@ WAIT 3s docs.example.org/b
 FETCH blog.example.org/p
 fetched: 2, waiting: 2</code></pre></figure>
 <p>Doosra program 32-bit Bloom filter hai, 3 hash functions ke saath, jaan-boojhkar overloaded taaki false positive dikhe. Andaaza lagao kaunsa test jhooth bolega.</p>
-<figure class="code"><figcaption><span>BloomSeenDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Bloom filter: &quot;no&quot; is certain, &quot;yes&quot; is only probable.</span>
+<figure class="code code--runnable"><figcaption><span>BloomSeenDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Bloom filter: &quot;no&quot; is certain, &quot;yes&quot; is only probable.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> BloomSeenDemo {
     <span class="tok-k">static</span> <span class="tok-k">final</span> <span class="tok-k">int</span> SIZE = <span class="tok-n">32</span>;
     <span class="tok-k">static</span> <span class="tok-k">final</span> <span class="tok-k">boolean</span>[] BITS = <span class="tok-k">new</span> <span class="tok-k">boolean</span>[SIZE];
@@ -271,7 +271,7 @@ fetched: 2, waiting: 2</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;blog.com/3 maybeSeen=&quot;</span> + maybeSeen(<span class="tok-s">&quot;blog.com/3&quot;</span>)
                 + <span class="tok-s">&quot; (never inserted)&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>example.com/a maybeSeen=true
 example.com/c maybeSeen=false
@@ -371,7 +371,7 @@ blog.com/3 maybeSeen=true (never inserted)</code></pre></figure>
 <p>Walk one URL through: a seed links to <code>news.example.com/x</code>. It is normalized, the Bloom filter says &quot;new&quot;, the frontier scores it, and the host's back queue holds it until the politeness timer allows. The fetcher checks cached <code>robots.txt</code>, resolves DNS from cache, fetches, and the parser extracts text and links. Links loop back through normalization and dedup; text goes to the indexer.</p>
 <p>For search, <code>sharding</code> might appear in documents 2, 5, 5, 9 before merging: document 5 mentions it twice. The index stores one entry per document with term frequency, so unique documents are 2, 5, 9, and document 5's frequency of 2 still helps ranking. A query reads that list; it never touches the frontier.</p>
 <p>The first program is the frontier decision: priority order, a robots-disallowed URL, and politeness waits. Guess the fetch order first.</p>
-<figure class="code"><figcaption><span>FrontierDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>FrontierDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Comparator;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.Map;
@@ -413,7 +413,7 @@ blog.com/3 maybeSeen=true (never inserted)</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;fetched: &quot;</span> + fetched + <span class="tok-s">&quot;, waiting: &quot;</span> + waiting);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>SKIP robots shop.example.com/private
 WAIT 3s docs.example.org/a
@@ -422,7 +422,7 @@ WAIT 3s docs.example.org/b
 FETCH blog.example.org/p
 fetched: 2, waiting: 2</code></pre></figure>
 <p>The second program is a 32-bit Bloom filter with 3 hash functions, deliberately overloaded so a false positive appears. Guess which test lies.</p>
-<figure class="code"><figcaption><span>BloomSeenDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Bloom filter: &quot;no&quot; is certain, &quot;yes&quot; is only probable.</span>
+<figure class="code code--runnable"><figcaption><span>BloomSeenDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Bloom filter: &quot;no&quot; is certain, &quot;yes&quot; is only probable.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> BloomSeenDemo {
     <span class="tok-k">static</span> <span class="tok-k">final</span> <span class="tok-k">int</span> SIZE = <span class="tok-n">32</span>;
     <span class="tok-k">static</span> <span class="tok-k">final</span> <span class="tok-k">boolean</span>[] BITS = <span class="tok-k">new</span> <span class="tok-k">boolean</span>[SIZE];
@@ -460,7 +460,7 @@ fetched: 2, waiting: 2</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;blog.com/3 maybeSeen=&quot;</span> + maybeSeen(<span class="tok-s">&quot;blog.com/3&quot;</span>)
                 + <span class="tok-s">&quot; (never inserted)&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>example.com/a maybeSeen=true
 example.com/c maybeSeen=false
@@ -519,6 +519,6 @@ blog.com/3 maybeSeen=true (never inserted)</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -169,7 +169,7 @@
 <p>Step by step: DAU hai 50 million × 20% = 10 million. Reads roz 200 million hain, average 200,000,000 / 86,400 ≈ 2,315 per second, peak lagbhag 6,944 ke paas. Writes roz 20 million hain, average lagbhag 231, peak lagbhag 694 ke paas — 10-to-1 ratio. Storage roz 20 GB raw badhta hai; 5 saal mein, × 3 copies × 1.3 indexes ke liye, lagbhag 142 TB banta hai. Read bandwidth average lagbhag 23 MB/s (185 Mbit/s) hai, peak lagbhag 69 MB/s (556 Mbit/s) ke paas. Peak kul lagbhag 7,639 QPS hai: 500 QPS har ek par 16 machines bare, 70% target par 22.</p>
 <figure class="fig"><figcaption><strong>Users se machines tak</strong><span>Registered users daily actives bante hain, actives requests per second bante hain, aur peak requests per-machine capacity se divide hokar machine count bante hain.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 730 58" role="img" aria-label="Users se machines tak"><title>Users se machines tak</title><line class="fig__edge" x1="125.0" y1="21.0" x2="150.0" y2="21.0" /><polygon class="fig__head" points="157.0,21.0 150.0,25.0 150.0,17.0" /><line class="fig__edge" x1="305.0" y1="21.0" x2="330.0" y2="21.0" /><polygon class="fig__head" points="337.0,21.0 330.0,25.0 330.0,17.0" /><line class="fig__edge" x1="521.0" y1="21.0" x2="546.0" y2="21.0" /><polygon class="fig__head" points="553.0,21.0 546.0,25.0 546.0,17.0" /><rect class="fig__box" x="0.0" y="0.0" width="123.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="61.5" y="21.0">50M registered</tspan></text><rect class="fig__box" x="159.0" y="0.0" width="144.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="231.0" y="21.0">10M daily actives</tspan></text><rect class="fig__box" x="339.0" y="0.0" width="180.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="429.0" y="21.0">lagbhag 7,600 peak QPS</tspan></text><rect class="fig__box" x="555.0" y="0.0" width="159.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="634.5" y="21.0">70% par 22 machines</tspan></text></svg></figure>
 <p>Dusre program ka output dekhne se pehle machine count guess karo.</p>
-<figure class="code"><figcaption><span>PowersDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Powers of two and time constants, rounded for estimation.</span>
+<figure class="code code--runnable"><figcaption><span>PowersDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Powers of two and time constants, rounded for estimation.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> PowersDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         System.out.println(<span class="tok-s">&quot;2^10 = &quot;</span> + (<span class="tok-n">1</span> &lt;&lt; <span class="tok-n">10</span>) + <span class="tok-s">&quot; ~ 1 thousand&quot;</span>);
@@ -179,7 +179,7 @@
         System.out.println(<span class="tok-s">&quot;seconds/30-day month = &quot;</span> + <span class="tok-n">30</span>L * <span class="tok-n">24</span> * <span class="tok-n">3600</span>);
         System.out.println(<span class="tok-s">&quot;seconds/year = &quot;</span> + <span class="tok-n">365</span>L * <span class="tok-n">24</span> * <span class="tok-n">3600</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2^10 = 1024 ~ 1 thousand
 2^20 = 1048576 ~ 1 million
@@ -187,7 +187,7 @@
 seconds/day = 86400
 seconds/30-day month = 2592000
 seconds/year = 31536000</code></pre></figure>
-<figure class="code"><figcaption><span>EstimationDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// One system estimated end to end from stated assumptions.</span>
+<figure class="code code--runnable"><figcaption><span>EstimationDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// One system estimated end to end from stated assumptions.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> EstimationDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">long</span> dau = <span class="tok-n">50_000_000</span>L * <span class="tok-n">20</span> / <span class="tok-n">100</span>;          <span class="tok-c">// 20% active</span>
@@ -214,7 +214,7 @@ seconds/year = 31536000</code></pre></figure>
                 readMbPerSec * peakFactor, readMbPerSec * peakFactor * <span class="tok-n">8</span>);
         System.out.println(<span class="tok-s">&quot;machines bare: &quot;</span> + bare + <span class="tok-s">&quot;, at 70% target: &quot;</span> + withHeadroom);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>DAU: 10000000
 reads/day 200000000, avg 2315 QPS, peak 6944 QPS
@@ -313,7 +313,7 @@ machines bare: 16, at 70% target: 22</code></pre></figure>
 <p>Step by step: DAU is 50 million × 20% = 10 million. Reads are 200 million a day, averaging 200,000,000 / 86,400 ≈ 2,315 per second, peaking near 6,944. Writes are 20 million a day, averaging about 231, peaking near 694 — a 10-to-1 ratio. Storage grows 20 GB a day raw; over 5 years, × 3 copies × 1.3 for indexes, that is about 142 TB. Read bandwidth averages about 23 MB/s (185 Mbit/s), peaking near 69 MB/s (556 Mbit/s). Peak total is about 7,639 QPS: 16 machines bare at 500 QPS each, 22 at a 70% target.</p>
 <figure class="fig"><figcaption><strong>From users to machines</strong><span>Registered users become daily actives, actives become requests per second, and peak requests divided by per-machine capacity become a machine count.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 709 58" role="img" aria-label="From users to machines"><title>From users to machines</title><line class="fig__edge" x1="125.0" y1="21.0" x2="150.0" y2="21.0" /><polygon class="fig__head" points="157.0,21.0 150.0,25.0 150.0,17.0" /><line class="fig__edge" x1="305.0" y1="21.0" x2="330.0" y2="21.0" /><polygon class="fig__head" points="337.0,21.0 330.0,25.0 330.0,17.0" /><line class="fig__edge" x1="507.0" y1="21.0" x2="532.0" y2="21.0" /><polygon class="fig__head" points="539.0,21.0 532.0,25.0 532.0,17.0" /><rect class="fig__box" x="0.0" y="0.0" width="123.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="61.5" y="21.0">50M registered</tspan></text><rect class="fig__box" x="159.0" y="0.0" width="144.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="231.0" y="21.0">10M daily actives</tspan></text><rect class="fig__box" x="339.0" y="0.0" width="166.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="422.0" y="21.0">about 7,600 peak QPS</tspan></text><rect class="fig__box" x="541.0" y="0.0" width="152.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="617.0" y="21.0">22 machines at 70%</tspan></text></svg></figure>
 <p>Guess the machine count before reading the second program's output.</p>
-<figure class="code"><figcaption><span>PowersDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Powers of two and time constants, rounded for estimation.</span>
+<figure class="code code--runnable"><figcaption><span>PowersDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Powers of two and time constants, rounded for estimation.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> PowersDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         System.out.println(<span class="tok-s">&quot;2^10 = &quot;</span> + (<span class="tok-n">1</span> &lt;&lt; <span class="tok-n">10</span>) + <span class="tok-s">&quot; ~ 1 thousand&quot;</span>);
@@ -323,7 +323,7 @@ machines bare: 16, at 70% target: 22</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;seconds/30-day month = &quot;</span> + <span class="tok-n">30</span>L * <span class="tok-n">24</span> * <span class="tok-n">3600</span>);
         System.out.println(<span class="tok-s">&quot;seconds/year = &quot;</span> + <span class="tok-n">365</span>L * <span class="tok-n">24</span> * <span class="tok-n">3600</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2^10 = 1024 ~ 1 thousand
 2^20 = 1048576 ~ 1 million
@@ -331,7 +331,7 @@ machines bare: 16, at 70% target: 22</code></pre></figure>
 seconds/day = 86400
 seconds/30-day month = 2592000
 seconds/year = 31536000</code></pre></figure>
-<figure class="code"><figcaption><span>EstimationDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// One system estimated end to end from stated assumptions.</span>
+<figure class="code code--runnable"><figcaption><span>EstimationDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// One system estimated end to end from stated assumptions.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> EstimationDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">long</span> dau = <span class="tok-n">50_000_000</span>L * <span class="tok-n">20</span> / <span class="tok-n">100</span>;          <span class="tok-c">// 20% active</span>
@@ -358,7 +358,7 @@ seconds/year = 31536000</code></pre></figure>
                 readMbPerSec * peakFactor, readMbPerSec * peakFactor * <span class="tok-n">8</span>);
         System.out.println(<span class="tok-s">&quot;machines bare: &quot;</span> + bare + <span class="tok-s">&quot;, at 70% target: &quot;</span> + withHeadroom);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>DAU: 10000000
 reads/day 200000000, avg 2315 QPS, peak 6944 QPS
@@ -429,6 +429,6 @@ machines bare: 16, at 70% target: 22</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

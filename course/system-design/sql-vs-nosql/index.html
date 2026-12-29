@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -193,7 +193,7 @@ FROM products
 WHERE attrs @&gt; '{&quot;color&quot;: &quot;red&quot;}';</code></pre></figure>
 <h3 id="hi-code-mein-join-versus-embed"><a href="#hi-code-mein-join-versus-embed" tabindex="-1">Code mein join versus embed</a></h3>
 <p>Yeh program dono shapes ko maps se model karta hai. Guess karo: Asha ke naam badalne ke baad har shape ko kitne updates chahiye?</p>
-<figure class="code"><figcaption><span>JoinVsEmbedDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.List;
+<figure class="code code--runnable"><figcaption><span>JoinVsEmbedDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// Relational join reads current data; embedding reads a copy.</span>
@@ -216,7 +216,7 @@ WHERE attrs @&gt; '{&quot;color&quot;: &quot;red&quot;}';</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;rename in SQL: 1 row update&quot;</span>);
         System.out.println(<span class="tok-s">&quot;rename embedded: &quot;</span> + copies + <span class="tok-s">&quot; document updates&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>order 101 -&gt; Asha
 order 102 -&gt; Asha
@@ -226,7 +226,7 @@ app-side join lookups: 4
 rename in SQL: 1 row update
 rename embedded: 3 document updates</code></pre></figure>
 <p>Doosra program dikhata hai ki cross-key writes mushkil hissa kyun hain. Transfer ek document debit karta hai, phir credit se pehle crash ho jaata hai. SQL version poora transaction rollback kar deta hai.</p>
-<figure class="code"><figcaption><span>PartialWriteDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Two-key write without a transaction can lose money mid-way.</span>
+<figure class="code code--runnable"><figcaption><span>PartialWriteDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Two-key write without a transaction can lose money mid-way.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> PartialWriteDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> a = <span class="tok-n">1000</span>, b = <span class="tok-n">500</span>;
@@ -246,7 +246,7 @@ rename embedded: 3 document updates</code></pre></figure>
         } <span class="tok-c">// crash means rollback: staged values are discarded</span>
         System.out.println(<span class="tok-s">&quot;sql txn after crash: A=&quot;</span> + a + <span class="tok-s">&quot; B=&quot;</span> + b + <span class="tok-s">&quot; total=&quot;</span> + (a + b));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>start: A=1000 B=500 total=1500
 two-key after crash: A=900 B=500 total=1400
@@ -356,7 +356,7 @@ FROM products
 WHERE attrs @&gt; '{&quot;color&quot;: &quot;red&quot;}';</code></pre></figure>
 <h3 id="en-join-versus-embed-in-code"><a href="#en-join-versus-embed-in-code" tabindex="-1">Join versus embed in code</a></h3>
 <p>This program models both shapes with maps. Guess first: after Asha renames, how many updates does each shape need?</p>
-<figure class="code"><figcaption><span>JoinVsEmbedDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.List;
+<figure class="code code--runnable"><figcaption><span>JoinVsEmbedDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// Relational join reads current data; embedding reads a copy.</span>
@@ -379,7 +379,7 @@ WHERE attrs @&gt; '{&quot;color&quot;: &quot;red&quot;}';</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;rename in SQL: 1 row update&quot;</span>);
         System.out.println(<span class="tok-s">&quot;rename embedded: &quot;</span> + copies + <span class="tok-s">&quot; document updates&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>order 101 -&gt; Asha
 order 102 -&gt; Asha
@@ -389,7 +389,7 @@ app-side join lookups: 4
 rename in SQL: 1 row update
 rename embedded: 3 document updates</code></pre></figure>
 <p>The second program shows why cross-key writes are the hard part. A transfer debits one document, then crashes before the credit. The SQL version rolls the whole transaction back.</p>
-<figure class="code"><figcaption><span>PartialWriteDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Two-key write without a transaction can lose money mid-way.</span>
+<figure class="code code--runnable"><figcaption><span>PartialWriteDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Two-key write without a transaction can lose money mid-way.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> PartialWriteDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> a = <span class="tok-n">1000</span>, b = <span class="tok-n">500</span>;
@@ -409,7 +409,7 @@ rename embedded: 3 document updates</code></pre></figure>
         } <span class="tok-c">// crash means rollback: staged values are discarded</span>
         System.out.println(<span class="tok-s">&quot;sql txn after crash: A=&quot;</span> + a + <span class="tok-s">&quot; B=&quot;</span> + b + <span class="tok-s">&quot; total=&quot;</span> + (a + b));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>start: A=1000 B=500 total=1500
 two-key after crash: A=900 B=500 total=1400
@@ -467,6 +467,6 @@ sql txn after crash: A=1000 B=500 total=1500</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

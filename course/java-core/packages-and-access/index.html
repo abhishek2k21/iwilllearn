@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -178,7 +178,7 @@
 <p>Real code mein fields ko <code>private</code> rakho, bahar dene wali APIs ko <code>public</code> class par <code>public</code> banao, same-package helpers ko package-private chhodo, aur <code>protected</code> ko rare subclass hooks ke liye bacha kar rakho.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle, <code>campus</code> ki classes <code>private</code>, package-private (<code>balance</code>), <code>protected</code> (<code>marks</code>), aur <code>public</code> (<code>label()</code>) dikhati hain.</p>
-<figure class="code"><figcaption><span>AccessDesk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> campus;
+<figure class="code code--runnable"><figcaption><span>AccessDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">package</span> campus;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> AccessDesk {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -215,7 +215,7 @@
     <span class="tok-k">public</span> <span class="tok-k">int</span> marksFromChild() {
         <span class="tok-k">return</span> marks;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>80
 secret 5
@@ -223,7 +223,7 @@ secret 5
 70</code></pre></figure>
 <ul><li><code>AccessDesk</code> <code>card.balance</code> (package-private) padhta hai, <code>Staff</code> <code>marks</code> (<code>protected</code>) padhta hai, aur sirf <code>Wallet.label()</code> <code>secret</code> (<code>private</code>) padhta hai.</li></ul>
 <p>Agle example mein <code>package campus.library;</code> nested folders <code>campus/library/</code> se map hota hai, aur <code>Book.title()</code> <code>public</code> hai.</p>
-<figure class="code"><figcaption><span>FolderName.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> campus.library;
+<figure class="code code--runnable"><figcaption><span>FolderName.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">package</span> campus.library;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FolderName {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -244,7 +244,7 @@ secret 5
     <span class="tok-k">public</span> String title() {
         <span class="tok-k">return</span> name;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>campus.library
 Java</code></pre></figure>
@@ -351,7 +351,7 @@ Java</code></pre></figure>
 <p>In practice, keep fields <code>private</code>, expose your external API on <code>public</code> classes with <code>public</code> methods, leave internal helpers package-private so other packages cannot depend on them, and save <code>protected</code> for intentional subclass hooks.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, classes in <code>campus</code> demonstrate <code>private</code>, package-private (<code>balance</code>), <code>protected</code> (<code>marks</code>), and <code>public</code> (<code>label()</code>).</p>
-<figure class="code"><figcaption><span>AccessDesk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> campus;
+<figure class="code code--runnable"><figcaption><span>AccessDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">package</span> campus;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> AccessDesk {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -388,7 +388,7 @@ Java</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">int</span> marksFromChild() {
         <span class="tok-k">return</span> marks;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>80
 secret 5
@@ -396,7 +396,7 @@ secret 5
 70</code></pre></figure>
 <ul><li><code>AccessDesk</code> reads <code>card.balance</code> (package-private), <code>Staff</code> reads <code>marks</code> (<code>protected</code>), and only <code>Wallet.label()</code> reads <code>secret</code> (<code>private</code>).</li></ul>
 <p>Next, <code>package campus.library;</code> maps to nested folders <code>campus/library/</code>, with <code>Book.title()</code> exposed as <code>public</code>.</p>
-<figure class="code"><figcaption><span>FolderName.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> campus.library;
+<figure class="code code--runnable"><figcaption><span>FolderName.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">package</span> campus.library;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FolderName {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -417,7 +417,7 @@ secret 5
     <span class="tok-k">public</span> String title() {
         <span class="tok-k">return</span> name;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>campus.library
 Java</code></pre></figure>
@@ -487,6 +487,6 @@ Java</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

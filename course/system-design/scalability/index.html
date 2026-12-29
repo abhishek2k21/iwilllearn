@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -178,7 +178,7 @@
 <p>Is lesson mein ek vertical machine 800 req/s par rukti hai, isliye shortfall 2,500 - 800 = 1,700 req/s rehta hai. Yeh lesson numbers hain, asli machine ka benchmark nahi.</p>
 <h3 id="hi-code-mein-capacity-aur-amdahl"><a href="#hi-code-mein-capacity-aur-amdahl" tabindex="-1">Code mein capacity aur Amdahl</a></h3>
 <p>Pehle guess karo: 10% serial kaam par 100 workers kitna speedup denge: 100x ke paas, ya 10x ke paas?</p>
-<figure class="code"><figcaption><span>ScalabilityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Fleet sizing, N+1, database cap, and Amdahl speedup.</span>
+<figure class="code code--runnable"><figcaption><span>ScalabilityDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Fleet sizing, N+1, database cap, and Amdahl speedup.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ScalabilityDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> ceilDiv(<span class="tok-k">int</span> n, <span class="tok-k">int</span> p) {
         <span class="tok-k">return</span> (n + p - <span class="tok-n">1</span>) / p;
@@ -202,7 +202,7 @@
             System.out.printf(<span class="tok-s">&quot;workers %d -&gt; speedup %.2fx%n&quot;</span>, n, speedup);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>peak 2500 req/s, per node 400
 nodes needed: 7 -&gt; capacity 2800
@@ -215,7 +215,7 @@ workers 5 -&gt; speedup 3.57x
 workers 10 -&gt; speedup 5.26x
 workers 100 -&gt; speedup 9.17x</code></pre></figure>
 <p>Dusra program dikhata hai ki local sessions horizontal scaling kyun todte hain, aur shared store kya theek karta hai.</p>
-<figure class="code"><figcaption><span>StatelessDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>StatelessDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// Local session state pins a user to one node; shared state does not.</span>
@@ -232,7 +232,7 @@ workers 100 -&gt; speedup 9.17x</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;shared state, node A sees: &quot;</span> + shared.get(<span class="tok-s">&quot;session:7&quot;</span>));
         System.out.println(<span class="tok-s">&quot;shared state, node B sees: &quot;</span> + shared.get(<span class="tok-s">&quot;session:7&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>local state, node A sees: Abhishek
 local state, node B sees: null
@@ -328,7 +328,7 @@ shared state, node B sees: Abhishek</code></pre></figure>
 <p>A single vertical machine in this lesson caps at 800 req/s, leaving a shortfall of 2,500 - 800 = 1,700 req/s. These are lesson numbers for comparing shapes, not a benchmark of any real machine.</p>
 <h3 id="en-capacity-and-amdahl-in-code"><a href="#en-capacity-and-amdahl-in-code" tabindex="-1">Capacity and Amdahl in code</a></h3>
 <p>Guess first: with 10% serial work, what speedup do 100 workers give: near 100x, or near 10x?</p>
-<figure class="code"><figcaption><span>ScalabilityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Fleet sizing, N+1, database cap, and Amdahl speedup.</span>
+<figure class="code code--runnable"><figcaption><span>ScalabilityDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Fleet sizing, N+1, database cap, and Amdahl speedup.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ScalabilityDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> ceilDiv(<span class="tok-k">int</span> n, <span class="tok-k">int</span> p) {
         <span class="tok-k">return</span> (n + p - <span class="tok-n">1</span>) / p;
@@ -352,7 +352,7 @@ shared state, node B sees: Abhishek</code></pre></figure>
             System.out.printf(<span class="tok-s">&quot;workers %d -&gt; speedup %.2fx%n&quot;</span>, n, speedup);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>peak 2500 req/s, per node 400
 nodes needed: 7 -&gt; capacity 2800
@@ -365,7 +365,7 @@ workers 5 -&gt; speedup 3.57x
 workers 10 -&gt; speedup 5.26x
 workers 100 -&gt; speedup 9.17x</code></pre></figure>
 <p>The second program shows why local sessions break horizontal scaling, and what a shared store fixes.</p>
-<figure class="code"><figcaption><span>StatelessDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>StatelessDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// Local session state pins a user to one node; shared state does not.</span>
@@ -382,7 +382,7 @@ workers 100 -&gt; speedup 9.17x</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;shared state, node A sees: &quot;</span> + shared.get(<span class="tok-s">&quot;session:7&quot;</span>));
         System.out.println(<span class="tok-s">&quot;shared state, node B sees: &quot;</span> + shared.get(<span class="tok-s">&quot;session:7&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>local state, node A sees: Abhishek
 local state, node B sees: null
@@ -441,6 +441,6 @@ shared state, node B sees: Abhishek</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

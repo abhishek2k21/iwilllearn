@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -168,7 +168,7 @@ c.equals(d);               <span class="tok-c">// andar ki int value compare kar
 <p>Math ya loop counters ke liye hamesha primitive <code>int</code> aur <code>parseInt</code> rakho—na heap allocation hogi, na <code>NullPointerException</code> ka darr. <code>Integer</code> aur <code>valueOf</code> sirf tab lo jab sach mein <code>null</code> ya generic collection chahiye ho, aur wrappers ko hamesha <code>.equals()</code> se compare karo.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle, <code>127</code> guaranteed <code>Integer</code> cache hit karta hai (<code>==</code> <code>true</code> hai), jabki <code>128</code> default JVM settings par alag objects banata hai (<code>==</code> <code>false</code> hai, par spec isko guarantee nahi karta).</p>
-<figure class="code"><figcaption><span>CacheCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CacheCheck {
+<figure class="code code--runnable"><figcaption><span>CacheCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CacheCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// valueOf guarantees cache for -128..127; 128 is outside that guarantee</span>
         Integer a = <span class="tok-n">127</span>;
@@ -180,7 +180,7 @@ c.equals(d);               <span class="tok-c">// andar ki int value compare kar
         System.out.println(a.equals(b));
         System.out.println(c.equals(d));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false
@@ -188,19 +188,19 @@ true
 true</code></pre></figure>
 <ul><li>Wrapper values compare karne ke liye hamesha <code>.equals()</code> use karo taaki code <code>127</code> par pass hokar <code>128</code> par break na ho.</li></ul>
 <p>Agle example mein <code>+</code> apne aap <code>Integer marks</code> ko primitive <code>int</code> mein unbox karta hai.</p>
-<figure class="code"><figcaption><span>UnboxSum.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UnboxSum {
+<figure class="code code--runnable"><figcaption><span>UnboxSum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UnboxSum {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// + unboxes, then the result is a primitive</span>
         Integer marks = <span class="tok-n">40</span>;
         <span class="tok-k">int</span> total = marks + <span class="tok-n">2</span>;
         System.out.println(total);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>42</code></pre></figure>
 <ul><li>Agar <code>marks</code> <code>null</code> hota, to unboxing ke waqt <code>marks + 2</code> <code>NullPointerException</code> throw karta.</li></ul>
 <p>Aakhiri example mein <code>parseInt</code> primitive <code>int</code> deta hai, jabki <code>valueOf</code> <code>Integer</code> object deta hai.</p>
-<figure class="code"><figcaption><span>ParseCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ParseCheck {
+<figure class="code code--runnable"><figcaption><span>ParseCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ParseCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// parseInt is the primitive; valueOf is the object</span>
         <span class="tok-k">int</span> plain = Integer.parseInt(<span class="tok-s">&quot;86&quot;</span>);
@@ -208,7 +208,7 @@ true</code></pre></figure>
         System.out.println(plain);
         System.out.println(box);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>86
 86</code></pre></figure>
@@ -287,7 +287,7 @@ c.equals(d);               <span class="tok-c">// compares the inner int values 
 <p>If you are doing arithmetic or loop counters, stay with primitive <code>int</code> and <code>parseInt</code>—you avoid heap allocations and <code>NullPointerException</code> altogether. Reach for <code>Integer</code> and <code>valueOf</code> only when you genuinely need <code>null</code> or a generic collection, and always compare wrapper objects with <code>.equals()</code>.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, <code>127</code> hits the guaranteed <code>Integer</code> cache (<code>==</code> is <code>true</code>), while <code>128</code> gets separate objects on default JVM settings (<code>==</code> is <code>false</code>, but this result is not guaranteed by the spec).</p>
-<figure class="code"><figcaption><span>CacheCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CacheCheck {
+<figure class="code code--runnable"><figcaption><span>CacheCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CacheCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// valueOf caches -128 through 127; 128 is outside the guaranteed -128..127 cache</span>
         Integer a = <span class="tok-n">127</span>;
@@ -299,7 +299,7 @@ c.equals(d);               <span class="tok-c">// compares the inner int values 
         System.out.println(a.equals(b));
         System.out.println(c.equals(d));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false
@@ -307,19 +307,19 @@ true
 true</code></pre></figure>
 <ul><li>Always use <code>.equals()</code> for wrapper value comparisons so tests don't pass at <code>127</code> and break at <code>128</code>.</li></ul>
 <p>Next, <code>+</code> automatically unboxes <code>Integer marks</code> into a primitive <code>int</code>.</p>
-<figure class="code"><figcaption><span>UnboxSum.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UnboxSum {
+<figure class="code code--runnable"><figcaption><span>UnboxSum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UnboxSum {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// + unboxes, then the result is a primitive</span>
         Integer marks = <span class="tok-n">40</span>;
         <span class="tok-k">int</span> total = marks + <span class="tok-n">2</span>;
         System.out.println(total);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>42</code></pre></figure>
 <ul><li>If <code>marks</code> were <code>null</code>, <code>marks + 2</code> would throw <code>NullPointerException</code> during unboxing.</li></ul>
 <p>Finally, <code>parseInt</code> returns a primitive <code>int</code>, whereas <code>valueOf</code> returns an <code>Integer</code> object.</p>
-<figure class="code"><figcaption><span>ParseCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ParseCheck {
+<figure class="code code--runnable"><figcaption><span>ParseCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ParseCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// parseInt is the primitive; valueOf is the object</span>
         <span class="tok-k">int</span> plain = Integer.parseInt(<span class="tok-s">&quot;86&quot;</span>);
@@ -327,7 +327,7 @@ true</code></pre></figure>
         System.out.println(plain);
         System.out.println(box);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>86
 86</code></pre></figure>
@@ -379,6 +379,6 @@ true</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

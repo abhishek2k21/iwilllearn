@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -174,7 +174,7 @@
 <p>Java 16+ ke kisi bhi project mein hamesha pattern <code>instanceof</code> hi use karo taaki compiler check aur variable type ka match khud enforce kare.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle dekhein ki ek <code>Object</code> reference se ek hi step mein <code>String</code> kaise bind hota hai.</p>
-<figure class="code"><figcaption><span>NameBind.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NameBind {
+<figure class="code code--runnable"><figcaption><span>NameBind.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NameBind {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// instanceof binds the name when the value is a String</span>
         Object value = <span class="tok-s">&quot;Meera&quot;</span>;
@@ -182,12 +182,12 @@
             System.out.println(name);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
 <p>Kyunki <code>value</code> mein <code>&quot;Meera&quot;</code> hai, pattern match hota hai, <code>name</code> <code>String</code> ki tarah bind hota hai, aur bina manual <code>(String)</code> cast ke print ho jaata hai.</p>
 <p>Ab trace karein ki jab <code>value</code> mein <code>Integer</code> ho to kya hota hai.</p>
-<figure class="code"><figcaption><span>OtherBind.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> OtherBind {
+<figure class="code code--runnable"><figcaption><span>OtherBind.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> OtherBind {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// an Integer is not a String, so the else prints other</span>
         Object value = Integer.valueOf(<span class="tok-n">4</span>);
@@ -197,7 +197,7 @@
             System.out.println(<span class="tok-s">&quot;other&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>other</code></pre></figure>
 <p><code>Integer.valueOf(4)</code> <code>String</code> check fail karta hai, isliye Java <code>if</code> block skip karke <code>else</code> mein jaata hai aur <code>other</code> print karta hai (<code>name</code> wahan exist hi nahi karta).</p>
@@ -281,7 +281,7 @@
 <p>In any Java 16+ codebase, reach for pattern <code>instanceof</code> by default so the compiler enforces that the check and the variable type always agree.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, bind a <code>String</code> from an <code>Object</code> reference in one step.</p>
-<figure class="code"><figcaption><span>NameBind.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NameBind {
+<figure class="code code--runnable"><figcaption><span>NameBind.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NameBind {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// instanceof binds the name when the value is a String</span>
         Object value = <span class="tok-s">&quot;Meera&quot;</span>;
@@ -289,12 +289,12 @@
             System.out.println(name);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
 <p>Because <code>value</code> holds <code>&quot;Meera&quot;</code>, the pattern matches, binds <code>name</code> as a <code>String</code>, and prints it without any manual <code>(String)</code> cast.</p>
 <p>Next, trace what happens when <code>value</code> holds an <code>Integer</code> instead.</p>
-<figure class="code"><figcaption><span>OtherBind.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> OtherBind {
+<figure class="code code--runnable"><figcaption><span>OtherBind.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> OtherBind {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// an Integer is not a String, so the else prints other</span>
         Object value = Integer.valueOf(<span class="tok-n">4</span>);
@@ -304,7 +304,7 @@
             System.out.println(<span class="tok-s">&quot;other&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>other</code></pre></figure>
 <p><code>Integer.valueOf(4)</code> fails the <code>String</code> check, so Java skips the <code>if</code> body, enters <code>else</code>, and prints <code>other</code> (<code>name</code> does not exist in that <code>else</code> block).</p>
@@ -355,6 +355,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -197,7 +197,7 @@ CREATE UNIQUE INDEX users_email_active
   ON users (email) WHERE deleted_at IS NULL;</code></pre></figure>
 <h3 id="hi-code-mein-composite-index"><a href="#hi-code-mein-composite-index" tabindex="-1">Code mein composite index</a></h3>
 <p>Yeh program <code>(tenant, day)</code> se sorted 12 entries rakhta hai, index leaves ki tarah, aur examined leaf entries gin-ta hai. Guess karo har query kitni examine karegi.</p>
-<figure class="code"><figcaption><span>CompositeIndexDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Sorted by (tenant, day): a tenant range is contiguous.</span>
+<figure class="code code--runnable"><figcaption><span>CompositeIndexDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Sorted by (tenant, day): a tenant range is contiguous.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> CompositeIndexDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[][] index = <span class="tok-k">new</span> <span class="tok-k">int</span>[<span class="tok-n">12</span>][<span class="tok-n">2</span>]; <span class="tok-c">// {tenant, day}</span>
@@ -223,12 +223,12 @@ CREATE UNIQUE INDEX users_email_active
         }
         System.out.println(<span class="tok-s">&quot;day=4 alone: examined=&quot;</span> + examined + <span class="tok-s">&quot; matched=&quot;</span> + matched);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>tenant=2, day&gt;=3: examined=2 matched=2
 day=4 alone: examined=12 matched=3</code></pre></figure>
 <p>Doosra program insert locality model karta hai. Random-jaisi keys 100 pages ke beech koodti hain; time-ordered keys 10 inserts ek page par rehti hain, phir aage badhti hain.</p>
-<figure class="code"><figcaption><span>PageLocalityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Random keys scatter inserts; time-ordered keys append.</span>
+<figure class="code code--runnable"><figcaption><span>PageLocalityDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Random keys scatter inserts; time-ordered keys append.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> PageLocalityDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> switches(<span class="tok-k">boolean</span> randomKeys) {
         <span class="tok-k">int</span> prev = -<span class="tok-n">1</span>, count = <span class="tok-n">0</span>;
@@ -244,7 +244,7 @@ day=4 alone: examined=12 matched=3</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;uuidv4-like inserts: page switches=&quot;</span> + switches(<span class="tok-l">true</span>));
         System.out.println(<span class="tok-s">&quot;uuidv7-like inserts: page switches=&quot;</span> + switches(<span class="tok-l">false</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>uuidv4-like inserts: page switches=999
 uuidv7-like inserts: page switches=99</code></pre></figure>
@@ -357,7 +357,7 @@ CREATE UNIQUE INDEX users_email_active
   ON users (email) WHERE deleted_at IS NULL;</code></pre></figure>
 <h3 id="en-composite-index-in-code"><a href="#en-composite-index-in-code" tabindex="-1">Composite index in code</a></h3>
 <p>This program holds 12 entries sorted by <code>(tenant, day)</code>, like the index leaves, and counts leaf entries examined. Guess how many each query examines.</p>
-<figure class="code"><figcaption><span>CompositeIndexDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Sorted by (tenant, day): a tenant range is contiguous.</span>
+<figure class="code code--runnable"><figcaption><span>CompositeIndexDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Sorted by (tenant, day): a tenant range is contiguous.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> CompositeIndexDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[][] index = <span class="tok-k">new</span> <span class="tok-k">int</span>[<span class="tok-n">12</span>][<span class="tok-n">2</span>]; <span class="tok-c">// {tenant, day}</span>
@@ -383,12 +383,12 @@ CREATE UNIQUE INDEX users_email_active
         }
         System.out.println(<span class="tok-s">&quot;day=4 alone: examined=&quot;</span> + examined + <span class="tok-s">&quot; matched=&quot;</span> + matched);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>tenant=2, day&gt;=3: examined=2 matched=2
 day=4 alone: examined=12 matched=3</code></pre></figure>
 <p>The second program models insert locality. Random-like keys jump between 100 pages; time-ordered keys stay on one page for 10 inserts, then move on.</p>
-<figure class="code"><figcaption><span>PageLocalityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Random keys scatter inserts; time-ordered keys append.</span>
+<figure class="code code--runnable"><figcaption><span>PageLocalityDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Random keys scatter inserts; time-ordered keys append.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> PageLocalityDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> switches(<span class="tok-k">boolean</span> randomKeys) {
         <span class="tok-k">int</span> prev = -<span class="tok-n">1</span>, count = <span class="tok-n">0</span>;
@@ -404,7 +404,7 @@ day=4 alone: examined=12 matched=3</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;uuidv4-like inserts: page switches=&quot;</span> + switches(<span class="tok-l">true</span>));
         System.out.println(<span class="tok-s">&quot;uuidv7-like inserts: page switches=&quot;</span> + switches(<span class="tok-l">false</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>uuidv4-like inserts: page switches=999
 uuidv7-like inserts: page switches=99</code></pre></figure>
@@ -461,6 +461,6 @@ uuidv7-like inserts: page switches=99</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

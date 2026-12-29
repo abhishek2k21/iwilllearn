@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -180,7 +180,7 @@
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Ek user ki latencies 20, 80 aur 150 ms hain, isliye geo-routing 20 ms wala region chunti hai. Woh wahan cart update karta hai; write local acknowledge hokar asynchronously replicate hoti hai. Lagbhag usi pal uska phone, kahin aur routed, wahi cart update karta hai. Kisi write ne doosri nahi dekhi, isliye replication ko merge ya chunna padega. Mergeable counter dono jod rakhta hai; payment ke paas home-region authority hoti jo doosre writer ko rok ti.</p>
 <p>Pehla program health aur residency ke saath geo-routing hai. Pehle har pick ka andaaza lagao.</p>
-<figure class="code"><figcaption><span>GeoRouterDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Geo-routing: nearest healthy region, unless residency pins the tenant.</span>
+<figure class="code code--runnable"><figcaption><span>GeoRouterDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Geo-routing: nearest healthy region, unless residency pins the tenant.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> GeoRouterDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> pick(<span class="tok-k">int</span>[] rttMs, <span class="tok-k">boolean</span>[] healthy, <span class="tok-k">int</span> pinnedRegion) {
         <span class="tok-k">if</span> (pinnedRegion &gt;= <span class="tok-n">0</span>) {
@@ -203,13 +203,13 @@
         System.out.println(<span class="tok-s">&quot;nearest down:    region &quot;</span> + pick(rtt, nearestDown, -<span class="tok-n">1</span>));
         System.out.println(<span class="tok-s">&quot;pinned tenant:   region &quot;</span> + pick(rtt, allHealthy, <span class="tok-n">1</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>nearest healthy: region 0
 nearest down:    region 1
 pinned tenant:   region 1</code></pre></figure>
 <p>Doosra program dikhaata hai last-write-wins data khota hai jahan mergeable counter nahi khota. Quantity 1 se shuru hai; region A 2 jodta hai, region B 3, ek saath, aur B ka timestamp baad ka hai. Dono aakhri values ka andaaza lagao.</p>
-<figure class="code"><figcaption><span>ConflictMergeDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Same concurrent writes: last-write-wins drops one, merge keeps both.</span>
+<figure class="code code--runnable"><figcaption><span>ConflictMergeDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Same concurrent writes: last-write-wins drops one, merge keeps both.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ConflictMergeDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> base = <span class="tok-n">1</span>;
@@ -226,7 +226,7 @@ pinned tenant:   region 1</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;last-write-wins keeps: &quot;</span> + lww);
         System.out.println(<span class="tok-s">&quot;merged counter keeps:  &quot;</span> + merged);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>region A wrote 3 at t=100
 region B wrote 4 at t=101
@@ -326,7 +326,7 @@ merged counter keeps:  6</code></pre></figure>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>One user's latencies are 20, 80, and 150 ms, so geo-routing picks the 20 ms region. They update their cart there; the write is acknowledged locally and replicates asynchronously. At nearly the same moment their phone, routed elsewhere, updates the same cart. Neither write saw the other, so replication must merge or choose. A mergeable counter keeps both additions; a payment would have a home-region authority preventing the second writer.</p>
 <p>The first program is geo-routing with health and residency. Guess each pick first.</p>
-<figure class="code"><figcaption><span>GeoRouterDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Geo-routing: nearest healthy region, unless residency pins the tenant.</span>
+<figure class="code code--runnable"><figcaption><span>GeoRouterDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Geo-routing: nearest healthy region, unless residency pins the tenant.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> GeoRouterDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> pick(<span class="tok-k">int</span>[] rttMs, <span class="tok-k">boolean</span>[] healthy, <span class="tok-k">int</span> pinnedRegion) {
         <span class="tok-k">if</span> (pinnedRegion &gt;= <span class="tok-n">0</span>) {
@@ -349,13 +349,13 @@ merged counter keeps:  6</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;nearest down:    region &quot;</span> + pick(rtt, nearestDown, -<span class="tok-n">1</span>));
         System.out.println(<span class="tok-s">&quot;pinned tenant:   region &quot;</span> + pick(rtt, allHealthy, <span class="tok-n">1</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>nearest healthy: region 0
 nearest down:    region 1
 pinned tenant:   region 1</code></pre></figure>
 <p>The second program shows last-write-wins losing data where a mergeable counter does not. Quantity starts at 1; region A adds 2, region B adds 3, concurrently, and B's timestamp is later. Guess both final values.</p>
-<figure class="code"><figcaption><span>ConflictMergeDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Same concurrent writes: last-write-wins drops one, merge keeps both.</span>
+<figure class="code code--runnable"><figcaption><span>ConflictMergeDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Same concurrent writes: last-write-wins drops one, merge keeps both.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ConflictMergeDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> base = <span class="tok-n">1</span>;
@@ -372,7 +372,7 @@ pinned tenant:   region 1</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;last-write-wins keeps: &quot;</span> + lww);
         System.out.println(<span class="tok-s">&quot;merged counter keeps:  &quot;</span> + merged);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>region A wrote 3 at t=100
 region B wrote 4 at t=101
@@ -432,6 +432,6 @@ merged counter keeps:  6</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

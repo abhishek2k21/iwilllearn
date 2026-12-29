@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -176,14 +176,14 @@
 <p>Asli Micrometer timer observation count aur total duration track karta hai, lekin default mein uske paas histogram buckets nahi hote: percentiles aur buckets tabhi aate hain jab aap <code>publishPercentileHistogram()</code> ya SLO buckets se opt in karo, aur client-side percentiles instances ke beech aggregate nahi hote, isliye histogram roop matter karta hai. <code>PlainTimer</code> sirf do lines—count <code>1</code> aur <code>40 ms</code>—print karta hai, jo ek fixed sample hai, kisi live checkout ki measurement nahi.</p>
 <p>Humne <code>System.nanoTime()</code> ke bajaye fixed <code>40</code> isliye print kiya hai kyunki <code>nanoTime()</code> har run par badal jata hai, jabki fixed literal se lesson output stable rehta hai. Metric labels mein secrets ya account IDs kabhi mat daalna.</p>
 <p>40 millisecond code mein likha gaya sample hai, kisi live checkout ki measurement nahi.</p>
-<figure class="code"><figcaption><span>PlainTimer.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PlainTimer {
+<figure class="code code--runnable"><figcaption><span>PlainTimer.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PlainTimer {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// plain stand-in for a timer that records one checkout</span>
         <span class="tok-k">long</span> millis = <span class="tok-n">40</span>L;
         System.out.println(<span class="tok-s">&quot;checkout_seconds_count 1&quot;</span>);
         System.out.println(<span class="tok-s">&quot;checkout_ms &quot;</span> + millis);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>checkout_seconds_count 1
 checkout_ms 40</code></pre></figure>
@@ -328,14 +328,14 @@ no scrape</code></pre></figure>
 <p>A real Micrometer timer tracks an observation count and a total duration, but it has no histogram buckets by default: percentiles and buckets appear only when you opt in with <code>publishPercentileHistogram()</code> or SLO buckets, and client-side percentiles cannot be aggregated across instances, which is why the histogram form matters. <code>PlainTimer</code> simply prints two lines—a count of <code>1</code> and <code>40 ms</code>—using a chosen constant rather than measuring a real checkout.</p>
 <p>We print a fixed <code>40</code> instead of calling <code>System.nanoTime()</code> because <code>nanoTime()</code> changes on every run, whereas a fixed literal keeps the lesson output deterministic. As always, never put secrets or account IDs into metric labels.</p>
 <p>The 40 milliseconds are a sample written in the code, not a measurement of a live checkout.</p>
-<figure class="code"><figcaption><span>PlainTimer.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PlainTimer {
+<figure class="code code--runnable"><figcaption><span>PlainTimer.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PlainTimer {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// plain stand-in for a timer that records one checkout</span>
         <span class="tok-k">long</span> millis = <span class="tok-n">40</span>L;
         System.out.println(<span class="tok-s">&quot;checkout_seconds_count 1&quot;</span>);
         System.out.println(<span class="tok-s">&quot;checkout_ms &quot;</span> + millis);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>checkout_seconds_count 1
 checkout_ms 40</code></pre></figure>
@@ -437,6 +437,6 @@ no scrape</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

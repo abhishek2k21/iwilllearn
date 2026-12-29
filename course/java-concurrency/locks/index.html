@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -173,7 +173,7 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">Kya hota hai</th><th scope="col">Mitigation</th></tr></thead><tbody><tr><th scope="row"><code>finally</code> ke bahar <code>unlock()</code></th><td>Exception unlock skip karta hai; lock leak, waiters latke</td><td><code>finally</code> mein <code>unlock()</code>, <code>try</code> se pehle acquire</td></tr><tr><th scope="row">Counts balance na hon</th><td>Do <code>lock()</code> calls, ek <code>unlock()</code>; count <code>1</code> par rehta hai aur baaki block rehte hain</td><td>Har acquire ko har raaste par ek release ke saath jodo</td></tr><tr><th scope="row">Doosri thread se <code>unlock()</code></th><td><code>IllegalMonitorStateException</code> aata hai</td><td>Sirf pakde hue thread se release karo; locks threads ke beech haath mein mat do</td></tr><tr><th scope="row">Ulta lock order</th><td>Dono ek-ek lock pakde ek doosre ka intezaar karti hain</td><td>Ek global order, ya chhod-kar-retry wala <code>tryLock</code></td></tr><tr><th scope="row">Fair lock ke saath saada <code>tryLock()</code></th><td><code>tryLock()</code> queue se aage nikal jaata hai, woh fairness tod kar jiski keemat di thi</td><td>Jab fairness bani rehni chahiye to timed <code>tryLock(0, ...)</code> use karo</td></tr><tr><th scope="row"><code>lockInterruptibly()</code> mein nigla hua interrupt</th><td>Rukne ki request gayab ho jaati hai aur thread intezaar karti rehti hai</td><td>Interrupt flag restore karo ya exception aage jaane do</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Do threads ek <code>ReentrantLock</code> ke neeche <code>50</code> jodti hain, <code>unlock()</code> <code>finally</code> mein hai. Dono lines guess karo.</p>
-<figure class="code"><figcaption><span>LockAdds.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.locks.ReentrantLock;
+<figure class="code code--runnable"><figcaption><span>LockAdds.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.locks.ReentrantLock;
 <span class="tok-k">public</span> <span class="tok-k">class</span> LockAdds {
     <span class="tok-k">static</span> <span class="tok-k">final</span> ReentrantLock lock = <span class="tok-k">new</span> ReentrantLock();
     <span class="tok-k">static</span> <span class="tok-k">int</span> score = <span class="tok-n">0</span>;
@@ -196,13 +196,13 @@
             lock.unlock();
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100
 false</code></pre></figure>
 <p>Pehli thread <code>50</code> jod kar <code>finally</code> mein chhodti hai. Doosri lock lekar, happen-before ki wajah se <code>50</code> dekh kar, <code>100</code> likhti hai. Joins prints se pehle hote hain; <code>isLocked()</code> <code>false</code> hai kyunki count zero hai. Total dono order mein <code>100</code> hai.</p>
 <p>Ek thread lock karti hai, <code>tryLock()</code> se dobara ghusti hai, aur kadam-dar-kadam unlock karti hai. Chaaron lines guess karo.</p>
-<figure class="code"><figcaption><span>HoldCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.locks.ReentrantLock;
+<figure class="code code--runnable"><figcaption><span>HoldCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.locks.ReentrantLock;
 <span class="tok-k">public</span> <span class="tok-k">class</span> HoldCount {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// tryLock reenters for the holding thread, so true is certain here</span>
@@ -215,7 +215,7 @@ false</code></pre></figure>
         lock.unlock();
         System.out.println(lock.getHoldCount());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 2
@@ -300,7 +300,7 @@ false</code></pre></figure>
 <div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">What happens</th><th scope="col">Mitigation</th></tr></thead><tbody><tr><th scope="row"><code>unlock()</code> outside <code>finally</code></th><td>An exception skips the unlock; the lock leaks and waiters hang</td><td>Always <code>unlock()</code> in <code>finally</code>, acquired before the <code>try</code></td></tr><tr><th scope="row">Unbalanced counts</th><td>Two <code>lock()</code> calls, one <code>unlock()</code>; count stays <code>1</code> and others block</td><td>Pair every acquire with a release on every path</td></tr><tr><th scope="row"><code>unlock()</code> from another thread</th><td><code>IllegalMonitorStateException</code></td><td>Release only from the holding thread; do not hand locks between threads</td></tr><tr><th scope="row">Opposite lock order</th><td>Two threads each hold one lock and wait for the other forever</td><td>One global acquisition order, or <code>tryLock</code> with release-and-retry</td></tr><tr><th scope="row">Fair lock plus plain <code>tryLock()</code></th><td><code>tryLock()</code> barges past the queue, breaking the fairness you paid for</td><td>Use timed <code>tryLock(0, ...)</code> when fairness must hold</td></tr><tr><th scope="row">Swallowed interrupt in <code>lockInterruptibly()</code></th><td>The stop request vanishes and the thread waits on</td><td>Restore the interrupt flag or propagate the exception</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Two threads add <code>50</code> under one <code>ReentrantLock</code>, with <code>unlock()</code> in <code>finally</code>. Guess both lines.</p>
-<figure class="code"><figcaption><span>LockAdds.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.locks.ReentrantLock;
+<figure class="code code--runnable"><figcaption><span>LockAdds.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.locks.ReentrantLock;
 <span class="tok-k">public</span> <span class="tok-k">class</span> LockAdds {
     <span class="tok-k">static</span> <span class="tok-k">final</span> ReentrantLock lock = <span class="tok-k">new</span> ReentrantLock();
     <span class="tok-k">static</span> <span class="tok-k">int</span> score = <span class="tok-n">0</span>;
@@ -323,13 +323,13 @@ false</code></pre></figure>
             lock.unlock();
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100
 false</code></pre></figure>
 <p>The first thread adds <code>50</code> and releases in <code>finally</code>. The other acquires, sees <code>50</code> (unlock happens-before its lock), and writes <code>100</code>. Joins precede the prints; <code>isLocked()</code> is <code>false</code> because the count is zero. The total is <code>100</code> in either order.</p>
 <p>One thread locks, reenters with <code>tryLock()</code>, and unlocks step by step. Guess all four lines.</p>
-<figure class="code"><figcaption><span>HoldCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.locks.ReentrantLock;
+<figure class="code code--runnable"><figcaption><span>HoldCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.locks.ReentrantLock;
 <span class="tok-k">public</span> <span class="tok-k">class</span> HoldCount {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// tryLock reenters for the holding thread, so true is certain here</span>
@@ -342,7 +342,7 @@ false</code></pre></figure>
         lock.unlock();
         System.out.println(lock.getHoldCount());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 2
@@ -395,6 +395,6 @@ false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

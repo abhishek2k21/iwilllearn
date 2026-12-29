@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -180,7 +180,7 @@
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <figure class="fig"><figcaption><strong>Edge, gateway, BFF, services</strong><span>CDN cached copies deta hai. Gateway token check karke route karta hai. BFF kai services se ek screen jodta hai.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 565 58" role="img" aria-label="Edge, gateway, BFF, services"><title>Edge, gateway, BFF, services</title><line class="fig__edge" x1="74.0" y1="21.0" x2="99.0" y2="21.0" /><polygon class="fig__head" points="106.0,21.0 99.0,25.0 99.0,17.0" /><line class="fig__edge" x1="190.0" y1="21.0" x2="215.0" y2="21.0" /><polygon class="fig__head" points="222.0,21.0 215.0,25.0 215.0,17.0" /><line class="fig__edge" x1="327.0" y1="21.0" x2="352.0" y2="21.0" /><polygon class="fig__head" points="359.0,21.0 352.0,25.0 352.0,17.0" /><line class="fig__edge" x1="435.0" y1="21.0" x2="460.0" y2="21.0" /><polygon class="fig__head" points="467.0,21.0 460.0,25.0 460.0,17.0" /><rect class="fig__box" x="0.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="36.0" y="21.0">client</tspan></text><rect class="fig__box" x="108.0" y="0.0" width="80.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="148.0" y="21.0">cdn edge</tspan></text><rect class="fig__box" x="224.0" y="0.0" width="101.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="274.5" y="21.0">api gateway</tspan></text><rect class="fig__box" x="361.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="397.0" y="21.0">bff</tspan></text><rect class="fig__box" x="469.0" y="0.0" width="80.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="509.0" y="21.0">services</tspan></text></svg></figure>
 <p>Yeh program chhota gateway hai: pehle token check karta hai, client ka identity header hatata hai, phir path prefix se route karta hai. Output se pehle har line guess karo.</p>
-<figure class="code"><figcaption><span>GatewayRouter.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Map;
+<figure class="code code--runnable"><figcaption><span>GatewayRouter.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// Gateway order: authenticate, strip spoofed headers, then route.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> GatewayRouter {
@@ -212,7 +212,7 @@
         handle(<span class="tok-s">&quot;/v1/orders/7&quot;</span>, <span class="tok-l">null</span>, <span class="tok-s">&quot;admin&quot;</span>);
         handle(<span class="tok-s">&quot;/admin&quot;</span>, <span class="tok-s">&quot;42&quot;</span>, <span class="tok-l">null</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>/v1/orders/7 -&gt; orders-v1 user=42
 /v2/orders/7 -&gt; orders-v2 user=42
@@ -220,7 +220,7 @@
 /v1/orders/7 -&gt; 401 no valid token
 /admin -&gt; 404 no route</code></pre></figure>
 <p>Doosra program BFF fan-out ki keemat nikaalta hai: paanch service calls, sequential banam parallel, ek failure par partial response, aur tail-latency ka hisaab.</p>
-<figure class="code"><figcaption><span>AggregationDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// BFF fan-out: parallel calls, partial failure, tail latency.</span>
+<figure class="code code--runnable"><figcaption><span>AggregationDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// BFF fan-out: parallel calls, partial failure, tail latency.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> AggregationDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         String[] services = {<span class="tok-s">&quot;profile&quot;</span>, <span class="tok-s">&quot;orders&quot;</span>, <span class="tok-s">&quot;offers&quot;</span>, <span class="tok-s">&quot;reviews&quot;</span>, <span class="tok-s">&quot;wallet&quot;</span>};
@@ -247,7 +247,7 @@
         System.out.printf(<span class="tok-s">&quot;chance at least one of %d is slow: %.1f%%%n&quot;</span>,
                 services.length, slowChance);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>sequential: 260 ms
 parallel: 80 ms + 5 ms overhead = 85 ms
@@ -347,7 +347,7 @@ chance at least one of 5 is slow: 4.9%</code></pre></figure>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <figure class="fig"><figcaption><strong>Edge, gateway, BFF, services</strong><span>The CDN serves cached copies. The gateway checks the token and routes. The BFF assembles one screen from several services.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 565 58" role="img" aria-label="Edge, gateway, BFF, services"><title>Edge, gateway, BFF, services</title><line class="fig__edge" x1="74.0" y1="21.0" x2="99.0" y2="21.0" /><polygon class="fig__head" points="106.0,21.0 99.0,25.0 99.0,17.0" /><line class="fig__edge" x1="190.0" y1="21.0" x2="215.0" y2="21.0" /><polygon class="fig__head" points="222.0,21.0 215.0,25.0 215.0,17.0" /><line class="fig__edge" x1="327.0" y1="21.0" x2="352.0" y2="21.0" /><polygon class="fig__head" points="359.0,21.0 352.0,25.0 352.0,17.0" /><line class="fig__edge" x1="435.0" y1="21.0" x2="460.0" y2="21.0" /><polygon class="fig__head" points="467.0,21.0 460.0,25.0 460.0,17.0" /><rect class="fig__box" x="0.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="36.0" y="21.0">client</tspan></text><rect class="fig__box" x="108.0" y="0.0" width="80.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="148.0" y="21.0">cdn edge</tspan></text><rect class="fig__box" x="224.0" y="0.0" width="101.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="274.5" y="21.0">api gateway</tspan></text><rect class="fig__box" x="361.0" y="0.0" width="72.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="397.0" y="21.0">bff</tspan></text><rect class="fig__box" x="469.0" y="0.0" width="80.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="509.0" y="21.0">services</tspan></text></svg></figure>
 <p>This program is a tiny gateway: it checks the token first, strips the client-supplied identity header, and routes by path prefix. Guess each line before reading the output.</p>
-<figure class="code"><figcaption><span>GatewayRouter.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Map;
+<figure class="code code--runnable"><figcaption><span>GatewayRouter.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// Gateway order: authenticate, strip spoofed headers, then route.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> GatewayRouter {
@@ -379,7 +379,7 @@ chance at least one of 5 is slow: 4.9%</code></pre></figure>
         handle(<span class="tok-s">&quot;/v1/orders/7&quot;</span>, <span class="tok-l">null</span>, <span class="tok-s">&quot;admin&quot;</span>);
         handle(<span class="tok-s">&quot;/admin&quot;</span>, <span class="tok-s">&quot;42&quot;</span>, <span class="tok-l">null</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>/v1/orders/7 -&gt; orders-v1 user=42
 /v2/orders/7 -&gt; orders-v2 user=42
@@ -387,7 +387,7 @@ chance at least one of 5 is slow: 4.9%</code></pre></figure>
 /v1/orders/7 -&gt; 401 no valid token
 /admin -&gt; 404 no route</code></pre></figure>
 <p>The second program prices a BFF fan-out: five service calls, sequential versus parallel, one failure with a partial response, and the tail-latency math.</p>
-<figure class="code"><figcaption><span>AggregationDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// BFF fan-out: parallel calls, partial failure, tail latency.</span>
+<figure class="code code--runnable"><figcaption><span>AggregationDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// BFF fan-out: parallel calls, partial failure, tail latency.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> AggregationDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         String[] services = {<span class="tok-s">&quot;profile&quot;</span>, <span class="tok-s">&quot;orders&quot;</span>, <span class="tok-s">&quot;offers&quot;</span>, <span class="tok-s">&quot;reviews&quot;</span>, <span class="tok-s">&quot;wallet&quot;</span>};
@@ -414,7 +414,7 @@ chance at least one of 5 is slow: 4.9%</code></pre></figure>
         System.out.printf(<span class="tok-s">&quot;chance at least one of %d is slow: %.1f%%%n&quot;</span>,
                 services.length, slowChance);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>sequential: 260 ms
 parallel: 80 ms + 5 ms overhead = 85 ms
@@ -475,6 +475,6 @@ chance at least one of 5 is slow: 4.9%</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

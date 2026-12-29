@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -175,7 +175,7 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">Kya hota hai</th><th scope="col">Mitigation</th></tr></thead><tbody><tr><th scope="row"><code>join()</code> se pehle shared field padhna</th><td>Read ko purani value dikh sakti hai; happens-before edge abhi bana hi nahi</td><td>Print ya read <code>join()</code> ke baad karo, ya field ko lock se guard karo</td></tr><tr><th scope="row">Static field ke JVM paar jaane ki umeed</th><td>Har process ki apni copy hai, isliye value kabhi pahunchti hi nahi</td><td>File, socket ya database ke through share karo</td></tr><tr><th scope="row">Bina limit ke threads start karna</th><td>Stacks judte jaate hain, default mein lagbhag 1 MB har ek, aur memory khatam ho jaati hai</td><td>Pool se count cap karo; <code>-Xss</code> se stack size sirf zaroorat par badlo</td></tr><tr><th scope="row">Ek thread shared state kharab kar de</th><td>Process ki har thread ko woh kharabi dikhti hai</td><td>Shared mutable state chhota aur guarded rakho, jaise aage ke chapters dikhate hain</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehla program ek static <code>score</code> dono threads ko dikhata hai. Pehli thread <code>40</code> likhti hai. Doosri <code>60</code> jodti hai. Joins ke baad wali line guess karo.</p>
-<figure class="code"><figcaption><span>SharedScore.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SharedScore {
+<figure class="code code--runnable"><figcaption><span>SharedScore.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SharedScore {
     <span class="tok-k">static</span> <span class="tok-k">int</span> score = <span class="tok-n">0</span>;
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// one static field is visible to both threads after each join</span>
@@ -187,12 +187,12 @@
         second.join();
         System.out.println(score);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p><code>score</code> heap par ek hi slot hai. Pehli thread <code>40</code> likhti hai. Pehla <code>join()</code> us write ko doosre <code>start()</code> se pehle visible kar deta hai. Doosri thread <code>40 + 60 = 100</code> likhti hai. Doosra <code>join()</code> print se pehle hai, isliye line har run mein <code>100</code> hai.</p>
 <p>Doosra program ek shared <code>1</code> rakhta hai. Worker apna local <code>2</code> jodta hai. <code>main</code> apna local <code>3</code> jodta hai. Dono lines guess karo.</p>
-<figure class="code"><figcaption><span>TwoStacks.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TwoStacks {
+<figure class="code code--runnable"><figcaption><span>TwoStacks.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TwoStacks {
     <span class="tok-k">static</span> <span class="tok-k">int</span> shared = <span class="tok-n">1</span>;
     <span class="tok-k">static</span> <span class="tok-k">int</span> workerLine = <span class="tok-n">0</span>;
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
@@ -207,7 +207,7 @@
         System.out.println(workerLine);
         System.out.println(shared + mine);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 4</code></pre></figure>
@@ -292,7 +292,7 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">What happens</th><th scope="col">Mitigation</th></tr></thead><tbody><tr><th scope="row">Reading a shared field before <code>join()</code></th><td>The read may see the old value; no happens-before edge exists yet</td><td>Print or read only after <code>join()</code>, or guard the field with a lock</td></tr><tr><th scope="row">Expecting a static field to cross JVMs</th><td>Each process has its own copy, so the value never arrives</td><td>Share through a file, socket, or database instead</td></tr><tr><th scope="row">Starting threads without a limit</th><td>Stacks add up, about 1 MB each by default, and memory runs out</td><td>Cap the count with a pool; size stacks with <code>-Xss</code> only when needed</td></tr><tr><th scope="row">One thread corrupts shared state</th><td>Every thread in the process sees the damage</td><td>Keep shared mutable state small and guarded, as the next chapters show</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>The first program shows one static <code>score</code> to both threads. The first thread writes <code>40</code>. The second adds <code>60</code>. Guess the line after the joins.</p>
-<figure class="code"><figcaption><span>SharedScore.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SharedScore {
+<figure class="code code--runnable"><figcaption><span>SharedScore.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SharedScore {
     <span class="tok-k">static</span> <span class="tok-k">int</span> score = <span class="tok-n">0</span>;
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// one static field is visible to both threads after each join</span>
@@ -304,12 +304,12 @@
         second.join();
         System.out.println(score);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p><code>score</code> is one slot on the heap. The first thread writes <code>40</code>. The first <code>join()</code> makes that write visible before the second <code>start()</code>. The second thread writes <code>40 + 60 = 100</code>. The second <code>join()</code> is before the print, so the line is <code>100</code> on every run.</p>
 <p>The second program keeps one shared <code>1</code>. The worker adds its local <code>2</code>. <code>main</code> adds its local <code>3</code>. Guess both lines.</p>
-<figure class="code"><figcaption><span>TwoStacks.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TwoStacks {
+<figure class="code code--runnable"><figcaption><span>TwoStacks.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TwoStacks {
     <span class="tok-k">static</span> <span class="tok-k">int</span> shared = <span class="tok-n">1</span>;
     <span class="tok-k">static</span> <span class="tok-k">int</span> workerLine = <span class="tok-n">0</span>;
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
@@ -324,7 +324,7 @@
         System.out.println(workerLine);
         System.out.println(shared + mine);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 4</code></pre></figure>
@@ -375,6 +375,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

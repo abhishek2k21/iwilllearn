@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -169,7 +169,7 @@
 <p>Row <code>1, 3, 5, 7, 9</code> hai. Beech se chal kar exact match par index return karo—yahan <code>7</code> index <code>3</code> par milta hai.</p>
 <h4 id="hi-22-missing"><a href="#hi-22-missing" tabindex="-1">2.2 Missing</a></h4>
 <p><code>-1</code> isliye kyunki koi asli index <code>-1</code> nahi hota, jabki <code>0</code> pehla slot hai isliye &quot;nahi mila&quot; aur &quot;pehla slot&quot; alag hone chahiye.</p>
-<figure class="code"><figcaption><span>BinarySearchDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BinarySearchDemo {
+<figure class="code code--runnable"><figcaption><span>BinarySearchDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BinarySearchDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> search(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> target) {
         <span class="tok-k">int</span> lo = <span class="tok-n">0</span>, hi = a.length - <span class="tok-n">1</span>;
         <span class="tok-k">while</span> (lo &lt;= hi) {
@@ -186,7 +186,7 @@
         System.out.println(search(a, <span class="tok-n">7</span>));
         System.out.println(search(a, <span class="tok-n">4</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 -1</code></pre></figure>
@@ -197,7 +197,7 @@
 <p>Yeh &quot;insert yahan karo&quot; wala index bhi hai, kyunki sorted line mein nayi value ko isi jagah rakhne par order nahi tootega. Is chapter mein hum insert nahi karte, sirf index batate hain, par idea wahi hai.</p>
 <h4 id="hi-32-hi-starts-at-length"><a href="#hi-32-hi-starts-at-length" tabindex="-1">3.2 hi starts at length</a></h4>
 <p>Target <code>3</code> par <code>mid = 2</code> ki value <code>2 &lt; 3</code> hai isliye <code>lo = 3</code> hota hai; phir <code>mid = 3</code> par <code>4</code> milta hai jo chhota nahi hai, isliye <code>hi = 3</code> ho jaata hai aur <code>lo</code> aur <code>hi</code> milne par <code>3</code> (yaani <code>4</code> ka slot) return hota hai.</p>
-<figure class="code"><figcaption><span>LowerBound.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LowerBound {
+<figure class="code code--runnable"><figcaption><span>LowerBound.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LowerBound {
     <span class="tok-k">static</span> <span class="tok-k">int</span> lower(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> target) {
         <span class="tok-k">int</span> lo = <span class="tok-n">0</span>, hi = a.length;
         <span class="tok-k">while</span> (lo &lt; hi) {
@@ -213,7 +213,7 @@
         System.out.println(lower(a, <span class="tok-n">2</span>));
         System.out.println(lower(a, <span class="tok-n">3</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 3</code></pre></figure>
@@ -221,7 +221,7 @@
 <h4 id="hi-33-upper-bound-and-firstlast-occurrence"><a href="#hi-33-upper-bound-and-firstlast-occurrence" tabindex="-1">3.3 Upper bound and first/last occurrence</a></h4>
 <p>Socho ek sorted shelf par ek hi book ki kai copies rakhi hain: <code>{1, 2, 2, 2, 4}</code>.</p>
 <ul><li><strong>Lower bound</strong> (<code>a[mid] &lt; target</code>): pehla index jahan value <code>&gt;= target</code> ho (yahan <code>2</code> ke liye index <code>1</code>).</li><li><strong>Upper bound</strong> (<code>a[mid] &lt;= target</code>): pehla index jahan value <code>&gt; target</code> ho (yahan <code>2</code> ke liye index <code>4</code>, jahan <code>4</code> rakha hai).</li><li><strong>First &amp; last occurrence</strong>: <code>first = lower(a, target)</code> aur <code>last = upper(a, target) - 1</code> (agar <code>first == a.length</code> ya <code>a[first] != target</code>, to value array mein hai hi nahi).</li></ul>
-<figure class="code"><figcaption><span>UpperBoundDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UpperBoundDemo {
+<figure class="code code--runnable"><figcaption><span>UpperBoundDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UpperBoundDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> lower(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> target) {
         <span class="tok-k">int</span> lo = <span class="tok-n">0</span>, hi = a.length;
         <span class="tok-k">while</span> (lo &lt; hi) {
@@ -250,7 +250,7 @@
         System.out.println(first);
         System.out.println(last);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4
 1
@@ -266,7 +266,7 @@
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Array unsorted ho to beech se right phenkna galat kyun ho sakta hai? Ek chhota counterexample do.</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> haan, galat ho sakta hai. Counterexample: <code>7, 1, 9, 3, 5</code> mein beech <code>9</code> hai, aur target <code>5</code> uske right pe hai. Kyunki <code>5 &lt; 9</code>, binary search right half (<code>3, 5</code>) ko phenk kar left (<code>7, 1</code>) mein dhoondhta hai aur <code>-1</code> de deta hai, jabki <code>5</code> index <code>4</code> par maujood hai.</p>
-<figure class="code"><figcaption><span>Dsa06Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa06Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa06Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa06Q1 {
     <span class="tok-k">static</span> <span class="tok-k">int</span> search(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> target) {
         <span class="tok-k">int</span> lo = <span class="tok-n">0</span>, hi = a.length - <span class="tok-n">1</span>;
         <span class="tok-k">while</span> (lo &lt;= hi) {
@@ -284,14 +284,14 @@
         System.out.println(a[<span class="tok-n">4</span>]);
         System.out.println(search(a, <span class="tok-n">5</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>9
 5
 -1</code></pre></figure></div></details>
 <ol start="2"><li><code>lo + (hi - lo) / 2</code> ko <code>(lo + hi) / 2</code> se alag kyun rakha gaya hai, jab chhoti list pe dono same hain?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> chhoti list pe dono <code>2</code> dete hain. Bade indexes pe <code>lo + hi</code> <code>-794967296</code> ban jaata hai, safe form <code>1750000000</code> rehti hai. <code>lo = 0</code>, <code>hi = 4</code> pe sum chhota hai, aadha <code>2</code> hi hai.</p>
-<figure class="code"><figcaption><span>Dsa06Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa06Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa06Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa06Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// short indexes agree; large indexes overflow the sum</span>
         <span class="tok-k">int</span> slo = <span class="tok-n">0</span>;
@@ -303,7 +303,7 @@
         System.out.println(lo + hi);
         System.out.println(lo + (hi - lo) / <span class="tok-n">2</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 2
@@ -311,7 +311,7 @@
 1750000000</code></pre></figure></div></details>
 <ol start="3"><li>Array <code>2, 4, 6, 8, 10</code> par target <code>8</code> ke liye pehla <code>mid</code> <code>6</code> kyun dekhta hai, aur <code>lo</code> uske baad <code>3</code> kyun hota hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> pehla <code>mid</code> index <code>2</code> hai, value <code>6</code>. <code>6 &lt; 8</code> hai, isliye <code>lo</code> <code>mid + 1</code> ban ke <code>3</code> hota hai. Array <code>2, 4, 6, 8, 10</code>. <code>lo = 0</code>, <code>hi = 4</code>. <code>mid = 0 + (4 - 0) / 2 = 2</code>.</p>
-<figure class="code"><figcaption><span>Dsa06Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa06Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa06Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa06Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// first mid is index 2, value 6, so lo jumps to 3</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">2</span>, <span class="tok-n">4</span>, <span class="tok-n">6</span>, <span class="tok-n">8</span>, <span class="tok-n">10</span>};
@@ -323,7 +323,7 @@
         lo = mid + <span class="tok-n">1</span>;
         System.out.println(lo);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>6
 2
@@ -391,7 +391,7 @@
 <h4 id="en-21-equal"><a href="#en-21-equal" tabindex="-1">2.1 Equal</a></h4>
 <p>The row is <code>1, 3, 5, 7, 9</code>. Walk it from the middle and return the index of an exact hit. On this sample, <code>7</code> is a hit at index <code>3</code>.</p>
 <h4 id="en-22-missing"><a href="#en-22-missing" tabindex="-1">2.2 Missing</a></h4>
-<figure class="code"><figcaption><span>BinarySearchDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BinarySearchDemo {
+<figure class="code code--runnable"><figcaption><span>BinarySearchDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BinarySearchDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> search(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> target) {
         <span class="tok-k">int</span> lo = <span class="tok-n">0</span>, hi = a.length - <span class="tok-n">1</span>;
         <span class="tok-k">while</span> (lo &lt;= hi) {
@@ -408,7 +408,7 @@
         System.out.println(search(a, <span class="tok-n">7</span>));
         System.out.println(search(a, <span class="tok-n">4</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 -1</code></pre></figure>
@@ -419,7 +419,7 @@
 <p>This is also the &quot;insert here&quot; index: placing a new value at this spot in a sorted row keeps the order intact. We do not insert in this chapter, only report the index, though the idea is the same.</p>
 <h4 id="en-32-hi-starts-at-length"><a href="#en-32-hi-starts-at-length" tabindex="-1">3.2 hi starts at length</a></h4>
 <p>For target <code>3</code>, <code>mid = 2</code> holds <code>2 &lt; 3</code>, so <code>lo</code> becomes <code>3</code>; next <code>mid = 3</code> holds <code>4</code>, which is not smaller, so <code>hi</code> becomes <code>3</code>. When <code>lo</code> and <code>hi</code> meet, the method returns <code>3</code>, the slot of <code>4</code>.</p>
-<figure class="code"><figcaption><span>LowerBound.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LowerBound {
+<figure class="code code--runnable"><figcaption><span>LowerBound.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LowerBound {
     <span class="tok-k">static</span> <span class="tok-k">int</span> lower(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> target) {
         <span class="tok-k">int</span> lo = <span class="tok-n">0</span>, hi = a.length;
         <span class="tok-k">while</span> (lo &lt; hi) {
@@ -435,14 +435,14 @@
         System.out.println(lower(a, <span class="tok-n">2</span>));
         System.out.println(lower(a, <span class="tok-n">3</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 3</code></pre></figure>
 <h4 id="en-33-upper-bound-and-firstlast-occurrence"><a href="#en-33-upper-bound-and-firstlast-occurrence" tabindex="-1">3.3 Upper bound and first/last occurrence</a></h4>
 <p>Picture a sorted shelf with duplicate copies of the same book: <code>{1, 2, 2, 2, 4}</code>.</p>
 <ul><li><strong>Lower bound</strong> (<code>a[mid] &lt; target</code>): first index where <code>a[i] &gt;= target</code> (for <code>2</code>, index <code>1</code>).</li><li><strong>Upper bound</strong> (<code>a[mid] &lt;= target</code>): first index where <code>a[i] &gt; target</code> (for <code>2</code>, index <code>4</code>, holding <code>4</code>).</li><li><strong>First &amp; last occurrence</strong>: <code>first = lower(a, target)</code> and <code>last = upper(a, target) - 1</code> (if <code>first == a.length</code> or <code>a[first] != target</code>, the target is not present).</li></ul>
-<figure class="code"><figcaption><span>UpperBoundDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UpperBoundDemo {
+<figure class="code code--runnable"><figcaption><span>UpperBoundDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UpperBoundDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> lower(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> target) {
         <span class="tok-k">int</span> lo = <span class="tok-n">0</span>, hi = a.length;
         <span class="tok-k">while</span> (lo &lt; hi) {
@@ -471,7 +471,7 @@
         System.out.println(first);
         System.out.println(last);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4
 1
@@ -486,7 +486,7 @@
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>If the array is unsorted, why can throwing away the right from the middle be wrong? Give one small counterexample.</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> Yes, it can be wrong. Counterexample: in <code>7, 1, 9, 3, 5</code> the middle is <code>9</code>, and target <code>5</code> sits on its right. Because <code>5 &lt; 9</code>, binary search throws away the right half (<code>3, 5</code>), searches <code>{7, 1}</code>, and returns <code>-1</code> even though <code>5</code> is at index <code>4</code>.</p>
-<figure class="code"><figcaption><span>Dsa06Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa06Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa06Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa06Q1 {
     <span class="tok-k">static</span> <span class="tok-k">int</span> search(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> target) {
         <span class="tok-k">int</span> lo = <span class="tok-n">0</span>, hi = a.length - <span class="tok-n">1</span>;
         <span class="tok-k">while</span> (lo &lt;= hi) {
@@ -504,14 +504,14 @@
         System.out.println(a[<span class="tok-n">4</span>]);
         System.out.println(search(a, <span class="tok-n">5</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>9
 5
 -1</code></pre></figure></div></details>
 <ol start="2"><li>Why is <code>lo + (hi - lo) / 2</code> kept different from <code>(lo + hi) / 2</code>, when they are the same on a short list?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> On a short list both forms give <code>2</code>. On large indexes <code>lo + hi</code> becomes <code>-794967296</code>, while the safe form stays <code>1750000000</code>. With <code>lo = 0</code> and <code>hi = 4</code> the sum is small, and half of it is <code>2</code>.</p>
-<figure class="code"><figcaption><span>Dsa06Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa06Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa06Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa06Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// short indexes agree; large indexes overflow the sum</span>
         <span class="tok-k">int</span> slo = <span class="tok-n">0</span>;
@@ -523,7 +523,7 @@
         System.out.println(lo + hi);
         System.out.println(lo + (hi - lo) / <span class="tok-n">2</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 2
@@ -531,7 +531,7 @@
 1750000000</code></pre></figure></div></details>
 <ol start="3"><li>On <code>2, 4, 6, 8, 10</code> with target <code>8</code>, why does the first <code>mid</code> see <code>6</code>, and why is <code>lo</code> equal to <code>3</code> after that?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The first <code>mid</code> is index <code>2</code>, value <code>6</code>. <code>6 &lt; 8</code>, so <code>lo</code> becomes <code>mid + 1</code>, which is <code>3</code>. The row is <code>2, 4, 6, 8, 10</code>. <code>lo = 0</code> and <code>hi = 4</code>. <code>mid = 0 + (4 - 0) / 2 = 2</code>.</p>
-<figure class="code"><figcaption><span>Dsa06Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa06Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa06Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa06Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// first mid is index 2, value 6, so lo jumps to 3</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">2</span>, <span class="tok-n">4</span>, <span class="tok-n">6</span>, <span class="tok-n">8</span>, <span class="tok-n">10</span>};
@@ -543,7 +543,7 @@
         lo = mid + <span class="tok-n">1</span>;
         System.out.println(lo);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>6
 2
@@ -584,6 +584,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

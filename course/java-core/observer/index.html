@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -168,7 +168,7 @@ desk.drop();              <span class="tok-c">// pehle &quot;mail&quot; phir &qu
 <p>Jab listeners alag se add, remove, ya grow ho sakte hon—jaise domain events (<code>orderPlaced</code>, <code>paymentFailed</code>) par email, SMS, aur webhooks chalana—tab <strong>Observer</strong> lagao. Direct calls sirf tab rakho jab chhota, fixed flow ho jo kabhi nahi badlega.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle <code>Desk</code> par <code>MailBox</code> aur phir <code>SmsBox</code> register karo aur <code>drop()</code> trigger karo.</p>
-<figure class="code"><figcaption><span>DropNews.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>DropNews.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> DropNews {
@@ -213,13 +213,13 @@ desk.drop();              <span class="tok-c">// pehle &quot;mail&quot; phir &qu
             box.onDrop();
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>mail
 sms</code></pre></figure>
 <p><code>Desk.drop()</code> <code>&quot;mail&quot;</code> ya <code>&quot;sms&quot;</code> ko jaane bina dono subscribers ko registration order mein notify karta hai.</p>
 <p>Ab bilkul wahi <code>Desk</code> code rakhte hue <code>join()</code> order ulta karo (<code>SmsBox</code> pehle, <code>MailBox</code> baad mein).</p>
-<figure class="code"><figcaption><span>SmsFirst.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>SmsFirst.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> SmsFirst {
@@ -264,13 +264,13 @@ sms</code></pre></figure>
             box.onDrop();
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>sms
 mail</code></pre></figure>
 <p>Notification order <code>join()</code> order (<code>sms</code> phir <code>mail</code>) ko mirror karta hai.</p>
 <p>Aakhir mein, subscriber reference ko ek variable mein save karein taaki <code>desk.leave(sms)</code> <code>drop()</code> se pehle us exact listener ko detach kar sake.</p>
-<figure class="code"><figcaption><span>LeaveDesk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>LeaveDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> LeaveDesk {
@@ -318,7 +318,7 @@ mail</code></pre></figure>
             box.onDrop();
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>mail</code></pre></figure>
 <p>Kyunki <code>sms</code> ko ek variable mein save karke <code>desk.leave(sms)</code> mein pass kiya gaya, <code>boxes.remove(sms)</code> use dhoondh kar hata deta hai aur sirf <code>mail</code> bachta hai.</p>
@@ -396,7 +396,7 @@ desk.drop();              <span class="tok-c">// prints &quot;mail&quot; then &q
 <p>Use <strong>Observer</strong> whenever listeners can be added, removed, or swapped independently—like domain events (<code>orderPlaced</code>, <code>paymentFailed</code>) triggering email, SMS, and webhooks. Only use direct calls for a tiny, fixed flow that will never grow new listeners.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, register <code>MailBox</code> then <code>SmsBox</code> on <code>Desk</code> and trigger <code>drop()</code>.</p>
-<figure class="code"><figcaption><span>DropNews.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>DropNews.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> DropNews {
@@ -441,13 +441,13 @@ desk.drop();              <span class="tok-c">// prints &quot;mail&quot; then &q
             box.onDrop();
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>mail
 sms</code></pre></figure>
 <p><code>Desk.drop()</code> notifies both subscribers in registration order without ever knowing <code>&quot;mail&quot;</code> or <code>&quot;sms&quot;</code>.</p>
 <p>Next, reverse the <code>join()</code> order (<code>SmsBox</code> first, <code>MailBox</code> second) while keeping <code>Desk</code> completely unchanged.</p>
-<figure class="code"><figcaption><span>SmsFirst.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>SmsFirst.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> SmsFirst {
@@ -492,13 +492,13 @@ sms</code></pre></figure>
             box.onDrop();
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>sms
 mail</code></pre></figure>
 <p>Notification order mirrors <code>join()</code> order (<code>sms</code> then <code>mail</code>).</p>
 <p>Finally, save a subscriber reference so <code>desk.leave(sms)</code> removes that exact listener before <code>drop()</code> runs.</p>
-<figure class="code"><figcaption><span>LeaveDesk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>LeaveDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> LeaveDesk {
@@ -546,7 +546,7 @@ mail</code></pre></figure>
             box.onDrop();
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>mail</code></pre></figure>
 <p>Because <code>sms</code> was saved in a variable and passed to <code>desk.leave(sms)</code>, <code>boxes.remove(sms)</code> finds and detaches it, leaving only <code>mail</code>.</p>
@@ -597,6 +597,6 @@ mail</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

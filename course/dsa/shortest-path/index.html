@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -163,7 +163,7 @@
 <p>Shuru mein <code>dist</code> ka har slot <code>-1</code> (abhi unreachable) aur <code>dist[0] = 0</code> hota hai. Har unweighted edge <code>1</code> hop jodti hai.</p>
 <h4 id="hi-12-first-visit-is-the-shortest"><a href="#hi-12-first-visit-is-the-shortest" tabindex="-1">1.2 First visit is the shortest</a></h4>
 <p>Shuru mein <code>dist</code> ka har slot <code>-1</code> (koi raasta nahi) aur <code>dist[0] = 0</code> hota hai. <code>0</code> nikal kar <code>1</code> aur <code>2</code> par <code>1</code> likhta hai, phir <code>1</code> nikal kar <code>3</code> par <code>dist[1] + 1 = 2</code> likhta hai. Baad mein <code>2</code> se <code>3</code> milne par <code>dist[3]</code> <code>-1</code> nahi hota, isliye update nahi hota. Output <code>2</code> aur <code>1</code> aata hai.</p>
-<figure class="code"><figcaption><span>BfsDistance.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>BfsDistance.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">import</span> java.util.Deque;
@@ -195,7 +195,7 @@
         System.out.println(dist[<span class="tok-n">3</span>]);
         System.out.println(dist[<span class="tok-n">1</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 1</code></pre></figure>
@@ -211,7 +211,7 @@
 <p>Agla node <code>3</code> nikalta hai kyunki uska distance <code>2</code>, node <code>2</code> ke <code>4</code> se chhota hai; <code>3</code> se koi outgoing edge na hone ke kaaran kuch nahi badalta.</p>
 <p>Aakhir mein <code>{4, 2}</code> nikalta hai, aur <code>2</code> se <code>3</code> ka candidate <code>4 + 1 = 5</code> banta hai, jo <code>dist[3]</code> ke <code>2</code> se chhota nahi hai isliye koi update nahi hota.</p>
 <p><code>dist[3]</code> <code>2</code> aur <code>dist[2]</code> <code>4</code> print hota hai. Is graph mein <code>2</code> tak ek hi edge hai—hop se dekhein to ek hop, lekin cost <code>4</code> hai.</p>
-<figure class="code"><figcaption><span>DijkstraDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>DijkstraDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.PriorityQueue;
@@ -243,7 +243,7 @@
         System.out.println(dist[<span class="tok-n">3</span>] == Integer.MAX_VALUE ? -<span class="tok-n">1</span> : dist[<span class="tok-n">3</span>]);
         System.out.println(dist[<span class="tok-n">2</span>] == Integer.MAX_VALUE ? -<span class="tok-n">1</span> : dist[<span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 4</code></pre></figure>
@@ -251,7 +251,7 @@
 <h4 id="hi-31-negative-edges-and-parent-pointers"><a href="#hi-31-negative-edges-and-parent-pointers" tabindex="-1">3.1 Negative edges and parent pointers</a></h4>
 <p>Bellman-Ford ko <code>n - 1</code> hops tak failti hui price-drop afwahon ki tarah samjho: sabse sasta node greedily lock karne ki jagah, <strong>saare</strong> <code>e</code> edges ko <code>n - 1</code> baar relax karo (<code>O(n * e)</code>), jo negative weights par bhi kaam karta hai (aur agar <code>n</code>-th pass mein bhi koi distance kam ho to negative cycle pakad leta hai).</p>
 <p>Asli path wapas banane ke liye <code>int[] parent</code> ko <code>-1</code> se start karo, jab bhi <code>u -&gt; v</code> <code>dist[v]</code> sudhare to <code>parent[v] = u</code> likho, aur target se source tak peeche chalo. Unreachable nodes ke liye andar <code>Integer.MAX_VALUE</code> rakhne ke baad print karte waqt hamesha <code>-1</code> mein badlo taaki <code>2147483647</code> print na ho.</p>
-<figure class="code"><figcaption><span>BellmanFordPath.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>BellmanFordPath.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">import</span> java.util.Collections;
 <span class="tok-k">import</span> java.util.List;
@@ -296,7 +296,7 @@
             System.out.println(path);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 [0, 2, 1]</code></pre></figure>
@@ -311,7 +311,7 @@
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Naye weighted graph <code>0 -&gt; 1 (5)</code>, <code>0 -&gt; 2 (2)</code>, aur <code>2 -&gt; 1 (-1)</code> par Bellman-Ford node <code>1</code> tak distance <code>1</code> kaise nikaalta hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Seedha <code>0 -&gt; 1</code> ka cost <code>5</code> hai, jabki <code>0 -&gt; 2 -&gt; 1</code> ka cost <code>2 + (-1) = 1</code> hai. Kyunki <code>2 -&gt; 1</code> ka weight negative hai, Bellman-Ford saare edges ko <code>n - 1</code> baar relax karta hai jisse <code>dist[1]</code> <code>5</code> se ghat kar <code>1</code> ho jaata hai.</p>
-<figure class="code"><figcaption><span>Dsa17Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>Dsa17Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa17Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// 0-&gt;2 (2) then 2-&gt;1 (-1) beats direct 0-&gt;1 (5)</span>
@@ -329,12 +329,12 @@
         }
         System.out.println(dist[<span class="tok-n">1</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1</code></pre></figure></div></details>
 <ol start="2"><li>Naye 5-node graph mein edges <code>0-1</code>, <code>0-2</code>, <code>1-4</code>, <code>2-3</code>, aur <code>3-4</code> par <code>dist</code> mein <code>-1</code> ka matlab kya hai, aur <code>4</code> pehli baar kis node se <code>2</code> banta hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>-1</code> ka matlab abhi unvisited hai (koi raasta nahi dikha). <code>4</code> pehli baar node <code>1</code> se <code>2</code> banta hai. Shuru mein har slot <code>-1</code> hai, sirf <code>dist[0] = 0</code>; <code>0</code> <code>1</code> aur <code>2</code> ko <code>1</code> likhta hai, aur phir <code>1</code> <code>3</code> ke pahunchne se pehle hi <code>4</code> ko <code>2</code> likh deta hai.</p>
-<figure class="code"><figcaption><span>Dsa17Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>Dsa17Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">import</span> java.util.List;
@@ -368,20 +368,20 @@
         System.out.println(firstFrom);
         System.out.println(dist[<span class="tok-n">4</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>-1
 1
 2</code></pre></figure></div></details>
 <ol start="3"><li>Jab kisi edge ka weight <code>0</code> ho tab bhi Dijkstra kyun kaam karta hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>0</code> jodne se path ka total kabhi ghatta nahi hai, isliye priority queue se sabse chhota <code>dist</code> nikaalne ka greedy rule sahi rehta hai.</p>
-<figure class="code"><figcaption><span>Dsa17Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa17Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa17Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa17Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// adding 0 never decreases the path cost</span>
         <span class="tok-k">int</span> d = <span class="tok-n">2</span>, w = <span class="tok-n">0</span>;
         System.out.println(d + w &gt;= d);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true</code></pre></figure></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -443,7 +443,7 @@
 <p>Every slot in <code>dist</code> starts at <code>-1</code> (meaning unreachable so far), except <code>dist[0] = 0</code>. Each unweighted edge adds <code>1</code> hop.</p>
 <h4 id="en-12-first-visit-is-the-shortest"><a href="#en-12-first-visit-is-the-shortest" tabindex="-1">1.2 First visit is the shortest</a></h4>
 <p>Every slot of <code>dist</code> starts at <code>-1</code> (meaning no path yet), except <code>dist[0] = 0</code>. Node <code>0</code> leaves the queue and sets <code>dist</code> to <code>1</code> for both <code>1</code> and <code>2</code>. Next, <code>1</code> leaves and writes <code>dist[1] + 1</code> onto <code>3</code>, which is <code>2</code>. When <code>2</code> later visits <code>3</code>, <code>dist[3]</code> is no longer <code>-1</code>, so the check fails and the second <code>+ 1</code> never runs. The program prints <code>dist[3]</code> then <code>dist[1]</code>: <code>2</code> and <code>1</code>.</p>
-<figure class="code"><figcaption><span>BfsDistance.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>BfsDistance.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">import</span> java.util.Deque;
@@ -475,7 +475,7 @@
         System.out.println(dist[<span class="tok-n">3</span>]);
         System.out.println(dist[<span class="tok-n">1</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 1</code></pre></figure>
@@ -491,7 +491,7 @@
 <p>Node <code>3</code> leaves next because its distance <code>2</code> is smaller than node <code>2</code>'s distance of <code>4</code>, and since <code>3</code> has no outgoing edges, nothing changes.</p>
 <p>Finally, <code>{4, 2}</code> leaves, and the candidate from <code>2</code> to <code>3</code> is <code>4 + 1 = 5</code>; since <code>5</code> is not smaller than the <code>2</code> already in <code>dist[3]</code>, no update happens.</p>
 <p>Printing <code>dist[3]</code> gives <code>2</code> and <code>dist[2]</code> gives <code>4</code>. Even though <code>2</code> is only one hop away in the drawing, its edge cost is <code>4</code>.</p>
-<figure class="code"><figcaption><span>DijkstraDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>DijkstraDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.PriorityQueue;
@@ -523,7 +523,7 @@
         System.out.println(dist[<span class="tok-n">3</span>] == Integer.MAX_VALUE ? -<span class="tok-n">1</span> : dist[<span class="tok-n">3</span>]);
         System.out.println(dist[<span class="tok-n">2</span>] == Integer.MAX_VALUE ? -<span class="tok-n">1</span> : dist[<span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 4</code></pre></figure>
@@ -531,7 +531,7 @@
 <h4 id="en-31-negative-edges-and-parent-pointers"><a href="#en-31-negative-edges-and-parent-pointers" tabindex="-1">3.1 Negative edges and parent pointers</a></h4>
 <p>Think of Bellman-Ford like price-drop rumors rippling across <code>n - 1</code> hops: instead of locking the cheapest node greedily, relax <strong>all</strong> <code>e</code> edges <code>n - 1</code> times (<code>O(n * e)</code>), which works even with negative edge weights (and detects a negative cycle if an <code>n</code>-th pass still improves a distance).</p>
 <p>To reconstruct the actual path, keep <code>int[] parent</code> initialized to <code>-1</code>, set <code>parent[v] = u</code> whenever <code>u -&gt; v</code> improves <code>dist[v]</code>, and walk backward from target to source. Always convert any remaining <code>Integer.MAX_VALUE</code> (used internally for relax comparisons) to <code>-1</code> before printing so unreachable nodes never print <code>2147483647</code>.</p>
-<figure class="code"><figcaption><span>BellmanFordPath.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>BellmanFordPath.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">import</span> java.util.Collections;
 <span class="tok-k">import</span> java.util.List;
@@ -576,7 +576,7 @@
             System.out.println(path);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 [0, 2, 1]</code></pre></figure>
@@ -591,7 +591,7 @@
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>On a new weighted graph with <code>0 -&gt; 1 (5)</code>, <code>0 -&gt; 2 (2)</code>, and <code>2 -&gt; 1 (-1)</code>, why does Bellman-Ford find distance <code>1</code> to node <code>1</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> Direct <code>0 -&gt; 1</code> costs <code>5</code>, whereas <code>0 -&gt; 2 -&gt; 1</code> costs <code>2 + (-1) = 1</code>. Because <code>2 -&gt; 1</code> has a negative weight, Bellman-Ford relaxes all edges <code>n - 1</code> times so <code>dist[1]</code> updates from <code>5</code> down to <code>1</code>.</p>
-<figure class="code"><figcaption><span>Dsa17Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>Dsa17Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa17Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// 0-&gt;2 (2) then 2-&gt;1 (-1) beats direct 0-&gt;1 (5)</span>
@@ -609,12 +609,12 @@
         }
         System.out.println(dist[<span class="tok-n">1</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1</code></pre></figure></div></details>
 <ol start="2"><li>On a new 5-node graph with edges <code>0-1</code>, <code>0-2</code>, <code>1-4</code>, <code>2-3</code>, and <code>3-4</code>, what does <code>-1</code> mean in <code>dist</code>, and from which node does <code>4</code> first become <code>2</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>-1</code> means unvisited (no path seen yet). <code>4</code> first becomes <code>2</code> from node <code>1</code>. Every slot starts at <code>-1</code> except <code>dist[0] = 0</code>; <code>0</code> sets <code>dist[1] = 1</code> and <code>dist[2] = 1</code>, and then <code>1</code> sets <code>dist[4] = 2</code> before <code>3</code> is even reached.</p>
-<figure class="code"><figcaption><span>Dsa17Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>Dsa17Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">import</span> java.util.List;
@@ -648,20 +648,20 @@
         System.out.println(firstFrom);
         System.out.println(dist[<span class="tok-n">4</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>-1
 1
 2</code></pre></figure></div></details>
 <ol start="3"><li>Why does Dijkstra still work when an edge has weight <code>0</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> Adding <code>0</code> never shrinks the current path total, so the greedy choice of the smallest <code>dist</code> in the priority queue remains valid.</p>
-<figure class="code"><figcaption><span>Dsa17Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa17Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa17Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa17Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// adding 0 never decreases the path cost</span>
         <span class="tok-k">int</span> d = <span class="tok-n">2</span>, w = <span class="tok-n">0</span>;
         System.out.println(d + w &gt;= d);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true</code></pre></figure></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -700,6 +700,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

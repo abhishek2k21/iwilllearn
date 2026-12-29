@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -179,7 +179,7 @@
 <p><code>seen</code> ek <code>boolean[4]</code> array hai, aur print karne se pehle hi <code>seen[u] = true</code> set kiya jaata hai. Kyunki cycle <code>0-1-3-2-0</code> hai, bina <code>seen</code> ke call stack lagatar badhta rahega. Yahan traversal null child par nahi balki tab rukta hai jab saare neighbours seen ho jaayein.</p>
 <p>Agar aap <code>3</code> se start karenge to output order badal jaayega, isliye output match karne ke liye is file ko <code>0</code> se hi shuru rakhein.</p>
 <h4 id="hi-22-mark-seen"><a href="#hi-22-mark-seen" tabindex="-1">2.2 Mark seen</a></h4>
-<figure class="code"><figcaption><span>DfsDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>DfsDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">public</span> <span class="tok-k">class</span> DfsDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> dfs(List&lt;List&lt;Integer&gt;&gt; g, <span class="tok-k">int</span> u, <span class="tok-k">boolean</span>[] seen, StringBuilder sb) {
@@ -202,7 +202,7 @@
         dfs(g, <span class="tok-n">0</span>, <span class="tok-k">new</span> <span class="tok-k">boolean</span>[<span class="tok-n">4</span>], sb);
         System.out.println(sb);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0 1 3 2</code></pre></figure>
 <p>Ek hi line hai. <code>javac DfsDemo.java</code> ke baad <code>java DfsDemo</code> chalao.</p>
@@ -212,7 +212,7 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">Nikla</th><th scope="col">Print</th><th scope="col">Queue mein naya</th></tr></thead><tbody><tr><th scope="row">0</th><td>0</td><td>1, phir 2</td></tr><tr><th scope="row">1</th><td>1</td><td>3</td></tr><tr><th scope="row">2</th><td>2</td><td>koi nahi</td></tr><tr><th scope="row">3</th><td>3</td><td>koi nahi</td></tr></tbody></table></div>
 <p><code>0</code> nikalta hai aur <code>1</code>, phir <code>2</code> lagata hai. <code>1</code> nikalta hai aur naya <code>3</code> lagata hai. <code>2</code> ke neighbours <code>0</code> aur <code>3</code> seen hain, isliye koi naya number nahi lagta. <code>3</code> ke neighbours <code>1</code> aur <code>2</code> bhi seen hain. Line <code>0 1 2 3</code> hai. <code>1</code> aur <code>2</code> <code>3</code> se pehle aaye, kyunki woh <code>0</code> se ek edge door hain.</p>
 <h4 id="hi-32-visit-near-nodes-first"><a href="#hi-32-visit-near-nodes-first" tabindex="-1">3.2 Visit near nodes first</a></h4>
-<figure class="code"><figcaption><span>BfsDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>BfsDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">import</span> java.util.List;
@@ -245,14 +245,14 @@
         }
         System.out.println(sb);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0 1 2 3</code></pre></figure>
 <p>Visit order yahin rukta hai. Kitne edges door hai, woh number is output mein nahi. Woh hop count shortest-path chapter ka <code>dist</code> array hai.</p>
 <h3 id="hi-4-disconnected-directed-and-grid-graphs"><a href="#hi-4-disconnected-directed-and-grid-graphs" tabindex="-1">4. Disconnected, directed, and grid graphs</a></h3>
 <h4 id="hi-41-components-one-way-edges-and-2d-grids"><a href="#hi-41-components-one-way-edges-and-2d-grids" tabindex="-1">4.1 Components, one-way edges, and 2D grids</a></h4>
 <ul><li><strong>Disconnected graphs:</strong> Alag-alag islands jinke beech koi pul nahi—akela <code>dfs(0)</code> doosre islands tak nahi pahunchta, isliye <code>for (int i = 0; i &lt; n; i++)</code> chalakar har <code>!seen[i]</code> par naya traversal start karo.</li><li><strong>Directed graphs:</strong> One-way sadkon jaisa—sirf <code>g.get(u).add(v)</code> jodo, reverse edge nahi (directed cycle detection aur ordering baad mein, Topological Sort chapter mein aayega).</li><li><strong>Grid graphs:</strong> 2D matrix ek implicit graph hai jahan har cell <code>(r, c)</code> ke 4 neighbours <code>dr = {-1, 1, 0, 0}</code> aur <code>dc = {0, 0, -1, 1}</code> se milte hain—step lene se pehle bounds check karo.</li></ul>
-<figure class="code"><figcaption><span>GridAndComponents.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GridAndComponents {
+<figure class="code code--runnable"><figcaption><span>GridAndComponents.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GridAndComponents {
     <span class="tok-k">static</span> <span class="tok-k">final</span> <span class="tok-k">int</span>[] DR = {-<span class="tok-n">1</span>, <span class="tok-n">1</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>};
     <span class="tok-k">static</span> <span class="tok-k">final</span> <span class="tok-k">int</span>[] DC = {<span class="tok-n">0</span>, <span class="tok-n">0</span>, -<span class="tok-n">1</span>, <span class="tok-n">1</span>};
     <span class="tok-k">static</span> <span class="tok-k">void</span> sink(<span class="tok-k">int</span>[][] grid, <span class="tok-k">int</span> r, <span class="tok-k">int</span> c) {
@@ -278,7 +278,7 @@
         }
         System.out.println(islands);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <h2 id="hi-dry-run"><a href="#hi-dry-run" tabindex="-1">Dry run</a></h2>
@@ -291,7 +291,7 @@
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Naye 5-node disconnected graph mein edges <code>0-1</code> aur <code>2-3</code> (aur akela node <code>4</code>) hain, to kitne connected components hain?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>3</code> connected components hain: <code>{0, 1}</code>, <code>{2, 3}</code>, aur <code>{4}</code>. Sabhi <code>5</code> nodes par loop DFS ko <code>3</code> baar start karta hai.</p>
-<figure class="code"><figcaption><span>Dsa16Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>Dsa16Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa16Q1 {
     <span class="tok-k">static</span> <span class="tok-k">void</span> dfs(List&lt;List&lt;Integer&gt;&gt; g, <span class="tok-k">int</span> u, <span class="tok-k">boolean</span>[] seen) {
@@ -318,12 +318,12 @@
         }
         System.out.println(components);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3</code></pre></figure></div></details>
 <ol start="2"><li>Naye 3-node undirected graph mein edge <code>1-2</code> dono lists mein kyun likha jaata hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> undirected edge dono taraf chalti hai. <code>1</code> ki list mein <code>2</code> hai aur <code>2</code> ki list mein <code>1</code> hai. Sirf <code>1</code> ki list mein likhoge to <code>2</code> se <code>1</code> dikhega hi nahi, aur <code>2</code> se shuru hone wali walk <code>1</code> tak rasta kho degi.</p>
-<figure class="code"><figcaption><span>Dsa16Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>Dsa16Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa16Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -335,13 +335,13 @@
         System.out.println(g.get(<span class="tok-n">1</span>).contains(<span class="tok-n">2</span>));
         System.out.println(g.get(<span class="tok-n">2</span>).contains(<span class="tok-n">1</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 true</code></pre></figure></div></details>
 <ol start="3"><li>Directed graph mein sirf <code>0 -&gt; 1</code> ho to <code>g.get(1).contains(0)</code> kya deta hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>false</code>, kyunki directed edge sirf <code>g.get(0)</code> mein jodi jaati hai.</p>
-<figure class="code"><figcaption><span>Dsa16Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
+<figure class="code code--runnable"><figcaption><span>Dsa16Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa16Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// directed edge 0 -&gt; 1 has no reverse edge</span>
@@ -349,7 +349,7 @@ true</code></pre></figure></div></details>
         g.get(<span class="tok-n">0</span>).add(<span class="tok-n">1</span>);
         System.out.println(g.get(<span class="tok-n">1</span>).contains(<span class="tok-n">0</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false</code></pre></figure></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -426,7 +426,7 @@ true</code></pre></figure></div></details>
 <p><code>seen</code> is a <code>boolean[4]</code> array, and its first job is setting <code>seen[u] = true</code> before appending to the output. Because the cycle is <code>0-1-3-2-0</code>, omitting <code>seen</code> would make the call stack grow forever. The walk ends when every neighbour has been seen rather than at a null child.</p>
 <p>If you start at <code>3</code>, the output order changes, so keep this file starting at <code>0</code> to match the expected output.</p>
 <h4 id="en-22-mark-seen"><a href="#en-22-mark-seen" tabindex="-1">2.2 Mark seen</a></h4>
-<figure class="code"><figcaption><span>DfsDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>DfsDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">public</span> <span class="tok-k">class</span> DfsDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> dfs(List&lt;List&lt;Integer&gt;&gt; g, <span class="tok-k">int</span> u, <span class="tok-k">boolean</span>[] seen, StringBuilder sb) {
@@ -449,7 +449,7 @@ true</code></pre></figure></div></details>
         dfs(g, <span class="tok-n">0</span>, <span class="tok-k">new</span> <span class="tok-k">boolean</span>[<span class="tok-n">4</span>], sb);
         System.out.println(sb);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0 1 3 2</code></pre></figure>
 <p>There is one line. After <code>javac DfsDemo.java</code>, run <code>java DfsDemo</code>.</p>
@@ -459,7 +459,7 @@ true</code></pre></figure></div></details>
 <div class="table-wrap"><table><thead><tr><th scope="col">Taken out</th><th scope="col">Print</th><th scope="col">New in the queue</th></tr></thead><tbody><tr><th scope="row">0</th><td>0</td><td>1, then 2</td></tr><tr><th scope="row">1</th><td>1</td><td>3</td></tr><tr><th scope="row">2</th><td>2</td><td>none</td></tr><tr><th scope="row">3</th><td>3</td><td>none</td></tr></tbody></table></div>
 <p><code>0</code> leaves and adds <code>1</code>, then <code>2</code>. <code>1</code> leaves and adds the new <code>3</code>. The neighbours of <code>2</code> are <code>0</code> and <code>3</code>, and both are seen, so no new number joins. The neighbours of <code>3</code> are <code>1</code> and <code>2</code>, and both are seen. The line is <code>0 1 2 3</code>. <code>1</code> and <code>2</code> come before <code>3</code> because they are one edge from <code>0</code>.</p>
 <h4 id="en-32-visit-near-nodes-first"><a href="#en-32-visit-near-nodes-first" tabindex="-1">3.2 Visit near nodes first</a></h4>
-<figure class="code"><figcaption><span>BfsDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>BfsDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">import</span> java.util.List;
@@ -492,14 +492,14 @@ true</code></pre></figure></div></details>
         }
         System.out.println(sb);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0 1 2 3</code></pre></figure>
 <p>The visit order stops here. How many edges away a node is does not appear in this output. That hop count is the <code>dist</code> array in the shortest-path chapter.</p>
 <h3 id="en-4-disconnected-directed-and-grid-graphs"><a href="#en-4-disconnected-directed-and-grid-graphs" tabindex="-1">4. Disconnected, directed, and grid graphs</a></h3>
 <h4 id="en-41-components-one-way-edges-and-2d-grids"><a href="#en-41-components-one-way-edges-and-2d-grids" tabindex="-1">4.1 Components, one-way edges, and 2D grids</a></h4>
 <ul><li><strong>Disconnected graphs:</strong> Like separate islands with no bridge—a single <code>dfs(0)</code> misses unreachable islands, so loop <code>for (int i = 0; i &lt; n; i++)</code> and start a new traversal whenever <code>!seen[i]</code> to visit every component.</li><li><strong>Directed graphs:</strong> Like one-way streets—add <code>g.get(u).add(v)</code> only, without the reverse edge (directed cycle detection and ordering come later, in the Topological Sort chapter).</li><li><strong>Grid graphs:</strong> A 2D matrix is an implicit graph where each cell <code>(r, c)</code> connects to 4 neighbours via <code>dr = {-1, 1, 0, 0}</code> and <code>dc = {0, 0, -1, 1}</code>—check bounds before stepping.</li></ul>
-<figure class="code"><figcaption><span>GridAndComponents.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GridAndComponents {
+<figure class="code code--runnable"><figcaption><span>GridAndComponents.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GridAndComponents {
     <span class="tok-k">static</span> <span class="tok-k">final</span> <span class="tok-k">int</span>[] DR = {-<span class="tok-n">1</span>, <span class="tok-n">1</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>};
     <span class="tok-k">static</span> <span class="tok-k">final</span> <span class="tok-k">int</span>[] DC = {<span class="tok-n">0</span>, <span class="tok-n">0</span>, -<span class="tok-n">1</span>, <span class="tok-n">1</span>};
     <span class="tok-k">static</span> <span class="tok-k">void</span> sink(<span class="tok-k">int</span>[][] grid, <span class="tok-k">int</span> r, <span class="tok-k">int</span> c) {
@@ -525,7 +525,7 @@ true</code></pre></figure></div></details>
         }
         System.out.println(islands);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <h2 id="en-dry-run"><a href="#en-dry-run" tabindex="-1">Dry run</a></h2>
@@ -538,7 +538,7 @@ true</code></pre></figure></div></details>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>On a new 5-node disconnected graph with edges <code>0-1</code> and <code>2-3</code> (and isolated node <code>4</code>), how many connected components exist?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> There are <code>3</code> connected components: <code>{0, 1}</code>, <code>{2, 3}</code>, and <code>{4}</code>. A loop over all <code>5</code> nodes starts DFS <code>3</code> times.</p>
-<figure class="code"><figcaption><span>Dsa16Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>Dsa16Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa16Q1 {
     <span class="tok-k">static</span> <span class="tok-k">void</span> dfs(List&lt;List&lt;Integer&gt;&gt; g, <span class="tok-k">int</span> u, <span class="tok-k">boolean</span>[] seen) {
@@ -565,12 +565,12 @@ true</code></pre></figure></div></details>
         }
         System.out.println(components);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3</code></pre></figure></div></details>
 <ol start="2"><li>On a new 3-node undirected graph, why is the edge <code>1-2</code> written in both lists?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> An undirected edge runs both ways. <code>2</code> is in the list of <code>1</code>, and <code>1</code> is in the list of <code>2</code>. If you write it only in the list of <code>1</code>, a walk starting at <code>2</code> never sees <code>1</code> and loses the path.</p>
-<figure class="code"><figcaption><span>Dsa16Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>Dsa16Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa16Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -582,13 +582,13 @@ true</code></pre></figure></div></details>
         System.out.println(g.get(<span class="tok-n">1</span>).contains(<span class="tok-n">2</span>));
         System.out.println(g.get(<span class="tok-n">2</span>).contains(<span class="tok-n">1</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 true</code></pre></figure></div></details>
 <ol start="3"><li>In a directed graph with only <code>0 -&gt; 1</code>, what does <code>g.get(1).contains(0)</code> return?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>false</code>, because a directed edge is added only to <code>g.get(0)</code>.</p>
-<figure class="code"><figcaption><span>Dsa16Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
+<figure class="code code--runnable"><figcaption><span>Dsa16Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa16Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// directed edge 0 -&gt; 1 has no reverse edge</span>
@@ -596,7 +596,7 @@ true</code></pre></figure></div></details>
         g.get(<span class="tok-n">0</span>).add(<span class="tok-n">1</span>);
         System.out.println(g.get(<span class="tok-n">1</span>).contains(<span class="tok-n">0</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false</code></pre></figure></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -635,6 +635,6 @@ true</code></pre></figure></div></details>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -173,7 +173,7 @@
 <p>Kab na use karein: do fare rules jo kabhi badalte nahi aur ek jagah chune jaate hain, woh saada <code>if</code> reh sakte hain, aur unke liye strategy classes sirf rasm hain. Strategy tab keemat deti hai jab plans aate rahein ya plan runtime par badalna pade. Observer tab keemat deta hai jab listeners aate-jaate rahein. Agar wahi do listeners hamesha usi order mein call hote hain, to do seedhi calls use list aur loop se zyada saaf kehti hain. Jo extensibility kabhi use hi na ho woh sirf padhne ke liye zyada code hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Wahi trip, 4 km. Bike plan ke baad auto plan. Dono lines kya hongi? Output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>FareStrategy.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> FarePlan {
+<figure class="code code--runnable"><figcaption><span>FareStrategy.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> FarePlan {
     <span class="tok-k">int</span> cost(<span class="tok-k">int</span> km);
 }
 
@@ -213,13 +213,13 @@
         trip.setPlan(<span class="tok-k">new</span> AutoPlan());
         System.out.println(<span class="tok-s">&quot;auto &quot;</span> + trip.quote(<span class="tok-n">4</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>bike 30
 auto 52</code></pre></figure>
 <p>Pehli line bike plan hai. <code>10 + 5 * 4</code> <code>30</code> hai. <code>setPlan</code> trip ko auto plan de deta hai. Doosri line <code>20 + 8 * 4</code> <code>52</code> hai. Trip object wahi hai. Kilometre wahi <code>4</code> hain. Jo badla, woh <code>plan</code> field hai.</p>
 <p>Ab ek show id. Inbox pehle subscribe hota hai, banner baad mein. Dono lines kya hongi? Output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>ShowAlert.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> FanNote {
+<figure class="code code--runnable"><figcaption><span>ShowAlert.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> FanNote {
     <span class="tok-k">void</span> onDrop(String show);
 }
 
@@ -257,7 +257,7 @@ auto 52</code></pre></figure>
         catalog.subscribe(<span class="tok-k">new</span> BannerNote());
         catalog.drop(<span class="tok-s">&quot;Show-12&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>inbox Show-12
 banner Show-12</code></pre></figure>
@@ -339,7 +339,7 @@ banner Show-12</code></pre></figure>
 <p>When not to use them: two fare rules that never change and are chosen in one place can stay a plain <code>if</code>, and strategy classes for them are ceremony. Strategy pays when plans keep arriving or the plan must swap at runtime. Observer pays when listeners come and go. If the same two listeners are always called in the same order, two direct calls say that more plainly than a list and a loop. Extensibility you never use is just more code to read.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>The same trip, 4 km. The bike plan, then the auto plan. What are the two lines? Guess them before the output.</p>
-<figure class="code"><figcaption><span>FareStrategy.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> FarePlan {
+<figure class="code code--runnable"><figcaption><span>FareStrategy.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> FarePlan {
     <span class="tok-k">int</span> cost(<span class="tok-k">int</span> km);
 }
 
@@ -379,13 +379,13 @@ banner Show-12</code></pre></figure>
         trip.setPlan(<span class="tok-k">new</span> AutoPlan());
         System.out.println(<span class="tok-s">&quot;auto &quot;</span> + trip.quote(<span class="tok-n">4</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>bike 30
 auto 52</code></pre></figure>
 <p>The first line is the bike plan. <code>10 + 5 * 4</code> is <code>30</code>. <code>setPlan</code> gives the trip the auto plan. The second line is <code>20 + 8 * 4</code>, which is <code>52</code>. The trip object is the same. The kilometres are the same <code>4</code>. What changed is the <code>plan</code> field.</p>
 <p>Now one show id. The inbox subscribes first, the banner after. What are the two lines? Guess them before the output.</p>
-<figure class="code"><figcaption><span>ShowAlert.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> FanNote {
+<figure class="code code--runnable"><figcaption><span>ShowAlert.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> FanNote {
     <span class="tok-k">void</span> onDrop(String show);
 }
 
@@ -423,7 +423,7 @@ auto 52</code></pre></figure>
         catalog.subscribe(<span class="tok-k">new</span> BannerNote());
         catalog.drop(<span class="tok-s">&quot;Show-12&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>inbox Show-12
 banner Show-12</code></pre></figure>
@@ -473,6 +473,6 @@ banner Show-12</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

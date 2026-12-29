@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -173,7 +173,7 @@ b (Visitor)     --&gt;  name: &quot;Rahul&quot;  (instance b par apna slot)</cod
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>static</code> field</th><th scope="col">Instance field</th></tr></thead><tbody><tr><th scope="row">Kahan rehta hai</th><td>Class par ek shared slot</td><td>Har object ke andar alag slot</td></tr><tr><th scope="row">Kaise access karein</th><td><code>Visitor.inside</code></td><td><code>a.name</code></td></tr><tr><th scope="row">Kiske liye sahi</th><td>Shared counters, <code>static final</code> constants</td><td>Per-object data (<code>name</code>, <code>balance</code>, <code>orderId</code>)</td></tr><tr><th scope="row">Common pitfall</th><td>Per-user data rakhna jo overwrite ho jaaye</td><td><code>a.inside</code> dekh kar maanna ki <code>a</code> uska malik hai</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle, do visitors ek <code>static</code> counter (<code>inside</code>) share karte hain jabki unke <code>name</code> fields alag rehte hain.</p>
-<figure class="code"><figcaption><span>GateCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GateCount {
+<figure class="code code--runnable"><figcaption><span>GateCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GateCount {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// inside is one slot on the class, not one per visitor</span>
         Visitor a = <span class="tok-k">new</span> Visitor(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -198,14 +198,14 @@ b (Visitor)     --&gt;  name: &quot;Rahul&quot;  (instance b par apna slot)</cod
     <span class="tok-k">void</span> enter() {
         inside = inside + <span class="tok-n">1</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 3
 Rahul</code></pre></figure>
 <p>Step by step trace karo: <code>a.enter()</code> <code>Visitor.inside</code> ko <code>1</code> karta hai, <code>b.enter()</code> usi slot ko <code>2</code> karta hai, aur <code>a.enter()</code> use <code>3</code> kar deta hai. <code>Visitor.inside</code> aur <code>a.inside</code> dono <code>3</code> print karte hain, jabki <code>b.name</code> <code>&quot;Rahul&quot;</code> rehta hai.</p>
 <p>Agle example mein per-visitor data <code>static</code> field mein rakhne se pehli value silently overwrite ho jaati hai.</p>
-<figure class="code"><figcaption><span>SharedName.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SharedName {
+<figure class="code code--runnable"><figcaption><span>SharedName.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SharedName {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// one static slot, so the second write replaces the first</span>
         Desk.current = <span class="tok-s">&quot;Meera&quot;</span>;
@@ -216,12 +216,12 @@ Rahul</code></pre></figure>
 
 <span class="tok-k">class</span> Desk {
     <span class="tok-k">static</span> String current;
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Rahul</code></pre></figure>
 <p><code>&quot;Meera&quot;</code> bina kisi warning ke gayab ho jaati hai kyunki <code>Desk.current</code> ke paas memory mein sirf ek slot hai.</p>
 <p>Aakhiri example mein <code>static</code> method parameter ke zariye aaye object ka instance field padhta hai.</p>
-<figure class="code"><figcaption><span>StaticRead.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticRead {
+<figure class="code code--runnable"><figcaption><span>StaticRead.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticRead {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// a static method receives the object; it has no this</span>
         Visitor card = <span class="tok-k">new</span> Visitor(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -239,12 +239,12 @@ Rahul</code></pre></figure>
     <span class="tok-k">static</span> String shout(Visitor card) {
         <span class="tok-k">return</span> card.name;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
 <p><code>shout</code> ke paas <code>this</code> nahi hai, isliye woh pass kiye gaye <code>Visitor</code> reference se <code>card.name</code> padhta hai.</p>
 <p><code>static { ... }</code> <strong>initialization block</strong> tab sirf ek baar chalta hai jab JVM class ko uske pehle active use par initialize karta hai—yahan jab JVM static method <code>main</code> call karta hai—kisi bhi object ke banne se pehle. Sirf class load hone se yeh nahi chalta.</p>
-<figure class="code"><figcaption><span>StaticInitBlock.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticInitBlock {
+<figure class="code code--runnable"><figcaption><span>StaticInitBlock.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticInitBlock {
     <span class="tok-k">static</span> <span class="tok-k">int</span> defaultLimit;
 
     <span class="tok-c">// runs once when the JVM initializes StaticInitBlock</span>
@@ -256,7 +256,7 @@ Rahul</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         System.out.println(<span class="tok-s">&quot;main: &quot;</span> + defaultLimit);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>static block ran
 main: 50</code></pre></figure>
@@ -340,7 +340,7 @@ b (Visitor)     --&gt;  name: &quot;Rahul&quot;  (own slot on instance b)</code>
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>static</code> field</th><th scope="col">Instance field</th></tr></thead><tbody><tr><th scope="row">Where it lives</th><td>One shared slot on the class</td><td>One separate slot inside each object</td></tr><tr><th scope="row">How to access</th><td><code>Visitor.inside</code></td><td><code>a.name</code></td></tr><tr><th scope="row">Good fit for</th><td>Shared counters, <code>static final</code> constants</td><td>Per-object data (<code>name</code>, <code>balance</code>, <code>orderId</code>)</td></tr><tr><th scope="row">Common pitfall</th><td>Storing per-user data that gets overwritten</td><td>Reading <code>a.inside</code> and assuming <code>a</code> owns it</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, two visitors share one <code>static</code> counter (<code>inside</code>) while keeping separate <code>name</code> fields.</p>
-<figure class="code"><figcaption><span>GateCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GateCount {
+<figure class="code code--runnable"><figcaption><span>GateCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GateCount {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// inside is one slot on the class, not one per visitor</span>
         Visitor a = <span class="tok-k">new</span> Visitor(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -365,14 +365,14 @@ b (Visitor)     --&gt;  name: &quot;Rahul&quot;  (own slot on instance b)</code>
     <span class="tok-k">void</span> enter() {
         inside = inside + <span class="tok-n">1</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 3
 Rahul</code></pre></figure>
 <p>Trace it step by step: <code>a.enter()</code> bumps <code>Visitor.inside</code> to <code>1</code>, <code>b.enter()</code> bumps that same slot to <code>2</code>, and <code>a.enter()</code> bumps it to <code>3</code>. Both <code>Visitor.inside</code> and <code>a.inside</code> print <code>3</code>, while <code>b.name</code> stays <code>&quot;Rahul&quot;</code>.</p>
 <p>Next, storing per-visitor data in a <code>static</code> field silently overwrites the first value.</p>
-<figure class="code"><figcaption><span>SharedName.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SharedName {
+<figure class="code code--runnable"><figcaption><span>SharedName.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SharedName {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// one static slot, so the second write replaces the first</span>
         Desk.current = <span class="tok-s">&quot;Meera&quot;</span>;
@@ -383,12 +383,12 @@ Rahul</code></pre></figure>
 
 <span class="tok-k">class</span> Desk {
     <span class="tok-k">static</span> String current;
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Rahul</code></pre></figure>
 <p><code>&quot;Meera&quot;</code> vanishes with zero warning because <code>Desk.current</code> only has one slot in memory.</p>
 <p>Finally, a <code>static</code> method reads an instance field by accepting the object as a parameter.</p>
-<figure class="code"><figcaption><span>StaticRead.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticRead {
+<figure class="code code--runnable"><figcaption><span>StaticRead.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticRead {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// a static method receives the object; it has no this</span>
         Visitor card = <span class="tok-k">new</span> Visitor(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -406,12 +406,12 @@ Rahul</code></pre></figure>
     <span class="tok-k">static</span> String shout(Visitor card) {
         <span class="tok-k">return</span> card.name;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
 <p><code>shout</code> has no <code>this</code>, so it reads <code>card.name</code> from the <code>Visitor</code> reference passed in.</p>
 <p>A <code>static { ... }</code> <strong>initialization block</strong> runs once when the JVM initializes the class on its first active use—here, the JVM calling the static method <code>main</code>—before any instance is created. Merely loading a class does not run it. It is useful for one-time setup of <code>static</code> fields.</p>
-<figure class="code"><figcaption><span>StaticInitBlock.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticInitBlock {
+<figure class="code code--runnable"><figcaption><span>StaticInitBlock.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticInitBlock {
     <span class="tok-k">static</span> <span class="tok-k">int</span> defaultLimit;
 
     <span class="tok-c">// runs once when the JVM initializes StaticInitBlock</span>
@@ -423,7 +423,7 @@ Rahul</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         System.out.println(<span class="tok-s">&quot;main: &quot;</span> + defaultLimit);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>static block ran
 main: 50</code></pre></figure>
@@ -475,6 +475,6 @@ main: 50</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

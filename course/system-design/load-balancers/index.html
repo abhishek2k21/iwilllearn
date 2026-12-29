@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -173,7 +173,7 @@
 <p>Traffic 9,000 requests per second hai, har server surakshit 4,000 sambhalta hai. Teen servers par 3,000-3,000, safe capacity ka 75%. Ek mar jaaye toh bache do par 4,500-4,500 — safe 4,000 se upar, queues tabhi badhengi jab sabse kam chal sakti hain. Chaar servers par 2,250-2,250, ek marne ke baad teen par 3,000-3,000, wapas 75%. Woh extra server N+1 rule hai: ek server khona bhi fit ho. Little's law se concurrency: 9,000 × 0.2 second latency = lagbhag 1,800 chal rahi requests; least connections yahi gin raha hai.</p>
 <h3 id="hi-code-mein-round-robin-aur-least-connections"><a href="#hi-code-mein-round-robin-aur-least-connections" tabindex="-1">Code mein round-robin aur least connections</a></h3>
 <p>Yeh program A, B, C servers par 10 requests bhejta hai, phir open counts 5, 2, 2 par least connections poochta hai. Output padhne se pehle counts aur pick guess karo.</p>
-<figure class="code"><figcaption><span>LoadBalancerDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>LoadBalancerDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-c">// Round-robin cycles evenly; least connections picks the quietest server.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> LoadBalancerDemo {
@@ -197,13 +197,13 @@
         System.out.println(<span class="tok-s">&quot;least connections open &quot;</span> + Arrays.toString(open)
                 + <span class="tok-s">&quot; -&gt; &quot;</span> + servers[quietest]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>round robin: A B C A B C A B C A
 counts A B C: 4 3 3
 least connections open [5, 2, 2] -&gt; B</code></pre></figure>
 <p>Doosra program damping aur draining dikhata hai. Server B ko 8 baar probe kiya jaata hai; woh 2 lagataar failures ke baad hi bahar hota hai aur 2 lagataar passes ke baad hi laut-ta hai. Phir server C drain hota hai: nayi requests zero, chal rahi khatm hoti hain.</p>
-<figure class="code"><figcaption><span>HealthDampingDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Damping: 2 consecutive fails to leave, 2 consecutive passes to return.</span>
+<figure class="code code--runnable"><figcaption><span>HealthDampingDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Damping: 2 consecutive fails to leave, 2 consecutive passes to return.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> HealthDampingDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">boolean</span>[] pass = {<span class="tok-l">false</span>, <span class="tok-l">true</span>, <span class="tok-l">false</span>, <span class="tok-l">false</span>, <span class="tok-l">true</span>, <span class="tok-l">true</span>, <span class="tok-l">false</span>, <span class="tok-l">false</span>};
@@ -223,7 +223,7 @@ least connections open [5, 2, 2] -&gt; B</code></pre></figure>
             System.out.println(<span class="tok-s">&quot;drain tick &quot;</span> + tick + <span class="tok-s">&quot;: new=0 left=&quot;</span> + inFlight);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>check 1 FAIL -&gt; IN
 check 2 PASS -&gt; IN
@@ -321,7 +321,7 @@ drain tick 3: new=0 left=0</code></pre></figure>
 <p>Suppose traffic is 9,000 requests per second and each server safely handles 4,000. Three servers take 3,000 each, which is 75% of safe capacity. If one dies, the two survivors take 4,500 each — above the safe 4,000, so queues and latency grow exactly when you can least afford it. Four servers take 2,250 each, and after one death the three survivors take 3,000 each, back at 75%. That extra server is the N+1 rule: size the pool so losing one server still fits. Concurrency follows Little's law: 9,000 requests per second at 0.2 seconds average latency means about 1,800 requests in flight at once, which is what least connections is counting.</p>
 <h3 id="en-round-robin-and-least-connections-in-code"><a href="#en-round-robin-and-least-connections-in-code" tabindex="-1">Round-robin and least connections in code</a></h3>
 <p>This program routes 10 requests over servers A, B, C, then asks least connections with open counts 5, 2, 2. Guess the counts and the pick before reading the output.</p>
-<figure class="code"><figcaption><span>LoadBalancerDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>LoadBalancerDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-c">// Round-robin cycles evenly; least connections picks the quietest server.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> LoadBalancerDemo {
@@ -345,13 +345,13 @@ drain tick 3: new=0 left=0</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;least connections open &quot;</span> + Arrays.toString(open)
                 + <span class="tok-s">&quot; -&gt; &quot;</span> + servers[quietest]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>round robin: A B C A B C A B C A
 counts A B C: 4 3 3
 least connections open [5, 2, 2] -&gt; B</code></pre></figure>
 <p>The second program shows damping and draining. Server B is probed 8 times; it leaves only after 2 consecutive failures and returns only after 2 consecutive passes. Then server C drains: no new requests, in-flight ones finish.</p>
-<figure class="code"><figcaption><span>HealthDampingDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Damping: 2 consecutive fails to leave, 2 consecutive passes to return.</span>
+<figure class="code code--runnable"><figcaption><span>HealthDampingDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Damping: 2 consecutive fails to leave, 2 consecutive passes to return.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> HealthDampingDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">boolean</span>[] pass = {<span class="tok-l">false</span>, <span class="tok-l">true</span>, <span class="tok-l">false</span>, <span class="tok-l">false</span>, <span class="tok-l">true</span>, <span class="tok-l">true</span>, <span class="tok-l">false</span>, <span class="tok-l">false</span>};
@@ -371,7 +371,7 @@ least connections open [5, 2, 2] -&gt; B</code></pre></figure>
             System.out.println(<span class="tok-s">&quot;drain tick &quot;</span> + tick + <span class="tok-s">&quot;: new=0 left=&quot;</span> + inFlight);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>check 1 FAIL -&gt; IN
 check 2 PASS -&gt; IN
@@ -437,6 +437,6 @@ drain tick 3: new=0 left=0</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

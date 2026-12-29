@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -181,7 +181,7 @@ ParkingLot  park(vehicle) -&gt; ticket or full
 <p>Naya vehicle size: ek size value jod do; fit check nahi badalta. Nayi pricing (weekend rate, pehla ghanta free): fee ka rule ek <code>fee</code> method mein rakho taaki woh ek jagah badle. Staff ke reserved spot: <code>Spot</code> pe ek flag lagao aur scan mein reserved spot chhod do. Abhi kya nahi banana: har vehicle type ke liye strategy class, ya pricing ke liye plugin system. Teen size aur ek fee rule ko is machinery ki zaroorat nahi hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Spots hain <code>A1</code> size 1, <code>A2</code> size 2, <code>A3</code> size 2, <code>A4</code> size 3. Ek car, ek bike, ek car, aur ek car aati hai, phir ek truck. Output se pehle guess karo ki har vehicle ko kaun sa spot milega, aur truck kya sunega.</p>
-<figure class="code"><figcaption><span>ParkingLotDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>ParkingLotDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">class</span> Spot {
@@ -234,7 +234,7 @@ ParkingLot  park(vehicle) -&gt; ticket or full
         System.out.println(lot.park(<span class="tok-s">&quot;MH12XY1002&quot;</span>, <span class="tok-n">2</span>)); <span class="tok-c">// car</span>
         System.out.println(lot.park(<span class="tok-s">&quot;DL01TR9000&quot;</span>, <span class="tok-n">3</span>)); <span class="tok-c">// truck</span>
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>parked KA01AB1234 at A2
 parked KA02CD5678 at A1
@@ -243,7 +243,7 @@ parked MH12XY1002 at A4
 full for DL01TR9000</code></pre></figure>
 <p>Line by line padho. Pehli car <code>A1</code> chhod deti hai kyunki size 1 car se chhota hai, aur <code>A2</code> leti hai, sabse chhota spot jo fit hota hai. Bike phir <code>A1</code> leti hai, jo first fit bhi deta, lekin dhyan do ki car ne use barbaad nahi kiya. Doosri car <code>A3</code> leti hai. Teesri car ko sirf <code>A4</code> khaali milta hai; size 3 size 2 ki car ko fit hota hai, isliye woh wahin park hoti hai. Yeh best fit hai jo bache hue mein sabse achha kar raha hai. Truck phir <code>full</code> sunta hai, halanki lot mein kabhi truck bay thi, kyunki usme ek car khadi hai. Yeh best fit ka asli trade-off hai: woh barbaadi ko der karta hai, khatm nahi karta.</p>
 <p>Ab exit aur fee. Car hour 10 pe aati hai, galat plate leave karne ki koshish karti hai, phir sahi plate hour 13 pe jaati hai. Rate 50 per hour hai, minimum ek ghanta. Teen line guess karo.</p>
-<figure class="code"><figcaption><span>ParkingFee.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Ticket {
+<figure class="code code--runnable"><figcaption><span>ParkingFee.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Ticket {
     <span class="tok-k">final</span> String spotCode;
     <span class="tok-k">final</span> String plate;
     <span class="tok-k">final</span> <span class="tok-k">int</span> entryHour;
@@ -287,7 +287,7 @@ full for DL01TR9000</code></pre></figure>
         System.out.println(bay.leave(ticket, <span class="tok-n">13</span>, <span class="tok-n">50</span>));
         System.out.println(bay.leave(ticket, <span class="tok-n">13</span>, <span class="tok-n">50</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>missing MH99ZZ0000
 left MH12XY1001 fee 150
@@ -377,7 +377,7 @@ ParkingLot  park(vehicle) -&gt; ticket or full
 <p>New vehicle size: add one size value; the fit check does not change. New pricing (weekend rate, first hour free): put the fee rule in one <code>fee</code> method so it changes in one place. Reserved spots for staff: add a flag on <code>Spot</code> and skip reserved spots in the scan. What not to build yet: a strategy class per vehicle type, or a plugin system for pricing. Three sizes and one fee rule do not need that machinery.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Spots are <code>A1</code> size 1, <code>A2</code> size 2, <code>A3</code> size 2, <code>A4</code> size 3. A car, a bike, a car, and a car arrive, then a truck. Guess which spot each vehicle gets, and what the truck hears, before the output.</p>
-<figure class="code"><figcaption><span>ParkingLotDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>ParkingLotDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">class</span> Spot {
@@ -430,7 +430,7 @@ ParkingLot  park(vehicle) -&gt; ticket or full
         System.out.println(lot.park(<span class="tok-s">&quot;MH12XY1002&quot;</span>, <span class="tok-n">2</span>)); <span class="tok-c">// car</span>
         System.out.println(lot.park(<span class="tok-s">&quot;DL01TR9000&quot;</span>, <span class="tok-n">3</span>)); <span class="tok-c">// truck</span>
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>parked KA01AB1234 at A2
 parked KA02CD5678 at A1
@@ -439,7 +439,7 @@ parked MH12XY1002 at A4
 full for DL01TR9000</code></pre></figure>
 <p>Read it line by line. The first car skips <code>A1</code> because size 1 is smaller than the car, and takes <code>A2</code>, the smallest spot that fits. The bike then takes <code>A1</code>, which first fit would also give, but note the car did not waste it. The second car takes <code>A3</code>. The third car finds only <code>A4</code> free; size 3 fits a size 2 car, so it parks there. That is best fit doing its best with what is left. The truck then hears <code>full</code>, even though the lot once had a truck bay, because a car is sitting in it. That is a real trade-off of best fit: it delays waste, it does not remove it.</p>
 <p>Now exit and fee. A car enters at hour 10, a wrong plate tries to leave, then the right plate leaves at hour 13. The rate is 50 per hour, minimum one hour. Guess the three lines.</p>
-<figure class="code"><figcaption><span>ParkingFee.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Ticket {
+<figure class="code code--runnable"><figcaption><span>ParkingFee.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Ticket {
     <span class="tok-k">final</span> String spotCode;
     <span class="tok-k">final</span> String plate;
     <span class="tok-k">final</span> <span class="tok-k">int</span> entryHour;
@@ -483,7 +483,7 @@ full for DL01TR9000</code></pre></figure>
         System.out.println(bay.leave(ticket, <span class="tok-n">13</span>, <span class="tok-n">50</span>));
         System.out.println(bay.leave(ticket, <span class="tok-n">13</span>, <span class="tok-n">50</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>missing MH99ZZ0000
 left MH12XY1001 fee 150
@@ -533,6 +533,6 @@ missing MH12XY1001</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

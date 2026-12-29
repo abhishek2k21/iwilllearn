@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -159,7 +159,7 @@
 <p>Pehle indegree array banayein: <code>0</code> par koi edge nahi aati (indegree <code>0</code>), <code>1</code> par <code>0</code> se ek edge (indegree <code>1</code>), <code>2</code> par <code>0</code> se ek edge (indegree <code>1</code>), aur <code>3</code> par <code>1</code> aur <code>2</code> se do edges aati hain (indegree <code>2</code>), isliye queue mein shuru mein sirf <code>0</code> rehta hai.</p>
 <p><code>0</code> nikalte hi <code>1</code> aur <code>2</code> dono ki indegree <code>0</code> ho jaati hai; edge list mein <code>0-&gt;1</code> pehle hone ke kaaran <code>1</code> queue mein <code>2</code> se pehle aata hai. <code>1</code> ke nikalne par <code>3</code> ki indegree abhi <code>1</code> rehti hai isliye <code>3</code> rukta hai, aur <code>2</code> ke nikalne par <code>3</code> ki indegree <code>0</code> hote hi <code>3</code> queue mein aata hai. Aakhir mein <code>3</code> nikalta hai aur queue khatam hoti hai—kul chaar removals ke baad pehli line <code>0 1 2 3</code> aur doosri line <code>4</code> print hoti hai.</p>
 <p>Agar <code>2</code>, <code>1</code> se pehle queue mein aata to order <code>0 2 1 3</code> hota. Dono orders valid hain kyunki topological order ka unique hona zaroori nahi hai; yeh bas is edge list ka order hai.</p>
-<figure class="code"><figcaption><span>TopoOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
+<figure class="code code--runnable"><figcaption><span>TopoOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> TopoOrder {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -190,12 +190,12 @@
         System.out.println();
         System.out.println(seen);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0 1 2 3
 4</code></pre></figure>
 <p><code>CycleSeen</code> cycle <code>0-&gt;1</code> aur <code>1-&gt;0</code> par poora Kahn algorithm chalata hai: dono ki indegree <code>1</code> hone se queue khali rehti hai, <code>0</code> nodes place hote hain, aur <code>placed &lt; n</code> (<code>true</code>) cycle detect kar leta hai.</p>
-<figure class="code"><figcaption><span>CycleSeen.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
+<figure class="code code--runnable"><figcaption><span>CycleSeen.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> CycleSeen {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -223,7 +223,7 @@
         System.out.println(placed);
         System.out.println(placed &lt; n);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0
 true</code></pre></figure>
@@ -298,7 +298,7 @@ true</code></pre></figure>
 <p>First, build the indegree array: no edge points at <code>0</code> (indegree <code>0</code>), one edge from <code>0</code> points at <code>1</code> (indegree <code>1</code>), one edge from <code>0</code> points at <code>2</code> (indegree <code>1</code>), and edges from <code>1</code> and <code>2</code> point at <code>3</code> (indegree <code>2</code>), so the queue starts with only <code>0</code>.</p>
 <p>When <code>0</code> leaves, the indegrees of both <code>1</code> and <code>2</code> drop to <code>0</code>; since <code>0-&gt;1</code> appears earlier in the edge list, <code>1</code> enters the queue before <code>2</code>. When <code>1</code> leaves, <code>3</code>'s indegree is still <code>1</code>, so <code>3</code> waits; when <code>2</code> leaves, <code>3</code>'s indegree drops to <code>0</code> and <code>3</code> enters. After <code>3</code> leaves, the queue is empty—four removals in total—printing <code>0 1 2 3</code> on the first line and <code>4</code> on the second.</p>
 <p>If <code>2</code> had entered before <code>1</code>, the order would be <code>0 2 1 3</code>. Both orders are valid, as topological order is not necessarily unique; this is simply the order produced by this edge list.</p>
-<figure class="code"><figcaption><span>TopoOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
+<figure class="code code--runnable"><figcaption><span>TopoOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> TopoOrder {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -329,12 +329,12 @@ true</code></pre></figure>
         System.out.println();
         System.out.println(seen);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0 1 2 3
 4</code></pre></figure>
 <p><code>CycleSeen</code> runs the full Kahn loop on the cycle <code>0-&gt;1</code> and <code>1-&gt;0</code>: both indegrees are <code>1</code>, so the queue stays empty, <code>0</code> nodes are placed, and <code>placed &lt; n</code> (<code>true</code>) detects the cycle.</p>
-<figure class="code"><figcaption><span>CycleSeen.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
+<figure class="code code--runnable"><figcaption><span>CycleSeen.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> CycleSeen {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -362,7 +362,7 @@ true</code></pre></figure>
         System.out.println(placed);
         System.out.println(placed &lt; n);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0
 true</code></pre></figure>
@@ -419,6 +419,6 @@ true</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -167,7 +167,7 @@
 <p><code>enum</code> ke saath ek zabardast trick hai: jab aap <code>enum</code> ke saare constants list kar rahe ho, to jaan-boojhkar <strong><code>default</code> mat likho</strong>. Kyun? Kyunki agar cheh mahine baad koi teammate <code>enum Day</code> mein <code>WED</code> jodta hai, to <code>javac</code> har us exhaustive <code>switch (day)</code> par (jahan <code>default</code> nahi hai) compile error dega jahan <code>WED</code> handle nahi hua—bug production mein jaane se pehle hi pakda jayega.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle arrow switch expression aur <code>yield</code> use karke <code>marks</code> ko letter grade mein map karein.</p>
-<figure class="code"><figcaption><span>GradeSwitch.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GradeSwitch {
+<figure class="code code--runnable"><figcaption><span>GradeSwitch.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GradeSwitch {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the arrow form returns one value</span>
         <span class="tok-k">int</span> marks = <span class="tok-n">86</span>;
@@ -180,11 +180,11 @@
         };
         System.out.println(grade);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>B</code></pre></figure>
 <p>Agla, bina <code>default</code> branch ke <code>enum Day</code> ke sabhi constants par exhaustively switch karein.</p>
-<figure class="code"><figcaption><span>DaySwitch.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DaySwitch {
+<figure class="code code--runnable"><figcaption><span>DaySwitch.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DaySwitch {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// every constant is named, so there is no default</span>
         Day day = Day.TUE;
@@ -196,7 +196,7 @@
     }
 }
 
-<span class="tok-k">enum</span> Day { MON, TUE }</code></pre></figure>
+<span class="tok-k">enum</span> Day { MON, TUE }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>dal</code></pre></figure>
 <h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
@@ -272,7 +272,7 @@
 <p>Here's a huge win with <code>enum</code>s: when you list every constant in an <code>enum</code> switch, deliberately <strong>leave out <code>default</code></strong>. Why? Because if a teammate adds a new constant like <code>WED</code> to <code>enum Day</code> six months from now, <code>javac</code> will immediately fail the build at every exhaustive <code>switch (day)</code> that omits <code>default</code> until you explicitly decide what <code>WED</code> should return.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, map <code>marks</code> to a letter grade using an arrow switch expression and <code>yield</code>.</p>
-<figure class="code"><figcaption><span>GradeSwitch.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GradeSwitch {
+<figure class="code code--runnable"><figcaption><span>GradeSwitch.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GradeSwitch {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the arrow form returns one value</span>
         <span class="tok-k">int</span> marks = <span class="tok-n">86</span>;
@@ -285,11 +285,11 @@
         };
         System.out.println(grade);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>B</code></pre></figure>
 <p>Next, switch exhaustively over all constants of <code>enum Day</code> without a <code>default</code> branch.</p>
-<figure class="code"><figcaption><span>DaySwitch.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DaySwitch {
+<figure class="code code--runnable"><figcaption><span>DaySwitch.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DaySwitch {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// every constant is named, so there is no default</span>
         Day day = Day.TUE;
@@ -301,7 +301,7 @@
     }
 }
 
-<span class="tok-k">enum</span> Day { MON, TUE }</code></pre></figure>
+<span class="tok-k">enum</span> Day { MON, TUE }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>dal</code></pre></figure>
 <h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
@@ -351,6 +351,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

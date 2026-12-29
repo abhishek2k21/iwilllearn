@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -157,7 +157,7 @@
 <p>Brute force har sawal par poori list scan karta hai, jabki better BFS adjacency list se components gin sakta hai. Jab sirf items ko jodna aur connectivity poochna ho, tab union-find optimal hai kyunki poora graph baar-baar ghoomna nahi padta. Is program mein path compression aur rank nahi hain: <code>find</code> seedha parent chain par chalta hai, aur doosra root hamesha pehle root ki taraf point karta hai.</p>
 <p>Shuru mein <code>parent</code> <code>[0, 1, 2, 3]</code> aur parts <code>4</code> hain, kyunki har item apna root hai. <code>0</code> aur <code>1</code> ko unite karne par roots alag milte hain, isliye <code>1</code> ka parent <code>0</code> banta hai aur parts <code>3</code> reh jaate hain. <code>2</code> aur <code>3</code> ko unite karne par <code>3</code> ka parent <code>2</code> banta hai aur parts <code>2</code> ho jaate hain. Phir <code>1</code> aur <code>2</code> ko unite karne par <code>find(1)</code> <code>0</code> aur <code>find(2)</code> <code>2</code> milta hai, isliye <code>2</code> ka parent <code>0</code> banta hai aur parts <code>1</code> ho jaata hai.</p>
 <p>Ab <code>find(3)</code> <code>2</code> se <code>0</code> tak jaata hai aur <code>find(0)</code> bhi <code>0</code> hai, isliye doosri line <code>1</code> print hoti hai kyunki <code>0</code> aur <code>3</code> ek hi group mein hain. Agar <code>0-1</code> ko dobara unite karein to root pehle se same milta hai, <code>unite</code> <code>0</code> return karta hai, aur parts <code>1</code> hi rehte hain.</p>
-<figure class="code"><figcaption><span>UnionCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UnionCount {
+<figure class="code code--runnable"><figcaption><span>UnionCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UnionCount {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// four desks. unions 0-1, 2-3, 1-2 leave one component</span>
         <span class="tok-k">int</span> n = <span class="tok-n">4</span>;
@@ -181,12 +181,12 @@
         parent[rb] = ra;
         <span class="tok-k">return</span> <span class="tok-n">1</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 1</code></pre></figure>
 <p><code>SameRoot</code> dikhata hai ki jab sirf <code>0</code> aur <code>1</code> jude hon to <code>parent</code> <code>[0, 0, 2, 3]</code> hota hai: <code>2</code> ab bhi apna root hai, isliye <code>find(parent, 0)</code> aur <code>find(parent, 2)</code> alag hain aur output <code>0</code> aata hai (hamesha <code>parent[a] == parent[b]</code> ke bajaye <code>find(parent, a) == find(parent, b)</code> compare karein).</p>
-<figure class="code"><figcaption><span>SameRoot.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameRoot {
+<figure class="code code--runnable"><figcaption><span>SameRoot.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameRoot {
     <span class="tok-k">static</span> <span class="tok-k">int</span> find(<span class="tok-k">int</span>[] parent, <span class="tok-k">int</span> x) {
         <span class="tok-k">while</span> (parent[x] != x) x = parent[x];
         <span class="tok-k">return</span> x;
@@ -196,13 +196,13 @@
         <span class="tok-k">int</span>[] parent = {<span class="tok-n">0</span>, <span class="tok-n">0</span>, <span class="tok-n">2</span>, <span class="tok-n">3</span>};
         System.out.println(find(parent, <span class="tok-n">0</span>) == find(parent, <span class="tok-n">2</span>) ? <span class="tok-n">1</span> : <span class="tok-n">0</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0</code></pre></figure>
 <p>Path compression is walk ko chhota kar sakti hai, lekin upar wale basic <code>UnionCount</code> mein <code>parent</code> waisa hi rehta hai jaisa <code>unite</code> ne likha hai, isliye <code>3</code> se rasta <code>3 -&gt; 2 -&gt; 0</code> rehta hai. Har unite ke baad parent array aise badalta hai: <code>0-1</code> ke baad <code>[0, 0, 2, 3]</code>, <code>2-3</code> ke baad <code>[0, 0, 2, 2]</code>, aur <code>1-2</code> ke baad <code>[0, 0, 0, 2]</code>.</p>
 <p>Yeh bhi dhyan dein ki <code>unite</code> pehle <code>find</code> call karke roots ko jodta hai, seedha raw items ko nahi. Kyunki <code>1</code> ka parent <code>0</code> hai, agar aap bina root nikaale <code>parent[1] = 2</code> likh dein to <code>1</code> apne purane parent <code>0</code> se kat jaayega aur <code>{0, 1}</code> group toot jaayega (jabki <code>parent[2] = 1</code> mein <code>find(2)</code> abhi bhi <code>2 -&gt; 1 -&gt; 0</code> jaakar <code>0</code> dega, lekin lambi chain banegi). Isliye <code>unite</code> hamesha roots ko jodta hai.</p>
 <p>Final production version mein <strong>path compression</strong> (<code>parent[x] = find(parent, parent[x])</code>) aur <strong>union by rank</strong> (chhote tree ko bade tree ke neeche lagana) dono lagte hain, jisse har <code>find</code> aur <code>unite</code> amortized <code>O(α(n))</code> (lagbhag constant time) mein hota hai.</p>
-<figure class="code"><figcaption><span>UnionOptimized.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UnionOptimized {
+<figure class="code code--runnable"><figcaption><span>UnionOptimized.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UnionOptimized {
     <span class="tok-k">static</span> <span class="tok-k">int</span> find(<span class="tok-k">int</span>[] parent, <span class="tok-k">int</span> x) {
         <span class="tok-k">if</span> (parent[x] != x) parent[x] = find(parent, parent[x]); <span class="tok-c">// path compression</span>
         <span class="tok-k">return</span> parent[x];
@@ -233,7 +233,7 @@
         System.out.println(parts);
         System.out.println(find(parent, <span class="tok-n">0</span>) == find(parent, <span class="tok-n">3</span>) ? <span class="tok-n">1</span> : <span class="tok-n">0</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 1</code></pre></figure>
@@ -303,7 +303,7 @@
 <p>Brute force scans the whole list on every query, while a better BFS can count components from an adjacency list. Union-find is optimal when you only need to join items and query connectivity without re-walking the graph. Note that this program omits path compression and rank: <code>find</code> walks straight up the parent chain, and the second root always points to the first.</p>
 <p>Initially <code>parent</code> is <code>[0, 1, 2, 3]</code> with <code>4</code> components, as every item is its own root. Uniting <code>0</code> and <code>1</code> sees different roots, sets <code>parent[1] = 0</code>, and drops the count to <code>3</code>. Uniting <code>2</code> and <code>3</code> sets <code>parent[3] = 2</code> and drops the count to <code>2</code>. Next, uniting <code>1</code> and <code>2</code> finds <code>0</code> for <code>1</code> and <code>2</code> for <code>2</code>, sets <code>parent[2] = 0</code>, and drops the count to <code>1</code>.</p>
 <p>Now <code>find</code> on <code>3</code> walks from <code>2</code> to <code>0</code>, matching <code>find(0) = 0</code>, so the second line prints <code>1</code> because <code>0</code> and <code>3</code> are in the same group. A second unite of <code>0-1</code> sees the same root, returns <code>0</code>, and keeps the count at <code>1</code>.</p>
-<figure class="code"><figcaption><span>UnionCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UnionCount {
+<figure class="code code--runnable"><figcaption><span>UnionCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UnionCount {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// four desks. unions 0-1, 2-3, 1-2 leave one component</span>
         <span class="tok-k">int</span> n = <span class="tok-n">4</span>;
@@ -327,12 +327,12 @@
         parent[rb] = ra;
         <span class="tok-k">return</span> <span class="tok-n">1</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 1</code></pre></figure>
 <p><code>SameRoot</code> shows the state where only <code>0</code> and <code>1</code> are joined, so <code>parent</code> is <code>[0, 0, 2, 3]</code>. Since <code>2</code> is still its own root and <code>0</code> is its own root, <code>find(parent, 0)</code> and <code>find(parent, 2)</code> differ and the output is <code>0</code>—meaning different roots, not a time value or component count. Always compare <code>find(parent, a) == find(parent, b)</code> rather than <code>parent[a] == parent[b]</code> so deeper nodes are resolved to their root.</p>
-<figure class="code"><figcaption><span>SameRoot.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameRoot {
+<figure class="code code--runnable"><figcaption><span>SameRoot.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameRoot {
     <span class="tok-k">static</span> <span class="tok-k">int</span> find(<span class="tok-k">int</span>[] parent, <span class="tok-k">int</span> x) {
         <span class="tok-k">while</span> (parent[x] != x) x = parent[x];
         <span class="tok-k">return</span> x;
@@ -342,13 +342,13 @@
         <span class="tok-k">int</span>[] parent = {<span class="tok-n">0</span>, <span class="tok-n">0</span>, <span class="tok-n">2</span>, <span class="tok-n">3</span>};
         System.out.println(find(parent, <span class="tok-n">0</span>) == find(parent, <span class="tok-n">2</span>) ? <span class="tok-n">1</span> : <span class="tok-n">0</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0</code></pre></figure>
 <p>Path compression could shorten the walk, but in the basic <code>UnionCount</code> above, <code>parent</code> stays as <code>unite</code> wrote it, so the walk from <code>3</code> goes <code>3 -&gt; 2 -&gt; 0</code>. Notice how <code>parent</code> evolves after each union: <code>[0, 0, 2, 3]</code> after <code>0-1</code>, <code>[0, 0, 2, 2]</code> after <code>2-3</code>, and <code>[0, 0, 0, 2]</code> after <code>1-2</code>.</p>
 <p>Also notice that <code>unite</code> calls <code>find</code> first and connects the roots rather than the raw items. Since <code>parent[1]</code> is <code>0</code>, overwriting <code>parent[1] = 2</code> directly without finding roots would detach <code>1</code> from <code>0</code> and split the <code>{0, 1}</code> group (whereas <code>parent[2] = 1</code> still lets <code>find(2)</code> walk <code>2 -&gt; 1 -&gt; 0</code>, though it builds a deeper chain). Connecting roots keeps the tree valid.</p>
 <p>In the final optimized version, <strong>path compression</strong> (<code>parent[x] = find(parent, parent[x])</code>) and <strong>union by rank</strong> (attaching the shorter tree under the taller root) keep each operation in amortized <code>O(α(n))</code>—nearly constant time.</p>
-<figure class="code"><figcaption><span>UnionOptimized.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UnionOptimized {
+<figure class="code code--runnable"><figcaption><span>UnionOptimized.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> UnionOptimized {
     <span class="tok-k">static</span> <span class="tok-k">int</span> find(<span class="tok-k">int</span>[] parent, <span class="tok-k">int</span> x) {
         <span class="tok-k">if</span> (parent[x] != x) parent[x] = find(parent, parent[x]); <span class="tok-c">// path compression</span>
         <span class="tok-k">return</span> parent[x];
@@ -379,7 +379,7 @@
         System.out.println(parts);
         System.out.println(find(parent, <span class="tok-n">0</span>) == find(parent, <span class="tok-n">3</span>) ? <span class="tok-n">1</span> : <span class="tok-n">0</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 1</code></pre></figure>
@@ -433,6 +433,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

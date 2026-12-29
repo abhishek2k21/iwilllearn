@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -187,7 +187,7 @@
     max_receive_count: 5</code></pre></figure>
 <h3 id="hi-code-mein-drain-hisaab"><a href="#hi-code-mein-drain-hisaab" tabindex="-1">Code mein drain hisaab</a></h3>
 <p>Yeh program upar wale teen arrival rates par drain time nikaalta hai. Output padhne se pehle beech wala jawab guess karo.</p>
-<figure class="code"><figcaption><span>QueueDrainDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Drain time depends on the net rate: drain minus arrivals.</span>
+<figure class="code code--runnable"><figcaption><span>QueueDrainDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Drain time depends on the net rate: drain minus arrivals.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> QueueDrainDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> report(<span class="tok-k">int</span> depth, <span class="tok-k">int</span> drainPerSec, <span class="tok-k">int</span> arrivalsPerSec) {
         <span class="tok-k">int</span> net = drainPerSec - arrivalsPerSec;
@@ -206,13 +206,13 @@
         report(<span class="tok-n">300</span>, <span class="tok-n">25</span>, <span class="tok-n">10</span>);
         report(<span class="tok-n">300</span>, <span class="tok-n">25</span>, <span class="tok-n">25</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>arrivals 0/s: drains in 12s
 arrivals 10/s: drains in 20s
 arrivals 25/s: never drains (net 0/s)</code></pre></figure>
 <p>Doosra program job se chhota visibility timeout dikhata hai. Worker A t=0 par job leta hai aur use 40 seconds chahiye; timeout 30 hai.</p>
-<figure class="code"><figcaption><span>VisibilityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// A job slower than its visibility timeout is delivered twice.</span>
+<figure class="code code--runnable"><figcaption><span>VisibilityDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// A job slower than its visibility timeout is delivered twice.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> VisibilityDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> visibilitySec = <span class="tok-n">30</span>;
@@ -228,7 +228,7 @@ arrivals 25/s: never drains (net 0/s)</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;side effects without idempotency=&quot;</span> + deliveries);
         System.out.println(<span class="tok-s">&quot;side effects with idempotency=1&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>worker A receives job at t=0
 t=30: still running, message visible again
@@ -335,7 +335,7 @@ side effects with idempotency=1</code></pre></figure>
     max_receive_count: 5</code></pre></figure>
 <h3 id="en-drain-math-in-code"><a href="#en-drain-math-in-code" tabindex="-1">Drain math in code</a></h3>
 <p>This program computes drain time for the three arrival rates above. Guess the middle answer before reading the output.</p>
-<figure class="code"><figcaption><span>QueueDrainDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Drain time depends on the net rate: drain minus arrivals.</span>
+<figure class="code code--runnable"><figcaption><span>QueueDrainDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Drain time depends on the net rate: drain minus arrivals.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> QueueDrainDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> report(<span class="tok-k">int</span> depth, <span class="tok-k">int</span> drainPerSec, <span class="tok-k">int</span> arrivalsPerSec) {
         <span class="tok-k">int</span> net = drainPerSec - arrivalsPerSec;
@@ -354,13 +354,13 @@ side effects with idempotency=1</code></pre></figure>
         report(<span class="tok-n">300</span>, <span class="tok-n">25</span>, <span class="tok-n">10</span>);
         report(<span class="tok-n">300</span>, <span class="tok-n">25</span>, <span class="tok-n">25</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>arrivals 0/s: drains in 12s
 arrivals 10/s: drains in 20s
 arrivals 25/s: never drains (net 0/s)</code></pre></figure>
 <p>The second program shows a visibility timeout shorter than the job. Worker A receives the job at t=0 and needs 40 seconds; the timeout is 30.</p>
-<figure class="code"><figcaption><span>VisibilityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// A job slower than its visibility timeout is delivered twice.</span>
+<figure class="code code--runnable"><figcaption><span>VisibilityDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// A job slower than its visibility timeout is delivered twice.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> VisibilityDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> visibilitySec = <span class="tok-n">30</span>;
@@ -376,7 +376,7 @@ arrivals 25/s: never drains (net 0/s)</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;side effects without idempotency=&quot;</span> + deliveries);
         System.out.println(<span class="tok-s">&quot;side effects with idempotency=1&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>worker A receives job at t=0
 t=30: still running, message visible again
@@ -437,6 +437,6 @@ side effects with idempotency=1</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

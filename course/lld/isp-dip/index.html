@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -167,7 +167,7 @@
 <p>Lane badal sakti ho to <code>PayPort</code> chuno, kyunki desk ka source same rehta hai aur interface par sirf <code>pay</code> rehta hai.</p>
 <h3 id="hi-fat-interface-pehle-aur-baad-mein"><a href="#hi-fat-interface-pehle-aur-baad-mein" tabindex="-1">Fat interface, pehle aur baad mein</a></h3>
 <p>Pehle ek interface <code>pay</code> aur <code>refund</code> dono rakhta hai. Wallet lane refund kar hi nahi sakti, isliye woh ek body likhti hai jo <code>unsupported</code> return karti hai. Woh body compile ho jaati hai, aur yehi jaal hai: interface par bharosa karne wala caller <code>refund</code> call karta hai aur use compile error ke badle runtime par mana milta hai. Baad mein <code>PayPort</code> sirf <code>pay</code> rakhta hai, aur refund apne chhote interface par rehta hai jise sirf refund wali lanes implement karti hain.</p>
-<figure class="code"><figcaption><span>FatPort.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> FatPay {
+<figure class="code code--runnable"><figcaption><span>FatPort.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> FatPay {
     String pay(<span class="tok-k">int</span> amount);
     String refund(<span class="tok-k">int</span> amount);
 }
@@ -200,7 +200,7 @@
         PayOnly small = <span class="tok-k">new</span> WalletLane();
         System.out.println(small.pay(<span class="tok-n">70</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>unsupported
 wallet 70</code></pre></figure>
@@ -208,7 +208,7 @@ wallet 70</code></pre></figure>
 <ul><li><code>null</code> port ke saath DIP constructor se nikal jaata hai aur baad mein <code>charge</code> ke andar crash karta hai, wiring ki galti se bahut door. Constructor mein <code>null</code> jaancho taaki failure us caller ki taraf ishara kare jisne wiring ki thi.</li><li>Jis dependency ki sirf ek hi implementation kabhi hogi, aur jo tests mein kabhi fake bhi nahi hoti, uske liye interface sirf rasm hai. Concrete class par depend karo jab tak doosri implementation ya test double sach na ho.</li><li>Interfaces ko hadd se zyada baantne se har method ka ek interface banta hai aur constructor mein chhah ports aa jaate hain. Woh methods ek saath rakho jinhe wahi caller use karta hai. ISP is baare mein hai ki caller un methods par depend na kare jinhe woh kabhi call nahi karta, sabse chhote interface ke baare mein nahi.</li></ul>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Card lane aur wallet lane <code>charge(100)</code> kya bolenge? Dono lines output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>CheckoutPort.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> PayPort {
+<figure class="code code--runnable"><figcaption><span>CheckoutPort.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> PayPort {
     String pay(<span class="tok-k">int</span> amount);
 }
 
@@ -242,13 +242,13 @@ wallet 70</code></pre></figure>
         System.out.println(<span class="tok-k">new</span> CheckoutDesk(<span class="tok-k">new</span> CardLane()).charge(<span class="tok-n">100</span>));
         System.out.println(<span class="tok-k">new</span> CheckoutDesk(<span class="tok-k">new</span> WalletLane()).charge(<span class="tok-n">100</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>card 100
 wallet 100</code></pre></figure>
 <p>Pehli desk <code>CardLane</code> rakhti hai. <code>pay</code> <code>card 100</code> deta hai. Doosri desk <code>WalletLane</code> rakhti hai. <code>pay</code> <code>wallet 100</code> deta hai. <code>CheckoutDesk.charge</code> dono baar sirf <code>port.pay</code> hai. Jo badla, woh <code>main</code> ka argument hai, desk ki body nahi. Interface par refund nahi hai, isliye lane use likhti nahi.</p>
 <p>Ab <code>main</code> pehle wallet <code>40</code> pass karta hai, phir card <code>40</code>. Desk ka source same rahega ya nahi, yeh output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>LanePass.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> PayPort {
+<figure class="code code--runnable"><figcaption><span>LanePass.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> PayPort {
     String pay(<span class="tok-k">int</span> amount);
 }
 
@@ -282,7 +282,7 @@ wallet 100</code></pre></figure>
         System.out.println(<span class="tok-k">new</span> CheckoutDesk(<span class="tok-k">new</span> WalletLane()).charge(<span class="tok-n">40</span>));
         System.out.println(<span class="tok-k">new</span> CheckoutDesk(<span class="tok-k">new</span> CardLane()).charge(<span class="tok-n">40</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>wallet 40
 card 40</code></pre></figure>
@@ -358,7 +358,7 @@ card 40</code></pre></figure>
 <p>When the lane can change, choose <code>PayPort</code>, because the desk's source stays the same and the interface keeps only <code>pay</code>.</p>
 <h3 id="en-the-fat-interface-before-and-after"><a href="#en-the-fat-interface-before-and-after" tabindex="-1">The fat interface, before and after</a></h3>
 <p>Before, one interface carries <code>pay</code> and <code>refund</code>. The wallet lane cannot refund, so it writes a body that returns <code>unsupported</code>. That body compiles, and that is the trap: a caller who trusts the interface calls <code>refund</code> and gets a refusal at runtime instead of a compile error. After, <code>PayPort</code> carries only <code>pay</code>, and refund lives on its own small interface that only lanes with refunds implement.</p>
-<figure class="code"><figcaption><span>FatPort.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> FatPay {
+<figure class="code code--runnable"><figcaption><span>FatPort.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> FatPay {
     String pay(<span class="tok-k">int</span> amount);
     String refund(<span class="tok-k">int</span> amount);
 }
@@ -391,7 +391,7 @@ card 40</code></pre></figure>
         PayOnly small = <span class="tok-k">new</span> WalletLane();
         System.out.println(small.pay(<span class="tok-n">70</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>unsupported
 wallet 70</code></pre></figure>
@@ -399,7 +399,7 @@ wallet 70</code></pre></figure>
 <ul><li>DIP with a <code>null</code> port passes the constructor and crashes later inside <code>charge</code>, far from the wiring mistake. Check for <code>null</code> in the constructor so the failure points at the caller who wired it.</li><li>An interface for a dependency that will only ever have one implementation, and is never faked in tests, is ceremony. Depend on the concrete class until a second implementation or a test double is real.</li><li>Splitting interfaces too far gives one interface per method and a constructor with six ports. Group methods that the same caller uses together. ISP is about callers not depending on methods they never call, not about the smallest possible interface.</li></ul>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>What will the card lane and the wallet lane say for <code>charge(100)</code>? Guess both lines before the output.</p>
-<figure class="code"><figcaption><span>CheckoutPort.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> PayPort {
+<figure class="code code--runnable"><figcaption><span>CheckoutPort.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> PayPort {
     String pay(<span class="tok-k">int</span> amount);
 }
 
@@ -433,13 +433,13 @@ wallet 70</code></pre></figure>
         System.out.println(<span class="tok-k">new</span> CheckoutDesk(<span class="tok-k">new</span> CardLane()).charge(<span class="tok-n">100</span>));
         System.out.println(<span class="tok-k">new</span> CheckoutDesk(<span class="tok-k">new</span> WalletLane()).charge(<span class="tok-n">100</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>card 100
 wallet 100</code></pre></figure>
 <p>The first desk holds <code>CardLane</code>. <code>pay</code> returns <code>card 100</code>. The second desk holds <code>WalletLane</code>. <code>pay</code> returns <code>wallet 100</code>. <code>CheckoutDesk.charge</code> is only <code>port.pay</code> both times. What changed is the argument in <code>main</code>, not the body of the desk. Refund is not on the interface, so the lane does not write it.</p>
 <p>Now <code>main</code> passes wallet at <code>40</code> first, then card at <code>40</code>. Guess whether the desk's source stays the same, before the output.</p>
-<figure class="code"><figcaption><span>LanePass.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> PayPort {
+<figure class="code code--runnable"><figcaption><span>LanePass.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> PayPort {
     String pay(<span class="tok-k">int</span> amount);
 }
 
@@ -473,7 +473,7 @@ wallet 100</code></pre></figure>
         System.out.println(<span class="tok-k">new</span> CheckoutDesk(<span class="tok-k">new</span> WalletLane()).charge(<span class="tok-n">40</span>));
         System.out.println(<span class="tok-k">new</span> CheckoutDesk(<span class="tok-k">new</span> CardLane()).charge(<span class="tok-n">40</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>wallet 40
 card 40</code></pre></figure>
@@ -523,6 +523,6 @@ card 40</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

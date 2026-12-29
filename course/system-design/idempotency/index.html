@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -183,7 +183,7 @@ Content-Type: application/json
 
 {&quot;order_id&quot;: &quot;ord_901&quot;, &quot;amount&quot;: 100, &quot;currency&quot;: &quot;INR&quot;}</code></pre></figure>
 <p>Pehla program key store model karta hai: matching repeat par replay, fingerprint mismatch par rejection. Output padhne se pehle final total guess karo.</p>
-<figure class="code"><figcaption><span>IdempotencyKeyDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>IdempotencyKeyDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// Same key + same request replays; same key + new request is rejected.</span>
@@ -210,7 +210,7 @@ Content-Type: application/json
         }
         System.out.println(<span class="tok-s">&quot;final total=&quot;</span> + total);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (haath se trace kiya; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>k1 amount=100 charged, total=100
 k1 amount=100 replayed stored response, total=100
@@ -218,7 +218,7 @@ k2 amount=40 charged, total=140
 k1 amount=999 rejected: same key, different request, total=140
 final total=140</code></pre></figure>
 <p>Doosra program natural idempotency imaandaari se dikhata hai: repeat <code>PUT</code> aur <code>DELETE</code> wahi state mein rukte hain, jabki repeat <code>POST</code> creates records jodte rehte hain.</p>
-<figure class="code"><figcaption><span>NaturalIdempotencyDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>NaturalIdempotencyDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.Map;
@@ -239,7 +239,7 @@ final total=140</code></pre></figure>
         created.add(<span class="tok-s">&quot;order-1&quot;</span>);      <span class="tok-c">// POST retry, no key</span>
         System.out.println(<span class="tok-s">&quot;after POST twice, orders created=&quot;</span> + created.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (haath se trace kiya; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>after PUT twice, status=PAID
 after DELETE twice, status present=false
@@ -355,7 +355,7 @@ Content-Type: application/json
 
 {&quot;order_id&quot;: &quot;ord_901&quot;, &quot;amount&quot;: 100, &quot;currency&quot;: &quot;INR&quot;}</code></pre></figure>
 <p>The first program models the key store: replay on a matching repeat, rejection on a fingerprint mismatch. Guess the final total before reading the output.</p>
-<figure class="code"><figcaption><span>IdempotencyKeyDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>IdempotencyKeyDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// Same key + same request replays; same key + new request is rejected.</span>
@@ -382,7 +382,7 @@ Content-Type: application/json
         }
         System.out.println(<span class="tok-s">&quot;final total=&quot;</span> + total);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>k1 amount=100 charged, total=100
 k1 amount=100 replayed stored response, total=100
@@ -390,7 +390,7 @@ k2 amount=40 charged, total=140
 k1 amount=999 rejected: same key, different request, total=140
 final total=140</code></pre></figure>
 <p>The second program shows natural idempotency honestly: repeated <code>PUT</code> and <code>DELETE</code> settle in the same state, while repeated <code>POST</code> creates keep adding records.</p>
-<figure class="code"><figcaption><span>NaturalIdempotencyDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>NaturalIdempotencyDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.Map;
@@ -411,7 +411,7 @@ final total=140</code></pre></figure>
         created.add(<span class="tok-s">&quot;order-1&quot;</span>);      <span class="tok-c">// POST retry, no key</span>
         System.out.println(<span class="tok-s">&quot;after POST twice, orders created=&quot;</span> + created.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>after PUT twice, status=PAID
 after DELETE twice, status present=false
@@ -485,6 +485,6 @@ after POST twice, orders created=2</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -177,7 +177,7 @@ Game    playTurn(player): roll, move, resolve jump, check win</code></pre></figu
 <p>Bada board: size constructor value hai, jump configuration se aate hain. Zyada dice: roll kul lautata hai; turn flow bina badlaav. Six pe extra turn: <code>playTurn</code> mein ek shart. Skip-a-turn jaise special square: square se effect ka doosra map, usi loop mein resolve. Abhi kya nahi banana: square effect ke liye plugin system, ya saanp aur seedhi ke alag class hierarchy. Ek map aur ek interface is game ko uthate hain.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Board jump: seedhi 4 → 14, seedhi 9 → 31, seedhi 20 → 38, saanp 17 → 7. Asha aur Bala fixed roll 4, 2, 6, 6, 6, 1 ke saath baari lete hain. Output se pehle har rukne wala square guess karo.</p>
-<figure class="code"><figcaption><span>SnakeLadderGame.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>SnakeLadderGame.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">interface</span> Dice {
@@ -242,7 +242,7 @@ Game    playTurn(player): roll, move, resolve jump, check win</code></pre></figu
                     + <span class="tok-s">&quot; -&gt; &quot;</span> + player.position);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Asha rolled 4 -&gt; 14
 Bala rolled 2 -&gt; 2
@@ -252,7 +252,7 @@ Asha rolled 6 -&gt; 44
 Bala rolled 1 -&gt; 31</code></pre></figure>
 <p>Har line trace karo. Asha 0 + 4 = 4, seedhi se 14. Bala 0 + 2 = 2, plain. Asha 14 + 6 = 20, seedhi se 38. Bala 2 + 6 = 8, plain. Asha 38 + 6 = 44, plain. Bala 8 + 1 = 9, seedhi ka pair, 31 pe chadhta hai. Chhah turn mein teen seedhi, aur fixed dice ne har position chalne se pehle predictable bana di. Yahi predictability wajah hai ki dice interface ke peeche baithta hai.</p>
 <p>Ab validation aur exact-win rule. Jump diye gaye: saanp 17 → 7, saanp 10 → 25, seedhi 3 → 22, seedhi 30 → 12, 100 → 5 se jump, aur cycle joda 10 → 20 phir 20 → 10. Phir 97 pe token 5 roll karta hai, phir 3. Har accept ya reject aur dono position guess karo.</p>
-<figure class="code"><figcaption><span>BoardRules.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>BoardRules.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.HashSet;
 <span class="tok-k">import</span> java.util.Map;
 <span class="tok-k">import</span> java.util.Set;
@@ -322,7 +322,7 @@ Bala rolled 1 -&gt; 31</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;97 roll 5 -&gt; &quot;</span> + board.move(<span class="tok-n">97</span>, <span class="tok-n">5</span>));
         System.out.println(<span class="tok-s">&quot;97 roll 3 -&gt; &quot;</span> + board.move(<span class="tok-n">97</span>, <span class="tok-n">3</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>accept snake 17-&gt;7
 reject snake 10-&gt;25
@@ -414,7 +414,7 @@ Game    playTurn(player): roll, move, resolve jump, check win</code></pre></figu
 <p>Bigger board: size is a constructor value, jumps come from configuration. More dice: roll returns a sum; the turn flow is unchanged. Extra turn on six: one condition in <code>playTurn</code>. Special squares like skip-a-turn: a second map from square to effect, resolved in the same loop. What not to build yet: a plugin system for square effects, or separate class hierarchies for snakes and ladders. One map and one interface carry this game.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Board jumps: ladder 4 → 14, ladder 9 → 31, ladder 20 → 38, snake 17 → 7. Asha and Bala alternate with fixed rolls 4, 2, 6, 6, 6, 1. Guess each resting square before the output.</p>
-<figure class="code"><figcaption><span>SnakeLadderGame.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>SnakeLadderGame.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">interface</span> Dice {
@@ -479,7 +479,7 @@ Game    playTurn(player): roll, move, resolve jump, check win</code></pre></figu
                     + <span class="tok-s">&quot; -&gt; &quot;</span> + player.position);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Asha rolled 4 -&gt; 14
 Bala rolled 2 -&gt; 2
@@ -489,7 +489,7 @@ Asha rolled 6 -&gt; 44
 Bala rolled 1 -&gt; 31</code></pre></figure>
 <p>Trace every line. Asha 0 + 4 = 4, ladder to 14. Bala 0 + 2 = 2, plain. Asha 14 + 6 = 20, ladder to 38. Bala 2 + 6 = 8, plain. Asha 38 + 6 = 44, plain. Bala 8 + 1 = 9, ladder foot, climbs to 31. Three ladders in six turns, and the fixed dice made every position predictable before running. That predictability is exactly why the dice sits behind an interface.</p>
 <p>Now validation and the exact-win rule. Jumps offered: snake 17 → 7, snake 10 → 25, ladder 3 → 22, ladder 30 → 12, jump from 100 → 5, and a cycle pair 10 → 20 then 20 → 10. Then a token at 97 rolls 5, then 3. Guess each accept or reject and both positions.</p>
-<figure class="code"><figcaption><span>BoardRules.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>BoardRules.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.HashSet;
 <span class="tok-k">import</span> java.util.Map;
 <span class="tok-k">import</span> java.util.Set;
@@ -559,7 +559,7 @@ Bala rolled 1 -&gt; 31</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;97 roll 5 -&gt; &quot;</span> + board.move(<span class="tok-n">97</span>, <span class="tok-n">5</span>));
         System.out.println(<span class="tok-s">&quot;97 roll 3 -&gt; &quot;</span> + board.move(<span class="tok-n">97</span>, <span class="tok-n">3</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>accept snake 17-&gt;7
 reject snake 10-&gt;25
@@ -615,6 +615,6 @@ reject cycle at 20
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

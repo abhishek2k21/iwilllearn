@@ -279,7 +279,18 @@ export function codeCaption(lang, meta) {
   };
 }
 
-export function renderCode(block) {
+export function isRunnableJava(block) {
+  if (block.lang !== "java") return false;
+  if (!codeCaption(block.lang, block.meta).run) return false;
+  if (/\/\/\s*concept-model\b/.test(block.text)) return false;
+  if (!/\bstatic\s+void\s+main\b|\bvoid\s+main\s*\(/.test(block.text)) return false;
+  if (/org\.springframework|org\.junit|org\.mockito|org\.slf4j|org\.hibernate|org\.testcontainers|org\.h2|jdbc:h2|jakarta\.(persistence|validation|servlet|transaction)|com\.nimbusds|com\.fasterxml\.jackson|io\.micrometer|io\.jsonwebtoken/.test(block.text)) {
+    return false;
+  }
+  return true;
+}
+
+export function renderCode(block, lang = "hi") {
   const { filename, label } = codeCaption(block.lang, block.meta);
   const highlighted = block.lang === "java" || block.lang === "junit"
     ? highlightJava(block.text)
@@ -293,7 +304,20 @@ export function renderCode(block) {
   const title = filename
     ? `<span>${esc(filename)}</span><span class="code__lang">${esc(label)}</span>${conceptLabel}`
     : `<span>${esc(label)}</span>${conceptLabel}`;
-  return `<figure class="${klass}"><figcaption>${title}<button type="button" data-copy>Copy</button></figcaption><pre><code>${highlighted}</code></pre></figure>`;
+  const runnable = isRunnableJava(block);
+  if (!runnable) {
+    return `<figure class="${klass}"><figcaption>${title}<button type="button" data-copy>Copy</button></figcaption><pre><code>${highlighted}</code></pre></figure>`;
+  }
+  const runLabel = lang === "en" ? "Run" : "Chalao";
+  const editLabel = lang === "en" ? "Edit" : "Badlo";
+  const stdin = stdinFromMeta(block.meta);
+  const needsStdin = stdin !== null || /\bScanner\b/.test(block.text);
+  const stdinRows = stdin ? Math.min(6, Math.max(2, stdin.split("\n").length)) : 2;
+  const stdinHtml = needsStdin
+    ? `<div class="code__stdin"><label class="code__stdin-label">Input (stdin)<textarea class="code__stdin-input" data-stdin rows="${stdinRows}" spellcheck="false" placeholder="${lang === "en" ? "Enter input lines..." : "Input lines likho..."}">${esc(stdin || "")}</textarea></label></div>`
+    : "";
+  const actions = `<div class="code__actions"><button type="button" class="code__btn code__run" data-run>${runLabel}</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">${editLabel}</button><button type="button" data-copy>Copy</button></div>`;
+  return `<figure class="${klass} code--runnable"><figcaption>${title}${actions}</figcaption><pre><code>${highlighted}</code></pre>${stdinHtml}<div class="code__result" data-run-output hidden aria-live="polite"></div></figure>`;
 }
 
 export function renderCodeRef(block) {
@@ -506,7 +530,7 @@ export function renderBlocks(blocks, options = {}) {
         return `<ol${start}>${block.items.map((item) => `<li>${renderInline(item)}</li>`).join("")}</ol>`;
       }
       if (block.type === "hr") return "<hr>";
-      if (block.type === "code") return renderCode(block);
+      if (block.type === "code") return renderCode(block, lang);
       if (block.type === "code-ref") return renderCodeRef(block);
       if (block.type === "table") {
         const head = block.header

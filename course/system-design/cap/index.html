@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -174,7 +174,7 @@
 <figure class="fig"><figcaption><strong>Partition mein ek choice</strong><span>Partition ke dauran dono sides serve karne se copies diverge hoti hain. Minority ko refuse karne se jawab dene wali copies barabar rehti hain.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 564 148" role="img" aria-label="Partition mein ek choice"><title>Partition mein ek choice</title><line class="fig__edge" x1="139.0" y1="21.0" x2="164.0" y2="21.0" /><polygon class="fig__head" points="171.0,21.0 164.0,25.0 164.0,17.0" /><line class="fig__edge" x1="348.0" y1="21.0" x2="373.0" y2="21.0" /><polygon class="fig__head" points="380.0,21.0 373.0,25.0 373.0,17.0" /><line class="fig__edge" x1="149.5" y1="111.0" x2="174.5" y2="111.0" /><polygon class="fig__head" points="181.5,111.0 174.5,115.0 174.5,107.0" /><line class="fig__edge" x1="344.5" y1="111.0" x2="369.5" y2="111.0" /><polygon class="fig__head" points="376.5,111.0 369.5,115.0 369.5,107.0" /><rect class="fig__box" x="0.0" y="0.0" width="137.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="68.5" y="21.0">Partition 3 vs 2</tspan></text><rect class="fig__box" x="173.0" y="0.0" width="173.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="259.5" y="21.0">AP: dono sides accept</tspan></text><rect class="fig__box" x="382.0" y="0.0" width="166.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="465.0" y="13.0">Copies diverge, baad</tspan><tspan x="465.0" y="30.0">mein merge</tspan></text><rect class="fig__box" x="10.5" y="90.0" width="137.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="79.0" y="111.0">Partition 3 vs 2</tspan></text><rect class="fig__box" x="183.5" y="90.0" width="159.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="263.0" y="111.0">CP: minority refuse</tspan></text><rect class="fig__box" x="378.5" y="90.0" width="159.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="458.0" y="103.0">Ek sach copy, wahan</tspan><tspan x="458.0" y="120.0">errors</tspan></text></svg></figure>
 <h3 id="hi-code-mein-partition"><a href="#hi-code-mein-partition" tabindex="-1">Code mein partition</a></h3>
 <p>Yeh program ek balance model karta hai, jo dono sides par 100 se shuru hota hai, split 3 versus 2 hai aur quorum 3 hai. Side A 20 kharch karti hai; side B 30 kharch karne ki koshish karti hai. Pehle guess karo: heal hone ke baad har policy kis balance par khatm hogi?</p>
-<figure class="code"><figcaption><span>CapPartitionDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// One partition, two policies: CP refuses the minority, AP diverges.</span>
+<figure class="code code--runnable"><figcaption><span>CapPartitionDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// One partition, two policies: CP refuses the minority, AP diverges.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> CapPartitionDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> cp() {
         <span class="tok-k">int</span> quorum = <span class="tok-n">3</span>, sideA = <span class="tok-n">3</span>, sideB = <span class="tok-n">2</span>;
@@ -206,7 +206,7 @@
         cp();
         ap();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CP: B write -30 rejected 503
 CP: A write -20 accepted, balance=80
@@ -215,7 +215,7 @@ AP: A accepted -20, balance=80
 AP: B accepted -30, balance=70
 AP: heal conflict A=80 B=70, picking either loses one debit</code></pre></figure>
 <p>Doosra program ek hi system mein minority side par per-operation choice dikhata hai: payment refuse hota hai, jabki cart aur counter accept hokar saaf merge ho jaate hain.</p>
-<figure class="code"><figcaption><span>OperationChoiceDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Same partition, different operations: payment is CP, cart is AP.</span>
+<figure class="code code--runnable"><figcaption><span>OperationChoiceDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Same partition, different operations: payment is CP, cart is AP.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> OperationChoiceDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> reachable = <span class="tok-n">2</span>, quorum = <span class="tok-n">3</span>;
@@ -228,7 +228,7 @@ AP: heal conflict A=80 B=70, picking either loses one debit</code></pre></figure
         <span class="tok-k">int</span> viewsA = <span class="tok-n">5</span>, viewsB = <span class="tok-n">3</span>;
         System.out.println(<span class="tok-s">&quot;counter: merged views=&quot;</span> + (viewsA + viewsB));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>payment: rejected 503, retry later
 cart: accepted locally, merge by union
@@ -318,7 +318,7 @@ counter: merged views=8</code></pre></figure>
 <figure class="fig"><figcaption><strong>One choice during a partition</strong><span>During a partition, serving both sides lets the copies diverge. Refusing the minority keeps the copies that still answer equal.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 571 148" role="img" aria-label="One choice during a partition"><title>One choice during a partition</title><line class="fig__edge" x1="139.0" y1="21.0" x2="164.0" y2="21.0" /><polygon class="fig__head" points="171.0,21.0 164.0,25.0 164.0,17.0" /><line class="fig__edge" x1="348.0" y1="21.0" x2="373.0" y2="21.0" /><polygon class="fig__head" points="380.0,21.0 373.0,25.0 373.0,17.0" /><line class="fig__edge" x1="142.5" y1="111.0" x2="167.5" y2="111.0" /><polygon class="fig__head" points="174.5,111.0 167.5,115.0 167.5,107.0" /><line class="fig__edge" x1="344.5" y1="111.0" x2="369.5" y2="111.0" /><polygon class="fig__head" points="376.5,111.0 369.5,115.0 369.5,107.0" /><rect class="fig__box" x="0.0" y="0.0" width="137.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="68.5" y="21.0">Partition 3 vs 2</tspan></text><rect class="fig__box" x="173.0" y="0.0" width="173.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="259.5" y="21.0">AP: both sides accept</tspan></text><rect class="fig__box" x="382.0" y="0.0" width="173.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="468.5" y="13.0">Copies diverge, merge</tspan><tspan x="468.5" y="30.0">later</tspan></text><rect class="fig__box" x="3.5" y="90.0" width="137.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="72.0" y="111.0">Partition 3 vs 2</tspan></text><rect class="fig__box" x="176.5" y="90.0" width="166.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="259.5" y="111.0">CP: minority refuses</tspan></text><rect class="fig__box" x="378.5" y="90.0" width="173.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="465.0" y="103.0">One true copy, errors</tspan><tspan x="465.0" y="120.0">there</tspan></text></svg></figure>
 <h3 id="en-the-partition-in-code"><a href="#en-the-partition-in-code" tabindex="-1">The partition in code</a></h3>
 <p>This program models one balance, starting at 100 on both sides, split 3 versus 2 with a quorum of 3. Side A spends 20; side B tries to spend 30. Guess first: what balance does each policy end with after healing?</p>
-<figure class="code"><figcaption><span>CapPartitionDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// One partition, two policies: CP refuses the minority, AP diverges.</span>
+<figure class="code code--runnable"><figcaption><span>CapPartitionDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// One partition, two policies: CP refuses the minority, AP diverges.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> CapPartitionDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> cp() {
         <span class="tok-k">int</span> quorum = <span class="tok-n">3</span>, sideA = <span class="tok-n">3</span>, sideB = <span class="tok-n">2</span>;
@@ -350,7 +350,7 @@ counter: merged views=8</code></pre></figure>
         cp();
         ap();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CP: B write -30 rejected 503
 CP: A write -20 accepted, balance=80
@@ -359,7 +359,7 @@ AP: A accepted -20, balance=80
 AP: B accepted -30, balance=70
 AP: heal conflict A=80 B=70, picking either loses one debit</code></pre></figure>
 <p>The second program shows the per-operation choice inside one system on the minority side: the payment refuses, while the cart and the counter accept and merge cleanly.</p>
-<figure class="code"><figcaption><span>OperationChoiceDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Same partition, different operations: payment is CP, cart is AP.</span>
+<figure class="code code--runnable"><figcaption><span>OperationChoiceDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Same partition, different operations: payment is CP, cart is AP.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> OperationChoiceDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> reachable = <span class="tok-n">2</span>, quorum = <span class="tok-n">3</span>;
@@ -372,7 +372,7 @@ AP: heal conflict A=80 B=70, picking either loses one debit</code></pre></figure
         <span class="tok-k">int</span> viewsA = <span class="tok-n">5</span>, viewsB = <span class="tok-n">3</span>;
         System.out.println(<span class="tok-s">&quot;counter: merged views=&quot;</span> + (viewsA + viewsB));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>payment: rejected 503, retry later
 cart: accepted locally, merge by union
@@ -429,6 +429,6 @@ counter: merged views=8</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

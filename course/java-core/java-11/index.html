@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -165,24 +165,24 @@
 <p><code>trim()</code> aur <code>strip()</code> ka farak samjho: <code>trim()</code> Java 1.0 se hai aur sirf <code>&lt;= U+0020</code> wale characters (ASCII space aur control chars) hatata hai, isliye <code>U+2003</code> jaisa Unicode space bach jaata hai. <code>strip()</code> <code>Character.isWhitespace</code> use karta hai, jo <code>U+2003</code> jaise Unicode space separators ko pehchanta hai par non-breaking spaces <code>U+00A0</code>, <code>U+2007</code>, aur <code>U+202F</code> ko jaan-boojh kar bahar rakhta hai—isliye <code>strip()</code> bhi in teeno ko chhod deta hai. Wahin <code>lines()</code> ek lazy <code>Stream&lt;String&gt;</code> return karta hai aur single trailing newline ko aakhri line ka end maanta hai, nayi empty line nahi—isliye <code>&quot;a\n&quot;.lines().count()</code> <code>1</code> hota hai, jabki <code>&quot;a\nb&quot;.lines().count()</code> <code>2</code> hota hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle do-space string par <code>isBlank()</code> aur <code>isEmpty()</code> compare karo.</p>
-<figure class="code"><figcaption><span>BlankCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BlankCheck {
+<figure class="code code--runnable"><figcaption><span>BlankCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BlankCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// two spaces are blank and are not empty</span>
         System.out.println(<span class="tok-s">&quot;  &quot;</span>.isBlank());
         System.out.println(<span class="tok-s">&quot;  &quot;</span>.isEmpty());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
 <p>Agla, <code>strip()</code> se aas-paas ki spaces hatao aur <code>lines().count()</code> se lines gino.</p>
-<figure class="code"><figcaption><span>StripLines.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StripLines {
+<figure class="code code--runnable"><figcaption><span>StripLines.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StripLines {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// strip removes the spaces around meera; lines counts two lines</span>
         System.out.println(<span class="tok-s">&quot;  meera  &quot;</span>.strip());
         System.out.println(<span class="tok-s">&quot;a\nb&quot;</span>.lines().count());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>meera
 2</code></pre></figure>
@@ -190,7 +190,7 @@ false</code></pre></figure>
 <p><code>&quot;hi&quot;.isBlank()</code> kya return karta hai, aur <code>&quot;a\n&quot;.lines().count()</code> <code>2</code> ke bajaye <code>1</code> kyun hota hai?</p>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>&quot;hi&quot;.isBlank()</code> <code>false</code> return karta hai kyunki ismein letters hain. <code>&quot;a\n&quot;.lines().count()</code> <code>1</code> hota hai kyunki trailing newline bina extra empty line banaye <code>&quot;a&quot;</code> ko terminate karti hai.</p></div></details>
 <p>Saath hi Java 11 ke <code>String.repeat(int)</code> aur <code>Files.writeString</code> / <code>Files.readString</code> ka quick demo, aur proof ki <code>strip()</code> non-breaking space ko nahi hatata:</p>
-<figure class="code"><figcaption><span>Java11Extras.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.nio.file.Files;
+<figure class="code code--runnable"><figcaption><span>Java11Extras.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> Java11Extras {
@@ -204,7 +204,7 @@ false</code></pre></figure>
         System.out.println(Files.readString(tmp));
         Files.deleteIfExists(tmp);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>go!go!go!
 4
@@ -278,24 +278,24 @@ hello java 11</code></pre></figure>
 <p>Notice the difference between <code>trim()</code> and <code>strip()</code>: <code>trim()</code> is from Java 1.0 and only strips characters with code point <code>&lt;= U+0020</code> (ASCII space and control characters), so Unicode whitespace like <code>U+2003</code> slips right through. <code>strip()</code> uses <code>Character.isWhitespace</code>, which recognizes Unicode space separators like <code>U+2003</code> but deliberately excludes the non-breaking spaces <code>U+00A0</code>, <code>U+2007</code>, and <code>U+202F</code>—so <code>strip()</code> leaves those three behind too. Meanwhile, <code>lines()</code> returns a lazy <code>Stream&lt;String&gt;</code> and treats a single trailing newline as the end of the last line rather than starting an empty line—so <code>&quot;a\n&quot;.lines().count()</code> is <code>1</code>, whereas <code>&quot;a\nb&quot;.lines().count()</code> is <code>2</code>.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, compare <code>isBlank()</code> and <code>isEmpty()</code> on a two-space string.</p>
-<figure class="code"><figcaption><span>BlankCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BlankCheck {
+<figure class="code code--runnable"><figcaption><span>BlankCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BlankCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// two spaces are blank and are not empty</span>
         System.out.println(<span class="tok-s">&quot;  &quot;</span>.isBlank());
         System.out.println(<span class="tok-s">&quot;  &quot;</span>.isEmpty());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
 <p>Next, trim surrounding spaces with <code>strip()</code> and count lines with <code>lines().count()</code>.</p>
-<figure class="code"><figcaption><span>StripLines.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StripLines {
+<figure class="code code--runnable"><figcaption><span>StripLines.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StripLines {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// strip removes the spaces around meera; lines counts two lines</span>
         System.out.println(<span class="tok-s">&quot;  meera  &quot;</span>.strip());
         System.out.println(<span class="tok-s">&quot;a\nb&quot;</span>.lines().count());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>meera
 2</code></pre></figure>
@@ -303,7 +303,7 @@ false</code></pre></figure>
 <p>What does <code>&quot;hi&quot;.isBlank()</code> return, and why is <code>&quot;a\n&quot;.lines().count()</code> equal to <code>1</code> instead of <code>2</code>?</p>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>&quot;hi&quot;.isBlank()</code> returns <code>false</code> because it contains letters. <code>&quot;a\n&quot;.lines().count()</code> is <code>1</code> because a trailing newline terminates <code>&quot;a&quot;</code> without creating an extra empty line.</p></div></details>
 <p>Also, a quick demo of Java 11's <code>String.repeat(int)</code> and <code>Files.writeString</code> / <code>Files.readString</code>, plus proof that <code>strip()</code> keeps a non-breaking space:</p>
-<figure class="code"><figcaption><span>Java11Extras.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.nio.file.Files;
+<figure class="code code--runnable"><figcaption><span>Java11Extras.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> Java11Extras {
@@ -317,7 +317,7 @@ false</code></pre></figure>
         System.out.println(Files.readString(tmp));
         Files.deleteIfExists(tmp);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>go!go!go!
 4
@@ -367,6 +367,6 @@ hello java 11</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -205,7 +205,7 @@ dev.learn.library.FeeAutoConfiguration</code></pre></figure>
 <p>Spring ki history bhi isi problem se nikli hai. Purane Java web apps objects ko servlet ke andar banate the—servlet woh class hai jo request aane par chalti hai—isliye ek chhote test ke liye bhi server chahiye hota tha. Spring 2004 mein aaya aur wiring ko class se bahar le aaya, phir Boot 2014 mein aaya taaki aapko pehli request se pehle har jar aur har server setting khud na likhni pade. Annotation se pehle yeh idea samajhna zaroori hai, kyunki idea ke bina annotation chhipe hue <code>new</code> par bas ek label reh jaata hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Ek gate jo <code>new</code> chhupati hai, phir wahi gate jise fee di jaati hai. Lines guess karo.</p>
-<figure class="code"><figcaption><span>HiddenNew.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> HiddenNew {
+<figure class="code code--runnable"><figcaption><span>HiddenNew.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> HiddenNew {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the gate builds its own fee, so the mess price never arrives</span>
         Gate gate = <span class="tok-k">new</span> Gate();
@@ -223,10 +223,10 @@ dev.learn.library.FeeAutoConfiguration</code></pre></figure>
     <span class="tok-k">int</span> price() {
         <span class="tok-k">return</span> <span class="tok-n">50</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>50</code></pre></figure>
-<figure class="code"><figcaption><span>HandWire.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> HandWire {
+<figure class="code code--runnable"><figcaption><span>HandWire.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> HandWire {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// main builds the fee and hands it to the gate</span>
         Fee fee = <span class="tok-k">new</span> Fee(<span class="tok-n">40</span>);
@@ -257,7 +257,7 @@ dev.learn.library.FeeAutoConfiguration</code></pre></figure>
     <span class="tok-k">int</span> charge() {
         <span class="tok-k">return</span> fee.price();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40</code></pre></figure>
 <p><code>HiddenNew</code> compile hota hai aur chalta hai. Yahi dhoka hai. Gate us <code>Fee</code> se poochti hai jo usne khud banayi. Woh <code>Fee</code> 50 kehti hai. <code>main</code> mein koi line 40 pass nahi kar sakti, kyunki <code>Gate</code> ka constructor koi argument nahi leta. <code>HandWire</code> tab compile nahi hota jab aap fee bhool jao. Yahi maqsad hai. Gayab helper chup ke galat number nahi deta. Compiler file rok deta hai. <code>charge</code> sirf woh fee padhta hai jo use mili. 40 isliye print hota hai kyunki <code>main</code> ne <code>new Fee(40)</code> chuna.</p>
@@ -370,7 +370,7 @@ dev.learn.library.FeeAutoConfiguration</code></pre></figure>
 <p>Spring's history grew out of this exact problem. Early Java web apps built objects inside a servlet—a class that runs when a request arrives—so even a simple test needed a running server. Spring arrived in 2004 and moved that wiring out of the class, and Boot arrived in 2014 so you no longer have to list every jar and server setting before handling your first request. You want to grasp the idea before the annotation, because an annotation on top of a hidden <code>new</code> is just a label.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>A gate that hides <code>new</code>, then the same gate with the fee passed in. Guess the lines.</p>
-<figure class="code"><figcaption><span>HiddenNew.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> HiddenNew {
+<figure class="code code--runnable"><figcaption><span>HiddenNew.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> HiddenNew {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the gate builds its own fee, so the mess price never arrives</span>
         Gate gate = <span class="tok-k">new</span> Gate();
@@ -388,10 +388,10 @@ dev.learn.library.FeeAutoConfiguration</code></pre></figure>
     <span class="tok-k">int</span> price() {
         <span class="tok-k">return</span> <span class="tok-n">50</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>50</code></pre></figure>
-<figure class="code"><figcaption><span>HandWire.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> HandWire {
+<figure class="code code--runnable"><figcaption><span>HandWire.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> HandWire {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// main builds the fee and hands it to the gate</span>
         Fee fee = <span class="tok-k">new</span> Fee(<span class="tok-n">40</span>);
@@ -422,7 +422,7 @@ dev.learn.library.FeeAutoConfiguration</code></pre></figure>
     <span class="tok-k">int</span> charge() {
         <span class="tok-k">return</span> fee.price();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40</code></pre></figure>
 <p><code>HiddenNew</code> compiles and runs. That is the trap. The gate asks the <code>Fee</code> it built, and that <code>Fee</code> answers 50. No line in <code>main</code> can pass 40, because the <code>Gate</code> constructor takes no argument. <code>HandWire</code> does not compile when you forget the fee. That is the point. A missing helper becomes a compile error. It does not become a quiet wrong number. <code>charge</code> reads only the fee it was given. 40 is printed because <code>main</code> chose <code>new Fee(40)</code>.</p>
@@ -471,6 +471,6 @@ dev.learn.library.FeeAutoConfiguration</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

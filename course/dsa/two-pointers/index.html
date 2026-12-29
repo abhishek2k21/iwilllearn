@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -162,7 +162,7 @@
 <p>Left pointer <code>i = 0</code> par aur right pointer <code>j = a.length - 1</code> par rakho; har step par dono mein se kam se kam ek pointer andar aata hai.</p>
 <h4 id="hi-12-which-side-moves"><a href="#hi-12-which-side-moves" tabindex="-1">1.2 Which side moves</a></h4>
 <p><code>4 + 2</code> aur <code>1 + 4</code> is call mein alag se check nahi hote, aur unki zaroorat bhi nahi. <code>2</code> pehle hi isliye chhoot chuka hai kyunki <code>2 + 7</code> sirf <code>9</code> tha. <code>7</code> us waqt sabse bada available partner tha. Chhota partner sum ko <code>10</code> tak nahi le jaata. Yahi sorted order ka faayda hai: jo pair chhota pad gaya, uska left number poori tarah retire ho jaata hai.</p>
-<figure class="code"><figcaption><span>PairSum.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PairSum {
+<figure class="code code--runnable"><figcaption><span>PairSum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PairSum {
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> hasPair(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> target) {
         <span class="tok-k">int</span> i = <span class="tok-n">0</span>, j = a.length - <span class="tok-n">1</span>;
         <span class="tok-k">while</span> (i &lt; j) {
@@ -179,7 +179,7 @@
         System.out.println(hasPair(a, <span class="tok-n">6</span>));
         System.out.println(hasPair(a, <span class="tok-n">10</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
@@ -190,7 +190,7 @@ false</code></pre></figure>
 <p>Palindrome ka matlab hai string aage aur peeche dono taraf se same padha jaaye: <code>level</code> dono taraf se <code>l, e, v, e, l</code> hai, jabki <code>java</code> aage se <code>j</code> aur peeche se <code>a</code> par pehli hi check mein fail ho jaata hai.</p>
 <p><code>i</code> index <code>0</code> se aur <code>j</code> <code>s.length() - 1</code> se chalta hai, aur <code>s.charAt(i) != s.charAt(j)</code> milte hi method turant <code>false</code> return kar deta hai kyunki baaki string dekhne se woh mismatch theek nahi ho sakta.</p>
 <h4 id="hi-22-meet-in-the-middle"><a href="#hi-22-meet-in-the-middle" tabindex="-1">2.2 Meet in the middle</a></h4>
-<figure class="code"><figcaption><span>PalindromeCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PalindromeCheck {
+<figure class="code code--runnable"><figcaption><span>PalindromeCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PalindromeCheck {
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> isPal(String s) {
         <span class="tok-k">int</span> i = <span class="tok-n">0</span>, j = s.length() - <span class="tok-n">1</span>;
         <span class="tok-k">while</span> (i &lt; j) {
@@ -205,7 +205,7 @@ false</code></pre></figure>
         System.out.println(isPal(<span class="tok-s">&quot;level&quot;</span>));
         System.out.println(isPal(<span class="tok-s">&quot;java&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
@@ -216,7 +216,7 @@ false</code></pre></figure>
 <h3 id="hi-4-same-direction-two-pointers"><a href="#hi-4-same-direction-two-pointers" tabindex="-1">4. Same-direction two pointers</a></h3>
 <h4 id="hi-41-slow-and-fast-scout"><a href="#hi-41-slow-and-fast-scout" tabindex="-1">4.1 Slow and fast scout</a></h4>
 <p>Zaroori nahi ki do pointers hamesha opposite ends se aayein. Same-direction two pointers mein dono left se shuru hote hain: ek <code>fast</code> scout har element dekhta hai, aur ek <code>slow</code> writer batata hai ki agli valid value kahan rakhni hai—jaise sorted array se duplicates hatana bina extra array banaye.</p>
-<figure class="code"><figcaption><span>RemoveDupesDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RemoveDupesDemo {
+<figure class="code code--runnable"><figcaption><span>RemoveDupesDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RemoveDupesDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> removeDuplicates(<span class="tok-k">int</span>[] a) {
         <span class="tok-k">if</span> (a.length == <span class="tok-n">0</span>) <span class="tok-k">return</span> <span class="tok-n">0</span>;
         <span class="tok-k">int</span> slow = <span class="tok-n">1</span>;
@@ -235,7 +235,7 @@ false</code></pre></figure>
         System.out.println(len);
         <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; len; i++) System.out.println(a[i]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 1
@@ -250,7 +250,7 @@ false</code></pre></figure>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Array <code>2, 3, 5, 8, 11</code> aur target <code>10</code> pe kaun si values milti hain, aur pointers wahan tak kaise pahunchte hain?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> values <code>2</code> aur <code>8</code> milti hain. Sum <code>10</code> hai. <code>i</code> <code>2</code> pe hai, <code>j</code> <code>11</code> pe. <code>2 + 11 = 13</code>, target <code>10</code> se bada, isliye <code>j</code> <code>8</code> pe aa jaata hai aur <code>2 + 8 = 10</code> hit hota hai.</p>
-<figure class="code"><figcaption><span>Dsa07Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa07Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa07Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa07Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// 2+11 is too big, then 2+8 hits 10</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">2</span>, <span class="tok-n">3</span>, <span class="tok-n">5</span>, <span class="tok-n">8</span>, <span class="tok-n">11</span>};
@@ -262,7 +262,7 @@ false</code></pre></figure>
         System.out.println(a[i]);
         System.out.println(a[j]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>13
 10
@@ -270,7 +270,7 @@ false</code></pre></figure>
 8</code></pre></figure></div></details>
 <ol start="2"><li>Array <code>3, 4, 7, 9, 12</code> aur target <code>17</code> pe <code>3</code> ko pehle step ke baad kyun chhod dete hain, jabki <code>3 + 12</code> abhi <code>15</code> hi hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>3</code> isliye chhoot jaata hai kyunki uska sabse bada partner <code>12</code> hai aur <code>3 + 12 = 15</code> abhi <code>17</code> se kam hai. Left pointer <code>4</code> par aata hai, jahan <code>4 + 12 = 16</code> milta hai.</p>
-<figure class="code"><figcaption><span>Dsa07Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa07Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa07Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa07Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// 3+12 is 15, still short of 17, so 3 is retired</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">3</span>, <span class="tok-n">4</span>, <span class="tok-n">7</span>, <span class="tok-n">9</span>, <span class="tok-n">12</span>};
@@ -281,14 +281,14 @@ false</code></pre></figure>
         System.out.println(a[<span class="tok-n">0</span>]);
         System.out.println(a[i] + a[j]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>15
 3
 16</code></pre></figure></div></details>
 <ol start="3"><li>Array <code>2, 3, 5, 8, 11</code> par jab sum target <code>10</code> se bada ho to <code>j</code> kyun ghatta hai? <code>i</code> ko badhane se us sum ka kya hota, array sorted ho to?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>j</code> isliye ghatta hai kyunki right end bada number hai. <code>i</code> badhaoge to sum aur bada ho jaata hai (<code>3 + 11 = 14</code>). <code>j</code> ko <code>8</code> pe lao to <code>2 + 8 = 10</code>, sum neeche aata hai.</p>
-<figure class="code"><figcaption><span>Dsa07Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa07Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa07Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa07Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// growing i makes 14, shrinking j makes 10</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">2</span>, <span class="tok-n">3</span>, <span class="tok-n">5</span>, <span class="tok-n">8</span>, <span class="tok-n">11</span>};
@@ -296,7 +296,7 @@ false</code></pre></figure>
         System.out.println(a[<span class="tok-n">1</span>] + a[<span class="tok-n">4</span>]);
         System.out.println(a[<span class="tok-n">0</span>] + a[<span class="tok-n">3</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>13
 14
@@ -358,7 +358,7 @@ false</code></pre></figure>
 <p>Place the left pointer at <code>i = 0</code> and the right pointer at <code>j = a.length - 1</code>; at each step at least one pointer steps inward.</p>
 <h4 id="en-12-which-side-moves"><a href="#en-12-which-side-moves" tabindex="-1">1.2 Which side moves</a></h4>
 <p><code>4 + 2</code> and <code>1 + 4</code> are not checked separately in this call: <code>2</code> was already retired because <code>2 + 7</code> was only <code>9</code> and <code>7</code> was the largest partner left, so any smaller partner cannot reach <code>10</code>.</p>
-<figure class="code"><figcaption><span>PairSum.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PairSum {
+<figure class="code code--runnable"><figcaption><span>PairSum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PairSum {
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> hasPair(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> target) {
         <span class="tok-k">int</span> i = <span class="tok-n">0</span>, j = a.length - <span class="tok-n">1</span>;
         <span class="tok-k">while</span> (i &lt; j) {
@@ -375,7 +375,7 @@ false</code></pre></figure>
         System.out.println(hasPair(a, <span class="tok-n">6</span>));
         System.out.println(hasPair(a, <span class="tok-n">10</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
@@ -387,7 +387,7 @@ false</code></pre></figure>
 <p><code>i</code> walks from <code>0</code> and <code>j</code> walks from <code>s.length() - 1</code>, using <code>charAt</code> to inspect each character. If <code>s.charAt(i) != s.charAt(j)</code>, one mismatch is enough to return <code>false</code> immediately because checking the rest of the string cannot repair it.</p>
 <p>When both characters match, <code>i</code> advances by one and <code>j</code> steps back by one. Unlike pair sum, where only one pointer moves at a time, both sides of a palindrome mirror must move together—moving only one side would compare a letter against the wrong mirror position.</p>
 <h4 id="en-22-meet-in-the-middle"><a href="#en-22-meet-in-the-middle" tabindex="-1">2.2 Meet in the middle</a></h4>
-<figure class="code"><figcaption><span>PalindromeCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PalindromeCheck {
+<figure class="code code--runnable"><figcaption><span>PalindromeCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PalindromeCheck {
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> isPal(String s) {
         <span class="tok-k">int</span> i = <span class="tok-n">0</span>, j = s.length() - <span class="tok-n">1</span>;
         <span class="tok-k">while</span> (i &lt; j) {
@@ -402,7 +402,7 @@ false</code></pre></figure>
         System.out.println(isPal(<span class="tok-s">&quot;level&quot;</span>));
         System.out.println(isPal(<span class="tok-s">&quot;java&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
@@ -413,7 +413,7 @@ false</code></pre></figure>
 <h3 id="en-4-same-direction-two-pointers"><a href="#en-4-same-direction-two-pointers" tabindex="-1">4. Same-direction two pointers</a></h3>
 <h4 id="en-41-slow-and-fast-scout"><a href="#en-41-slow-and-fast-scout" tabindex="-1">4.1 Slow and fast scout</a></h4>
 <p>Two pointers do not always start at opposite ends. In same-direction two pointers, both start on the left: a <code>fast</code> scout inspects every element while a <code>slow</code> writer marks where the next valid element should land—for example, removing duplicates from a sorted array in-place without extra memory.</p>
-<figure class="code"><figcaption><span>RemoveDupesDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RemoveDupesDemo {
+<figure class="code code--runnable"><figcaption><span>RemoveDupesDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RemoveDupesDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> removeDuplicates(<span class="tok-k">int</span>[] a) {
         <span class="tok-k">if</span> (a.length == <span class="tok-n">0</span>) <span class="tok-k">return</span> <span class="tok-n">0</span>;
         <span class="tok-k">int</span> slow = <span class="tok-n">1</span>;
@@ -432,7 +432,7 @@ false</code></pre></figure>
         System.out.println(len);
         <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; len; i++) System.out.println(a[i]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 1
@@ -447,7 +447,7 @@ false</code></pre></figure>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>On the array <code>2, 3, 5, 8, 11</code> and target <code>10</code>, which values meet, and how do the pointers reach them?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The values are <code>2</code> and <code>8</code>. Their sum is <code>10</code>. <code>i</code> starts on <code>2</code> and <code>j</code> starts on <code>11</code>. <code>2 + 11 = 13</code>, which is above target <code>10</code>, so <code>j</code> moves to <code>8</code> and <code>2 + 8 = 10</code> hits.</p>
-<figure class="code"><figcaption><span>Dsa07Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa07Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa07Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa07Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// 2+11 is too big, then 2+8 hits 10</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">2</span>, <span class="tok-n">3</span>, <span class="tok-n">5</span>, <span class="tok-n">8</span>, <span class="tok-n">11</span>};
@@ -459,7 +459,7 @@ false</code></pre></figure>
         System.out.println(a[i]);
         System.out.println(a[j]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>13
 10
@@ -467,7 +467,7 @@ false</code></pre></figure>
 8</code></pre></figure></div></details>
 <ol start="2"><li>On <code>3, 4, 7, 9, 12</code> with target <code>17</code>, why is <code>3</code> left behind after the first step, even though <code>3 + 12</code> is still only <code>15</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>3</code> is left behind because its largest partner is <code>12</code>, and <code>3 + 12 = 15</code> is still short of <code>17</code>. The left pointer moves forward to <code>4</code>, giving <code>4 + 12 = 16</code>.</p>
-<figure class="code"><figcaption><span>Dsa07Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa07Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa07Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa07Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// 3+12 is 15, still short of 17, so 3 is retired</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">3</span>, <span class="tok-n">4</span>, <span class="tok-n">7</span>, <span class="tok-n">9</span>, <span class="tok-n">12</span>};
@@ -478,14 +478,14 @@ false</code></pre></figure>
         System.out.println(a[<span class="tok-n">0</span>]);
         System.out.println(a[i] + a[j]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>15
 3
 16</code></pre></figure></div></details>
 <ol start="3"><li>On <code>2, 3, 5, 8, 11</code>, when the sum is larger than target <code>10</code>, why does <code>j</code> shrink? If the array is sorted, what happens to that sum if you grow <code>i</code> instead?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>j</code> shrinks because the right end is the large number. Growing <code>i</code> makes the sum larger (<code>3 + 11 = 14</code>). Move <code>j</code> to <code>8</code> and <code>2 + 8 = 10</code>, so the sum falls.</p>
-<figure class="code"><figcaption><span>Dsa07Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa07Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa07Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa07Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// growing i makes 14, shrinking j makes 10</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">2</span>, <span class="tok-n">3</span>, <span class="tok-n">5</span>, <span class="tok-n">8</span>, <span class="tok-n">11</span>};
@@ -493,7 +493,7 @@ false</code></pre></figure>
         System.out.println(a[<span class="tok-n">1</span>] + a[<span class="tok-n">4</span>]);
         System.out.println(a[<span class="tok-n">0</span>] + a[<span class="tok-n">3</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>13
 14
@@ -534,6 +534,6 @@ false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

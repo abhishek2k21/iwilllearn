@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -189,7 +189,7 @@
 <h3 id="hi-estimation-hybrid-ki-keemat"><a href="#hi-estimation-hybrid-ki-keemat" tabindex="-1">Estimation: hybrid ki keemat</a></h3>
 <p>Maan lo 10,000 requests per second aur 60,000 active users 10-minute tokens ke saath. Pure sessions: lagbhag 10,000 lookups per second. Pure JWTs: zero, par revocation window token ki zindagi ke barabar. Hybrid: local verify, aur 60,000 ÷ 600 = 100 refreshes per second — API rate ka 1% — store ko chhoote hain. 900 revocations per hour aur 10-minute entries ke saath denylist mein lagbhag 900 × 10 ÷ 60 = 150 entries rehti hain; use check karna phir bhi path par lookup ya cache rakhta hai. Yahi trade hai.</p>
 <p>Pehla program: identity (<code>401</code>), phir role/ownership (<code>403</code>), phir allow. Output se pehle har status guess karo.</p>
-<figure class="code"><figcaption><span>AuthDecisionDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Map;
+<figure class="code code--runnable"><figcaption><span>AuthDecisionDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Map;
 <span class="tok-k">import</span> java.util.Set;
 
 <span class="tok-c">// Authenticate first (401), then role + ownership (403), then allow.</span>
@@ -222,14 +222,14 @@
         System.out.println(<span class="tok-s">&quot;valid token, manager, own tenant: &quot;</span>
             + decide(<span class="tok-l">true</span>, <span class="tok-s">&quot;manager&quot;</span>, <span class="tok-s">&quot;t1&quot;</span>, <span class="tok-s">&quot;t1&quot;</span>, <span class="tok-s">&quot;order:refund&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>expired token, manager refund: 401
 valid token, clerk refund: 403
 valid token, manager, other tenant: 403
 valid token, manager, own tenant: 200</code></pre></figure>
 <p>Doosra: denylist zinda token rokta hai; refresh reuse family revoke karta hai.</p>
-<figure class="code"><figcaption><span>TokenRevocationDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<figure class="code code--runnable"><figcaption><span>TokenRevocationDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 <span class="tok-k">import</span> java.util.Set;
 
 <span class="tok-c">// Denylist blocks a live token; refresh reuse kills the family.</span>
@@ -258,7 +258,7 @@ valid token, manager, own tenant: 200</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;reuse of r1 detected=&quot;</span> + reuseDetected
             + <span class="tok-s">&quot;, r2 still live=&quot;</span> + liveRefresh.contains(<span class="tok-s">&quot;r2&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>before revoke, allowed=true
 after denylist, allowed=false
@@ -387,7 +387,7 @@ reuse of r1 detected=true, r2 still live=false</code></pre></figure>
 <h3 id="en-estimation-what-the-hybrid-costs"><a href="#en-estimation-what-the-hybrid-costs" tabindex="-1">Estimation: what the hybrid costs</a></h3>
 <p>Assume 10,000 requests per second and 60,000 active users with 10-minute tokens. Pure sessions: about 10,000 lookups per second. Pure JWTs: zero, but a revocation window equal to token life. Hybrid: local verify, and 60,000 ÷ 600 = 100 refreshes per second — 1% of the API rate — hit the store. With 900 revocations per hour and 10-minute entries, a denylist holds about 900 × 10 ÷ 60 = 150 entries; checking it still puts a lookup or cache on the path. That is the trade.</p>
 <p>First program: identity (<code>401</code>), then role/ownership (<code>403</code>), then allow. Guess each status before the output.</p>
-<figure class="code"><figcaption><span>AuthDecisionDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Map;
+<figure class="code code--runnable"><figcaption><span>AuthDecisionDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Map;
 <span class="tok-k">import</span> java.util.Set;
 
 <span class="tok-c">// Authenticate first (401), then role + ownership (403), then allow.</span>
@@ -420,14 +420,14 @@ reuse of r1 detected=true, r2 still live=false</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;valid token, manager, own tenant: &quot;</span>
             + decide(<span class="tok-l">true</span>, <span class="tok-s">&quot;manager&quot;</span>, <span class="tok-s">&quot;t1&quot;</span>, <span class="tok-s">&quot;t1&quot;</span>, <span class="tok-s">&quot;order:refund&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>expired token, manager refund: 401
 valid token, clerk refund: 403
 valid token, manager, other tenant: 403
 valid token, manager, own tenant: 200</code></pre></figure>
 <p>Second: a denylist blocks a live token; refresh reuse revokes the family.</p>
-<figure class="code"><figcaption><span>TokenRevocationDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<figure class="code code--runnable"><figcaption><span>TokenRevocationDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 <span class="tok-k">import</span> java.util.Set;
 
 <span class="tok-c">// Denylist blocks a live token; refresh reuse kills the family.</span>
@@ -456,7 +456,7 @@ valid token, manager, own tenant: 200</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;reuse of r1 detected=&quot;</span> + reuseDetected
             + <span class="tok-s">&quot;, r2 still live=&quot;</span> + liveRefresh.contains(<span class="tok-s">&quot;r2&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>before revoke, allowed=true
 after denylist, allowed=false
@@ -537,6 +537,6 @@ reuse of r1 detected=true, r2 still live=false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

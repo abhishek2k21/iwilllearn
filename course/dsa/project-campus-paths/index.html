@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -159,7 +159,7 @@
 <p>Dono files ek hi graph (<code>0-1</code> aur <code>1-3</code>) par chalti hain. Union file mein <code>0</code>, <code>1</code>, aur <code>3</code> ek connected part banate hain aur building <code>2</code> akeli rehti hai, isliye chaar buildings par do successful unions <code>4 - 2 = 2</code> parts chhodte hain.</p>
 <p>Hop file usi graph ki adjacency list banati hai: <code>0-1</code> ek hop aur <code>1-3</code> doosra hop hai, jisse rasta <code>0 -&gt; 1 -&gt; 3</code> banta hai aur seedhi edge <code>0-3</code> maujood nahi hai. Building <code>2</code> alag component mein hone ke kaaran kabhi queue mein nahi aati, isliye <code>dist[2]</code> <code>-1</code> rehta hai (yani visit nahi hui, <code>0</code> nahi), aur program sirf <code>dist[3]</code> (<code>2</code>) print karta hai.</p>
 <p>Agar <code>0-3</code> seedhi edge hoti to hop <code>1</code> ho jaata aur purana <code>2</code> us graph par galat hota, jabki <code>0, 1, 3</code> pehle se ek component mein hone ke kaaran parts abhi bhi <code>2</code> rehte. Hop badla, par group nahi badla.</p>
-<figure class="code"><figcaption><span>CampusParts.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CampusParts {
+<figure class="code code--runnable"><figcaption><span>CampusParts.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CampusParts {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// four buildings, same graph edges 0-1 and 1-3 leave two parts: {0,1,3} and {2}</span>
         <span class="tok-k">int</span> n = <span class="tok-n">4</span>;
@@ -189,11 +189,11 @@
         }
         <span class="tok-k">return</span> <span class="tok-n">1</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <p><code>CampusParts</code> <code>2</code> print karta hai. Yeh parts hain, hops nahi.</p>
-<figure class="code"><figcaption><span>CampusHops.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
+<figure class="code code--runnable"><figcaption><span>CampusHops.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> CampusHops {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -222,7 +222,7 @@
         }
         System.out.println(dist[<span class="tok-n">3</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <p><code>CampusHops</code> <code>2</code> print karta hai—yeh hop count hai, component count nahi—aur dono files ek hi graph (<code>0-1</code>, <code>1-3</code>) par chalti hain. Building <code>2</code> alag component mein hai isliye <code>dist[2]</code> <code>-1</code> rehta hai.</p>
@@ -296,7 +296,7 @@
 <p>Both files run on the same graph (<code>0-1</code> and <code>1-3</code>). In the union file, <code>0</code>, <code>1</code>, and <code>3</code> form one connected part and building <code>2</code> stays alone, so two successful unions on four buildings leave <code>4 - 2 = 2</code> parts.</p>
 <p>The hop file builds an adjacency list from those same edges: <code>0-1</code> is one hop and <code>1-3</code> is the second, forming the path <code>0 -&gt; 1 -&gt; 3</code> with no direct <code>0-3</code> edge. Because building <code>2</code> is in a separate component, it never enters the queue, so <code>dist[2]</code> stays <code>-1</code> (meaning unvisited, not <code>0</code>), and the program prints only <code>dist[3]</code>, which is <code>2</code>.</p>
 <p>If a direct edge <code>0-3</code> existed, the hop count would drop to <code>1</code>, making the old <code>2</code> wrong for that graph, while the component count would stay <code>2</code> since <code>0</code> and <code>3</code> are already in the same component. The hop count changed, and the group count did not.</p>
-<figure class="code"><figcaption><span>CampusParts.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CampusParts {
+<figure class="code code--runnable"><figcaption><span>CampusParts.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CampusParts {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// four buildings, same graph edges 0-1 and 1-3 leave two parts: {0,1,3} and {2}</span>
         <span class="tok-k">int</span> n = <span class="tok-n">4</span>;
@@ -326,11 +326,11 @@
         }
         <span class="tok-k">return</span> <span class="tok-n">1</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <p><code>CampusParts</code> prints <code>2</code>. That is parts, not hops.</p>
-<figure class="code"><figcaption><span>CampusHops.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
+<figure class="code code--runnable"><figcaption><span>CampusHops.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> CampusHops {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -359,7 +359,7 @@
         }
         System.out.println(dist[<span class="tok-n">3</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <p><code>CampusHops</code> prints <code>2</code>—a hop count, not a component count—and both files operate on the same graph (<code>0-1</code>, <code>1-3</code>). Building <code>2</code> is in its own component, so <code>dist[2]</code> stays <code>-1</code>.</p>
@@ -415,6 +415,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

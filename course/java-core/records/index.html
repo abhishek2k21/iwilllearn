@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -167,7 +167,7 @@ a.toString();   <span class="tok-c">// &quot;Card[name=Meera, marks=86]&quot;</s
 <p>Agar aapki class ka kaam sirf &quot;yeh fields ek saath rakhna aur unhe change na hone dena&quot; hai, to seedha <code>record</code> lo. Jab mutable state chahiye ho, kisi parent class ko extend karna ho, ya koi framework no-arg constructor aur setters maang raha ho, tab regular <code>class</code> use karo.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle do identical <code>Card</code> records par <code>name()</code>, <code>toString()</code>, aur value-based <code>equals</code> dekhein.</p>
-<figure class="code"><figcaption><span>CardRecord.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardRecord {
+<figure class="code code--runnable"><figcaption><span>CardRecord.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardRecord {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the record writes equals, hashCode, and toString</span>
         Card a = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">86</span>);
@@ -178,13 +178,13 @@ a.toString();   <span class="tok-c">// &quot;Card[name=Meera, marks=86]&quot;</s
     }
 }
 
-<span class="tok-k">record</span> Card(String name, <span class="tok-k">int</span> marks) {}</code></pre></figure>
+<span class="tok-k">record</span> Card(String name, <span class="tok-k">int</span> marks) {}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 Card[name=Meera, marks=86]
 true</code></pre></figure>
 <p>Agla, alag <code>marks</code> wale do <code>Card</code> records compare karein.</p>
-<figure class="code"><figcaption><span>CardMatch.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardMatch {
+<figure class="code code--runnable"><figcaption><span>CardMatch.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardMatch {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// different marks are not equal</span>
         Card a = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">86</span>);
@@ -194,12 +194,12 @@ true</code></pre></figure>
     }
 }
 
-<span class="tok-k">record</span> Card(String name, <span class="tok-k">int</span> marks) {}</code></pre></figure>
+<span class="tok-k">record</span> Card(String name, <span class="tok-k">int</span> marks) {}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 86</code></pre></figure>
 <p>Ek zaroori baat: <strong>records sirf shallowly immutable hote hain</strong>. Agar component mein mutable <code>List</code> ho, to bahar se <code>.add(...)</code> karke list badli ja sakti hai jab tak compact constructor <code>List.copyOf(items)</code> se <strong>defensive copy</strong> na banaye:</p>
-<figure class="code"><figcaption><span>ShallowRecord.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>ShallowRecord.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ShallowRecord {
@@ -216,7 +216,7 @@ true</code></pre></figure>
     Bag {
         items = List.copyOf(items);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>[Java]</code></pre></figure>
 <h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
@@ -292,7 +292,7 @@ a.toString();   <span class="tok-c">// &quot;Card[name=Meera, marks=86]&quot;</s
 <p>If your class is purely &quot;these fields, held together, never changing,&quot; reach for <code>record</code>. When you need mutable fields, inheritance from a base class, or a framework that insists on a no-arg constructor with setters, stick with a regular <code>class</code>.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, inspect <code>name()</code>, <code>toString()</code>, and value-based <code>equals</code> on two identical <code>Card</code> records.</p>
-<figure class="code"><figcaption><span>CardRecord.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardRecord {
+<figure class="code code--runnable"><figcaption><span>CardRecord.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardRecord {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the record writes equals, hashCode, and toString</span>
         Card a = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">86</span>);
@@ -303,13 +303,13 @@ a.toString();   <span class="tok-c">// &quot;Card[name=Meera, marks=86]&quot;</s
     }
 }
 
-<span class="tok-k">record</span> Card(String name, <span class="tok-k">int</span> marks) {}</code></pre></figure>
+<span class="tok-k">record</span> Card(String name, <span class="tok-k">int</span> marks) {}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 Card[name=Meera, marks=86]
 true</code></pre></figure>
 <p>Next, compare two <code>Card</code> records with different <code>marks</code>.</p>
-<figure class="code"><figcaption><span>CardMatch.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardMatch {
+<figure class="code code--runnable"><figcaption><span>CardMatch.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardMatch {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// different marks are not equal</span>
         Card a = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">86</span>);
@@ -319,12 +319,12 @@ true</code></pre></figure>
     }
 }
 
-<span class="tok-k">record</span> Card(String name, <span class="tok-k">int</span> marks) {}</code></pre></figure>
+<span class="tok-k">record</span> Card(String name, <span class="tok-k">int</span> marks) {}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 86</code></pre></figure>
 <p>Remember: <strong>records are only shallowly immutable</strong>. If a component holds a mutable <code>List</code>, external code can still mutate the list unless your compact constructor makes a <strong>defensive copy</strong> with <code>List.copyOf(items)</code>:</p>
-<figure class="code"><figcaption><span>ShallowRecord.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>ShallowRecord.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ShallowRecord {
@@ -341,7 +341,7 @@ true</code></pre></figure>
     Bag {
         items = List.copyOf(items);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>[Java]</code></pre></figure>
 <h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
@@ -391,6 +391,6 @@ true</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

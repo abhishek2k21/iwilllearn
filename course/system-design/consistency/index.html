@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -175,7 +175,7 @@
 <p>Latency sabse dheeme waited jawab ke peeche chalti hai. Jawab 2, 9, 14 ms hon toh <code>R = 3</code> read 14 ms, <code>R = 2</code> read 9 ms wait karta hai. Yeh maane numbers hain; cluster ke percentiles inki jagah lete hain.</p>
 <h3 id="hi-code-mein-quorum-read-aur-read-repair"><a href="#hi-code-mein-quorum-read-aur-read-repair" tabindex="-1">Code mein quorum read aur read-repair</a></h3>
 <p>Paanch replicas versions [10, 10, 10, 9, 8] rakhe hain: <code>W = 3</code> write unmein se teen tak pahuncha. Guess karo: nodes 0, 3, 4 se <code>R = 3</code> read kya deta hai, aur node 4 se <code>R = 1</code> read kya deta hai?</p>
-<figure class="code"><figcaption><span>QuorumDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// N=5, W=3: an R=3 read overlaps the write set and finds v10.</span>
+<figure class="code code--runnable"><figcaption><span>QuorumDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// N=5, W=3: an R=3 read overlaps the write set and finds v10.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> QuorumDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] versions = {<span class="tok-n">10</span>, <span class="tok-n">10</span>, <span class="tok-n">10</span>, <span class="tok-n">9</span>, <span class="tok-n">8</span>};
@@ -195,7 +195,7 @@
         System.out.println(<span class="tok-s">&quot;R+W&gt;N for R=3,W=3,N=5: &quot;</span> + (<span class="tok-n">3</span> + <span class="tok-n">3</span> &gt; <span class="tok-n">5</span>));
         System.out.println(<span class="tok-s">&quot;R+W&gt;N for R=2,W=2,N=5: &quot;</span> + (<span class="tok-n">2</span> + <span class="tok-n">2</span> &gt; <span class="tok-n">5</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>node 0 answers v10
 node 3 answers v9
@@ -207,7 +207,7 @@ R=1 read from node 4 returns v8 (stale)
 R+W&gt;N for R=3,W=3,N=5: true
 R+W&gt;N for R=2,W=2,N=5: false</code></pre></figure>
 <p>Doosra program version token se session guarantees enforce karta hai: replica is client ko sirf us version par ya usse aage serve kar sakta hai jo client pehle likh ya dekh chuka hai.</p>
-<figure class="code"><figcaption><span>SessionGuaranteeDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Version token: never serve this client a version older than it saw.</span>
+<figure class="code code--runnable"><figcaption><span>SessionGuaranteeDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Version token: never serve this client a version older than it saw.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> SessionGuaranteeDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> minVersion = <span class="tok-n">10</span>; <span class="tok-c">// this client just wrote v10</span>
@@ -226,7 +226,7 @@ R+W&gt;N for R=2,W=2,N=5: false</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;client token now v&quot;</span> + lastSeen);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>replica at v8 serves client: false
 replica at v9 serves client: false
@@ -321,7 +321,7 @@ client token now v11</code></pre></figure>
 <p>Latency follows the slowest answer you wait for. If three replicas answer in 2, 9, and 14 ms, an <code>R = 3</code> read waits 14 ms, while <code>R = 2</code> waits 9 ms and takes the newer of two versions. Those are assumed numbers for the shape of the argument; your cluster's measured percentiles replace them.</p>
 <h3 id="en-quorum-read-and-read-repair-in-code"><a href="#en-quorum-read-and-read-repair-in-code" tabindex="-1">Quorum read and read-repair in code</a></h3>
 <p>Five replicas hold versions [10, 10, 10, 9, 8]: a <code>W = 3</code> write reached three of them. Guess first: what does an <code>R = 3</code> read from nodes 0, 3, 4 return, and what does an <code>R = 1</code> read from node 4 return?</p>
-<figure class="code"><figcaption><span>QuorumDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// N=5, W=3: an R=3 read overlaps the write set and finds v10.</span>
+<figure class="code code--runnable"><figcaption><span>QuorumDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// N=5, W=3: an R=3 read overlaps the write set and finds v10.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> QuorumDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] versions = {<span class="tok-n">10</span>, <span class="tok-n">10</span>, <span class="tok-n">10</span>, <span class="tok-n">9</span>, <span class="tok-n">8</span>};
@@ -341,7 +341,7 @@ client token now v11</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;R+W&gt;N for R=3,W=3,N=5: &quot;</span> + (<span class="tok-n">3</span> + <span class="tok-n">3</span> &gt; <span class="tok-n">5</span>));
         System.out.println(<span class="tok-s">&quot;R+W&gt;N for R=2,W=2,N=5: &quot;</span> + (<span class="tok-n">2</span> + <span class="tok-n">2</span> &gt; <span class="tok-n">5</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>node 0 answers v10
 node 3 answers v9
@@ -353,7 +353,7 @@ R=1 read from node 4 returns v8 (stale)
 R+W&gt;N for R=3,W=3,N=5: true
 R+W&gt;N for R=2,W=2,N=5: false</code></pre></figure>
 <p>The second program enforces session guarantees with a version token: a replica may serve this client only at or past the version the client already wrote or saw.</p>
-<figure class="code"><figcaption><span>SessionGuaranteeDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Version token: never serve this client a version older than it saw.</span>
+<figure class="code code--runnable"><figcaption><span>SessionGuaranteeDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Version token: never serve this client a version older than it saw.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> SessionGuaranteeDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> minVersion = <span class="tok-n">10</span>; <span class="tok-c">// this client just wrote v10</span>
@@ -372,7 +372,7 @@ R+W&gt;N for R=2,W=2,N=5: false</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;client token now v&quot;</span> + lastSeen);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>replica at v8 serves client: false
 replica at v9 serves client: false
@@ -433,6 +433,6 @@ client token now v11</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

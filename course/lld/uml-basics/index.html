@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -183,7 +183,7 @@
 <ul><li>Diagram composition kehta hai lekin code ek ticket object do shoppers ke beech share karta hai. Ek shopper mitne par shared ticket nahi mitna chahiye. Wahi diamond banao jise code sach mein maanta hai.</li><li>Triangle ulta point kare, parent se child ki taraf, to padhne wala sochta hai ki <code>Ride</code> <code>Bike</code> ko extend karta hai. Arrow ka sir hamesha parent ko chhoota hai.</li><li>Har getter aur setter bana do, to box text ki deewaar ban jaata hai aur asli link kho jaata hai. Fields banao aur woh methods banao jo unhe badalte hain. Diagram ek map hai, file ki copy nahi.</li><li>Diagram ek baar bankar kabhi update na ho, to woh dheere-dheere jhoot bolne lagta hai. Jab code mein multiplicity ya ownership badle, to usi commit mein line badlo, ya diagram hata do.</li></ul>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Cart ka box teen lines mein kya bolega? Naam, field, aur method output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>ClassCard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ClassCard {
+<figure class="code code--runnable"><figcaption><span>ClassCard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ClassCard {
     <span class="tok-k">static</span> <span class="tok-k">void</span> box(String name, String field, String method) {
         System.out.println(<span class="tok-s">&quot;class &quot;</span> + name);
         System.out.println(<span class="tok-s">&quot;field &quot;</span> + field);
@@ -194,14 +194,14 @@
         <span class="tok-c">// A class box in words: name, one field, one method.</span>
         box(<span class="tok-s">&quot;Cart&quot;</span>, <span class="tok-s">&quot;itemCount&quot;</span>, <span class="tok-s">&quot;addItem&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>class Cart
 field itemCount
 method addItem</code></pre></figure>
 <p>Pehli line class ka naam <code>Cart</code> hai. Doosri line field <code>itemCount</code> hai. Teesri line method <code>addItem</code> hai. Teen lines mil kar ek box hain. Sirf <code>class Cart</code> hota to aap na data jaante, na verb.</p>
 <p>Asha do tickets add karti hai, <code>12</code> aur <code>13</code>. Size aur ids ki line kya hogi? Output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>OrderLink.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> ShopTicket {
+<figure class="code code--runnable"><figcaption><span>OrderLink.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> ShopTicket {
     <span class="tok-k">final</span> <span class="tok-k">int</span> id;
 
     ShopTicket(<span class="tok-k">int</span> id) {
@@ -242,7 +242,7 @@ method addItem</code></pre></figure>
         shopper.add(<span class="tok-k">new</span> ShopTicket(<span class="tok-n">13</span>));
         System.out.println(shopper.summary());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Asha orders 2 ids 12,13</code></pre></figure>
 <p><code>name</code> <code>Asha</code> hai. Do <code>add</code> ke baad <code>size</code> <code>2</code> hai. Loop pehle <code>12</code> likhta hai, phir comma, phir <code>13</code>. Pehle id se pehle comma nahi hai, kyunki <code>i &gt; 0</code> pehli baar false hai. Yeh list association hai. Ek <code>int</code> yahi ids nahi deta.</p>
@@ -333,7 +333,7 @@ method addItem</code></pre></figure>
 <ul><li>The diagram says composition but the code shares one ticket object between two shoppers. Deleting one shopper must not delete a shared ticket. Draw the diamond the code actually follows.</li><li>The triangle points the wrong way, from parent to child. The reader then thinks <code>Ride</code> extends <code>Bike</code>. The arrowhead always touches the parent.</li><li>Every getter and setter is drawn, so the box becomes a wall of text and the real link is lost. Draw the fields and the methods that change them. A diagram is a map, not a copy of the file.</li><li>The diagram is drawn once and never updated, so it slowly lies. When multiplicity or ownership changes in code, change the line in the same commit, or delete the diagram.</li></ul>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>What will the Cart box say in three lines? Guess the name, the field, and the method before the output.</p>
-<figure class="code"><figcaption><span>ClassCard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ClassCard {
+<figure class="code code--runnable"><figcaption><span>ClassCard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ClassCard {
     <span class="tok-k">static</span> <span class="tok-k">void</span> box(String name, String field, String method) {
         System.out.println(<span class="tok-s">&quot;class &quot;</span> + name);
         System.out.println(<span class="tok-s">&quot;field &quot;</span> + field);
@@ -344,14 +344,14 @@ method addItem</code></pre></figure>
         <span class="tok-c">// A class box in words: name, one field, one method.</span>
         box(<span class="tok-s">&quot;Cart&quot;</span>, <span class="tok-s">&quot;itemCount&quot;</span>, <span class="tok-s">&quot;addItem&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>class Cart
 field itemCount
 method addItem</code></pre></figure>
 <p>The first line is the class name <code>Cart</code>. The second line is the field <code>itemCount</code>. The third line is the method <code>addItem</code>. The three lines together are one box. Only <code>class Cart</code> would leave both the data and the verb unknown.</p>
 <p>Asha adds two tickets, <code>12</code> and <code>13</code>. What will the size and the ids look like? Guess the line before the output.</p>
-<figure class="code"><figcaption><span>OrderLink.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> ShopTicket {
+<figure class="code code--runnable"><figcaption><span>OrderLink.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> ShopTicket {
     <span class="tok-k">final</span> <span class="tok-k">int</span> id;
 
     ShopTicket(<span class="tok-k">int</span> id) {
@@ -392,7 +392,7 @@ method addItem</code></pre></figure>
         shopper.add(<span class="tok-k">new</span> ShopTicket(<span class="tok-n">13</span>));
         System.out.println(shopper.summary());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Asha orders 2 ids 12,13</code></pre></figure>
 <p><code>name</code> is <code>Asha</code>. After two <code>add</code> calls, <code>size</code> is <code>2</code>. The loop writes <code>12</code>, then a comma, then <code>13</code>. There is no comma before the first id, because <code>i &gt; 0</code> is false the first time. This list is the association. An <code>int</code> does not give these ids.</p>
@@ -441,6 +441,6 @@ method addItem</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

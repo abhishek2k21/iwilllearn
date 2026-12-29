@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -197,7 +197,7 @@
 <p>Rate limit 600 per minute hai to average 10 per second banti hai. Client ek second mein 600 bhej de to baaki minute khaali rahega, isliye kai APIs chhoti burst limit bhi rakhti hain.</p>
 <h3 id="hi-code-mein-pagination-aur-idempotency"><a href="#hi-code-mein-pagination-aur-idempotency" tabindex="-1">Code mein pagination aur idempotency</a></h3>
 <p>Program dono cheezein dikhata hai: offset page par duplicate, cursor page par koi duplicate nahi, aur key par replay. Guess karo: offset ke doosre page mein kaun sa id dobara aayega?</p>
-<figure class="code"><figcaption><span>ApiDesignDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>ApiDesignDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.Map;
@@ -236,7 +236,7 @@
         }
         System.out.println(<span class="tok-s">&quot;orders created: &quot;</span> + ordersByKey.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>offset page1: [9, 8, 7]
 offset page2: [7, 6, 5]
@@ -246,7 +246,7 @@ attempt 2: replay order 101
 attempt 3: replay order 101
 orders created: 1</code></pre></figure>
 <p>Doosra program retry ka faisla dikhata hai: kaun sa status dobara bhejna hai, kaun sa nahi.</p>
-<figure class="code"><figcaption><span>RetryPolicyDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Retry only 429 and 5xx; a 400 or 404 fails the same way again.</span>
+<figure class="code code--runnable"><figcaption><span>RetryPolicyDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Retry only 429 and 5xx; a 400 or 404 fails the same way again.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RetryPolicyDemo {
     <span class="tok-k">static</span> String decision(<span class="tok-k">int</span> status) {
         <span class="tok-k">if</span> (status == <span class="tok-n">429</span>) <span class="tok-k">return</span> <span class="tok-s">&quot;wait for Retry-After, then retry&quot;</span>;
@@ -260,7 +260,7 @@ orders created: 1</code></pre></figure>
             System.out.println(status + <span class="tok-s">&quot;: &quot;</span> + decision(status));
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>200: done
 400: do not retry
@@ -388,7 +388,7 @@ RateLimit-Reset: 42
 <p>A limit of 600 per minute averages 10 per second, so many APIs also keep a small burst limit.</p>
 <h3 id="en-pagination-and-idempotency-in-code"><a href="#en-pagination-and-idempotency-in-code" tabindex="-1">Pagination and idempotency in code</a></h3>
 <p>This program shows both: a duplicate on the offset page, none on the cursor page, and a replay on the key. Guess first: which id appears again on the second offset page?</p>
-<figure class="code"><figcaption><span>ApiDesignDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>ApiDesignDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.Map;
@@ -427,7 +427,7 @@ RateLimit-Reset: 42
         }
         System.out.println(<span class="tok-s">&quot;orders created: &quot;</span> + ordersByKey.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>offset page1: [9, 8, 7]
 offset page2: [7, 6, 5]
@@ -437,7 +437,7 @@ attempt 2: replay order 101
 attempt 3: replay order 101
 orders created: 1</code></pre></figure>
 <p>A second program shows the retry decision: which status to resend, and which to stop on.</p>
-<figure class="code"><figcaption><span>RetryPolicyDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Retry only 429 and 5xx; a 400 or 404 fails the same way again.</span>
+<figure class="code code--runnable"><figcaption><span>RetryPolicyDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Retry only 429 and 5xx; a 400 or 404 fails the same way again.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RetryPolicyDemo {
     <span class="tok-k">static</span> String decision(<span class="tok-k">int</span> status) {
         <span class="tok-k">if</span> (status == <span class="tok-n">429</span>) <span class="tok-k">return</span> <span class="tok-s">&quot;wait for Retry-After, then retry&quot;</span>;
@@ -451,7 +451,7 @@ orders created: 1</code></pre></figure>
             System.out.println(status + <span class="tok-s">&quot;: &quot;</span> + decision(status));
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>200: done
 400: do not retry
@@ -523,6 +523,6 @@ RateLimit-Reset: 42
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

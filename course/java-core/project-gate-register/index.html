@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -165,7 +165,7 @@
 <p>Teeno containers apna-apna kaam saaf tareeke se sambhalte hain: <code>swipes</code> batata hai &quot;kul kitni baar card laga&quot;, <code>seen</code> batata hai &quot;kya yeh insaan pehle aa chuka hai&quot;, aur <code>fee</code> batata hai &quot;iski fees kitni hai&quot;.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle chaar swipes par poora gate register chalao aur dono sizes, sorted receipt lines, aur final total dekho.</p>
-<figure class="code"><figcaption><span>GateRegister.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>GateRegister.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 <span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.HashSet;
@@ -200,7 +200,7 @@
         }
         System.out.println(total);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4
 3
@@ -210,7 +210,7 @@ Rahul 40
 130</code></pre></figure>
 <p><code>swipes</code> ne chaaron events rakhe, <code>seen</code> ne <code>&quot;Rahul&quot;</code> ko filter karke <code>unique</code> ka size <code>3</code> rakha, aur <code>Collections.sort</code> ne receipt ko <code>Aman</code>, <code>Meera</code>, <code>Rahul</code> ke order mein print kiya. <code>40 + 50 + 40</code> milkar <code>130</code> bana, yani doosre swipe par bill nahi bana.</p>
 <p>Ab sirf <code>HashSet.add</code> ke us boolean check ko alag se dekho jo duplicate rokta hai.</p>
-<figure class="code"><figcaption><span>SecondSwipe.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<figure class="code code--runnable"><figcaption><span>SecondSwipe.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> SecondSwipe {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -219,7 +219,7 @@ Rahul 40
         System.out.println(seen.add(<span class="tok-s">&quot;Rahul&quot;</span>));
         System.out.println(seen.add(<span class="tok-s">&quot;Rahul&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
@@ -296,7 +296,7 @@ false</code></pre></figure>
 <p>Each structure handles its own job cleanly: <code>swipes</code> answers &quot;how many entries happened?&quot;, <code>seen</code> answers &quot;have we billed this person yet?&quot;, and <code>fee</code> answers &quot;how much do they owe?&quot;.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, run the complete gate register on four swipes and trace both sizes, the sorted receipt lines, and the final total.</p>
-<figure class="code"><figcaption><span>GateRegister.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>GateRegister.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 <span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.HashSet;
@@ -331,7 +331,7 @@ false</code></pre></figure>
         }
         System.out.println(total);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4
 3
@@ -341,7 +341,7 @@ Rahul 40
 130</code></pre></figure>
 <p><code>swipes</code> kept all 4 events, <code>seen</code> filtered <code>&quot;Rahul&quot;</code> down to one entry in <code>unique</code> (size <code>3</code>), and <code>Collections.sort</code> ordered the receipt <code>Aman</code>, <code>Meera</code>, <code>Rahul</code>. Adding <code>40 + 50 + 40</code> gives <code>130</code>, confirming the second swipe was not billed.</p>
 <p>Next, isolate the exact <code>HashSet.add</code> boolean check that drives the deduplication step.</p>
-<figure class="code"><figcaption><span>SecondSwipe.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<figure class="code code--runnable"><figcaption><span>SecondSwipe.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> SecondSwipe {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -350,7 +350,7 @@ Rahul 40
         System.out.println(seen.add(<span class="tok-s">&quot;Rahul&quot;</span>));
         System.out.println(seen.add(<span class="tok-s">&quot;Rahul&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
@@ -403,6 +403,6 @@ false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

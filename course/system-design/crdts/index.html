@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -172,7 +172,7 @@
 <ul><li><strong>Hard invariant toot jaata hai.</strong> PN-Counter <code>balance &gt;= 0</code> enforce nahi kar sakta: do partitioned regions dono 100 dekhte hain, dono 80 ka withdrawal le lete hain, aur merged balance -60 ho jaata hai. Seat oversell bhi wahi shape hai. Hard limit ko coordination chahiye — consensus ya leader (<code>leader-election</code> chapter), CRDT nahi.</li><li><strong>Tombstone growth.</strong> OR-Set ke remove tag hamesha ke liye chhod jaate hain jab tak collect na hon, aur jaldi collect karo toh deleted item zinda ho jaata hai. Causal stability pakki hone ke baad hi collect karo.</li><li><strong>Replica-id explosion.</strong> Slots device ya user se key hon toh har counter laakhon entries le ghumega. Pehle region ya server replica par aggregate karo.</li><li><strong>LWW clock skew.</strong> Tez clock har conflict jeet-ti hai, woh bhi jo use haarna chahiye tha. Jahan concurrent write khona dukhta hai, wahan LWW kabhi mat use karo.</li><li><strong>Partition mein stale reads.</strong> Convergence eventual hai: jab tak replicas state exchange na karein, har ek apna local view dikhata hai. Yeh <code>cap</code> chapter wala AP sauda hai, bug nahi — par product ko use jhelna padega.</li><li><strong>Merge idempotent na ho.</strong> Wahi state dobara milne se value badal jaaye toh duplicate gossip double-count karega. <code>merge(A, A) = A</code> ko alag se test karo, jaise neeche wala example karta hai.</li></ul>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle PN-Counter merge, teen tarah check: seedha, ulta (commutative), purani state se dobara (idempotent). Pehle value ka andaaza lagao.</p>
-<figure class="code"><figcaption><span>PnCounterMerge.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>PnCounterMerge.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PnCounterMerge {
     <span class="tok-c">// P = increments per replica, N = decrements per replica.</span>
@@ -207,7 +207,7 @@
         <span class="tok-k">long</span>[] pAgain = merge(pAB, pA), nAgain = merge(nAB, nA);
         System.out.println(<span class="tok-s">&quot;merged again with A, value=&quot;</span> + value(pAgain, nAgain));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>value A=5
 value B=6
@@ -216,7 +216,7 @@ merge(B,A) same value=7
 merged again with A, value=7</code></pre></figure>
 <p>Line by line: <code>merge</code> har slot par <code>Math.max</code> hai, aur kuch nahi. <code>value</code> <code>P</code> ka sum minus <code>N</code> ka sum hai. Dono order mein merge 7 deta hai (commutative), aur result ko A ki purani state se dobara merge karne par bhi 7 rehta hai (idempotent) — duplicate gossip double-count nahi kar sakta. (Yahan output haath se trace kiye gaye hain; har number upar wale arrays se banta hai.)</p>
 <p>Doosra, OR-Set jahan remove aur concurrent re-add takraate hain. Andaaza lagao <code>sku-9</code> bachega ya nahi.</p>
-<figure class="code"><figcaption><span>OrSetMerge.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeMap;
+<figure class="code code--runnable"><figcaption><span>OrSetMerge.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeMap;
 <span class="tok-k">import</span> java.util.TreeSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> OrSetMerge {
@@ -263,7 +263,7 @@ merged again with A, value=7</code></pre></figure>
         merged.remove(<span class="tok-s">&quot;sku-9&quot;</span>); <span class="tok-c">// now the remover has observed tag-2 as well</span>
         System.out.println(<span class="tok-s">&quot;after observed remove, sku-9 present=&quot;</span> + merged.contains(<span class="tok-s">&quot;sku-9&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>after merge, sku-9 present=true
 after observed remove, sku-9 present=false</code></pre></figure>
@@ -351,7 +351,7 @@ after observed remove, sku-9 present=false</code></pre></figure>
 <ul><li><strong>Hard invariants break.</strong> A PN-Counter cannot enforce <code>balance &gt;= 0</code>: two partitioned regions each see 100, each accepts a withdrawal of 80, and the merged balance is -60. Overselling seats is the same shape. Hard limits need coordination — consensus or a leader (the <code>leader-election</code> chapter), not a CRDT.</li><li><strong>Tombstone growth.</strong> OR-Set removes leave tags forever unless collected, and collecting too early resurrects deleted items. Collect only after causal stability is established.</li><li><strong>Replica-id explosion.</strong> Slots keyed by device or user make every counter carry millions of entries. Aggregate per region or server replica first.</li><li><strong>LWW clock skew.</strong> A fast clock wins every conflict, including ones it should lose. Never use LWW where losing a concurrent write hurts.</li><li><strong>Stale reads during partition.</strong> Convergence is eventual: until replicas exchange state, each shows its local view. That is the AP bargain from the <code>cap</code> chapter, not a bug — but the product must tolerate it.</li><li><strong>Merge that is not idempotent.</strong> If receiving the same state twice changes the value, duplicate gossip double-counts. Test <code>merge(A, A) = A</code> explicitly, as the example below does.</li></ul>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, a PN-Counter merge, checked three ways: forward, reversed (commutative), and merged again with an old state (idempotent). Guess the merged value before reading the output.</p>
-<figure class="code"><figcaption><span>PnCounterMerge.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>PnCounterMerge.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PnCounterMerge {
     <span class="tok-c">// P = increments per replica, N = decrements per replica.</span>
@@ -386,7 +386,7 @@ after observed remove, sku-9 present=false</code></pre></figure>
         <span class="tok-k">long</span>[] pAgain = merge(pAB, pA), nAgain = merge(nAB, nA);
         System.out.println(<span class="tok-s">&quot;merged again with A, value=&quot;</span> + value(pAgain, nAgain));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>value A=5
 value B=6
@@ -395,7 +395,7 @@ merge(B,A) same value=7
 merged again with A, value=7</code></pre></figure>
 <p>Line by line: <code>merge</code> is per-slot <code>Math.max</code> and nothing else. <code>value</code> sums <code>P</code> minus <code>N</code>. Merging in either order gives 7 (commutative), and merging the result with A's old state again still gives 7 (idempotent) — duplicate gossip cannot double-count. (Outputs here are hand-traced; every number follows from the arrays above.)</p>
 <p>Second, an OR-Set where a remove and a concurrent re-add collide. Guess whether <code>sku-9</code> survives.</p>
-<figure class="code"><figcaption><span>OrSetMerge.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeMap;
+<figure class="code code--runnable"><figcaption><span>OrSetMerge.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeMap;
 <span class="tok-k">import</span> java.util.TreeSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> OrSetMerge {
@@ -442,7 +442,7 @@ merged again with A, value=7</code></pre></figure>
         merged.remove(<span class="tok-s">&quot;sku-9&quot;</span>); <span class="tok-c">// now the remover has observed tag-2 as well</span>
         System.out.println(<span class="tok-s">&quot;after observed remove, sku-9 present=&quot;</span> + merged.contains(<span class="tok-s">&quot;sku-9&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>after merge, sku-9 present=true
 after observed remove, sku-9 present=false</code></pre></figure>
@@ -499,6 +499,6 @@ after observed remove, sku-9 present=false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

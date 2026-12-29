@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -171,7 +171,7 @@
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>extends</code> (Inheritance)</th><th scope="col">Field (Composition)</th></tr></thead><tbody><tr><th scope="row">Rishta</th><td><strong>Is-a</strong> (<code>StaffCard</code> ek <code>MessCard</code> hai)</td><td><strong>Has-a</strong> (<code>StaffCard</code> ke paas <code>desk</code> hai)</td></tr><tr><th scope="row">Syntax</th><td><code>class StaffCard extends MessCard</code></td><td>Class ke andar <code>String desk;</code></td></tr><tr><th scope="row">Kab sahi hai</th><td>Jab child parent ki jagah use ho sake</td><td>Jab object bas koi value ya helper rakhta ho</td></tr><tr><th scope="row">Common pitfall</th><td>Sirf ek helper method ke liye extend karna</td><td>Parent mein no-arg constructor na hone par <code>super(...)</code> bhoolna</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle, <code>StaffCard</code> <code>MessCard</code> se <code>label()</code> inherit karta hai aur apna <code>desk</code> field wa <code>full()</code> method jodta hai.</p>
-<figure class="code"><figcaption><span>StaffDesk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaffDesk {
+<figure class="code code--runnable"><figcaption><span>StaffDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaffDesk {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the child keeps its own desk and uses the parent's label</span>
         StaffCard card = <span class="tok-k">new</span> StaffCard(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-s">&quot;gate&quot;</span>);
@@ -204,14 +204,14 @@
     String full() {
         <span class="tok-k">return</span> label() + <span class="tok-s">&quot; &quot;</span> + desk;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 gate
 Meera gate</code></pre></figure>
 <p><code>new StaffCard(&quot;Meera&quot;, &quot;gate&quot;)</code> ko trace karo: <code>super(name)</code> pehle <code>MessCard(&quot;Meera&quot;)</code> chala kar <code>private</code> <code>name</code> set karta hai, phir <code>this.desk = &quot;gate&quot;</code> chalta hai, aur baad mein <code>full()</code> inherited <code>label()</code> method call karta hai.</p>
 <p>Agle example mein do <code>StaffCard</code> objects apne-apne alag <code>name</code> aur <code>desk</code> values rakhte hain.</p>
-<figure class="code"><figcaption><span>TwoStaff.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TwoStaff {
+<figure class="code code--runnable"><figcaption><span>TwoStaff.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TwoStaff {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// each child object has its own inherited name</span>
         StaffCard a = <span class="tok-k">new</span> StaffCard(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-s">&quot;north&quot;</span>);
@@ -240,13 +240,13 @@ Meera gate</code></pre></figure>
         <span class="tok-k">super</span>(name);
         <span class="tok-k">this</span>.desk = desk;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 south</code></pre></figure>
 <p><code>a</code> aur <code>b</code> <code>MessCard</code> ka <code>label()</code> method code share karte hain, lekin har <code>new StaffCard(...)</code> heap par apne alag <code>name</code> aur <code>desk</code> slots banata hai.</p>
 <p>Aakhiri example mein bina naye fields wali child class (<code>Junior</code>) ko bhi <code>super(name)</code> call karne ke liye constructor likhna padta hai.</p>
-<figure class="code"><figcaption><span>JuniorDesk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JuniorDesk {
+<figure class="code code--runnable"><figcaption><span>JuniorDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JuniorDesk {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the child constructor must call super</span>
         Junior card = <span class="tok-k">new</span> Junior(<span class="tok-s">&quot;Rahul&quot;</span>);
@@ -270,7 +270,7 @@ south</code></pre></figure>
     Junior(String name) {
         <span class="tok-k">super</span>(name);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Rahul</code></pre></figure>
 <p>Dhyan do ki <code>new Junior()</code> compile nahi hoga kyunki <code>MessCard</code> mein zero-argument constructor nahi hai aur constructors inherit nahi hote.</p>
@@ -351,7 +351,7 @@ south</code></pre></figure>
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>extends</code> (Inheritance)</th><th scope="col">Field (Composition)</th></tr></thead><tbody><tr><th scope="row">Relationship</th><td><strong>Is-a</strong> (<code>StaffCard</code> is a <code>MessCard</code>)</td><td><strong>Has-a</strong> (<code>StaffCard</code> has a <code>desk</code>)</td></tr><tr><th scope="row">Syntax</th><td><code>class StaffCard extends MessCard</code></td><td><code>String desk;</code> inside the class</td></tr><tr><th scope="row">Best used when</th><td>Child must work anywhere parent works</td><td>Object just holds a value or helper</td></tr><tr><th scope="row">Common pitfall</th><td>Extending just to reuse one utility method</td><td>Forgetting <code>super(...)</code> when parent has no empty constructor</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, <code>StaffCard</code> inherits <code>label()</code> from <code>MessCard</code> and adds its own <code>desk</code> field and <code>full()</code> method.</p>
-<figure class="code"><figcaption><span>StaffDesk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaffDesk {
+<figure class="code code--runnable"><figcaption><span>StaffDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaffDesk {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the child keeps its own desk and uses the parent's label</span>
         StaffCard card = <span class="tok-k">new</span> StaffCard(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-s">&quot;gate&quot;</span>);
@@ -384,14 +384,14 @@ south</code></pre></figure>
     String full() {
         <span class="tok-k">return</span> label() + <span class="tok-s">&quot; &quot;</span> + desk;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 gate
 Meera gate</code></pre></figure>
 <p>Trace <code>new StaffCard(&quot;Meera&quot;, &quot;gate&quot;)</code>: <code>super(name)</code> runs <code>MessCard(&quot;Meera&quot;)</code> to set the <code>private</code> <code>name</code> field, then <code>this.desk = &quot;gate&quot;</code> runs, and later <code>full()</code> calls the inherited <code>label()</code> method.</p>
 <p>Next, two <code>StaffCard</code> instances each keep their own separate <code>name</code> and <code>desk</code> values.</p>
-<figure class="code"><figcaption><span>TwoStaff.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TwoStaff {
+<figure class="code code--runnable"><figcaption><span>TwoStaff.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TwoStaff {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// each child object has its own inherited name</span>
         StaffCard a = <span class="tok-k">new</span> StaffCard(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-s">&quot;north&quot;</span>);
@@ -420,13 +420,13 @@ Meera gate</code></pre></figure>
         <span class="tok-k">super</span>(name);
         <span class="tok-k">this</span>.desk = desk;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 south</code></pre></figure>
 <p><code>a</code> and <code>b</code> share the <code>label()</code> method code from <code>MessCard</code>, but each <code>new StaffCard(...)</code> allocates its own <code>name</code> and <code>desk</code> slots on the heap.</p>
 <p>Finally, even a child class with no new fields (<code>Junior</code>) must declare a constructor calling <code>super(name)</code> when the parent has no zero-argument constructor.</p>
-<figure class="code"><figcaption><span>JuniorDesk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JuniorDesk {
+<figure class="code code--runnable"><figcaption><span>JuniorDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JuniorDesk {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the child constructor must call super</span>
         Junior card = <span class="tok-k">new</span> Junior(<span class="tok-s">&quot;Rahul&quot;</span>);
@@ -450,7 +450,7 @@ south</code></pre></figure>
     Junior(String name) {
         <span class="tok-k">super</span>(name);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Rahul</code></pre></figure>
 <p>Notice that <code>new Junior()</code> would fail to compile because <code>MessCard</code> has no zero-argument constructor and constructors are not inherited.</p>
@@ -501,6 +501,6 @@ south</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

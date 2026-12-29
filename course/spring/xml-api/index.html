@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -188,7 +188,7 @@ Card save(<span class="tok-a">@RequestBody</span> Card card) {
 <p>Kaun sa chunoon? Tags aayein to <code>DocumentBuilder</code> chuno kyunki field naam se milti hai, aur braces aayein to JSON chuno kyunki course ki body pehle se wahi shape use karti hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Poora card, name aur fee ke saath. Dono lines guess karo.</p>
-<figure class="code"><figcaption><span>ParseCard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.io.ByteArrayInputStream;
+<figure class="code code--runnable"><figcaption><span>ParseCard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.io.ByteArrayInputStream;
 <span class="tok-k">import</span> java.nio.charset.StandardCharsets;
 <span class="tok-k">import</span> javax.xml.parsers.DocumentBuilderFactory;
 <span class="tok-k">import</span> org.w3c.dom.Element;
@@ -209,13 +209,13 @@ Card save(<span class="tok-a">@RequestBody</span> Card card) {
         <span class="tok-k">var</span> doc = builder.parse(<span class="tok-k">new</span> ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
         <span class="tok-k">return</span> doc.getDocumentElement();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 40</code></pre></figure>
 <p>Pehli line name element ka text hai. Doosri line fee element ka text hai. Parser ne tags ka order nahi ginna. Usne naam <code>name</code> aur naam <code>fee</code> dhoondhe. Feature factory pe set hai, builder se pehle. Card mein doctype nahi hai, isliye parse yahin tak aata hai. Koi server in bytes ko HTTP pe nahi sunta.</p>
 <p>Ab fee tag gayab hai. Ek line guess karo. Exception nahi aani chahiye.</p>
-<figure class="code"><figcaption><span>MissingFee.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.io.ByteArrayInputStream;
+<figure class="code code--runnable"><figcaption><span>MissingFee.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.io.ByteArrayInputStream;
 <span class="tok-k">import</span> java.nio.charset.StandardCharsets;
 <span class="tok-k">import</span> javax.xml.parsers.DocumentBuilderFactory;
 <span class="tok-k">import</span> org.w3c.dom.Element;
@@ -241,7 +241,7 @@ Card save(<span class="tok-a">@RequestBody</span> Card card) {
         <span class="tok-k">var</span> doc = builder.parse(<span class="tok-k">new</span> ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
         <span class="tok-k">return</span> doc.getDocumentElement();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>missing</code></pre></figure>
 <p>List ki length 0 hai, isliye <code>missing</code> print hota hai aur method return kar jaati hai. <code>item(0)</code> call nahi hota, isliye null pe crash nahi hota. Name <code>Meera</code> tree mein hai aur is line mein nahi aata. Khali fee tag hota to length 1 hoti aur text khali hota. Yahan tag hi nahi hai.</p>
@@ -336,7 +336,7 @@ Card save(<span class="tok-a">@RequestBody</span> Card card) {
 <p>Which one should you pick? When tags arrive, pick <code>DocumentBuilder</code> because the field is found by name, and when braces arrive, pick JSON because the course body already uses that shape.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>A full card, with name and fee. Guess both lines.</p>
-<figure class="code"><figcaption><span>ParseCard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.io.ByteArrayInputStream;
+<figure class="code code--runnable"><figcaption><span>ParseCard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.io.ByteArrayInputStream;
 <span class="tok-k">import</span> java.nio.charset.StandardCharsets;
 <span class="tok-k">import</span> javax.xml.parsers.DocumentBuilderFactory;
 <span class="tok-k">import</span> org.w3c.dom.Element;
@@ -357,13 +357,13 @@ Card save(<span class="tok-a">@RequestBody</span> Card card) {
         <span class="tok-k">var</span> doc = builder.parse(<span class="tok-k">new</span> ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
         <span class="tok-k">return</span> doc.getDocumentElement();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 40</code></pre></figure>
 <p>The first line is the text of the name element. The second line is the text of the fee element. The parser did not count tag order. It looked up the name <code>name</code> and the name <code>fee</code>. The feature is set on the factory, before the builder. The card has no doctype, so the parse stops at this text. No server listens for these bytes on HTTP.</p>
 <p>Now the fee tag is absent. Guess the one line. There should be no exception.</p>
-<figure class="code"><figcaption><span>MissingFee.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.io.ByteArrayInputStream;
+<figure class="code code--runnable"><figcaption><span>MissingFee.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.io.ByteArrayInputStream;
 <span class="tok-k">import</span> java.nio.charset.StandardCharsets;
 <span class="tok-k">import</span> javax.xml.parsers.DocumentBuilderFactory;
 <span class="tok-k">import</span> org.w3c.dom.Element;
@@ -389,7 +389,7 @@ Card save(<span class="tok-a">@RequestBody</span> Card card) {
         <span class="tok-k">var</span> doc = builder.parse(<span class="tok-k">new</span> ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
         <span class="tok-k">return</span> doc.getDocumentElement();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>missing</code></pre></figure>
 <p>The list length is 0, so <code>missing</code> is printed and the method returns. <code>item(0)</code> is not called, so there is no crash on null. The name <code>Meera</code> is in the tree and does not appear on this line. An empty fee tag would have length 1 and empty text. Here the tag itself is absent.</p>
@@ -437,6 +437,6 @@ Card save(<span class="tok-a">@RequestBody</span> Card card) {
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

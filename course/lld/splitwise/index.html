@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -177,7 +177,7 @@ Settler  balances -&gt; list of payments (from, to, paise)</code></pre></figure>
 <p>Naya split type: ek nayi <code>Split</code> strategy, expense code bina chhue. Kai currency: expense pe currency rakho aur currency ke hisaab se settle karo; chupchaap convert mat karo. Group ke andar group: group ke hisaab se balance, group ke hisaab se settle. Abhi kya nahi banana: graph database. Balance ka map aur ek loop problem settle kar dete hain; har jode ke beech edge wahi hai jise simplification hatata hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>10000 paise ke teen split. 3 logon mein equal. Percent 50, 30, 20. Exact 4000 aur 6000, phir exact 4000 aur 5000. Chaaron line guess karo, khaaskar remainder paisa kahan jaata hai.</p>
-<figure class="code"><figcaption><span>SplitTypes.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SplitTypes {
+<figure class="code code--runnable"><figcaption><span>SplitTypes.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SplitTypes {
     <span class="tok-c">// Equal, percent, and exact splits; shares must sum to the total.</span>
     <span class="tok-k">static</span> String equal(<span class="tok-k">int</span> totalPaise, <span class="tok-k">int</span> people) {
         <span class="tok-k">int</span> base = totalPaise / people;
@@ -227,7 +227,7 @@ Settler  balances -&gt; list of payments (from, to, paise)</code></pre></figure>
         System.out.println(exact(<span class="tok-n">10000</span>, <span class="tok-n">4000</span>, <span class="tok-n">6000</span>));
         System.out.println(exact(<span class="tok-n">10000</span>, <span class="tok-n">4000</span>, <span class="tok-n">5000</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>equal: 3334 3333 3333
 percent: 5000 3000 2000
@@ -235,7 +235,7 @@ exact ok: 4000 6000
 exact rejected: shares sum to 9000</code></pre></figure>
 <p>Kul check karo: 3334 + 3333 + 3333 = 10000, isliye remainder paisa gayab hone ki jagah pehle insaan ke paas hai. Percent share 5000 + 3000 + 2000 = 10000; aakhiri share kul minus pehle diye hue ke roop mein gina jaata hai, jo rounding ka bacha hua hissa sokh leta hai. Exact 4000 + 6000 = 10000 pass hota hai, jabki 4000 + 5000 = 9000 mana hota hai aur koi expense record nahi hota. Har raasta ya kul ke barabar judta hai ya mana karta hai.</p>
 <p>Ab balance aur settlement. Asha chaaron ke liye 1200 deti hai. Bala chaaron ke liye 800 deta hai. Chitra Asha aur Bala ke liye 400 deti hai. Amount yahan padhne ke liye rupye mein hain; code dono haal mein integer rakhta hai. Chaar balance aur settlement payment guess karo.</p>
-<figure class="code"><figcaption><span>SettleDebts.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<figure class="code code--runnable"><figcaption><span>SettleDebts.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">class</span> Ledger {
@@ -296,7 +296,7 @@ exact rejected: shares sum to 9000</code></pre></figure>
         ledger.printBalances();
         ledger.settle();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Asha balance 500
 Bala balance 100
@@ -386,7 +386,7 @@ Settler  balances -&gt; list of payments (from, to, paise)</code></pre></figure>
 <p>New split type: one new <code>Split</code> strategy, expense code untouched. Multiple currencies: store currency on the expense and settle per currency; do not convert silently. Groups within groups: balances per group, settled per group. What not to build yet: a graph database. A map of balances and a loop settle the problem; edges between every pair are exactly what simplification removes.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Three splits of 10000 paise. Equal among 3 people. Percent 50, 30, 20. Exact 4000 and 6000, then exact 4000 and 5000. Guess all four lines, especially where the remainder paisa goes.</p>
-<figure class="code"><figcaption><span>SplitTypes.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SplitTypes {
+<figure class="code code--runnable"><figcaption><span>SplitTypes.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SplitTypes {
     <span class="tok-c">// Equal, percent, and exact splits; shares must sum to the total.</span>
     <span class="tok-k">static</span> String equal(<span class="tok-k">int</span> totalPaise, <span class="tok-k">int</span> people) {
         <span class="tok-k">int</span> base = totalPaise / people;
@@ -436,7 +436,7 @@ Settler  balances -&gt; list of payments (from, to, paise)</code></pre></figure>
         System.out.println(exact(<span class="tok-n">10000</span>, <span class="tok-n">4000</span>, <span class="tok-n">6000</span>));
         System.out.println(exact(<span class="tok-n">10000</span>, <span class="tok-n">4000</span>, <span class="tok-n">5000</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>equal: 3334 3333 3333
 percent: 5000 3000 2000
@@ -444,7 +444,7 @@ exact ok: 4000 6000
 exact rejected: shares sum to 9000</code></pre></figure>
 <p>Check the sums: 3334 + 3333 + 3333 = 10000, so the remainder paisa sits with the first person instead of vanishing. Percent shares 5000 + 3000 + 2000 = 10000; the last share is computed as total minus already given, which absorbs any rounding leftover. Exact 4000 + 6000 = 10000 passes, while 4000 + 5000 = 9000 is rejected and no expense is recorded. Every path either sums to the total or refuses.</p>
 <p>Now balances and settlement. Asha pays 1200 for all four. Bala pays 800 for all four. Chitra pays 400 for Asha and Bala. Amounts here are rupees for readability; the code keeps integers either way. Guess the four balances and the settlement payments.</p>
-<figure class="code"><figcaption><span>SettleDebts.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<figure class="code code--runnable"><figcaption><span>SettleDebts.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">class</span> Ledger {
@@ -505,7 +505,7 @@ exact rejected: shares sum to 9000</code></pre></figure>
         ledger.printBalances();
         ledger.settle();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Asha balance 500
 Bala balance 100
@@ -559,6 +559,6 @@ payments 2</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

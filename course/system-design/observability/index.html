@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -189,7 +189,7 @@
 <h3 id="hi-estimation-series-aur-budget"><a href="#hi-estimation-series-aur-budget" tabindex="-1">Estimation: series aur budget</a></h3>
 <p>20 × 4 × 5 = 400 series; 10 buckets ~4,000 per instance. 100,000 users ka <code>user_id</code> base metric ko ek label se 40,000,000 series le jaata hai. Budget: 99.95% par 2,000,000 requests = 1,000 failures; burn 14.4 ek ghante 30-din budget ka 2% kharch karta hai. Chhote guna-bhaag tay karte hain paging kaam karegi ya system girega.</p>
 <p>Pehla program: high-cardinality label ke saath aur bina series counts.</p>
-<figure class="code"><figcaption><span>CardinalityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// One unbounded label multiplies series by its value count.</span>
+<figure class="code code--runnable"><figcaption><span>CardinalityDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// One unbounded label multiplies series by its value count.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> CardinalityDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> endpoints = <span class="tok-n">20</span>;
@@ -203,13 +203,13 @@
         System.out.println(<span class="tok-s">&quot;with histogram buckets=&quot;</span> + base * buckets);
         System.out.println(<span class="tok-s">&quot;adding user_id label=&quot;</span> + base * users);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>base series=400
 with histogram buckets=4000
 adding user_id label=40000000</code></pre></figure>
 <p>Doosra program: ek ghante ke traffic se burn rate, aur paging ka faisla.</p>
-<figure class="code"><figcaption><span>BurnRateDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Burn rate: observed error ratio over the SLO's allowed ratio.</span>
+<figure class="code code--runnable"><figcaption><span>BurnRateDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Burn rate: observed error ratio over the SLO's allowed ratio.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> BurnRateDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> slo = <span class="tok-n">0.999</span>;              <span class="tok-c">// 99.9% success target</span>
@@ -226,7 +226,7 @@ adding user_id label=40000000</code></pre></figure>
             budgetPercentInHour);
         System.out.println(<span class="tok-s">&quot;page=&quot;</span> + (burnRate &gt;= <span class="tok-n">14.4</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>error ratio=1.4400%
 burn rate=14.4x
@@ -333,7 +333,7 @@ page=false</code></pre></figure>
 <h3 id="en-estimation-series-and-budget"><a href="#en-estimation-series-and-budget" tabindex="-1">Estimation: series and budget</a></h3>
 <p>20 × 4 × 5 = 400 series; 10 buckets make ~4,000 per instance. <code>user_id</code> for 100,000 users takes the base metric to 40,000,000 series from one label. Budget: 99.95% over 2,000,000 requests allows 1,000 failures; burn 14.4 for an hour spends 2% of a 30-day budget. Small multiplications decide whether paging works or the system falls over.</p>
 <p>The first program computes series counts with and without a high-cardinality label.</p>
-<figure class="code"><figcaption><span>CardinalityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// One unbounded label multiplies series by its value count.</span>
+<figure class="code code--runnable"><figcaption><span>CardinalityDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// One unbounded label multiplies series by its value count.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> CardinalityDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> endpoints = <span class="tok-n">20</span>;
@@ -347,13 +347,13 @@ page=false</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;with histogram buckets=&quot;</span> + base * buckets);
         System.out.println(<span class="tok-s">&quot;adding user_id label=&quot;</span> + base * users);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>base series=400
 with histogram buckets=4000
 adding user_id label=40000000</code></pre></figure>
 <p>The second program computes a burn rate from one hour of traffic and decides whether to page.</p>
-<figure class="code"><figcaption><span>BurnRateDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Burn rate: observed error ratio over the SLO's allowed ratio.</span>
+<figure class="code code--runnable"><figcaption><span>BurnRateDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Burn rate: observed error ratio over the SLO's allowed ratio.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> BurnRateDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> slo = <span class="tok-n">0.999</span>;              <span class="tok-c">// 99.9% success target</span>
@@ -370,7 +370,7 @@ adding user_id label=40000000</code></pre></figure>
             budgetPercentInHour);
         System.out.println(<span class="tok-s">&quot;page=&quot;</span> + (burnRate &gt;= <span class="tok-n">14.4</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>error ratio=1.4400%
 burn rate=14.4x
@@ -429,6 +429,6 @@ page=false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

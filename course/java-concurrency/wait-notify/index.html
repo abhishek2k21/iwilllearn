@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -174,7 +174,7 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">Kya hota hai</th><th scope="col">Mitigation</th></tr></thead><tbody><tr><th scope="row">Monitor ke bina <code>wait</code>/<code>notify</code></th><td><code>IllegalMonitorStateException</code></td><td>Teeno sirf usi object par <code>synchronized</code> mein</td></tr><tr><th scope="row"><code>while</code> ke bajaye <code>if</code></th><td>Spurious wakeup thread ko condition false hote hue aage badha deta hai</td><td>Jagne ke baad flag ko hamesha <code>while</code> loop mein dobara check karo</td></tr><tr><th scope="row">Wait se pehle notify, flag nahi</th><td>Signal kho jaata hai aur waiter hamesha ke liye so jaata hai</td><td>Usi lock ke andar, wait se pehle check hone wale flag se guard karo</td></tr><tr><th scope="row">Mixed conditions, <code>notify()</code></th><td>Galat waiter jagta, dobara wait; sahi kabhi nahi chalta</td><td><code>notifyAll()</code>, ya har condition ka alag <code>Condition</code></td></tr><tr><th scope="row"><code>synchronized</code> ke andar spin</th><td>Writer kabhi ghus hi nahi sakta; self-deadlock hota hai</td><td><code>wait()</code> use karo, jo park rehte hue monitor chhod deta hai</td></tr><tr><th scope="row"><code>InterruptedException</code> nigal jaana</th><td>Rukne ki request gayab ho jaati hai aur waiter latak sakta hai</td><td>Interrupt flag restore karke bahar niklo, jaise sample karta hai</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Waiter <code>ready</code> false hote hue <code>wait()</code> call karta hai. Writer <code>100</code> store karta hai, flag set karta hai, aur <code>notifyAll()</code> call karta hai. Joins ke baad wali line guess karo.</p>
-<figure class="code"><figcaption><span>WaitForScore.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WaitForScore {
+<figure class="code code--runnable"><figcaption><span>WaitForScore.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WaitForScore {
     <span class="tok-k">static</span> <span class="tok-k">final</span> Object box = <span class="tok-k">new</span> Object();
     <span class="tok-k">static</span> <span class="tok-k">int</span> score = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> ready = <span class="tok-l">false</span>;
@@ -204,12 +204,12 @@
         writer.join();
         System.out.println(score);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p>Writer pehle chale to <code>ready</code> pehle se <code>true</code>, waiter loop mein ghusta hi nahi. Waiter pehle chale to woh park hokar monitor chhodta hai; writer <code>score = 100</code>, <code>ready = true</code>, notify karke nikalta hai; waiter monitor lekar <code>ready</code> dobara check karke bahar aata hai. Dono raaston par joins print se pehle hote hain.</p>
 <p><code>ready</code> true se shuru hota hai. Guess karo loop <code>wait()</code> call karega ya nahi.</p>
-<figure class="code"><figcaption><span>FlagBeforeWait.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FlagBeforeWait {
+<figure class="code code--runnable"><figcaption><span>FlagBeforeWait.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FlagBeforeWait {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// a true flag skips wait, so an early signal is not required</span>
         <span class="tok-k">final</span> Object box = <span class="tok-k">new</span> Object();
@@ -222,7 +222,7 @@
             System.out.println(<span class="tok-s">&quot;already &quot;</span> + score);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>already 100</code></pre></figure>
 <p>Pehli check par condition true hai, body chalta hi nahi. Signal ki zaroorat nahi, flag khabar liye hue hai. <code>ready</code> false hota aur notify pehle ho chuka hota, bina flag ke, to <code>wait()</code> bina bache signal so jaata. Woh version jaan-boojh kar nahi chalaya gaya.</p>
@@ -305,7 +305,7 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">What happens</th><th scope="col">Mitigation</th></tr></thead><tbody><tr><th scope="row"><code>wait</code> or <code>notify</code> without the monitor</th><td><code>IllegalMonitorStateException</code> at runtime</td><td>Call all three only inside <code>synchronized</code> on that same object</td></tr><tr><th scope="row"><code>if</code> instead of <code>while</code></th><td>A spurious wakeup lets the thread proceed with the condition false</td><td>Always re-check the flag in a <code>while</code> loop after waking</td></tr><tr><th scope="row">Notify before wait, no flag</th><td>The signal is lost and the waiter sleeps forever</td><td>Guard with a flag checked before waiting, under the same lock</td></tr><tr><th scope="row"><code>notify()</code> with mixed conditions</th><td>The wrong waiter wakes, re-waits, and the right one never runs</td><td>Use <code>notifyAll()</code>, or separate <code>Condition</code> objects per condition</td></tr><tr><th scope="row">Spin inside <code>synchronized</code></th><td>The writer can never enter; self-deadlock</td><td>Use <code>wait()</code>, which releases the monitor while parked</td></tr><tr><th scope="row">Swallowing <code>InterruptedException</code></th><td>The stop request disappears and the waiter may hang</td><td>Restore the interrupt flag and exit, as the sample does</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>The waiter calls <code>wait()</code> while <code>ready</code> is false. The writer stores <code>100</code>, sets the flag, and calls <code>notifyAll()</code>. Guess the line after the joins.</p>
-<figure class="code"><figcaption><span>WaitForScore.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WaitForScore {
+<figure class="code code--runnable"><figcaption><span>WaitForScore.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WaitForScore {
     <span class="tok-k">static</span> <span class="tok-k">final</span> Object box = <span class="tok-k">new</span> Object();
     <span class="tok-k">static</span> <span class="tok-k">int</span> score = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">boolean</span> ready = <span class="tok-l">false</span>;
@@ -335,12 +335,12 @@
         writer.join();
         System.out.println(score);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p>Writer first: <code>ready</code> is already <code>true</code>, the waiter never enters the loop. Waiter first: it parks and releases the monitor; the writer sets <code>score = 100</code>, <code>ready = true</code>, notifies, exits; the waiter re-acquires, re-checks, and leaves. Both joins precede the print.</p>
 <p><code>ready</code> starts true. Guess whether the loop calls <code>wait()</code>.</p>
-<figure class="code"><figcaption><span>FlagBeforeWait.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FlagBeforeWait {
+<figure class="code code--runnable"><figcaption><span>FlagBeforeWait.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FlagBeforeWait {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// a true flag skips wait, so an early signal is not required</span>
         <span class="tok-k">final</span> Object box = <span class="tok-k">new</span> Object();
@@ -353,7 +353,7 @@
             System.out.println(<span class="tok-s">&quot;already &quot;</span> + score);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>already 100</code></pre></figure>
 <p>The condition is true at once, so the body never runs; the flag already carries the news. Were <code>ready</code> false after an unrecorded notify, <code>wait()</code> would sleep with no signal left. That version is deliberately not run.</p>
@@ -403,6 +403,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

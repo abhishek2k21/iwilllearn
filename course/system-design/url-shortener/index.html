@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -195,7 +195,7 @@ Location: https://example.com/courses/system-design/url-shortener</code></pre></
   expires_at TIMESTAMPTZ
 );</code></pre></figure>
 <p>Yeh program counter value ko base 62 mein encode karke decode karta hai. Alphabet order digits, lowercase, uppercase hai; dono methods ko is par agree karna padta hai. Negative value aur alphabet se bahar ka character reject hota hai.</p>
-<figure class="code"><figcaption><span>Base62Codec.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Base62Codec {
+<figure class="code code--runnable"><figcaption><span>Base62Codec.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Base62Codec {
     <span class="tok-c">// Alphabet order is part of the format: digits, lowercase, uppercase</span>
     <span class="tok-k">static</span> <span class="tok-k">final</span> String ALPHABET =
         <span class="tok-s">&quot;0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;</span>;
@@ -249,7 +249,7 @@ Location: https://example.com/courses/system-design/url-shortener</code></pre></
             System.out.println(e.getMessage());
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0 -&gt; 0
 61 -&gt; Z
@@ -260,7 +260,7 @@ padded -&gt; 0004c92
 bad character: -</code></pre></figure>
 <p>Index 61 par <code>Z</code> hai, aakhri symbol; 62 do digits par jaata hai, <code>10</code>, jaise decimal mein 9 ke baad 10.</p>
 <p>Doosra program hash codes collision retry ke saath dikhata hai, sirf 2 characters (62^2 = 3,844 codes) mein taaki takraav aasaani se dikhe; yeh URLs wahan takraate hain. Asli system 7 characters aur mazboot hash use karta hai, par shape wahi hai: code doosre URL ke paas ho to salt jodkar dobara hash karo; wahi URL ke paas ho to reuse karo.</p>
-<figure class="code"><figcaption><span>CollisionRetry.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>CollisionRetry.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> CollisionRetry {
     <span class="tok-k">static</span> <span class="tok-k">final</span> String ALPHABET =
@@ -310,7 +310,7 @@ bad character: -</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;size: &quot;</span> + store.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>https://example.com/redis -&gt; D0 (salt 0)
 collision: D0 taken, retry with salt 1
@@ -422,7 +422,7 @@ Location: https://example.com/courses/system-design/url-shortener</code></pre></
   expires_at TIMESTAMPTZ
 );</code></pre></figure>
 <p>This program encodes a counter value in base 62 and decodes it back. Alphabet order is digits, lowercase, uppercase; both methods must agree on it. Negative values and characters outside the alphabet are rejected.</p>
-<figure class="code"><figcaption><span>Base62Codec.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Base62Codec {
+<figure class="code code--runnable"><figcaption><span>Base62Codec.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Base62Codec {
     <span class="tok-c">// Alphabet order is part of the format: digits, lowercase, uppercase</span>
     <span class="tok-k">static</span> <span class="tok-k">final</span> String ALPHABET =
         <span class="tok-s">&quot;0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;</span>;
@@ -476,7 +476,7 @@ Location: https://example.com/courses/system-design/url-shortener</code></pre></
             System.out.println(e.getMessage());
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0 -&gt; 0
 61 -&gt; Z
@@ -487,7 +487,7 @@ padded -&gt; 0004c92
 bad character: -</code></pre></figure>
 <p>Index 61 is <code>Z</code>, the last symbol; 62 rolls over to <code>10</code>, like 10 after 9 in decimal.</p>
 <p>The second program shows hash codes with collision retry, using only 2 characters (62^2 = 3,844 codes) so a clash is easy to see; these URLs were picked because they clash there. A real system uses 7 characters and a stronger hash, but the shape is the same: code taken by another URL, add a salt and rehash; taken by the same URL, reuse it.</p>
-<figure class="code"><figcaption><span>CollisionRetry.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>CollisionRetry.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> CollisionRetry {
     <span class="tok-k">static</span> <span class="tok-k">final</span> String ALPHABET =
@@ -537,7 +537,7 @@ bad character: -</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;size: &quot;</span> + store.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>https://example.com/redis -&gt; D0 (salt 0)
 collision: D0 taken, retry with salt 1
@@ -595,6 +595,6 @@ size: 2</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

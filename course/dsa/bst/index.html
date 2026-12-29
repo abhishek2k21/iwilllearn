@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -180,7 +180,7 @@
 <p>Search <code>v</code> ko <code>n.value</code> se compare karta hai: barabar ho to <code>true</code>, chhota ho to left, bada ho to right.</p>
 <h4 id="hi-22-a-missing-key"><a href="#hi-22-a-missing-key" tabindex="-1">2.2 A missing key</a></h4>
 <p>Search <code>3</code> <code>5</code> se left <code>2</code> pe jaati hai. <code>3 &gt; 2</code>, isliye right. <code>2</code> ka right <code>null</code> hai. Search <code>false</code> return karti hai. <code>8</code> aur <code>1</code> is walk mein nahi aate. Search <code>5</code> root pe milta hai. Walk <code>1</code> tak nahi jaati.</p>
-<figure class="code"><figcaption><span>BstDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> BstNode {
+<figure class="code code--runnable"><figcaption><span>BstDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> BstNode {
     <span class="tok-k">int</span> value;
     BstNode left, right;
     BstNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -216,7 +216,7 @@
         System.out.println(search(root, <span class="tok-n">8</span>));
         System.out.println(search(root, <span class="tok-n">3</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1 2 5 8
 true
@@ -226,7 +226,7 @@ false</code></pre></figure>
 <p>Keys ke beech ek space hone se line <code>1 2 5 8</code> banti hai—left chhota aur right bada hone se yeh sorted hai.</p>
 <h4 id="hi-32-leftmost-node"><a href="#hi-32-leftmost-node" tabindex="-1">3.2 Leftmost node</a></h4>
 <p><code>min</code> tab tak left jaata hai jab tak left <code>null</code> na ho: doosre sample mein <code>7 -&gt; 3 -&gt; 1</code> par rukkar <code>1</code> aur root <code>7</code> print hota hai (largest key rightmost node <code>9</code> hota).</p>
-<figure class="code"><figcaption><span>BstMin.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> BNode {
+<figure class="code code--runnable"><figcaption><span>BstMin.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> BNode {
     <span class="tok-k">int</span> value;
     BNode left, right;
     BNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -249,7 +249,7 @@ false</code></pre></figure>
         System.out.println(min(root));
         System.out.println(root.value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 7</code></pre></figure>
@@ -260,7 +260,7 @@ false</code></pre></figure>
  1  3   7  9</code></pre></figure>
 <p>Insert <code>5, 2, 8, 1, 3, 7, 9</code> ke baad line <code>1 2 3 5 7 8 9</code> hai. <code>1</code> leaf hai, uski jagah null, line <code>2 3 5 7 8 9</code>. <code>8</code> ke do children hain. Right ka minimum <code>9</code> copy hota hai, phir successor delete hota hai. Line <code>2 3 5 7 9</code>. Phir <code>2</code> ka ek child <code>3</code> upar aata hai. Line <code>3 5 7 9</code>. Missing <code>4</code> line nahi badalta. Time O(h) hai.</p>
 <h4 id="hi-42-two-children-and-a-missing-key"><a href="#hi-42-two-children-and-a-missing-key" tabindex="-1">4.2 Two children, and a missing key</a></h4>
-<figure class="code"><figcaption><span>BstDelete.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> BNode {
+<figure class="code code--runnable"><figcaption><span>BstDelete.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> BNode {
     <span class="tok-k">int</span> value;
     BNode left, right;
     BNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -315,7 +315,7 @@ false</code></pre></figure>
         root = delete(root, <span class="tok-n">4</span>);
         System.out.println(line(root));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1 2 3 5 7 8 9
 2 3 5 7 8 9
@@ -326,7 +326,7 @@ false</code></pre></figure>
 <h3 id="hi-5-validate-kth-smallest-and-lca"><a href="#hi-5-validate-kth-smallest-and-lca" tabindex="-1">5. Validate, Kth Smallest, and LCA</a></h3>
 <h4 id="hi-51-bounds-inorder-rank-and-split-point"><a href="#hi-51-bounds-inorder-rank-and-split-point" tabindex="-1">5.1 Bounds, inorder rank, and split point</a></h4>
 <ul><li><strong>Validate BST:</strong> Har node apne ancestors se ek <code>(min, max)</code> limit inherit karta hai—sirf <code>left &lt; node &lt; right</code> check karna kaafi nahi kyunki left subtree ke andar koi node root se bada ho sakta hai.</li><li><strong>Kth smallest:</strong> Kyunki inorder keys ko sorted order mein visit karta hai, <code>k</code>-th visit kiya gaya node hi <code>k</code>-th smallest hota hai.</li><li><strong>LCA:</strong> Root se neeche chalo—agar <code>p</code> aur <code>q</code> dono chhote hain to left jao, dono bade hain to right jao; jahan dono alag disha mein jaayein (ya <code>n</code> se match karein), wahi Lowest Common Ancestor hai. Yeh split-point walk maan kar chalti hai ki <code>p</code> aur <code>q</code> dono BST mein maujood hain; agar ek ya dono keys absent hon to yeh galat ancestor (ya <code>null</code>) de sakti hai, isliye zaroorat ho to pehle membership check karo.</li></ul>
-<figure class="code"><figcaption><span>BstExtras.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> ENode {
+<figure class="code code--runnable"><figcaption><span>BstExtras.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> ENode {
     <span class="tok-k">int</span> value;
     ENode left, right;
     ENode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -372,7 +372,7 @@ false</code></pre></figure>
         System.out.println(kthSmallest(root, <span class="tok-n">1</span>));
         System.out.println(lca(root, <span class="tok-n">1</span>, <span class="tok-n">3</span>).value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 3
@@ -388,7 +388,7 @@ false</code></pre></figure>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Naye BST <code>{6, 2, 8, 0, 4}</code> mein <code>0</code> aur <code>4</code> ka LCA kya hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> LCA <code>2</code> hai. <code>0</code> aur <code>4</code> dono <code>6</code> se chhote hain isliye walk left mein <code>2</code> par jaati hai, jahan <code>0 &lt; 2 &lt; 4</code> unhe alag kar deta hai.</p>
-<figure class="code"><figcaption><span>Dsa14Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa14Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa14Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa14Q1 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         <span class="tok-k">int</span> value;
         Node left, right;
@@ -414,12 +414,12 @@ false</code></pre></figure>
         <span class="tok-k">for</span> (<span class="tok-k">int</span> v : <span class="tok-k">new</span> <span class="tok-k">int</span>[]{<span class="tok-n">6</span>, <span class="tok-n">2</span>, <span class="tok-n">8</span>, <span class="tok-n">0</span>, <span class="tok-n">4</span>}) root = insert(root, v);
         System.out.println(lca(root, <span class="tok-n">0</span>, <span class="tok-n">4</span>).value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure></div></details>
 <ol start="2"><li>Naye BST <code>{7, 3, 9, 1}</code> mein search <code>4</code> <code>false</code> deta hai. Walk kaun se nodes ko dekhti hai, aur kahan rukti hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>false</code>. Walk <code>7</code> phir <code>3</code> dekhti hai, aur <code>3</code> ke right <code>null</code> pe rukti hai (<code>4 &lt; 7</code> left, <code>4 &gt; 3</code> right). <code>9</code> aur <code>1</code> is walk mein nahi aate.</p>
-<figure class="code"><figcaption><span>Dsa14Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa14Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa14Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa14Q2 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         <span class="tok-k">int</span> value;
         Node left, right;
@@ -448,13 +448,13 @@ false</code></pre></figure>
         System.out.println(found);
         System.out.println(seen);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 7 3</code></pre></figure></div></details>
 <ol start="3"><li><code>{5, 2, 8, 1}</code> mein <code>2</code>nd smallest key kaun si hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>2</code>, kyunki inorder <code>1, 2, 5, 8</code> visit karta hai aur doosra node <code>2</code> hai.</p>
-<figure class="code"><figcaption><span>Dsa14Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa14Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa14Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa14Q3 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node { <span class="tok-k">int</span> v; Node left, right; Node(<span class="tok-k">int</span> v) { <span class="tok-k">this</span>.v = v; } }
     <span class="tok-k">static</span> <span class="tok-k">void</span> kth(Node n, <span class="tok-k">int</span> k, <span class="tok-k">int</span>[] state) {
         <span class="tok-k">if</span> (n == <span class="tok-l">null</span> || state[<span class="tok-n">0</span>] &gt;= k) <span class="tok-k">return</span>;
@@ -470,7 +470,7 @@ false</code></pre></figure>
         kth(r, <span class="tok-n">2</span>, state);
         System.out.println(state[<span class="tok-n">1</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -548,7 +548,7 @@ false</code></pre></figure>
 <p>Search compares <code>v</code> with <code>n.value</code>: if equal, return <code>true</code>; if smaller, go left; if larger, go right.</p>
 <h4 id="en-22-a-missing-key"><a href="#en-22-a-missing-key" tabindex="-1">2.2 A missing key</a></h4>
 <p>Search for <code>3</code> goes from <code>5</code> to <code>2</code>, then to a null right, and returns <code>false</code>. <code>8</code> and <code>1</code> are not on this walk. Search for <code>5</code> matches at the root and does not reach <code>1</code>.</p>
-<figure class="code"><figcaption><span>BstDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> BstNode {
+<figure class="code code--runnable"><figcaption><span>BstDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> BstNode {
     <span class="tok-k">int</span> value;
     BstNode left, right;
     BstNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -584,7 +584,7 @@ false</code></pre></figure>
         System.out.println(search(root, <span class="tok-n">8</span>));
         System.out.println(search(root, <span class="tok-n">3</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1 2 5 8
 true
@@ -594,7 +594,7 @@ false</code></pre></figure>
 <p>With one space between keys, the output is <code>1 2 5 8</code>—sorted because left is smaller and right is larger.</p>
 <h4 id="en-32-leftmost-node"><a href="#en-32-leftmost-node" tabindex="-1">3.2 Leftmost node</a></h4>
 <p><code>min</code> walks left until <code>left</code> is <code>null</code>: on the second sample it walks <code>7 -&gt; 3 -&gt; 1</code>, printing <code>1</code> and root <code>7</code> (the largest key would be the rightmost node, <code>9</code>).</p>
-<figure class="code"><figcaption><span>BstMin.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> BNode {
+<figure class="code code--runnable"><figcaption><span>BstMin.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> BNode {
     <span class="tok-k">int</span> value;
     BNode left, right;
     BNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -617,7 +617,7 @@ false</code></pre></figure>
         System.out.println(min(root));
         System.out.println(root.value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 7</code></pre></figure>
@@ -628,7 +628,7 @@ false</code></pre></figure>
  1  3   7  9</code></pre></figure>
 <p>After <code>5, 2, 8, 1, 3, 7, 9</code>, the line is <code>1 2 3 5 7 8 9</code>. <code>1</code> is a leaf, so its place becomes null and the line is <code>2 3 5 7 8 9</code>. <code>8</code> has two children. The right minimum <code>9</code> is copied, then that successor is deleted. The line is <code>2 3 5 7 9</code>. Then the one child <code>3</code> of <code>2</code> moves up. The line is <code>3 5 7 9</code>. The missing <code>4</code> does not change it. The time is O(h).</p>
 <h4 id="en-42-two-children-and-a-missing-key"><a href="#en-42-two-children-and-a-missing-key" tabindex="-1">4.2 Two children, and a missing key</a></h4>
-<figure class="code"><figcaption><span>BstDelete.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> BNode {
+<figure class="code code--runnable"><figcaption><span>BstDelete.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> BNode {
     <span class="tok-k">int</span> value;
     BNode left, right;
     BNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -683,7 +683,7 @@ false</code></pre></figure>
         root = delete(root, <span class="tok-n">4</span>);
         System.out.println(line(root));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1 2 3 5 7 8 9
 2 3 5 7 8 9
@@ -694,7 +694,7 @@ false</code></pre></figure>
 <h3 id="en-5-validate-kth-smallest-and-lca"><a href="#en-5-validate-kth-smallest-and-lca" tabindex="-1">5. Validate, Kth Smallest, and LCA</a></h3>
 <h4 id="en-51-bounds-inorder-rank-and-split-point"><a href="#en-51-bounds-inorder-rank-and-split-point" tabindex="-1">5.1 Bounds, inorder rank, and split point</a></h4>
 <ul><li><strong>Validate BST:</strong> Each node inherits a <code>(min, max)</code> ceiling from its ancestors—checking only <code>left &lt; node &lt; right</code> is not enough because a node deep in the left subtree could still exceed the root.</li><li><strong>Kth smallest:</strong> Since inorder visits keys in sorted order, the <code>k</code>-th visited node is the <code>k</code>-th smallest.</li><li><strong>LCA:</strong> Walk from the root—if both <code>p</code> and <code>q</code> are smaller, go left; if both are larger, go right; the split point where they diverge (or match <code>n</code>) is the Lowest Common Ancestor. Note that this split-point walk assumes both <code>p</code> and <code>q</code> exist in the BST; if one or both keys are absent, it can return a misleading ancestor (or <code>null</code>), so verify both keys exist first if absence is possible.</li></ul>
-<figure class="code"><figcaption><span>BstExtras.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> ENode {
+<figure class="code code--runnable"><figcaption><span>BstExtras.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> ENode {
     <span class="tok-k">int</span> value;
     ENode left, right;
     ENode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -740,7 +740,7 @@ false</code></pre></figure>
         System.out.println(kthSmallest(root, <span class="tok-n">1</span>));
         System.out.println(lca(root, <span class="tok-n">1</span>, <span class="tok-n">3</span>).value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 3
@@ -756,7 +756,7 @@ false</code></pre></figure>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>On a new BST built from <code>{6, 2, 8, 0, 4}</code>, what is the LCA of <code>0</code> and <code>4</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The LCA is <code>2</code>. Both <code>0</code> and <code>4</code> are smaller than <code>6</code> so the walk moves left to <code>2</code>, where <code>0 &lt; 2 &lt; 4</code> splits them.</p>
-<figure class="code"><figcaption><span>Dsa14Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa14Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa14Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa14Q1 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         <span class="tok-k">int</span> value;
         Node left, right;
@@ -782,12 +782,12 @@ false</code></pre></figure>
         <span class="tok-k">for</span> (<span class="tok-k">int</span> v : <span class="tok-k">new</span> <span class="tok-k">int</span>[]{<span class="tok-n">6</span>, <span class="tok-n">2</span>, <span class="tok-n">8</span>, <span class="tok-n">0</span>, <span class="tok-n">4</span>}) root = insert(root, v);
         System.out.println(lca(root, <span class="tok-n">0</span>, <span class="tok-n">4</span>).value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure></div></details>
 <ol start="2"><li>On a new BST <code>{7, 3, 9, 1}</code>, search for <code>4</code> returns <code>false</code>. Which nodes does the walk see, and where does it stop?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> It is <code>false</code>. The walk sees <code>7</code> and then <code>3</code>, and stops on the <code>null</code> right child of <code>3</code> (<code>4 &lt; 7</code> goes left; <code>4 &gt; 3</code> goes right). <code>9</code> and <code>1</code> are not visited.</p>
-<figure class="code"><figcaption><span>Dsa14Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa14Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa14Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa14Q2 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         <span class="tok-k">int</span> value;
         Node left, right;
@@ -816,13 +816,13 @@ false</code></pre></figure>
         System.out.println(found);
         System.out.println(seen);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 7 3</code></pre></figure></div></details>
 <ol start="3"><li>On <code>{5, 2, 8, 1}</code>, what is the <code>2</code>nd smallest key?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>2</code>, because inorder visits <code>1, 2, 5, 8</code> and the second visited node is <code>2</code>.</p>
-<figure class="code"><figcaption><span>Dsa14Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa14Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa14Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa14Q3 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node { <span class="tok-k">int</span> v; Node left, right; Node(<span class="tok-k">int</span> v) { <span class="tok-k">this</span>.v = v; } }
     <span class="tok-k">static</span> <span class="tok-k">void</span> kth(Node n, <span class="tok-k">int</span> k, <span class="tok-k">int</span>[] state) {
         <span class="tok-k">if</span> (n == <span class="tok-l">null</span> || state[<span class="tok-n">0</span>] &gt;= k) <span class="tok-k">return</span>;
@@ -838,7 +838,7 @@ false</code></pre></figure>
         kth(r, <span class="tok-n">2</span>, state);
         System.out.println(state[<span class="tok-n">1</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -877,6 +877,6 @@ false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

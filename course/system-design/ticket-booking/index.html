@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -202,7 +202,7 @@ RETURNING seat_id;
 CREATE UNIQUE INDEX one_booking_per_seat
   ON bookings (show_id, seat_id) WHERE status = 'CONFIRMED';</code></pre></figure>
 <p>Pehla program logical clock ke saath hold dikhata hai, taaki expiry trace karna aasan ho. Time sale khulne se seconds mein hai.</p>
-<figure class="code"><figcaption><span>SeatHold.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>SeatHold.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> SeatHold {
@@ -245,7 +245,7 @@ CREATE UNIQUE INDEX one_booking_per_seat
         confirm(<span class="tok-s">&quot;A12&quot;</span>, <span class="tok-s">&quot;buyer1&quot;</span>, <span class="tok-n">310</span>);
         confirm(<span class="tok-s">&quot;A12&quot;</span>, <span class="tok-s">&quot;buyer2&quot;</span>, <span class="tok-n">320</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0s buyer1 holds A12 until 300s
 10s buyer2 cannot hold A12
@@ -254,7 +254,7 @@ CREATE UNIQUE INDEX one_booking_per_seat
 310s buyer1 confirm failed for A12, refund if paid
 320s buyer2 booked A12</code></pre></figure>
 <p>Doosra program general admission ke liye optimistic locking dikhata hai: version number ticket count ki hifazat karta hai, aur purana version oversell ki jagah fail ho jaata hai.</p>
-<figure class="code"><figcaption><span>GeneralAdmission.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GeneralAdmission {
+<figure class="code code--runnable"><figcaption><span>GeneralAdmission.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GeneralAdmission {
     <span class="tok-c">// Shared inventory: tickets left, and a version that changes per sale</span>
     <span class="tok-k">static</span> <span class="tok-k">int</span> available = <span class="tok-n">2</span>;
     <span class="tok-k">static</span> <span class="tok-k">int</span> version = <span class="tok-n">7</span>;
@@ -280,7 +280,7 @@ CREATE UNIQUE INDEX one_booking_per_seat
         buy(<span class="tok-s">&quot;B&quot;</span>, version);
         buy(<span class="tok-s">&quot;C&quot;</span>, version);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A bought, available 1, version 8
 B failed: version 7, available 1
@@ -400,7 +400,7 @@ RETURNING seat_id;
 CREATE UNIQUE INDEX one_booking_per_seat
   ON bookings (show_id, seat_id) WHERE status = 'CONFIRMED';</code></pre></figure>
 <p>The first program models a hold with a logical clock, so expiry is easy to trace. Time is in seconds from the sale opening.</p>
-<figure class="code"><figcaption><span>SeatHold.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>SeatHold.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> SeatHold {
@@ -443,7 +443,7 @@ CREATE UNIQUE INDEX one_booking_per_seat
         confirm(<span class="tok-s">&quot;A12&quot;</span>, <span class="tok-s">&quot;buyer1&quot;</span>, <span class="tok-n">310</span>);
         confirm(<span class="tok-s">&quot;A12&quot;</span>, <span class="tok-s">&quot;buyer2&quot;</span>, <span class="tok-n">320</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0s buyer1 holds A12 until 300s
 10s buyer2 cannot hold A12
@@ -452,7 +452,7 @@ CREATE UNIQUE INDEX one_booking_per_seat
 310s buyer1 confirm failed for A12, refund if paid
 320s buyer2 booked A12</code></pre></figure>
 <p>The second program shows optimistic locking for general admission: a version number guards the ticket count, and a stale version fails instead of overselling.</p>
-<figure class="code"><figcaption><span>GeneralAdmission.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GeneralAdmission {
+<figure class="code code--runnable"><figcaption><span>GeneralAdmission.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GeneralAdmission {
     <span class="tok-c">// Shared inventory: tickets left, and a version that changes per sale</span>
     <span class="tok-k">static</span> <span class="tok-k">int</span> available = <span class="tok-n">2</span>;
     <span class="tok-k">static</span> <span class="tok-k">int</span> version = <span class="tok-n">7</span>;
@@ -478,7 +478,7 @@ CREATE UNIQUE INDEX one_booking_per_seat
         buy(<span class="tok-s">&quot;B&quot;</span>, version);
         buy(<span class="tok-s">&quot;C&quot;</span>, version);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A bought, available 1, version 8
 B failed: version 7, available 1
@@ -537,6 +537,6 @@ C failed: version 9, available 0</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

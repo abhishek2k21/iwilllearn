@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -167,7 +167,7 @@
 <p>Source code mein static multi-line templates ke liye text blocks rakho. Jab runtime values daalni hon, to <code>.formatted(...)</code> ya SQL prepared statements use karo—kabhi bhi raw user input ko <code>+</code> se SQL text block mein mat jodo.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle clean alignment ke saath do-line ki SQL query likhein aur <code>System.out.print</code> se print karein.</p>
-<figure class="code"><figcaption><span>SqlBlock.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SqlBlock {
+<figure class="code code--runnable"><figcaption><span>SqlBlock.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SqlBlock {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// incidental indent is removed</span>
         String sql = <span class="tok-s">&quot;&quot;&quot;
@@ -176,12 +176,12 @@
                 &quot;&quot;&quot;</span>;
         System.out.print(sql);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>select name
 from card</code></pre></figure>
 <p>Agla, inner double quotes escape kiye bina ek JSON snippet likhein.</p>
-<figure class="code"><figcaption><span>JsonBlock.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JsonBlock {
+<figure class="code code--runnable"><figcaption><span>JsonBlock.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JsonBlock {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the closing quotes sit on their own line</span>
         String json = <span class="tok-s">&quot;&quot;&quot;
@@ -189,7 +189,7 @@ from card</code></pre></figure>
                 &quot;&quot;&quot;</span>;
         System.out.print(json);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{&quot;name&quot;:&quot;Meera&quot;}</code></pre></figure>
 <h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
@@ -265,7 +265,7 @@ from card</code></pre></figure>
 <p>Keep text blocks for static multi-line templates in source code. When you need runtime values inside them, pass them through <code>.formatted(...)</code> or SQL prepared-statement parameters—never glue raw user input into a SQL text block with <code>+</code>.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, write a two-line SQL query with clean alignment and print it with <code>System.out.print</code>.</p>
-<figure class="code"><figcaption><span>SqlBlock.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SqlBlock {
+<figure class="code code--runnable"><figcaption><span>SqlBlock.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SqlBlock {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// incidental indent is removed</span>
         String sql = <span class="tok-s">&quot;&quot;&quot;
@@ -274,12 +274,12 @@ from card</code></pre></figure>
                 &quot;&quot;&quot;</span>;
         System.out.print(sql);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>select name
 from card</code></pre></figure>
 <p>Next, write a JSON snippet without escaping inner double quotes.</p>
-<figure class="code"><figcaption><span>JsonBlock.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JsonBlock {
+<figure class="code code--runnable"><figcaption><span>JsonBlock.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> JsonBlock {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the closing quotes sit on their own line</span>
         String json = <span class="tok-s">&quot;&quot;&quot;
@@ -287,7 +287,7 @@ from card</code></pre></figure>
                 &quot;&quot;&quot;</span>;
         System.out.print(json);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>{&quot;name&quot;:&quot;Meera&quot;}</code></pre></figure>
 <h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
@@ -337,6 +337,6 @@ from card</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

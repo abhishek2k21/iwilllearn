@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -163,7 +163,7 @@
 <figure class="code code--out"><figcaption><span>Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>pre[0] = a[0];
 pre[i] = pre[i - 1] + a[i];</code></pre></figure>
 <h4 id="hi-12-a-range-sum"><a href="#hi-12-a-range-sum" tabindex="-1">1.2 A range sum</a></h4>
-<figure class="code"><figcaption><span>PrefixSum.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PrefixSum {
+<figure class="code code--runnable"><figcaption><span>PrefixSum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PrefixSum {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">2</span>, <span class="tok-n">1</span>, <span class="tok-n">3</span>, <span class="tok-n">4</span>};
@@ -174,7 +174,7 @@ pre[i] = pre[i - 1] + a[i];</code></pre></figure>
         System.out.println(pre[<span class="tok-n">3</span>]);
         System.out.println(sum);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 8</code></pre></figure>
@@ -184,7 +184,7 @@ pre[i] = pre[i - 1] + a[i];</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>last = a[length - 1]
 a[i] = a[i - 1]    // i end se 1 tak
 a[0] = last</code></pre></figure>
-<figure class="code"><figcaption><span>RotateRight.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RotateRight {
+<figure class="code code--runnable"><figcaption><span>RotateRight.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RotateRight {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">1</span>, <span class="tok-n">2</span>, <span class="tok-n">3</span>, <span class="tok-n">4</span>};
@@ -195,14 +195,14 @@ a[0] = last</code></pre></figure>
         System.out.println(a[<span class="tok-n">1</span>]);
         System.out.println(a[<span class="tok-n">3</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4
 1
 3</code></pre></figure>
 <h4 id="hi-22-rotate-by-k-3-reverse-trick"><a href="#hi-22-rotate-by-k-3-reverse-trick" tabindex="-1">2.2 Rotate by k (3-reverse trick)</a></h4>
 <p>Socho paanch dibbon ki ek train <code>[1, 2, 3, 4, 5]</code> hai, aur aakhri <code>k = 2</code> dibbon ko aage laana hai. Ek-ek karke <code>k</code> baar shift karna <code>O(n * k)</code> lega. Iske bajaye teen baar palat do: pehle poori train palto (<code>5, 4, 3, 2, 1</code>), phir pehle <code>k</code> dibbe palto (<code>4, 5, 3, 2, 1</code>), aur phir baaki <code>n - k</code> dibbe palto (<code>4, 5, 1, 2, 3</code>). Hamesha pehle <code>k = ((k % n) + n) % n</code> se normalize kar lo taaki <code>k &gt;= n</code> aur negative <code>k</code> (left rotation) dono safely wrap ho jaayein. Yeh <code>O(n)</code> time aur <code>O(1)</code> extra space leta hai.</p>
-<figure class="code"><figcaption><span>RotateByK.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>RotateByK.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">public</span> <span class="tok-k">class</span> RotateByK {
     <span class="tok-k">static</span> <span class="tok-k">void</span> reverse(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> l, <span class="tok-k">int</span> r) {
         <span class="tok-k">while</span> (l &lt; r) {
@@ -233,7 +233,7 @@ a[0] = last</code></pre></figure>
         rotate(c, -<span class="tok-n">1</span>);
         System.out.println(Arrays.toString(c));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>[4, 5, 1, 2, 3]
 [4, 5, 1, 2, 3]
@@ -245,7 +245,7 @@ a[0] = last</code></pre></figure>
 <p>Khali array par <code>a[0]</code> crash karega, isliye pehle length check karo. Ek element par loop nahi chalta aur wahi element best hota hai.</p>
 <h4 id="hi-32-all-negative-and-a-zero"><a href="#hi-32-all-negative-and-a-zero" tabindex="-1">3.2 All negative, and a zero</a></h4>
 <p>Teesra sample <code>{0}</code> hai, jahan loop nahi chalta aur output <code>0</code> aata hai—zero ek valid subarray hai.</p>
-<figure class="code"><figcaption><span>KadaneDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> KadaneDemo {
+<figure class="code code--runnable"><figcaption><span>KadaneDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> KadaneDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> maxSum(<span class="tok-k">int</span>[] a) {
         <span class="tok-c">// cur is this stretch, best is the winner so far</span>
         <span class="tok-k">int</span> best = a[<span class="tok-n">0</span>];
@@ -261,7 +261,7 @@ a[0] = last</code></pre></figure>
         System.out.println(maxSum(<span class="tok-k">new</span> <span class="tok-k">int</span>[]{-<span class="tok-n">3</span>, -<span class="tok-n">1</span>, -<span class="tok-n">2</span>}));
         System.out.println(maxSum(<span class="tok-k">new</span> <span class="tok-k">int</span>[]{<span class="tok-n">0</span>}));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>6
 -1
@@ -276,7 +276,7 @@ a[0] = last</code></pre></figure>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Array <code>5, 2, 6, 1</code> pe <code>pre[2]</code> kitna hai, aur woh kaun se indexes ka sum hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>pre[2]</code> <code>13</code> hai. Woh indexes <code>0</code>, <code>1</code>, aur <code>2</code> ka sum hai: <code>5 + 2 + 6</code>. <code>a = {5, 2, 6, 1}</code>. <code>pre[0]</code> seedha <code>5</code> hai. <code>pre[1] = 5 + 2 = 7</code>. <code>pre[2] = 7 + 6 = 13</code>.</p>
-<figure class="code"><figcaption><span>Dsa02Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa02Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa02Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa02Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// prefix at index 2 covers slots 0, 1, and 2</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">5</span>, <span class="tok-n">2</span>, <span class="tok-n">6</span>, <span class="tok-n">1</span>};
@@ -286,13 +286,13 @@ a[0] = last</code></pre></figure>
         System.out.println(pre[<span class="tok-n">2</span>]);
         System.out.println(a[<span class="tok-n">0</span>] + a[<span class="tok-n">1</span>] + a[<span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>13
 13</code></pre></figure></div></details>
 <ol start="2"><li>Array <code>3, 8, 2, 4</code> par indexes <code>1</code> se <code>3</code> ka sum <code>pre[3] - pre[0]</code> kyun hai? <code>pre[3] - pre[1]</code> galat kyun hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>14</code> sahi hai (<code>8 + 2 + 4</code>). <code>pre[3] - pre[1]</code> <code>6</code> deta hai, woh galat hai. Prefix: <code>3, 11, 13, 17</code>. <code>pre[3]</code> poori line <code>17</code> hai, aur <code>pre[0] = 3</code> hatane par <code>14</code> milta hai, jabki <code>pre[1]</code> hatane par <code>8</code> bhi gir jaata hai.</p>
-<figure class="code"><figcaption><span>Dsa02Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa02Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa02Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa02Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// subtract the slot before the range, not the range start</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">3</span>, <span class="tok-n">8</span>, <span class="tok-n">2</span>, <span class="tok-n">4</span>};
@@ -302,13 +302,13 @@ a[0] = last</code></pre></figure>
         System.out.println(pre[<span class="tok-n">3</span>] - pre[<span class="tok-n">0</span>]);
         System.out.println(pre[<span class="tok-n">3</span>] - pre[<span class="tok-n">1</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>14
 6</code></pre></figure></div></details>
 <ol start="3"><li>Array <code>5, 2, 6, 1</code> par prefix ka loop <code>i = 0</code> se kyun nahi chalna chahiye?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>i = 0</code> se loop <code>pre[-1]</code> maangta hai, woh slot hai hi nahi. Sahi shuruaat: <code>pre[0] = a[0] = 5</code>, phir <code>i</code> <code>1</code> se. <code>pre[1] = 7</code>, <code>pre[2] = 13</code>, <code>pre[3] = 14</code>.</p>
-<figure class="code"><figcaption><span>Dsa02Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa02Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa02Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa02Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// seed index 0 by hand, then add from index 1</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">5</span>, <span class="tok-n">2</span>, <span class="tok-n">6</span>, <span class="tok-n">1</span>};
@@ -320,7 +320,7 @@ a[0] = last</code></pre></figure>
         System.out.println(pre[<span class="tok-n">2</span>]);
         System.out.println(pre[<span class="tok-n">3</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>5
 7
@@ -384,7 +384,7 @@ a[0] = last</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>pre[0] = a[0];
 pre[i] = pre[i - 1] + a[i];</code></pre></figure>
 <h4 id="en-12-a-range-sum"><a href="#en-12-a-range-sum" tabindex="-1">1.2 A range sum</a></h4>
-<figure class="code"><figcaption><span>PrefixSum.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PrefixSum {
+<figure class="code code--runnable"><figcaption><span>PrefixSum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PrefixSum {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">2</span>, <span class="tok-n">1</span>, <span class="tok-n">3</span>, <span class="tok-n">4</span>};
@@ -395,7 +395,7 @@ pre[i] = pre[i - 1] + a[i];</code></pre></figure>
         System.out.println(pre[<span class="tok-n">3</span>]);
         System.out.println(sum);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 8</code></pre></figure>
@@ -405,7 +405,7 @@ pre[i] = pre[i - 1] + a[i];</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>last = a[length - 1]
 a[i] = a[i - 1]    // i from the end down to 1
 a[0] = last</code></pre></figure>
-<figure class="code"><figcaption><span>RotateRight.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RotateRight {
+<figure class="code code--runnable"><figcaption><span>RotateRight.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RotateRight {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">1</span>, <span class="tok-n">2</span>, <span class="tok-n">3</span>, <span class="tok-n">4</span>};
@@ -416,14 +416,14 @@ a[0] = last</code></pre></figure>
         System.out.println(a[<span class="tok-n">1</span>]);
         System.out.println(a[<span class="tok-n">3</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4
 1
 3</code></pre></figure>
 <h4 id="en-22-rotate-by-k-3-reverse-trick"><a href="#en-22-rotate-by-k-3-reverse-trick" tabindex="-1">2.2 Rotate by k (3-reverse trick)</a></h4>
 <p>Picture a five-coach train <code>[1, 2, 3, 4, 5]</code> where the last <code>k = 2</code> coaches must move to the front. Shifting one coach at a time <code>k</code> times costs <code>O(n * k)</code>. Instead, reverse three times: reverse the whole train (<code>5, 4, 3, 2, 1</code>), reverse the first <code>k</code> coaches (<code>4, 5, 3, 2, 1</code>), and reverse the remaining <code>n - k</code> coaches (<code>4, 5, 1, 2, 3</code>). Always normalize <code>k = ((k % n) + n) % n</code> first so both <code>k &gt;= n</code> and negative <code>k</code> (left rotation) wrap cleanly. This runs in <code>O(n)</code> time and <code>O(1)</code> extra space.</p>
-<figure class="code"><figcaption><span>RotateByK.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>RotateByK.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">public</span> <span class="tok-k">class</span> RotateByK {
     <span class="tok-k">static</span> <span class="tok-k">void</span> reverse(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> l, <span class="tok-k">int</span> r) {
         <span class="tok-k">while</span> (l &lt; r) {
@@ -454,7 +454,7 @@ a[0] = last</code></pre></figure>
         rotate(c, -<span class="tok-n">1</span>);
         System.out.println(Arrays.toString(c));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>[4, 5, 1, 2, 3]
 [4, 5, 1, 2, 3]
@@ -466,7 +466,7 @@ a[0] = last</code></pre></figure>
 <p>An empty array is not allowed for this method because reading <code>a[0]</code> would crash, so the caller must check the length first. On a single-element array the loop never runs, and that sole element is the best sum even if it is negative.</p>
 <h4 id="en-32-all-negative-and-a-zero"><a href="#en-32-all-negative-and-a-zero" tabindex="-1">3.2 All negative, and a zero</a></h4>
 <p>The third sample is <code>{0}</code>, where the loop does not run and the output is <code>0</code>. Zero is a valid subarray—it neither beats positive windows nor breaks the all-negative rule.</p>
-<figure class="code"><figcaption><span>KadaneDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> KadaneDemo {
+<figure class="code code--runnable"><figcaption><span>KadaneDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> KadaneDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> maxSum(<span class="tok-k">int</span>[] a) {
         <span class="tok-c">// cur is this stretch, best is the winner so far</span>
         <span class="tok-k">int</span> best = a[<span class="tok-n">0</span>];
@@ -482,7 +482,7 @@ a[0] = last</code></pre></figure>
         System.out.println(maxSum(<span class="tok-k">new</span> <span class="tok-k">int</span>[]{-<span class="tok-n">3</span>, -<span class="tok-n">1</span>, -<span class="tok-n">2</span>}));
         System.out.println(maxSum(<span class="tok-k">new</span> <span class="tok-k">int</span>[]{<span class="tok-n">0</span>}));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>6
 -1
@@ -497,7 +497,7 @@ a[0] = last</code></pre></figure>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>On the array <code>5, 2, 6, 1</code>, what is <code>pre[2]</code>, and which indexes does that sum cover?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>pre[2]</code> is <code>13</code>. That sum covers indexes <code>0</code>, <code>1</code>, and <code>2</code>: <code>5 + 2 + 6</code>. <code>a</code> is <code>{5, 2, 6, 1}</code>. <code>pre[0]</code> is <code>5</code> by itself. <code>pre[1]</code> is <code>5 + 2 = 7</code>. <code>pre[2]</code> is <code>7 + 6 = 13</code>.</p>
-<figure class="code"><figcaption><span>Dsa02Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa02Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa02Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa02Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// prefix at index 2 covers slots 0, 1, and 2</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">5</span>, <span class="tok-n">2</span>, <span class="tok-n">6</span>, <span class="tok-n">1</span>};
@@ -507,13 +507,13 @@ a[0] = last</code></pre></figure>
         System.out.println(pre[<span class="tok-n">2</span>]);
         System.out.println(a[<span class="tok-n">0</span>] + a[<span class="tok-n">1</span>] + a[<span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>13
 13</code></pre></figure></div></details>
 <ol start="2"><li>On <code>3, 8, 2, 4</code>, why is the sum from indexes <code>1</code> through <code>3</code> equal to <code>pre[3] - pre[0]</code>? Why is <code>pre[3] - pre[1]</code> wrong?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>14</code> is right (<code>8 + 2 + 4</code>). <code>pre[3] - pre[1]</code> is <code>6</code>, and that is wrong. The prefix is <code>3, 11, 13, 17</code>. <code>pre[3]</code> is <code>17</code>, and subtracting <code>pre[0] = 3</code> leaves <code>14</code>, whereas subtracting <code>pre[1]</code> drops <code>8</code> as well.</p>
-<figure class="code"><figcaption><span>Dsa02Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa02Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa02Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa02Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// subtract the slot before the range, not the range start</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">3</span>, <span class="tok-n">8</span>, <span class="tok-n">2</span>, <span class="tok-n">4</span>};
@@ -523,13 +523,13 @@ a[0] = last</code></pre></figure>
         System.out.println(pre[<span class="tok-n">3</span>] - pre[<span class="tok-n">0</span>]);
         System.out.println(pre[<span class="tok-n">3</span>] - pre[<span class="tok-n">1</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>14
 6</code></pre></figure></div></details>
 <ol start="3"><li>On <code>5, 2, 6, 1</code>, why should the prefix loop not start at <code>i = 0</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> A loop from <code>i = 0</code> asks for <code>pre[-1]</code>, and that slot does not exist. The safe start writes <code>pre[0] = a[0] = 5</code>, then lets <code>i</code> begin at <code>1</code>.</p>
-<figure class="code"><figcaption><span>Dsa02Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa02Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa02Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa02Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// seed index 0 by hand, then add from index 1</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">5</span>, <span class="tok-n">2</span>, <span class="tok-n">6</span>, <span class="tok-n">1</span>};
@@ -541,7 +541,7 @@ a[0] = last</code></pre></figure>
         System.out.println(pre[<span class="tok-n">2</span>]);
         System.out.println(pre[<span class="tok-n">3</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>5
 7
@@ -583,6 +583,6 @@ a[0] = last</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

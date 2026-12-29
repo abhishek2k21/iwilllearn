@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -166,7 +166,7 @@
 <p>Array <code>{1, 2}</code> par hum <code>i = 0</code> aur khali path se shuru karte hain. Pehli call <code>1</code> ko skip karti hai (<code>i</code> <code>1</code> hota hai, path ab bhi khali), aur uske andar <code>2</code> ko bhi skip karne par <code>i = 2</code> par <code>-</code> print hota hai, jabki <code>2</code> ko lene par <code>2</code> print hota hai.</p>
 <p>Wapas <code>i = 0</code> par <code>1</code> ko lene par path <code>1</code> banta hai: <code>2</code> ko skip karne par <code>1</code> print hota hai, aur <code>2</code> ko lene par <code>1,2</code> print hota hai.</p>
 <p>Neeche diya code isi order ko chalata hai: <code>main</code> ek <code>StringBuilder</code> banata hai, <code>go</code> ko <code>{1, 2}</code> deta hai, aur poora <code>out</code> ek line par print karta hai.</p>
-<figure class="code"><figcaption><span>SubsetDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SubsetDemo {
+<figure class="code code--runnable"><figcaption><span>SubsetDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SubsetDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> go(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> i, String path, StringBuilder out) {
         <span class="tok-k">if</span> (i == a.length) {
             <span class="tok-k">if</span> (out.length() &gt; <span class="tok-n">0</span>) out.append(<span class="tok-s">'|'</span>);
@@ -183,7 +183,7 @@
         go(<span class="tok-k">new</span> <span class="tok-k">int</span>[]{<span class="tok-n">1</span>, <span class="tok-n">2</span>}, <span class="tok-n">0</span>, <span class="tok-s">&quot;&quot;</span>, out);
         System.out.println(out);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>-|2|1|1,2</code></pre></figure>
 <h4 id="hi-22-how-to-read-the-print"><a href="#hi-22-how-to-read-the-print" tabindex="-1">2.2 How to read the print</a></h4>
@@ -191,7 +191,7 @@
 <h4 id="hi-31-put-the-choice-back"><a href="#hi-31-put-the-choice-back" tabindex="-1">3.1 Put the choice back</a></h4>
 <p><code>A</code> aur <code>B</code> par dono <code>used</code> flags <code>false</code> se shuru hote hain. Pehle index <code>0</code> (<code>A</code>) lekar <code>used[0] = true</code> karte hain; andar <code>A</code> skip hokar <code>B</code> milta hai aur <code>AB</code> print hota hai, phir lautne par <code>used[1]</code> aur <code>used[0]</code> <code>false</code> ho jaate hain.</p>
 <p>Phir index <code>1</code> (<code>B</code>) lekar <code>used[1] = true</code> karte hain; andar <code>A</code> free milne par <code>BA</code> print hota hai, aur undo dono ko free kar deta hai.</p>
-<figure class="code"><figcaption><span>PermDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PermDemo {
+<figure class="code code--runnable"><figcaption><span>PermDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PermDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> go(<span class="tok-k">char</span>[] a, <span class="tok-k">boolean</span>[] used, String path, StringBuilder out) {
         <span class="tok-k">if</span> (path.length() == a.length) {
             <span class="tok-k">if</span> (out.length() &gt; <span class="tok-n">0</span>) out.append(<span class="tok-s">' '</span>);
@@ -211,14 +211,14 @@
         go(<span class="tok-k">new</span> <span class="tok-k">char</span>[]{<span class="tok-s">'A'</span>, <span class="tok-s">'B'</span>}, <span class="tok-k">new</span> <span class="tok-k">boolean</span>[<span class="tok-n">2</span>], <span class="tok-s">&quot;&quot;</span>, out);
         System.out.println(out);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>AB BA</code></pre></figure>
 <p><code>continue</code> method ko khatam kiye bina us index ko chhod deta hai, taaki aap used letter ko explore karne ke bajaye agle free index par ja sakein. Agar aap <code>used[i] = false</code> bhool jaayein to <code>A</code> used hi reh jaata hai aur <code>BA</code> kabhi shuru nahi hota.</p>
 <h4 id="hi-41-duplicates-and-pruning-n-queens"><a href="#hi-41-duplicates-and-pruning-n-queens" tabindex="-1">4.1 Duplicates and pruning (N-Queens)</a></h4>
 <p>Duplicates handling ko aise samjhein jaise aapke paas do bilkul ek jaisi safed shirts hon—pehle kapde sort karein taaki ek jaise items saath aa jaayein, phir ek hi level par doosri safed shirt tabhi chhod dein jab pehli ko abhi skip kiya gaya ho. Subsets mein <code>Arrays.sort(a)</code> ke baad <code>if (i &gt; start &amp;&amp; a[i] == a[i - 1]) continue;</code> duplicate subsets rokta hai, aur permutations mein <code>if (i &gt; 0 &amp;&amp; a[i] == a[i - 1] &amp;&amp; !used[i - 1]) continue;</code> duplicate branches rokta hai.</p>
 <p>Pruning ka matlab hai galat raaste ko poora bharne se pehle hi kaat dena, jaise N-Queens mein do queens ko ek column ya diagonal par rakhte hi aage ki rows try hi na karna. <code>col[c]</code>, <code>diag1[r - c + n]</code>, aur <code>diag2[r + c]</code> arrays se har check <code>O(1)</code> mein hota hai; <code>n = 4</code> par poora <code>4^4 = 256</code> boards banane ke bajaye pruning sirf <code>2</code> valid solutions ginti hai.</p>
-<figure class="code"><figcaption><span>NQueensCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NQueensCount {
+<figure class="code code--runnable"><figcaption><span>NQueensCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NQueensCount {
     <span class="tok-k">static</span> <span class="tok-k">int</span> solve(<span class="tok-k">int</span> r, <span class="tok-k">int</span> n, <span class="tok-k">boolean</span>[] col, <span class="tok-k">boolean</span>[] d1, <span class="tok-k">boolean</span>[] d2) {
         <span class="tok-k">if</span> (r == n) <span class="tok-k">return</span> <span class="tok-n">1</span>;
         <span class="tok-k">int</span> ways = <span class="tok-n">0</span>;
@@ -236,7 +236,7 @@
         <span class="tok-k">int</span> n = <span class="tok-n">4</span>;
         System.out.println(solve(<span class="tok-n">0</span>, n, <span class="tok-k">new</span> <span class="tok-k">boolean</span>[n], <span class="tok-k">new</span> <span class="tok-k">boolean</span>[<span class="tok-n">2</span> * n], <span class="tok-k">new</span> <span class="tok-k">boolean</span>[<span class="tok-n">2</span> * n]));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <h2 id="hi-dry-run"><a href="#hi-dry-run" tabindex="-1">Dry run</a></h2>
@@ -249,7 +249,7 @@
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li><code>{1, 2}</code> pe skip-first order mein chaar subsets kaun se hain, aur khali subset screen pe kaise dikhta hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> char subsets <code>-</code>, <code>2</code>, <code>1</code>, aur <code>1,2</code> hain. Khali subset screen pe <code>-</code> hai. Skip <code>1</code>, skip <code>2</code>: path khali, dash. Skip <code>1</code>, take <code>2</code>: <code>2</code>. Take <code>1</code>, skip <code>2</code>: <code>1</code>. Take <code>1</code>, take <code>2</code>: <code>1,2</code>.</p>
-<figure class="code"><figcaption><span>Dsa19Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa19Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa19Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa19Q1 {
     <span class="tok-k">static</span> <span class="tok-k">void</span> go(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> i, String path, StringBuilder out) {
         <span class="tok-k">if</span> (i == a.length) {
             <span class="tok-k">if</span> (out.length() &gt; <span class="tok-n">0</span>) out.append(<span class="tok-s">'|'</span>);
@@ -266,12 +266,12 @@
         go(<span class="tok-k">new</span> <span class="tok-k">int</span>[]{<span class="tok-n">1</span>, <span class="tok-n">2</span>}, <span class="tok-n">0</span>, <span class="tok-s">&quot;&quot;</span>, out);
         System.out.println(out);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>-|2|1|1,2</code></pre></figure></div></details>
 <ol start="2"><li>SubsetDemo mein take wali call skip wali call ke baad kyun chalti hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> take baad mein chalti hai kyunki skip wali call code mein upar hai. Woh poori return hone ke baad hi take shuru hoti hai. Isi wajah se print <code>-</code> aur <code>2</code> pehle aate hain. <code>1</code> aur <code>1,2</code> baad mein aate hain.</p>
-<figure class="code"><figcaption><span>Dsa19Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa19Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa19Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa19Q2 {
     <span class="tok-k">static</span> <span class="tok-k">void</span> go(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> i, String path, StringBuilder out) {
         <span class="tok-k">if</span> (i == a.length) {
             <span class="tok-k">if</span> (out.length() &gt; <span class="tok-n">0</span>) out.append(<span class="tok-s">'|'</span>);
@@ -288,12 +288,12 @@
         go(<span class="tok-k">new</span> <span class="tok-k">int</span>[]{<span class="tok-n">1</span>, <span class="tok-n">2</span>}, <span class="tok-n">0</span>, <span class="tok-s">&quot;&quot;</span>, out);
         System.out.println(out);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>-|2|1|1,2</code></pre></figure></div></details>
 <ol start="3"><li>Naye input <code>{1, 2, 2}</code> par bina duplicate wale kitne unique subsets bante hain?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>6</code> unique subsets bante hain: <code>[]</code>, <code>[1]</code>, <code>[1,2]</code>, <code>[1,2,2]</code>, <code>[2]</code>, aur <code>[2,2]</code>. Sort karne ke baad jab ek hi level par <code>i &gt; start &amp;&amp; a[i] == a[i - 1]</code> ho to doosra <code>2</code> skip ho jaata hai, isliye <code>[1,2]</code> aur <code>[2]</code> do baar nahi bante.</p>
-<figure class="code"><figcaption><span>Dsa19Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>Dsa19Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa19Q3 {
     <span class="tok-k">static</span> <span class="tok-k">int</span> countUnique(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> start) {
@@ -310,7 +310,7 @@
         Arrays.sort(a);
         System.out.println(countUnique(a, <span class="tok-n">0</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>6</code></pre></figure></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -374,7 +374,7 @@
 <p>On <code>{1, 2}</code>, we start at <code>i = 0</code> with an empty path. The first call skips <code>1</code> (<code>i</code> becomes <code>1</code>, path still empty), and skipping <code>2</code> inside it reaches <code>i = 2</code> and prints <code>-</code>. Taking <code>2</code> instead prints <code>2</code>.</p>
 <p>Back at <code>i = 0</code>, taking <code>1</code> sets the path to <code>1</code>: skipping <code>2</code> prints <code>1</code>, and taking <code>2</code> prints <code>1,2</code>.</p>
 <p>The code below follows that exact order: <code>main</code> creates a <code>StringBuilder</code>, passes <code>{1, 2}</code> to <code>go</code>, and prints <code>out</code> on one line.</p>
-<figure class="code"><figcaption><span>SubsetDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SubsetDemo {
+<figure class="code code--runnable"><figcaption><span>SubsetDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SubsetDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> go(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> i, String path, StringBuilder out) {
         <span class="tok-k">if</span> (i == a.length) {
             <span class="tok-k">if</span> (out.length() &gt; <span class="tok-n">0</span>) out.append(<span class="tok-s">'|'</span>);
@@ -391,7 +391,7 @@
         go(<span class="tok-k">new</span> <span class="tok-k">int</span>[]{<span class="tok-n">1</span>, <span class="tok-n">2</span>}, <span class="tok-n">0</span>, <span class="tok-s">&quot;&quot;</span>, out);
         System.out.println(out);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>-|2|1|1,2</code></pre></figure>
 <h4 id="en-22-how-to-read-the-print"><a href="#en-22-how-to-read-the-print" tabindex="-1">2.2 How to read the print</a></h4>
@@ -400,7 +400,7 @@
 <h4 id="en-31-put-the-choice-back"><a href="#en-31-put-the-choice-back" tabindex="-1">3.1 Put the choice back</a></h4>
 <p>For <code>A</code> and <code>B</code>, both <code>used</code> flags start as <code>false</code> with an empty path. First, we take index <code>0</code> (<code>A</code>), set <code>used[0] = true</code>, and build path <code>A</code>. Inside the call, <code>A</code> is already used so <code>continue</code> skips it, leaving <code>B</code> free to form <code>AB</code>; once full length is reached, <code>AB</code> is printed, and on return <code>used[1]</code> and <code>used[0]</code> are reset to <code>false</code>.</p>
 <p>Next, we take index <code>1</code> (<code>B</code>) with <code>used[1] = true</code> and path <code>B</code>. Now <code>A</code> is free, so <code>BA</code> is printed, and undoing frees <code>A</code> and then <code>B</code>.</p>
-<figure class="code"><figcaption><span>PermDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PermDemo {
+<figure class="code code--runnable"><figcaption><span>PermDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PermDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> go(<span class="tok-k">char</span>[] a, <span class="tok-k">boolean</span>[] used, String path, StringBuilder out) {
         <span class="tok-k">if</span> (path.length() == a.length) {
             <span class="tok-k">if</span> (out.length() &gt; <span class="tok-n">0</span>) out.append(<span class="tok-s">' '</span>);
@@ -420,14 +420,14 @@
         go(<span class="tok-k">new</span> <span class="tok-k">char</span>[]{<span class="tok-s">'A'</span>, <span class="tok-s">'B'</span>}, <span class="tok-k">new</span> <span class="tok-k">boolean</span>[<span class="tok-n">2</span>], <span class="tok-s">&quot;&quot;</span>, out);
         System.out.println(out);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>AB BA</code></pre></figure>
 <p><code>continue</code> skips that index without ending the method, so you avoid exploring an already-used letter and move on to the next free index. If you forget <code>used[i] = false</code>, <code>A</code> stays marked as used and <code>BA</code> never starts.</p>
 <h4 id="en-41-duplicates-and-pruning-n-queens"><a href="#en-41-duplicates-and-pruning-n-queens" tabindex="-1">4.1 Duplicates and pruning (N-Queens)</a></h4>
 <p>Think of handling duplicates like packing two identical white shirts—sort the array first so identical items sit side by side, then skip the second white shirt at the same decision level whenever the first was just skipped. For subsets, sorting and checking <code>if (i &gt; start &amp;&amp; a[i] == a[i - 1]) continue;</code> avoids duplicate subsets; for permutations, <code>if (i &gt; 0 &amp;&amp; a[i] == a[i - 1] &amp;&amp; !used[i - 1]) continue;</code> avoids duplicate branches.</p>
 <p>Pruning means cutting off a doomed branch before filling the rest of it, like N-Queens: the moment a queen shares a column or diagonal with an earlier queen, stop exploring that branch. Using <code>col[c]</code>, <code>diag1[r - c + n]</code>, and <code>diag2[r + c]</code> makes each safety check <code>O(1)</code>; on <code>n = 4</code>, pruning finds the <code>2</code> valid boards without testing all <code>256</code> placements.</p>
-<figure class="code"><figcaption><span>NQueensCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NQueensCount {
+<figure class="code code--runnable"><figcaption><span>NQueensCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NQueensCount {
     <span class="tok-k">static</span> <span class="tok-k">int</span> solve(<span class="tok-k">int</span> r, <span class="tok-k">int</span> n, <span class="tok-k">boolean</span>[] col, <span class="tok-k">boolean</span>[] d1, <span class="tok-k">boolean</span>[] d2) {
         <span class="tok-k">if</span> (r == n) <span class="tok-k">return</span> <span class="tok-n">1</span>;
         <span class="tok-k">int</span> ways = <span class="tok-n">0</span>;
@@ -445,7 +445,7 @@
         <span class="tok-k">int</span> n = <span class="tok-n">4</span>;
         System.out.println(solve(<span class="tok-n">0</span>, n, <span class="tok-k">new</span> <span class="tok-k">boolean</span>[n], <span class="tok-k">new</span> <span class="tok-k">boolean</span>[<span class="tok-n">2</span> * n], <span class="tok-k">new</span> <span class="tok-k">boolean</span>[<span class="tok-n">2</span> * n]));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <h2 id="en-dry-run"><a href="#en-dry-run" tabindex="-1">Dry run</a></h2>
@@ -458,7 +458,7 @@
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>On <code>{1, 2}</code>, in skip-first order, which four subsets appear, and how does the empty subset show on the screen?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The four subsets are <code>-</code>, <code>2</code>, <code>1</code>, and <code>1,2</code>. The empty subset shows up as <code>-</code>. Skip <code>1</code>, skip <code>2</code>: the path is empty, so a dash. Skip <code>1</code>, take <code>2</code>: <code>2</code>. Take <code>1</code>, skip <code>2</code>: <code>1</code>. Take <code>1</code>, take <code>2</code>: <code>1,2</code>.</p>
-<figure class="code"><figcaption><span>Dsa19Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa19Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa19Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa19Q1 {
     <span class="tok-k">static</span> <span class="tok-k">void</span> go(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> i, String path, StringBuilder out) {
         <span class="tok-k">if</span> (i == a.length) {
             <span class="tok-k">if</span> (out.length() &gt; <span class="tok-n">0</span>) out.append(<span class="tok-s">'|'</span>);
@@ -475,12 +475,12 @@
         go(<span class="tok-k">new</span> <span class="tok-k">int</span>[]{<span class="tok-n">1</span>, <span class="tok-n">2</span>}, <span class="tok-n">0</span>, <span class="tok-s">&quot;&quot;</span>, out);
         System.out.println(out);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>-|2|1|1,2</code></pre></figure></div></details>
 <ol start="2"><li>In SubsetDemo, why does the take call run after the skip call?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The take call runs later because the skip call is written above it. Take starts only after that call has fully returned. That is why <code>-</code> and <code>2</code> print first. <code>1</code> and <code>1,2</code> arrive after them.</p>
-<figure class="code"><figcaption><span>Dsa19Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa19Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa19Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa19Q2 {
     <span class="tok-k">static</span> <span class="tok-k">void</span> go(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> i, String path, StringBuilder out) {
         <span class="tok-k">if</span> (i == a.length) {
             <span class="tok-k">if</span> (out.length() &gt; <span class="tok-n">0</span>) out.append(<span class="tok-s">'|'</span>);
@@ -497,12 +497,12 @@
         go(<span class="tok-k">new</span> <span class="tok-k">int</span>[]{<span class="tok-n">1</span>, <span class="tok-n">2</span>}, <span class="tok-n">0</span>, <span class="tok-s">&quot;&quot;</span>, out);
         System.out.println(out);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>-|2|1|1,2</code></pre></figure></div></details>
 <ol start="3"><li>On a new input <code>{1, 2, 2}</code>, how many unique subsets exist without duplicates?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> There are <code>6</code> unique subsets: <code>[]</code>, <code>[1]</code>, <code>[1,2]</code>, <code>[1,2,2]</code>, <code>[2]</code>, and <code>[2,2]</code>. After sorting, skipping <code>i &gt; start &amp;&amp; a[i] == a[i - 1]</code> at the same level prevents <code>[1,2]</code> and <code>[2]</code> from being generated twice.</p>
-<figure class="code"><figcaption><span>Dsa19Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>Dsa19Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa19Q3 {
     <span class="tok-k">static</span> <span class="tok-k">int</span> countUnique(<span class="tok-k">int</span>[] a, <span class="tok-k">int</span> start) {
@@ -519,7 +519,7 @@
         Arrays.sort(a);
         System.out.println(countUnique(a, <span class="tok-n">0</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>6</code></pre></figure></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -558,6 +558,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

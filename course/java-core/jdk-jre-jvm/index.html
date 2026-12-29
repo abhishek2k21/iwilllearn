@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -163,13 +163,13 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">Naam</th><th scope="col">Kaam</th><th scope="col">Kiske liye</th></tr></thead><tbody><tr><th scope="row">JDK</th><td>Code likhne aur chalane ke saare tools</td><td>Program banane wale ke liye</td></tr><tr><th scope="row">JRE</th><td>JVM aur ready-made library</td><td>Sirf program chalane ke liye</td></tr><tr><th scope="row">JVM</th><td>Bytecode ko asal mein chalata hai</td><td>Har chalte hue Java program ke andar</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p><code>RunNote.java</code> naam ki file mein yeh poora program likho:</p>
-<figure class="code"><figcaption><span>RunNote.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RunNote {
+<figure class="code code--runnable"><figcaption><span>RunNote.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RunNote {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// Dono lines JVM print karta hai</span>
         System.out.println(<span class="tok-s">&quot;Code compile ho gaya&quot;</span>);
         System.out.println(<span class="tok-s">&quot;JVM program chala raha hai&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p>Output:</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Code compile ho gaya
 JVM program chala raha hai</code></pre></figure>
@@ -179,12 +179,12 @@ JVM program chala raha hai</code></pre></figure>
 <figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>javac RunNote.java
 java RunNote</code></pre></figure>
 <p>Ab ek aur poora program, <code>ClassFile.java</code> file mein. Yeh sirf ek line print karta hai:</p>
-<figure class="code"><figcaption><span>ClassFile.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ClassFile {
+<figure class="code code--runnable"><figcaption><span>ClassFile.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ClassFile {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// Yeh line .class file se chalti hai</span>
         System.out.println(<span class="tok-s">&quot;Class file chal rahi hai&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p>Output:</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Class file chal rahi hai</code></pre></figure>
 <p>Commands wahi hain: pehle <code>javac ClassFile.java</code>, phir <code>java ClassFile</code>.</p>
@@ -253,13 +253,13 @@ java RunNote</code></pre></figure>
 <div class="table-wrap"><table><thead><tr><th scope="col">Name</th><th scope="col">What it does</th><th scope="col">Who it is for</th></tr></thead><tbody><tr><th scope="row">JDK</th><td>All the tools to write and run code</td><td>For the person making the program</td></tr><tr><th scope="row">JRE</th><td>The JVM and the ready-made library</td><td>Only for running a program</td></tr><tr><th scope="row">JVM</th><td>Actually runs the bytecode</td><td>Inside every running Java program</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Write this full program in a file named <code>RunNote.java</code>:</p>
-<figure class="code"><figcaption><span>RunNote.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RunNote {
+<figure class="code code--runnable"><figcaption><span>RunNote.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RunNote {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// The JVM prints both lines</span>
         System.out.println(<span class="tok-s">&quot;Code compile ho gaya&quot;</span>);
         System.out.println(<span class="tok-s">&quot;JVM program chala raha hai&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p>Output:</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Code compile ho gaya
 JVM program chala raha hai</code></pre></figure>
@@ -269,12 +269,12 @@ JVM program chala raha hai</code></pre></figure>
 <figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>javac RunNote.java
 java RunNote</code></pre></figure>
 <p>Now one more full program, in a file named <code>ClassFile.java</code>. It prints only one line:</p>
-<figure class="code"><figcaption><span>ClassFile.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ClassFile {
+<figure class="code code--runnable"><figcaption><span>ClassFile.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ClassFile {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// This line runs from the .class file</span>
         System.out.println(<span class="tok-s">&quot;Class file chal rahi hai&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p>Output:</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Class file chal rahi hai</code></pre></figure>
 <p>The commands are the same: first <code>javac ClassFile.java</code>, then <code>java ClassFile</code>.</p>
@@ -321,6 +321,6 @@ java RunNote</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

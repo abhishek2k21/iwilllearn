@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -161,7 +161,7 @@
 <p>Root ke neeche <code>c</code> hai aur <code>c</code> ke neeche <code>a</code> hai, jiska <code>end</code> false hai. <code>a</code> ke neeche <code>t</code> (<code>end</code> true, yani <code>cat</code>) aur <code>r</code> (<code>end</code> true, yani <code>car</code>) hain. Root kisi letter par nahi khada hota; array ka index hi letter batata hai, jahan <code>'a'</code> slot <code>0</code> aur <code>'c'</code> slot <code>2</code> (<code>'c' - 'a'</code>) hai.</p>
 <h4 id="hi-21-a-prefix-can-stop-early"><a href="#hi-21-a-prefix-can-stop-early" tabindex="-1">2.1 A prefix can stop early</a></h4>
 <p><code>search(&quot;cat&quot;)</code> true hai kyunki <code>t</code> par end mark hai, jabki <code>search(&quot;ca&quot;)</code> false hai kyunki <code>a</code> ka end false hai—sirf nodes maujood hone se word nahi ban jaata. <code>starts(&quot;ca&quot;)</code> true hai kyunki prefix ke liye path kaafi hai, lekin <code>starts(&quot;dog&quot;)</code> pehle hi letter par false ho jaata hai kyunki root par <code>d</code> ka child nahi hai. Sirf <code>insert</code> hi naye nodes banata hai; <code>search</code> aur <code>starts</code> kabhi node nahi banate.</p>
-<figure class="code"><figcaption><span>TrieDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> TrieNode {
+<figure class="code code--runnable"><figcaption><span>TrieDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> TrieNode {
     TrieNode[] next = <span class="tok-k">new</span> TrieNode[<span class="tok-n">26</span>];
     <span class="tok-k">boolean</span> end;
 }
@@ -203,7 +203,7 @@
         System.out.println(starts(root, <span class="tok-s">&quot;ca&quot;</span>));
         System.out.println(starts(root, <span class="tok-s">&quot;dog&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false
@@ -213,7 +213,7 @@ false</code></pre></figure>
 <h4 id="hi-31-count-end-marks-below"><a href="#hi-31-count-end-marks-below" tabindex="-1">3.1 Count end marks below</a></h4>
 <p>Doosri file <code>cat</code>, <code>car</code>, aur <code>dog</code> daalti hai, jahan <code>c</code> branch mein <code>cat</code> aur <code>car</code> hain aur <code>d</code> branch mein <code>dog</code>. <code>withPrefix</code> pehle prefix ke letters par <code>O(length)</code> mein chalta hai aur beech mein <code>null</code> milne par <code>0</code> return karta hai—<code>z</code> ke saath yahi hota hai. Agar letters mil jaayein to <code>countEnds</code> us node se poora subtree traverse karta hai, jiska time <code>O(26 * subtree nodes)</code> hota hai (<code>O(length)</code> nahi, jab tak har node par alag se <code>prefixCount</code> store na kiya jaaye). <code>countEnds</code> apna <code>end</code> true hone par <code>1</code> (warna <code>0</code>) jodta hai aur har child ka count mila kar <code>ca</code> ke liye <code>2</code>, <code>d</code> ke liye <code>1</code>, aur <code>z</code> ke liye <code>0</code> deta hai.</p>
 <p>Agar <code>ca</code> khud stored word hota, to <code>a.end</code> true hota aur count <code>1</code> se shuru hokar <code>cat</code> aur <code>car</code> ke saath kul <code>3</code> banta; is demo mein <code>ca</code> insert nahi hua, isliye shuruaat <code>0</code> se hoti hai.</p>
-<figure class="code"><figcaption><span>PrefixCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> TNode2 {
+<figure class="code code--runnable"><figcaption><span>PrefixCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> TNode2 {
     TNode2[] next = <span class="tok-k">new</span> TNode2[<span class="tok-n">26</span>];
     <span class="tok-k">boolean</span> end;
 }
@@ -252,14 +252,14 @@ false</code></pre></figure>
         System.out.println(withPrefix(root, <span class="tok-s">&quot;d&quot;</span>));
         System.out.println(withPrefix(root, <span class="tok-s">&quot;z&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 1
 0</code></pre></figure>
 <h4 id="hi-41-delete-wildcard-and-autocomplete"><a href="#hi-41-delete-wildcard-and-autocomplete" tabindex="-1">4.1 Delete, wildcard, and autocomplete</a></h4>
 <p>Trie ko ek shared sadak ke signboard ki tarah samjhein: <strong>delete</strong> karne par hum word ke aakhri node par <code>end = false</code> karte hain aur sirf tab nodes hataate hain jab unke neeche koi aur word na bacha ho. <strong>Wildcard</strong> (<code>.</code> jaise joker card) milne par search ek slot ke bajaye sabhi non-null <code>26</code> children par branch karti hai, aur <strong>autocomplete</strong> prefix node par ruk kar uske subtree se words (ya top suggestions) ikattha karta hai.</p>
-<figure class="code"><figcaption><span>TrieOpsDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
+<figure class="code code--runnable"><figcaption><span>TrieOpsDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> TrieOpsDemo {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
@@ -333,7 +333,7 @@ false</code></pre></figure>
         delete(root, <span class="tok-s">&quot;car&quot;</span>, <span class="tok-n">0</span>);
         System.out.println(autocomplete(root, <span class="tok-s">&quot;ca&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 [car, cart, cat]
@@ -348,7 +348,7 @@ false</code></pre></figure>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li><code>cat</code> aur <code>car</code> trie mein kaun sa hissa share karte hain, aur kaun se nodes pe <code>end</code> true hota hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>cat</code> aur <code>car</code> <code>c</code> aur <code>a</code> share karte hain. <code>end</code> true <code>t</code> pe aur <code>r</code> pe hai, <code>c</code> aur <code>a</code> pe false. Dono words same <code>c</code> node aur same <code>a</code> node se guzarte hain. <code>t</code> sirf <code>cat</code> ka aakhri letter hai.</p>
-<figure class="code"><figcaption><span>Dsa21Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa21Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa21Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa21Q1 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         Node[] next = <span class="tok-k">new</span> Node[<span class="tok-n">26</span>];
         <span class="tok-k">boolean</span> end;
@@ -376,7 +376,7 @@ false</code></pre></figure>
         System.out.println(t.end);
         System.out.println(r.end);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 false
@@ -384,19 +384,19 @@ true
 true</code></pre></figure></div></details>
 <ol start="2"><li><code>'c' - 'a'</code> index <code>2</code> kyun hai? <code>a</code> ka index kya hota hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>'c' - 'a'</code> index <code>2</code> hai. <code>'a' - 'a'</code> index <code>0</code> hai. <code>a</code> slot <code>0</code> hai, <code>b</code> slot <code>1</code> hai, aur <code>c</code> slot <code>2</code> hai. Array <code>26</code> lambi hai, zero se ginoge to <code>c</code> teesra slot hai.</p>
-<figure class="code"><figcaption><span>Dsa21Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa21Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa21Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa21Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// 'a' is slot 0, so 'c' is two steps later</span>
         System.out.println(<span class="tok-s">'c'</span> - <span class="tok-s">'a'</span>);
         System.out.println(<span class="tok-s">'a'</span> - <span class="tok-s">'a'</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 0</code></pre></figure></div></details>
 <ol start="3"><li>Naye inputs <code>bat</code>, <code>ball</code>, aur <code>band</code> insert karne par <code>withPrefix(root, &quot;ba&quot;)</code> aur <code>search(root, &quot;ba&quot;)</code> kya return karenge?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>withPrefix(root, &quot;ba&quot;)</code> <code>3</code> return karega kyunki teeno words <code>&quot;ba&quot;</code> prefix ke neeche hain, jabki <code>search(root, &quot;ba&quot;)</code> <code>false</code> return karega kyunki <code>&quot;ba&quot;</code> khud word ke roop mein insert nahi hua (<code>end</code> false hai).</p>
-<figure class="code"><figcaption><span>Dsa21Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa21Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa21Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa21Q3 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         Node[] next = <span class="tok-k">new</span> Node[<span class="tok-n">26</span>];
         <span class="tok-k">boolean</span> end;
@@ -443,7 +443,7 @@ true</code></pre></figure></div></details>
         System.out.println(withPrefix(root, <span class="tok-s">&quot;ba&quot;</span>));
         System.out.println(search(root, <span class="tok-s">&quot;ba&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 false</code></pre></figure></div></details>
@@ -503,7 +503,7 @@ false</code></pre></figure></div></details>
 <p>Under the root sits <code>c</code>, and under <code>c</code> sits <code>a</code> with <code>end = false</code>. Under <code>a</code> sit <code>t</code> (with <code>end = true</code> for <code>cat</code>) and <code>r</code> (with <code>end = true</code> for <code>car</code>). The root itself holds no letter; instead, the array index encodes the letter, where <code>'a'</code> is slot <code>0</code> and <code>'c'</code> is slot <code>2</code> (<code>'c' - 'a'</code>).</p>
 <h4 id="en-21-a-prefix-can-stop-early"><a href="#en-21-a-prefix-can-stop-early" tabindex="-1">2.1 A prefix can stop early</a></h4>
 <p><code>search(&quot;cat&quot;)</code> returns <code>true</code> because <code>t</code> has the end mark, whereas <code>search(&quot;ca&quot;)</code> returns <code>false</code> because <code>end</code> on <code>a</code> is false—existing nodes alone do not make a word. <code>starts(&quot;ca&quot;)</code> returns <code>true</code> since a prefix only needs the path, while <code>starts(&quot;dog&quot;)</code> returns <code>false</code> at the very first letter because the root has no child for <code>d</code>. Only <code>insert</code> creates new nodes; <code>search</code> and <code>starts</code> never do.</p>
-<figure class="code"><figcaption><span>TrieDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> TrieNode {
+<figure class="code code--runnable"><figcaption><span>TrieDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> TrieNode {
     TrieNode[] next = <span class="tok-k">new</span> TrieNode[<span class="tok-n">26</span>];
     <span class="tok-k">boolean</span> end;
 }
@@ -545,7 +545,7 @@ false</code></pre></figure></div></details>
         System.out.println(starts(root, <span class="tok-s">&quot;ca&quot;</span>));
         System.out.println(starts(root, <span class="tok-s">&quot;dog&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false
@@ -555,7 +555,7 @@ false</code></pre></figure>
 <h4 id="en-31-count-end-marks-below"><a href="#en-31-count-end-marks-below" tabindex="-1">3.1 Count end marks below</a></h4>
 <p>The second file inserts <code>cat</code>, <code>car</code>, and <code>dog</code>, placing <code>cat</code> and <code>car</code> under the <code>c</code> branch and <code>dog</code> under <code>d</code>. <code>withPrefix</code> first walks the prefix letters in <code>O(length)</code> time and returns <code>0</code> if it hits <code>null</code>—which is what happens for <code>z</code>. Otherwise, <code>countEnds</code> traverses the entire subtree below that node, which costs <code>O(26 * subtree nodes)</code> (not <code>O(length)</code>, unless each node caches a <code>prefixCount</code> during <code>insert</code>). It adds <code>1</code> if its own <code>end</code> is true plus the counts of all its children, giving <code>2</code> for <code>ca</code>, <code>1</code> for <code>d</code>, and <code>0</code> for <code>z</code>.</p>
 <p>If <code>ca</code> itself had been inserted, <code>a.end</code> would be <code>true</code>, so the count would start at <code>1</code> before adding <code>cat</code> and <code>car</code> for a total of <code>3</code>; here <code>ca</code> was not inserted, so it starts at <code>0</code>.</p>
-<figure class="code"><figcaption><span>PrefixCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> TNode2 {
+<figure class="code code--runnable"><figcaption><span>PrefixCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> TNode2 {
     TNode2[] next = <span class="tok-k">new</span> TNode2[<span class="tok-n">26</span>];
     <span class="tok-k">boolean</span> end;
 }
@@ -594,14 +594,14 @@ false</code></pre></figure>
         System.out.println(withPrefix(root, <span class="tok-s">&quot;d&quot;</span>));
         System.out.println(withPrefix(root, <span class="tok-s">&quot;z&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 1
 0</code></pre></figure>
 <h4 id="en-41-delete-wildcard-and-autocomplete"><a href="#en-41-delete-wildcard-and-autocomplete" tabindex="-1">4.1 Delete, wildcard, and autocomplete</a></h4>
 <p>Think of a trie like a shared road sign: <strong>delete</strong> clears <code>end = false</code> at the last node and only prunes nodes upward when no other words use them. A <strong>wildcard</strong> (<code>.</code> like a joker card) branches across all non-null slots among the <code>26</code> children instead of one letter, and <strong>autocomplete</strong> walks to the prefix node and collects words (or top suggestions) from its subtree.</p>
-<figure class="code"><figcaption><span>TrieOpsDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
+<figure class="code code--runnable"><figcaption><span>TrieOpsDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.*;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> TrieOpsDemo {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
@@ -675,7 +675,7 @@ false</code></pre></figure>
         delete(root, <span class="tok-s">&quot;car&quot;</span>, <span class="tok-n">0</span>);
         System.out.println(autocomplete(root, <span class="tok-s">&quot;ca&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 [car, cart, cat]
@@ -690,7 +690,7 @@ false</code></pre></figure>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Which part do <code>cat</code> and <code>car</code> share in the trie, and on which nodes is <code>end</code> true?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>cat</code> and <code>car</code> share <code>c</code> and <code>a</code>. <code>end</code> is true on <code>t</code> and on <code>r</code>, and false on <code>c</code> and on <code>a</code>. Both words pass through the same <code>c</code> node and the same <code>a</code> node. <code>t</code> is only the last letter of <code>cat</code>.</p>
-<figure class="code"><figcaption><span>Dsa21Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa21Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa21Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa21Q1 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         Node[] next = <span class="tok-k">new</span> Node[<span class="tok-n">26</span>];
         <span class="tok-k">boolean</span> end;
@@ -718,7 +718,7 @@ false</code></pre></figure>
         System.out.println(t.end);
         System.out.println(r.end);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 false
@@ -726,19 +726,19 @@ true
 true</code></pre></figure></div></details>
 <ol start="2"><li>Why is the index of <code>'c' - 'a'</code> equal to <code>2</code>? What is the index of <code>a</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>'c' - 'a'</code> is index <code>2</code>. <code>'a' - 'a'</code> is index <code>0</code>. <code>a</code> is slot <code>0</code>, <code>b</code> is slot <code>1</code>, and <code>c</code> is slot <code>2</code>. The array is <code>26</code> long, so <code>c</code> is the third slot when you count from zero.</p>
-<figure class="code"><figcaption><span>Dsa21Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa21Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa21Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa21Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// 'a' is slot 0, so 'c' is two steps later</span>
         System.out.println(<span class="tok-s">'c'</span> - <span class="tok-s">'a'</span>);
         System.out.println(<span class="tok-s">'a'</span> - <span class="tok-s">'a'</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 0</code></pre></figure></div></details>
 <ol start="3"><li>On new inputs <code>bat</code>, <code>ball</code>, and <code>band</code>, what do <code>withPrefix(root, &quot;ba&quot;)</code> and <code>search(root, &quot;ba&quot;)</code> return?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>withPrefix(root, &quot;ba&quot;)</code> returns <code>3</code> because all three words sit under prefix <code>&quot;ba&quot;</code>, while <code>search(root, &quot;ba&quot;)</code> returns <code>false</code> because <code>&quot;ba&quot;</code> itself was never inserted (<code>end</code> is false).</p>
-<figure class="code"><figcaption><span>Dsa21Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa21Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa21Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa21Q3 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         Node[] next = <span class="tok-k">new</span> Node[<span class="tok-n">26</span>];
         <span class="tok-k">boolean</span> end;
@@ -785,7 +785,7 @@ true</code></pre></figure></div></details>
         System.out.println(withPrefix(root, <span class="tok-s">&quot;ba&quot;</span>));
         System.out.println(search(root, <span class="tok-s">&quot;ba&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 false</code></pre></figure></div></details>
@@ -825,6 +825,6 @@ false</code></pre></figure></div></details>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

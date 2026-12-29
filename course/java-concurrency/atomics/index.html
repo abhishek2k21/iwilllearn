@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -171,7 +171,7 @@
 <p>Do failure modes phir bhi bachte hain. Bahut zyada contention mein kai threads ek hi CAS ko retry karti rehti hain, to CPU kaam ki jagah spin mein kharch hota hai; aise hot counter ke liye jahan sirf lagbhag total chahiye, <code>LongAdder</code> updates ko alag cells mein baant deta hai aur <code>sum()</code> unhe jod deta hai, lekin woh sum ek atomic snapshot nahi hota. Aur CAS fairness bhi nahi deta: ek badkismat thread kai rounds lagatar haar sakti hai, jo lock ki queue rok deti hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Do threads <code>addAndGet(50)</code> call karti hain. <code>main</code> unhe <code>join</code> karke value print karta hai. Line guess karo.</p>
-<figure class="code"><figcaption><span>AtomicAdds.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
+<figure class="code code--runnable"><figcaption><span>AtomicAdds.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
 <span class="tok-k">public</span> <span class="tok-k">class</span> AtomicAdds {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// addAndGet is one atomic step, and the print is after both joins</span>
@@ -184,12 +184,12 @@
         b.join();
         System.out.println(score.get());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p>Ek call <code>0</code> ko <code>50</code> karti hai. Doosri <code>50</code> ko <code>100</code> karti hai, chahe dono ne shuru mein <code>0</code> dekha ho. Jo pehle swap haar jati hai woh retry karke jeet ti hai. <code>join</code> print ko itna late karta hai ki dono dikhein. Kaun pehle chali, line <code>100</code> hi rehti hai.</p>
 <p><code>compareAndSet(0, 100)</code> pehle chalti hai. Phir <code>compareAndSet(0, 50)</code>. Teesri line value hai. Teen lines guess karo.</p>
-<figure class="code"><figcaption><span>CasScore.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
+<figure class="code code--runnable"><figcaption><span>CasScore.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
 <span class="tok-k">public</span> <span class="tok-k">class</span> CasScore {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the second compareAndSet expects 0 after the value is already 100</span>
@@ -198,14 +198,14 @@
         System.out.println(score.compareAndSet(<span class="tok-n">0</span>, <span class="tok-n">50</span>));
         System.out.println(score.get());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false
 100</code></pre></figure>
 <p><code>true</code> ka matlab expect match hua aur <code>100</code> store hua. <code>false</code> ka matlab slot ab <code>0</code> nahi hai. Failed call <code>50</code> nahi likhti. Teesri line <code>100</code> hai. Yeh file ek thread pe hai, isliye order fixed hai. Retry chahiye to nayi value padho aur call dubara karo. Sample failure chhupata nahi.</p>
 <p>Value <code>A</code> par wapas aa gayi hai, lekin stamp aage badh chuka hai. Teen lines guess karo.</p>
-<figure class="code"><figcaption><span>StampedCas.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicStampedReference;
+<figure class="code code--runnable"><figcaption><span>StampedCas.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicStampedReference;
 <span class="tok-k">public</span> <span class="tok-k">class</span> StampedCas {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// A -&gt; B -&gt; A, but the stamp moved 0 -&gt; 1 -&gt; 2</span>
@@ -216,7 +216,7 @@ false
         System.out.println(ref.getReference());
         System.out.println(ref.getStamp());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 A
@@ -299,7 +299,7 @@ A
 <p>Two failure modes remain. Under heavy contention many threads retry the same CAS, so CPU is spent spinning instead of working; for a hot counter that only needs an approximate total, <code>LongAdder</code> spreads updates over cells and <code>sum()</code> adds them, but that sum is not one atomic snapshot. And CAS gives no fairness: an unlucky thread can lose many rounds in a row, which a lock queue would prevent.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Two threads call <code>addAndGet(50)</code>. <code>main</code> joins them and prints the value. Guess the line.</p>
-<figure class="code"><figcaption><span>AtomicAdds.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
+<figure class="code code--runnable"><figcaption><span>AtomicAdds.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
 <span class="tok-k">public</span> <span class="tok-k">class</span> AtomicAdds {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// addAndGet is one atomic step, and the print is after both joins</span>
@@ -312,12 +312,12 @@ A
         b.join();
         System.out.println(score.get());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p>One call turns <code>0</code> into <code>50</code>. The other turns <code>50</code> into <code>100</code>, even if both saw <code>0</code> at the start. The swap that loses first retries and wins. <code>join</code> holds the print until both are visible. Whichever thread runs first, the line stays <code>100</code>.</p>
 <p><code>compareAndSet(0, 100)</code> runs first. Then <code>compareAndSet(0, 50)</code>. The third line is the value. Guess the three lines.</p>
-<figure class="code"><figcaption><span>CasScore.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
+<figure class="code code--runnable"><figcaption><span>CasScore.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
 <span class="tok-k">public</span> <span class="tok-k">class</span> CasScore {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the second compareAndSet expects 0 after the value is already 100</span>
@@ -326,14 +326,14 @@ A
         System.out.println(score.compareAndSet(<span class="tok-n">0</span>, <span class="tok-n">50</span>));
         System.out.println(score.get());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false
 100</code></pre></figure>
 <p><code>true</code> means the expect matched and <code>100</code> was stored. <code>false</code> means the slot is no longer <code>0</code>. The failed call does not write <code>50</code>. The third line is <code>100</code>. This file is one thread, so the order is fixed. A retry would read the new value and call again. The sample does not hide the failure.</p>
 <p>The value returns to <code>A</code>, but the stamp has moved. Guess the three lines.</p>
-<figure class="code"><figcaption><span>StampedCas.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicStampedReference;
+<figure class="code code--runnable"><figcaption><span>StampedCas.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicStampedReference;
 <span class="tok-k">public</span> <span class="tok-k">class</span> StampedCas {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// A -&gt; B -&gt; A, but the stamp moved 0 -&gt; 1 -&gt; 2</span>
@@ -344,7 +344,7 @@ false
         System.out.println(ref.getReference());
         System.out.println(ref.getStamp());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 A
@@ -397,6 +397,6 @@ A
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

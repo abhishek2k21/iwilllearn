@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -176,7 +176,7 @@
 <p>Page size 20 ke saath page 1 ka offset 0 hai aur woh 20 rows chhuta hai. Page 5001 ka offset <code>(5001-1) × 20 = 100,000</code> hai, isliye offset 100,000 skipped + 20 returned = 100,020 rows chhuta hai, jismein 99.98% gir jaati hain. Usi depth par cursor request aakhri key tak seek karke 21 rows padhti hai — 20 return karne ke liye aur 1 <code>has_more</code> set karne ke liye — depth chahe jo ho. Yeh bataye page size ke neeche rows-touched counts hain, naapa hua latency benchmark nahi; asli samay row width, caching aur hardware par depend karta hai.</p>
 <h3 id="hi-code-mein-drift"><a href="#hi-code-mein-drift" tabindex="-1">Code mein drift</a></h3>
 <p>Yeh program drift example ko model karta hai: page size 3, ids newest pehle sorted, pages ke beech ek insert. Yeh offset page 2 aur cursor page 2 saath-saath print karta hai. Pehle guess karo: offset ke neeche kaun sa id do baar aata hai?</p>
-<figure class="code"><figcaption><span>OffsetDriftDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>OffsetDriftDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-c">// Offset counts positions; a cursor names a value.</span>
@@ -212,7 +212,7 @@
         System.out.println(<span class="tok-s">&quot;offset page 2: &quot;</span> + offsetPage(rows, <span class="tok-n">2</span>, <span class="tok-n">3</span>));
         System.out.println(<span class="tok-s">&quot;cursor page 2 (after id 8): &quot;</span> + cursorPage(rows, <span class="tok-n">8</span>, <span class="tok-n">3</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>offset page 1: [10, 9, 8]
 cursor page 1: [10, 9, 8]
@@ -223,7 +223,7 @@ after delete: [9, 8, 7, 6, 5]
 offset page 2: [6, 5]
 cursor page 2 (after id 8): [7, 6, 5]</code></pre></figure>
 <p>Doosra program cursor token aur tiebreaker dikhata hai: do rows ek timestamp share karti hain, aur sirf <code>(created_at, id)</code> pair unhe order karta hai. Yeh ginne ki jagah <code>has_more</code> ke liye <code>limit + 1</code> rows bhi laata hai. Output padhne se pehle decoded cursor guess karo.</p>
-<figure class="code"><figcaption><span>CursorDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
+<figure class="code code--runnable"><figcaption><span>CursorDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
 <span class="tok-k">import</span> java.util.Base64;
 <span class="tok-k">import</span> java.util.List;
 
@@ -262,7 +262,7 @@ cursor page 2 (after id 8): [7, 6, 5]</code></pre></figure>
             }
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>page ids: [9, 8]
 has_more: true
@@ -359,7 +359,7 @@ next page candidate id: 5</code></pre></figure>
 <p>With page size 20, page 1 has offset 0 and touches 20 rows. Page 5001 has offset <code>(5001-1) × 20 = 100,000</code>, so offset touches 100,000 skipped + 20 returned = 100,020 rows, of which 99.98% are discarded. A cursor request at the same depth seeks to the last key and reads 21 rows — 20 to return plus 1 to set <code>has_more</code> — regardless of depth. These are rows-touched counts under the stated page size, not a measured latency benchmark; actual time depends on row width, caching, and hardware.</p>
 <h3 id="en-drift-in-code"><a href="#en-drift-in-code" tabindex="-1">Drift in code</a></h3>
 <p>This program models the drift example: page size 3, ids sorted newest first, one insert between pages. It prints offset page 2 and cursor page 2 side by side. Guess first: which id appears twice under offset?</p>
-<figure class="code"><figcaption><span>OffsetDriftDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>OffsetDriftDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-c">// Offset counts positions; a cursor names a value.</span>
@@ -395,7 +395,7 @@ next page candidate id: 5</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;offset page 2: &quot;</span> + offsetPage(rows, <span class="tok-n">2</span>, <span class="tok-n">3</span>));
         System.out.println(<span class="tok-s">&quot;cursor page 2 (after id 8): &quot;</span> + cursorPage(rows, <span class="tok-n">8</span>, <span class="tok-n">3</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>offset page 1: [10, 9, 8]
 cursor page 1: [10, 9, 8]
@@ -406,7 +406,7 @@ after delete: [9, 8, 7, 6, 5]
 offset page 2: [6, 5]
 cursor page 2 (after id 8): [7, 6, 5]</code></pre></figure>
 <p>The second program shows the cursor token and the tiebreaker: two rows share one timestamp, and only the <code>(created_at, id)</code> pair orders them. It also fetches <code>limit + 1</code> rows for <code>has_more</code> instead of counting. Guess the decoded cursor before reading the output.</p>
-<figure class="code"><figcaption><span>CursorDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
+<figure class="code code--runnable"><figcaption><span>CursorDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
 <span class="tok-k">import</span> java.util.Base64;
 <span class="tok-k">import</span> java.util.List;
 
@@ -445,7 +445,7 @@ cursor page 2 (after id 8): [7, 6, 5]</code></pre></figure>
             }
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>page ids: [9, 8]
 has_more: true
@@ -507,6 +507,6 @@ next page candidate id: 5</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -169,7 +169,7 @@
 <p>Kisi bhi closed domain list ke liye <code>enum</code> use karo, aur bahar se aane wale <code>int</code> ya <code>String</code> inputs ko API boundary par hi <code>enum</code> mein badal lo.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle, <code>DayNote</code> enum constant ka naam, <code>ordinal()</code>, aur <code>valueOf()</code> lookup print karta hai.</p>
-<figure class="code"><figcaption><span>DayNote.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DayNote {
+<figure class="code code--runnable"><figcaption><span>DayNote.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DayNote {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the name is the constant; ordinal is the position</span>
         Day today = Day.TUE;
@@ -181,14 +181,14 @@
 
 <span class="tok-k">enum</span> Day {
     MON, TUE
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>TUE
 1
 MON</code></pre></figure>
 <p><code>MON</code> position <code>0</code> par aur <code>TUE</code> <code>1</code> par hai, jabki <code>Day.valueOf(&quot;MON&quot;)</code> exact constant name match karta hai.</p>
 <p>Agle example mein har <code>Meal</code> constant private constructor ke zariye apna <code>final int price</code> field rakhta hai.</p>
-<figure class="code"><figcaption><span>MessFee.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MessFee {
+<figure class="code code--runnable"><figcaption><span>MessFee.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MessFee {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the enum carries the number</span>
         System.out.println(Meal.LUNCH.price());
@@ -209,13 +209,13 @@ MON</code></pre></figure>
     <span class="tok-k">int</span> price() {
         <span class="tok-k">return</span> price;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
 50</code></pre></figure>
 <p><code>DINNER(50)</code> ke turant baad lage semicolon <code>;</code> par dhyan do—isike bina compiler neeche wale <code>private final int price</code> field ko reject kar dega.</p>
 <p>Aakhiri example mein <code>values()</code> se saare constants par loop chalayein aur <code>switch</code> expression se har status ka action nikalein.</p>
-<figure class="code"><figcaption><span>TicketFlow.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TicketFlow {
+<figure class="code code--runnable"><figcaption><span>TicketFlow.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TicketFlow {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// values() iterates in declaration order; switch branches on each constant</span>
         <span class="tok-k">for</span> (Status status : Status.values()) {
@@ -231,7 +231,7 @@ MON</code></pre></figure>
 
 <span class="tok-k">enum</span> Status {
     OPEN, IN_PROGRESS, CLOSED
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>OPEN: Assign engineer
 IN_PROGRESS: Work underway
@@ -313,7 +313,7 @@ CLOSED: Archive ticket</code></pre></figure>
 <p>Use an <code>enum</code> for any closed set of domain values, and convert incoming <code>int</code> or <code>String</code> inputs into an <code>enum</code> right at your API boundary.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, <code>DayNote</code> prints an enum constant's name, its <code>ordinal()</code>, and a <code>valueOf()</code> lookup.</p>
-<figure class="code"><figcaption><span>DayNote.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DayNote {
+<figure class="code code--runnable"><figcaption><span>DayNote.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DayNote {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the name is the constant; ordinal is the position</span>
         Day today = Day.TUE;
@@ -325,14 +325,14 @@ CLOSED: Archive ticket</code></pre></figure>
 
 <span class="tok-k">enum</span> Day {
     MON, TUE
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>TUE
 1
 MON</code></pre></figure>
 <p><code>MON</code> sits at position <code>0</code> and <code>TUE</code> sits at <code>1</code>, while <code>Day.valueOf(&quot;MON&quot;)</code> matches the exact constant name.</p>
 <p>Next, each <code>Meal</code> constant carries its own <code>final int price</code> field initialized through a private constructor.</p>
-<figure class="code"><figcaption><span>MessFee.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MessFee {
+<figure class="code code--runnable"><figcaption><span>MessFee.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MessFee {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the enum carries the number</span>
         System.out.println(Meal.LUNCH.price());
@@ -353,13 +353,13 @@ MON</code></pre></figure>
     <span class="tok-k">int</span> price() {
         <span class="tok-k">return</span> price;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
 50</code></pre></figure>
 <p>Notice the semicolon <code>;</code> right after <code>DINNER(50)</code>—without it, the compiler rejects the <code>private final int price</code> field below.</p>
 <p>Finally, loop over every constant with <code>values()</code> and map each one using an exhaustive <code>switch</code> expression.</p>
-<figure class="code"><figcaption><span>TicketFlow.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TicketFlow {
+<figure class="code code--runnable"><figcaption><span>TicketFlow.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TicketFlow {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// values() iterates in declaration order; switch branches on each constant</span>
         <span class="tok-k">for</span> (Status status : Status.values()) {
@@ -375,7 +375,7 @@ MON</code></pre></figure>
 
 <span class="tok-k">enum</span> Status {
     OPEN, IN_PROGRESS, CLOSED
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>OPEN: Assign engineer
 IN_PROGRESS: Work underway
@@ -429,6 +429,6 @@ CLOSED: Archive ticket</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

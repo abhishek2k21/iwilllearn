@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -167,7 +167,7 @@
 <p>Shuruat mein interfaces mein sirf abstract method signatures hote the. Modern Java ne teen cheezein jodi hain:</p>
 <ul><li><strong><code>default</code> methods</strong> (Java 8) taaki interface purani classes ko tode bina reusable behavior de sake.</li><li><strong><code>static</code> methods</strong> (Java 8) helper utilities ke liye jo <code>InterfaceName.helper()</code> se call hoti hain.</li><li><strong><code>private</code> methods</strong> (Java 9) taaki ek hi interface ke kai <code>default</code> methods common helper logic share kar sakein.</li></ul>
 <p>Agar ek class <strong>do interfaces</strong> implement kare jinmein same <code>default</code> method ho (<strong>diamond problem</strong>), to <code>javac</code> guess nahi karta—class ko method override karke <code>InterfaceName.super.method()</code> se explicitly batana padta hai:</p>
-<figure class="code"><figcaption><span>DiamondFix.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DiamondFix {
+<figure class="code code--runnable"><figcaption><span>DiamondFix.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DiamondFix {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// explicit override resolves conflicting default methods</span>
         Receipt r = <span class="tok-k">new</span> Receipt();
@@ -190,7 +190,7 @@
     <span class="tok-k">public</span> String tag() {
         <span class="tok-k">return</span> Printable.<span class="tok-k">super</span>.tag() + <span class="tok-s">&quot;+&quot;</span> + Exportable.<span class="tok-k">super</span>.tag();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>print+export
 doc</code></pre></figure>
@@ -199,7 +199,7 @@ doc</code></pre></figure>
 <p>Jab subclasses ko common instance fields aur constructor setup (<code>super(...)</code>) share karna ho, tab <code>abstract class</code> lo; aur jab alag-alag classes mein koi shared capability dikhani ho, tab <code>interface</code> use karo.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle dekho <code>BusTicket</code> do interfaces (<code>Payable</code> aur <code>Named</code>) implement karta hai aur <code>Payable</code> ka <code>default</code> <code>slip()</code> method inherit karta hai.</p>
-<figure class="code"><figcaption><span>PaySlip.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PaySlip {
+<figure class="code code--runnable"><figcaption><span>PaySlip.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PaySlip {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// one class, two interfaces, and a default slip</span>
         BusTicket bus = <span class="tok-k">new</span> BusTicket();
@@ -229,14 +229,14 @@ doc</code></pre></figure>
     <span class="tok-k">public</span> String label() {
         <span class="tok-k">return</span> <span class="tok-s">&quot;bus&quot;</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>25
 bus
 fare 25</code></pre></figure>
 <ul><li><code>BusTicket</code> ne <code>slip()</code> kahin nahi likha. Woh <code>Payable</code> ka <code>default</code> <code>slip()</code> inherit karta hai, jo runtime par <code>BusTicket</code> par <code>fare()</code> call karke <code>25</code> laata hai.</li></ul>
 <p>Agle example mein dekho <code>Payable</code> variable <code>fare()</code> aur <code>slip()</code> ko polymorphically kaise expose karta hai.</p>
-<figure class="code"><figcaption><span>PayRef.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PayRef {
+<figure class="code code--runnable"><figcaption><span>PayRef.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PayRef {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the variable is the interface; fare and slip are on it</span>
         Payable card = <span class="tok-k">new</span> BusTicket();
@@ -257,13 +257,13 @@ fare 25</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">int</span> fare() {
         <span class="tok-k">return</span> <span class="tok-n">25</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>25
 fare 25</code></pre></figure>
 <ul><li><code>card</code> ka type <code>Payable</code> hai, isliye <code>javac</code> <code>fare()</code> aur <code>slip()</code> allow karta hai. Runtime par JVM <code>fare()</code> ko <code>BusTicket</code> par dispatch karta hai.</li></ul>
 <p>Aakhiri example mein dekho <code>Fare.BUS</code> kaise ek implicit <code>public static final</code> constant ki tarah kaam karta hai, aur Java 9+ ka <code>private</code> interface method <code>default</code> methods ke beech common logic kaise share karta hai.</p>
-<figure class="code"><figcaption><span>FareBoard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FareBoard {
+<figure class="code code--runnable"><figcaption><span>FareBoard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FareBoard {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// BUS is a public static final constant; private helpers serve default methods</span>
         System.out.println(Fare.BUS);
@@ -296,7 +296,7 @@ fare 25</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">int</span> fare() {
         <span class="tok-k">return</span> BUS;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>25
 25
@@ -376,7 +376,7 @@ Paid: 25</code></pre></figure>
 <p>Originally, interfaces could only hold abstract method signatures. Modern Java adds:</p>
 <ul><li><strong><code>default</code> methods</strong> (Java 8) so an interface can ship reusable behavior like <code>default String slip() { return &quot;fare &quot; + fare(); }</code> without breaking existing classes.</li><li><strong><code>static</code> methods</strong> (Java 8) for helper utilities called as <code>InterfaceName.helper()</code>.</li><li><strong><code>private</code> methods</strong> (Java 9) to share helper logic between multiple <code>default</code> methods inside the same interface.</li></ul>
 <p>What if a class implements <strong>two interfaces</strong> that define the exact same <code>default</code> method (<strong>diamond problem</strong>)? <code>javac</code> refuses to guess—the class must override the method and explicitly pick or combine them using <code>InterfaceName.super.method()</code>:</p>
-<figure class="code"><figcaption><span>DiamondFix.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DiamondFix {
+<figure class="code code--runnable"><figcaption><span>DiamondFix.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DiamondFix {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// explicit override resolves conflicting default methods</span>
         Receipt r = <span class="tok-k">new</span> Receipt();
@@ -399,7 +399,7 @@ Paid: 25</code></pre></figure>
     <span class="tok-k">public</span> String tag() {
         <span class="tok-k">return</span> Printable.<span class="tok-k">super</span>.tag() + <span class="tok-s">&quot;+&quot;</span> + Exportable.<span class="tok-k">super</span>.tag();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>print+export
 doc</code></pre></figure>
@@ -408,7 +408,7 @@ doc</code></pre></figure>
 <p>Reach for an <code>abstract class</code> when subclasses share common instance fields and constructor setup (<code>super(...)</code>); reach for an <code>interface</code> when you want to declare a capability that unrelated classes can all implement.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, <code>BusTicket</code> implements two interfaces (<code>Payable</code> and <code>Named</code>) and inherits <code>Payable</code>'s <code>default</code> <code>slip()</code> method.</p>
-<figure class="code"><figcaption><span>PaySlip.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PaySlip {
+<figure class="code code--runnable"><figcaption><span>PaySlip.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PaySlip {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// one class, two interfaces, and a default slip</span>
         BusTicket bus = <span class="tok-k">new</span> BusTicket();
@@ -438,14 +438,14 @@ doc</code></pre></figure>
     <span class="tok-k">public</span> String label() {
         <span class="tok-k">return</span> <span class="tok-s">&quot;bus&quot;</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>25
 bus
 fare 25</code></pre></figure>
 <ul><li><code>BusTicket</code> never writes <code>slip()</code>. It inherits <code>Payable</code>'s <code>default</code> <code>slip()</code>, which calls <code>fare()</code> dynamically on the <code>BusTicket</code> object and gets <code>25</code>.</li></ul>
 <p>Next, see how a <code>Payable</code> variable exposes <code>fare()</code> and <code>slip()</code> polymorphically.</p>
-<figure class="code"><figcaption><span>PayRef.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PayRef {
+<figure class="code code--runnable"><figcaption><span>PayRef.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PayRef {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the variable is the interface; fare and slip are on it</span>
         Payable card = <span class="tok-k">new</span> BusTicket();
@@ -466,13 +466,13 @@ fare 25</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">int</span> fare() {
         <span class="tok-k">return</span> <span class="tok-n">25</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>25
 fare 25</code></pre></figure>
 <ul><li><code>card</code> is typed as <code>Payable</code>, so <code>javac</code> allows <code>fare()</code> and <code>slip()</code>. At runtime, the JVM dispatches <code>fare()</code> to <code>BusTicket</code>.</li></ul>
 <p>Finally, see how <code>Fare.BUS</code> behaves as an implicit <code>public static final</code> constant, and how a <code>private</code> interface method (Java 9+) shares formatting logic between <code>default</code> methods.</p>
-<figure class="code"><figcaption><span>FareBoard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FareBoard {
+<figure class="code code--runnable"><figcaption><span>FareBoard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FareBoard {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// BUS is a public static final constant; private helpers serve default methods</span>
         System.out.println(Fare.BUS);
@@ -505,7 +505,7 @@ fare 25</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">int</span> fare() {
         <span class="tok-k">return</span> BUS;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>25
 25
@@ -559,6 +559,6 @@ Paid: 25</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

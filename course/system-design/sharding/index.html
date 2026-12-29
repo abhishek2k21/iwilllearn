@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -172,7 +172,7 @@
 <p>Ab celebrity tenant 20,000 mein se 8,000 writes per second banata hai, saare shard 1 par. Baaki 12,000 barabar bante hain, 3,000 har shard par. Shard 1 ab 11,000 leta hai, baaki 3,000-3,000. Total nahi badla; ek machine padosiyon ke chaar guna load par pighal rahi hai. Wahi gap, average nahi, shard size tay karta hai.</p>
 <h3 id="hi-code-mein-routing-aur-skew"><a href="#hi-code-mein-routing-aur-skew" tabindex="-1">Code mein routing aur skew</a></h3>
 <p>Yeh program aath users ko <code>user_id % 4</code> se route karta hai aur ginta hai kaun kahan gira. Guess karo: kaunsi shard sabse hot hai, aur kitne users ke saath?</p>
-<figure class="code"><figcaption><span>ShardRouterDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Routing by user_id % 4: one shard collects more users than others.</span>
+<figure class="code code--runnable"><figcaption><span>ShardRouterDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Routing by user_id % 4: one shard collects more users than others.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ShardRouterDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] userIds = {<span class="tok-n">1</span>, <span class="tok-n">2</span>, <span class="tok-n">3</span>, <span class="tok-n">4</span>, <span class="tok-n">5</span>, <span class="tok-n">9</span>, <span class="tok-n">42</span>, <span class="tok-n">55</span>};
@@ -186,7 +186,7 @@
             System.out.println(<span class="tok-s">&quot;shard &quot;</span> + s + <span class="tok-s">&quot; holds &quot;</span> + counts[s] + <span class="tok-s">&quot; users&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>user 1 -&gt; shard 1
 user 2 -&gt; shard 2
@@ -201,7 +201,7 @@ shard 1 holds 3 users
 shard 2 holds 2 users
 shard 3 holds 2 users</code></pre></figure>
 <p>Doosra program ginta hai ki raw modulo ke neeche shard count badhne par 100 keys mein se kitni shard badalti hain.</p>
-<figure class="code"><figcaption><span>ReshardDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Raw modulo resharding: changing N remaps most keys.</span>
+<figure class="code code--runnable"><figcaption><span>ReshardDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Raw modulo resharding: changing N remaps most keys.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ReshardDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> moved(<span class="tok-k">int</span> from, <span class="tok-k">int</span> to) {
         <span class="tok-k">int</span> count = <span class="tok-n">0</span>;
@@ -217,7 +217,7 @@ shard 3 holds 2 users</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;4 -&gt; 5 shards: &quot;</span> + moved(<span class="tok-n">4</span>, <span class="tok-n">5</span>) + <span class="tok-s">&quot; of 100 keys move&quot;</span>);
         System.out.println(<span class="tok-s">&quot;4 -&gt; 8 shards: &quot;</span> + moved(<span class="tok-n">4</span>, <span class="tok-n">8</span>) + <span class="tok-s">&quot; of 100 keys move&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4 -&gt; 5 shards: 80 of 100 keys move
 4 -&gt; 8 shards: 48 of 100 keys move</code></pre></figure>
@@ -305,7 +305,7 @@ shard 3 holds 2 users</code></pre></figure>
 <p>Now one celebrity tenant generates 8,000 of those 20,000 writes per second, all on shard 1. The remaining 12,000 writes spread evenly, 3,000 per shard. Shard 1 now takes 8,000 + 3,000 = 11,000 writes per second while the others take 3,000 each. The cluster total did not change; one machine is melting at nearly four times its neighbours' load. That gap, not the average, sizes your shards.</p>
 <h3 id="en-routing-and-skew-in-code"><a href="#en-routing-and-skew-in-code" tabindex="-1">Routing and skew in code</a></h3>
 <p>This program routes eight users by <code>user_id % 4</code> and counts who lands where. Guess first: which shard is hottest, and with how many users?</p>
-<figure class="code"><figcaption><span>ShardRouterDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Routing by user_id % 4: one shard collects more users than others.</span>
+<figure class="code code--runnable"><figcaption><span>ShardRouterDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Routing by user_id % 4: one shard collects more users than others.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ShardRouterDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] userIds = {<span class="tok-n">1</span>, <span class="tok-n">2</span>, <span class="tok-n">3</span>, <span class="tok-n">4</span>, <span class="tok-n">5</span>, <span class="tok-n">9</span>, <span class="tok-n">42</span>, <span class="tok-n">55</span>};
@@ -319,7 +319,7 @@ shard 3 holds 2 users</code></pre></figure>
             System.out.println(<span class="tok-s">&quot;shard &quot;</span> + s + <span class="tok-s">&quot; holds &quot;</span> + counts[s] + <span class="tok-s">&quot; users&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>user 1 -&gt; shard 1
 user 2 -&gt; shard 2
@@ -334,7 +334,7 @@ shard 1 holds 3 users
 shard 2 holds 2 users
 shard 3 holds 2 users</code></pre></figure>
 <p>The second program counts how many of 100 keys change shard when the shard count grows, under raw modulo.</p>
-<figure class="code"><figcaption><span>ReshardDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Raw modulo resharding: changing N remaps most keys.</span>
+<figure class="code code--runnable"><figcaption><span>ReshardDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Raw modulo resharding: changing N remaps most keys.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ReshardDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> moved(<span class="tok-k">int</span> from, <span class="tok-k">int</span> to) {
         <span class="tok-k">int</span> count = <span class="tok-n">0</span>;
@@ -350,7 +350,7 @@ shard 3 holds 2 users</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;4 -&gt; 5 shards: &quot;</span> + moved(<span class="tok-n">4</span>, <span class="tok-n">5</span>) + <span class="tok-s">&quot; of 100 keys move&quot;</span>);
         System.out.println(<span class="tok-s">&quot;4 -&gt; 8 shards: &quot;</span> + moved(<span class="tok-n">4</span>, <span class="tok-n">8</span>) + <span class="tok-s">&quot; of 100 keys move&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4 -&gt; 5 shards: 80 of 100 keys move
 4 -&gt; 8 shards: 48 of 100 keys move</code></pre></figure>
@@ -407,6 +407,6 @@ shard 3 holds 2 users</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

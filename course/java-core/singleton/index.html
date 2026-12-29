@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -188,7 +188,7 @@
 <p>Testable code mein objects ko constructor parameters (dependency injection) se pass karo taaki har test apna fresh, isolated instance bana sake. Singleton tabhi chuno jab domain mein sach mein ek global instance chahiye ho aur uski state immutable ho ya tests ke beech reset hoti ho.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle dekho, ek line mein <code>Desk.get()</code> ko mutate karne par agli <code>Desk.get()</code> call mein woh badlav turant dikhta hai kyunki dono <code>ONE</code> par point karti hain.</p>
-<figure class="code"><figcaption><span>SharedDesk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SharedDesk {
+<figure class="code code--runnable"><figcaption><span>SharedDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SharedDesk {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// one static object: the write is visible on the next call</span>
         Desk.get().setLabel(<span class="tok-s">&quot;desk&quot;</span>);
@@ -214,12 +214,12 @@
     String label() {
         <span class="tok-k">return</span> label;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>desk</code></pre></figure>
 <p><code>Desk.get().setLabel(&quot;desk&quot;)</code> <code>ONE</code> par likhta hai, isliye doosri <code>Desk.get().label()</code> call <code>&quot;&quot;</code> ke bajay <code>desk</code> print karti hai.</p>
 <p>Ab <code>DeskId</code> <code>Desk.get()</code> par <code>id()</code> ko do baar call karta hai aur dono baar <code>desk</code> paata hai.</p>
-<figure class="code"><figcaption><span>DeskId.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DeskId {
+<figure class="code code--runnable"><figcaption><span>DeskId.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DeskId {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// two calls return the same object, so both lines are the word desk</span>
         System.out.println(Desk.get().id());
@@ -240,13 +240,13 @@
     String id() {
         <span class="tok-k">return</span> <span class="tok-s">&quot;desk&quot;</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>desk
 desk</code></pre></figure>
 <p>Dono calls ek hi <code>ONE</code> instance par jaati hain aur deterministic string <code>&quot;desk&quot;</code> return karti hain.</p>
 <p>Java mein <code>enum</code> Singleton (<code>enum AppConfig { INSTANCE; }</code>) sabse safe option hai kyunki aam taur par classic <code>private</code> constructor ko reflection (<code>setAccessible(true)</code>), ya—agar singleton class <code>Serializable</code> (bina <code>readResolve()</code>) ya <code>Cloneable</code> implement kare—to deserialization ya <code>clone()</code> tod sakte hain, jabki JVM <code>enum</code> ko in teeno se bachata hai.</p>
-<figure class="code"><figcaption><span>EnumSingletonDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> EnumSingletonDemo {
+<figure class="code code--runnable"><figcaption><span>EnumSingletonDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> EnumSingletonDemo {
     <span class="tok-k">enum</span> AppConfig {
         INSTANCE;
         String env() { <span class="tok-k">return</span> <span class="tok-s">&quot;prod&quot;</span>; }
@@ -257,12 +257,12 @@ desk</code></pre></figure>
         System.out.println(AppConfig.INSTANCE == AppConfig.INSTANCE);
         System.out.println(AppConfig.INSTANCE.env());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 prod</code></pre></figure>
 <p>Aakhir mein, <code>LazyDeskDemo</code> do concurrent threads ke beech <code>private static volatile ConfigDesk instance;</code> ke saath double-checked locking dikhata hai.</p>
-<figure class="code"><figcaption><span>LazyDeskDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LazyDeskDemo {
+<figure class="code code--runnable"><figcaption><span>LazyDeskDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LazyDeskDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// two threads call getInstance(); volatile + double-checked locking creates one ConfigDesk</span>
         ConfigDesk[] seen = <span class="tok-k">new</span> ConfigDesk[<span class="tok-n">2</span>];
@@ -299,7 +299,7 @@ prod</code></pre></figure>
     String mode() {
         <span class="tok-k">return</span> mode;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 prod</code></pre></figure>
@@ -399,7 +399,7 @@ prod</code></pre></figure>
 <p>In testable code, pass objects through constructor parameters (dependency injection) so each test can spin up a fresh, isolated instance. Only reach for a singleton when the domain truly demands one global instance and its state is immutable or cleanly reset.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, see how mutating <code>Desk.get()</code> in one line immediately shows up on the next <code>Desk.get()</code> call because both point to <code>ONE</code>.</p>
-<figure class="code"><figcaption><span>SharedDesk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SharedDesk {
+<figure class="code code--runnable"><figcaption><span>SharedDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SharedDesk {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// one static object: the write is visible on the next call</span>
         Desk.get().setLabel(<span class="tok-s">&quot;desk&quot;</span>);
@@ -425,12 +425,12 @@ prod</code></pre></figure>
     String label() {
         <span class="tok-k">return</span> label;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>desk</code></pre></figure>
 <p><code>Desk.get().setLabel(&quot;desk&quot;)</code> writes to <code>ONE</code>, so the second <code>Desk.get().label()</code> call prints <code>desk</code> instead of <code>&quot;&quot;</code>.</p>
 <p>Next, <code>DeskId</code> calls <code>id()</code> twice on <code>Desk.get()</code> and gets <code>desk</code> both times.</p>
-<figure class="code"><figcaption><span>DeskId.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DeskId {
+<figure class="code code--runnable"><figcaption><span>DeskId.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DeskId {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// two calls return the same object, so both lines are the word desk</span>
         System.out.println(Desk.get().id());
@@ -451,13 +451,13 @@ prod</code></pre></figure>
     String id() {
         <span class="tok-k">return</span> <span class="tok-s">&quot;desk&quot;</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>desk
 desk</code></pre></figure>
 <p>Both calls hit the same <code>ONE</code> instance and return the deterministic string <code>&quot;desk&quot;</code>.</p>
 <p>In Java, an <code>enum</code> Singleton (<code>enum AppConfig { INSTANCE; }</code>) is the safest option because, in general, a classic <code>private</code> constructor can still be broken by reflection (<code>setAccessible(true)</code>), or—if the singleton class implements <code>Serializable</code> (without <code>readResolve()</code>) or <code>Cloneable</code>—by deserialization or <code>clone()</code>, whereas the JVM protects <code>enum</code> singletons against all three.</p>
-<figure class="code"><figcaption><span>EnumSingletonDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> EnumSingletonDemo {
+<figure class="code code--runnable"><figcaption><span>EnumSingletonDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> EnumSingletonDemo {
     <span class="tok-k">enum</span> AppConfig {
         INSTANCE;
         String env() { <span class="tok-k">return</span> <span class="tok-s">&quot;prod&quot;</span>; }
@@ -468,12 +468,12 @@ desk</code></pre></figure>
         System.out.println(AppConfig.INSTANCE == AppConfig.INSTANCE);
         System.out.println(AppConfig.INSTANCE.env());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 prod</code></pre></figure>
 <p>Finally, <code>LazyDeskDemo</code> uses double-checked locking with <code>private static volatile ConfigDesk instance;</code> across two concurrent threads.</p>
-<figure class="code"><figcaption><span>LazyDeskDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LazyDeskDemo {
+<figure class="code code--runnable"><figcaption><span>LazyDeskDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LazyDeskDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// two threads call getInstance(); volatile + double-checked locking creates one ConfigDesk</span>
         ConfigDesk[] seen = <span class="tok-k">new</span> ConfigDesk[<span class="tok-n">2</span>];
@@ -510,7 +510,7 @@ prod</code></pre></figure>
     String mode() {
         <span class="tok-k">return</span> mode;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 prod</code></pre></figure>
@@ -563,6 +563,6 @@ prod</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

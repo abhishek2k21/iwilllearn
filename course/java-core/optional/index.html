@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -171,7 +171,7 @@ String user = opt.orElseGet(() -&gt; loadDefault()); <span class="tok-c">// lazy
 <p><code>Optional</code> ko sirf <strong>method return type</strong> ke roop mein rakho (jaise repository <code>findById(...)</code> ya <code>stream.findFirst()</code>). Class fields ya method parameters mein <code>Optional</code> mat lagao—warna koi caller <code>Optional</code> ki jagah hi <code>null</code> pass kar dega, aur absence ke do-do matlab ban jayenge.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle <code>orElse</code> aur <code>orElseGet</code> ke saath ek present <code>Optional</code> aur ek empty <code>Optional</code> unwrap karein.</p>
-<figure class="code"><figcaption><span>MissingName.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Optional;
+<figure class="code code--runnable"><figcaption><span>MissingName.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Optional;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> MissingName {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -181,13 +181,13 @@ String user = opt.orElseGet(() -&gt; loadDefault()); <span class="tok-c">// lazy
         System.out.println(missing.orElse(<span class="tok-s">&quot;guest&quot;</span>));
         System.out.println(missing.orElseGet(() -&gt; <span class="tok-s">&quot;guest&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 guest
 guest</code></pre></figure>
 <p>Agla, dekhein jab value present ho to <code>orElseGet</code> supplier ko skip kar deta hai.</p>
-<figure class="code"><figcaption><span>PresentName.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Optional;
+<figure class="code code--runnable"><figcaption><span>PresentName.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Optional;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PresentName {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -195,11 +195,11 @@ guest</code></pre></figure>
         Optional&lt;String&gt; name = Optional.of(<span class="tok-s">&quot;Meera&quot;</span>);
         System.out.println(name.orElseGet(() -&gt; <span class="tok-s">&quot;guest&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
 <p>Aakhiri example mein bina ek bhi <code>if (email != null)</code> likhe <code>map</code>, <code>flatMap</code>, <code>filter</code>, aur <code>ifPresent</code> ki chain se email clean aur validate karein.</p>
-<figure class="code"><figcaption><span>OptionalChain.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Optional;
+<figure class="code code--runnable"><figcaption><span>OptionalChain.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Optional;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> OptionalChain {
     <span class="tok-k">static</span> Optional&lt;String&gt; domainOf(String email) {
@@ -226,7 +226,7 @@ guest</code></pre></figure>
                 .orElse(<span class="tok-s">&quot;INVALID_DOMAIN&quot;</span>);
         System.out.println(rejected);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Verified: MEERA@COLLEGE.EDU
 Domain: college.edu
@@ -310,7 +310,7 @@ String user = opt.orElseGet(() -&gt; loadDefault()); <span class="tok-c">// lazy
 <p>Keep <code>Optional</code> strictly as a <strong>method return type</strong> (such as repository <code>findById(...)</code> or <code>stream.findFirst()</code>). Do not use it for class fields or method parameters—if a caller can pass <code>null</code> for an <code>Optional</code> parameter itself, you end up with two ways to represent &quot;missing&quot; plus extra wrapper overhead.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, unwrap a present <code>Optional</code> and an empty <code>Optional</code> with <code>orElse</code> and <code>orElseGet</code>.</p>
-<figure class="code"><figcaption><span>MissingName.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Optional;
+<figure class="code code--runnable"><figcaption><span>MissingName.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Optional;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> MissingName {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -320,13 +320,13 @@ String user = opt.orElseGet(() -&gt; loadDefault()); <span class="tok-c">// lazy
         System.out.println(missing.orElse(<span class="tok-s">&quot;guest&quot;</span>));
         System.out.println(missing.orElseGet(() -&gt; <span class="tok-s">&quot;guest&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 guest
 guest</code></pre></figure>
 <p>Next, see <code>orElseGet</code> skip the supplier when a value is present.</p>
-<figure class="code"><figcaption><span>PresentName.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Optional;
+<figure class="code code--runnable"><figcaption><span>PresentName.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Optional;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PresentName {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -334,11 +334,11 @@ guest</code></pre></figure>
         Optional&lt;String&gt; name = Optional.of(<span class="tok-s">&quot;Meera&quot;</span>);
         System.out.println(name.orElseGet(() -&gt; <span class="tok-s">&quot;guest&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
 <p>Finally, chain <code>map</code>, <code>flatMap</code>, <code>filter</code>, and <code>ifPresent</code> to normalize and validate an email without a single <code>if (email != null)</code> check.</p>
-<figure class="code"><figcaption><span>OptionalChain.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Optional;
+<figure class="code code--runnable"><figcaption><span>OptionalChain.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Optional;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> OptionalChain {
     <span class="tok-k">static</span> Optional&lt;String&gt; domainOf(String email) {
@@ -365,7 +365,7 @@ guest</code></pre></figure>
                 .orElse(<span class="tok-s">&quot;INVALID_DOMAIN&quot;</span>);
         System.out.println(rejected);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Verified: MEERA@COLLEGE.EDU
 Domain: college.edu
@@ -419,6 +419,6 @@ INVALID_DOMAIN</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

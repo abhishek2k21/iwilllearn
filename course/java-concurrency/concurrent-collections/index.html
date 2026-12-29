@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -173,7 +173,7 @@
 <p>Kaun sa chunoon? Kai writers wala map ho to <code>ConcurrentHashMap</code>; list likhne se kahin zyada padhi jati ho to <code>CopyOnWriteArrayList</code>. Copy ka kharcha hi snapshot ki keemat hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Do threads key <code>math</code> mein <code>50</code> merge karti hain. <code>join</code> ke baad wali line guess karo.</p>
-<figure class="code"><figcaption><span>MergeScores.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ConcurrentHashMap;
+<figure class="code code--runnable"><figcaption><span>MergeScores.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ConcurrentHashMap;
 <span class="tok-k">public</span> <span class="tok-k">class</span> MergeScores {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// two merges on one key add 50 and 50, and the print is after both joins</span>
@@ -186,12 +186,12 @@
         b.join();
         System.out.println(marks.get(<span class="tok-s">&quot;math&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p>Pehla merge key absent paata hai aur <code>50</code> rakhta hai. Doosra <code>50</code> paata hai aur <code>50 + 50</code> rakhta hai. Atomic hone ki wajah se beech wali do <code>50</code> ek doosri ko nahi mitati. <code>get</code> dono <code>join</code> ke baad hai.</p>
 <p>Pehla <code>putIfAbsent</code> <code>100</code> store karta hai. Doosra purani value lautata hai. <code>null</code> reject hota hai. Chaar lines guess karo.</p>
-<figure class="code"><figcaption><span>PutIfAbsent.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ConcurrentHashMap;
+<figure class="code code--runnable"><figcaption><span>PutIfAbsent.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ConcurrentHashMap;
 <span class="tok-k">public</span> <span class="tok-k">class</span> PutIfAbsent {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the first put stores 100, the second keeps it, and a null value is rejected</span>
@@ -206,7 +206,7 @@
         }
         System.out.println(marks.get(<span class="tok-s">&quot;math&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>null
 100
@@ -214,7 +214,7 @@ null rejected
 100</code></pre></figure>
 <p>Pehli return <code>null</code> hai, matlab pehle koi value nahi thi. <code>String.valueOf</code> word <code>null</code> print karta hai. Doosri call stored <code>100</code> lautati hai, isliye <code>50</code> ignore hota hai. <code>lab</code> pe null put map ko badalta nahi. Aakhri line <code>math</code> padhti hai aur <code>100</code> print karti hai. Yeh file ek thread pe hai, isliye returns order mein hain.</p>
 <p>Iterator shuru hota hai, phir <code>30</code> add hota hai. Teen lines guess karo.</p>
-<figure class="code"><figcaption><span>CowSnapshot.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Iterator;
+<figure class="code code--runnable"><figcaption><span>CowSnapshot.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Iterator;
 <span class="tok-k">import</span> java.util.concurrent.CopyOnWriteArrayList;
 <span class="tok-k">public</span> <span class="tok-k">class</span> CowSnapshot {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -229,7 +229,7 @@ null rejected
         }
         System.out.println(marks);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 20
@@ -315,7 +315,7 @@ null rejected
 <p>Which one should you pick? A map with many writers wants <code>ConcurrentHashMap</code>; a list read far more than it is written wants <code>CopyOnWriteArrayList</code>. The copy cost is the price of the snapshot.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Two threads merge <code>50</code> into the key <code>math</code>. Guess the line after the joins.</p>
-<figure class="code"><figcaption><span>MergeScores.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ConcurrentHashMap;
+<figure class="code code--runnable"><figcaption><span>MergeScores.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ConcurrentHashMap;
 <span class="tok-k">public</span> <span class="tok-k">class</span> MergeScores {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// two merges on one key add 50 and 50, and the print is after both joins</span>
@@ -328,12 +328,12 @@ null rejected
         b.join();
         System.out.println(marks.get(<span class="tok-s">&quot;math&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p>The first merge finds <code>math</code> absent and stores <code>50</code>. The second finds <code>50</code> and stores <code>50 + 50</code>. Because the step is atomic, the two <code>50</code>s do not erase each other. <code>get</code> is after both joins.</p>
 <p>The first <code>putIfAbsent</code> stores <code>100</code>. The second returns the old value. <code>null</code> is rejected. Guess the four lines.</p>
-<figure class="code"><figcaption><span>PutIfAbsent.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ConcurrentHashMap;
+<figure class="code code--runnable"><figcaption><span>PutIfAbsent.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ConcurrentHashMap;
 <span class="tok-k">public</span> <span class="tok-k">class</span> PutIfAbsent {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the first put stores 100, the second keeps it, and a null value is rejected</span>
@@ -348,7 +348,7 @@ null rejected
         }
         System.out.println(marks.get(<span class="tok-s">&quot;math&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>null
 100
@@ -356,7 +356,7 @@ null rejected
 100</code></pre></figure>
 <p>The first return is <code>null</code>, which means there was no value yet. <code>String.valueOf</code> prints the word <code>null</code>. The second call returns the stored <code>100</code>, so <code>50</code> is ignored. The null put on <code>lab</code> does not change the map. The last line reads <code>math</code> and prints <code>100</code>. This file is one thread, so the returns stay in order.</p>
 <p>The iterator starts, then <code>30</code> is added. Guess the three lines.</p>
-<figure class="code"><figcaption><span>CowSnapshot.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Iterator;
+<figure class="code code--runnable"><figcaption><span>CowSnapshot.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Iterator;
 <span class="tok-k">import</span> java.util.concurrent.CopyOnWriteArrayList;
 <span class="tok-k">public</span> <span class="tok-k">class</span> CowSnapshot {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -371,7 +371,7 @@ null rejected
         }
         System.out.println(marks);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 20
@@ -425,6 +425,6 @@ null rejected
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

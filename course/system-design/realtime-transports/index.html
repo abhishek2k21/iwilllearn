@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -183,7 +183,7 @@
 <h3 id="hi-estimation-connections-heartbeats-fanout"><a href="#hi-estimation-connections-heartbeats-fanout" tabindex="-1">Estimation: connections, heartbeats, fanout</a></h3>
 <p>200,000 connections maane hue 16 KB har ek par 200,000 × 16 / 1024 = 3,125 MiB maangte hain. 25,000 per node par 8 nodes. Har 25 second heartbeats 200,000 / 25 = 8,000 pings per second jodte hain. 5,000-member room 20 messages per second par 100,000 deliveries per second maangta hai. Gire node ke 25,000 clients 30 second jittered backoff mein phailen toh average lagbhag 833 reconnects per second, ek saath 25,000 ki jagah.</p>
 <p>Pehla program yahi capacity hisaab karta hai. Output se pehle heartbeat rate guess karo.</p>
-<figure class="code"><figcaption><span>RealtimeCapacityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Capacity math: memory, nodes, heartbeats, fanout, reconnects.</span>
+<figure class="code code--runnable"><figcaption><span>RealtimeCapacityDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Capacity math: memory, nodes, heartbeats, fanout, reconnects.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RealtimeCapacityDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> connections = <span class="tok-n">200000</span>;
@@ -199,7 +199,7 @@
         System.out.println(<span class="tok-s">&quot;room deliveries per sec=&quot;</span> + deliveriesPerSec);
         System.out.println(<span class="tok-s">&quot;spread reconnects per sec~&quot;</span> + reconnectsPerSec);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>connection memory MiB=3125
 nodes at 25000 each=8
@@ -207,7 +207,7 @@ heartbeats per sec=8000
 room deliveries per sec=100000
 spread reconnects per sec~833</code></pre></figure>
 <p>Dusra program reconnect ke baad per-channel sequence handling dikhata hai: duplicates girte hain, gap report hota hai, aur replay hue events order mein bharte hain.</p>
-<figure class="code"><figcaption><span>SequenceGapDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Sequence ids per channel: drop duplicates, detect gaps, replay.</span>
+<figure class="code code--runnable"><figcaption><span>SequenceGapDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Sequence ids per channel: drop duplicates, detect gaps, replay.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> SequenceGapDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] incoming = {<span class="tok-n">101</span>, <span class="tok-n">102</span>, <span class="tok-n">102</span>, <span class="tok-n">104</span>, <span class="tok-n">103</span>, <span class="tok-n">104</span>};
@@ -225,7 +225,7 @@ spread reconnects per sec~833</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;lastSeen=&quot;</span> + lastSeen);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>101 accepted
 102 accepted
@@ -329,7 +329,7 @@ lastSeen=104</code></pre></figure>
 <h3 id="en-estimation-connections-heartbeats-fanout"><a href="#en-estimation-connections-heartbeats-fanout" tabindex="-1">Estimation: connections, heartbeats, fanout</a></h3>
 <p>200,000 connections at an assumed 16 KB each need 200,000 × 16 / 1024 = 3,125 MiB. At 25,000 per node that is 8 nodes. Heartbeats every 25 seconds add 200,000 / 25 = 8,000 pings per second fleet-wide. A 5,000-member room at 20 messages per second needs 100,000 deliveries per second. A dead node's 25,000 clients spread over 30 seconds of jittered backoff average about 833 reconnects per second instead of 25,000 at once.</p>
 <p>The first program does this capacity arithmetic. Guess the heartbeat rate before reading the output.</p>
-<figure class="code"><figcaption><span>RealtimeCapacityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Capacity math: memory, nodes, heartbeats, fanout, reconnects.</span>
+<figure class="code code--runnable"><figcaption><span>RealtimeCapacityDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Capacity math: memory, nodes, heartbeats, fanout, reconnects.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RealtimeCapacityDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> connections = <span class="tok-n">200000</span>;
@@ -345,7 +345,7 @@ lastSeen=104</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;room deliveries per sec=&quot;</span> + deliveriesPerSec);
         System.out.println(<span class="tok-s">&quot;spread reconnects per sec~&quot;</span> + reconnectsPerSec);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>connection memory MiB=3125
 nodes at 25000 each=8
@@ -353,7 +353,7 @@ heartbeats per sec=8000
 room deliveries per sec=100000
 spread reconnects per sec~833</code></pre></figure>
 <p>The second program models per-channel sequence handling after a reconnect: duplicates are dropped, a gap is reported, and replayed events fill it in order.</p>
-<figure class="code"><figcaption><span>SequenceGapDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Sequence ids per channel: drop duplicates, detect gaps, replay.</span>
+<figure class="code code--runnable"><figcaption><span>SequenceGapDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Sequence ids per channel: drop duplicates, detect gaps, replay.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> SequenceGapDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] incoming = {<span class="tok-n">101</span>, <span class="tok-n">102</span>, <span class="tok-n">102</span>, <span class="tok-n">104</span>, <span class="tok-n">103</span>, <span class="tok-n">104</span>};
@@ -371,7 +371,7 @@ spread reconnects per sec~833</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;lastSeen=&quot;</span> + lastSeen);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>101 accepted
 102 accepted
@@ -433,6 +433,6 @@ lastSeen=104</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -179,7 +179,7 @@ arr[<span class="tok-n">0</span>] = <span class="tok-n">86</span>; <span class="
 <p>Hamesha type argument do (<code>Box&lt;String&gt;</code>, <code>List&lt;Order&gt;</code>) aur raw types se door raho.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle, <code>Box&lt;String&gt;</code> bina cast ke safely <code>String</code> store aur return karta hai.</p>
-<figure class="code"><figcaption><span>NameBox.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NameBox {
+<figure class="code code--runnable"><figcaption><span>NameBox.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NameBox {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the box holds a String and only a String</span>
         Box&lt;String&gt; box = <span class="tok-k">new</span> Box&lt;String&gt;(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -197,12 +197,12 @@ arr[<span class="tok-n">0</span>] = <span class="tok-n">86</span>; <span class="
     T get() {
         <span class="tok-k">return</span> value;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
 <p>Dekho agar koi <code>new Box&lt;String&gt;(86)</code> likhne ki koshish kare, to <code>javac</code> use runtime par crash hone dene ke bajay compile time par hi rok dega.</p>
 <p>Agle example mein bounded generic method <code>&lt;T extends Comparable&lt;T&gt;&gt;</code> do <code>Integer</code>s ya do <code>String</code>s mein se chhoti value nikalta hai.</p>
-<figure class="code"><figcaption><span>SmallerMark.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SmallerMark {
+<figure class="code code--runnable"><figcaption><span>SmallerMark.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SmallerMark {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// one method, two types that already compare</span>
         System.out.println(smaller(<span class="tok-n">80</span>, <span class="tok-n">55</span>));
@@ -215,13 +215,13 @@ arr[<span class="tok-n">0</span>] = <span class="tok-n">86</span>; <span class="
         }
         <span class="tok-k">return</span> b;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>55
 Aman</code></pre></figure>
 <p><code>Integer</code> aur <code>String</code> dono <code>Comparable</code> implement karte hain, isliye ek hi <code>smaller</code> method dono ke liye kaam karta hai, jabki non-comparable class compile time par reject ho jaati hai.</p>
 <p>Aakhiri example mein PECS dekho: <code>? extends Number</code> se <code>List&lt;Integer&gt;</code> padhna aur <code>? super Integer</code> se <code>List&lt;Number&gt;</code> mein likhna.</p>
-<figure class="code"><figcaption><span>PecsDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>PecsDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PecsDemo {
@@ -252,7 +252,7 @@ Aman</code></pre></figure>
         target.add(<span class="tok-n">80</span>);
         target.add(<span class="tok-n">90</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100.0
 [10.5, 80, 90]</code></pre></figure>
@@ -343,7 +343,7 @@ arr[<span class="tok-n">0</span>] = <span class="tok-n">86</span>; <span class="
 <p>Always supply the type argument (<code>Box&lt;String&gt;</code>, <code>List&lt;Order&gt;</code>) and leave raw types in the past.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, <code>Box&lt;String&gt;</code> holds a <code>String</code> safely with no cast on <code>get()</code>.</p>
-<figure class="code"><figcaption><span>NameBox.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NameBox {
+<figure class="code code--runnable"><figcaption><span>NameBox.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NameBox {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the box holds a String and only a String</span>
         Box&lt;String&gt; box = <span class="tok-k">new</span> Box&lt;String&gt;(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -361,12 +361,12 @@ arr[<span class="tok-n">0</span>] = <span class="tok-n">86</span>; <span class="
     T get() {
         <span class="tok-k">return</span> value;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
 <p>Notice what happens if someone tries <code>new Box&lt;String&gt;(86)</code>: <code>javac</code> refuses to compile it right away instead of letting <code>86</code> slip through to runtime.</p>
 <p>Next, a bounded generic method <code>&lt;T extends Comparable&lt;T&gt;&gt;</code> finds the smaller of two <code>Integer</code>s or two <code>String</code>s.</p>
-<figure class="code"><figcaption><span>SmallerMark.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SmallerMark {
+<figure class="code code--runnable"><figcaption><span>SmallerMark.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SmallerMark {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// one method, two types that already compare</span>
         System.out.println(smaller(<span class="tok-n">80</span>, <span class="tok-n">55</span>));
@@ -379,13 +379,13 @@ arr[<span class="tok-n">0</span>] = <span class="tok-n">86</span>; <span class="
         }
         <span class="tok-k">return</span> b;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>55
 Aman</code></pre></figure>
 <p>Both <code>Integer</code> and <code>String</code> implement <code>Comparable</code>, so one <code>smaller</code> method handles both without duplicating logic, while any non-comparable class is rejected at compile time.</p>
 <p>Finally, apply PECS with <code>? extends Number</code> to read from a <code>List&lt;Integer&gt;</code> and <code>? super Integer</code> to write into a <code>List&lt;Number&gt;</code>.</p>
-<figure class="code"><figcaption><span>PecsDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>PecsDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PecsDemo {
@@ -416,7 +416,7 @@ Aman</code></pre></figure>
         target.add(<span class="tok-n">80</span>);
         target.add(<span class="tok-n">90</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100.0
 [10.5, 80, 90]</code></pre></figure>
@@ -469,6 +469,6 @@ Aman</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

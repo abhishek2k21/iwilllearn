@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -183,7 +183,7 @@
 <p>Session memory: 2 million sessions × lagbhag 1 KB = lagbhag 2 GB Redis. Har session 5 KB ho toh lagbhag 10 GB; size session size tay karta hai.</p>
 <h3 id="hi-code-mein-session-routing"><a href="#hi-code-mein-session-routing" tabindex="-1">Code mein session routing</a></h3>
 <p>Yeh program teen pods ka model hai. Local session sirf pod-1 par hai; shared session ek map mein hai jise har pod padh sakti hai. Pehle guess karo: kaunsi requests 200 dengi?</p>
-<figure class="code"><figcaption><span>SessionRoutingDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>SessionRoutingDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// Local session serves on 1 pod; shared session serves on any pod.</span>
@@ -207,7 +207,7 @@
         System.out.println(<span class="tok-s">&quot;pod-1 dies&quot;</span>);
         request(<span class="tok-s">&quot;pod-3 shared&quot;</span>, sharedStore, <span class="tok-s">&quot;sid-2&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>login on pod-1 done
 pod-2 local -&gt; 401
@@ -215,7 +215,7 @@ pod-2 shared -&gt; 200 user=42
 pod-1 dies
 pod-3 shared -&gt; 200 user=42</code></pre></figure>
 <p>Doosra program target-tracking formula aur estimation ka hisaab lagata hai. Output padhne se pehle har line guess karo.</p>
-<figure class="code"><figcaption><span>AutoscaleDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Target tracking: desired = ceil(current x metric / target).</span>
+<figure class="code code--runnable"><figcaption><span>AutoscaleDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Target tracking: desired = ceil(current x metric / target).</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> AutoscaleDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> desired(<span class="tok-k">int</span> current, <span class="tok-k">int</span> metric, <span class="tok-k">int</span> target) {
         <span class="tok-k">return</span> (current * metric + target - <span class="tok-n">1</span>) / target;
@@ -229,7 +229,7 @@ pod-3 shared -&gt; 200 user=42</code></pre></figure>
         <span class="tok-k">int</span> pods = (<span class="tok-n">3000</span> + <span class="tok-n">500</span> - <span class="tok-n">1</span>) / <span class="tok-n">500</span>;
         System.out.println(<span class="tok-s">&quot;peak 3000 rps, 500 per pod -&gt; &quot;</span> + pods + <span class="tok-s">&quot; pods&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4 pods cpu 84 target 60 -&gt; 6
 6 pods cpu 45 target 60 -&gt; 5
@@ -330,7 +330,7 @@ peak 3000 rps, 500 per pod -&gt; 6 pods</code></pre></figure>
 <p>Session memory: 2 million sessions × about 1 KB = about 2 GB in Redis; at 5 KB each, about 10 GB. Session size decides store size.</p>
 <h3 id="en-session-routing-in-code"><a href="#en-session-routing-in-code" tabindex="-1">Session routing in code</a></h3>
 <p>This program models three pods. The local session exists only on pod-1; the shared session sits in one map every pod can read. Guess first: which requests return 200?</p>
-<figure class="code"><figcaption><span>SessionRoutingDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>SessionRoutingDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// Local session serves on 1 pod; shared session serves on any pod.</span>
@@ -354,7 +354,7 @@ peak 3000 rps, 500 per pod -&gt; 6 pods</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;pod-1 dies&quot;</span>);
         request(<span class="tok-s">&quot;pod-3 shared&quot;</span>, sharedStore, <span class="tok-s">&quot;sid-2&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>login on pod-1 done
 pod-2 local -&gt; 401
@@ -362,7 +362,7 @@ pod-2 shared -&gt; 200 user=42
 pod-1 dies
 pod-3 shared -&gt; 200 user=42</code></pre></figure>
 <p>The second program applies the target-tracking formula and the estimation math. Guess each line before reading the output.</p>
-<figure class="code"><figcaption><span>AutoscaleDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Target tracking: desired = ceil(current x metric / target).</span>
+<figure class="code code--runnable"><figcaption><span>AutoscaleDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Target tracking: desired = ceil(current x metric / target).</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> AutoscaleDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> desired(<span class="tok-k">int</span> current, <span class="tok-k">int</span> metric, <span class="tok-k">int</span> target) {
         <span class="tok-k">return</span> (current * metric + target - <span class="tok-n">1</span>) / target;
@@ -376,7 +376,7 @@ pod-3 shared -&gt; 200 user=42</code></pre></figure>
         <span class="tok-k">int</span> pods = (<span class="tok-n">3000</span> + <span class="tok-n">500</span> - <span class="tok-n">1</span>) / <span class="tok-n">500</span>;
         System.out.println(<span class="tok-s">&quot;peak 3000 rps, 500 per pod -&gt; &quot;</span> + pods + <span class="tok-s">&quot; pods&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4 pods cpu 84 target 60 -&gt; 6
 6 pods cpu 45 target 60 -&gt; 5
@@ -435,6 +435,6 @@ peak 3000 rps, 500 per pod -&gt; 6 pods</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

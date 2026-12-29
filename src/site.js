@@ -472,6 +472,124 @@
     });
   });
 
+  function getFigureCode(fig) {
+    var editor = fig.querySelector(".code__editor");
+    if (editor && !editor.hidden) return editor.value;
+    var code = fig.querySelector("pre code");
+    return code ? code.textContent : "";
+  }
+
+  document.querySelectorAll("[data-edit]").forEach(function (button) {
+    var fig = button.closest("figure");
+    if (!fig) return;
+    button.addEventListener("click", function () {
+      var english = root.getAttribute("data-lang") === "en";
+      var pre = fig.querySelector("pre");
+      var codeEl = pre ? pre.querySelector("code") : null;
+      if (!pre || !codeEl) return;
+      var editor = fig.querySelector(".code__editor");
+      if (!editor) {
+        editor = document.createElement("textarea");
+        editor.className = "code__editor";
+        editor.setAttribute("spellcheck", "false");
+        editor.setAttribute("aria-label", english ? "Edit Java code" : "Java code badlo");
+        editor.value = codeEl.textContent;
+        var lines = editor.value.split("\n").length;
+        editor.rows = Math.max(4, Math.min(24, lines + 1));
+        pre.insertAdjacentElement("afterend", editor);
+        pre.hidden = true;
+        button.setAttribute("aria-pressed", "true");
+        button.textContent = english ? "Done" : "Theek hai";
+        editor.focus();
+      } else if (editor.hidden) {
+        editor.value = codeEl.textContent;
+        editor.hidden = false;
+        pre.hidden = true;
+        button.setAttribute("aria-pressed", "true");
+        button.textContent = english ? "Done" : "Theek hai";
+        editor.focus();
+      } else {
+        codeEl.textContent = editor.value;
+        editor.hidden = true;
+        pre.hidden = false;
+        button.setAttribute("aria-pressed", "false");
+        button.textContent = english ? "Edit" : "Badlo";
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-run]").forEach(function (button) {
+    var fig = button.closest("figure");
+    if (!fig) return;
+    button.addEventListener("click", function () {
+      var english = root.getAttribute("data-lang") === "en";
+      var outEl = fig.querySelector("[data-run-output]");
+      if (!outEl) return;
+      var rawCode = getFigureCode(fig);
+      var payloadCode = rawCode
+        .replace(/^\s*package\s+[^;]+;\s*\n?/gm, "")
+        .replace(/^(\s*)public\s+(class|interface|enum|record)\s+/gm, "$1$2 ");
+      var stdinEl = fig.querySelector("[data-stdin]");
+      var stdinText = stdinEl ? stdinEl.value : "";
+      if (stdinText && !/\n$/.test(stdinText)) stdinText += "\n";
+
+      var originalLabel = button.textContent;
+      button.disabled = true;
+      button.classList.add("is-loading");
+      button.textContent = english ? "Running..." : "Chal raha hai...";
+      outEl.hidden = false;
+      outEl.className = "code__result is-loading";
+      outEl.innerHTML = "<div class=\"code__result-head\">" +
+        esc(english ? "Running on JDK 21..." : "JDK 21 par chal raha hai...") +
+        "</div>";
+
+      fetch("https://wandbox.org/api/compile.json", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          compiler: "openjdk-jdk-21+35",
+          code: payloadCode,
+          stdin: stdinText
+        })
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      }).then(function (data) {
+        if (data.compiler_error) {
+          outEl.className = "code__result is-err";
+          outEl.innerHTML = "<div class=\"code__result-head\">" +
+            esc(english ? "Compile error" : "Compile error") +
+            "</div><pre>" + esc(data.compiler_error.trimEnd()) + "</pre>";
+          return;
+        }
+        var hasRuntimeErr = Boolean(data.program_error) || (data.status && data.status !== "0");
+        var stdout = data.program_output ? data.program_output.trimEnd() : "";
+        var stderr = data.program_error ? data.program_error.trimEnd() : "";
+        if (hasRuntimeErr) {
+          var combined = [stdout, stderr].filter(Boolean).join("\n");
+          outEl.className = "code__result is-err";
+          outEl.innerHTML = "<div class=\"code__result-head\">" +
+            esc(english ? "Runtime error (exit " + (data.status || "1") + ")" : "Runtime error (exit " + (data.status || "1") + ")") +
+            "</div><pre>" + esc(combined || "(no output)") + "</pre>";
+          return;
+        }
+        outEl.className = "code__result is-ok";
+        outEl.innerHTML = "<div class=\"code__result-head\">" +
+          esc(english ? "Output" : "Output") +
+          "</div><pre>" + esc(stdout || (english ? "(no output)" : "(koi output nahi)")) + "</pre>";
+      }).catch(function (err) {
+        outEl.className = "code__result is-err";
+        outEl.innerHTML = "<div class=\"code__result-head\">" +
+          esc(english ? "Run failed" : "Run nahi hua") +
+          "</div><pre>" + esc(english ? "Could not reach Java runner (" + err.message + ")." : "Java runner se connect nahi ho paya (" + err.message + ").") + "</pre>";
+      }).finally(function () {
+        button.disabled = false;
+        button.classList.remove("is-loading");
+        button.textContent = originalLabel;
+      });
+    });
+  });
+
   var speakRate = 1;
 
   function speakSupported() {

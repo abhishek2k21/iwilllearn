@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -168,7 +168,7 @@
 <ul><li><code>isEmpty()</code> sirf tab <code>true</code> deta hai jab <code>length() == 0</code> ho, jabki <code>isBlank()</code> (Java 11+) <code>&quot;  &quot;</code> jaise sirf spaces wale strings par bhi <code>true</code> deta hai.</li><li><code>trim()</code> aur <code>strip()</code> dono aage-peeche ke spaces hata kar <code>String</code> dete hain—spaces hatne par naya <code>String</code>, aur agar kuch strip karne ko na ho to wahi <code>this</code> return hota hai (<code>strip()</code> sabhi Unicode spaces bhi saaf karta hai).</li><li><code>substring(start, end)</code> <code>start</code> ko shamil karta hai aur <code>end</code> se ek pehle ruk jaata hai (<code>end</code> exclusive hai).</li><li><code>compareTo()</code> <code>int</code> return karta hai (equal par <code>0</code>, chhota hone par negative, bada hone par positive)—ise <code>boolean</code> mat samjho.</li></ul>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle memory mein pooled literals, <code>new String</code>, <code>intern()</code>, aur runtime <code>+</code> ko trace karo.</p>
-<figure class="code"><figcaption><span>PoolCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PoolCheck {
+<figure class="code code--runnable"><figcaption><span>PoolCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PoolCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// literals and compile-time constants share the pool; new and runtime + do not</span>
         String a = <span class="tok-s">&quot;UPI&quot;</span>;
@@ -185,7 +185,7 @@
         System.out.println(a == built);
         System.out.println(a.equals(built));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 true
@@ -196,7 +196,7 @@ false
 true</code></pre></figure>
 <p>Dekho <code>a</code>, <code>b</code>, aur compile-time constant <code>&quot;UP&quot; + &quot;I&quot;</code> (<code>folded</code>) ek hi pooled <code>&quot;UPI&quot;</code> ko point karte hain, isliye <code>a == b</code> aur <code>a == folded</code> <code>true</code> hain. Wahin <code>c</code> aur runtime <code>built</code> (<code>left + &quot;I&quot;</code>) alag heap addresses par bane hain (<code>a == c</code> aur <code>a == built</code> dono <code>false</code>), jabki <code>c.intern()</code> pool wala address deta hai (<code>true</code>) aur <code>equals()</code> har case mein <code>true</code> deta hai.</p>
 <p>Ab <code>trim</code>, <code>toUpperCase</code>, <code>replace</code>, <code>isEmpty</code>, <code>isBlank</code>, aur <code>compareTo</code> ke saath immutability dekho.</p>
-<figure class="code"><figcaption><span>NameClean.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NameClean {
+<figure class="code code--runnable"><figcaption><span>NameClean.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NameClean {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// trim and case methods leave raw unchanged (returning a new String when changed)</span>
         String raw = <span class="tok-s">&quot;  meera  &quot;</span>;
@@ -216,7 +216,7 @@ true</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;  &quot;</span>.isBlank());
         System.out.println(clean.compareTo(<span class="tok-s">&quot;rahul&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>  meera  
 meera
@@ -233,7 +233,7 @@ true
 -5</code></pre></figure>
 <p>Dhyan do <code>raw.trim()</code> ke baad bhi <code>raw.length()</code> <code>9</code> hi raha, kyunki <code>trim()</code> ne <code>raw</code> ko badla nahi balki ek naya <code>String</code> (<code>clean</code>, length <code>5</code>) banaya. Aur yeh bhi dekho ki <code>&quot;  &quot;.isEmpty()</code> <code>false</code> hai (length <code>2</code> hai), lekin <code>&quot;  &quot;.isBlank()</code> <code>true</code> hai.</p>
 <p>Aakhir mein <code>substring</code> aur <code>split</code> se ek structured ID ko slice aur split karo.</p>
-<figure class="code"><figcaption><span>RollSlice.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RollSlice {
+<figure class="code code--runnable"><figcaption><span>RollSlice.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RollSlice {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// end index is exclusive; split cuts on the hyphen</span>
         String roll = <span class="tok-s">&quot;CS-2024-18&quot;</span>;
@@ -246,7 +246,7 @@ true
         System.out.println(parts[<span class="tok-n">0</span>]);
         System.out.println(parts[<span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 C
@@ -328,7 +328,7 @@ CS
 <ul><li><code>isEmpty()</code> returns <code>true</code> only when <code>length() == 0</code>, whereas <code>isBlank()</code> (Java 11+) also returns <code>true</code> for whitespace-only strings like <code>&quot;  &quot;</code>.</li><li><code>trim()</code> and <code>strip()</code> both return a <code>String</code> with leading and trailing whitespace removed—returning a new <code>String</code> when characters are removed, or <code>this</code> when nothing needed stripping (<code>strip()</code> handles more Unicode whitespace than <code>trim()</code>, though non-breaking space <code>U+00A0</code> survives).</li><li><code>substring(start, end)</code> includes <code>start</code> and stops right before <code>end</code> (<code>end</code> is exclusive).</li><li><code>compareTo()</code> returns an <code>int</code> (<code>0</code> if equal, negative if smaller alphabetically, positive if larger)—never treat it as a <code>boolean</code>.</li></ul>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, trace pooled literals, <code>new String</code>, <code>intern()</code>, and runtime concatenation in memory.</p>
-<figure class="code"><figcaption><span>PoolCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PoolCheck {
+<figure class="code code--runnable"><figcaption><span>PoolCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PoolCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// literals and compile-time constants share the pool; new and runtime + do not</span>
         String a = <span class="tok-s">&quot;UPI&quot;</span>;
@@ -345,7 +345,7 @@ CS
         System.out.println(a == built);
         System.out.println(a.equals(built));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 true
@@ -356,7 +356,7 @@ false
 true</code></pre></figure>
 <p>Notice how <code>a</code>, <code>b</code>, and the compile-time constant <code>&quot;UP&quot; + &quot;I&quot;</code> (<code>folded</code>) all point to the same pooled <code>&quot;UPI&quot;</code>, so <code>a == b</code> and <code>a == folded</code> are <code>true</code>. Meanwhile, <code>c</code> and runtime <code>built</code> (<code>left + &quot;I&quot;</code>) live at separate heap addresses (<code>a == c</code> and <code>a == built</code> are both <code>false</code>), while <code>c.intern()</code> returns the pooled address (<code>true</code>) and <code>equals()</code> returns <code>true</code> every single time.</p>
 <p>Next, watch immutability in action with <code>trim</code>, <code>toUpperCase</code>, <code>replace</code>, <code>isEmpty</code>, <code>isBlank</code>, and <code>compareTo</code>.</p>
-<figure class="code"><figcaption><span>NameClean.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NameClean {
+<figure class="code code--runnable"><figcaption><span>NameClean.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NameClean {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// trim and case methods leave raw unchanged (returning a new String when changed)</span>
         String raw = <span class="tok-s">&quot;  meera  &quot;</span>;
@@ -376,7 +376,7 @@ true</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;  &quot;</span>.isBlank());
         System.out.println(clean.compareTo(<span class="tok-s">&quot;rahul&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>  meera  
 meera
@@ -393,7 +393,7 @@ true
 -5</code></pre></figure>
 <p>Look at <code>raw</code> after <code>raw.trim()</code>: <code>raw.length()</code> is still <code>9</code> because <code>trim()</code> created a new <code>String</code> (<code>clean</code>, length <code>5</code>) instead of modifying <code>raw</code>. Also notice <code>&quot;  &quot;.isEmpty()</code> is <code>false</code> (length is <code>2</code>), while <code>&quot;  &quot;.isBlank()</code> is <code>true</code>.</p>
 <p>Finally, slice and split a structured ID using <code>substring</code> and <code>split</code>.</p>
-<figure class="code"><figcaption><span>RollSlice.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RollSlice {
+<figure class="code code--runnable"><figcaption><span>RollSlice.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RollSlice {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// end index is exclusive; split cuts on the hyphen</span>
         String roll = <span class="tok-s">&quot;CS-2024-18&quot;</span>;
@@ -406,7 +406,7 @@ true
         System.out.println(parts[<span class="tok-n">0</span>]);
         System.out.println(parts[<span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 C
@@ -461,6 +461,6 @@ CS
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

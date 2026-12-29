@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -171,7 +171,7 @@
 <p>Chaar core shapes ke alawa <code>java.util.function</code> mein do-argument aur same-type variants (<code>BiFunction&lt;T, U, R&gt;</code>, <code>UnaryOperator&lt;T&gt;</code>) aur <strong>primitive specializations</strong> jaise <code>IntPredicate</code>, <code>IntFunction&lt;R&gt;</code>, aur <code>ToIntFunction&lt;T&gt;</code> bhi milte hain. Primitive variants seedha <code>int</code>, <code>long</code>, ya <code>double</code> lete/dete hain taaki tight loops mein <code>Integer</code> boxing ka overhead na ho.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle chaaron core functional interfaces ko ek hi program mein saath use karein.</p>
-<figure class="code"><figcaption><span>PredUse.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Consumer;
+<figure class="code code--runnable"><figcaption><span>PredUse.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Consumer;
 <span class="tok-k">import</span> java.util.function.Function;
 <span class="tok-k">import</span> java.util.function.Predicate;
 <span class="tok-k">import</span> java.util.function.Supplier;
@@ -188,14 +188,14 @@
         System.out.println(len.apply(<span class="tok-s">&quot;Meera&quot;</span>));
         say.accept(guest.get());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false
 5
 guest</code></pre></figure>
 <p>Agla, <code>default</code> method <code>and</code> use karke do <code>Predicate</code>s ko compose karein.</p>
-<figure class="code"><figcaption><span>PassAnd.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Predicate;
+<figure class="code code--runnable"><figcaption><span>PassAnd.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Predicate;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PassAnd {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -205,12 +205,12 @@ guest</code></pre></figure>
         System.out.println(pass.and(room).test(<span class="tok-n">86</span>));
         System.out.println(pass.and(room).test(<span class="tok-n">30</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
 <p>Aakhiri example mein <code>andThen</code> aur <code>compose</code> se do <code>Function</code>s ko jodein, aur bina boxing ke <code>IntPredicate</code> tatha <code>IntFunction</code> chalayein.</p>
-<figure class="code"><figcaption><span>FuncCompose.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Function;
+<figure class="code code--runnable"><figcaption><span>FuncCompose.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Function;
 <span class="tok-k">import</span> java.util.function.IntFunction;
 <span class="tok-k">import</span> java.util.function.IntPredicate;
 
@@ -228,7 +228,7 @@ false</code></pre></figure>
         System.out.println(isEven.test(<span class="tok-n">4</span>));
         System.out.println(label.apply(<span class="tok-n">4</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>18
 14
@@ -311,7 +311,7 @@ num=4</code></pre></figure>
 <p>Beyond the four core shapes, <code>java.util.function</code> also provides two-argument and same-type variants (<code>BiFunction&lt;T, U, R&gt;</code>, <code>UnaryOperator&lt;T&gt;</code>) and <strong>primitive specializations</strong> such as <code>IntPredicate</code>, <code>IntFunction&lt;R&gt;</code>, and <code>ToIntFunction&lt;T&gt;</code>. Primitive variants take or return raw <code>int</code>, <code>long</code>, or <code>double</code> directly so tight loops and streams don't waste allocations boxing primitives into <code>Integer</code>.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, use all four core functional interfaces together in one program.</p>
-<figure class="code"><figcaption><span>PredUse.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Consumer;
+<figure class="code code--runnable"><figcaption><span>PredUse.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Consumer;
 <span class="tok-k">import</span> java.util.function.Function;
 <span class="tok-k">import</span> java.util.function.Predicate;
 <span class="tok-k">import</span> java.util.function.Supplier;
@@ -328,14 +328,14 @@ num=4</code></pre></figure>
         System.out.println(len.apply(<span class="tok-s">&quot;Meera&quot;</span>));
         say.accept(guest.get());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false
 5
 guest</code></pre></figure>
 <p>Next, compose two <code>Predicate</code>s using the <code>default</code> method <code>and</code>.</p>
-<figure class="code"><figcaption><span>PassAnd.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Predicate;
+<figure class="code code--runnable"><figcaption><span>PassAnd.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Predicate;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PassAnd {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -345,12 +345,12 @@ guest</code></pre></figure>
         System.out.println(pass.and(room).test(<span class="tok-n">86</span>));
         System.out.println(pass.and(room).test(<span class="tok-n">30</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
 <p>Finally, compose two <code>Function</code>s with <code>andThen</code> and <code>compose</code>, and check an <code>int</code> without boxing using <code>IntPredicate</code> and <code>IntFunction</code>.</p>
-<figure class="code"><figcaption><span>FuncCompose.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Function;
+<figure class="code code--runnable"><figcaption><span>FuncCompose.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Function;
 <span class="tok-k">import</span> java.util.function.IntFunction;
 <span class="tok-k">import</span> java.util.function.IntPredicate;
 
@@ -368,7 +368,7 @@ false</code></pre></figure>
         System.out.println(isEven.test(<span class="tok-n">4</span>));
         System.out.println(label.apply(<span class="tok-n">4</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>18
 14
@@ -421,6 +421,6 @@ num=4</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -178,7 +178,7 @@
 <figure class="fig"><figcaption><strong>Else branch, healthy network</strong><span>Partition na ho toh locally jawab dena fast hai par doosri copy kuch der purani rehti hai; replica ka wait karna fresh hai par slow hai.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 478 148" role="img" aria-label="Else branch, healthy network"><title>Else branch, healthy network</title><line class="fig__edge" x1="96.0" y1="21.0" x2="121.0" y2="21.0" /><polygon class="fig__head" points="128.0,21.0 121.0,25.0 121.0,17.0" /><line class="fig__edge" x1="284.0" y1="21.0" x2="309.0" y2="21.0" /><polygon class="fig__head" points="316.0,21.0 309.0,25.0 309.0,17.0" /><line class="fig__edge" x1="96.0" y1="111.0" x2="121.0" y2="111.0" /><polygon class="fig__head" points="128.0,111.0 121.0,115.0 121.0,107.0" /><line class="fig__edge" x1="276.0" y1="111.0" x2="301.0" y2="111.0" /><polygon class="fig__head" points="308.0,111.0 301.0,115.0 301.0,107.0" /><rect class="fig__box" x="0.0" y="0.0" width="94.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="47.0" y="21.0">Write aayi</tspan></text><rect class="fig__box" x="130.0" y="0.0" width="152.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="206.0" y="13.0">Latency path: abhi</tspan><tspan x="206.0" y="30.0">jawab</tspan></text><rect class="fig__box" x="318.0" y="0.0" width="144.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="390.0" y="13.0">Replica baad mein</tspan><tspan x="390.0" y="30.0">catch up</tspan></text><rect class="fig__box" x="0.0" y="90.0" width="94.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="47.0" y="111.0">Write aayi</tspan></text><rect class="fig__box" x="130.0" y="90.0" width="144.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="202.0" y="103.0">Consistency path:</tspan><tspan x="202.0" y="120.0">replica ka wait</tspan></text><rect class="fig__box" x="310.0" y="90.0" width="152.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="386.0" y="103.0">Dono copies raazi,</tspan><tspan x="386.0" y="120.0">phir jawab</tspan></text></svg></figure>
 <h3 id="hi-code-mein-atomicity"><a href="#hi-code-mein-atomicity" tabindex="-1">Code mein atomicity</a></h3>
 <p>Yeh plain Java program sirf atomicity model karta hai; asal database use log aur locks se enforce karta hai. Pehle guess karo: 2,000 ke failed transfer aur 300 ke successful transfer ke baad balances kya honge?</p>
-<figure class="code"><figcaption><span>AcidTransferDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Atomic transfer model: both balances move, or neither does.</span>
+<figure class="code code--runnable"><figcaption><span>AcidTransferDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Atomic transfer model: both balances move, or neither does.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> AcidTransferDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> from = <span class="tok-n">1000</span>, to = <span class="tok-n">500</span>;
 
@@ -199,7 +199,7 @@
         System.out.println(<span class="tok-s">&quot;balances &quot;</span> + from + <span class="tok-s">&quot; &quot;</span> + to);
         System.out.println(<span class="tok-s">&quot;total &quot;</span> + (from + to));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>transfer 2000 rolled back
 balances 1000 500
@@ -207,7 +207,7 @@ transfer 300 committed
 balances 700 800
 total 1500</code></pre></figure>
 <p>Doosra program upar wale maane hue numbers se else branch model karta hai: 2 ms local, 8 ms replica round trip. Balance 100 se 90 hota hai.</p>
-<figure class="code"><figcaption><span>PacelcElseDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Else branch: answer fast and stale, or wait and agree.</span>
+<figure class="code code--runnable"><figcaption><span>PacelcElseDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Else branch: answer fast and stale, or wait and agree.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> PacelcElseDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> primary = <span class="tok-n">90</span>, replica = <span class="tok-n">100</span>;
@@ -218,7 +218,7 @@ total 1500</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;one-at-a-time writes/s: EL &quot;</span> + (<span class="tok-n">1000</span> / <span class="tok-n">2</span>)
                 + <span class="tok-s">&quot; EC &quot;</span> + (<span class="tok-n">1000</span> / <span class="tok-n">10</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>EL: ack in 2 ms, replica still 100
 EL: later replica=90
@@ -313,7 +313,7 @@ one-at-a-time writes/s: EL 500 EC 100</code></pre></figure>
 <figure class="fig"><figcaption><strong>Else branch, healthy network</strong><span>With no partition, answering locally is fast but the other copy is briefly stale; waiting for the replica is fresh but slower.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 572 148" role="img" aria-label="Else branch, healthy network"><title>Else branch, healthy network</title><line class="fig__edge" x1="143.0" y1="21.0" x2="168.0" y2="21.0" /><polygon class="fig__head" points="175.0,21.0 168.0,25.0 168.0,17.0" /><line class="fig__edge" x1="345.0" y1="21.0" x2="370.0" y2="21.0" /><polygon class="fig__head" points="377.0,21.0 370.0,25.0 370.0,17.0" /><line class="fig__edge" x1="118.0" y1="111.0" x2="143.0" y2="111.0" /><polygon class="fig__head" points="150.0,111.0 143.0,115.0 143.0,107.0" /><line class="fig__edge" x1="334.0" y1="111.0" x2="359.0" y2="111.0" /><polygon class="fig__head" points="366.0,111.0 359.0,115.0 359.0,107.0" /><rect class="fig__box" x="25.0" y="0.0" width="116.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="83.0" y="21.0">Write arrives</tspan></text><rect class="fig__box" x="177.0" y="0.0" width="166.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="260.0" y="13.0">Latency path: answer</tspan><tspan x="260.0" y="30.0">now</tspan></text><rect class="fig__box" x="379.0" y="0.0" width="152.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="455.0" y="13.0">Replica catches up</tspan><tspan x="455.0" y="30.0">later</tspan></text><rect class="fig__box" x="0.0" y="90.0" width="116.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="58.0" y="111.0">Write arrives</tspan></text><rect class="fig__box" x="152.0" y="90.0" width="180.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="242.0" y="103.0">Consistency path: wait</tspan><tspan x="242.0" y="120.0">for replica</tspan></text><rect class="fig__box" x="368.0" y="90.0" width="188.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="462.0" y="103.0">Both copies agree, then</tspan><tspan x="462.0" y="120.0">answer</tspan></text></svg></figure>
 <h3 id="en-atomicity-in-code"><a href="#en-atomicity-in-code" tabindex="-1">Atomicity in code</a></h3>
 <p>This plain Java program models atomicity only; a real database enforces it with a log and locks. Guess first: after a failed transfer of 2,000 and a successful transfer of 300, what are the balances?</p>
-<figure class="code"><figcaption><span>AcidTransferDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Atomic transfer model: both balances move, or neither does.</span>
+<figure class="code code--runnable"><figcaption><span>AcidTransferDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Atomic transfer model: both balances move, or neither does.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> AcidTransferDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> from = <span class="tok-n">1000</span>, to = <span class="tok-n">500</span>;
 
@@ -334,7 +334,7 @@ one-at-a-time writes/s: EL 500 EC 100</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;balances &quot;</span> + from + <span class="tok-s">&quot; &quot;</span> + to);
         System.out.println(<span class="tok-s">&quot;total &quot;</span> + (from + to));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>transfer 2000 rolled back
 balances 1000 500
@@ -342,7 +342,7 @@ transfer 300 committed
 balances 700 800
 total 1500</code></pre></figure>
 <p>The second program models the else branch with the assumed numbers above: 2 ms local, 8 ms replica round trip. The balance changes from 100 to 90.</p>
-<figure class="code"><figcaption><span>PacelcElseDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Else branch: answer fast and stale, or wait and agree.</span>
+<figure class="code code--runnable"><figcaption><span>PacelcElseDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Else branch: answer fast and stale, or wait and agree.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> PacelcElseDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> primary = <span class="tok-n">90</span>, replica = <span class="tok-n">100</span>;
@@ -353,7 +353,7 @@ total 1500</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;one-at-a-time writes/s: EL &quot;</span> + (<span class="tok-n">1000</span> / <span class="tok-n">2</span>)
                 + <span class="tok-s">&quot; EC &quot;</span> + (<span class="tok-n">1000</span> / <span class="tok-n">10</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>EL: ack in 2 ms, replica still 100
 EL: later replica=90
@@ -411,6 +411,6 @@ one-at-a-time writes/s: EL 500 EC 100</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

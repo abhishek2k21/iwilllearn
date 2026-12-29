@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -183,7 +183,7 @@ ON CONFLICT (message_id) DO NOTHING;
 COMMIT;</code></pre></figure>
 <h3 id="hi-code-mein-retries"><a href="#hi-code-mein-retries" tabindex="-1">Code mein retries</a></h3>
 <p>Yeh program teen guarantees par deliveries aur effects ginta hai. Output se pehle at-least-once wali line guess karo.</p>
-<figure class="code"><figcaption><span>DeliveryDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Retries trade loss for duplication; dedup absorbs duplication.</span>
+<figure class="code code--runnable"><figcaption><span>DeliveryDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Retries trade loss for duplication; dedup absorbs duplication.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> DeliveryDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> sends = <span class="tok-n">1</span>;
@@ -198,13 +198,13 @@ COMMIT;</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;effectively-once: deliveries=&quot;</span> + atLeastDeliveries
             + <span class="tok-s">&quot;, effects with dedup=&quot;</span> + effectsWithDedup);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>at-most-once: attempts=1, loss possible
 at-least-once: deliveries=3, effects without dedup=3
 effectively-once: deliveries=3, effects with dedup=1</code></pre></figure>
 <p>Doosra program dedup window ka kinara dikhata hai: wahi message din 10 par replay, 7-din aur 30-din TTL ke saamne.</p>
-<figure class="code"><figcaption><span>DedupWindowDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>DedupWindowDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// A duplicate is absorbed only inside the dedup window.</span>
@@ -229,7 +229,7 @@ effectively-once: deliveries=3, effects with dedup=1</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;replay day 10, TTL 30: effects=&quot;</span>
             + effectsAfterReplay(<span class="tok-n">30</span>, <span class="tok-n">10</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>replay day 3, TTL 7: effects=1
 replay day 10, TTL 7: effects=2
@@ -329,7 +329,7 @@ ON CONFLICT (message_id) DO NOTHING;
 COMMIT;</code></pre></figure>
 <h3 id="en-retries-in-code"><a href="#en-retries-in-code" tabindex="-1">Retries in code</a></h3>
 <p>This program counts deliveries and effects for the three guarantees. Guess the at-least-once line before reading the output.</p>
-<figure class="code"><figcaption><span>DeliveryDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Retries trade loss for duplication; dedup absorbs duplication.</span>
+<figure class="code code--runnable"><figcaption><span>DeliveryDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Retries trade loss for duplication; dedup absorbs duplication.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> DeliveryDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> sends = <span class="tok-n">1</span>;
@@ -344,13 +344,13 @@ COMMIT;</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;effectively-once: deliveries=&quot;</span> + atLeastDeliveries
             + <span class="tok-s">&quot;, effects with dedup=&quot;</span> + effectsWithDedup);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>at-most-once: attempts=1, loss possible
 at-least-once: deliveries=3, effects without dedup=3
 effectively-once: deliveries=3, effects with dedup=1</code></pre></figure>
 <p>The second program shows the dedup window's edge: the same message replayed on day 10, against a 7-day and a 30-day TTL.</p>
-<figure class="code"><figcaption><span>DedupWindowDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>DedupWindowDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// A duplicate is absorbed only inside the dedup window.</span>
@@ -375,7 +375,7 @@ effectively-once: deliveries=3, effects with dedup=1</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;replay day 10, TTL 30: effects=&quot;</span>
             + effectsAfterReplay(<span class="tok-n">30</span>, <span class="tok-n">10</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>replay day 3, TTL 7: effects=1
 replay day 10, TTL 7: effects=2
@@ -433,6 +433,6 @@ replay day 10, TTL 30: effects=1</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

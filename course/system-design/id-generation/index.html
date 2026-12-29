@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -174,7 +174,7 @@
 <ul><li><strong>Duplicate worker ID.</strong> Worker 3 wale do generators ek hi millisecond mein ek jaise ID banate hain. Ilaj: worker ID lease ya coordinator se do, aur purana holder zinda ho sakta ho tab tak use dobara kabhi mat do.</li><li><strong>Clock peeche chala jaaye.</strong> NTP correction use hue millisecond ko dobara le aata hai. Ilaj: chhote jump ka intezaar karo, bade par mana karke alert karo; aakhri use hue timestamp se neeche ka timestamp kabhi mat use karo.</li><li><strong>Sequence overflow.</strong> Ek worker par ek millisecond mein 4096 se zyada ID. Ilaj: agle millisecond ka intezaar karo; worker bits mein overflow uniqueness bigaad deta hai.</li><li><strong>Timestamp field khatam.</strong> Custom epoch se 41 bits lagbhag 69.7 saal baad khatam hote hain. Ilaj: epoch soch kar chuno aur end date jaano; yeh calendar ki problem hai, surprise nahi.</li><li><strong>Garam right edge.</strong> Sequential keys inserts aakhri index page par jama karti hain, jo bhaari load par contend kar sakta hai. Phaili time-ordered keys (UUIDv7 random tail, Snowflake worker bits) ise naram karti hain.</li><li><strong>ID ko secret samajhna.</strong> Snowflake/UUIDv7 creation time batate hain; sequential ID volume bata kar guessing bulati hai. Authorization ownership check kare, &quot;ID guess nahi hogi&quot; par na ruke.</li></ul>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle fixed inputs se Snowflake ID banao aur todo: timestamp 86,400,000 ms (epoch ke ek din baad), worker 3, sequence 7, phir 8, phir agla millisecond. Pehle andaaza lagao sabse bada kaun sa hai.</p>
-<figure class="code"><figcaption><span>SnowflakeId.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SnowflakeId {
+<figure class="code code--runnable"><figcaption><span>SnowflakeId.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SnowflakeId {
     <span class="tok-c">// Layout: 41-bit timestamp | 10-bit worker | 12-bit sequence.</span>
     <span class="tok-k">static</span> <span class="tok-k">long</span> compose(<span class="tok-k">long</span> timestampMs, <span class="tok-k">long</span> workerId, <span class="tok-k">long</span> sequence) {
         <span class="tok-k">return</span> (timestampMs &lt;&lt; <span class="tok-n">22</span>) | (workerId &lt;&lt; <span class="tok-n">12</span>) | sequence;
@@ -193,7 +193,7 @@
                 + <span class="tok-s">&quot; seq=&quot;</span> + (id7 &amp; <span class="tok-n">0xFFF</span>));
         System.out.println(<span class="tok-s">&quot;next ms is larger: &quot;</span> + (nextMs &gt; id8));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>seq 7 id=362387865612295
 seq 8 id=362387865612296
@@ -202,7 +202,7 @@ decoded ts=86400000 worker=3 seq=7
 next ms is larger: true</code></pre></figure>
 <p>Line by line: <code>timestampMs &lt;&lt; 22</code> time ko 10 worker bits aur 12 sequence bits ke upar le jaata hai (<code>10 + 12 = 22</code>); <code>workerId &lt;&lt; 12</code> worker ko sequence ke upar rakhta hai. Fields kabhi overlap nahi karte, isliye unhe OR karna exact hai. Decode shifts ulta karke <code>0x3FF</code> (10 bits) aur <code>0xFFF</code> (12 bits) se mask karta hai. (Output haath se trace kiye gaye hain; arithmetic dry run mein hai.)</p>
 <p>Doosra, segment allocation: do servers 1000 ke block lete hain, ek crash ho jaata hai, aur uski unused IDs gap ban jaati hain.</p>
-<figure class="code"><figcaption><span>SegmentAllocator.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SegmentAllocator {
+<figure class="code code--runnable"><figcaption><span>SegmentAllocator.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SegmentAllocator {
     <span class="tok-k">static</span> <span class="tok-k">long</span> nextBlockStart = <span class="tok-n">1</span>; <span class="tok-c">// in production this row lives in the database</span>
 
     <span class="tok-k">static</span> <span class="tok-k">long</span>[] takeBlock(<span class="tok-k">int</span> size) {
@@ -224,7 +224,7 @@ next ms is larger: true</code></pre></figure>
         <span class="tok-k">long</span>[] blockA2 = takeBlock(<span class="tok-n">1000</span>);
         System.out.println(<span class="tok-s">&quot;A restarts with block &quot;</span> + blockA2[<span class="tok-n">0</span>] + <span class="tok-s">&quot;-&quot;</span> + blockA2[<span class="tok-n">1</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A block 1-1000
 B block 1001-2000
@@ -318,7 +318,7 @@ A restarts with block 2001-3000</code></pre></figure>
 <ul><li><strong>Duplicate worker ID.</strong> Two generators with worker 3 mint identical IDs in the same millisecond. Mitigation: assign worker IDs through a lease or coordinator, and never reuse one while the old holder might still be alive.</li><li><strong>Clock moves backwards.</strong> NTP correction replays a used millisecond. Mitigation: wait out small jumps, refuse and alert on large ones; never generate with a timestamp below the last one used.</li><li><strong>Sequence overflow.</strong> More than 4096 IDs in one millisecond on one worker. Mitigation: wait for the next millisecond; overflowing into the worker bits corrupts uniqueness.</li><li><strong>Timestamp field exhaustion.</strong> 41 bits from the custom epoch ends after about 69.7 years. Mitigation: choose the epoch deliberately and know the end date; it is a calendar problem, not a surprise.</li><li><strong>Hot right edge.</strong> Perfectly sequential keys concentrate inserts on the last index page, which can contend under heavy write load. Time-ordered-but-spread keys (UUIDv7's random tail, Snowflake's worker bits) soften this.</li><li><strong>IDs treated as secrets.</strong> Snowflake and UUIDv7 reveal creation time; sequential IDs reveal volume and invite guessing. Authorization must check ownership, never &quot;the ID looks unguessable&quot;.</li></ul>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, compose and decompose a Snowflake ID with fixed inputs: timestamp 86,400,000 ms (one day after epoch), worker 3, sequence 7, then 8, then next millisecond. Guess the largest first.</p>
-<figure class="code"><figcaption><span>SnowflakeId.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SnowflakeId {
+<figure class="code code--runnable"><figcaption><span>SnowflakeId.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SnowflakeId {
     <span class="tok-c">// Layout: 41-bit timestamp | 10-bit worker | 12-bit sequence.</span>
     <span class="tok-k">static</span> <span class="tok-k">long</span> compose(<span class="tok-k">long</span> timestampMs, <span class="tok-k">long</span> workerId, <span class="tok-k">long</span> sequence) {
         <span class="tok-k">return</span> (timestampMs &lt;&lt; <span class="tok-n">22</span>) | (workerId &lt;&lt; <span class="tok-n">12</span>) | sequence;
@@ -337,7 +337,7 @@ A restarts with block 2001-3000</code></pre></figure>
                 + <span class="tok-s">&quot; seq=&quot;</span> + (id7 &amp; <span class="tok-n">0xFFF</span>));
         System.out.println(<span class="tok-s">&quot;next ms is larger: &quot;</span> + (nextMs &gt; id8));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>seq 7 id=362387865612295
 seq 8 id=362387865612296
@@ -346,7 +346,7 @@ decoded ts=86400000 worker=3 seq=7
 next ms is larger: true</code></pre></figure>
 <p>Line by line: <code>timestampMs &lt;&lt; 22</code> shifts time above the 10 worker bits and 12 sequence bits (<code>10 + 12 = 22</code>); <code>workerId &lt;&lt; 12</code> puts the worker above the sequence. The fields never overlap, so OR-ing them is exact. Decoding reverses the shifts and masks with <code>0x3FF</code> (10 bits) and <code>0xFFF</code> (12 bits). (Outputs here are hand-traced from the shifts; the arithmetic is shown in the dry run.)</p>
 <p>Second, segment allocation: two servers take blocks of 1000, one crashes, and its unused IDs become a gap.</p>
-<figure class="code"><figcaption><span>SegmentAllocator.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SegmentAllocator {
+<figure class="code code--runnable"><figcaption><span>SegmentAllocator.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SegmentAllocator {
     <span class="tok-k">static</span> <span class="tok-k">long</span> nextBlockStart = <span class="tok-n">1</span>; <span class="tok-c">// in production this row lives in the database</span>
 
     <span class="tok-k">static</span> <span class="tok-k">long</span>[] takeBlock(<span class="tok-k">int</span> size) {
@@ -368,7 +368,7 @@ next ms is larger: true</code></pre></figure>
         <span class="tok-k">long</span>[] blockA2 = takeBlock(<span class="tok-n">1000</span>);
         System.out.println(<span class="tok-s">&quot;A restarts with block &quot;</span> + blockA2[<span class="tok-n">0</span>] + <span class="tok-s">&quot;-&quot;</span> + blockA2[<span class="tok-n">1</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A block 1-1000
 B block 1001-2000
@@ -429,6 +429,6 @@ A restarts with block 2001-3000</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

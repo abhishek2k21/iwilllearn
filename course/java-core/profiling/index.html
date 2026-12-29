@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -165,7 +165,7 @@
 <p>Jab CPU ya latency spike kare tab <strong>flame graph</strong> (<code>asprof</code> ya JFR) nikaalein; jab GC ke baad bhi heap lagataar badhti rahe tab <strong>heap dump</strong> (<code>GC.heap_dump</code>) lein.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle ek runnable deterministic CPU workload dekhein (<code>Card.load</code> <code>Fee.add</code> ko 200,000 baar call karta hai). Default mein (<code>seconds = 0</code>) yeh kuch milliseconds mein khatam ho jaata hai; local machine par <code>jps</code> chalakar <code>jcmd</code> ya <code>asprof</code> attach karne ke liye CLI argument mein <code>15</code> ya <code>30</code> pass karein (<code>java CpuHotspotDemo 20</code>), jo <code>System.nanoTime()</code> loop chala kar CPU ko busy rakhega.</p>
-<figure class="code"><figcaption><span>CpuHotspotDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CpuHotspotDemo {
+<figure class="code code--runnable"><figcaption><span>CpuHotspotDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CpuHotspotDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// pass seconds (e.g. 20) locally to keep CPU busy for jps/jcmd/asprof; default 0 runs fast</span>
         <span class="tok-k">long</span> seconds = args.length &gt; <span class="tok-n">0</span> ? Long.parseLong(args[<span class="tok-n">0</span>]) : <span class="tok-n">0</span>;
@@ -196,7 +196,7 @@
     <span class="tok-k">static</span> <span class="tok-k">long</span> add(<span class="tok-k">long</span> sum, <span class="tok-k">int</span> step) {
         <span class="tok-k">return</span> sum + (step * <span class="tok-n">31</span>L) % <span class="tok-n">97</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Checksum: 9600098</code></pre></figure>
 <p>Ab <code>jps</code> se live Java <code>&lt;pid&gt;</code> nikaalein, us <code>&lt;pid&gt;</code> par <code>jcmd</code> ya <code>asprof</code> (sirf Linux/macOS) lagayein, aur output files inspect karein:</p>
@@ -286,7 +286,7 @@ asprof -d 30 -f flame.html &lt;pid&gt;</code></pre></figure>
 <p>Reach for a <strong>flame graph</strong> (<code>asprof</code> or JFR) when CPU or request latency spikes; reach for a <strong>heap dump</strong> (<code>GC.heap_dump</code>) when heap usage keeps climbing after GC.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, here is a runnable deterministic CPU workload (<code>Card.load</code> calling <code>Fee.add</code> 200,000 times). By default (<code>seconds = 0</code>), it finishes in a few milliseconds; locally, pass <code>15</code> or <code>30</code> as a CLI argument (<code>java CpuHotspotDemo 20</code>) to run a <code>System.nanoTime()</code> loop long enough to run <code>jps</code> and attach <code>jcmd</code> or <code>asprof</code>.</p>
-<figure class="code"><figcaption><span>CpuHotspotDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CpuHotspotDemo {
+<figure class="code code--runnable"><figcaption><span>CpuHotspotDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CpuHotspotDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// pass seconds (e.g. 20) locally to keep CPU busy for jps/jcmd/asprof; default 0 runs fast</span>
         <span class="tok-k">long</span> seconds = args.length &gt; <span class="tok-n">0</span> ? Long.parseLong(args[<span class="tok-n">0</span>]) : <span class="tok-n">0</span>;
@@ -317,7 +317,7 @@ asprof -d 30 -f flame.html &lt;pid&gt;</code></pre></figure>
     <span class="tok-k">static</span> <span class="tok-k">long</span> add(<span class="tok-k">long</span> sum, <span class="tok-k">int</span> step) {
         <span class="tok-k">return</span> sum + (step * <span class="tok-n">31</span>L) % <span class="tok-n">97</span>;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Checksum: 9600098</code></pre></figure>
 <p>Next, find the live Java <code>&lt;pid&gt;</code> with <code>jps</code>, attach <code>jcmd</code> or <code>asprof</code> (Linux/macOS only), and inspect the output files:</p>
@@ -383,6 +383,6 @@ asprof -d 30 -f flame.html &lt;pid&gt;</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

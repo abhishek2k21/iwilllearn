@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -165,7 +165,7 @@
 <p>Instance methods jaise <code>meera.line()</code> hamesha dot ke pehle wale object par chalte hain—isi se <code>line()</code> ko pata chalta hai ki <em>kis</em> student ka <code>name</code> aur <code>marks</code> padhna hai. Kyunki <code>main</code> <code>static</code> hai, woh poori class ka hissa hai aur uska apna koi object nahi hota, isliye instance method call karne se pehle <code>new</code> se object banana padta hai. (Aur jab tak aap aage <code>this</code> nahi seekhte, parameters ka naam fields se alag rakho taaki <code>name = name;</code> jaisi galti na ho.)</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle <code>new</code> se do independent <code>Student</code> objects banao aur dekho ki ek ko badalne par doosra unchanged rehta hai.</p>
-<figure class="code"><figcaption><span>SeatCard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SeatCard {
+<figure class="code code--runnable"><figcaption><span>SeatCard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SeatCard {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// two objects keep their own fields</span>
         Student meera = <span class="tok-k">new</span> Student();
@@ -187,13 +187,13 @@
     String line() {
         <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + marks;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 90
 Rahul 71</code></pre></figure>
 <p>Kyunki <code>new Student()</code> do baar chala, <code>meera</code> aur <code>rahul</code> do alag objects ko refer karte hain (conceptually heap par). <code>meera.marks</code> ko <code>90</code> karne par <code>rahul.marks</code> <code>71</code> hi rehta hai.</p>
 <p>Ab dekho ki bina kuch assign kiye naye allocate hue object mein kya values rehti hain.</p>
-<figure class="code"><figcaption><span>BlankCard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BlankCard {
+<figure class="code code--runnable"><figcaption><span>BlankCard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BlankCard {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// a new object starts from the field defaults</span>
         Student card = <span class="tok-k">new</span> Student();
@@ -210,14 +210,14 @@ Rahul 71</code></pre></figure>
     String line() {
         <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + marks;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0
 null
 null 0</code></pre></figure>
 <p>Dhyan do <code>card.marks</code> <code>0</code> se aur <code>card.name</code> <code>null</code> se shuru hota hai. <code>line()</code> mein <code>null</code> ko <code>&quot; &quot;</code> ke saath jodne par <code>&quot;null 0&quot;</code> string ban jaati hai, lekin agar aap <code>card.name.length()</code> call karo to <code>NullPointerException</code> aa jayega.</p>
 <p>Aakhir mein instance method (<code>rename</code>) se object ki field update karo.</p>
-<figure class="code"><figcaption><span>RenameCard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RenameCard {
+<figure class="code code--runnable"><figcaption><span>RenameCard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RenameCard {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the method runs on the object, so it can write the field</span>
         Student card = <span class="tok-k">new</span> Student();
@@ -237,7 +237,7 @@ null 0</code></pre></figure>
     String line() {
         <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + marks;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Aman 0</code></pre></figure>
 <p>Jab <code>card.rename(&quot;Aman&quot;)</code> chalta hai, woh <code>card</code> ke <code>name</code> field mein <code>&quot;Aman&quot;</code> likh deta hai, jabki <code>card.marks</code> apne default <code>0</code> par hi rehta hai.</p>
@@ -310,7 +310,7 @@ null 0</code></pre></figure>
 <p>Instance methods like <code>meera.line()</code> always run on the object placed before the dot—that is how <code>line()</code> knows <em>which</em> student's <code>name</code> and <code>marks</code> to read. Because <code>main</code> is <code>static</code>, it belongs to the class as a whole and has no object of its own, so you must create an instance with <code>new</code> before calling any instance method. (Also avoid naming parameters the exact same as fields like <code>name = name;</code> until you learn <code>this</code> in the next chapters.)</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, create two independent <code>Student</code> objects with <code>new</code> and verify that updating one leaves the other untouched.</p>
-<figure class="code"><figcaption><span>SeatCard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SeatCard {
+<figure class="code code--runnable"><figcaption><span>SeatCard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SeatCard {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// two objects keep their own fields</span>
         Student meera = <span class="tok-k">new</span> Student();
@@ -332,13 +332,13 @@ null 0</code></pre></figure>
     String line() {
         <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + marks;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 90
 Rahul 71</code></pre></figure>
 <p>Because <code>new Student()</code> ran twice, <code>meera</code> and <code>rahul</code> refer to two separate objects (conceptually on the heap). Updating <code>meera.marks</code> to <code>90</code> leaves <code>rahul.marks</code> at <code>71</code>.</p>
 <p>Next, see what a newly allocated object holds before you assign any of its fields.</p>
-<figure class="code"><figcaption><span>BlankCard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BlankCard {
+<figure class="code code--runnable"><figcaption><span>BlankCard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BlankCard {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// a new object starts from the field defaults</span>
         Student card = <span class="tok-k">new</span> Student();
@@ -355,14 +355,14 @@ Rahul 71</code></pre></figure>
     String line() {
         <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + marks;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0
 null
 null 0</code></pre></figure>
 <p>Notice <code>card.marks</code> starts at <code>0</code> and <code>card.name</code> starts at <code>null</code>. Concatenating <code>null</code> with <code>&quot; &quot;</code> in <code>line()</code> turns it into the text <code>&quot;null 0&quot;</code>, but calling a method on <code>null</code> like <code>card.name.length()</code> would crash with a <code>NullPointerException</code>.</p>
 <p>Finally, mutate an object's field through an instance method (<code>rename</code>).</p>
-<figure class="code"><figcaption><span>RenameCard.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RenameCard {
+<figure class="code code--runnable"><figcaption><span>RenameCard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RenameCard {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the method runs on the object, so it can write the field</span>
         Student card = <span class="tok-k">new</span> Student();
@@ -382,7 +382,7 @@ null 0</code></pre></figure>
     String line() {
         <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + marks;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Aman 0</code></pre></figure>
 <p>When <code>card.rename(&quot;Aman&quot;)</code> runs, it writes <code>&quot;Aman&quot;</code> into <code>card</code>'s <code>name</code> field, while <code>card.marks</code> stays at its default <code>0</code>.</p>
@@ -431,6 +431,6 @@ null 0</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

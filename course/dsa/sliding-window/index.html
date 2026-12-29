@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -163,7 +163,7 @@
 <p>Agar <code>k</code> array ki length se bada ho to pehla loop <code>a[i]</code> par bahar chala jaayega aur crash karega, par is file mein <code>k = 3</code> aur length <code>5</code> hai (aur <code>k &gt;= 1</code> maana gaya hai) isliye sample safe hai.</p>
 <h4 id="hi-12-slide"><a href="#hi-12-slide" tabindex="-1">1.2 Slide</a></h4>
 <p>Kyunki <code>7</code> <code>best</code> (<code>8</code>) se bada nahi hai, <code>best</code> <code>8</code> par hi rehta hai—yeh tabhi badalta hai jab naya sum strictly bada ho, kyunki program ko sirf sabse bada sum chahiye, index nahi.</p>
-<figure class="code"><figcaption><span>WindowSum.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WindowSum {
+<figure class="code code--runnable"><figcaption><span>WindowSum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WindowSum {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">2</span>, <span class="tok-n">1</span>, <span class="tok-n">5</span>, <span class="tok-n">1</span>, <span class="tok-n">3</span>};
@@ -177,7 +177,7 @@
         }
         System.out.println(best);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>9</code></pre></figure>
 <p>Sirf ek hi line print hoti hai kyunki sawal sabse bada sum maangta hai, windows ki list nahi: <code>2, 1, 5, 1, 3</code> par <code>k = 3</code> ke teen sums <code>8</code>, <code>7</code>, aur <code>9</code> hain, jisme aakhri window <code>5, 1, 3</code> (<code>9</code>) jeet jaati hai.</p>
@@ -186,7 +186,7 @@
 <h4 id="hi-21-no-repeat"><a href="#hi-21-no-repeat" tabindex="-1">2.1 No repeat</a></h4>
 <p><code>longest</code> method substring nahi balki uski length return karta hai: <code>abca</code> ke liye <code>abc</code> aur <code>bca</code> dono ki length <code>3</code> hai, jabki <code>bbbb</code> mein do <code>b</code> saath nahi reh sakte isliye sabse lambi safe window <code>1</code> ki hai.</p>
 <h4 id="hi-22-last-index-of-a-letter"><a href="#hi-22-last-index-of-a-letter" tabindex="-1">2.2 Last index of a letter</a></h4>
-<figure class="code"><figcaption><span>UniqueWindow.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>UniqueWindow.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">public</span> <span class="tok-k">class</span> UniqueWindow {
     <span class="tok-k">static</span> <span class="tok-k">int</span> longest(String s) {
         <span class="tok-k">int</span>[] last = <span class="tok-k">new</span> <span class="tok-k">int</span>[<span class="tok-n">128</span>];
@@ -207,7 +207,7 @@
         System.out.println(longest(<span class="tok-s">&quot;bbbb&quot;</span>));
         System.out.println(longest(<span class="tok-s">&quot;abA&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 1
@@ -250,7 +250,7 @@ for (int right = 0; right &lt; n; right++) {
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Array <code>4, 2, 1, 7, 8</code> aur <code>k = 3</code> pe teeno windows ka sum kya hai, aur <code>best</code> pehle <code>7</code> kyun banta hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> teen sums <code>7</code>, <code>10</code>, aur <code>16</code> hain. <code>best</code> pehle <code>7</code> banta hai kyunki pehli window hi shuruaat hai. Indexes <code>0..2</code>: <code>4 + 2 + 1 = 7</code>. Slide: <code>7 + 7 - 4 = 10</code>, phir <code>10 + 8 - 2 = 16</code>.</p>
-<figure class="code"><figcaption><span>Dsa08Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa08Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa08Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa08Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// first window seeds best, later windows are 10 then 16</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">4</span>, <span class="tok-n">2</span>, <span class="tok-n">1</span>, <span class="tok-n">7</span>, <span class="tok-n">8</span>};
@@ -261,14 +261,14 @@ for (int right = 0; right &lt; n; right++) {
         sum += a[<span class="tok-n">4</span>] - a[<span class="tok-n">1</span>];
         System.out.println(sum);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>7
 10
 16</code></pre></figure></div></details>
 <ol start="2"><li>Array <code>5, 3, 6, 2, 9</code> par <code>i = 4</code> aur <code>k = 3</code> ke liye sum mein se <code>a[1]</code> (<code>3</code>) kyun ghatta hai? <code>a[2]</code> (<code>6</code>) us waqt window ke andar kyun rehta hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>a[1]</code> (<code>3</code>) isliye ghatta hai kyunki <code>i - k = 1</code>, woh slot ab window se bahar hai. <code>a[2]</code> (<code>6</code>) andar rehta hai kyunki nayi window ka start <code>i - k + 1 = 2</code> hai.</p>
-<figure class="code"><figcaption><span>Dsa08Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa08Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa08Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa08Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// i-k leaves, i-k+1 is the new start and stays</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">5</span>, <span class="tok-n">3</span>, <span class="tok-n">6</span>, <span class="tok-n">2</span>, <span class="tok-n">9</span>};
@@ -279,7 +279,7 @@ for (int right = 0; right &lt; n; right++) {
         System.out.println(a[<span class="tok-n">1</span>]);
         System.out.println(a[<span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 2
@@ -287,7 +287,7 @@ for (int right = 0; right &lt; n; right++) {
 6</code></pre></figure></div></details>
 <ol start="3"><li><code>best</code> ko zero se shuru karna is program mein kyun zaroori nahi, aur negative windows pe woh shuruaat kyun jhoothi ho sakti hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> is positive program mein zero se shuru karna zaroori nahi, pehli window ka sum hi best hai. Negative windows pe zero jhoot bolta hai. <code>{-3, -1, -2}</code>, <code>k = 2</code>. Pehli window <code>-4</code>. Doosri <code>-3</code>. Asli best <code>-3</code> hai.</p>
-<figure class="code"><figcaption><span>Dsa08Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa08Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa08Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa08Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// real best is -3, and 0 would beat every real window</span>
         <span class="tok-k">int</span>[] a = {-<span class="tok-n">3</span>, -<span class="tok-n">1</span>, -<span class="tok-n">2</span>};
@@ -299,7 +299,7 @@ for (int right = 0; right &lt; n; right++) {
         System.out.println(best);
         System.out.println(<span class="tok-n">0</span> &gt; best);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>-3
 true</code></pre></figure></div></details>
@@ -361,7 +361,7 @@ true</code></pre></figure></div></details>
 <p>If <code>k</code> exceeds the array length, the first loop goes out of bounds; here <code>k = 3</code> and length is <code>5</code> (with <code>k &gt;= 1</code>), so the initial window is safe.</p>
 <h4 id="en-12-slide"><a href="#en-12-slide" tabindex="-1">1.2 Slide</a></h4>
 <p>Since <code>7</code> is not larger than <code>best</code> (<code>8</code>), <code>best</code> stays <code>8</code>—it updates only when the new sum is strictly larger, because this program only needs the maximum sum rather than an index.</p>
-<figure class="code"><figcaption><span>WindowSum.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WindowSum {
+<figure class="code code--runnable"><figcaption><span>WindowSum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WindowSum {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">2</span>, <span class="tok-n">1</span>, <span class="tok-n">5</span>, <span class="tok-n">1</span>, <span class="tok-n">3</span>};
@@ -375,7 +375,7 @@ true</code></pre></figure></div></details>
         }
         System.out.println(best);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>9</code></pre></figure>
 <p>There is only one output line because the question asks for the largest sum, not a list of windows: on <code>2, 1, 5, 1, 3</code> with <code>k = 3</code>, the three sums are <code>8</code>, <code>7</code>, and <code>9</code>, so the final window <code>5, 1, 3</code> wins with <code>9</code>.</p>
@@ -385,7 +385,7 @@ true</code></pre></figure></div></details>
 <p>The <code>longest</code> method returns a length rather than the substring itself: for <code>abca</code>, both <code>abc</code> and <code>bca</code> have length <code>3</code>, while for <code>bbbb</code> two <code>b</code> characters cannot coexist so the longest safe window is <code>1</code>.</p>
 <h4 id="en-22-last-index-of-a-letter"><a href="#en-22-last-index-of-a-letter" tabindex="-1">2.2 Last index of a letter</a></h4>
 <p>The method uses a <code>128</code>-slot <code>int</code> array named <code>last</code> filled with <code>-1</code> via <code>Arrays.fill</code>, meaning &quot;not seen yet.&quot; Using <code>0</code> instead would be wrong because index <code>0</code> is a real position where the first character can sit, so <code>-1</code> keeps &quot;unseen&quot; distinct from &quot;seen at index zero.&quot; Sizing to <code>128</code> covers all standard ASCII characters (including uppercase like <code>'A'</code>, digits, and spaces) without crashing; for full Unicode, use a <code>HashMap</code> (in the Hashing chapter).</p>
-<figure class="code"><figcaption><span>UniqueWindow.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>UniqueWindow.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">public</span> <span class="tok-k">class</span> UniqueWindow {
     <span class="tok-k">static</span> <span class="tok-k">int</span> longest(String s) {
         <span class="tok-k">int</span>[] last = <span class="tok-k">new</span> <span class="tok-k">int</span>[<span class="tok-n">128</span>];
@@ -406,7 +406,7 @@ true</code></pre></figure></div></details>
         System.out.println(longest(<span class="tok-s">&quot;bbbb&quot;</span>));
         System.out.println(longest(<span class="tok-s">&quot;abA&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 1
@@ -448,7 +448,7 @@ for (int right = 0; right &lt; n; right++) {
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>On the array <code>4, 2, 1, 7, 8</code> and <code>k = 3</code>, what is the sum of each of the three windows, and why does <code>best</code> become <code>7</code> first?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The three sums are <code>7</code>, <code>10</code>, and <code>16</code>. <code>best</code> becomes <code>7</code> first because the first window is the seed. Indexes <code>0..2</code>: <code>4 + 2 + 1 = 7</code>. Slide: <code>7 + 7 - 4 = 10</code>, then <code>10 + 8 - 2 = 16</code>.</p>
-<figure class="code"><figcaption><span>Dsa08Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa08Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa08Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa08Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// first window seeds best, later windows are 10 then 16</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">4</span>, <span class="tok-n">2</span>, <span class="tok-n">1</span>, <span class="tok-n">7</span>, <span class="tok-n">8</span>};
@@ -459,14 +459,14 @@ for (int right = 0; right &lt; n; right++) {
         sum += a[<span class="tok-n">4</span>] - a[<span class="tok-n">1</span>];
         System.out.println(sum);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>7
 10
 16</code></pre></figure></div></details>
 <ol start="2"><li>On <code>5, 3, 6, 2, 9</code> at <code>i = 4</code> and <code>k = 3</code>, why is <code>a[1]</code> (<code>3</code>) subtracted from the sum? Why does <code>a[2]</code> (<code>6</code>) stay inside the window at that moment?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>a[1]</code> (<code>3</code>) is subtracted because <code>i - k = 1</code>, and that slot is now outside the window. <code>a[2]</code> (<code>6</code>) stays inside because the new start is <code>i - k + 1 = 2</code>.</p>
-<figure class="code"><figcaption><span>Dsa08Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa08Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa08Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa08Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// i-k leaves, i-k+1 is the new start and stays</span>
         <span class="tok-k">int</span>[] a = {<span class="tok-n">5</span>, <span class="tok-n">3</span>, <span class="tok-n">6</span>, <span class="tok-n">2</span>, <span class="tok-n">9</span>};
@@ -477,7 +477,7 @@ for (int right = 0; right &lt; n; right++) {
         System.out.println(a[<span class="tok-n">1</span>]);
         System.out.println(a[<span class="tok-n">2</span>]);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 2
@@ -485,7 +485,7 @@ for (int right = 0; right &lt; n; right++) {
 6</code></pre></figure></div></details>
 <ol start="3"><li>Why is it unnecessary to start <code>best</code> at zero in this program, and why can that start be a lie on negative windows?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> This positive program does not need a zero start. The first window's sum is the best. On negative windows a zero start is a lie. On <code>{-3, -1, -2}</code> with <code>k = 2</code>, the first window is <code>-4</code>. The second is <code>-3</code>.</p>
-<figure class="code"><figcaption><span>Dsa08Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa08Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa08Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa08Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// real best is -3, and 0 would beat every real window</span>
         <span class="tok-k">int</span>[] a = {-<span class="tok-n">3</span>, -<span class="tok-n">1</span>, -<span class="tok-n">2</span>};
@@ -497,7 +497,7 @@ for (int right = 0; right &lt; n; right++) {
         System.out.println(best);
         System.out.println(<span class="tok-n">0</span> &gt; best);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>-3
 true</code></pre></figure></div></details>
@@ -537,6 +537,6 @@ true</code></pre></figure></div></details>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

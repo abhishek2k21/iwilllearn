@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -175,7 +175,7 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">Kya hota hai</th><th scope="col">Mitigation</th></tr></thead><tbody><tr><th scope="row">Lost update</th><td>Dono threads purani value padhti hain; ek write doosri ko mita deti hai</td><td>Poora read-modify-write ek object par ek <code>synchronized</code> block mein rakho</td></tr><tr><th scope="row">Do lock objects</th><td>Threads ek doosre ko kabhi block nahi karti; race bani rehti hai</td><td>State ke ek hisse ke liye ek <code>static final</code> lock object share karo</td></tr><tr><th scope="row">Read block ke bahar</th><td>Dono reads kisi store se pehle purani value dekh leti hain</td><td>Read ko write wale block ke andar le jao</td></tr><tr><th scope="row"><code>++</code> ke saath <code>volatile</code> counter</th><td>Latest value visible hai, lekin increments phir bhi takraate hain</td><td>Yahan lock use karo; atomic classes Atomics chapter mein aati hain</td></tr><tr><th scope="row">Ulta lock order</th><td>Do threads ek doosre ka hamesha intezaar karti hain</td><td>Kai locks ko har jagah ek global order mein lo</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Dono reads <code>0</code> rakhti hain. Doosra store usi <code>0</code> se <code>50</code> likhta hai. Aakhri line guess karo. Yeh trace ek thread par chalta hai, isliye number har run mein ek jaisa hai.</p>
-<figure class="code"><figcaption><span>LostUpdateSim.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LostUpdateSim {
+<figure class="code code--runnable"><figcaption><span>LostUpdateSim.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LostUpdateSim {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// both reads keep 0, so the second write leaves 50</span>
         <span class="tok-k">int</span> score = <span class="tok-n">0</span>;
@@ -185,12 +185,12 @@
         score = readB + <span class="tok-n">50</span>;
         System.out.println(score);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>50</code></pre></figure>
 <p><code>readA</code> aur <code>readB</code> dono <code>0</code> hain. Pehla store <code>0 + 50 = 50</code> likhta hai. Doosra store phir <code>0 + 50 = 50</code> likh kar pehle update ko mita deta hai. Expected <code>100</code> kabhi banta hi nahi. Asal race yeh steps do threads par chalati hai aur kismat se <code>100</code> bhi reh sakta hai; yeh file kismat hata deti hai taaki aap steps dekho.</p>
 <p>Dono threads ek monitor ke andar <code>50</code> jodti hain. <code>main</code> dono ko join karke print karta hai. Line guess karo.</p>
-<figure class="code"><figcaption><span>LockedAdds.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LockedAdds {
+<figure class="code code--runnable"><figcaption><span>LockedAdds.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LockedAdds {
     <span class="tok-k">static</span> <span class="tok-k">int</span> score = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">final</span> Object lock = <span class="tok-k">new</span> Object();
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
@@ -203,7 +203,7 @@
         b.join();
         System.out.println(score);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p>Jo thread pehle monitor leti hai woh <code>0</code> padhti hai, <code>50</code> likhti hai aur lock chhod deti hai. Doosri thread phir wahi monitor leti hai, unlock ke uske lock se pehle happen-before hone ki wajah se <code>50</code> padhti hai, aur <code>100</code> likhti hai. Dono joins print se pehle hote hain, isliye <code>100</code> <code>main</code> ko visible hai. Kaun si thread pehle ghusi, isse total nahi badalta: dono tarah <code>50 + 50 = 100</code> hai.</p>
@@ -287,7 +287,7 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">Failure</th><th scope="col">What happens</th><th scope="col">Mitigation</th></tr></thead><tbody><tr><th scope="row">Lost update</th><td>Both threads read the old value; one write erases the other</td><td>Put the whole read-modify-write in one <code>synchronized</code> block on one object</td></tr><tr><th scope="row">Two lock objects</th><td>Threads never block each other; the race remains</td><td>Share one <code>static final</code> lock object for one piece of state</td></tr><tr><th scope="row">Read outside the block</th><td>Both reads see the old value before either store</td><td>Move the read inside the same block as the write</td></tr><tr><th scope="row"><code>volatile</code> counter with <code>++</code></th><td>Latest value is visible, but increments still collide</td><td>Use a lock here; atomic classes come in the Atomics chapter</td></tr><tr><th scope="row">Opposite lock order</th><td>Two threads wait on each other forever</td><td>Acquire multiple locks in one global order everywhere</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Both reads keep <code>0</code>. The second store writes <code>50</code> from that same <code>0</code>. Guess the last line. This trace runs on one thread, so the number is the same on every run.</p>
-<figure class="code"><figcaption><span>LostUpdateSim.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LostUpdateSim {
+<figure class="code code--runnable"><figcaption><span>LostUpdateSim.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LostUpdateSim {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// both reads keep 0, so the second write leaves 50</span>
         <span class="tok-k">int</span> score = <span class="tok-n">0</span>;
@@ -297,12 +297,12 @@
         score = readB + <span class="tok-n">50</span>;
         System.out.println(score);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>50</code></pre></figure>
 <p><code>readA</code> and <code>readB</code> are both <code>0</code>. The first store writes <code>0 + 50 = 50</code>. The second store writes <code>0 + 50 = 50</code> again and erases the first update. The expected <code>100</code> is never built. A real race runs these steps on two threads and luck can still leave <code>100</code>; this file removes the luck so you see the steps.</p>
 <p>Both threads add <code>50</code> inside one monitor. <code>main</code> joins both, then prints. Guess the line.</p>
-<figure class="code"><figcaption><span>LockedAdds.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LockedAdds {
+<figure class="code code--runnable"><figcaption><span>LockedAdds.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LockedAdds {
     <span class="tok-k">static</span> <span class="tok-k">int</span> score = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">final</span> Object lock = <span class="tok-k">new</span> Object();
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
@@ -315,7 +315,7 @@
         b.join();
         System.out.println(score);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p>The thread that takes the monitor first reads <code>0</code>, writes <code>50</code>, and releases the lock. The other thread then takes the same monitor, reads <code>50</code> because the unlock happens-before its lock, and writes <code>100</code>. Both joins happen before the print, so <code>100</code> is visible to <code>main</code>. Which thread entered first does not change the total: <code>50 + 50 = 100</code> either way.</p>
@@ -365,6 +365,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

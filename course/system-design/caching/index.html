@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -175,7 +175,7 @@
 <p>Memory sizing bhi wahi guna hai: 200,000 entries, har entry key, value aur overhead milakar lagbhag 1 KB, toh 200,000 × 1 KB = 200 MB. 5 KB entry par lagbhag 1 GB lagega; fit hona value size tay karta hai, sirf count nahi.</p>
 <h3 id="hi-code-mein-cache-aside"><a href="#hi-code-mein-cache-aside" tabindex="-1">Code mein cache-aside</a></h3>
 <p>Yeh program plain Java mein cache-aside hai: database ek map, clock simulated counter, jitter seeded random taaki output na badle. Paanch requests ki bheed sequence mein hai; asli system mein per-key lock ya future yahi karta hai. Guess karo: kul kitni database queries chalengi?</p>
-<figure class="code"><figcaption><span>CacheAsideDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>CacheAsideDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 <span class="tok-k">import</span> java.util.Random;
 
@@ -223,7 +223,7 @@
         get(<span class="tok-s">&quot;pizza&quot;</span>);
         System.out.println(<span class="tok-s">&quot;db queries: &quot;</span> + dbQueries);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>MISS menu -&gt; db query 1, ttl 67s
 HIT menu -&gt; 40
@@ -238,7 +238,7 @@ MISS pizza -&gt; db query 4, ttl 10s
 HIT pizza -&gt; null
 db queries: 4</code></pre></figure>
 <p>Doosra program LRU eviction dikhata hai, teen entries ki jagah ke saath. Guess karo: har baar kaunsi key bahar jaayegi?</p>
-<figure class="code"><figcaption><span>LruDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<figure class="code code--runnable"><figcaption><span>LruDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// LRU eviction: the least recently used entry leaves first.</span>
@@ -260,7 +260,7 @@ db queries: 4</code></pre></figure>
         cache.put(<span class="tok-s">&quot;e&quot;</span>, <span class="tok-n">5</span>);
         System.out.println(<span class="tok-s">&quot;put e -&gt; &quot;</span> + cache.keySet());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>put a,b,c -&gt; [a, b, c]
 get a -&gt; 1
@@ -355,7 +355,7 @@ put e -&gt; [d, c, e]</code></pre></figure>
 <p>Memory sizing is the same multiplication: 200,000 entries at about 1 KB each (key, value, and overhead) need 200,000 × 1 KB = 200 MB. At 5 KB per entry it needs about 1 GB: value size, not count alone, decides fit.</p>
 <h3 id="en-cache-aside-in-code"><a href="#en-cache-aside-in-code" tabindex="-1">Cache-aside in code</a></h3>
 <p>This program is cache-aside in plain Java: the database is a map, the clock a simulated counter, and jitter uses a seeded random so output never changes. The five-request burst runs in sequence; a real system uses a per-key lock or future. Guess first: how many database queries in total?</p>
-<figure class="code"><figcaption><span>CacheAsideDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>CacheAsideDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 <span class="tok-k">import</span> java.util.Random;
 
@@ -403,7 +403,7 @@ put e -&gt; [d, c, e]</code></pre></figure>
         get(<span class="tok-s">&quot;pizza&quot;</span>);
         System.out.println(<span class="tok-s">&quot;db queries: &quot;</span> + dbQueries);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>MISS menu -&gt; db query 1, ttl 67s
 HIT menu -&gt; 40
@@ -418,7 +418,7 @@ MISS pizza -&gt; db query 4, ttl 10s
 HIT pizza -&gt; null
 db queries: 4</code></pre></figure>
 <p>The second program shows LRU eviction with room for three entries. Guess which key leaves each time.</p>
-<figure class="code"><figcaption><span>LruDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<figure class="code code--runnable"><figcaption><span>LruDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-c">// LRU eviction: the least recently used entry leaves first.</span>
@@ -440,7 +440,7 @@ db queries: 4</code></pre></figure>
         cache.put(<span class="tok-s">&quot;e&quot;</span>, <span class="tok-n">5</span>);
         System.out.println(<span class="tok-s">&quot;put e -&gt; &quot;</span> + cache.keySet());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>put a,b,c -&gt; [a, b, c]
 get a -&gt; 1
@@ -501,6 +501,6 @@ put e -&gt; [d, c, e]</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

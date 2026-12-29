@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -167,7 +167,7 @@
 <h4 id="hi-12-insert-delete-and-dummy-node"><a href="#hi-12-insert-delete-and-dummy-node" tabindex="-1">1.2 Insert, delete, and dummy node</a></h4>
 <p>Linked list ko train ke dibbon ki tarah samjho: <code>cur</code> ke baad naya dibba jodne ke liye pehle <code>newNode.next = cur.next</code> aur phir <code>cur.next = newNode</code> karo; <code>cur.next</code> delete karne ke liye <code>cur.next = cur.next.next</code> se bypass kar do.</p>
 <p><strong>Dummy node</strong> <code>head</code> se pehle ek nakli anchor (<code>dummy.next = head</code>) hota hai. Isse head par insert ya delete bhi bilkul beech ke node jaisa ho jaata hai, aur ant mein bas <code>dummy.next</code> return kar dete hain.</p>
-<figure class="code"><figcaption><span>InsertDeleteDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> DNode {
+<figure class="code code--runnable"><figcaption><span>InsertDeleteDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> DNode {
     <span class="tok-k">int</span> value;
     DNode next;
     DNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -196,7 +196,7 @@
         head = deleteValue(head, <span class="tok-n">10</span>);
         System.out.println(head.value + <span class="tok-s">&quot; &quot;</span> + head.next.value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>15 20</code></pre></figure>
 <h3 id="hi-2-reverse"><a href="#hi-2-reverse" tabindex="-1">2. Reverse</a></h3>
@@ -208,7 +208,7 @@
 <p>Teesre chakkar mein <code>cur</code> node <code>3</code> aur <code>nxt</code> <code>null</code> hai: node <code>3</code> node <code>2</code> ki taraf mudta hai, <code>prev</code> node <code>3</code> aur <code>cur</code> <code>null</code> ban jaata hai, aur loop <code>3 -&gt; 2 -&gt; 1 -&gt; null</code> ke saath ruk jaata hai.</p>
 <h4 id="hi-22-the-new-head"><a href="#hi-22-the-new-head" tabindex="-1">2.2 The new head</a></h4>
 <p><code>main</code> <code>rev</code> se teen values padhta hai: <code>rev.value</code> (<code>3</code>), <code>rev.next.value</code> (<code>2</code>), aur <code>rev.next.next.value</code> (<code>1</code>), jiske baad <code>null</code> hai (aur <code>null</code> par <code>value</code> maangne par program crash ho jaayega). Koi naye nodes nahi bane—unhi teen objects ke <code>next</code> palat diye gaye.</p>
-<figure class="code"><figcaption><span>ReverseList.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Node {
+<figure class="code code--runnable"><figcaption><span>ReverseList.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Node {
     <span class="tok-k">int</span> value;
     Node next;
     Node(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -235,7 +235,7 @@
         System.out.println(rev.next.value);
         System.out.println(rev.next.next.value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 2
@@ -245,7 +245,7 @@
 <p>Beech nikalne ke liye do pointers hain. Dono ek hi node se chalte hain. Ek slow hai. Ek fast hai.</p>
 <p>Fast do kadam leta hai. Jab fast aage nahi badh sakta, slow beech mein hota hai.</p>
 <h4 id="hi-31-middle-node"><a href="#hi-31-middle-node" tabindex="-1">3.1 Middle node</a></h4>
-<figure class="code"><figcaption><span>MiddleNode.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> ListNode {
+<figure class="code code--runnable"><figcaption><span>MiddleNode.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> ListNode {
     <span class="tok-k">int</span> value;
     ListNode next;
     ListNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -267,14 +267,14 @@
         }
         System.out.println(slow.value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3</code></pre></figure>
 <p>List <code>1-2-3-4-5</code> hai. <code>slow</code> node <code>3</code> pe rukta hai jab <code>fast</code> node <code>5</code> pe pahunch kar aage nahi badh pata. Ek line hai, kyunki middle ek node hai.</p>
 <blockquote class="note"><p>Yaad rakho: reverse se pehle agla node <code>nxt</code> mein bacha lo. Naya head <code>prev</code> hai, purana head nahi. Middle pe slow ek kadam leta hai aur fast do. <code>fast.next</code> tabhi padho jab <code>fast</code> null na ho.</p></blockquote>
 <h4 id="hi-32-cycle-detection"><a href="#hi-32-cycle-detection" tabindex="-1">3.2 Cycle detection</a></h4>
 <p>Do runners ko track par daudte hue socho: agar track seedhi line hai, to tez runner (<code>2</code> steps) ant (<code>null</code>) par ruk jaayega. Agar track gol ghoom kar cycle banata hai, to tez runner aakhirkar slow runner (<code>1</code> step) ko pakad kar usi node par mil jaayega.</p>
-<figure class="code"><figcaption><span>CycleDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> CNode {
+<figure class="code code--runnable"><figcaption><span>CycleDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> CNode {
     <span class="tok-k">int</span> value;
     CNode next;
     CNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -297,13 +297,13 @@
         head.next.next.next = head.next;
         System.out.println(hasCycle(head));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true</code></pre></figure>
 <h3 id="hi-4-merge-two-sorted-lists"><a href="#hi-4-merge-two-sorted-lists" tabindex="-1">4. Merge two sorted lists</a></h3>
 <p>Do sorted ticket lines ko zip karne jaisa socho: aage ek <code>dummy</code> node aur <code>tail</code> pointer rakho, <code>a</code> aur <code>b</code> mein se jo chhota front node hai use <code>tail.next</code> par jodo, aur us list ko aage badhao jab tak ek khatam na ho jaaye, phir bachi hui chain jod do.</p>
 <h4 id="hi-41-zipping-with-a-dummy-node"><a href="#hi-41-zipping-with-a-dummy-node" tabindex="-1">4.1 Zipping with a dummy node</a></h4>
-<figure class="code"><figcaption><span>MergeSortedLists.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> MNode {
+<figure class="code code--runnable"><figcaption><span>MergeSortedLists.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> MNode {
     <span class="tok-k">int</span> value;
     MNode next;
     MNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -340,7 +340,7 @@
         }
         System.out.println(sb);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1 2 3 4</code></pre></figure>
 <h2 id="hi-dry-run"><a href="#hi-dry-run" tabindex="-1">Dry run</a></h2>
@@ -353,7 +353,7 @@
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Node ke <code>value</code> aur <code>next</code> mein kya rehta hai, aur nayi node ka <code>next</code> shuru mein null kyun hota hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>value</code> number rakhta hai. <code>next</code> agle node ka address rakhta hai. Nayi node ka <code>next</code> <code>null</code> hota hai, kyunki constructor sirf number set karta hai. <code>new Node(1)</code> pe value <code>1</code> hai. Next abhi kisi node ko nahi dikhata. Baad mein <code>next = new Node(2)</code> se chain banti hai.</p>
-<figure class="code"><figcaption><span>Dsa10Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa10Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa10Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa10Q1 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         <span class="tok-k">int</span> value;
         Node next;
@@ -365,13 +365,13 @@
         System.out.println(n.value);
         System.out.println(n.next == <span class="tok-l">null</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 true</code></pre></figure></div></details>
 <ol start="2"><li>Do nayi sorted lists <code>1 -&gt; 4</code> aur <code>2 -&gt; 3 -&gt; 5</code> ko merge karne par kya order milta hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>1 2 3 4 5</code> milta hai. Har step par chhota front node <code>tail.next</code> par judta hai, aur <code>1 -&gt; 4</code> khatam hone par bacha hua <code>5</code> aakhir mein jud jaata hai.</p>
-<figure class="code"><figcaption><span>Dsa10Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa10Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa10Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa10Q2 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         <span class="tok-k">int</span> value;
         Node next;
@@ -398,12 +398,12 @@ true</code></pre></figure></div></details>
         }
         System.out.println(sb);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1 2 3 4 5</code></pre></figure></div></details>
 <ol start="3"><li>Cycle <code>1 -&gt; 2 -&gt; 3 -&gt; 2</code> mein <code>slow == fast</code> aakhirkar kyun milta hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Loop ke andar <code>fast</code> har step par <code>1</code> node ka gap kam karta hai, isliye woh <code>slow</code> par zaroor milta hai.</p>
-<figure class="code"><figcaption><span>Dsa10Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa10Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa10Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa10Q3 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node { <span class="tok-k">int</span> v; Node next; Node(<span class="tok-k">int</span> v) { <span class="tok-k">this</span>.v = v; } }
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// fast catches slow inside the cycle</span>
@@ -411,7 +411,7 @@ true</code></pre></figure></div></details>
         Node s = a, f = a;
         <span class="tok-k">while</span> (f != <span class="tok-l">null</span> &amp;&amp; f.next != <span class="tok-l">null</span>) { s = s.next; f = f.next.next; <span class="tok-k">if</span> (s == f) { System.out.println(s.v); <span class="tok-k">break</span>; } }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3</code></pre></figure></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -476,7 +476,7 @@ true</code></pre></figure></div></details>
 <h4 id="en-12-insert-delete-and-dummy-node"><a href="#en-12-insert-delete-and-dummy-node" tabindex="-1">1.2 Insert, delete, and dummy node</a></h4>
 <p>Think of a linked list like train coaches coupled together: to insert a new coach after <code>cur</code>, hook <code>newNode.next = cur.next</code> first, then <code>cur.next = newNode</code>; to delete <code>cur.next</code>, bypass it with <code>cur.next = cur.next.next</code>.</p>
 <p>A <strong>dummy node</strong> is a permanent fake anchor before <code>head</code> (<code>dummy.next = head</code>). It lets you treat deleting or inserting at the head the exact same way as any middle node, and you simply return <code>dummy.next</code> at the end.</p>
-<figure class="code"><figcaption><span>InsertDeleteDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> DNode {
+<figure class="code code--runnable"><figcaption><span>InsertDeleteDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> DNode {
     <span class="tok-k">int</span> value;
     DNode next;
     DNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -505,7 +505,7 @@ true</code></pre></figure></div></details>
         head = deleteValue(head, <span class="tok-n">10</span>);
         System.out.println(head.value + <span class="tok-s">&quot; &quot;</span> + head.next.value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>15 20</code></pre></figure>
 <h3 id="en-2-reverse"><a href="#en-2-reverse" tabindex="-1">2. Reverse</a></h3>
@@ -517,7 +517,7 @@ true</code></pre></figure></div></details>
 <p>On the third lap, <code>cur</code> is node <code>3</code> and <code>nxt</code> is <code>null</code>: node <code>3</code> turns toward node <code>2</code>, <code>prev</code> becomes <code>3</code>, and <code>cur</code> becomes <code>null</code>, ending the loop with <code>3 -&gt; 2 -&gt; 1 -&gt; null</code>.</p>
 <h4 id="en-22-the-new-head"><a href="#en-22-the-new-head" tabindex="-1">2.2 The new head</a></h4>
 <p><code>main</code> reads three values from <code>rev</code>: <code>rev.value</code> is <code>3</code>, <code>rev.next.value</code> is <code>2</code>, and <code>rev.next.next.value</code> is <code>1</code>, followed by <code>null</code> (asking <code>null</code> for <code>value</code> would crash). No new nodes were created—only the <code>next</code> pointers of the same three objects were reversed.</p>
-<figure class="code"><figcaption><span>ReverseList.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Node {
+<figure class="code code--runnable"><figcaption><span>ReverseList.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Node {
     <span class="tok-k">int</span> value;
     Node next;
     Node(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -544,7 +544,7 @@ true</code></pre></figure></div></details>
         System.out.println(rev.next.value);
         System.out.println(rev.next.next.value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 2
@@ -554,7 +554,7 @@ true</code></pre></figure></div></details>
 <p>The middle uses two pointers. Both start on the same node. One is slow. One is fast.</p>
 <p>Fast takes two steps. When fast cannot move forward, slow is in the middle.</p>
 <h4 id="en-31-middle-node"><a href="#en-31-middle-node" tabindex="-1">3.1 Middle node</a></h4>
-<figure class="code"><figcaption><span>MiddleNode.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> ListNode {
+<figure class="code code--runnable"><figcaption><span>MiddleNode.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> ListNode {
     <span class="tok-k">int</span> value;
     ListNode next;
     ListNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -576,14 +576,14 @@ true</code></pre></figure></div></details>
         }
         System.out.println(slow.value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3</code></pre></figure>
 <p>The list is <code>1-2-3-4-5</code>. <code>slow</code> stops on node <code>3</code> when <code>fast</code> reaches node <code>5</code> and cannot move. There is one line, because the middle is one node.</p>
 <blockquote class="note"><p>Remember this: before a reverse, save the next node in <code>nxt</code>. The new head is <code>prev</code>, not the old head. For the middle, slow takes one step and fast takes two. Read <code>fast.next</code> only when <code>fast</code> is not null.</p></blockquote>
 <h4 id="en-32-cycle-detection"><a href="#en-32-cycle-detection" tabindex="-1">3.2 Cycle detection</a></h4>
 <p>Imagine two runners on a track: if the track is a straight line, the faster runner (<code>2</code> steps) hits the end (<code>null</code>). If the track loops into a cycle, the faster runner eventually laps and meets the slower runner (<code>1</code> step) at the same node.</p>
-<figure class="code"><figcaption><span>CycleDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> CNode {
+<figure class="code code--runnable"><figcaption><span>CycleDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> CNode {
     <span class="tok-k">int</span> value;
     CNode next;
     CNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -606,13 +606,13 @@ true</code></pre></figure></div></details>
         head.next.next.next = head.next;
         System.out.println(hasCycle(head));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true</code></pre></figure>
 <h3 id="en-4-merge-two-sorted-lists"><a href="#en-4-merge-two-sorted-lists" tabindex="-1">4. Merge two sorted lists</a></h3>
 <p>Think of zipping two sorted lines of tickets: keep a <code>dummy</code> node at the front and a <code>tail</code> pointer, pick whichever front node (<code>a</code> or <code>b</code>) is smaller, attach it to <code>tail.next</code>, and advance that list until one runs out, then attach the remaining chain.</p>
 <h4 id="en-41-zipping-with-a-dummy-node"><a href="#en-41-zipping-with-a-dummy-node" tabindex="-1">4.1 Zipping with a dummy node</a></h4>
-<figure class="code"><figcaption><span>MergeSortedLists.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> MNode {
+<figure class="code code--runnable"><figcaption><span>MergeSortedLists.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> MNode {
     <span class="tok-k">int</span> value;
     MNode next;
     MNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -649,7 +649,7 @@ true</code></pre></figure></div></details>
         }
         System.out.println(sb);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1 2 3 4</code></pre></figure>
 <h2 id="en-dry-run"><a href="#en-dry-run" tabindex="-1">Dry run</a></h2>
@@ -662,7 +662,7 @@ true</code></pre></figure></div></details>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>What stays in <code>value</code> and <code>next</code> of a node, and why is <code>next</code> of a new node null at the start?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>value</code> holds the number. <code>next</code> holds the address of the next node. The <code>next</code> of a new node is <code>null</code> because the constructor sets only the number. <code>new Node(1)</code> has value <code>1</code>. It does not point at any node yet. Later, <code>next = new Node(2)</code> builds the chain.</p>
-<figure class="code"><figcaption><span>Dsa10Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa10Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa10Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa10Q1 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         <span class="tok-k">int</span> value;
         Node next;
@@ -674,13 +674,13 @@ true</code></pre></figure></div></details>
         System.out.println(n.value);
         System.out.println(n.next == <span class="tok-l">null</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 true</code></pre></figure></div></details>
 <ol start="2"><li>On two new sorted lists <code>1 -&gt; 4</code> and <code>2 -&gt; 3 -&gt; 5</code>, what order does <code>merge</code> produce?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> It produces <code>1 2 3 4 5</code>. Each step attaches the smaller front node to <code>tail.next</code>, and when <code>1 -&gt; 4</code> finishes, <code>5</code> is attached as the leftover tail.</p>
-<figure class="code"><figcaption><span>Dsa10Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa10Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa10Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa10Q2 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         <span class="tok-k">int</span> value;
         Node next;
@@ -707,12 +707,12 @@ true</code></pre></figure></div></details>
         }
         System.out.println(sb);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1 2 3 4 5</code></pre></figure></div></details>
 <ol start="3"><li>In a cycle <code>1 -&gt; 2 -&gt; 3 -&gt; 2</code>, why does <code>slow == fast</code> eventually trigger?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>fast</code> closes the gap by <code>1</code> node per step inside the loop, so it must land on <code>slow</code>.</p>
-<figure class="code"><figcaption><span>Dsa10Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa10Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa10Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa10Q3 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node { <span class="tok-k">int</span> v; Node next; Node(<span class="tok-k">int</span> v) { <span class="tok-k">this</span>.v = v; } }
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// fast catches slow inside the cycle</span>
@@ -720,7 +720,7 @@ true</code></pre></figure></div></details>
         Node s = a, f = a;
         <span class="tok-k">while</span> (f != <span class="tok-l">null</span> &amp;&amp; f.next != <span class="tok-l">null</span>) { s = s.next; f = f.next.next; <span class="tok-k">if</span> (s == f) { System.out.println(s.v); <span class="tok-k">break</span>; } }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3</code></pre></figure></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -759,6 +759,6 @@ true</code></pre></figure></div></details>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

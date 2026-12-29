@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -174,7 +174,7 @@
 <p><strong>Sirf failures review hote hain.</strong> Near misses, jahan defense kaam kar gaya, kuch nahi sikhate kyunki koi incident declare nahi hua. Mitigation: near misses ke liye bhi chhoti reviews likho; woh muft ke sabak hain.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle outputs guess karo. Pehla program incident impact ko error budget mein badalta hai; dusra action-item ageing audit karta hai.</p>
-<figure class="code"><figcaption><span>BudgetImpactDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Incident impact as a share of the 30-day error budget.</span>
+<figure class="code code--runnable"><figcaption><span>BudgetImpactDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Incident impact as a share of the 30-day error budget.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> BudgetImpactDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> slo = <span class="tok-n">0.999</span>;              <span class="tok-c">// 99.9% over 30 days</span>
@@ -190,12 +190,12 @@
             equivalentOutage);
         System.out.printf(<span class="tok-s">&quot;budget consumed=%.1f%%%n&quot;</span>, budgetPercent);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>budget=43.2 full-outage min
 incident=4.4 equivalent min
 budget consumed=10.2%</code></pre></figure>
-<figure class="code"><figcaption><span>ActionAgingDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Which postmortem action items are overdue, and by how much?</span>
+<figure class="code code--runnable"><figcaption><span>ActionAgingDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Which postmortem action items are overdue, and by how much?</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ActionAgingDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] daysOverdue = {<span class="tok-n">0</span>, <span class="tok-n">6</span>, <span class="tok-n">0</span>, <span class="tok-n">21</span>, <span class="tok-n">3</span>};
@@ -214,7 +214,7 @@ budget consumed=10.2%</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;worst overdue=&quot;</span> + worst + <span class="tok-s">&quot; days&quot;</span>);
         System.out.println(<span class="tok-s">&quot;escalate=&quot;</span> + (worst &gt;= <span class="tok-n">14</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>action items=5
 overdue=3
@@ -295,7 +295,7 @@ escalate=true</code></pre></figure>
 <p><strong>Only failures reviewed.</strong> Near misses, where a defense worked, teach nothing because no incident was declared. Mitigation: write short reviews for near misses too; they are free lessons.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Guess the outputs first. The first program converts incident impact into error budget; the second audits action-item ageing.</p>
-<figure class="code"><figcaption><span>BudgetImpactDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Incident impact as a share of the 30-day error budget.</span>
+<figure class="code code--runnable"><figcaption><span>BudgetImpactDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Incident impact as a share of the 30-day error budget.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> BudgetImpactDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> slo = <span class="tok-n">0.999</span>;              <span class="tok-c">// 99.9% over 30 days</span>
@@ -311,12 +311,12 @@ escalate=true</code></pre></figure>
             equivalentOutage);
         System.out.printf(<span class="tok-s">&quot;budget consumed=%.1f%%%n&quot;</span>, budgetPercent);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>budget=43.2 full-outage min
 incident=4.4 equivalent min
 budget consumed=10.2%</code></pre></figure>
-<figure class="code"><figcaption><span>ActionAgingDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Which postmortem action items are overdue, and by how much?</span>
+<figure class="code code--runnable"><figcaption><span>ActionAgingDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Which postmortem action items are overdue, and by how much?</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ActionAgingDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span>[] daysOverdue = {<span class="tok-n">0</span>, <span class="tok-n">6</span>, <span class="tok-n">0</span>, <span class="tok-n">21</span>, <span class="tok-n">3</span>};
@@ -335,7 +335,7 @@ budget consumed=10.2%</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;worst overdue=&quot;</span> + worst + <span class="tok-s">&quot; days&quot;</span>);
         System.out.println(<span class="tok-s">&quot;escalate=&quot;</span> + (worst &gt;= <span class="tok-n">14</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>action items=5
 overdue=3
@@ -375,6 +375,6 @@ escalate=true</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

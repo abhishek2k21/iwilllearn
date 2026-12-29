@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -184,7 +184,7 @@
 <h3 id="hi-estimation-detection-aur-refresh-mil-kar-stale-khidki-hai"><a href="#hi-estimation-detection-aur-refresh-mil-kar-stale-khidki-hai" tabindex="-1">Estimation: detection aur refresh mil kar stale khidki hai</a></h3>
 <p>Registry wala rasta sabse bura lagbhag 45 second. DNS: 60-second TTL marne se 5 second pehle cache ho toh lagbhag 55 second purane jawab. Registry yahan isliye tez hai kyunki uske numbers chhote hain; 10-second DNS TTL tulna ulta kar dega, zyada queries ki keemat par.</p>
 <p>Pehla program heartbeat expiry dikhata hai. Chhe instances ke aakhri heartbeat alag samay par aaye; samay 60 par 30-second TTL ke saath, output dekhne se pehle andaza lagao kitne zinda bache.</p>
-<figure class="code"><figcaption><span>RegistryHeartbeatDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// An instance stays listed while its last heartbeat is within the TTL.</span>
+<figure class="code code--runnable"><figcaption><span>RegistryHeartbeatDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// An instance stays listed while its last heartbeat is within the TTL.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RegistryHeartbeatDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         String[] names = {<span class="tok-s">&quot;pay-1&quot;</span>, <span class="tok-s">&quot;pay-2&quot;</span>, <span class="tok-s">&quot;pay-3&quot;</span>, <span class="tok-s">&quot;pay-4&quot;</span>, <span class="tok-s">&quot;pay-5&quot;</span>, <span class="tok-s">&quot;pay-6&quot;</span>};
@@ -209,7 +209,7 @@
         System.out.println(<span class="tok-s">&quot;live=&quot;</span> + live + <span class="tok-s">&quot; of &quot;</span> + names.length);
         System.out.println(<span class="tok-s">&quot;lookup payments -&gt; [&quot;</span> + lookup + <span class="tok-s">&quot;]&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (haath se trace kiya; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>pay-1: heartbeat age=10s, listed=true
 pay-2: heartbeat age=10s, listed=true
@@ -220,7 +220,7 @@ pay-6: heartbeat age=10s, listed=true
 live=4 of 6
 lookup payments -&gt; [pay-1, pay-2, pay-4, pay-6]</code></pre></figure>
 <p>Doosra program estimation wali stale-khidki tulna ginata hai. Output se pehle andaza lagao kis raste ki khidki lambi hai.</p>
-<figure class="code"><figcaption><span>StaleWindowDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Worst-case stale routing: detection time plus cache time.</span>
+<figure class="code code--runnable"><figcaption><span>StaleWindowDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Worst-case stale routing: detection time plus cache time.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> StaleWindowDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> heartbeatSeconds = <span class="tok-n">10</span>;
@@ -238,7 +238,7 @@ lookup payments -&gt; [pay-1, pay-2, pay-4, pay-6]</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;dns stale window=&quot;</span> + dnsStale + <span class="tok-s">&quot;s&quot;</span>);
         System.out.println(<span class="tok-s">&quot;dns window longer by=&quot;</span> + (dnsStale - registryWorst) + <span class="tok-s">&quot;s&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (haath se trace kiya; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>registry detection=30s
 registry worst stale window=45s
@@ -340,7 +340,7 @@ dns window longer by=10s</code></pre></figure>
 <h3 id="en-estimation-detection-plus-refresh-is-your-stale-window"><a href="#en-estimation-detection-plus-refresh-is-your-stale-window" tabindex="-1">Estimation: detection plus refresh is your stale window</a></h3>
 <p>Registry path: about 45 seconds worst case, as computed above. DNS: a 60-second TTL cached 5 seconds before death leaves about 55 seconds of stale answers, before counting resolvers that cache beyond the TTL. The registry is faster here only because its numbers are smaller; a 10-second DNS TTL flips the comparison, at the price of more queries.</p>
 <p>The first program models heartbeat expiry. Six instances last heartbeated at different times; at time 60 with a 30-second TTL, guess how many are still live before reading the output.</p>
-<figure class="code"><figcaption><span>RegistryHeartbeatDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// An instance stays listed while its last heartbeat is within the TTL.</span>
+<figure class="code code--runnable"><figcaption><span>RegistryHeartbeatDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// An instance stays listed while its last heartbeat is within the TTL.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> RegistryHeartbeatDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         String[] names = {<span class="tok-s">&quot;pay-1&quot;</span>, <span class="tok-s">&quot;pay-2&quot;</span>, <span class="tok-s">&quot;pay-3&quot;</span>, <span class="tok-s">&quot;pay-4&quot;</span>, <span class="tok-s">&quot;pay-5&quot;</span>, <span class="tok-s">&quot;pay-6&quot;</span>};
@@ -365,7 +365,7 @@ dns window longer by=10s</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;live=&quot;</span> + live + <span class="tok-s">&quot; of &quot;</span> + names.length);
         System.out.println(<span class="tok-s">&quot;lookup payments -&gt; [&quot;</span> + lookup + <span class="tok-s">&quot;]&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>pay-1: heartbeat age=10s, listed=true
 pay-2: heartbeat age=10s, listed=true
@@ -376,7 +376,7 @@ pay-6: heartbeat age=10s, listed=true
 live=4 of 6
 lookup payments -&gt; [pay-1, pay-2, pay-4, pay-6]</code></pre></figure>
 <p>The second program computes the stale-window comparison from the estimation. Guess which path leaves the longer stale window before reading.</p>
-<figure class="code"><figcaption><span>StaleWindowDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Worst-case stale routing: detection time plus cache time.</span>
+<figure class="code code--runnable"><figcaption><span>StaleWindowDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Worst-case stale routing: detection time plus cache time.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> StaleWindowDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> heartbeatSeconds = <span class="tok-n">10</span>;
@@ -394,7 +394,7 @@ lookup payments -&gt; [pay-1, pay-2, pay-4, pay-6]</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;dns stale window=&quot;</span> + dnsStale + <span class="tok-s">&quot;s&quot;</span>);
         System.out.println(<span class="tok-s">&quot;dns window longer by=&quot;</span> + (dnsStale - registryWorst) + <span class="tok-s">&quot;s&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>registry detection=30s
 registry worst stale window=45s
@@ -453,6 +453,6 @@ dns window longer by=10s</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -170,7 +170,7 @@ String tail = rev.getFirst(); <span class="tok-c">// names.getLast() padhta hai<
 <p>Java 21+ par hamesha <code>getFirst()</code>, <code>getLast()</code>, aur <code>reversed()</code> use karein; <code>get(size() - 1)</code> sirf tabhi likhna padega jab project Java 11 ya 17 par chal raha ho.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle ek <code>List</code> par pehla element, aakhri element, aur reversed view ka pehla element padho.</p>
-<figure class="code"><figcaption><span>NameEnds.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>NameEnds.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> NameEnds {
@@ -183,14 +183,14 @@ String tail = rev.getFirst(); <span class="tok-c">// names.getLast() padhta hai<
         System.out.println(names.getLast());
         System.out.println(names.reversed().getFirst());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 Asha
 Asha</code></pre></figure>
 <p><code>getFirst()</code> <code>&quot;Meera&quot;</code>, <code>getLast()</code> <code>&quot;Asha&quot;</code>, aur <code>reversed().getFirst()</code> bhi <code>&quot;Asha&quot;</code> deta hai—bina <code>names</code> ka order badle.</p>
 <p>Ab reversed view ka aakhri element padho.</p>
-<figure class="code"><figcaption><span>ReversedLast.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>ReversedLast.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ReversedLast {
@@ -201,7 +201,7 @@ Asha</code></pre></figure>
         names.add(<span class="tok-s">&quot;Asha&quot;</span>);
         System.out.println(names.reversed().getLast());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
 <p>Reversed view (<code>[&quot;Asha&quot;, &quot;Meera&quot;]</code>) mein <code>getLast()</code> <code>&quot;Meera&quot;</code> par jaata hai—yani original pehla element—bina nayi list banaye.</p>
@@ -281,7 +281,7 @@ String tail = rev.getFirst(); <span class="tok-c">// reads names.getLast()</span
 <p>On Java 21+, use <code>getFirst()</code>, <code>getLast()</code>, and <code>reversed()</code> by default; you only fall back to <code>get(size() - 1)</code> if your project still targets Java 11 or 17.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, read the first element, last element, and first element of the reversed view on a <code>List</code>.</p>
-<figure class="code"><figcaption><span>NameEnds.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>NameEnds.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> NameEnds {
@@ -294,14 +294,14 @@ String tail = rev.getFirst(); <span class="tok-c">// reads names.getLast()</span
         System.out.println(names.getLast());
         System.out.println(names.reversed().getFirst());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
 Asha
 Asha</code></pre></figure>
 <p><code>getFirst()</code> returns <code>&quot;Meera&quot;</code>, <code>getLast()</code> returns <code>&quot;Asha&quot;</code>, and <code>reversed().getFirst()</code> also returns <code>&quot;Asha&quot;</code> without changing the order inside <code>names</code>.</p>
 <p>Next, read the last element of the reversed view.</p>
-<figure class="code"><figcaption><span>ReversedLast.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>ReversedLast.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ReversedLast {
@@ -312,7 +312,7 @@ Asha</code></pre></figure>
         names.add(<span class="tok-s">&quot;Asha&quot;</span>);
         System.out.println(names.reversed().getLast());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
 <p>In the reversed view (<code>[&quot;Asha&quot;, &quot;Meera&quot;]</code>), <code>getLast()</code> points back to <code>&quot;Meera&quot;</code>—the original first element—without allocating a new list.</p>
@@ -363,6 +363,6 @@ Asha</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

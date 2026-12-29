@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -167,7 +167,7 @@
 <p>Yahan alag se <code>finally</code> likhne ki zaroorat hi nahi—<code>try</code> block se bahar nikalte hi Java khud <code>close()</code> chala deta hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle, <code>pay(-5)</code> checked <code>BadFee</code> exception throw karta hai, jise <code>catch</code> handle karta hai aur phir <code>finally</code> chalta hai.</p>
-<figure class="code"><figcaption><span>FeeCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FeeCheck {
+<figure class="code code--runnable"><figcaption><span>FeeCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FeeCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the catch prints the reason; finally still runs</span>
         <span class="tok-k">try</span> {
@@ -191,13 +191,13 @@
     BadFee(String message) {
         <span class="tok-k">super</span>(message);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>negative
 done</code></pre></figure>
 <ul><li><code>pay(-5)</code> return karne se pehle throw karta hai, isliye <code>catch</code> <code>&quot;negative&quot;</code> aur <code>finally</code> <code>&quot;done&quot;</code> print karta hai.</li></ul>
 <p>Agle example mein <code>at(2)</code> unchecked <code>RuntimeException</code> (<code>BadSlot</code>) throw karta hai bina <code>throws</code> clause ke.</p>
-<figure class="code"><figcaption><span>SlotCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SlotCheck {
+<figure class="code code--runnable"><figcaption><span>SlotCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SlotCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// unchecked: no throws on at, the catch is a choice</span>
         <span class="tok-k">try</span> {
@@ -219,12 +219,12 @@ done</code></pre></figure>
     BadSlot(String message) {
         <span class="tok-k">super</span>(message);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>past end</code></pre></figure>
 <ul><li>Callers <code>RuntimeException</code>s catch <em>kar sakte hain</em>, par root bug fix karna chahiye (2-slot shelf par index <code>2</code> pass na karna).</li></ul>
 <p><code>Throwable</code> hierarchy mein <strong><code>Error</code></strong> (jaise <code>OutOfMemoryError</code> ya <code>StackOverflowError</code>) unrecoverable JVM failures hain jinhe normal code mein catch nahi karte, jabki <strong><code>Exception</code></strong> checked exceptions aur unchecked <code>RuntimeException</code>s mein batta hai. Jab do exceptions ka recovery logic same ho, to <strong>multi-catch</strong> (<code>catch (IllegalArgumentException | IllegalStateException e)</code>) clean option hai:</p>
-<figure class="code"><figcaption><span>MultiCatchDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MultiCatchDemo {
+<figure class="code code--runnable"><figcaption><span>MultiCatchDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MultiCatchDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// Multi-catch handles unrelated exceptions with one handler</span>
         <span class="tok-k">try</span> {
@@ -238,11 +238,11 @@ done</code></pre></figure>
         <span class="tok-k">if</span> (count &lt; <span class="tok-n">0</span>) <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;negative count&quot;</span>);
         <span class="tok-k">if</span> (count == <span class="tok-n">0</span>) <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalStateException(<span class="tok-s">&quot;empty batch&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Handled: negative count</code></pre></figure>
 <p>Aakhiri example mein try-with-resources <code>try</code> block exit hote hi <code>gate.close()</code> automatically call karta hai.</p>
-<figure class="code"><figcaption><span>CloseGate.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CloseGate {
+<figure class="code code--runnable"><figcaption><span>CloseGate.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CloseGate {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// close runs when the try block ends</span>
         <span class="tok-k">try</span> (Gate gate = <span class="tok-k">new</span> Gate()) {
@@ -259,7 +259,7 @@ done</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">void</span> close() {
         System.out.println(<span class="tok-s">&quot;closed&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>in
 closed</code></pre></figure>
@@ -338,7 +338,7 @@ closed</code></pre></figure>
 <p>Notice there is no manual <code>finally</code> block needed here—Java generates the close call for you when execution leaves <code>try</code>.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, <code>pay(-5)</code> throws a checked <code>BadFee</code> exception, handled by <code>catch</code>, followed by <code>finally</code>.</p>
-<figure class="code"><figcaption><span>FeeCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FeeCheck {
+<figure class="code code--runnable"><figcaption><span>FeeCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FeeCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the catch prints the reason; finally still runs</span>
         <span class="tok-k">try</span> {
@@ -362,13 +362,13 @@ closed</code></pre></figure>
     BadFee(String message) {
         <span class="tok-k">super</span>(message);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>negative
 done</code></pre></figure>
 <ul><li><code>pay(-5)</code> throws before returning, so <code>catch</code> prints <code>&quot;negative&quot;</code> and <code>finally</code> prints <code>&quot;done&quot;</code>.</li></ul>
 <p>Next, <code>at(2)</code> throws an unchecked <code>RuntimeException</code> (<code>BadSlot</code>) with no <code>throws</code> clause required.</p>
-<figure class="code"><figcaption><span>SlotCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SlotCheck {
+<figure class="code code--runnable"><figcaption><span>SlotCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SlotCheck {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// unchecked: no throws on at, the catch is a choice</span>
         <span class="tok-k">try</span> {
@@ -390,12 +390,12 @@ done</code></pre></figure>
     BadSlot(String message) {
         <span class="tok-k">super</span>(message);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>past end</code></pre></figure>
 <ul><li>Callers <em>may</em> catch <code>RuntimeException</code>s, but should fix the root bug (passing index <code>2</code> to a 2-slot shelf).</li></ul>
 <p>In the <code>Throwable</code> hierarchy, <strong><code>Error</code></strong> (like <code>OutOfMemoryError</code> or <code>StackOverflowError</code>) represents unrecoverable JVM failures you do not catch in normal code, while <strong><code>Exception</code></strong> splits into checked exceptions and unchecked <code>RuntimeException</code>s. When two exceptions share the exact same recovery logic, <strong>multi-catch</strong> (<code>catch (IllegalArgumentException | IllegalStateException e)</code>) handles both cleanly:</p>
-<figure class="code"><figcaption><span>MultiCatchDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MultiCatchDemo {
+<figure class="code code--runnable"><figcaption><span>MultiCatchDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MultiCatchDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// Multi-catch handles unrelated exceptions with one handler</span>
         <span class="tok-k">try</span> {
@@ -409,11 +409,11 @@ done</code></pre></figure>
         <span class="tok-k">if</span> (count &lt; <span class="tok-n">0</span>) <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;negative count&quot;</span>);
         <span class="tok-k">if</span> (count == <span class="tok-n">0</span>) <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalStateException(<span class="tok-s">&quot;empty batch&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Handled: negative count</code></pre></figure>
 <p>Finally, try-with-resources automatically calls <code>gate.close()</code> when the <code>try</code> block exits.</p>
-<figure class="code"><figcaption><span>CloseGate.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CloseGate {
+<figure class="code code--runnable"><figcaption><span>CloseGate.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CloseGate {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// close runs when the try block ends</span>
         <span class="tok-k">try</span> (Gate gate = <span class="tok-k">new</span> Gate()) {
@@ -430,7 +430,7 @@ done</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">void</span> close() {
         System.out.println(<span class="tok-s">&quot;closed&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>in
 closed</code></pre></figure>
@@ -483,6 +483,6 @@ closed</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

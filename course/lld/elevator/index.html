@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -178,7 +178,7 @@ Dispatcher assign(hallCall) -&gt; elevator</code></pre></figure>
 <p>Floor chhodne wali express lift: har cabin ke allowed floor ka set, request ke time check ho. Hospital floor ke liye priority call: request pe ek flag jise sweep pehle check kare. Zyada cabin: dispatcher pehle se cabin pe loop karta hai; aur kuch nahi badalta. Abhi kya nahi banana: machine-learned traffic prediction. Tune ki hui penalty constant us model se behtar hai jise interview mein koi samjha na sake.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Ek cabin floor 2 pe hai, upar ja rahi hai. Request floor 5, 1, 4, aur 9 pe intezaar kar rahi hain. Output se pehle stop ka order guess karo. Aane ka order 5, 1, 4, 9 hoga — sweep usse alag honi chahiye.</p>
-<figure class="code"><figcaption><span>ElevatorScan.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeSet;
+<figure class="code code--runnable"><figcaption><span>ElevatorScan.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeSet;
 
 <span class="tok-k">class</span> Elevator {
     <span class="tok-k">int</span> floor;
@@ -241,7 +241,7 @@ Dispatcher assign(hallCall) -&gt; elevator</code></pre></figure>
         lift.addRequest(<span class="tok-n">12</span>);
         lift.run();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>reject 12
 stop at 4
@@ -251,7 +251,7 @@ stop at 1
 idle at 1</code></pre></figure>
 <p>Padho: floor 12 kuch hilne se pehle mana hota hai, aur cabin 2 pe rehti hai. 2 se upar jaate hue upar ki sabse paas request 4 hai, phir 5, phir 9. 9 pe upar kuch bacha nahi, isliye direction reverse hoti hai aur cabin neeche 1 pe aati hai. Kul safar 2→4→5→9→1 hai, matlab 2 + 1 + 4 + 8 = 15 floor. Aane ka order 5, 1, 4, 9 is chhote case mein 3 + 4 + 3 + 5 = 15 floor hi chalega, lekin ek ki jagah teen direction badlaav ke saath — aur har badlaav matlab darwaze, intezaar, aur pareshan passenger. Sweep ki jeet traffic ke saath badhti hai.</p>
 <p>Ab dispatch. Lift A floor 1 pe upar ja rahi hai. Lift B floor 9 pe neeche ja rahi hai. Cost distance hai, aur 6 extra agar lift call se door ja rahi ho. Call floor 4, 8, aur 0 se aati hain. Output se pehle har baar jeetne wali guess karo.</p>
-<figure class="code"><figcaption><span>ElevatorDispatch.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Lift {
+<figure class="code code--runnable"><figcaption><span>ElevatorDispatch.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Lift {
     <span class="tok-k">final</span> String name;
     <span class="tok-k">final</span> <span class="tok-k">int</span> floor;
     <span class="tok-k">final</span> <span class="tok-k">int</span> direction; <span class="tok-c">// 1 up, -1 down, 0 idle</span>
@@ -286,7 +286,7 @@ idle at 1</code></pre></figure>
         assign(a, b, <span class="tok-n">8</span>);
         assign(a, b, <span class="tok-n">0</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>call 4: A cost 3, B cost 5 -&gt; A
 call 8: A cost 7, B cost 1 -&gt; B
@@ -373,7 +373,7 @@ Dispatcher assign(hallCall) -&gt; elevator</code></pre></figure>
 <p>Express lift skipping floors: a per-cabin set of allowed floors checked at request time. Priority call for a hospital floor: a flag on the request that the sweep checks first. More cabins: the dispatcher already loops over cabins; nothing else changes. What not to build yet: machine-learned traffic prediction. A tuned penalty constant beats a model nobody can explain in the interview.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>One cabin at floor 2, moving up. Requests wait at floors 5, 1, 4, and 9. Guess the stop order before the output. Arrival order would be 5, 1, 4, 9 — the sweep should differ.</p>
-<figure class="code"><figcaption><span>ElevatorScan.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeSet;
+<figure class="code code--runnable"><figcaption><span>ElevatorScan.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeSet;
 
 <span class="tok-k">class</span> Elevator {
     <span class="tok-k">int</span> floor;
@@ -436,7 +436,7 @@ Dispatcher assign(hallCall) -&gt; elevator</code></pre></figure>
         lift.addRequest(<span class="tok-n">12</span>);
         lift.run();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>reject 12
 stop at 4
@@ -446,7 +446,7 @@ stop at 1
 idle at 1</code></pre></figure>
 <p>Read it: floor 12 is rejected before anything moves, and the cabin stays at 2. Moving up from 2, the nearest request above is 4, then 5, then 9. At 9 nothing is left above, so direction reverses and the cabin comes down to 1. Total travel is 2→4→5→9→1, which is 2 + 1 + 4 + 8 = 15 floors. Arrival order 5, 1, 4, 9 would travel 3 + 4 + 3 + 5 = 15 floors too in this small case, but with three direction changes instead of one — and every change is doors, waiting, and annoyed passengers. The sweep's win grows with traffic.</p>
 <p>Now dispatch. Lift A is at floor 1 moving up. Lift B is at floor 9 moving down. Cost is distance plus 6 if the lift moves away from the call. Calls come from floors 4, 8, and 0. Guess the winner each time before the output.</p>
-<figure class="code"><figcaption><span>ElevatorDispatch.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Lift {
+<figure class="code code--runnable"><figcaption><span>ElevatorDispatch.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Lift {
     <span class="tok-k">final</span> String name;
     <span class="tok-k">final</span> <span class="tok-k">int</span> floor;
     <span class="tok-k">final</span> <span class="tok-k">int</span> direction; <span class="tok-c">// 1 up, -1 down, 0 idle</span>
@@ -481,7 +481,7 @@ idle at 1</code></pre></figure>
         assign(a, b, <span class="tok-n">8</span>);
         assign(a, b, <span class="tok-n">0</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>call 4: A cost 3, B cost 5 -&gt; A
 call 8: A cost 7, B cost 1 -&gt; B
@@ -531,6 +531,6 @@ call 0: A cost 7, B cost 9 -&gt; A</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

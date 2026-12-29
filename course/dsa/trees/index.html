@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -176,7 +176,7 @@
 <p>Inorder pehle poora left likhta hai, phir current node, aur phir poora right: <code>in</code> pehle <code>in(n.left, sb)</code> call karta hai, phir value append karta hai, aur phir right chalta hai, jabki pehli line ka <code>null</code> check program ko crash hone se bachata hai. Is tree par line <code>4 2 1 3</code> aati hai.</p>
 <p>Postorder left, phir right, phir node likhta hai (is tree par <code>4 2 3 1</code>). Teeno recursive methods (<code>pre</code>, <code>in</code>, <code>post</code>) missing child par <code>null</code> ke saath call hote hain, aur base case <code>if (n == null) return;</code> bina <code>n.value</code> padhe safely return kar deta hai.</p>
 <p><code>main</code> alag builders banata hai taaki <code>pre</code>, <code>in</code>, aur <code>post</code> ek doosre ka output na chhedein.</p>
-<figure class="code"><figcaption><span>TreeWalks.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> TreeNode {
+<figure class="code code--runnable"><figcaption><span>TreeWalks.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> TreeNode {
     <span class="tok-k">int</span> value;
     TreeNode left, right;
     TreeNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -219,7 +219,7 @@
         System.out.println(in);
         System.out.println(post);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1 2 4 3
 4 2 1 3
@@ -231,7 +231,7 @@
 <h4 id="hi-32-left-then-right"><a href="#hi-32-left-then-right" tabindex="-1">3.2 Left then right</a></h4>
 <p>Shuru mein queue mein <code>1</code> hota hai: <code>1</code> nikalta hai aur <code>2</code> phir <code>3</code> peeche lagte hain, phir <code>2</code> nikalta hai aur <code>4</code> peeche lagta hai, jabki <code>3</code> ke children <code>null</code> hain isliye kuch naya nahi lagta aur <code>4</code> ant mein nikalta hai—line <code>1 2 3 4</code> banti hai.</p>
 <p>Pehli value bina space ke likhi jaati hai aur baaki values se pehle ek space aata hai. Kyunki <code>ArrayDeque</code> <code>null</code> daalne par <code>NullPointerException</code> deta hai, <code>q.add(root)</code> se pehle <code>if (root == null) return &quot;&quot;;</code> lagate hain taaki khali tree safely khali string de, aur <code>null</code> child kabhi <code>addLast</code> na ho.</p>
-<figure class="code"><figcaption><span>LevelOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>LevelOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">class</span> TNode {
     <span class="tok-k">int</span> value;
@@ -262,14 +262,14 @@
         System.out.println(levelOrder(root));
         System.out.println(levelOrder(<span class="tok-l">null</span>).isEmpty());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1 2 3 4
 true</code></pre></figure>
 <h3 id="hi-4-height-and-diameter"><a href="#hi-4-height-and-diameter" tabindex="-1">4. Height and diameter</a></h3>
 <p><strong>Height</strong> ko root se leaf tak sabse oonchi manzil samjho: <code>null</code> par <code>0</code>, aur node par <code>1 + max(height(left), height(right))</code>. <strong>Diameter</strong> kisi bhi do nodes ke beech edges mein sabse lamba raasta hai—har node par usse guzarne wala raasta <code>leftHeight + rightHeight</code> hota hai, isliye ek hi <code>O(n)</code> postorder pass mein sabse bada total track ho jaata hai.</p>
 <h4 id="hi-41-computing-height-and-diameter"><a href="#hi-41-computing-height-and-diameter" tabindex="-1">4.1 Computing height and diameter</a></h4>
-<figure class="code"><figcaption><span>TreeMetrics.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> MNode {
+<figure class="code code--runnable"><figcaption><span>TreeMetrics.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> MNode {
     <span class="tok-k">int</span> value;
     MNode left, right;
     MNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -297,7 +297,7 @@ true</code></pre></figure>
         System.out.println(height(root));
         System.out.println(diameter(root));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 3</code></pre></figure>
@@ -312,7 +312,7 @@ true</code></pre></figure>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Naye tree mein root <code>10</code>, left <code>20</code>, aur right <code>30</code> hai (<code>20</code> ka left <code>40</code> aur <code>40</code> ka left <code>50</code>), to height aur postorder kya honge?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> height <code>4</code> nodes (<code>10 -&gt; 20 -&gt; 40 -&gt; 50</code>) aur postorder <code>50 40 20 30 10</code> hai.</p>
-<figure class="code"><figcaption><span>Dsa13Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa13Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa13Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa13Q1 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         <span class="tok-k">int</span> value;
         Node left, right;
@@ -341,13 +341,13 @@ true</code></pre></figure>
         System.out.println(height(root));
         System.out.println(sb);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4
 50 40 20 30 10</code></pre></figure></div></details>
 <ol start="2"><li><code>2</code> ka right child null hai. Null aur value <code>0</code> mein farak kya hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>2</code> ka right <code>null</code> hai. Wahan koi node nahi. Value <code>0</code> ek asli node hai. Reference khali nahi hota. Walk <code>null</code> pe return karti hai. Dono ko ek mat samjho.</p>
-<figure class="code"><figcaption><span>Dsa13Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa13Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa13Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa13Q2 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         <span class="tok-k">int</span> value;
         Node left, right;
@@ -361,14 +361,14 @@ true</code></pre></figure>
         System.out.println(zero.value);
         System.out.println(zero == <span class="tok-l">null</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 0
 false</code></pre></figure></div></details>
 <ol start="3"><li>Teen-node left chain <code>1 -&gt; 2 -&gt; 3</code> ka diameter edges mein kitna hoga?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Diameter <code>2</code> edges (<code>1-2-3</code>) hai, jo root par <code>lh + rh = 2 + 0</code> ke barabar hai.</p>
-<figure class="code"><figcaption><span>Dsa13Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa13Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa13Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa13Q3 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node { <span class="tok-k">int</span> v; Node left, right; Node(<span class="tok-k">int</span> v) { <span class="tok-k">this</span>.v = v; } }
     <span class="tok-k">static</span> <span class="tok-k">int</span> best = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">int</span> h(Node n) {
@@ -383,7 +383,7 @@ false</code></pre></figure></div></details>
         h(r);
         System.out.println(best);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -457,7 +457,7 @@ false</code></pre></figure></div></details>
 <p>Inorder writes the entire left subtree first, then the current node, and then the entire right subtree: <code>in</code> calls <code>in(n.left, sb)</code> first, appends the value, and then walks the right side, with the <code>null</code> check on line 1 preventing a crash at the bottom. On this tree it produces <code>4 2 1 3</code>.</p>
 <p>Postorder writes left, right, then node (<code>4 2 3 1</code> on this tree). All three recursive methods (<code>pre</code>, <code>in</code>, <code>post</code>) are called with <code>null</code> whenever a child is missing, and the base case <code>if (n == null) return;</code> handles it safely without reading <code>n.value</code>.</p>
 <p><code>main</code> creates separate <code>StringBuilder</code> instances so <code>pre</code>, <code>in</code>, and <code>post</code> do not interfere with each other.</p>
-<figure class="code"><figcaption><span>TreeWalks.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> TreeNode {
+<figure class="code code--runnable"><figcaption><span>TreeWalks.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> TreeNode {
     <span class="tok-k">int</span> value;
     TreeNode left, right;
     TreeNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -500,7 +500,7 @@ false</code></pre></figure></div></details>
         System.out.println(in);
         System.out.println(post);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1 2 4 3
 4 2 1 3
@@ -512,7 +512,7 @@ false</code></pre></figure></div></details>
 <h4 id="en-32-left-then-right"><a href="#en-32-left-then-right" tabindex="-1">3.2 Left then right</a></h4>
 <p>The queue starts with <code>1</code>: <code>1</code> leaves and <code>2</code> then <code>3</code> join at the back, then <code>2</code> leaves and <code>4</code> joins at the back, while <code>3</code>'s children are <code>null</code> so nothing joins and <code>4</code> leaves last—producing <code>1 2 3 4</code>.</p>
 <p>The first value is written without a leading space while each later value gets one space before it. Because <code>ArrayDeque</code> throws <code>NullPointerException</code> if you add <code>null</code>, we guard <code>if (root == null) return &quot;&quot;;</code> before <code>q.add(root)</code> so an empty tree safely returns an empty string, and <code>null</code> children are never passed to <code>addLast</code>.</p>
-<figure class="code"><figcaption><span>LevelOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>LevelOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">class</span> TNode {
     <span class="tok-k">int</span> value;
@@ -543,14 +543,14 @@ false</code></pre></figure></div></details>
         System.out.println(levelOrder(root));
         System.out.println(levelOrder(<span class="tok-l">null</span>).isEmpty());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1 2 3 4
 true</code></pre></figure>
 <h3 id="en-4-height-and-diameter"><a href="#en-4-height-and-diameter" tabindex="-1">4. Height and diameter</a></h3>
 <p>Think of <strong>height</strong> as the tallest floor count from root down to a leaf: <code>0</code> for <code>null</code>, and <code>1 + max(height(left), height(right))</code> for a node. <strong>Diameter</strong> is the longest path (in edges) between any two nodes—at each node, the path passing through it has length <code>leftHeight + rightHeight</code>, so we track the maximum across all nodes in one <code>O(n)</code> postorder pass.</p>
 <h4 id="en-41-computing-height-and-diameter"><a href="#en-41-computing-height-and-diameter" tabindex="-1">4.1 Computing height and diameter</a></h4>
-<figure class="code"><figcaption><span>TreeMetrics.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> MNode {
+<figure class="code code--runnable"><figcaption><span>TreeMetrics.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> MNode {
     <span class="tok-k">int</span> value;
     MNode left, right;
     MNode(<span class="tok-k">int</span> value) { <span class="tok-k">this</span>.value = value; }
@@ -578,7 +578,7 @@ true</code></pre></figure>
         System.out.println(height(root));
         System.out.println(diameter(root));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 3</code></pre></figure>
@@ -593,7 +593,7 @@ true</code></pre></figure>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>On a new tree with root <code>10</code>, left <code>20</code>, and right <code>30</code> (where <code>20</code> has left <code>40</code> and <code>40</code> has left <code>50</code>), what are the height and postorder?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The height is <code>4</code> nodes (<code>10 -&gt; 20 -&gt; 40 -&gt; 50</code>) and postorder is <code>50 40 20 30 10</code>.</p>
-<figure class="code"><figcaption><span>Dsa13Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa13Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa13Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa13Q1 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         <span class="tok-k">int</span> value;
         Node left, right;
@@ -622,13 +622,13 @@ true</code></pre></figure>
         System.out.println(height(root));
         System.out.println(sb);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4
 50 40 20 30 10</code></pre></figure></div></details>
 <ol start="2"><li>The right child of <code>2</code> is null. What is the difference between null and the value <code>0</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The right of <code>2</code> is <code>null</code>. There is no node there. The value <code>0</code> is a real node. The reference is not empty. The walk returns on <code>null</code>. Do not treat the two as the same thing.</p>
-<figure class="code"><figcaption><span>Dsa13Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa13Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa13Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa13Q2 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node {
         <span class="tok-k">int</span> value;
         Node left, right;
@@ -642,14 +642,14 @@ true</code></pre></figure>
         System.out.println(zero.value);
         System.out.println(zero == <span class="tok-l">null</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 0
 false</code></pre></figure></div></details>
 <ol start="3"><li>On a 3-node chain <code>1 -&gt; 2 -&gt; 3</code> (all left), what is the diameter in edges?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The diameter is <code>2</code> edges (<code>1-2-3</code>), equal to <code>lh + rh = 2 + 0</code> at the root.</p>
-<figure class="code"><figcaption><span>Dsa13Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa13Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa13Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa13Q3 {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Node { <span class="tok-k">int</span> v; Node left, right; Node(<span class="tok-k">int</span> v) { <span class="tok-k">this</span>.v = v; } }
     <span class="tok-k">static</span> <span class="tok-k">int</span> best = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">int</span> h(Node n) {
@@ -664,7 +664,7 @@ false</code></pre></figure></div></details>
         h(r);
         System.out.println(best);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
@@ -703,6 +703,6 @@ false</code></pre></figure></div></details>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

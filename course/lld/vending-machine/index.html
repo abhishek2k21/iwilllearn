@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -173,7 +173,7 @@ VendingMachine  insert(amount), select(code), cancel()</code></pre></figure>
 <p>Card payment: doosra payment tareeka jo balance aur change poori tarah chhod deta hai; state table ko ek row milti hai, rewrite nahi. Zyada denomination: coin box denomination se count ka map hai, pehle se uske liye bana hua. Restock mode: ek ADMIN state jahan select mana hain. Abhi kya nahi banana: do-state machine ke liye har state ki class, ya fixed price ke liye pricing engine. Table hi design hai; code uske peeche row by row chalta hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Item: <code>A</code> cola price 20 stock 2, <code>B</code> chips price 15 stock 1. Sequence: insert 50, select A, select B, insert 10, select B, insert 5, select B, insert 20, select B, cancel. Output se pehle saari das line guess karo.</p>
-<figure class="code"><figcaption><span>VendingMachineDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<figure class="code code--runnable"><figcaption><span>VendingMachineDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">class</span> Item {
@@ -254,7 +254,7 @@ VendingMachine  insert(amount), select(code), cancel()</code></pre></figure>
         System.out.println(machine.select(<span class="tok-s">&quot;B&quot;</span>));
         System.out.println(machine.cancel());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>inserted, balance 50
 dispensed cola, change 30
@@ -268,7 +268,7 @@ chips sold out, refund 20
 cancelled, refund 0</code></pre></figure>
 <p>State pe chalo. Insert 50 IDLE → HAS_MONEY le jaata hai. Select A: stock theek, 50 ≥ 20, change 50 − 20 = 30, balance 0 ke saath IDLE pe wapas. IDLE mein select B koi item check se pehle mana hota hai. Insert 10, select B: 10 &lt; 15, isliye <code>need 5 more</code> aur machine 10 rakhe HAS_MONEY mein rehti hai. Insert 5 balance 15 karta hai, select B change 0 ke saath dispense karta hai, chips stock ab 0 hai. Insert 20, select B: sold out, isliye poora 20 refund hota hai aur state IDLE pe laut-ti hai. IDLE mein cancel 0 refund karta hai, kyunki balance pehle se reset tha. Koi raasta paisa peeche nahi chhodta.</p>
 <p>Ab exact change. Price 20. Coin box mein ek 10 ka coin aur ek 5 ka coin hai, aur kuch nahi. Customer 50 daal ke select karta hai: change 30 banta hai, lekin box zyada se zyada 15 bana sakta hai. Phir customer exactly 20 daal ke select karta hai. Dono line guess karo.</p>
-<figure class="code"><figcaption><span>ExactChange.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<figure class="code code--runnable"><figcaption><span>ExactChange.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">class</span> ChangeMachine {
@@ -332,7 +332,7 @@ cancelled, refund 0</code></pre></figure>
         System.out.println(machine.insertAndSelect(<span class="tok-n">20</span>));
         System.out.println(<span class="tok-s">&quot;stock left &quot;</span> + machine.stock);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>cannot make change, refund 50
 dispensed, change 0
@@ -414,7 +414,7 @@ VendingMachine  insert(amount), select(code), cancel()</code></pre></figure>
 <p>Card payment: a second payment method that skips balance and change entirely; the state table gains one row, not a rewrite. More denominations: the coin box is a map from denomination to count, already shaped for it. Restock mode: an ADMIN state where selects are refused. What not to build yet: a state class per state for a two-state machine, or a pricing engine for fixed prices. The table is the design; code follows it row by row.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Items: <code>A</code> cola price 20 stock 2, <code>B</code> chips price 15 stock 1. Sequence: insert 50, select A, select B, insert 10, select B, insert 5, select B, insert 20, select B, cancel. Guess all ten lines before the output.</p>
-<figure class="code"><figcaption><span>VendingMachineDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<figure class="code code--runnable"><figcaption><span>VendingMachineDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">class</span> Item {
@@ -495,7 +495,7 @@ VendingMachine  insert(amount), select(code), cancel()</code></pre></figure>
         System.out.println(machine.select(<span class="tok-s">&quot;B&quot;</span>));
         System.out.println(machine.cancel());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>inserted, balance 50
 dispensed cola, change 30
@@ -509,7 +509,7 @@ chips sold out, refund 20
 cancelled, refund 0</code></pre></figure>
 <p>Walk the states. Insert 50 moves IDLE → HAS_MONEY. Select A: stock ok, 50 ≥ 20, change 50 − 20 = 30, back to IDLE with balance 0. Select B in IDLE is refused before any item check. Insert 10, select B: 10 &lt; 15, so <code>need 5 more</code> and the machine stays in HAS_MONEY keeping the 10. Insert 5 makes balance 15, select B dispenses with change 0, chips stock now 0. Insert 20, select B: sold out, so the full 20 is refunded and state returns to IDLE. Cancel in IDLE refunds 0, because balance was already reset. No path leaves money behind.</p>
 <p>Now exact change. Price 20. The coin box holds one 10 coin and one 5 coin, nothing else. Customer inserts 50 and selects: change due is 30, but the box can make at most 15. Then the customer inserts 20 exactly and selects. Guess both lines.</p>
-<figure class="code"><figcaption><span>ExactChange.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<figure class="code code--runnable"><figcaption><span>ExactChange.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">class</span> ChangeMachine {
@@ -573,7 +573,7 @@ cancelled, refund 0</code></pre></figure>
         System.out.println(machine.insertAndSelect(<span class="tok-n">20</span>));
         System.out.println(<span class="tok-s">&quot;stock left &quot;</span> + machine.stock);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>cannot make change, refund 50
 dispensed, change 0
@@ -623,6 +623,6 @@ stock left 0</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -172,7 +172,7 @@
 <p><strong>Hero culture.</strong> Wahi insaan poori raat jagta hai aur tareef paata hai, jo understaffed rotation ko chhupata hai. Mitigation: on-call ka compensation do, raat ke incidents ke baad rest enforce karo, aur page load ko staffing signal samjho.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Output padhne se pehle guess karo. Pehla program ek hafte ke pages score karta hai; dusra toil ko cap se check karta hai.</p>
-<figure class="code"><figcaption><span>PageLoadDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// How many pages actually needed a human action?</span>
+<figure class="code code--runnable"><figcaption><span>PageLoadDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// How many pages actually needed a human action?</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> PageLoadDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> pages = <span class="tok-n">14</span>;
@@ -185,13 +185,13 @@
         System.out.println(<span class="tok-s">&quot;noise pages=&quot;</span> + (pages - actionable));
         System.out.println(<span class="tok-s">&quot;tune alerts=&quot;</span> + (actionablePercent &lt; <span class="tok-n">50</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>pages per day=2.0
 actionable=35.7%
 noise pages=9
 tune alerts=true</code></pre></figure>
-<figure class="code"><figcaption><span>ToilDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Toil share of the week against a 50% cap.</span>
+<figure class="code code--runnable"><figcaption><span>ToilDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Toil share of the week against a 50% cap.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ToilDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> weekHours = <span class="tok-n">40</span>;
@@ -205,7 +205,7 @@ tune alerts=true</code></pre></figure>
             weekHours - toilHours);
         System.out.println(<span class="tok-s">&quot;over cap=&quot;</span> + (toilHours &gt; capHours));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; build is program ko chalata hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>toil=22.5%
 cap hours=20.0
@@ -284,7 +284,7 @@ over cap=false</code></pre></figure>
 <p><strong>Hero culture.</strong> The same person stays up all night and is praised, hiding an understaffed rotation. Mitigation: compensate on-call, enforce rest after night incidents, and treat page load as a staffing signal.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Guess the outputs before reading them. The first program scores a week of pages; the second checks toil against a cap.</p>
-<figure class="code"><figcaption><span>PageLoadDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// How many pages actually needed a human action?</span>
+<figure class="code code--runnable"><figcaption><span>PageLoadDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// How many pages actually needed a human action?</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> PageLoadDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> pages = <span class="tok-n">14</span>;
@@ -297,13 +297,13 @@ over cap=false</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;noise pages=&quot;</span> + (pages - actionable));
         System.out.println(<span class="tok-s">&quot;tune alerts=&quot;</span> + (actionablePercent &lt; <span class="tok-n">50</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>pages per day=2.0
 actionable=35.7%
 noise pages=9
 tune alerts=true</code></pre></figure>
-<figure class="code"><figcaption><span>ToilDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Toil share of the week against a 50% cap.</span>
+<figure class="code code--runnable"><figcaption><span>ToilDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Toil share of the week against a 50% cap.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ToilDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> weekHours = <span class="tok-n">40</span>;
@@ -317,7 +317,7 @@ tune alerts=true</code></pre></figure>
             weekHours - toilHours);
         System.out.println(<span class="tok-s">&quot;over cap=&quot;</span> + (toilHours &gt; capHours));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (hand-traced; the build runs this program)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>toil=22.5%
 cap hours=20.0
@@ -357,6 +357,6 @@ over cap=false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

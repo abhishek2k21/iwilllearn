@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -176,7 +176,7 @@ put       map lookup or new node, move to tail, evict head if over capacity</cod
 <p>Har entry pe TTL: node pe expiry rakho, expired ko miss maano aur lazily hatao. Byte-size capacity: kul size ginno, budget ke neeche aane tak evict karo. Thread safety: pehle get/put ke aas-paas ek lock; striped lock tab jab contention naapa gaya ho. Abhi kya nahi banana: distributed cache. Woh hashing aur replication wala system-design sawal hai; yeh chapter woh single-machine core hai jispe woh banta hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Capacity 3. Put 1, 2, 3. Get 1. Put 4. Get 2. Get 3. Put 5. Output se pehle har eviction aur least se most recent tak final order guess karo.</p>
-<figure class="code"><figcaption><span>LruCacheDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>LruCacheDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">class</span> LruCache {
@@ -270,7 +270,7 @@ put       map lookup or new node, move to tail, evict head if over capacity</cod
         System.out.println(cache.put(<span class="tok-n">5</span>, <span class="tok-s">&quot;E&quot;</span>));
         System.out.println(cache.order());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>put 1
 put 2
@@ -283,7 +283,7 @@ put 5 evict 1
 order LRU-&gt;MRU: 4 3 5</code></pre></figure>
 <p>Order trace karo, least se most recent. Teen put ke baad: 1, 2, 3. <code>get 1</code> 1 ko tail pe promote karta hai: 2, 3, 1. <code>put 4</code> size 4 ko capacity 3 se upar le jaata hai, isliye head victim 2 hai — 1 nahi, kyunki get ne use bacha liya. Order: 3, 1, 4. <code>get 2</code> miss hota hai aur kuch nahi badalta. <code>get 3</code> 3 ko promote karta hai: 1, 4, 3. <code>put 5</code> head evict karta hai, jo ab 1 hai. Final order 4, 3, 5. Har eviction ne woh key hatayi jo sabse der se chhui nahi gayi thi, get ko chhuna ginte hue.</p>
 <p>Ab update raasta. Capacity 2: put 1, put 2, nayi value ke saath phir put 1, phir put 3, phir get 1 aur get 2. Guess karo kaun evict hota hai aur get 1 kya lautata hai.</p>
-<figure class="code"><figcaption><span>LruUpdate.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<figure class="code code--runnable"><figcaption><span>LruUpdate.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">class</span> RecentCache <span class="tok-k">extends</span> LinkedHashMap&lt;Integer, String&gt; {
@@ -312,7 +312,7 @@ order LRU-&gt;MRU: 4 3 5</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;get 2 -&gt; &quot;</span> + cache.get(<span class="tok-n">2</span>));
         System.out.println(<span class="tok-s">&quot;get 3 -&gt; &quot;</span> + cache.get(<span class="tok-n">3</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>after update size 2
 get 1 -&gt; A2
@@ -398,7 +398,7 @@ put       map lookup or new node, move to tail, evict head if over capacity</cod
 <p>TTL per entry: store expiry on the node, treat expired as miss and remove lazily. Byte-size capacity: track total size, evict until under budget. Thread safety: one lock around get/put first; striped locks only when contention is measured. What not to build yet: a distributed cache. That is a system-design question with hashing and replication; this chapter is the single-machine core it builds on.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Capacity 3. Put 1, 2, 3. Get 1. Put 4. Get 2. Get 3. Put 5. Guess each eviction and the final order from least to most recent before the output.</p>
-<figure class="code"><figcaption><span>LruCacheDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>LruCacheDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">class</span> LruCache {
@@ -492,7 +492,7 @@ put       map lookup or new node, move to tail, evict head if over capacity</cod
         System.out.println(cache.put(<span class="tok-n">5</span>, <span class="tok-s">&quot;E&quot;</span>));
         System.out.println(cache.order());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>put 1
 put 2
@@ -505,7 +505,7 @@ put 5 evict 1
 order LRU-&gt;MRU: 4 3 5</code></pre></figure>
 <p>Trace the order, least to most recent. After three puts: 1, 2, 3. <code>get 1</code> promotes 1 to the tail: 2, 3, 1. <code>put 4</code> makes size 4 over capacity 3, so the head victim is 2 — not 1, because the get rescued it. Order: 3, 1, 4. <code>get 2</code> misses and changes nothing. <code>get 3</code> promotes 3: 1, 4, 3. <code>put 5</code> evicts the head, which is now 1. Final order 4, 3, 5. Every eviction removed the key untouched for longest, counting gets as touches.</p>
 <p>Now the update path. Capacity 2: put 1, put 2, put 1 again with a new value, then put 3, then get 1 and get 2. Guess who is evicted and what get 1 returns.</p>
-<figure class="code"><figcaption><span>LruUpdate.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<figure class="code code--runnable"><figcaption><span>LruUpdate.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">class</span> RecentCache <span class="tok-k">extends</span> LinkedHashMap&lt;Integer, String&gt; {
@@ -534,7 +534,7 @@ order LRU-&gt;MRU: 4 3 5</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;get 2 -&gt; &quot;</span> + cache.get(<span class="tok-n">2</span>));
         System.out.println(<span class="tok-s">&quot;get 3 -&gt; &quot;</span> + cache.get(<span class="tok-n">3</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>after update size 2
 get 1 -&gt; A2
@@ -585,6 +585,6 @@ get 3 -&gt; C</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

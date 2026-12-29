@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -155,7 +155,7 @@
 <p><code>Scanner</code> Java ka ek ready-made tool hai jo keyboard se input padhta hai. Input matlab woh value jo user keyboard se type karta hai. Program ke start me ek <code>Scanner</code> banate hain. Phir <code>nextLine()</code> se poori line ka text milta hai, <code>nextInt()</code> se poora number milta hai, aur <code>nextDouble()</code> se decimal number milta hai. Jo value mili, use ek variable me store kar lete hain. Phir woh variable baaki program me normal tareeke se use hota hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
 <p>Pehle sabse simple program: naam padho, naam print karo. User <code>Meera</code> type karke Enter dabayega.</p>
-<figure class="code"><figcaption><span>Greet.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
+<figure class="code code--runnable"><figcaption><span>Greet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> Greet {
         <span class="tok-c">// chhota program, output neeche hai</span>
@@ -164,7 +164,7 @@
         String name = sc.nextLine();
         System.out.println(<span class="tok-s">&quot;Hello &quot;</span> + name);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__stdin"><label class="code__stdin-label">Input (stdin)<textarea class="code__stdin-input" data-stdin rows="2" spellcheck="false" placeholder="Input lines likho...">Meera</textarea></label></div><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello Meera</code></pre></figure>
 <p>Har nayi line ka matlab:</p>
 <ul><li><code>import java.util.Scanner;</code> — yeh line file ke sabse upar hoti hai, class se bhi pehle. Iska matlab hai: mujhe Java ka <code>Scanner</code> tool use karna hai. Yeh line bhool gaye to <code>Scanner</code> par error aayega.</li><li><code>Scanner sc = new Scanner(System.in);</code> — ek <code>Scanner</code> bana aur uska naam <code>sc</code> rakha. <code>System.in</code> ka matlab hai keyboard. Yani yeh scanner keyboard se padhega.</li><li><code>String name = sc.nextLine();</code> — program yahan ruk jata hai. User jo type karke Enter dabata hai, woh poori line <code>name</code> me store ho jati hai. User ne <code>Meera</code> type kiya, to <code>name</code> me <code>Meera</code> gaya.</li><li><code>System.out.println(&quot;Hello &quot; + name);</code> — <code>Hello </code> text aur <code>name</code> ki value jud kar print hui: <code>Hello Meera</code>. Dhyan do, <code>Hello</code> ke baad ek space hai, isliye output me bhi space aaya.</li></ul>
@@ -177,7 +177,7 @@ String name = sc.nextLine();</code></pre></figure>
 <p>Fix ek line ka hai. <code>nextInt()</code> ke turant baad ek extra <code>sc.nextLine();</code> likh do. Yeh line bache hue Enter ko kha jati hai. Uske baad wala <code>nextLine()</code> asli naam padhta hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Ab sahi program. Pehle age, phir naam, phir marks. User <code>17</code>, <code>Rahul</code>, <code>87.5</code> type karega, har baar Enter dabakar.</p>
-<figure class="code"><figcaption><span>StudentInput.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
+<figure class="code code--runnable"><figcaption><span>StudentInput.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> StudentInput {
         <span class="tok-c">// chhota program, output neeche hai</span>
@@ -193,7 +193,9 @@ String name = sc.nextLine();</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;Name: &quot;</span> + name);
         System.out.println(<span class="tok-s">&quot;Marks: &quot;</span> + marks);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__stdin"><label class="code__stdin-label">Input (stdin)<textarea class="code__stdin-input" data-stdin rows="3" spellcheck="false" placeholder="Input lines likho...">17
+Rahul
+87.5</textarea></label></div><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Age: 17
 Name: Rahul
 Marks: 87.5</code></pre></figure>
@@ -265,7 +267,7 @@ Marks: 87.5</code></pre></figure>
 <p><code>Scanner</code> is a ready-made Java tool that reads input from the keyboard. Input means the value the user types on the keyboard. You create one <code>Scanner</code> at the start of the program. Then <code>nextLine()</code> gives you a full line of text, <code>nextInt()</code> gives you a whole number, and <code>nextDouble()</code> gives you a decimal number. You store the value you get in a variable. After that, the variable is used in the rest of the program in the normal way.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
 <p>First, the simplest program: read a name, print the name. The user types <code>Meera</code> and presses Enter.</p>
-<figure class="code"><figcaption><span>Greet.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
+<figure class="code code--runnable"><figcaption><span>Greet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> Greet {
         <span class="tok-c">// small program, output is below</span>
@@ -274,7 +276,7 @@ Marks: 87.5</code></pre></figure>
         String name = sc.nextLine();
         System.out.println(<span class="tok-s">&quot;Hello &quot;</span> + name);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__stdin"><label class="code__stdin-label">Input (stdin)<textarea class="code__stdin-input" data-stdin rows="2" spellcheck="false" placeholder="Enter input lines...">Meera</textarea></label></div><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello Meera</code></pre></figure>
 <p>What each new line means:</p>
 <ul><li><code>import java.util.Scanner;</code> — this line sits at the very top of the file, before the class. It means: I want to use Java's <code>Scanner</code> tool. Forget this line and <code>Scanner</code> gives an error.</li><li><code>Scanner sc = new Scanner(System.in);</code> — a <code>Scanner</code> is created and named <code>sc</code>. <code>System.in</code> means the keyboard. So this scanner reads from the keyboard.</li><li><code>String name = sc.nextLine();</code> — the program stops here and waits. What the user types is stored in <code>name</code>. The user typed <code>Meera</code>, so <code>name</code> holds <code>Meera</code>.</li><li><code>System.out.println(&quot;Hello &quot; + name);</code> — the text <code>Hello </code> and the value of <code>name</code> join and print: <code>Hello Meera</code>. Notice the space after <code>Hello</code>. That is why the output has a space too.</li></ul>
@@ -287,7 +289,7 @@ String name = sc.nextLine();</code></pre></figure>
 <p>The fix is one line. Right after <code>nextInt()</code>, write one extra <code>sc.nextLine();</code>. This line eats the leftover Enter. The <code>nextLine()</code> after it reads the real name.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Now the correct program. First the age, then the name, then the marks. The user types <code>17</code>, <code>Rahul</code>, <code>87.5</code>, pressing Enter each time.</p>
-<figure class="code"><figcaption><span>StudentInput.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
+<figure class="code code--runnable"><figcaption><span>StudentInput.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> StudentInput {
         <span class="tok-c">// small program, output is below</span>
@@ -303,7 +305,9 @@ String name = sc.nextLine();</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;Name: &quot;</span> + name);
         System.out.println(<span class="tok-s">&quot;Marks: &quot;</span> + marks);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__stdin"><label class="code__stdin-label">Input (stdin)<textarea class="code__stdin-input" data-stdin rows="3" spellcheck="false" placeholder="Enter input lines...">17
+Rahul
+87.5</textarea></label></div><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Age: 17
 Name: Rahul
 Marks: 87.5</code></pre></figure>
@@ -361,6 +365,6 @@ Marks: 87.5</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

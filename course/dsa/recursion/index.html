@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -168,7 +168,7 @@ fact(3) = 3 * fact(2)
 fact(2) = 2 * fact(1)
 fact(1) = 1</code></pre></figure>
 <p><code>fact(1)</code> seedha <code>1</code> return karta hai aur yahi doosri print line hai. Yeh <code>fact(0)</code> ko call nahi karta kyunki <code>n &lt;= 1</code> pehle hi pakad leta hai (<code>fact(0)</code> bhi isi code mein <code>1</code> hota). Hamesha <code>n &lt;= 1</code> se pehle <code>n &lt; 0</code> par <code>IllegalArgumentException</code> guard lagao—warna <code>fact(-1)</code> <code>n &lt;= 1</code> mein chala jaayega aur chupchaap <code>1</code> de dega (ya <code>n == 1</code> par infinite loop ho jaayega).</p>
-<figure class="code"><figcaption><span>FactorialDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FactorialDemo {
+<figure class="code code--runnable"><figcaption><span>FactorialDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FactorialDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> fact(<span class="tok-k">int</span> n) {
         <span class="tok-k">if</span> (n &lt; <span class="tok-n">0</span>) <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;n must be &gt;= 0&quot;</span>);
         <span class="tok-k">if</span> (n &lt;= <span class="tok-n">1</span>) <span class="tok-k">return</span> <span class="tok-n">1</span>;
@@ -184,7 +184,7 @@ fact(1) = 1</code></pre></figure>
             System.out.println(e.getMessage());
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>120
 1
@@ -212,7 +212,7 @@ sum(1)   = 1 + sum(0)
 sum(0)   = 0</code></pre></figure>
 <p>Negative number is method ka wada nahi hai. Java mein negative <code>% 10</code> negative digit de sakta hai. Sum ajeeb ho jayega. Caller se non-negative lo. <code>main</code> <code>123</code> aur <code>9</code> bhejti hai. Dono safe hain.</p>
 <blockquote class="note"><p>Yaad rakho: base case ke bina recursion rukti nahi. Har call chhota sawal poochti hai aur stack pe wait karti hai. Digit sum mein aakhri digit <code>% 10</code> hai aur baaki <code>/ 10</code>.</p></blockquote>
-<figure class="code"><figcaption><span>DigitSum.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DigitSum {
+<figure class="code code--runnable"><figcaption><span>DigitSum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DigitSum {
     <span class="tok-k">static</span> <span class="tok-k">int</span> sum(<span class="tok-k">int</span> n) {
         <span class="tok-k">if</span> (n == <span class="tok-n">0</span>) <span class="tok-k">return</span> <span class="tok-n">0</span>;
         <span class="tok-k">return</span> (n % <span class="tok-n">10</span>) + sum(n / <span class="tok-n">10</span>);
@@ -222,7 +222,7 @@ sum(0)   = 0</code></pre></figure>
         System.out.println(sum(<span class="tok-n">123</span>));
         System.out.println(sum(<span class="tok-n">9</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>6
 9</code></pre></figure>
@@ -230,7 +230,7 @@ sum(0)   = 0</code></pre></figure>
 <h3 id="hi-4-branching-recursion-and-tco"><a href="#hi-4-branching-recursion-and-tco" tabindex="-1">4. Branching recursion and TCO</a></h3>
 <h4 id="hi-41-fibonacci-o2n"><a href="#hi-41-fibonacci-o2n" tabindex="-1">4.1 Fibonacci O(2^n)</a></h4>
 <p>Abhi tak har call sirf ek chhoti call lagati thi (ek seedhi line). Branching recursion mein ek call do (ya zyada) calls mein bat jaati hai—jaise ek afwah jo har insaan se do doston tak phaile. <code>fib(n) = fib(n - 1) + fib(n - 2)</code> ek call tree banata hai jahan wahi subproblems baar-baar calculate hote hain, isliye time <code>O(2^n)</code> tak phail jaata hai (jabki stack depth <code>O(n)</code> rehti hai).</p>
-<figure class="code"><figcaption><span>FibDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FibDemo {
+<figure class="code code--runnable"><figcaption><span>FibDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FibDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> calls = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">int</span> fib(<span class="tok-k">int</span> n) {
         calls++;
@@ -242,7 +242,7 @@ sum(0)   = 0</code></pre></figure>
         System.out.println(fib(<span class="tok-n">6</span>));
         System.out.println(calls);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>8
 25</code></pre></figure>
@@ -257,7 +257,7 @@ sum(0)   = 0</code></pre></figure>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li><code>fact</code> base case <code>0</code> return kare to <code>fact(6)</code> kya banega? Kyun?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>fact(6)</code> <code>0</code> ban jaata hai. Base <code>n &lt;= 1</code> pe <code>0</code> lautaaye to <code>fact(1)</code> <code>0</code> hai. Wapas chadhte hue <code>fact(2) = 2 * 0 = 0</code>, aur isi tarah upar tak sab <code>0</code> ho jaata hai (<code>fact(6) = 0</code>).</p>
-<figure class="code"><figcaption><span>Dsa04Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa04Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa04Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa04Q1 {
     <span class="tok-k">static</span> <span class="tok-k">int</span> fact(<span class="tok-k">int</span> n) {
         <span class="tok-k">if</span> (n &lt;= <span class="tok-n">1</span>) <span class="tok-k">return</span> <span class="tok-n">0</span>;
         <span class="tok-k">return</span> n * fact(n - <span class="tok-n">1</span>);
@@ -266,12 +266,12 @@ sum(0)   = 0</code></pre></figure>
         <span class="tok-c">// a zero base wipes every product above it</span>
         System.out.println(fact(<span class="tok-n">6</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0</code></pre></figure></div></details>
 <ol start="2"><li><code>sum(456)</code> ke wait ke dauran stack pe kaun kaun se <code>n</code> zinda hain, aur <code>O(log10 n)</code> calls kaise banti hain?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> stack pe <code>456</code>, <code>45</code>, <code>4</code>, aur <code>0</code> zinda hain—har digit ke liye ek frame (<code>O(d)</code> / <code>O(log10 n)</code>).</p>
-<figure class="code"><figcaption><span>Dsa04Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa04Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa04Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa04Q2 {
     <span class="tok-k">static</span> <span class="tok-k">int</span>[] stack = <span class="tok-k">new</span> <span class="tok-k">int</span>[<span class="tok-n">8</span>];
     <span class="tok-k">static</span> <span class="tok-k">int</span> top = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">int</span> sum(<span class="tok-k">int</span> n) {
@@ -289,7 +289,7 @@ sum(0)   = 0</code></pre></figure>
         <span class="tok-c">// print the frames that are open when the base is reached</span>
         sum(<span class="tok-n">456</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>456
 45
@@ -297,7 +297,7 @@ sum(0)   = 0</code></pre></figure>
 0</code></pre></figure></div></details>
 <ol start="3"><li><code>fact(n)</code> agar <code>fact(n)</code> ko hi call kare to base case hone pe bhi rukta kyun nahi?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> rukta nahi, kyunki <code>n</code> kabhi chhota nahi hota. Demo <code>4</code> calls ke baad <code>-1</code> dikha ke rukta hai, asal call base tak pahunchti hi nahi. <code>fact(4)</code> phir <code>fact(4)</code> bulata hai. <code>n</code> <code>4</code> hi rehta hai.</p>
-<figure class="code"><figcaption><span>Dsa04Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa04Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa04Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa04Q3 {
     <span class="tok-k">static</span> <span class="tok-k">int</span> calls = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">int</span> fact(<span class="tok-k">int</span> n) {
         calls++;
@@ -310,7 +310,7 @@ sum(0)   = 0</code></pre></figure>
         System.out.println(fact(<span class="tok-n">4</span>));
         System.out.println(calls);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>-1
 5</code></pre></figure></div></details>
@@ -377,7 +377,7 @@ fact(3) = 3 * fact(2)
 fact(2) = 2 * fact(1)
 fact(1) = 1</code></pre></figure>
 <p><code>fact(1)</code> returns <code>1</code> directly as the second printed line. It never calls <code>fact(0)</code> because <code>n &lt;= 1</code> catches <code>1</code> first (<code>fact(0)</code> would also return <code>1</code> in this code). Always guard <code>n &lt; 0</code> with <code>IllegalArgumentException</code> before checking <code>n &lt;= 1</code>—otherwise <code>fact(-1)</code> would hit <code>n &lt;= 1</code> and silently return <code>1</code>, or if written <code>n == 1</code> it would recurse infinitely.</p>
-<figure class="code"><figcaption><span>FactorialDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FactorialDemo {
+<figure class="code code--runnable"><figcaption><span>FactorialDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FactorialDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> fact(<span class="tok-k">int</span> n) {
         <span class="tok-k">if</span> (n &lt; <span class="tok-n">0</span>) <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;n must be &gt;= 0&quot;</span>);
         <span class="tok-k">if</span> (n &lt;= <span class="tok-n">1</span>) <span class="tok-k">return</span> <span class="tok-n">1</span>;
@@ -393,7 +393,7 @@ fact(1) = 1</code></pre></figure>
             System.out.println(e.getMessage());
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>120
 1
@@ -420,7 +420,7 @@ sum(1)   = 1 + sum(0)
 sum(0)   = 0</code></pre></figure>
 <p>A negative number is not a promise of this method. In Java, a negative <code>% 10</code> can give a negative digit. The sum would look strange. Take a non-negative from the caller. <code>main</code> sends <code>123</code> and <code>9</code>. Both are safe.</p>
 <blockquote class="note"><p>Remember: without a base case, recursion does not stop. Each call asks a smaller question and waits on the stack. In a digit sum the last digit is <code>% 10</code> and the rest is <code>/ 10</code>.</p></blockquote>
-<figure class="code"><figcaption><span>DigitSum.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DigitSum {
+<figure class="code code--runnable"><figcaption><span>DigitSum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DigitSum {
     <span class="tok-k">static</span> <span class="tok-k">int</span> sum(<span class="tok-k">int</span> n) {
         <span class="tok-k">if</span> (n == <span class="tok-n">0</span>) <span class="tok-k">return</span> <span class="tok-n">0</span>;
         <span class="tok-k">return</span> (n % <span class="tok-n">10</span>) + sum(n / <span class="tok-n">10</span>);
@@ -430,7 +430,7 @@ sum(0)   = 0</code></pre></figure>
         System.out.println(sum(<span class="tok-n">123</span>));
         System.out.println(sum(<span class="tok-n">9</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>6
 9</code></pre></figure>
@@ -438,7 +438,7 @@ sum(0)   = 0</code></pre></figure>
 <h3 id="en-4-branching-recursion-and-tco"><a href="#en-4-branching-recursion-and-tco" tabindex="-1">4. Branching recursion and TCO</a></h3>
 <h4 id="en-41-fibonacci-o2n"><a href="#en-41-fibonacci-o2n" tabindex="-1">4.1 Fibonacci O(2^n)</a></h4>
 <p>So far each call made one smaller call in a single chain. In branching recursion, each call splits into two (or more) calls—like a rumor where each person tells two friends. <code>fib(n) = fib(n - 1) + fib(n - 2)</code> forms a call tree that recomputes the same subproblems over and over, growing to <code>O(2^n)</code> time (with <code>O(n)</code> stack depth).</p>
-<figure class="code"><figcaption><span>FibDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FibDemo {
+<figure class="code code--runnable"><figcaption><span>FibDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FibDemo {
     <span class="tok-k">static</span> <span class="tok-k">int</span> calls = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">int</span> fib(<span class="tok-k">int</span> n) {
         calls++;
@@ -450,7 +450,7 @@ sum(0)   = 0</code></pre></figure>
         System.out.println(fib(<span class="tok-n">6</span>));
         System.out.println(calls);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>8
 25</code></pre></figure>
@@ -465,7 +465,7 @@ sum(0)   = 0</code></pre></figure>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>If the <code>fact</code> base case returns <code>0</code>, what does <code>fact(6)</code> become? Why?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>fact(6)</code> becomes <code>0</code>. If the base returns <code>0</code> whenever <code>n &lt;= 1</code>, then <code>fact(1)</code> is <code>0</code>. On the way back, <code>fact(2) = 2 * 0 = 0</code>, and every frame above it multiplies by <code>0</code>, so <code>fact(6)</code> is <code>0</code>.</p>
-<figure class="code"><figcaption><span>Dsa04Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa04Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa04Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa04Q1 {
     <span class="tok-k">static</span> <span class="tok-k">int</span> fact(<span class="tok-k">int</span> n) {
         <span class="tok-k">if</span> (n &lt;= <span class="tok-n">1</span>) <span class="tok-k">return</span> <span class="tok-n">0</span>;
         <span class="tok-k">return</span> n * fact(n - <span class="tok-n">1</span>);
@@ -474,12 +474,12 @@ sum(0)   = 0</code></pre></figure>
         <span class="tok-c">// a zero base wipes every product above it</span>
         System.out.println(fact(<span class="tok-n">6</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0</code></pre></figure></div></details>
 <ol start="2"><li>While <code>sum(456)</code> is waiting, which values of <code>n</code> are alive on the stack, and why is that <code>O(log10 n)</code> calls?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>456</code>, <code>45</code>, <code>4</code>, and <code>0</code> are alive on the stack—one frame per digit plus the base (<code>O(d)</code> / <code>O(log10 n)</code>).</p>
-<figure class="code"><figcaption><span>Dsa04Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa04Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa04Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa04Q2 {
     <span class="tok-k">static</span> <span class="tok-k">int</span>[] stack = <span class="tok-k">new</span> <span class="tok-k">int</span>[<span class="tok-n">8</span>];
     <span class="tok-k">static</span> <span class="tok-k">int</span> top = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">int</span> sum(<span class="tok-k">int</span> n) {
@@ -497,7 +497,7 @@ sum(0)   = 0</code></pre></figure>
         <span class="tok-c">// print the frames that are open when the base is reached</span>
         sum(<span class="tok-n">456</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>456
 45
@@ -505,7 +505,7 @@ sum(0)   = 0</code></pre></figure>
 0</code></pre></figure></div></details>
 <ol start="3"><li>If <code>fact(n)</code> calls <code>fact(n)</code> itself, why does it still not stop even with a base case?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> It still does not stop, because <code>n</code> never gets smaller. The demo returns <code>-1</code> after four calls so it can finish. The real call never arrives at the base. <code>fact(4)</code> calls <code>fact(4)</code> again. <code>n</code> stays <code>4</code>.</p>
-<figure class="code"><figcaption><span>Dsa04Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa04Q3 {
+<figure class="code code--runnable"><figcaption><span>Dsa04Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa04Q3 {
     <span class="tok-k">static</span> <span class="tok-k">int</span> calls = <span class="tok-n">0</span>;
     <span class="tok-k">static</span> <span class="tok-k">int</span> fact(<span class="tok-k">int</span> n) {
         calls++;
@@ -518,7 +518,7 @@ sum(0)   = 0</code></pre></figure>
         System.out.println(fact(<span class="tok-n">4</span>));
         System.out.println(calls);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>-1
 5</code></pre></figure></div></details>
@@ -558,6 +558,6 @@ sum(0)   = 0</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

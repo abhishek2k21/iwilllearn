@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -170,7 +170,7 @@ Box box = <span class="tok-k">new</span> Box(<span class="tok-n">3</span>);  <sp
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>final</code></th><th scope="col"><code>finally</code></th><th scope="col"><code>finalize</code></th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Single-assignment / non-overridable modifier</td><td><code>try</code> ke baad cleanup block</td><td>Deprecated <code>Object</code> GC hook</td></tr><tr><th scope="row">Syntax</th><td><code>final int pass = 40;</code></td><td><code>try { } finally { }</code></td><td>Use mat karo</td></tr><tr><th scope="row">Kab use karo</th><td>Constants, non-reassignable variables (heap object ab bhi mutate ho sakta hai)</td><td>Guaranteed cleanup (ya <code>try-with-resources</code>)</td><td>Naye code mein kabhi nahi</td></tr><tr><th scope="row">Common pitfall</th><td><code>final</code> se heap object ko immutable maan lena</td><td><code>finally</code> se return karna (exceptions dab jaati hain)</td><td>Files ya sockets band karne ke liye use karna</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle stack local <code>int</code> aur heap-allocated <code>Box</code> object ko compare karein.</p>
-<figure class="code"><figcaption><span>WhereLives.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WhereLives {
+<figure class="code code--runnable"><figcaption><span>WhereLives.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WhereLives {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the int is local; the object is on the heap</span>
         <span class="tok-k">int</span> local = <span class="tok-n">3</span>;
@@ -180,13 +180,13 @@ Box box = <span class="tok-k">new</span> Box(<span class="tok-n">3</span>);  <sp
     }
 }
 
-<span class="tok-k">class</span> Box { <span class="tok-k">int</span> n; Box(<span class="tok-k">int</span> n) { <span class="tok-k">this</span>.n = n; } }</code></pre></figure>
+<span class="tok-k">class</span> Box { <span class="tok-k">int</span> n; Box(<span class="tok-k">int</span> n) { <span class="tok-k">this</span>.n = n; } }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 3</code></pre></figure>
 <ul><li><code>local</code> seedha <code>main</code> ke stack frame mein rehta hai; <code>box</code> ek stack reference hai jo heap par <code>Box</code> object ko point karta hai.</li></ul>
 <p>Ab <code>final</code> aur <code>finally</code> ko action mein dekhein.</p>
-<figure class="code"><figcaption><span>FinalThree.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FinalThree {
+<figure class="code code--runnable"><figcaption><span>FinalThree.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FinalThree {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// final blocks a second assignment; finally still runs</span>
         <span class="tok-k">final</span> <span class="tok-k">int</span> pass = <span class="tok-n">40</span>;
@@ -197,7 +197,7 @@ Box box = <span class="tok-k">new</span> Box(<span class="tok-n">3</span>);  <sp
             System.out.println(<span class="tok-s">&quot;finally&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
 try
@@ -279,7 +279,7 @@ Box box = <span class="tok-k">new</span> Box(<span class="tok-n">3</span>);  <sp
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>final</code></th><th scope="col"><code>finally</code></th><th scope="col"><code>finalize</code></th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Single-assignment / non-overridable modifier</td><td>Cleanup block after <code>try</code></td><td>Deprecated <code>Object</code> GC hook</td></tr><tr><th scope="row">Syntax</th><td><code>final int pass = 40;</code></td><td><code>try { } finally { }</code></td><td>Do not use</td></tr><tr><th scope="row">When to use</th><td>Constants, non-reassignable variables (heap object can still mutate)</td><td>Guaranteed cleanup (or <code>try-with-resources</code>)</td><td>Never in new code</td></tr><tr><th scope="row">Common pitfall</th><td>Assuming <code>final</code> makes a heap object immutable</td><td>Returning from <code>finally</code> (swallows exceptions)</td><td>Using it to close files or sockets</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, compare a stack local <code>int</code> against a heap-allocated <code>Box</code> object.</p>
-<figure class="code"><figcaption><span>WhereLives.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WhereLives {
+<figure class="code code--runnable"><figcaption><span>WhereLives.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WhereLives {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the int is local; the object is on the heap</span>
         <span class="tok-k">int</span> local = <span class="tok-n">3</span>;
@@ -289,13 +289,13 @@ Box box = <span class="tok-k">new</span> Box(<span class="tok-n">3</span>);  <sp
     }
 }
 
-<span class="tok-k">class</span> Box { <span class="tok-k">int</span> n; Box(<span class="tok-k">int</span> n) { <span class="tok-k">this</span>.n = n; } }</code></pre></figure>
+<span class="tok-k">class</span> Box { <span class="tok-k">int</span> n; Box(<span class="tok-k">int</span> n) { <span class="tok-k">this</span>.n = n; } }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 3</code></pre></figure>
 <ul><li><code>local</code> lives directly in <code>main</code>'s stack frame; <code>box</code> is a stack reference pointing to the <code>Box</code> object on the heap.</li></ul>
 <p>Next, see <code>final</code> and <code>finally</code> in action.</p>
-<figure class="code"><figcaption><span>FinalThree.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FinalThree {
+<figure class="code code--runnable"><figcaption><span>FinalThree.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FinalThree {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// final blocks a second assignment; finally still runs</span>
         <span class="tok-k">final</span> <span class="tok-k">int</span> pass = <span class="tok-n">40</span>;
@@ -306,7 +306,7 @@ Box box = <span class="tok-k">new</span> Box(<span class="tok-n">3</span>);  <sp
             System.out.println(<span class="tok-s">&quot;finally&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
 try
@@ -359,6 +359,6 @@ finally</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

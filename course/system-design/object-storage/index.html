@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -179,7 +179,7 @@
 <p>Egress: 25 MB object ke 1 million downloads 25 TB ghumaate hain. 90% CDN hit ratio par origin 10% deta hai, matlab 2.5 TB. Multipart size: (25,000,000 + 8,000,000 − 1) / 8,000,000 = 4 parts, teen 8 MB ke aur ek 1 MB ka.</p>
 <h3 id="hi-code-mein-erasure-coding-overhead"><a href="#hi-code-mein-erasure-coding-overhead" tabindex="-1">Code mein erasure coding overhead</a></h3>
 <p>Pehle andaaza lagao: 1,000 TB par kaunsi scheme sabse kam store karegi, aur kitne losses jhelegi?</p>
-<figure class="code"><figcaption><span>ErasureDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Storage overhead: replication versus erasure coding.</span>
+<figure class="code code--runnable"><figcaption><span>ErasureDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Storage overhead: replication versus erasure coding.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ErasureDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> logicalTb = <span class="tok-n">1000</span>;
@@ -191,7 +191,7 @@
                     names[i], overhead[i], logicalTb * overhead[i], tolerates[i]);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>replication 3x: 3.00x overhead, 3000 TB stored, tolerates 2 losses
 erasure 6+3: 1.50x overhead, 1500 TB stored, tolerates 3 losses
@@ -199,7 +199,7 @@ erasure 10+4: 1.40x overhead, 1400 TB stored, tolerates 4 losses
 erasure 16+4: 1.25x overhead, 1250 TB stored, tolerates 4 losses</code></pre></figure>
 <h3 id="hi-code-mein-multipart-aur-presign-ka-samay"><a href="#hi-code-mein-multipart-aur-presign-ka-samay" tabindex="-1">Code mein multipart aur presign ka samay</a></h3>
 <p>Doosra program 25 MB file baantta hai aur presigned URL ki ghadi check karta hai.</p>
-<figure class="code"><figcaption><span>MultipartPresignDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Multipart part sizes and presigned URL expiry.</span>
+<figure class="code code--runnable"><figcaption><span>MultipartPresignDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Multipart part sizes and presigned URL expiry.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> MultipartPresignDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">long</span> size = <span class="tok-n">25_000_000</span>;
@@ -218,7 +218,7 @@ erasure 16+4: 1.25x overhead, 1250 TB stored, tolerates 4 losses</code></pre></f
                     + (left &gt; <span class="tok-n">0</span> ? <span class="tok-s">&quot;accepted&quot;</span> : <span class="tok-s">&quot;rejected&quot;</span>));
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>parts: 4
 part 1 size 8000000
@@ -319,7 +319,7 @@ at 161s: -1s left, rejected</code></pre></figure>
 <p>Egress: 1 million downloads of a 25 MB object move 25 TB. With a CDN hit ratio of 90%, origin serves 10%, which is 2.5 TB. Multipart sizing: (25,000,000 + 8,000,000 − 1) / 8,000,000 = 4 parts, three of 8 MB and one of 1 MB.</p>
 <h3 id="en-erasure-coding-overhead-in-code"><a href="#en-erasure-coding-overhead-in-code" tabindex="-1">Erasure coding overhead in code</a></h3>
 <p>Guess first: which scheme stores least for 1,000 TB, and how many losses does it tolerate?</p>
-<figure class="code"><figcaption><span>ErasureDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Storage overhead: replication versus erasure coding.</span>
+<figure class="code code--runnable"><figcaption><span>ErasureDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Storage overhead: replication versus erasure coding.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> ErasureDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">double</span> logicalTb = <span class="tok-n">1000</span>;
@@ -331,7 +331,7 @@ at 161s: -1s left, rejected</code></pre></figure>
                     names[i], overhead[i], logicalTb * overhead[i], tolerates[i]);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>replication 3x: 3.00x overhead, 3000 TB stored, tolerates 2 losses
 erasure 6+3: 1.50x overhead, 1500 TB stored, tolerates 3 losses
@@ -339,7 +339,7 @@ erasure 10+4: 1.40x overhead, 1400 TB stored, tolerates 4 losses
 erasure 16+4: 1.25x overhead, 1250 TB stored, tolerates 4 losses</code></pre></figure>
 <h3 id="en-multipart-and-presign-timing-in-code"><a href="#en-multipart-and-presign-timing-in-code" tabindex="-1">Multipart and presign timing in code</a></h3>
 <p>The second program splits the 25 MB file and checks the presigned URL clock.</p>
-<figure class="code"><figcaption><span>MultipartPresignDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Multipart part sizes and presigned URL expiry.</span>
+<figure class="code code--runnable"><figcaption><span>MultipartPresignDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Multipart part sizes and presigned URL expiry.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> MultipartPresignDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">long</span> size = <span class="tok-n">25_000_000</span>;
@@ -358,7 +358,7 @@ erasure 16+4: 1.25x overhead, 1250 TB stored, tolerates 4 losses</code></pre></f
                     + (left &gt; <span class="tok-n">0</span> ? <span class="tok-s">&quot;accepted&quot;</span> : <span class="tok-s">&quot;rejected&quot;</span>));
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>parts: 4
 part 1 size 8000000
@@ -421,6 +421,6 @@ at 161s: -1s left, rejected</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

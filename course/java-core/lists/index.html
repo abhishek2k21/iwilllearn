@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -174,7 +174,7 @@
 <p><code>Arrays.asList(array)</code> se bhi savdhan rehna: yeh array ko growable <code>ArrayList</code> mein copy <strong>nahi</strong> karta. Yeh usi purane array par ek fixed-size <code>List</code> view bana deta hai—<code>set</code> seedha array ko badalta hai, jabki <code>add</code> ya <code>remove</code> <code>UnsupportedOperationException</code> throw karta hai. Growable list chahiye to <code>new ArrayList&lt;&gt;(Arrays.asList(array))</code> mein wrap karo.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle dekhein <code>ArrayList</code> <code>add</code>, <code>set</code>, <code>contains</code>, <code>indexOf</code>, aur <code>remove</code> kaise handle karti hai.</p>
-<figure class="code"><figcaption><span>RollCall.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>RollCall.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> RollCall {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -191,7 +191,7 @@
         names.remove(<span class="tok-n">2</span>);
         System.out.println(names);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 Meera
@@ -200,7 +200,7 @@ true
 [Meera, Ravi]</code></pre></figure>
 <ul><li><code>set(1, &quot;Ravi&quot;)</code> ne <code>&quot;Rahul&quot;</code> ko usi jagah replace kiya aur <code>size()</code> nahi badla. <code>remove(2)</code> ne <code>&quot;Aman&quot;</code> ko hataya, jisse <code>[Meera, Ravi]</code> bacha.</li></ul>
 <p>Ab <code>LinkedList</code> ke end operations (<code>addFirst</code>, <code>addLast</code>) dekhein.</p>
-<figure class="code"><figcaption><span>LineUp.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedList;
+<figure class="code code--runnable"><figcaption><span>LineUp.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedList;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> LineUp {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -213,13 +213,13 @@ true
         System.out.println(line.get(<span class="tok-n">2</span>));
         System.out.println(line);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>chai
 vada
 [chai, idli, vada]</code></pre></figure>
 <p>Ab dekhein iteration ke dauran <code>Iterator.remove()</code> se safe deletion kaise karte hain.</p>
-<figure class="code"><figcaption><span>DropSkip.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>DropSkip.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Iterator;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> DropSkip {
@@ -237,11 +237,11 @@ vada
         }
         System.out.println(names);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>[Meera, Aman]</code></pre></figure>
 <p>Aakhir mein dekhein <code>Arrays.asList</code> backing array ke saath storage kaise share karta hai.</p>
-<figure class="code"><figcaption><span>FixedRow.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>FixedRow.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FixedRow {
@@ -254,7 +254,7 @@ vada
         System.out.println(row[<span class="tok-n">1</span>]);
         System.out.println(fixed.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Java
 DSA
@@ -263,7 +263,7 @@ DSA
 <p>Ek <code>ArrayList</code> mein <code>&quot;Meera&quot;</code>, phir <code>&quot;Rahul&quot;</code> add hota hai, aur phir <code>remove(0)</code> call hota hai. <code>size()</code> kya hoga aur <code>get(0)</code> kya return karega?</p>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>size()</code> <code>1</code> hoga aur <code>get(0)</code> <code>&quot;Rahul&quot;</code> return karega. Index <code>0</code> hatane se <code>&quot;Meera&quot;</code> delete ho jaati hai aur <code>&quot;Rahul&quot;</code> left shift hokar index <code>0</code> par aa jata hai.</p></div></details>
 <p>Do aur roz ke traps yaad rakho: <code>List&lt;Integer&gt;</code> par <code>remove(1)</code> <strong>index 1</strong> udata hai jabki <code>remove(Integer.valueOf(1))</code> <strong>value 1</strong> hatata hai; aur <code>List.of(...)</code> immutable list deta hai jo <code>null</code> aur <code>add</code>/<code>set</code> reject karti hai.</p>
-<figure class="code"><figcaption><span>ListRemoveTrap.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>ListRemoveTrap.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ListRemoveTrap {
@@ -282,13 +282,13 @@ DSA
             System.out.println(<span class="tok-s">&quot;List.of is unmodifiable&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>[1, 20]
 [5, 20]
 List.of is unmodifiable</code></pre></figure>
 <p>Aakhir mein dekho for-each ke andar remove do tarah se khatarnak kyun hai. Teen mein se pehla element hatane par exception aata hai; second-last element hatane par loop <strong>bina exception</strong> ke jaldi khatam ho jaata hai aur aakhiri element chupchap skip ho jaata hai. (Yeh exact behavior OpenJDK ke <code>ArrayList</code> iterator ka hai; fail-fast check best-effort hai, uspar bharosa mat karo.)</p>
-<figure class="code"><figcaption><span>SilentSkip.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>SilentSkip.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.ConcurrentModificationException;
 <span class="tok-k">import</span> java.util.List;
 
@@ -310,7 +310,7 @@ List.of is unmodifiable</code></pre></figure>
         }
         System.out.println(b);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CME thrown
 visit A
@@ -394,7 +394,7 @@ visit B
 <p>Watch out for <code>Arrays.asList(array)</code> too: it does <strong>not</strong> copy the array into a growable <code>ArrayList</code>. It wraps the original array in a fixed-size <code>List</code> view—<code>set</code> mutates the underlying array, while <code>add</code> or <code>remove</code> throws <code>UnsupportedOperationException</code>. Wrap it in <code>new ArrayList&lt;&gt;(Arrays.asList(array))</code> whenever you need to resize it. (If you pass a lambda to <code>removeIf</code> or <code>sort</code>, lambdas are covered in detail in ch40—just recognize the name for now.)</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, see how <code>ArrayList</code> handles <code>add</code>, <code>set</code>, <code>contains</code>, <code>indexOf</code>, and <code>remove</code>.</p>
-<figure class="code"><figcaption><span>RollCall.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>RollCall.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> RollCall {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -411,7 +411,7 @@ visit B
         names.remove(<span class="tok-n">2</span>);
         System.out.println(names);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 Meera
@@ -420,7 +420,7 @@ true
 [Meera, Ravi]</code></pre></figure>
 <ul><li><code>set(1, &quot;Ravi&quot;)</code> replaced <code>&quot;Rahul&quot;</code> in place without changing <code>size()</code>. <code>remove(2)</code> deleted <code>&quot;Aman&quot;</code>, leaving <code>[Meera, Ravi]</code>.</li></ul>
 <p>Next, see <code>LinkedList</code> end operations (<code>addFirst</code>, <code>addLast</code>).</p>
-<figure class="code"><figcaption><span>LineUp.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedList;
+<figure class="code code--runnable"><figcaption><span>LineUp.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedList;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> LineUp {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -433,13 +433,13 @@ true
         System.out.println(line.get(<span class="tok-n">2</span>));
         System.out.println(line);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>chai
 vada
 [chai, idli, vada]</code></pre></figure>
 <p>Here is how to safely delete elements during iteration with <code>Iterator.remove()</code>.</p>
-<figure class="code"><figcaption><span>DropSkip.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>DropSkip.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Iterator;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> DropSkip {
@@ -457,11 +457,11 @@ vada
         }
         System.out.println(names);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>[Meera, Aman]</code></pre></figure>
 <p>Finally, see how <code>Arrays.asList</code> shares storage with the backing array.</p>
-<figure class="code"><figcaption><span>FixedRow.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>FixedRow.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FixedRow {
@@ -474,7 +474,7 @@ vada
         System.out.println(row[<span class="tok-n">1</span>]);
         System.out.println(fixed.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Java
 DSA
@@ -483,7 +483,7 @@ DSA
 <p>An <code>ArrayList</code> adds <code>&quot;Meera&quot;</code>, then <code>&quot;Rahul&quot;</code>, and then calls <code>remove(0)</code>. What is <code>size()</code>, and what does <code>get(0)</code> return?</p>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>size()</code> is <code>1</code>, and <code>get(0)</code> returns <code>&quot;Rahul&quot;</code>. Removing index <code>0</code> deletes <code>&quot;Meera&quot;</code> and shifts <code>&quot;Rahul&quot;</code> left into index <code>0</code>.</p></div></details>
 <p>Watch two more everyday traps: on <code>List&lt;Integer&gt;</code>, <code>remove(1)</code> removes <strong>index 1</strong> whereas <code>remove(Integer.valueOf(1))</code> removes <strong>value 1</strong>; and <code>List.of(...)</code> returns an unmodifiable list that rejects <code>null</code> elements and mutation.</p>
-<figure class="code"><figcaption><span>ListRemoveTrap.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>ListRemoveTrap.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ListRemoveTrap {
@@ -502,13 +502,13 @@ DSA
             System.out.println(<span class="tok-s">&quot;List.of is unmodifiable&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>[1, 20]
 [5, 20]
 List.of is unmodifiable</code></pre></figure>
 <p>Finally, see why for-each removal is dangerous in two different ways. Removing the first of three elements throws; removing the second-to-last element ends the loop early with <strong>no exception</strong>, silently skipping the last element. (This exact behavior comes from OpenJDK's <code>ArrayList</code> iterator; the fail-fast check is best-effort, so never rely on it.)</p>
-<figure class="code"><figcaption><span>SilentSkip.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>SilentSkip.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.ConcurrentModificationException;
 <span class="tok-k">import</span> java.util.List;
 
@@ -530,7 +530,7 @@ List.of is unmodifiable</code></pre></figure>
         }
         System.out.println(b);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>CME thrown
 visit A
@@ -581,6 +581,6 @@ visit B
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

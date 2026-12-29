@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -174,7 +174,7 @@
 <p>Ek chhota sa point <code>Collectors.groupingBy(...)</code> ke baare mein: yeh default mein <code>HashMap</code> banata hai, jisme keys ka koi fixed order nahi hota. Agar aapko fixed order mein output chahiye, to nikali hui lists ya keys ko baad mein sort kar lo.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle 3 se lambe naamon ko filter karein, <code>reduce</code> se unki lengths sum karein, verify karein ki <code>names.size()</code> nahi badla, aur length ke hisaab se group karein.</p>
-<figure class="code"><figcaption><span>MarkStream.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>MarkStream.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.Map;
@@ -199,14 +199,14 @@
         Collections.sort(five);
         System.out.println(five);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 3
 [Meera, Rahul]</code></pre></figure>
 <ul><li><code>&quot;Ram&quot;</code> (length <code>3</code>) sum se filter ho gaya (<code>5 + 5 = 10</code>), lekin <code>names.size()</code> <code>3</code> hi raha.</li></ul>
 <p>Agla, terminal operation ke roop mein <code>count()</code> use karein.</p>
-<figure class="code"><figcaption><span>LongNames.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>LongNames.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> LongNames {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -219,12 +219,12 @@
         System.out.println(count);
         System.out.println(names.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 3</code></pre></figure>
 <p>Aakhiri example mein <code>flatMap</code> se <code>List&lt;List&lt;String&gt;&gt;</code> ko flatten karein aur dekhein kaise <code>limit</code>, <code>anyMatch</code>, aur <code>findFirst</code> beech mein hi short-circuit hokar ruk jaate hain.</p>
-<figure class="code"><figcaption><span>FlatShortStream.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.List;
+<figure class="code code--runnable"><figcaption><span>FlatShortStream.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.stream.Collectors;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FlatShortStream {
@@ -257,7 +257,7 @@
                 .orElse(<span class="tok-s">&quot;none&quot;</span>);
         System.out.println(firstA);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>checking Meera
 checking Ram
@@ -347,7 +347,7 @@ Asha</code></pre></figure>
 <p>One subtle detail with <code>Collectors.groupingBy(...)</code>: it builds a <code>HashMap</code> by default, which makes no guarantees about key order. If you need deterministic output order, sort the extracted lists or keys afterward.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, filter names longer than 3 characters, sum their lengths with <code>reduce</code>, verify <code>names.size()</code> is unchanged, and group by length.</p>
-<figure class="code"><figcaption><span>MarkStream.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>MarkStream.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 <span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.Map;
@@ -372,14 +372,14 @@ Asha</code></pre></figure>
         Collections.sort(five);
         System.out.println(five);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 3
 [Meera, Rahul]</code></pre></figure>
 <ul><li><code>&quot;Ram&quot;</code> (length <code>3</code>) was filtered out of the sum (<code>5 + 5 = 10</code>), but <code>names.size()</code> stayed <code>3</code>.</li></ul>
 <p>Next, use <code>count()</code> as a terminal operation.</p>
-<figure class="code"><figcaption><span>LongNames.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>LongNames.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> LongNames {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -392,12 +392,12 @@ Asha</code></pre></figure>
         System.out.println(count);
         System.out.println(names.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 3</code></pre></figure>
 <p>Finally, flatten a <code>List&lt;List&lt;String&gt;&gt;</code> with <code>flatMap</code> and watch <code>limit</code>, <code>anyMatch</code>, and <code>findFirst</code> short-circuit early.</p>
-<figure class="code"><figcaption><span>FlatShortStream.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.List;
+<figure class="code code--runnable"><figcaption><span>FlatShortStream.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.List;
 <span class="tok-k">import</span> java.util.stream.Collectors;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FlatShortStream {
@@ -430,7 +430,7 @@ Asha</code></pre></figure>
                 .orElse(<span class="tok-s">&quot;none&quot;</span>);
         System.out.println(firstA);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>checking Meera
 checking Ram
@@ -487,6 +487,6 @@ Asha</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

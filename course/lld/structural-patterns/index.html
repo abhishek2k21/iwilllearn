@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -172,7 +172,7 @@
 <p>Kab na use karein: agar call ke dono side aapke apne hain, to purani method ko paise lene layak badalna aam taur par hamesha ke adapter se saaf hota hai. Aur agar sirf ek hi extra fee kabhi hogi aur woh doosron ke saath kabhi judti nahi, to saada field ya doosri method wrapper class se saaf ho sakti hai. Pattern tab keemat deta hai jab combinations ya doosri team ke interfaces sach hon, soche hue na hon.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p><code>250</code> paise aur <code>99</code> paise adapter se kya banenge? Dono lines output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>RupeeAdapter.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> LegacyTill {
+<figure class="code code--runnable"><figcaption><span>RupeeAdapter.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> LegacyTill {
     <span class="tok-k">int</span> collectRupees(<span class="tok-k">int</span> rupees) {
         <span class="tok-k">return</span> rupees;
     }
@@ -202,13 +202,13 @@
         System.out.println(pay.pay(<span class="tok-n">250</span>));
         System.out.println(pay.pay(<span class="tok-n">99</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>rupees 2
 rupees 0</code></pre></figure>
 <p><code>250 / 100</code> <code>2</code> hai. Till wahi <code>2</code> lautata hai. Line <code>rupees 2</code> hai. <code>99 / 100</code> <code>0</code> hai. Line <code>rupees 0</code> hai. Remainder print nahi hota. Till ne divide nahi kiya. Adapter ne kiya.</p>
 <p>Shirt akeli kya bolegi, aur wrap ke baad price kya hogi? Output se pehle dono lines guess karo.</p>
-<figure class="code"><figcaption><span>GiftWrap.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> PricedItem {
+<figure class="code code--runnable"><figcaption><span>GiftWrap.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> PricedItem {
     <span class="tok-k">int</span> price();
 
     String label();
@@ -248,7 +248,7 @@ rupees 0</code></pre></figure>
         System.out.println(plain.label() + <span class="tok-s">&quot; &quot;</span> + plain.price());
         System.out.println(gift.label() + <span class="tok-s">&quot; &quot;</span> + gift.price());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>shirt 800
 shirt+wrap 840</code></pre></figure>
@@ -329,7 +329,7 @@ shirt+wrap 840</code></pre></figure>
 <p>When not to use them: if you own both sides of the call, changing the old method to accept paise is usually simpler than keeping an adapter forever. And if only one extra fee will ever exist and it never combines with others, a plain field or a second method can be clearer than a wrapper class. The pattern pays when combinations or foreign interfaces are real, not imagined.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>What will <code>250</code> paise and <code>99</code> paise become through the adapter? Guess both lines before the output.</p>
-<figure class="code"><figcaption><span>RupeeAdapter.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> LegacyTill {
+<figure class="code code--runnable"><figcaption><span>RupeeAdapter.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> LegacyTill {
     <span class="tok-k">int</span> collectRupees(<span class="tok-k">int</span> rupees) {
         <span class="tok-k">return</span> rupees;
     }
@@ -359,13 +359,13 @@ shirt+wrap 840</code></pre></figure>
         System.out.println(pay.pay(<span class="tok-n">250</span>));
         System.out.println(pay.pay(<span class="tok-n">99</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>rupees 2
 rupees 0</code></pre></figure>
 <p><code>250 / 100</code> is <code>2</code>. The till returns that same <code>2</code>. The line is <code>rupees 2</code>. <code>99 / 100</code> is <code>0</code>. The line is <code>rupees 0</code>. The remainder is not printed. The till did not divide. The adapter did.</p>
 <p>What will the shirt say alone, and what will the price be after the wrap? Guess both lines before the output.</p>
-<figure class="code"><figcaption><span>GiftWrap.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> PricedItem {
+<figure class="code code--runnable"><figcaption><span>GiftWrap.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> PricedItem {
     <span class="tok-k">int</span> price();
 
     String label();
@@ -405,7 +405,7 @@ rupees 0</code></pre></figure>
         System.out.println(plain.label() + <span class="tok-s">&quot; &quot;</span> + plain.price());
         System.out.println(gift.label() + <span class="tok-s">&quot; &quot;</span> + gift.price());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>shirt 800
 shirt+wrap 840</code></pre></figure>
@@ -455,6 +455,6 @@ shirt+wrap 840</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

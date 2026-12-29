@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -166,7 +166,7 @@
 <p>Neeche ke dono programs ek hi chhoti backend service ke do layers hain:</p>
 <ol><li><strong>Data + storage (<code>ServiceNotes</code>):</strong> immutable <code>record</code> mein note banata hai aur <code>Files.writeString</code> / <code>Files.readString</code> se disk par save aur read karta hai.</li><li><strong>Concurrency guard (counter):</strong> shared request count ko <code>synchronized</code> method mein protect karta hai taaki do worker threads ke writes kabhi ek-doosre ko overwrite na karein.</li></ol>
 <p>Pehle file aur record, phir counter. Output dekhne se pehle khud trace karo.</p>
-<figure class="code"><figcaption><span>ServiceNotes.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
+<figure class="code code--runnable"><figcaption><span>ServiceNotes.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
 <span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 
@@ -190,11 +190,11 @@
             <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;fee cannot be negative&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera,40
 Note[name=Meera, fee=40]</code></pre></figure>
-<figure class="code"><figcaption><span>NoteCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NoteCount {
+<figure class="code code--runnable"><figcaption><span>NoteCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NoteCount {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// two threads each record one processed note; both finish before print</span>
         Desk desk = <span class="tok-k">new</span> Desk();
@@ -223,11 +223,11 @@ Note[name=Meera, fee=40]</code></pre></figure>
     <span class="tok-k">private</span> <span class="tok-k">int</span> total;
     <span class="tok-k">synchronized</span> <span class="tok-k">void</span> <span class="tok-k">record</span>(NoteCount.Note note) { total = total + <span class="tok-n">1</span>; }
     <span class="tok-k">int</span> total() { <span class="tok-k">return</span> total; }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <p>Ab verify karo ki compact constructor galat input (<code>null</code>, negative fee) ko disk par save hone se pehle hi reject kar deta hai.</p>
-<figure class="code"><figcaption><span>InvalidNoteDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InvalidNoteDemo {
+<figure class="code code--runnable"><figcaption><span>InvalidNoteDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InvalidNoteDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// compact constructor blocks null/blank name and negative fee</span>
         <span class="tok-k">try</span> {
@@ -247,7 +247,7 @@ Note[name=Meera, fee=40]</code></pre></figure>
             }
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Rejected: name cannot be blank</code></pre></figure>
 <h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
@@ -323,7 +323,7 @@ Note[name=Meera, fee=40]</code></pre></figure>
 <p>Read the programs below as two layers of the same tiny backend service:</p>
 <ol><li><strong>Storage + data model (<code>ServiceNotes</code>):</strong> models one note as an immutable <code>record</code> and writes/reads it on disk with <code>Files.writeString</code> and <code>Files.readString</code>.</li><li><strong>Concurrency guard (the counter):</strong> wraps the shared request count in a <code>synchronized</code> method so two worker threads updating the same counter never lose a write.</li></ol>
 <p>The file and the record, then the counter. Trace each line before checking the output.</p>
-<figure class="code"><figcaption><span>ServiceNotes.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
+<figure class="code code--runnable"><figcaption><span>ServiceNotes.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
 <span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 
@@ -347,11 +347,11 @@ Note[name=Meera, fee=40]</code></pre></figure>
             <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;fee cannot be negative&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera,40
 Note[name=Meera, fee=40]</code></pre></figure>
-<figure class="code"><figcaption><span>NoteCount.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NoteCount {
+<figure class="code code--runnable"><figcaption><span>NoteCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NoteCount {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// two threads each record one processed note; both finish before print</span>
         Desk desk = <span class="tok-k">new</span> Desk();
@@ -380,11 +380,11 @@ Note[name=Meera, fee=40]</code></pre></figure>
     <span class="tok-k">private</span> <span class="tok-k">int</span> total;
     <span class="tok-k">synchronized</span> <span class="tok-k">void</span> <span class="tok-k">record</span>(NoteCount.Note note) { total = total + <span class="tok-n">1</span>; }
     <span class="tok-k">int</span> total() { <span class="tok-k">return</span> total; }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <p>Next, confirm the compact constructor rejects invalid inputs before a corrupt <code>Note</code> is ever saved to disk.</p>
-<figure class="code"><figcaption><span>InvalidNoteDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InvalidNoteDemo {
+<figure class="code code--runnable"><figcaption><span>InvalidNoteDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InvalidNoteDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// compact constructor blocks null/blank name and negative fee</span>
         <span class="tok-k">try</span> {
@@ -404,7 +404,7 @@ Note[name=Meera, fee=40]</code></pre></figure>
             }
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Rejected: name cannot be blank</code></pre></figure>
 <h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
@@ -455,6 +455,6 @@ Note[name=Meera, fee=40]</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

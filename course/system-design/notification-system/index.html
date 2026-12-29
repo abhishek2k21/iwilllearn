@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -186,7 +186,7 @@
   &quot;idempotencyKey&quot;: &quot;order_991_shipped&quot;
 }</code></pre></figure>
 <p>Yeh program preference se channels filter karta hai, per channel idempotency key se deduplicate karta hai, aur send time par opt-out dobara check karta hai. Wahi event do baar aaye to ek baar bhejta hai.</p>
-<figure class="code"><figcaption><span>DedupDispatcher.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<figure class="code code--runnable"><figcaption><span>DedupDispatcher.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> DedupDispatcher {
     <span class="tok-k">static</span> HashSet&lt;String&gt; sentKeys = <span class="tok-k">new</span> HashSet&lt;&gt;();
@@ -214,7 +214,7 @@
         dispatch(<span class="tok-s">&quot;evt_8&quot;</span>);
         System.out.println(<span class="tok-s">&quot;unique sends: &quot;</span> + sentKeys.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>evt_7 push: sent
 evt_7 sms: skipped, opted out
@@ -228,7 +228,7 @@ evt_8 email: sent
 unique sends: 4</code></pre></figure>
 <p>Do events, har ek ke do allowed channels: 4 unique sends, aur retry ne ek bhi nahi joda.</p>
 <p>Dusra program ek minute ki queue priority order aur per-channel limits ke saath khaali karta hai: window mein push 3, SMS 1, email 2 allow hai. Urgent jobs pehle jati hain; channel limit se upar wali jobs girayi nahi jati, agle window ka intezaar karti hain.</p>
-<figure class="code"><figcaption><span>PriorityRateLimiter.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>PriorityRateLimiter.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PriorityRateLimiter {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -261,7 +261,7 @@ unique sends: 4</code></pre></figure>
             }
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>otp1 (sms): sent
 otp2 (sms): deferred, channel limit
@@ -366,7 +366,7 @@ digest3 (email): deferred, channel limit</code></pre></figure>
   &quot;idempotencyKey&quot;: &quot;order_991_shipped&quot;
 }</code></pre></figure>
 <p>This program filters channels by preference, deduplicates by idempotency key per channel, and re-checks opt-out at send time. The same event arriving twice sends once.</p>
-<figure class="code"><figcaption><span>DedupDispatcher.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<figure class="code code--runnable"><figcaption><span>DedupDispatcher.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> DedupDispatcher {
     <span class="tok-k">static</span> HashSet&lt;String&gt; sentKeys = <span class="tok-k">new</span> HashSet&lt;&gt;();
@@ -394,7 +394,7 @@ digest3 (email): deferred, channel limit</code></pre></figure>
         dispatch(<span class="tok-s">&quot;evt_8&quot;</span>);
         System.out.println(<span class="tok-s">&quot;unique sends: &quot;</span> + sentKeys.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>evt_7 push: sent
 evt_7 sms: skipped, opted out
@@ -408,7 +408,7 @@ evt_8 email: sent
 unique sends: 4</code></pre></figure>
 <p>Two events, two allowed channels each: 4 unique sends, and the retry added none.</p>
 <p>The second program drains one minute of queue with priority order and per-channel limits: push allows 3, SMS allows 1, email allows 2 in the window. Urgent jobs go first; jobs over a channel limit wait for the next window instead of being dropped.</p>
-<figure class="code"><figcaption><span>PriorityRateLimiter.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>PriorityRateLimiter.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PriorityRateLimiter {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -441,7 +441,7 @@ unique sends: 4</code></pre></figure>
             }
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>otp1 (sms): sent
 otp2 (sms): deferred, channel limit
@@ -501,6 +501,6 @@ digest3 (email): deferred, channel limit</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

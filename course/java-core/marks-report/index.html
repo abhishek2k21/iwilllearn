@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -162,7 +162,7 @@
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">F</th></tr></thead><tbody><tr><th scope="row">Matlab</th><td>Sabse upar</td><td>Mazboot</td><td>Aaram se pass</td><td>Mushkil se pass</td><td>Fail line ke neeche</td></tr><tr><th scope="row">Condition</th><td><code>average &gt;= 90</code></td><td><code>average &gt;= 75</code></td><td><code>average &gt;= 60</code></td><td><code>average &gt;= 40</code></td><td>aakhri <code>else</code></td></tr><tr><th scope="row">Order rule</th><td>Sabse pehle</td><td>A ke baad</td><td>B ke baad</td><td>C ke baad</td><td>Hamesha aakhir mein</td></tr><tr><th scope="row">Common pitfall</th><td>Chhote test ke baad rakhna</td><td><code>&gt;</code> laga kar <code>75.0</code> miss karna</td><td><code>74.2</code> ko B samajhna</td><td>D ko fail maan lena</td><td><code>else</code> bhool jaana</td></tr></tbody></table></div>
 <p>Order kyun matter karta hai? Agar aapne <code>average &gt;= 60</code> sabse upar likh diya, to <code>95</code> marks bhi pehle hi condition par ruk kar <code>C</code> print kar dega! Isliye <code>90</code> se neeche aane par <code>74.2</code> pehle <code>90</code> aur <code>75</code> ko fail karta hai aur <code>60</code> par ruk kar <code>C</code> deta hai.</p>
 <p>Poora program likhne se pehle integer division wale trap ko alag se dekh lo:</p>
-<figure class="code"><figcaption><span>AverageCast.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AverageCast {
+<figure class="code code--runnable"><figcaption><span>AverageCast.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AverageCast {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// Cast the total before dividing, or the fraction is already gone</span>
         <span class="tok-k">int</span> total = <span class="tok-n">371</span>;
@@ -170,13 +170,13 @@
         System.out.println(total / count);
         System.out.println((<span class="tok-k">double</span>) total / count);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>74
 74.2</code></pre></figure>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Input <code>78 64 91 55 83</code> ke liye pehle khud trace karo ki kya print hoga, phir code dekho.</p>
-<figure class="code"><figcaption><span>MarksReport.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
+<figure class="code code--runnable"><figcaption><span>MarksReport.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> MarksReport {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -222,7 +222,11 @@
             }
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__stdin"><label class="code__stdin-label">Input (stdin)<textarea class="code__stdin-input" data-stdin rows="5" spellcheck="false" placeholder="Input lines likho...">78
+64
+91
+55
+83</textarea></label></div><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>371
 74.2
@@ -304,7 +308,7 @@ pass</code></pre></figure>
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">F</th></tr></thead><tbody><tr><th scope="row">Meaning</th><td>Top band</td><td>Strong</td><td>Comfortable pass</td><td>Bare pass</td><td>Below passing</td></tr><tr><th scope="row">Condition</th><td><code>average &gt;= 90</code></td><td><code>average &gt;= 75</code></td><td><code>average &gt;= 60</code></td><td><code>average &gt;= 40</code></td><td>final <code>else</code></td></tr><tr><th scope="row">Order rule</th><td>Must come first</td><td>After A</td><td>After B</td><td>After C</td><td>Always last</td></tr><tr><th scope="row">Common pitfall</th><td>Putting it after a lower test</td><td>Using <code>&gt;</code> and missing <code>75.0</code></td><td>Expecting <code>74.2</code> to be B</td><td>Treating D as fail</td><td>Forgetting the final <code>else</code></td></tr></tbody></table></div>
 <p>Notice why the order matters: if you tested <code>average &gt;= 60</code> at the top, a score of <code>95</code> would match <code>&gt;= 60</code> first and print <code>C</code> instead of <code>A</code>. Testing from <code>90</code> down ensures <code>74.2</code> fails <code>90</code> and <code>75</code>, then stops cleanly at <code>60</code> (<code>C</code>).</p>
 <p>Before running the full report, verify the integer-division trap on its own:</p>
-<figure class="code"><figcaption><span>AverageCast.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AverageCast {
+<figure class="code code--runnable"><figcaption><span>AverageCast.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AverageCast {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// Cast the total before dividing, or the fraction is already gone</span>
         <span class="tok-k">int</span> total = <span class="tok-n">371</span>;
@@ -312,13 +316,13 @@ pass</code></pre></figure>
         System.out.println(total / count);
         System.out.println((<span class="tok-k">double</span>) total / count);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>74
 74.2</code></pre></figure>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Trace what <code>MarksReport</code> prints for the input <code>78 64 91 55 83</code> before looking at the output.</p>
-<figure class="code"><figcaption><span>MarksReport.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
+<figure class="code code--runnable"><figcaption><span>MarksReport.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> MarksReport {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -364,7 +368,11 @@ pass</code></pre></figure>
             }
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__stdin"><label class="code__stdin-label">Input (stdin)<textarea class="code__stdin-input" data-stdin rows="5" spellcheck="false" placeholder="Enter input lines...">78
+64
+91
+55
+83</textarea></label></div><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>371
 74.2
@@ -425,6 +433,6 @@ pass</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -168,7 +168,7 @@
 <p>Tez membership checks ke liye default <code>HashSet</code> rakho, jab aane ka order bachana ho tab <code>LinkedHashSet</code> lo, aur jab elements sorted chahiye ya range queries karni hon tab <code>TreeSet</code> use karo (dhyan rahe <code>TreeSet</code> ko <code>Comparable</code> ya <code>Comparator</code>—chapter 35 mein detail aayegi—chahiye; natural ordering par woh <code>null</code> reject karta hai, par <code>Comparator.nullsFirst(...)</code> jaisa <code>null</code>-allowing <code>Comparator</code> ek <code>null</code> accept karta hai).</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle dekhein <code>HashSet</code> duplicate IDs ko kaise ignore karta hai.</p>
-<figure class="code"><figcaption><span>IdSet.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<figure class="code code--runnable"><figcaption><span>IdSet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> IdSet {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -180,12 +180,12 @@
         System.out.println(ids.size());
         System.out.println(ids.contains(<span class="tok-s">&quot;L18&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 true</code></pre></figure>
 <p>Agla, <code>LinkedHashSet</code> duplicates ko move kiye bina pehle aane ka order yaad rakhta hai.</p>
-<figure class="code"><figcaption><span>Arrival.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashSet;
+<figure class="code code--runnable"><figcaption><span>Arrival.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> Arrival {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -196,11 +196,11 @@ true</code></pre></figure>
         line.add(<span class="tok-s">&quot;Meera&quot;</span>);
         System.out.println(line);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>[Meera, Rahul]</code></pre></figure>
 <p>Iske ulta, <code>TreeSet</code> elements ko apne aap sort karta hai.</p>
-<figure class="code"><figcaption><span>SortedNames.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeSet;
+<figure class="code code--runnable"><figcaption><span>SortedNames.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> SortedNames {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -211,11 +211,11 @@ true</code></pre></figure>
         names.add(<span class="tok-s">&quot;Meera&quot;</span>);
         System.out.println(names);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>[Aman, Meera, Rahul]</code></pre></figure>
 <p>Ek important interview trap yaad rakho: <strong><code>TreeSet</code> duplicates <code>equals()</code> se nahi, balki <code>compareTo</code> / <code>Comparator.compare(...) == 0</code> se tay karta hai</strong>. <code>BigDecimal</code> mein <code>1.0</code> aur <code>1.00</code> ka <code>equals()</code> <code>false</code> hota hai (scale alag hai), lekin <code>compareTo()</code> <code>0</code> aata hai—isliye <code>HashSet</code> dono rakhta hai jabki <code>TreeSet</code> ek ko duplicate maan kar chhod deta hai:</p>
-<figure class="code"><figcaption><span>BigDecimalTreeSet.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.math.BigDecimal;
+<figure class="code code--runnable"><figcaption><span>BigDecimalTreeSet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.math.BigDecimal;
 <span class="tok-k">import</span> java.util.HashSet;
 <span class="tok-k">import</span> java.util.Set;
 <span class="tok-k">import</span> java.util.TreeSet;
@@ -230,12 +230,12 @@ true</code></pre></figure>
         Set&lt;BigDecimal&gt; tree = <span class="tok-k">new</span> TreeSet&lt;&gt;(Set.of(a, b));
         System.out.println(<span class="tok-s">&quot;hash=&quot;</span> + hash.size() + <span class="tok-s">&quot; tree=&quot;</span> + tree.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>equals=false compareTo=0
 hash=2 tree=1</code></pre></figure>
 <p>Aakhir mein, <code>Card</code> (<code>hashCode</code> ke bina <code>equals</code>) aur <code>Good</code> (dono <code>id</code> par overridden) ki tulna karein.</p>
-<figure class="code"><figcaption><span>CardSet.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<figure class="code code--runnable"><figcaption><span>CardSet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> CardSet {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -277,7 +277,7 @@ hash=2 tree=1</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">int</span> hashCode() {
         <span class="tok-k">return</span> id.hashCode();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (typical run; identity hash collision par <code>Card</code> <code>1</code> bhi de sakta hai)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 1</code></pre></figure>
@@ -356,7 +356,7 @@ hash=2 tree=1</code></pre></figure>
 <p>Use <code>HashSet</code> by default for fast membership checks, <code>LinkedHashSet</code> when you need to preserve arrival order, and <code>TreeSet</code> when elements must stay sorted or you need range queries (note that <code>TreeSet</code> requires <code>Comparable</code> or a <code>Comparator</code>—covered in chapter 35; it rejects <code>null</code> under natural ordering, though a <code>null</code>-allowing <code>Comparator</code> like <code>Comparator.nullsFirst(...)</code> accepts one <code>null</code>).</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, see how <code>HashSet</code> ignores duplicate IDs.</p>
-<figure class="code"><figcaption><span>IdSet.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<figure class="code code--runnable"><figcaption><span>IdSet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> IdSet {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -368,12 +368,12 @@ hash=2 tree=1</code></pre></figure>
         System.out.println(ids.size());
         System.out.println(ids.contains(<span class="tok-s">&quot;L18&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 true</code></pre></figure>
 <p>Next, <code>LinkedHashSet</code> preserves first-insertion order without moving duplicates.</p>
-<figure class="code"><figcaption><span>Arrival.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashSet;
+<figure class="code code--runnable"><figcaption><span>Arrival.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> Arrival {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -384,11 +384,11 @@ true</code></pre></figure>
         line.add(<span class="tok-s">&quot;Meera&quot;</span>);
         System.out.println(line);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>[Meera, Rahul]</code></pre></figure>
 <p>By contrast, <code>TreeSet</code> sorts elements automatically.</p>
-<figure class="code"><figcaption><span>SortedNames.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeSet;
+<figure class="code code--runnable"><figcaption><span>SortedNames.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> SortedNames {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -399,11 +399,11 @@ true</code></pre></figure>
         names.add(<span class="tok-s">&quot;Meera&quot;</span>);
         System.out.println(names);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>[Aman, Meera, Rahul]</code></pre></figure>
 <p>Notice one subtle interview trap: <strong><code>TreeSet</code> decides duplicates using <code>compareTo</code> / <code>Comparator.compare(...) == 0</code>, NOT <code>equals()</code></strong>. With <code>BigDecimal</code>, <code>1.0</code> and <code>1.00</code> have <code>equals() == false</code> (different scales), yet <code>compareTo() == 0</code>—so <code>HashSet</code> keeps both while <code>TreeSet</code> treats them as duplicates:</p>
-<figure class="code"><figcaption><span>BigDecimalTreeSet.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.math.BigDecimal;
+<figure class="code code--runnable"><figcaption><span>BigDecimalTreeSet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.math.BigDecimal;
 <span class="tok-k">import</span> java.util.HashSet;
 <span class="tok-k">import</span> java.util.Set;
 <span class="tok-k">import</span> java.util.TreeSet;
@@ -418,12 +418,12 @@ true</code></pre></figure>
         Set&lt;BigDecimal&gt; tree = <span class="tok-k">new</span> TreeSet&lt;&gt;(Set.of(a, b));
         System.out.println(<span class="tok-s">&quot;hash=&quot;</span> + hash.size() + <span class="tok-s">&quot; tree=&quot;</span> + tree.size());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>equals=false compareTo=0
 hash=2 tree=1</code></pre></figure>
 <p>Finally, compare <code>Card</code> (<code>equals</code> without <code>hashCode</code>) against <code>Good</code> (both overridden on <code>id</code>).</p>
-<figure class="code"><figcaption><span>CardSet.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<figure class="code code--runnable"><figcaption><span>CardSet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> CardSet {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -465,7 +465,7 @@ hash=2 tree=1</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">int</span> hashCode() {
         <span class="tok-k">return</span> id.hashCode();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong> (typical run; an identity hash collision on <code>Card</code> could theoretically print <code>1</code>)</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 1</code></pre></figure>
@@ -517,6 +517,6 @@ hash=2 tree=1</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

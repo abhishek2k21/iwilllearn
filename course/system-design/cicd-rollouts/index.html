@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -177,7 +177,7 @@
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>20-pod, 10,000 RPS fleet par release ghumao. Pipeline image build aur test karti hai, 2 canary pods deploy karti hai, readiness ka intezaar karti hai, aur 5% traffic (500 RPS) unpar bhejti hai. 180 seconds gate canary aur baseline ke errors aur p99 compare karta hai. Healthy: 25% paanch minute, phir gate, phir 100%, phir purane pods hatao. Unhealthy: weight 0%, canary drain karke debugging ke liye rakho, purana version poori der 9,500 RPS par untouched.</p>
 <p>Pehla program wahi gate hai: kharab canary, healthy canary, aur kam-traffic window. Error rates basis points mein hain (1 basis point = 0.01%), integer math se, taaki output locale par depend na kare. Pehle har faisle ka andaaza lagao.</p>
-<figure class="code"><figcaption><span>CanaryGateDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Canary gate: enough samples, error rate, and p99 versus baseline.</span>
+<figure class="code code--runnable"><figcaption><span>CanaryGateDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Canary gate: enough samples, error rate, and p99 versus baseline.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> CanaryGateDemo {
     <span class="tok-k">static</span> String decide(<span class="tok-k">long</span> requests, <span class="tok-k">long</span> errors, <span class="tok-k">int</span> p99Ms, <span class="tok-k">int</span> baselineP99Ms) {
         <span class="tok-k">if</span> (requests &lt; <span class="tok-n">10_000</span>) {
@@ -201,13 +201,13 @@
         <span class="tok-c">// Low-traffic service: 90 requests, 1 error, still not judgeable</span>
         System.out.println(<span class="tok-s">&quot;low traffic:    &quot;</span> + decide(<span class="tok-n">90</span>, <span class="tok-n">1</span>, <span class="tok-n">115</span>, <span class="tok-n">110</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>bad canary:     ROLLBACK (errors 320 bp)
 healthy canary: PROMOTE (errors 15 bp)
 low traffic:    WAIT (too few samples)</code></pre></figure>
 <p>Doosra program feature flag hai: code har jagah deployed, stable bucket se percentage users ko release, phir bina deploy band. Andaaza lagao 25% par users 1 se 20 mein se kitne dekhenge.</p>
-<figure class="code"><figcaption><span>FeatureFlagDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>FeatureFlagDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-c">// Deploy is not release: a flag buckets users, kill switch overrides.</span>
@@ -238,7 +238,7 @@ low traffic:    WAIT (too few samples)</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;kill switch off: &quot;</span> + afterKill + <span class="tok-s">&quot; of 20 users&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>code deployed to 100% of pods
 flag at 25%: users [3, 6, 11, 14, 19] (5 of 20)
@@ -333,7 +333,7 @@ kill switch off: 0 of 20 users</code></pre></figure>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Walk a release on the 20-pod, 10,000 RPS fleet. The pipeline builds and tests the image, deploys 2 canary pods, waits for readiness, and shifts 5% of traffic (500 RPS) to them. For 180 seconds the gate compares canary and baseline errors and p99. Healthy: 25% for 5 minutes, gate again, then 100%, then remove old pods. Unhealthy: weight back to 0%, canary drained and kept for debugging, old version untouched at 9,500 RPS throughout.</p>
 <p>The first program is that gate: a bad canary, a healthy canary, and a low-traffic window. Error rates use basis points (1 basis point = 0.01%) in integer math, so output never depends on locale. Guess each decision first.</p>
-<figure class="code"><figcaption><span>CanaryGateDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Canary gate: enough samples, error rate, and p99 versus baseline.</span>
+<figure class="code code--runnable"><figcaption><span>CanaryGateDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Canary gate: enough samples, error rate, and p99 versus baseline.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> CanaryGateDemo {
     <span class="tok-k">static</span> String decide(<span class="tok-k">long</span> requests, <span class="tok-k">long</span> errors, <span class="tok-k">int</span> p99Ms, <span class="tok-k">int</span> baselineP99Ms) {
         <span class="tok-k">if</span> (requests &lt; <span class="tok-n">10_000</span>) {
@@ -357,13 +357,13 @@ kill switch off: 0 of 20 users</code></pre></figure>
         <span class="tok-c">// Low-traffic service: 90 requests, 1 error, still not judgeable</span>
         System.out.println(<span class="tok-s">&quot;low traffic:    &quot;</span> + decide(<span class="tok-n">90</span>, <span class="tok-n">1</span>, <span class="tok-n">115</span>, <span class="tok-n">110</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>bad canary:     ROLLBACK (errors 320 bp)
 healthy canary: PROMOTE (errors 15 bp)
 low traffic:    WAIT (too few samples)</code></pre></figure>
 <p>The second program is a feature flag: code already deployed everywhere, released to a percentage of users by stable bucket, then killed without a deploy. Guess how many of users 1 to 20 see it at 25%.</p>
-<figure class="code"><figcaption><span>FeatureFlagDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>FeatureFlagDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-c">// Deploy is not release: a flag buckets users, kill switch overrides.</span>
@@ -394,7 +394,7 @@ low traffic:    WAIT (too few samples)</code></pre></figure>
         }
         System.out.println(<span class="tok-s">&quot;kill switch off: &quot;</span> + afterKill + <span class="tok-s">&quot; of 20 users&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>code deployed to 100% of pods
 flag at 25%: users [3, 6, 11, 14, 19] (5 of 20)
@@ -453,6 +453,6 @@ kill switch off: 0 of 20 users</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

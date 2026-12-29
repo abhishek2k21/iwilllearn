@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -211,7 +211,7 @@ CREATE TABLE ledger_entries (
 SELECT tx_id, SUM(amount_minor) AS net
 FROM ledger_entries GROUP BY tx_id HAVING SUM(amount_minor) &lt;&gt; 0;</code></pre></figure>
 <p>Pehla program ₹499.00 ke bantware ko ledger lines mein likhta hai aur check karta hai ki debit aur credit barabar hain. Woh ek unbalanced transaction bhi try karke reject karta hai.</p>
-<figure class="code"><figcaption><span>LedgerCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>LedgerCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> LedgerCheck {
@@ -245,7 +245,7 @@ FROM ledger_entries GROUP BY tx_id HAVING SUM(amount_minor) &lt;&gt; 0;</code></
             <span class="tok-k">new</span> Line(<span class="tok-s">&quot;merchant_payable&quot;</span>, <span class="tok-n">9800</span>));
         post(<span class="tok-s">&quot;tx_2&quot;</span>, broken);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>tx_1 psp_clearing -49900
 tx_1 merchant_payable 48902
@@ -253,7 +253,7 @@ tx_1 platform_fee 998
 tx_1 balanced
 tx_2 rejected: lines sum to -200</code></pre></figure>
 <p>Doosra program idempotency gate aur webhook handling hai. Wahi key aur amount replay hota hai; wahi key alag amount ke saath reject hoti hai; duplicate webhook aur der se aaya event kuch nahi badalta.</p>
-<figure class="code"><figcaption><span>PaymentGate.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>PaymentGate.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.HashSet;
 <span class="tok-k">import</span> java.util.Map;
 <span class="tok-k">import</span> java.util.Set;
@@ -302,7 +302,7 @@ tx_2 rejected: lines sum to -200</code></pre></figure>
         webhook(<span class="tok-s">&quot;evt_2&quot;</span>, <span class="tok-s">&quot;authorized&quot;</span>);
         System.out.println(<span class="tok-s">&quot;charges: &quot;</span> + charges + <span class="tok-s">&quot;, status: &quot;</span> + status);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>key-1 charged 49900
 key-1 replay, no new charge
@@ -435,7 +435,7 @@ CREATE TABLE ledger_entries (
 SELECT tx_id, SUM(amount_minor) AS net
 FROM ledger_entries GROUP BY tx_id HAVING SUM(amount_minor) &lt;&gt; 0;</code></pre></figure>
 <p>The first program writes the ₹499.00 split as ledger lines and checks that debits equal credits. It also tries an unbalanced transaction and rejects it.</p>
-<figure class="code"><figcaption><span>LedgerCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<figure class="code code--runnable"><figcaption><span>LedgerCheck.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> LedgerCheck {
@@ -469,7 +469,7 @@ FROM ledger_entries GROUP BY tx_id HAVING SUM(amount_minor) &lt;&gt; 0;</code></
             <span class="tok-k">new</span> Line(<span class="tok-s">&quot;merchant_payable&quot;</span>, <span class="tok-n">9800</span>));
         post(<span class="tok-s">&quot;tx_2&quot;</span>, broken);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>tx_1 psp_clearing -49900
 tx_1 merchant_payable 48902
@@ -477,7 +477,7 @@ tx_1 platform_fee 998
 tx_1 balanced
 tx_2 rejected: lines sum to -200</code></pre></figure>
 <p>The second program is an idempotency gate plus webhook handling. Same key and amount replays; same key with a different amount is rejected; a duplicate webhook and a late out-of-order event change nothing.</p>
-<figure class="code"><figcaption><span>PaymentGate.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<figure class="code code--runnable"><figcaption><span>PaymentGate.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.HashSet;
 <span class="tok-k">import</span> java.util.Map;
 <span class="tok-k">import</span> java.util.Set;
@@ -526,7 +526,7 @@ tx_2 rejected: lines sum to -200</code></pre></figure>
         webhook(<span class="tok-s">&quot;evt_2&quot;</span>, <span class="tok-s">&quot;authorized&quot;</span>);
         System.out.println(<span class="tok-s">&quot;charges: &quot;</span> + charges + <span class="tok-s">&quot;, status: &quot;</span> + status);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>key-1 charged 49900
 key-1 replay, no new charge
@@ -589,6 +589,6 @@ charges: 2, status: CAPTURED</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

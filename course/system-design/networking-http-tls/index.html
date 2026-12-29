@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -182,7 +182,7 @@
 <p>Ab 18 assets wala page. 6 connections ke saath HTTP/1.1 <code>ceil(18 ÷ 6) = 3</code> waves mein khatm hota hai; har asset lagbhag 1 RTT le aur bandwidth ko ignore karein, toh setup ke baad lagbhag <code>3 × 50 = 150</code> ms ke round trips hain. HTTP/2 saari 18 streams 1 wave mein bhejta hai, is simplified model mein lagbhag 50 ms ke round trips. Asli downloads bandwidth bhi share karte hain, isliye waves ko round-trip count samjho, kul load time nahi.</p>
 <h3 id="hi-code-mein-handshake-budget"><a href="#hi-code-mein-handshake-budget" tabindex="-1">Code mein handshake budget</a></h3>
 <p>Yeh program chaar cases ka RTT budget print karta hai. Pehle har line guess karo.</p>
-<figure class="code"><figcaption><span>HandshakeDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Cold HTTPS costs DNS + TCP + TLS + HTTP round trips.</span>
+<figure class="code code--runnable"><figcaption><span>HandshakeDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Cold HTTPS costs DNS + TCP + TLS + HTTP round trips.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> HandshakeDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> show(String name, <span class="tok-k">int</span> rtts, <span class="tok-k">int</span> rttMs) {
         System.out.println(name + <span class="tok-s">&quot;: &quot;</span> + rtts + <span class="tok-s">&quot; RTT = &quot;</span> + rtts * rttMs + <span class="tok-s">&quot; ms&quot;</span>);
@@ -195,14 +195,14 @@
         show(<span class="tok-s">&quot;warm keep-alive&quot;</span>, <span class="tok-n">1</span>, rtt);
         show(<span class="tok-s">&quot;QUIC 0-RTT resumed&quot;</span>, <span class="tok-n">1</span>, rtt);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>cold TLS 1.3: 4 RTT = 200 ms
 cold TLS 1.2: 5 RTT = 250 ms
 warm keep-alive: 1 RTT = 50 ms
 QUIC 0-RTT resumed: 1 RTT = 50 ms</code></pre></figure>
 <p>Doosra program asset waves ginta hai, aur simplified model mein ek khoya packet kitna rokta hai.</p>
-<figure class="code"><figcaption><span>WavesDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// 18 assets: HTTP/1.1 waves vs HTTP/2 and HTTP/3 streams.</span>
+<figure class="code code--runnable"><figcaption><span>WavesDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// 18 assets: HTTP/1.1 waves vs HTTP/2 and HTTP/3 streams.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> WavesDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> assets = <span class="tok-n">18</span>;
@@ -213,7 +213,7 @@ QUIC 0-RTT resumed: 1 RTT = 50 ms</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;one lost packet stalls HTTP/2 streams: up to &quot;</span> + assets);
         System.out.println(<span class="tok-s">&quot;one lost packet stalls HTTP/3 streams: 1&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>HTTP/1.1 waves: 3
 HTTP/2 waves: 1
@@ -313,7 +313,7 @@ one lost packet stalls HTTP/3 streams: 1</code></pre></figure>
 <p>Now a page with 18 assets. HTTP/1.1 with 6 connections finishes <code>ceil(18 ÷ 6) = 3</code> waves; if each asset takes about 1 RTT and bandwidth is ignored, that is about <code>3 × 50 = 150</code> ms of round trips after setup. HTTP/2 sends all 18 streams in 1 wave, about 50 ms of round trips in this simplified model. Real downloads also share bandwidth, so treat waves as a round-trip count, not a total load time.</p>
 <h3 id="en-handshake-budget-in-code"><a href="#en-handshake-budget-in-code" tabindex="-1">Handshake budget in code</a></h3>
 <p>This program prints the RTT budget for four cases. Guess each line first.</p>
-<figure class="code"><figcaption><span>HandshakeDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Cold HTTPS costs DNS + TCP + TLS + HTTP round trips.</span>
+<figure class="code code--runnable"><figcaption><span>HandshakeDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Cold HTTPS costs DNS + TCP + TLS + HTTP round trips.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> HandshakeDemo {
     <span class="tok-k">static</span> <span class="tok-k">void</span> show(String name, <span class="tok-k">int</span> rtts, <span class="tok-k">int</span> rttMs) {
         System.out.println(name + <span class="tok-s">&quot;: &quot;</span> + rtts + <span class="tok-s">&quot; RTT = &quot;</span> + rtts * rttMs + <span class="tok-s">&quot; ms&quot;</span>);
@@ -326,14 +326,14 @@ one lost packet stalls HTTP/3 streams: 1</code></pre></figure>
         show(<span class="tok-s">&quot;warm keep-alive&quot;</span>, <span class="tok-n">1</span>, rtt);
         show(<span class="tok-s">&quot;QUIC 0-RTT resumed&quot;</span>, <span class="tok-n">1</span>, rtt);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>cold TLS 1.3: 4 RTT = 200 ms
 cold TLS 1.2: 5 RTT = 250 ms
 warm keep-alive: 1 RTT = 50 ms
 QUIC 0-RTT resumed: 1 RTT = 50 ms</code></pre></figure>
 <p>The second program counts asset waves and what one lost packet stalls in the simplified model.</p>
-<figure class="code"><figcaption><span>WavesDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// 18 assets: HTTP/1.1 waves vs HTTP/2 and HTTP/3 streams.</span>
+<figure class="code code--runnable"><figcaption><span>WavesDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// 18 assets: HTTP/1.1 waves vs HTTP/2 and HTTP/3 streams.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> WavesDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> assets = <span class="tok-n">18</span>;
@@ -344,7 +344,7 @@ QUIC 0-RTT resumed: 1 RTT = 50 ms</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;one lost packet stalls HTTP/2 streams: up to &quot;</span> + assets);
         System.out.println(<span class="tok-s">&quot;one lost packet stalls HTTP/3 streams: 1&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>HTTP/1.1 waves: 3
 HTTP/2 waves: 1
@@ -403,6 +403,6 @@ one lost packet stalls HTTP/3 streams: 1</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

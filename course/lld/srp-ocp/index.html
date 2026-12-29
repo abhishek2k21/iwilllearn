@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -166,7 +166,7 @@
 <p>Naya rule ya nayi lane aaye to nayi class chuno, kyunki purani file band rehti hai aur ek wajah ek jagah rehti hai.</p>
 <h3 id="hi-pehle-aur-baad-mein-output-wahi"><a href="#hi-pehle-aur-baad-mein-output-wahi" tabindex="-1">Pehle aur baad mein, output wahi</a></h3>
 <p>Violation aur fix dono wahi lines print karte hain. Baat yehi hai: SRP is baare mein hai ki agle mahine kaun si file khulegi, aaj ke output ke baare mein nahi. Pehle ek class amount jaanchti hai aur receipt bhi banati hai, isliye receipt ka naya design usi edit mein amount ka rule tod sakta hai. Baad mein har job ki apni class hai.</p>
-<figure class="code"><figcaption><span>SrpBeforeAfter.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> BillGod {
+<figure class="code code--runnable"><figcaption><span>SrpBeforeAfter.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> BillGod {
     String make(<span class="tok-k">int</span> amount) {
         <span class="tok-k">if</span> (amount &lt;= <span class="tok-n">0</span>) {
             <span class="tok-k">return</span> <span class="tok-s">&quot;reject&quot;</span>;
@@ -195,7 +195,7 @@
         System.out.println(gate.check(<span class="tok-n">0</span>));
         System.out.println(gate.check(<span class="tok-n">50</span>) + <span class="tok-s">&quot; &quot;</span> + <span class="tok-k">new</span> ReceiptLine().line(<span class="tok-n">50</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>reject
 reject
@@ -204,7 +204,7 @@ ok order-9 50</code></pre></figure>
 <ul><li>Itna baantna ki har method apni class ban jaaye, yeh bhi ek keemat hai. Padhne wala ab ek payment samajhne ke liye paanch files mein ghoomta hai. Wahan baanto jahan badalne ki wajah alag hai, lines gin kar nahi.</li><li>OCP ka matlab yeh nahi ki purana code kabhi edit na ho. Bug fix purani class ko hi edit karta hai. OCP is baare mein hai ki naya behaviour nayi branch ke badle nayi class bankar aaye.</li><li>Jo set sach mein kabhi badhta hi nahi, jaise hafte ke saat din, uspar <code>switch</code> aksar saat classes se zyada saaf hota hai. Lane classes tab banao jab lanes sach mein aati rahein. Doosra case aane se pehle extension point banana YAGNI ki jagah hai.</li></ul>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Amount <code>0</code> gate se kya sunega, aur amount <code>100</code> receipt ke saath kaun si poori line banega? Output se pehle dono lines guess karo.</p>
-<figure class="code"><figcaption><span>ReceiptSplit.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> AmountGate {
+<figure class="code code--runnable"><figcaption><span>ReceiptSplit.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> AmountGate {
     String check(<span class="tok-k">int</span> amount) {
         <span class="tok-k">if</span> (amount &lt;= <span class="tok-n">0</span>) {
             <span class="tok-k">return</span> <span class="tok-s">&quot;reject&quot;</span>;
@@ -227,13 +227,13 @@ ok order-9 50</code></pre></figure>
         System.out.println(gate.check(<span class="tok-n">0</span>));
         System.out.println(gate.check(<span class="tok-n">100</span>) + <span class="tok-s">&quot; &quot;</span> + receipt.line(<span class="tok-s">&quot;order-12&quot;</span>, <span class="tok-n">100</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>reject
 ok order-12 100</code></pre></figure>
 <p><code>check(0)</code> <code>reject</code> hai, kyunki <code>0 &lt;= 0</code> true hai. <code>check(100)</code> <code>ok</code> hai. <code>line</code> <code>order-12 100</code> deti hai. <code>main</code> beech mein space jodta hai, isliye doosri line <code>ok order-12 100</code> hai. Gate ne naam nahi dekha. Receipt ne zero ka rule nahi dekha.</p>
 <p>Ab do lanes. Card pehle se hai. Upi nayi class hai. <code>run</code> switch badlega ya nahi, yeh output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>OpenLane.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> FareLane {
+<figure class="code code--runnable"><figcaption><span>OpenLane.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> FareLane {
     String quote(<span class="tok-k">int</span> amount);
 }
 
@@ -259,7 +259,7 @@ ok order-12 100</code></pre></figure>
         System.out.println(run(<span class="tok-k">new</span> CardLane(), <span class="tok-n">100</span>));
         System.out.println(run(<span class="tok-k">new</span> UpiLane(), <span class="tok-n">100</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>card 100
 upi 100</code></pre></figure>
@@ -334,7 +334,7 @@ upi 100</code></pre></figure>
 <p>When a new rule or a new lane arrives, choose a new class, because the old file stays closed and one reason stays in one place.</p>
 <h3 id="en-before-and-after-same-output"><a href="#en-before-and-after-same-output" tabindex="-1">Before and after, same output</a></h3>
 <p>The violation and the fix print the same lines. That is the point: SRP is about which file you open next month, not about today's output. Before, one class checks the amount and formats the receipt, so a receipt redesign can break the amount rule in the same edit. After, each job has its own class.</p>
-<figure class="code"><figcaption><span>SrpBeforeAfter.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> BillGod {
+<figure class="code code--runnable"><figcaption><span>SrpBeforeAfter.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> BillGod {
     String make(<span class="tok-k">int</span> amount) {
         <span class="tok-k">if</span> (amount &lt;= <span class="tok-n">0</span>) {
             <span class="tok-k">return</span> <span class="tok-s">&quot;reject&quot;</span>;
@@ -363,7 +363,7 @@ upi 100</code></pre></figure>
         System.out.println(gate.check(<span class="tok-n">0</span>));
         System.out.println(gate.check(<span class="tok-n">50</span>) + <span class="tok-s">&quot; &quot;</span> + <span class="tok-k">new</span> ReceiptLine().line(<span class="tok-n">50</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>reject
 reject
@@ -372,7 +372,7 @@ ok order-9 50</code></pre></figure>
 <ul><li>Splitting until every method is its own class is also a cost. A reader now jumps between five files to follow one payment. Split where reasons to change differ, not by counting lines.</li><li>OCP does not mean never editing old code. A bug fix edits the old class. OCP is about new behaviour arriving as a new class instead of a new branch.</li><li>A <code>switch</code> over a set that truly never grows, like the seven days of a week, is often clearer than seven classes. Add the lane classes when lanes actually keep arriving. Building the extension point before the second case exists is YAGNI territory.</li></ul>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>What will amount <code>0</code> hear from the gate, and which full line will amount <code>100</code> build with the receipt? Guess both lines before the output.</p>
-<figure class="code"><figcaption><span>ReceiptSplit.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> AmountGate {
+<figure class="code code--runnable"><figcaption><span>ReceiptSplit.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> AmountGate {
     String check(<span class="tok-k">int</span> amount) {
         <span class="tok-k">if</span> (amount &lt;= <span class="tok-n">0</span>) {
             <span class="tok-k">return</span> <span class="tok-s">&quot;reject&quot;</span>;
@@ -395,13 +395,13 @@ ok order-9 50</code></pre></figure>
         System.out.println(gate.check(<span class="tok-n">0</span>));
         System.out.println(gate.check(<span class="tok-n">100</span>) + <span class="tok-s">&quot; &quot;</span> + receipt.line(<span class="tok-s">&quot;order-12&quot;</span>, <span class="tok-n">100</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>reject
 ok order-12 100</code></pre></figure>
 <p><code>check(0)</code> is <code>reject</code>, because <code>0 &lt;= 0</code> is true. <code>check(100)</code> is <code>ok</code>. <code>line</code> returns <code>order-12 100</code>. <code>main</code> joins a space in the middle, so the second line is <code>ok order-12 100</code>. The gate did not look at the name. The receipt did not look at the zero rule.</p>
 <p>Now two lanes. Card already exists. Upi is a new class. Guess whether <code>run</code> will change its switch, before the output.</p>
-<figure class="code"><figcaption><span>OpenLane.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> FareLane {
+<figure class="code code--runnable"><figcaption><span>OpenLane.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> FareLane {
     String quote(<span class="tok-k">int</span> amount);
 }
 
@@ -427,7 +427,7 @@ ok order-12 100</code></pre></figure>
         System.out.println(run(<span class="tok-k">new</span> CardLane(), <span class="tok-n">100</span>));
         System.out.println(run(<span class="tok-k">new</span> UpiLane(), <span class="tok-n">100</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>card 100
 upi 100</code></pre></figure>
@@ -477,6 +477,6 @@ upi 100</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -170,7 +170,7 @@
 <p>Rokne ke ek se zyada tareeke hain. Locks ko kisi stable key se order karo, jaise account id, taaki ulte direction ke transfers bhi ek hi sequence mein lock karein. Ids barabar ho sakti hon to us tie ke liye alag rule chahiye, kyunki identity hash codes ke unique hone ki guarantee nahi hoti. Ya timeout ke saath <code>tryLock</code> use karo: doosra lock na mile to pehla chhodo, thodi random der ruko, aur phir try karo. Random hissa zaroori hai, kyunki ek hi taal mein retry karne wali do threads bilkul upar wala livelock hai. Lock ka scope chhota rakhna bhi madad karta hai: lock pakde hue woh code kabhi mat chalao jo aapke control mein nahi hai, jaise koi listener, kyunki woh apne locks lene ki koshish kar sakta hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Dono threads pehle <code>first</code> aur phir <code>second</code> lock karti hain, <code>50</code> jodti hain, aur <code>main</code> print karta hai. Line guess karo. Ulta order chalta nahi.</p>
-<figure class="code"><figcaption><span>SameLockOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameLockOrder {
+<figure class="code code--runnable"><figcaption><span>SameLockOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameLockOrder {
     <span class="tok-k">static</span> <span class="tok-k">final</span> Object first = <span class="tok-k">new</span> Object();
     <span class="tok-k">static</span> <span class="tok-k">final</span> Object second = <span class="tok-k">new</span> Object();
     <span class="tok-k">static</span> <span class="tok-k">int</span> score = <span class="tok-n">0</span>;
@@ -191,12 +191,12 @@
             }
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p>Jo thread pehle <code>first</code> leti hai woh <code>second</code> bhi leti hai, <code>50</code> jodti hai, aur dono blocks chhodti hai. Doosri tab <code>first</code> leti hai. Koi thread <code>second</code> pakad kar <code>first</code> ka wait nahi karti. Dono <code>join</code> ke baad <code>100</code> dikhta hai. Ulta nest is method mein likha hi nahi gaya.</p>
 <p>Picture ek aside ginti hai, yield rokti hai, aur <code>done</code> print karti hai. Dono lines guess karo.</p>
-<figure class="code"><figcaption><span>PoliteOnce.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PoliteOnce {
+<figure class="code code--runnable"><figcaption><span>PoliteOnce.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PoliteOnce {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// one step aside, then stop yielding so the work can finish</span>
         <span class="tok-k">boolean</span> aYields = <span class="tok-l">true</span>;
@@ -209,13 +209,13 @@
         System.out.println(<span class="tok-s">&quot;aside &quot;</span> + asides);
         System.out.println(<span class="tok-s">&quot;done&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>aside 1
 done</code></pre></figure>
 <p><code>asides</code> <code>1</code> hota hai aur <code>aYields</code> false ho jata hai. Agli line <code>done</code> hai. Yeh do threads nahi hain. Yeh woh kahani hai jisme ghumta hua yield hata diya gaya hai. Flags true chhod kar loop lagana livelock hota. File use chalti nahi.</p>
 <p>Do transfers ulte directions mein chalte hain, 30 ek taraf aur 10 wapas. Dono lines guess karo.</p>
-<figure class="code"><figcaption><span>OrderedTransfer.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> OrderedTransfer {
+<figure class="code code--runnable"><figcaption><span>OrderedTransfer.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> OrderedTransfer {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Account {
         <span class="tok-k">final</span> <span class="tok-k">int</span> id;
         <span class="tok-k">int</span> balance;
@@ -244,7 +244,7 @@ done</code></pre></figure>
         System.out.println(a.balance);
         System.out.println(b.balance);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>80
 120</code></pre></figure>
@@ -326,7 +326,7 @@ done</code></pre></figure>
 <p>Prevention has more than one lever. Order locks by a stable key, such as account id, so opposite-direction transfers still lock in the same sequence. If ids can be equal, that tie needs its own rule, because identity hash codes are not guaranteed unique. Or use <code>tryLock</code> with a timeout: if the second lock does not arrive, release the first, wait a short random time, and retry. The random part matters, because two threads retrying in lockstep is exactly the livelock above. Shorter lock scope helps too: never call code you do not control, such as a listener, while holding a lock, because that code may try to take locks of its own.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Both threads lock <code>first</code> and then <code>second</code>, add <code>50</code>, and <code>main</code> prints. Guess the line. The reversed order does not run.</p>
-<figure class="code"><figcaption><span>SameLockOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameLockOrder {
+<figure class="code code--runnable"><figcaption><span>SameLockOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameLockOrder {
     <span class="tok-k">static</span> <span class="tok-k">final</span> Object first = <span class="tok-k">new</span> Object();
     <span class="tok-k">static</span> <span class="tok-k">final</span> Object second = <span class="tok-k">new</span> Object();
     <span class="tok-k">static</span> <span class="tok-k">int</span> score = <span class="tok-n">0</span>;
@@ -347,12 +347,12 @@ done</code></pre></figure>
             }
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p>The thread that takes <code>first</code> first also takes <code>second</code>, adds <code>50</code>, and leaves both blocks. The other thread then takes <code>first</code>. No thread waits for <code>first</code> while holding <code>second</code>. After both joins, <code>100</code> is visible. The reversed nest is not written in this method.</p>
 <p>The picture counts one aside, stops the yield, and prints <code>done</code>. Guess both lines.</p>
-<figure class="code"><figcaption><span>PoliteOnce.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PoliteOnce {
+<figure class="code code--runnable"><figcaption><span>PoliteOnce.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PoliteOnce {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// one step aside, then stop yielding so the work can finish</span>
         <span class="tok-k">boolean</span> aYields = <span class="tok-l">true</span>;
@@ -365,13 +365,13 @@ done</code></pre></figure>
         System.out.println(<span class="tok-s">&quot;aside &quot;</span> + asides);
         System.out.println(<span class="tok-s">&quot;done&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>aside 1
 done</code></pre></figure>
 <p><code>asides</code> becomes <code>1</code> and <code>aYields</code> becomes false. The next line is <code>done</code>. These are not two threads. This is the story with the repeating yield removed. Leaving the flags true and adding a loop would be a livelock. The file does not run that.</p>
 <p>Two transfers run in opposite directions, 30 one way and 10 back. Guess both lines.</p>
-<figure class="code"><figcaption><span>OrderedTransfer.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> OrderedTransfer {
+<figure class="code code--runnable"><figcaption><span>OrderedTransfer.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> OrderedTransfer {
     <span class="tok-k">static</span> <span class="tok-k">class</span> Account {
         <span class="tok-k">final</span> <span class="tok-k">int</span> id;
         <span class="tok-k">int</span> balance;
@@ -400,7 +400,7 @@ done</code></pre></figure>
         System.out.println(a.balance);
         System.out.println(b.balance);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>80
 120</code></pre></figure>
@@ -453,6 +453,6 @@ done</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

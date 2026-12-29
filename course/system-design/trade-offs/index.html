@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -178,7 +178,7 @@
 <p>Loss wali taraf: 30-second TTL par, entry cache hone ke 10 second baad aayi read TTL ke andar hai (10 &lt; 30), isliye woh cache se milti hai aur 30 second tak purani ho sakti hai. Age 30 ya zyada par entry expire hoti hai aur read origin par wapas jaati hai.</p>
 <h3 id="hi-code-mein-decision-score-karna"><a href="#hi-code-mein-decision-score-karna" tabindex="-1">Code mein decision score karna</a></h3>
 <p>Wahi do options, cache ya no cache, do workloads ke neeche score kiye hue. Scores 0 se 10 tak ke judgement inputs hain; weights workload ki awaaz hain. Pehle guess karo: menu aur seat lock ke beech winner badlega?</p>
-<figure class="code"><figcaption><span>TradeoffDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Same options, different weights: the workload flips the decision.</span>
+<figure class="code code--runnable"><figcaption><span>TradeoffDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Same options, different weights: the workload flips the decision.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> TradeoffDemo {
     <span class="tok-k">static</span> <span class="tok-k">double</span> score(<span class="tok-k">double</span> wLatency, <span class="tok-k">double</span> wFresh, <span class="tok-k">double</span> wCost,
                         <span class="tok-k">int</span> latency, <span class="tok-k">int</span> fresh, <span class="tok-k">int</span> cost) {
@@ -199,7 +199,7 @@
         System.out.printf(<span class="tok-s">&quot;seat lock (freshness-heavy): cache %.1f vs no cache %.1f%n&quot;</span>,
                 score(<span class="tok-n">0.2</span>, <span class="tok-n">0.7</span>, <span class="tok-n">0.1</span>, <span class="tok-n">9</span>, <span class="tok-n">5</span>, <span class="tok-n">7</span>), score(<span class="tok-n">0.2</span>, <span class="tok-n">0.7</span>, <span class="tok-n">0.1</span>, <span class="tok-n">4</span>, <span class="tok-n">10</span>, <span class="tok-n">9</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>hit rate 0% -&gt; total 4000 ms
 hit rate 50% -&gt; total 2100 ms
@@ -208,7 +208,7 @@ hit rate 95% -&gt; total 390 ms
 menu (latency-heavy): cache 7.6 vs no cache 6.7
 seat lock (freshness-heavy): cache 6.0 vs no cache 8.7</code></pre></figure>
 <p>Dusra program index ki keemat bhi aise hi lagata hai: woh per read 20 ms bachaata hai aur per write 0.5 ms leta hai, 1,000 writes per second par. Guess karo woh keemat dena kahan band karta hai.</p>
-<figure class="code"><figcaption><span>IndexTradeoffDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// An index trades write cost for read speed; volume decides.</span>
+<figure class="code code--runnable"><figcaption><span>IndexTradeoffDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// An index trades write cost for read speed; volume decides.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> IndexTradeoffDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> writesPerSec = <span class="tok-n">1000</span>;
@@ -221,7 +221,7 @@ seat lock (freshness-heavy): cache 6.0 vs no cache 8.7</code></pre></figure>
                     readsPerSec, saved, paid, saved - paid);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>reads 50/s: saved 1000 ms/s, paid 500 ms/s, net +500 ms/s
 reads 10/s: saved 200 ms/s, paid 500 ms/s, net -300 ms/s</code></pre></figure>
@@ -314,7 +314,7 @@ reads 10/s: saved 200 ms/s, paid 500 ms/s, net -300 ms/s</code></pre></figure>
 <p>The loss side: with a 30-second TTL, a read arriving 10 seconds after the entry was cached is inside the TTL (10 &lt; 30), so it is served from cache and can be up to 30 seconds stale. At age 30 or more, the entry expires and the read goes back to the origin.</p>
 <h3 id="en-scoring-the-decision-in-code"><a href="#en-scoring-the-decision-in-code" tabindex="-1">Scoring the decision in code</a></h3>
 <p>The same two options, cache or no cache, scored under two workloads. Scores are judgement inputs from 0 to 10; the weights are the workload talking. Guess first: does the winner change between the menu and the seat lock?</p>
-<figure class="code"><figcaption><span>TradeoffDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Same options, different weights: the workload flips the decision.</span>
+<figure class="code code--runnable"><figcaption><span>TradeoffDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Same options, different weights: the workload flips the decision.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> TradeoffDemo {
     <span class="tok-k">static</span> <span class="tok-k">double</span> score(<span class="tok-k">double</span> wLatency, <span class="tok-k">double</span> wFresh, <span class="tok-k">double</span> wCost,
                         <span class="tok-k">int</span> latency, <span class="tok-k">int</span> fresh, <span class="tok-k">int</span> cost) {
@@ -335,7 +335,7 @@ reads 10/s: saved 200 ms/s, paid 500 ms/s, net -300 ms/s</code></pre></figure>
         System.out.printf(<span class="tok-s">&quot;seat lock (freshness-heavy): cache %.1f vs no cache %.1f%n&quot;</span>,
                 score(<span class="tok-n">0.2</span>, <span class="tok-n">0.7</span>, <span class="tok-n">0.1</span>, <span class="tok-n">9</span>, <span class="tok-n">5</span>, <span class="tok-n">7</span>), score(<span class="tok-n">0.2</span>, <span class="tok-n">0.7</span>, <span class="tok-n">0.1</span>, <span class="tok-n">4</span>, <span class="tok-n">10</span>, <span class="tok-n">9</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>hit rate 0% -&gt; total 4000 ms
 hit rate 50% -&gt; total 2100 ms
@@ -344,7 +344,7 @@ hit rate 95% -&gt; total 390 ms
 menu (latency-heavy): cache 7.6 vs no cache 6.7
 seat lock (freshness-heavy): cache 6.0 vs no cache 8.7</code></pre></figure>
 <p>The second program prices an index the same way: it saves 20 ms per read and costs 0.5 ms per write, at 1,000 writes per second. Guess where it stops paying.</p>
-<figure class="code"><figcaption><span>IndexTradeoffDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// An index trades write cost for read speed; volume decides.</span>
+<figure class="code code--runnable"><figcaption><span>IndexTradeoffDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// An index trades write cost for read speed; volume decides.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> IndexTradeoffDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> writesPerSec = <span class="tok-n">1000</span>;
@@ -357,7 +357,7 @@ seat lock (freshness-heavy): cache 6.0 vs no cache 8.7</code></pre></figure>
                     readsPerSec, saved, paid, saved - paid);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>reads 50/s: saved 1000 ms/s, paid 500 ms/s, net +500 ms/s
 reads 10/s: saved 200 ms/s, paid 500 ms/s, net -300 ms/s</code></pre></figure>
@@ -413,6 +413,6 @@ reads 10/s: saved 200 ms/s, paid 500 ms/s, net -300 ms/s</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

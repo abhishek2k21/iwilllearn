@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -171,7 +171,7 @@
 <p>Naam class badalta ho to factory chuno. Ek hi class ke optional parts hon to builder chuno. Dono ek saath tab jab meal ka type bhi naam se aaye aur us type ke andar kai optional parts hon.</p>
 <h3 id="hi-singleton-aur-jab-pattern-hi-problem-hai"><a href="#hi-singleton-aur-jab-pattern-hi-problem-hai" tabindex="-1">Singleton, aur jab pattern hi problem hai</a></h3>
 <p>Singleton ek class ka sirf ek object banne deta hai aur wahi object har caller ko deta hai. Yeh sach mein ek hi resource par sahi baithta hai, aur baaki jagah dhokha deta hai, kyunki shared object class ke bhesh mein global state hota hai. Neeche wale counter ko dekho: doosra <code>get</code> naya counter nahi banata, isliye ek reference se kiya badlaav doosre se bhi dikhta hai. Tests mein ek test ka bacha hua count agle test ka shuru ka count ban jaata hai, aur tests ka order matter karne lagta hai.</p>
-<figure class="code"><figcaption><span>OneCounter.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Counter {
+<figure class="code code--runnable"><figcaption><span>OneCounter.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Counter {
     <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Counter ONE = <span class="tok-k">new</span> Counter();
     <span class="tok-k">int</span> count;
 
@@ -192,14 +192,14 @@
         second.count++;
         System.out.println(first.count);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <p>Yeh patterns kab na use karein:</p>
 <ul><li>Ek meal type aur ek caller ho, to caller mein <code>new VegPlate()</code> us factory se chhota aur saaf hai jo hamesha wahi class deti hai. Factory apni jagah tab kamaati hai jab type runtime par naam se chuna jaaye ya banane ka rule shared ho.</li><li>Do required fields hon aur optional koi na ho, to constructor sab keh deta hai. Us class ke liye builder boilerplate hai jo validate karna bhi bhool sakta hai, isliye <code>build()</code> ko aadha bana object dene ke badle missing required part par mana karna chahiye.</li><li>Jis service ko tests mein fake karna ho uske liye singleton mat banao: object ko constructor se pass karo, jaise ISP aur DIP chapter mein desk ko milta hai. <code>main</code> ka banaya ek shared instance wahi ek object deta hai bina use tests se chhupaye.</li></ul>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Caller <code>veg</code>, <code>egg</code>, aur <code>soup</code> maangta hai. Teeno lines kya hongi? Output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>MealDesk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> MealPlate {
+<figure class="code code--runnable"><figcaption><span>MealDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> MealPlate {
     String plate();
 }
 
@@ -235,14 +235,14 @@
         MealPlate missing = MealMaker.make(<span class="tok-s">&quot;soup&quot;</span>);
         System.out.println(missing == <span class="tok-l">null</span> ? <span class="tok-s">&quot;refused soup&quot;</span> : missing.plate());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>veg thali
 egg thali
 refused soup</code></pre></figure>
 <p><code>&quot;veg&quot;</code> <code>VegPlate</code> hai, <code>plate()</code> <code>veg thali</code> hai. <code>&quot;egg&quot;</code> <code>EggPlate</code> hai, <code>egg thali</code> hai. <code>&quot;soup&quot;</code> kisi branch mein nahi hai, factory <code>null</code> deti hai. <code>main</code> <code>null</code> dekhta hai aur <code>refused soup</code> print karta hai. <code>plate()</code> us teesri line pe chalta hi nahi.</p>
 <p>Ab do burgers. Ek mein sauce <code>mint</code> hai. Doosre mein sauce call nahi hai. Dono <code>describe</code> lines kya hongi? Output se pehle guess karo.</p>
-<figure class="code"><figcaption><span>BurgerOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> BurgerStack {
+<figure class="code code--runnable"><figcaption><span>BurgerOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> BurgerStack {
     String bun = <span class="tok-s">&quot;plain&quot;</span>;
     String patty = <span class="tok-s">&quot;missing&quot;</span>;
     String sauce = <span class="tok-s">&quot;none&quot;</span>;
@@ -283,7 +283,7 @@ refused soup</code></pre></figure>
         System.out.println(full.describe());
         System.out.println(bare.describe());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>sesame bean mint
 sesame bean none</code></pre></figure>
@@ -363,7 +363,7 @@ sesame bean none</code></pre></figure>
 <p>Pick a factory when the name changes the class. Pick a builder when one class has optional parts. Use both together only when the meal type comes from a name and that type also has many optional parts.</p>
 <h3 id="en-singleton-and-when-the-pattern-is-the-problem"><a href="#en-singleton-and-when-the-pattern-is-the-problem" tabindex="-1">Singleton, and when the pattern is the problem</a></h3>
 <p>A singleton allows only one object of a class and hands that same object to every caller. That fits a truly single resource, and it misleads everywhere else, because the shared object is global state in a class costume. Watch the counter below: the second <code>get</code> does not make a new counter, so a change through one reference is visible through the other. In tests, one test's leftover count becomes the next test's starting count, and the order of tests starts to matter.</p>
-<figure class="code"><figcaption><span>OneCounter.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Counter {
+<figure class="code code--runnable"><figcaption><span>OneCounter.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Counter {
     <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Counter ONE = <span class="tok-k">new</span> Counter();
     <span class="tok-k">int</span> count;
 
@@ -384,14 +384,14 @@ sesame bean none</code></pre></figure>
         second.count++;
         System.out.println(first.count);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <p>When not to use these patterns:</p>
 <ul><li>One meal type and one caller: <code>new VegPlate()</code> in the caller is shorter and clearer than a factory that only ever returns that class. The factory earns its place when the type is chosen by a name at runtime or the creation rule is shared.</li><li>Two required fields and no optional ones: a constructor says it all. A builder for that class is boilerplate that can also forget to validate, so <code>build()</code> should refuse a missing required part instead of returning a half-made object.</li><li>A singleton for a service you want to fake in tests: pass the object through a constructor instead, like the desk in the ISP and DIP chapter. One shared instance created by <code>main</code> gives the same single object without hiding it from tests.</li></ul>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>The caller asks for <code>veg</code>, <code>egg</code>, and <code>soup</code>. What are the three lines? Guess them before the output.</p>
-<figure class="code"><figcaption><span>MealDesk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">interface</span> MealPlate {
+<figure class="code code--runnable"><figcaption><span>MealDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> MealPlate {
     String plate();
 }
 
@@ -427,14 +427,14 @@ sesame bean none</code></pre></figure>
         MealPlate missing = MealMaker.make(<span class="tok-s">&quot;soup&quot;</span>);
         System.out.println(missing == <span class="tok-l">null</span> ? <span class="tok-s">&quot;refused soup&quot;</span> : missing.plate());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>veg thali
 egg thali
 refused soup</code></pre></figure>
 <p><code>&quot;veg&quot;</code> is a <code>VegPlate</code>, and <code>plate()</code> is <code>veg thali</code>. <code>&quot;egg&quot;</code> is an <code>EggPlate</code>, and the line is <code>egg thali</code>. <code>&quot;soup&quot;</code> matches no branch, so the factory returns <code>null</code>. <code>main</code> sees <code>null</code> and prints <code>refused soup</code>. <code>plate()</code> does not run on that third line.</p>
 <p>Now two burgers. One has sauce <code>mint</code>. The other has no sauce call. What are the two <code>describe</code> lines? Guess them before the output.</p>
-<figure class="code"><figcaption><span>BurgerOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> BurgerStack {
+<figure class="code code--runnable"><figcaption><span>BurgerOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> BurgerStack {
     String bun = <span class="tok-s">&quot;plain&quot;</span>;
     String patty = <span class="tok-s">&quot;missing&quot;</span>;
     String sauce = <span class="tok-s">&quot;none&quot;</span>;
@@ -475,7 +475,7 @@ refused soup</code></pre></figure>
         System.out.println(full.describe());
         System.out.println(bare.describe());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>sesame bean mint
 sesame bean none</code></pre></figure>
@@ -525,6 +525,6 @@ sesame bean none</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

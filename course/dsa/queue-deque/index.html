@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -165,7 +165,7 @@
 <h4 id="hi-12-addlast-and-removefirst"><a href="#hi-12-addlast-and-removefirst" tabindex="-1">1.2 addLast and removeFirst</a></h4>
 <p><code>addLast</code> hamesha back par likhta hai aur <code>removeFirst</code> hamesha front se padhta hai—in dono se queue banti hai, jabki <code>addFirst</code> ya <code>removeLast</code> beech mein mila dene se <code>10, 20, 30</code> ka order bigad jaayega.</p>
 <p>Yeh <code>Deque&lt;Integer&gt;</code> hai (raw <code>int</code> nahi), isliye <code>10</code> andar <code>Integer</code> ban kar rehta hai aur <code>println</code> seedha number dikha deta hai.</p>
-<figure class="code"><figcaption><span>QueueDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>QueueDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> QueueDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -178,7 +178,7 @@
         System.out.println(q.removeFirst());
         System.out.println(q.removeFirst());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 20
@@ -193,7 +193,7 @@
 <h4 id="hi-32-read-the-printed-windows"><a href="#hi-32-read-the-printed-windows" tabindex="-1">3.2 Read the printed windows</a></h4>
 <p>Array <code>1, 3, 2, 5, 4</code> hai. <code>k</code> <code>3</code> hai. Pehli window <code>1, 3, 2</code> ka max <code>3</code> hai. Doosri window <code>3, 2, 5</code> ka max <code>5</code> hai. Teesri window <code>2, 5, 4</code> ka max <code>5</code> hai.</p>
 <p>Output ek line hai: <code>3 5 5</code>. Har max pe alag <code>println</code> teen lines bana dega. Woh is file ke expected se match nahi karega. Space tab judta hai jab pehle se koi number pad chuka ho. Pehle <code>3</code> se pehle space nahi aata.</p>
-<figure class="code"><figcaption><span>WindowMax.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>WindowMax.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> WindowMax {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -213,14 +213,14 @@
         }
         System.out.println(out);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3 5 5</code></pre></figure>
 <blockquote class="note"><p>Yaad rakho: queue <code>addLast</code> se peeche jodti hai aur <code>removeFirst</code> se aage nikalti hai. Isliye <code>10</code>, phir <code>20</code>, phir <code>30</code> nikalta hai. Window deque indexes rakhti hai. Bahar wala index front se hatta hai. Chhoti value back se hatti hai. Front ki value max hai: <code>3 5 5</code>.</p></blockquote>
 <h3 id="hi-4-circular-queue"><a href="#hi-4-circular-queue" tabindex="-1">4. Circular queue</a></h3>
 <p>Ghadi ke dial jaisa <code>cap</code> seats ka circle socho: jab <code>tail</code> aakhri seat par pahunch jaaye aur aage ki seats khali ho chuki hon, to sabko <code>O(n)</code> mein khiskane ki jagah <code>tail = (tail + 1) % cap</code> se index <code>0</code> par wrap kar jaate hain (<code>O(1)</code> time). <code>size</code> rakhne se khali (<code>size == 0</code>) aur bhari (<code>size == cap</code>) queue mein farq pata rehta hai.</p>
 <h4 id="hi-41-wrap-around-with-modulo"><a href="#hi-41-wrap-around-with-modulo" tabindex="-1">4.1 Wrap-around with modulo</a></h4>
-<figure class="code"><figcaption><span>CircularQueueDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CircularQueueDemo {
+<figure class="code code--runnable"><figcaption><span>CircularQueueDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CircularQueueDemo {
     <span class="tok-k">static</span> <span class="tok-k">class</span> RingQueue {
         <span class="tok-k">int</span>[] buf;
         <span class="tok-k">int</span> head = <span class="tok-n">0</span>, tail = <span class="tok-n">0</span>, size = <span class="tok-n">0</span>;
@@ -253,7 +253,7 @@
         rq.dequeue();
         System.out.println(rq.dequeue());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 true
@@ -269,7 +269,7 @@ true
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Naye array <code>{4, 2, 1, 5}</code> aur window size <code>k = 2</code> par <code>WindowMax</code> kya print karta hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> yeh <code>4 2 5</code> print karta hai. Size <code>2</code> ki teen windows hain: <code>{4, 2}</code> (max <code>4</code>), <code>{2, 1}</code> (max <code>2</code>), aur <code>{1, 5}</code> (max <code>5</code>).</p>
-<figure class="code"><figcaption><span>Dsa12Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>Dsa12Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa12Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -289,12 +289,12 @@ true
         }
         System.out.println(out);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4 2 5</code></pre></figure></div></details>
 <ol start="2"><li>Nayi values <code>5</code> phir <code>15</code> par, <code>push</code> aur <code>pop</code> isi <code>ArrayDeque</code> ko stack kaise bana dete hain, jabki <code>addLast</code> aur <code>removeFirst</code> queue banate hain?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>push</code> aur <code>pop</code> ek hi side use karte hain, isliye pehla pop <code>15</code> hai. <code>addLast</code> peeche jodta hai aur <code>removeFirst</code> aage nikalta hai, isliye pehla remove <code>5</code> hai. Dono <code>5</code> phir <code>15</code> rakhte hain. Stack last in first out hai. Queue first in first out hai.</p>
-<figure class="code"><figcaption><span>Dsa12Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>Dsa12Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa12Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -308,13 +308,13 @@ true
         System.out.println(stack.pop());
         System.out.println(queue.removeFirst());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>15
 5</code></pre></figure></div></details>
 <ol start="3"><li>Khali deque pe ek extra <code>removeFirst</code> kya karta hai, aur is demo mein teen remove safe kyun hain?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> extra <code>removeFirst</code> <code>NoSuchElementException</code> deta hai. Teen removes safe hain kyunki teen adds pehle ho chuke hain: <code>10</code>, <code>20</code>, <code>30</code>. Har remove se pehle andar ek number pada hai. Chautha remove khali deque pe hai.</p>
-<figure class="code"><figcaption><span>Dsa12Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>Dsa12Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa12Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -333,7 +333,7 @@ true
             System.out.println(ex.getClass().getSimpleName());
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 20
@@ -399,7 +399,7 @@ NoSuchElementException</code></pre></figure></div></details>
 <h4 id="en-12-addlast-and-removefirst"><a href="#en-12-addlast-and-removefirst" tabindex="-1">1.2 addLast and removeFirst</a></h4>
 <p><code>addLast</code> always writes at the back and <code>removeFirst</code> always reads from the front—together those two calls make a queue, whereas mixing in <code>addFirst</code> or <code>removeLast</code> would break the <code>10, 20, 30</code> order.</p>
 <p>Because this is a <code>Deque&lt;Integer&gt;</code> rather than raw <code>int</code>, <code>10</code> is autoboxed as an <code>Integer</code>, and <code>println</code> prints the number directly.</p>
-<figure class="code"><figcaption><span>QueueDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>QueueDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> QueueDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -412,7 +412,7 @@ NoSuchElementException</code></pre></figure></div></details>
         System.out.println(q.removeFirst());
         System.out.println(q.removeFirst());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 20
@@ -427,7 +427,7 @@ NoSuchElementException</code></pre></figure></div></details>
 <h4 id="en-32-read-the-printed-windows"><a href="#en-32-read-the-printed-windows" tabindex="-1">3.2 Read the printed windows</a></h4>
 <p>The array is <code>1, 3, 2, 5, 4</code>. <code>k</code> is <code>3</code>. The max of the first window <code>1, 3, 2</code> is <code>3</code>. The max of <code>3, 2, 5</code> is <code>5</code>. The max of <code>2, 5, 4</code> is <code>5</code>.</p>
 <p>The output is one line: <code>3 5 5</code>. A separate <code>println</code> for each max would make three lines. That would not match the expected output of this file. A space is added only when a number is already there. No space comes before the first <code>3</code>.</p>
-<figure class="code"><figcaption><span>WindowMax.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>WindowMax.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> WindowMax {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -447,14 +447,14 @@ NoSuchElementException</code></pre></figure></div></details>
         }
         System.out.println(out);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3 5 5</code></pre></figure>
 <blockquote class="note"><p>Remember this: a queue joins at the back with <code>addLast</code> and leaves from the front with <code>removeFirst</code>. That is why <code>10</code>, then <code>20</code>, then <code>30</code> come out. The window deque stores indexes. An outside index leaves from the front. A smaller value leaves from the back. The front value is the max: <code>3 5 5</code>.</p></blockquote>
 <h3 id="en-4-circular-queue"><a href="#en-4-circular-queue" tabindex="-1">4. Circular queue</a></h3>
 <p>Think of a clock face with <code>cap</code> seats: when <code>tail</code> reaches the last seat and seats at the front have emptied, instead of shifting everyone forward in <code>O(n)</code>, <code>tail = (tail + 1) % cap</code> wraps around to index <code>0</code> in <code>O(1)</code> time. Tracking <code>size</code> tells apart an empty queue (<code>size == 0</code>) from a full queue (<code>size == cap</code>).</p>
 <h4 id="en-41-wrap-around-with-modulo"><a href="#en-41-wrap-around-with-modulo" tabindex="-1">4.1 Wrap-around with modulo</a></h4>
-<figure class="code"><figcaption><span>CircularQueueDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CircularQueueDemo {
+<figure class="code code--runnable"><figcaption><span>CircularQueueDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CircularQueueDemo {
     <span class="tok-k">static</span> <span class="tok-k">class</span> RingQueue {
         <span class="tok-k">int</span>[] buf;
         <span class="tok-k">int</span> head = <span class="tok-n">0</span>, tail = <span class="tok-n">0</span>, size = <span class="tok-n">0</span>;
@@ -487,7 +487,7 @@ NoSuchElementException</code></pre></figure></div></details>
         rq.dequeue();
         System.out.println(rq.dequeue());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 true
@@ -503,7 +503,7 @@ true
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>On a new array <code>{4, 2, 1, 5}</code> with window size <code>k = 2</code>, what does <code>WindowMax</code> print?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> It prints <code>4 2 5</code>. The three windows of size <code>2</code> are <code>{4, 2}</code> (max <code>4</code>), <code>{2, 1}</code> (max <code>2</code>), and <code>{1, 5}</code> (max <code>5</code>).</p>
-<figure class="code"><figcaption><span>Dsa12Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>Dsa12Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa12Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -523,12 +523,12 @@ true
         }
         System.out.println(out);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4 2 5</code></pre></figure></div></details>
 <ol start="2"><li>On new values <code>5</code> then <code>15</code>, how do <code>push</code> and <code>pop</code> turn this same <code>ArrayDeque</code> into a stack, while <code>addLast</code> and <code>removeFirst</code> make a queue?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>push</code> and <code>pop</code> use one side, so the first pop is <code>15</code>. <code>addLast</code> adds at the back and <code>removeFirst</code> removes from the front, so the first remove is <code>5</code>. Both store <code>5</code> then <code>15</code>. A stack is last in, first out. A queue is first in, first out.</p>
-<figure class="code"><figcaption><span>Dsa12Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>Dsa12Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa12Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -542,13 +542,13 @@ true
         System.out.println(stack.pop());
         System.out.println(queue.removeFirst());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>15
 5</code></pre></figure></div></details>
 <ol start="3"><li>What does one extra <code>removeFirst</code> do on an empty deque, and why are the three removes in this demo safe?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> The extra <code>removeFirst</code> throws <code>NoSuchElementException</code>. The three removes are safe because three adds already happened: <code>10</code>, <code>20</code>, and <code>30</code>. A number is inside before each remove. The fourth remove hits an empty deque.</p>
-<figure class="code"><figcaption><span>Dsa12Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
+<figure class="code code--runnable"><figcaption><span>Dsa12Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayDeque;
 <span class="tok-k">import</span> java.util.Deque;
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa12Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -567,7 +567,7 @@ true
             System.out.println(ex.getClass().getSimpleName());
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>10
 20
@@ -609,6 +609,6 @@ NoSuchElementException</code></pre></figure></div></details>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

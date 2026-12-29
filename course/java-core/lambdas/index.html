@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -173,7 +173,7 @@ Charge charge  = (extra) -&gt; {                <span class="tok-c">// block bod
 <p>Example section ka <code>LambdaThisDemo</code> program teeno cheezein ek saath dikhata hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle do single-method interfaces (<code>Greeting</code> aur <code>Charge</code>) ko lambdas se implement karein, jisme effectively final local variable <code>fee</code> capture hota hai.</p>
-<figure class="code"><figcaption><span>LambdaGreet.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LambdaGreet {
+<figure class="code code--runnable"><figcaption><span>LambdaGreet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LambdaGreet {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the lambda is the hello method</span>
         Greeting greet = name -&gt; <span class="tok-s">&quot;Hello, &quot;</span> + name;
@@ -190,13 +190,13 @@ Charge charge  = (extra) -&gt; {                <span class="tok-c">// block bod
 
 <span class="tok-k">interface</span> Charge {
     <span class="tok-k">int</span> total(<span class="tok-k">int</span> extra);
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello, Meera
 50</code></pre></figure>
 <p><code>fee</code> <code>40</code> par set hai aur kabhi reassign nahi hua, isliye <code>extra -&gt; fee + extra</code> use legally capture karke <code>10</code> pass karne par <code>50</code> return karta hai.</p>
 <p>Agla, ek boolean predicate interface <code>Pass</code> implement karein.</p>
-<figure class="code"><figcaption><span>LambdaPass.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LambdaPass {
+<figure class="code code--runnable"><figcaption><span>LambdaPass.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LambdaPass {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// a second interface, still one method</span>
         Pass pass = marks -&gt; marks &gt;= <span class="tok-n">40</span>;
@@ -207,7 +207,7 @@ Charge charge  = (extra) -&gt; {                <span class="tok-c">// block bod
 
 <span class="tok-k">interface</span> Pass {
     <span class="tok-k">boolean</span> ok(<span class="tok-k">int</span> marks);
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
@@ -215,7 +215,7 @@ false</code></pre></figure>
 <p><code>fee</code> <code>40</code> hai, aur lambda <code>extra -&gt; fee + extra</code> hai. <code>total(10)</code> kya print karega, aur lambda banane se pehle <code>fee = 0;</code> likhne par kya hoga?</p>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Yeh <code>50</code> print karega. <code>fee = 0;</code> karne se compile error aayega kyunki captured local variables ka effectively final hona zaroori hai.</p></div></details>
 <p>Anonymous class ke ulat (jahan <code>this</code> anonymous object ko point karta hai), lambda ke andar <code>this</code> <strong>enclosing class instance</strong> ko point karta hai. <code>@FunctionalInterface</code> optional hai, par lagane se agar koi doosra abstract method jode to <code>javac</code> turant error deta hai.</p>
-<figure class="code"><figcaption><span>LambdaThisDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-a">@FunctionalInterface</span>
+<figure class="code code--runnable"><figcaption><span>LambdaThisDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-a">@FunctionalInterface</span>
 <span class="tok-k">interface</span> Formatter {
     String apply(String text);
 }
@@ -235,7 +235,7 @@ false</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         System.out.println(<span class="tok-k">new</span> LambdaThisDemo().run());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>HI Meera</code></pre></figure>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
@@ -314,7 +314,7 @@ Charge charge  = (extra) -&gt; {                <span class="tok-c">// block bod
 <p>The <code>LambdaThisDemo</code> program in the Example section shows all three together.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, implement two single-method interfaces (<code>Greeting</code> and <code>Charge</code>) with lambdas, including capturing an effectively final local variable <code>fee</code>.</p>
-<figure class="code"><figcaption><span>LambdaGreet.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LambdaGreet {
+<figure class="code code--runnable"><figcaption><span>LambdaGreet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LambdaGreet {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the lambda is the hello method</span>
         Greeting greet = name -&gt; <span class="tok-s">&quot;Hello, &quot;</span> + name;
@@ -331,13 +331,13 @@ Charge charge  = (extra) -&gt; {                <span class="tok-c">// block bod
 
 <span class="tok-k">interface</span> Charge {
     <span class="tok-k">int</span> total(<span class="tok-k">int</span> extra);
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello, Meera
 50</code></pre></figure>
 <p><code>fee</code> stays <code>40</code> and is never reassigned, so <code>extra -&gt; fee + extra</code> captures it legally and returns <code>50</code> when called with <code>10</code>.</p>
 <p>Next, implement a boolean predicate interface <code>Pass</code>.</p>
-<figure class="code"><figcaption><span>LambdaPass.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LambdaPass {
+<figure class="code code--runnable"><figcaption><span>LambdaPass.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LambdaPass {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// a second interface, still one method</span>
         Pass pass = marks -&gt; marks &gt;= <span class="tok-n">40</span>;
@@ -348,7 +348,7 @@ Charge charge  = (extra) -&gt; {                <span class="tok-c">// block bod
 
 <span class="tok-k">interface</span> Pass {
     <span class="tok-k">boolean</span> ok(<span class="tok-k">int</span> marks);
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
@@ -356,7 +356,7 @@ false</code></pre></figure>
 <p><code>fee</code> is <code>40</code>, and the lambda is <code>extra -&gt; fee + extra</code>. What does <code>total(10)</code> print, and what happens if you reassign <code>fee = 0;</code> before creating the lambda?</p>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>It prints <code>50</code>. Reassigning <code>fee = 0;</code> causes a compile error because captured local variables must be effectively final.</p></div></details>
 <p>Unlike an anonymous class (where <code>this</code> points to the anonymous instance), <code>this</code> inside a lambda refers to the <strong>enclosing class instance</strong>. Adding <code>@FunctionalInterface</code> is optional, yet it asks <code>javac</code> to fail fast if someone adds a second abstract method.</p>
-<figure class="code"><figcaption><span>LambdaThisDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-a">@FunctionalInterface</span>
+<figure class="code code--runnable"><figcaption><span>LambdaThisDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-a">@FunctionalInterface</span>
 <span class="tok-k">interface</span> Formatter {
     String apply(String text);
 }
@@ -376,7 +376,7 @@ false</code></pre></figure>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         System.out.println(<span class="tok-k">new</span> LambdaThisDemo().run());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>HI Meera</code></pre></figure>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
@@ -423,6 +423,6 @@ false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

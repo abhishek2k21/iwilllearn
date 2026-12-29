@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -175,7 +175,7 @@
 <p>Kaun sa chunoon? Queue ko bound karo aur rejection ka behaviour soch kar chuno. Unbounded queue overload ko tab tak chhupati hai jab tak memory khatam na ho jaye.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p><code>submit</code> calculation deta hai. <code>get</code> result ka wait karta hai. <code>shutdown</code> <code>finally</code> mein hai. Line guess karo.</p>
-<figure class="code"><figcaption><span>PoolResult.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
+<figure class="code code--runnable"><figcaption><span>PoolResult.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
 <span class="tok-k">import</span> java.util.concurrent.Executors;
 <span class="tok-k">import</span> java.util.concurrent.Future;
 <span class="tok-k">public</span> <span class="tok-k">class</span> PoolResult {
@@ -189,12 +189,12 @@
             pool.shutdown();
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p>Worker <code>100</code> nikalta hai. <code>get</code> woh number <code>main</code> ko deta hai. Print uske baad hai. <code>finally</code> pool shut down karta hai, isliye non-daemon worker process ko pakad kar nahi baithta. <code>get</code> hata do to <code>main</code> ke paas <code>100</code> hai hi nahi.</p>
 <p>Ek worker queue ko submission order mein chalata hai. Dono lines guess karo.</p>
-<figure class="code"><figcaption><span>PoolOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
+<figure class="code code--runnable"><figcaption><span>PoolOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
 <span class="tok-k">import</span> java.util.concurrent.Executors;
 <span class="tok-k">import</span> java.util.concurrent.Future;
 <span class="tok-k">public</span> <span class="tok-k">class</span> PoolOrder {
@@ -210,13 +210,13 @@
             pool.shutdown();
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>first
 second</code></pre></figure>
 <p>Pehla task <code>first</code> print karke return hota hai. Uske baad hi wahi worker <code>second</code> chalata hai. Do workers yeh order nahi dete. Dono <code>get</code> <code>main</code> ko tab tak rokte hain jab tak prints ho chuke hon. <code>shutdown</code> worker ko exit karne deta hai.</p>
 <p>Ek worker busy hai, ek task queue mein hai, aur teesra aa jata hai. Dono lines guess karo.</p>
-<figure class="code"><figcaption><span>RejectedTask.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ArrayBlockingQueue;
+<figure class="code code--runnable"><figcaption><span>RejectedTask.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ArrayBlockingQueue;
 <span class="tok-k">import</span> java.util.concurrent.CountDownLatch;
 <span class="tok-k">import</span> java.util.concurrent.RejectedExecutionException;
 <span class="tok-k">import</span> java.util.concurrent.ThreadPoolExecutor;
@@ -248,7 +248,7 @@ second</code></pre></figure>
         pool.awaitTermination(<span class="tok-n">5</span>, TimeUnit.SECONDS);
         System.out.println(<span class="tok-s">&quot;done&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>rejected
 done</code></pre></figure>
@@ -336,7 +336,7 @@ done</code></pre></figure>
 <p>Which one should you pick? Bound the queue and choose the rejection behaviour on purpose. An unbounded queue hides overload until memory runs out.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p><code>submit</code> hands over the calculation. <code>get</code> waits for the result. <code>shutdown</code> is in <code>finally</code>. Guess the line.</p>
-<figure class="code"><figcaption><span>PoolResult.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
+<figure class="code code--runnable"><figcaption><span>PoolResult.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
 <span class="tok-k">import</span> java.util.concurrent.Executors;
 <span class="tok-k">import</span> java.util.concurrent.Future;
 <span class="tok-k">public</span> <span class="tok-k">class</span> PoolResult {
@@ -350,12 +350,12 @@ done</code></pre></figure>
             pool.shutdown();
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p>The worker computes <code>100</code>. <code>get</code> gives that number to <code>main</code>. The print comes after that. <code>finally</code> shuts the pool down, so the non-daemon worker does not sit there holding the process. Remove <code>get</code> and <code>main</code> does not have <code>100</code>.</p>
 <p>One worker runs the queue in submission order. Guess both lines.</p>
-<figure class="code"><figcaption><span>PoolOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
+<figure class="code code--runnable"><figcaption><span>PoolOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
 <span class="tok-k">import</span> java.util.concurrent.Executors;
 <span class="tok-k">import</span> java.util.concurrent.Future;
 <span class="tok-k">public</span> <span class="tok-k">class</span> PoolOrder {
@@ -371,13 +371,13 @@ done</code></pre></figure>
             pool.shutdown();
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>first
 second</code></pre></figure>
 <p>The first task prints <code>first</code> and returns. Only then does that same worker run <code>second</code>. Two workers do not give this order. Both <code>get</code> calls hold <code>main</code> until the prints have happened. <code>shutdown</code> lets the worker exit.</p>
 <p>One worker is busy, one task is queued, and a third arrives. Guess both lines.</p>
-<figure class="code"><figcaption><span>RejectedTask.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ArrayBlockingQueue;
+<figure class="code code--runnable"><figcaption><span>RejectedTask.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ArrayBlockingQueue;
 <span class="tok-k">import</span> java.util.concurrent.CountDownLatch;
 <span class="tok-k">import</span> java.util.concurrent.RejectedExecutionException;
 <span class="tok-k">import</span> java.util.concurrent.ThreadPoolExecutor;
@@ -409,7 +409,7 @@ second</code></pre></figure>
         pool.awaitTermination(<span class="tok-n">5</span>, TimeUnit.SECONDS);
         System.out.println(<span class="tok-s">&quot;done&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>rejected
 done</code></pre></figure>
@@ -463,6 +463,6 @@ done</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -182,7 +182,7 @@
 <ul><li><strong>Hot partition.</strong> Ring keys ki <em>sankhya</em> baantta hai, traffic nahi. Ek viral key ek hi server ko peet ti hai; saamne cache, read traffic ke liye read replicas, ya key todna padega.</li><li><strong>Vnode imbalance.</strong> Vnodes kam hon ya hash jama kar de, toh ek server <code>1/N</code> se kahin zyada le leta hai. Balance statistical hai, guarantee nahi.</li><li><strong>Failure par load shift.</strong> Mare server ka hissa vnodes se phail jaata hai, lekin har bacha server badhta hai — traffic key hisse ke hisaab se ho toh 4 mein se 1 mar jaaye toh har bacha lagbhag 25% se lagbhag 33% traffic par jaata hai. Headroom rakho, warna ek failure doosre ko girayega.</li><li><strong>Hash quality.</strong> Hash har node par ek jaisa ho, keys ko achhe se phailaye aur restart par wahi rahe. Kamzor hash (key ka sirf pehla akshar) sab ek slice mein jama kar deta hai. Production mein aksar MurmurHash ya xxHash chalta hai; example MD5 use karta hai kyunki woh JDK mein hai aur deterministic hai.</li></ul>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Yeh program 4 servers (har ke 150 vnodes) ki ring banata hai, paanchva add karta hai, aur 10,000 keys mein hilin keys gin ta hai. Pehle andaaza lagao: theory kehti hai lagbhag 20% banam lagbhag 80%.</p>
-<figure class="code"><figcaption><span>ConsistentHashRing.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
+<figure class="code code--runnable"><figcaption><span>ConsistentHashRing.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
 <span class="tok-k">import</span> java.security.MessageDigest;
 <span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
@@ -262,7 +262,7 @@
                 movedRing, movedRing * <span class="tok-n">100.0</span> / keys);
         System.out.println(<span class="tok-s">&quot;replicas for user:101: &quot;</span> + replicas(ring4, <span class="tok-s">&quot;user:101&quot;</span>, <span class="tok-n">3</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>keys=10000
 mod-N moved: 8018 (80.18%)
@@ -270,7 +270,7 @@ ring moved: 2074 (20.74%)
 replicas for user:101: [node-A, node-D, node-C]</code></pre></figure>
 <p>Line by line: <code>hash</code> har string ko <code>0</code> se <code>2^32 - 1</code> tak ki position banata hai, har run mein wahi, kyunki MD5 deterministic hai. <code>buildRing</code> har server ki 150 positions sorted <code>TreeMap</code> mein rakhta hai. <code>owner</code> key par ya uske baad ki pehli position leta hai, ant ke baad lapet kar. <code>replicas</code> clockwise chal kar 3 alag servers rakhta hai. <code>main</code> dono rings ke owner aur <code>hash % 4</code> banam <code>hash % 5</code> ki tulna karta hai.</p>
 <p>Doosra program bina hashing ke hai: servers 10, 40, 70 par, chaar keys, phir D 60 par judta hai. Output padhne se pehle andaaza lagao ki kaun si keys hilengi.</p>
-<figure class="code"><figcaption><span>RingWalk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeMap;
+<figure class="code code--runnable"><figcaption><span>RingWalk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> RingWalk {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -297,7 +297,7 @@ replicas for user:101: [node-A, node-D, node-C]</code></pre></figure>
         }
         <span class="tok-k">return</span> entry.getValue();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>5 -&gt; A
 25 -&gt; B
@@ -403,7 +403,7 @@ after adding D at 60:
 <ul><li><strong>Hot partition.</strong> The ring balances key <em>count</em>, not traffic. One viral key hammers one server; no ring fixes that. You need caching in front, read replicas for read traffic, or splitting the key.</li><li><strong>Vnode imbalance.</strong> Too few vnodes, or a clustering hash, leaves one server far above <code>1/N</code>. Balance is statistical, never guaranteed.</li><li><strong>Failure load shift.</strong> A dead server's share spreads via vnodes, but each survivor still grows — if traffic follows key share, 4 losing 1 takes each from about 25% to about 33% of traffic. Keep headroom, or one failure cascades.</li><li><strong>Hash quality.</strong> Every node must use the same hash; it must spread keys evenly and be stable across restarts. A weak hash (only the key's first character) clusters everything into one slice. Production systems often use MurmurHash or xxHash; the example uses MD5 because it is in the JDK and deterministic.</li></ul>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>This program builds a 4-server ring (150 vnodes each), adds a fifth, and counts moved keys among 10,000, under the ring and <code>hash % N</code>. Guess first: theory says about 20% against about 80%.</p>
-<figure class="code"><figcaption><span>ConsistentHashRing.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
+<figure class="code code--runnable"><figcaption><span>ConsistentHashRing.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
 <span class="tok-k">import</span> java.security.MessageDigest;
 <span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.List;
@@ -483,7 +483,7 @@ after adding D at 60:
                 movedRing, movedRing * <span class="tok-n">100.0</span> / keys);
         System.out.println(<span class="tok-s">&quot;replicas for user:101: &quot;</span> + replicas(ring4, <span class="tok-s">&quot;user:101&quot;</span>, <span class="tok-n">3</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>keys=10000
 mod-N moved: 8018 (80.18%)
@@ -491,7 +491,7 @@ ring moved: 2074 (20.74%)
 replicas for user:101: [node-A, node-D, node-C]</code></pre></figure>
 <p>Line by line: <code>hash</code> maps any string to a position in <code>0</code> to <code>2^32 - 1</code>, identical every run because MD5 is deterministic. <code>buildRing</code> stores 150 positions per server in a sorted <code>TreeMap</code>. <code>owner</code> takes the first position at or after the key, wrapping past the end. <code>replicas</code> walks clockwise, keeping 3 distinct servers. <code>main</code> compares owners on both rings and <code>hash % 4</code> against <code>hash % 5</code>.</p>
 <p>Second, without hashing: servers at 10, 40, 70, four keys, then D joins at 60. Guess which keys move before reading the output.</p>
-<figure class="code"><figcaption><span>RingWalk.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeMap;
+<figure class="code code--runnable"><figcaption><span>RingWalk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.TreeMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> RingWalk {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -518,7 +518,7 @@ replicas for user:101: [node-A, node-D, node-C]</code></pre></figure>
         }
         <span class="tok-k">return</span> entry.getValue();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>5 -&gt; A
 25 -&gt; B
@@ -583,6 +583,6 @@ after adding D at 60:
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

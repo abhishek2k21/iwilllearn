@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -181,7 +181,7 @@
 <p>Availability ka hisaab: 99.9% wali ek service saal mein lagbhag 8.8 ghante down rehti hai. Synchronous chain guna karti hai: do services 0.999 x 0.999 = 99.80% deti hain, lagbhag 17.5 ghante; paanch lagbhag 99.50% deti hain, lagbhag 43.7 ghante. Chain utni hi available hai jitna guna hai, average kabhi nahi.</p>
 <h3 id="hi-code-mein-availability-chain"><a href="#hi-code-mein-availability-chain" tabindex="-1">Code mein availability chain</a></h3>
 <p>Pehle guess karo: 99.9% wali paanch services, synchronously chained. Chain 99.9% ke paas hai, ya saaf neeche?</p>
-<figure class="code"><figcaption><span>AvailabilityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Synchronous chains multiply availability; hops add latency.</span>
+<figure class="code code--runnable"><figcaption><span>AvailabilityDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Synchronous chains multiply availability; hops add latency.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> AvailabilityDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> hopMs = <span class="tok-n">4</span>;
@@ -195,7 +195,7 @@
                     n, chain * <span class="tok-n">100</span>, downHours);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>monolith path: 1 hop -&gt; 4 ms
 split path: 2 hops -&gt; 8 ms
@@ -205,7 +205,7 @@ chain of 3 at 99.9% -&gt; 99.70% up, 26.3 h down/year
 chain of 4 at 99.9% -&gt; 99.60% up, 35.0 h down/year
 chain of 5 at 99.9% -&gt; 99.50% up, 43.7 h down/year</code></pre></figure>
 <p>Dusra program strangler shift chhoti shakal mein hai: 100 requests mein se badhta hissa nayi service par jaata hai aur monolith baaki rakhta hai, isliye koi bhi hissa wapas liya ja sakta hai.</p>
-<figure class="code"><figcaption><span>StranglerDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Strangler fig: shift traffic to the new service in slices.</span>
+<figure class="code code--runnable"><figcaption><span>StranglerDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Strangler fig: shift traffic to the new service in slices.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> StranglerDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">for</span> (<span class="tok-k">int</span> percent : <span class="tok-k">new</span> <span class="tok-k">int</span>[]{<span class="tok-n">0</span>, <span class="tok-n">10</span>, <span class="tok-n">50</span>, <span class="tok-n">100</span>}) {
@@ -219,7 +219,7 @@ chain of 5 at 99.9% -&gt; 99.50% up, 43.7 h down/year</code></pre></figure>
                     + <span class="tok-s">&quot; of 100 requests to new service, &quot;</span> + (<span class="tok-n">100</span> - toNew) + <span class="tok-s">&quot; to monolith&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0% rollout: 0 of 100 requests to new service, 100 to monolith
 10% rollout: 10 of 100 requests to new service, 90 to monolith
@@ -317,7 +317,7 @@ chain of 5 at 99.9% -&gt; 99.50% up, 43.7 h down/year</code></pre></figure>
 <p>Availability math: one service at 99.9% is down about 8.8 hours a year. A synchronous chain multiplies: two services give 0.999 x 0.999 = 99.80%, about 17.5 hours; five give about 99.50%, about 43.7 hours. The chain is only as available as the product, never the average.</p>
 <h3 id="en-availability-chain-in-code"><a href="#en-availability-chain-in-code" tabindex="-1">Availability chain in code</a></h3>
 <p>Guess first: five services at 99.9% each, chained synchronously. Is the chain near 99.9%, or clearly below it?</p>
-<figure class="code"><figcaption><span>AvailabilityDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Synchronous chains multiply availability; hops add latency.</span>
+<figure class="code code--runnable"><figcaption><span>AvailabilityDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Synchronous chains multiply availability; hops add latency.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> AvailabilityDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">int</span> hopMs = <span class="tok-n">4</span>;
@@ -331,7 +331,7 @@ chain of 5 at 99.9% -&gt; 99.50% up, 43.7 h down/year</code></pre></figure>
                     n, chain * <span class="tok-n">100</span>, downHours);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>monolith path: 1 hop -&gt; 4 ms
 split path: 2 hops -&gt; 8 ms
@@ -341,7 +341,7 @@ chain of 3 at 99.9% -&gt; 99.70% up, 26.3 h down/year
 chain of 4 at 99.9% -&gt; 99.60% up, 35.0 h down/year
 chain of 5 at 99.9% -&gt; 99.50% up, 43.7 h down/year</code></pre></figure>
 <p>The second program is the strangler shift in miniature: of 100 requests, a growing slice goes to the new service while the monolith keeps the rest, so any slice can be rolled back.</p>
-<figure class="code"><figcaption><span>StranglerDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-c">// Strangler fig: shift traffic to the new service in slices.</span>
+<figure class="code code--runnable"><figcaption><span>StranglerDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-c">// Strangler fig: shift traffic to the new service in slices.</span>
 <span class="tok-k">public</span> <span class="tok-k">class</span> StranglerDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-k">for</span> (<span class="tok-k">int</span> percent : <span class="tok-k">new</span> <span class="tok-k">int</span>[]{<span class="tok-n">0</span>, <span class="tok-n">10</span>, <span class="tok-n">50</span>, <span class="tok-n">100</span>}) {
@@ -355,7 +355,7 @@ chain of 5 at 99.9% -&gt; 99.50% up, 43.7 h down/year</code></pre></figure>
                     + <span class="tok-s">&quot; of 100 requests to new service, &quot;</span> + (<span class="tok-n">100</span> - toNew) + <span class="tok-s">&quot; to monolith&quot;</span>);
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>0% rollout: 0 of 100 requests to new service, 100 to monolith
 10% rollout: 10 of 100 requests to new service, 90 to monolith
@@ -413,6 +413,6 @@ chain of 5 at 99.9% -&gt; 99.50% up, 43.7 h down/year</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

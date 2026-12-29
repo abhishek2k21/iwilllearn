@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -178,7 +178,7 @@ Show     hold(user, codes, now) -&gt; held or refused
 <p>Premium show ke liye alag TTL: TTL ko parameter bana ke bhejo, nayi class mat banao. Price wali seat category: <code>Seat</code> pe price field jod do. Cancellation: BOOKED → AVAILABLE, refund rule ek method mein. Abhi kya nahi banana: recommendation engine, dynamic pricing, ya intezaar karne walon ki queue. Waitlist tab jodo jab product sach mein woh deta ho.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Seat <code>A1</code>: Neha minute 0 pe 10 minute TTL ke saath hold karti hai, Ravi minute 2 pe koshish karta hai, Neha minute 5 pe confirm karti hai, Ravi minute 6 pe phir koshish karta hai. Seat <code>A2</code>: Ravi minute 0 pe hold karta hai lekin minute 11 pe confirm karta hai, phir Neha minute 11 pe hold karti hai. Output se pehle saari chhah line guess karo.</p>
-<figure class="code"><figcaption><span>SeatHold.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Seat {
+<figure class="code code--runnable"><figcaption><span>SeatHold.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Seat {
     <span class="tok-k">final</span> String code;
     String state = <span class="tok-s">&quot;AVAILABLE&quot;</span>; <span class="tok-c">// AVAILABLE, HELD, BOOKED</span>
     String holder;
@@ -228,7 +228,7 @@ Show     hold(user, codes, now) -&gt; held or refused
         System.out.println(a2.confirm(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-n">11</span>));
         System.out.println(a2.hold(<span class="tok-s">&quot;Neha&quot;</span>, <span class="tok-n">11</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A1 held for Neha till 10
 A1 held by Neha
@@ -239,7 +239,7 @@ A2 expired for Ravi
 A2 held for Neha till 21</code></pre></figure>
 <p>Line by line: Neha ka hold expiry 0 + 10 = 10 set karta hai. Ravi minute 2 pe HELD paata hai aur 2 &lt; 10 hai, isliye woh mana sunta hai aur kuch nahi badalta. Neha minute 5 pe, expiry se pehle, confirm karti hai, isliye seat BOOKED ho jaati hai. Ravi minute 6 pe ab <code>taken</code> sunta hai, <code>held by</code> se alag mana, kyunki booked final hai. <code>A2</code> pe Ravi minute 11 pe confirm karta hai, lekin 11 &gt;= 10 hai, isliye hold expired hai, seat AVAILABLE pe wapas aati hai, aur Neha use turant 11 + 10 = 21 tak hold kar sakti hai.</p>
 <p>Ab kai seat ek saath. Neha <code>A1</code> aur <code>A2</code> hold karti hai. Ravi <code>A2</code> aur <code>A3</code> ek saath maangta hai. Phir Ravi <code>A3</code> akeli maangta hai, aur <code>B9</code> maangta hai. Chaar line guess karo, khaaskar yeh ki Ravi ki fail hui group request mein <code>A3</code> ka kya hota hai.</p>
-<figure class="code"><figcaption><span>HoldMany.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<figure class="code code--runnable"><figcaption><span>HoldMany.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">class</span> Show {
@@ -283,7 +283,7 @@ A2 held for Neha till 21</code></pre></figure>
         System.out.println(show.holdAll(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-s">&quot;A3&quot;</span>));
         System.out.println(show.holdAll(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-s">&quot;B9&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>held A1,A2 for Neha
 A2 taken, nothing held for Ravi
@@ -372,7 +372,7 @@ Show     hold(user, codes, now) -&gt; held or refused
 <p>Different TTL for premium shows: pass TTL as a parameter, not a new class. Seat categories with prices: add a price field on <code>Seat</code>. Cancellation: BOOKED → AVAILABLE with a refund rule in one method. What not to build yet: a recommendation engine, dynamic pricing, or a queue of waiting users. Add a waitlist only when the product truly offers one.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Seat <code>A1</code>: Neha holds at minute 0 with a 10-minute TTL, Ravi tries at minute 2, Neha confirms at minute 5, Ravi tries again at minute 6. Seat <code>A2</code>: Ravi holds at minute 0 but confirms at minute 11, then Neha holds at minute 11. Guess all six lines before the output.</p>
-<figure class="code"><figcaption><span>SeatHold.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Seat {
+<figure class="code code--runnable"><figcaption><span>SeatHold.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Seat {
     <span class="tok-k">final</span> String code;
     String state = <span class="tok-s">&quot;AVAILABLE&quot;</span>; <span class="tok-c">// AVAILABLE, HELD, BOOKED</span>
     String holder;
@@ -422,7 +422,7 @@ Show     hold(user, codes, now) -&gt; held or refused
         System.out.println(a2.confirm(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-n">11</span>));
         System.out.println(a2.hold(<span class="tok-s">&quot;Neha&quot;</span>, <span class="tok-n">11</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A1 held for Neha till 10
 A1 held by Neha
@@ -433,7 +433,7 @@ A2 expired for Ravi
 A2 held for Neha till 21</code></pre></figure>
 <p>Line by line: Neha's hold sets expiry 0 + 10 = 10. Ravi at minute 2 finds HELD and 2 &lt; 10, so he is refused and nothing changes. Neha confirms at minute 5, before expiry, so the seat becomes BOOKED. Ravi at minute 6 now hears <code>taken</code>, a different refusal from <code>held by</code>, because booked is final. On <code>A2</code>, Ravi confirms at minute 11, but 11 &gt;= 10, so the hold is expired, the seat returns to AVAILABLE, and Neha can hold it at once till 11 + 10 = 21.</p>
 <p>Now many seats at once. Neha holds <code>A1</code> and <code>A2</code>. Ravi asks for <code>A2</code> and <code>A3</code> together. Then Ravi asks for <code>A3</code> alone, and for <code>B9</code>. Guess the four lines, especially what happens to <code>A3</code> in Ravi's failed group request.</p>
-<figure class="code"><figcaption><span>HoldMany.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
+<figure class="code code--runnable"><figcaption><span>HoldMany.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.LinkedHashMap;
 <span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">class</span> Show {
@@ -477,7 +477,7 @@ A2 held for Neha till 21</code></pre></figure>
         System.out.println(show.holdAll(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-s">&quot;A3&quot;</span>));
         System.out.println(show.holdAll(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-s">&quot;B9&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>held A1,A2 for Neha
 A2 taken, nothing held for Ravi
@@ -529,6 +529,6 @@ no seat B9</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

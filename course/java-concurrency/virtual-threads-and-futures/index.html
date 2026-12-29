@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -171,7 +171,7 @@
 <p>Structured concurrency, jisme ek scope apne child tasks ka malik hota hai aur unhe ek saath cancel karta hai, Java 21 mein JEP 453 ke tehat ek <strong>preview</strong> feature tha: use <code>--enable-preview</code> chahiye tha aur uski API abhi badal sakti thi, isliye use final Java 21 API samajh kar na padhao na uspar nirbhar raho. Upar wala thread-per-request style, har blocking request ke liye ek virtual thread aur aam blocking code, hi final aur supported hissa hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Task virtual thread pe <code>isVirtual</code> print karti hai aur <code>100</code> return karti hai. <code>get</code> doosri line karta hai. Dono lines guess karo.</p>
-<figure class="code"><figcaption><span>VirtualScore.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
+<figure class="code code--runnable"><figcaption><span>VirtualScore.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
 <span class="tok-k">import</span> java.util.concurrent.Executors;
 <span class="tok-k">import</span> java.util.concurrent.Future;
 <span class="tok-k">public</span> <span class="tok-k">class</span> VirtualScore {
@@ -185,13 +185,13 @@
             System.out.println(future.get());
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 100</code></pre></figure>
 <p><code>isVirtual</code> us thread pe <code>true</code> hai jise executor ne start kiya. Task <code>100</code> return karti hai. <code>get</code> uske baad print karta hai, isliye <code>100</code> <code>true</code> se pehle nahi aata. Close executor ka wait karta hai. Id print nahi hoti.</p>
 <p><code>supplyAsync</code> <code>40</code> deta hai. <code>thenApply</code> <code>60</code> jodta hai. <code>join</code> ke baad wali line guess karo.</p>
-<figure class="code"><figcaption><span>NextScore.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.CompletableFuture;
+<figure class="code code--runnable"><figcaption><span>NextScore.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.CompletableFuture;
 <span class="tok-k">public</span> <span class="tok-k">class</span> NextScore {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// join waits until 60 has been added, then main prints</span>
@@ -200,12 +200,12 @@
             .join();
         System.out.println(score);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p>Common pool supplier aur function chalata hai. <code>join</code> <code>main</code> ko rokta hai. Print <code>100</code> hai, <code>40</code> nahi. <code>40</code> agli step ka input hai, line nahi. <code>join</code> hataoge to daemon pool <code>main</code> ke khatam hote hi process ko nahi rokta.</p>
 <p>Supplier exception deta hai, isliye fallback chalta hai. Line guess karo.</p>
-<figure class="code"><figcaption><span>FutureFallback.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.CompletableFuture;
+<figure class="code code--runnable"><figcaption><span>FutureFallback.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.CompletableFuture;
 <span class="tok-k">public</span> <span class="tok-k">class</span> FutureFallback {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the failure becomes 25, then 15 is added</span>
@@ -217,7 +217,7 @@
             .join();
         System.out.println(score);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40</code></pre></figure>
 <p><code>IllegalStateException</code> seedha <code>exceptionally</code> tak jati hai, jo <code>25</code> return karta hai. Chain phir sehatmand hai, isliye <code>thenApply</code> <code>15</code> jodta hai aur <code>join</code> <code>40</code> deta hai. <code>exceptionally</code> na hota to <code>join</code> <code>CompletionException</code> deta aur kuch print nahi hota.</p>
@@ -299,7 +299,7 @@
 <p>Structured concurrency, where a scope owns its child tasks and cancels them together, was a <strong>preview</strong> feature in Java 21 under JEP 453: it needed <code>--enable-preview</code> and its API could still change, so do not teach or depend on it as a final Java 21 API. The thread-per-request style above, one virtual thread per blocking request with ordinary blocking code, is the final, supported part.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>The task prints <code>isVirtual</code> on a virtual thread and returns <code>100</code>. <code>get</code> makes the second line. Guess both lines.</p>
-<figure class="code"><figcaption><span>VirtualScore.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
+<figure class="code code--runnable"><figcaption><span>VirtualScore.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
 <span class="tok-k">import</span> java.util.concurrent.Executors;
 <span class="tok-k">import</span> java.util.concurrent.Future;
 <span class="tok-k">public</span> <span class="tok-k">class</span> VirtualScore {
@@ -313,13 +313,13 @@
             System.out.println(future.get());
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 100</code></pre></figure>
 <p><code>isVirtual</code> is <code>true</code> on the thread the executor started. The task returns <code>100</code>. <code>get</code> prints after that, so <code>100</code> does not arrive before <code>true</code>. Close waits for the executor. No id is printed.</p>
 <p><code>supplyAsync</code> returns <code>40</code>. <code>thenApply</code> adds <code>60</code>. Guess the line after <code>join</code>.</p>
-<figure class="code"><figcaption><span>NextScore.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.CompletableFuture;
+<figure class="code code--runnable"><figcaption><span>NextScore.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.CompletableFuture;
 <span class="tok-k">public</span> <span class="tok-k">class</span> NextScore {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// join waits until 60 has been added, then main prints</span>
@@ -328,12 +328,12 @@
             .join();
         System.out.println(score);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>100</code></pre></figure>
 <p>The common pool runs the supplier and the function. <code>join</code> holds <code>main</code>. The print is <code>100</code>, not <code>40</code>. <code>40</code> is the input of the next step, not a line. Remove <code>join</code> and the daemon pool does not hold the process once <code>main</code> finishes.</p>
 <p>The supplier throws, so the fallback runs. Guess the line.</p>
-<figure class="code"><figcaption><span>FutureFallback.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.CompletableFuture;
+<figure class="code code--runnable"><figcaption><span>FutureFallback.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.CompletableFuture;
 <span class="tok-k">public</span> <span class="tok-k">class</span> FutureFallback {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the failure becomes 25, then 15 is added</span>
@@ -345,7 +345,7 @@
             .join();
         System.out.println(score);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40</code></pre></figure>
 <p>The <code>IllegalStateException</code> skips straight to <code>exceptionally</code>, which returns <code>25</code>. The chain is healthy again, so <code>thenApply</code> adds <code>15</code> and <code>join</code> returns <code>40</code>. Without <code>exceptionally</code>, <code>join</code> would throw <code>CompletionException</code> and nothing would print.</p>
@@ -397,6 +397,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

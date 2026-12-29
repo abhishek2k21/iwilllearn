@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -558,7 +558,7 @@ $ curl -s -X POST localhost:8080/cards -H &quot;Authorization: Bearer $TOKEN&quo
 {&quot;title&quot;:&quot;Validation failed&quot;,&quot;status&quot;:400,&quot;detail&quot;:&quot;request body is invalid&quot;,&quot;fields&quot;:{&quot;name&quot;:&quot;must not be blank&quot;}}</code></pre></figure>
 <p>Line by line: pehli POST bina token <code>401</code> hai, controller tak gayi hi nahi, aur uska body entry point wala ProblemDetail hai, khali nahi. Login ke baad create <code>201</code> hai aur <code>Location: /cards/1</code> nayi row ka pata hai. List mein page ki jaankari saath hai. PUT fee 40 se 55 karta hai. Ravi login to kar sakta hai, par delete par <code>403</code> ProblemDetail hai kyunki woh MEMBER hai. Meera ADMIN hai, uska delete <code>204</code> hai. Uske baad wahi id GET karne par <code>404</code> ProblemDetail hai, aur blank naam par <code>400</code> ProblemDetail jisme <code>fields</code> mein <code>name</code> hai. Dikhaye gaye chaaron error body mein wahi fields hain — <code>title</code>, <code>status</code>, <code>detail</code>, <code>type</code> nahi (<code>400</code> mein <code>fields</code> extra) — Boot 4 advice wali shape se milte hue.</p>
 <p>Do chhote plain-Java program isi service ke do hisaab model karte hain: 15 minute wala token expiry, aur pagination ka page hisaab. Yeh Spring ya JWT library nahi chalate; asli proof upar wala curl flow hai. Guess: <code>true</code> phir <code>false</code>, phir <code>3</code> aur <code>5</code>.</p>
-<figure class="code"><figcaption><span>TokenExpiry.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
+<figure class="code code--runnable"><figcaption><span>TokenExpiry.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
 
 <span class="tok-k">import</span> java.time.Instant;
 <span class="tok-k">import</span> java.time.temporal.ChronoUnit;
@@ -572,11 +572,11 @@ $ curl -s -X POST localhost:8080/cards -H &quot;Authorization: Bearer $TOKEN&quo
         System.out.println(issuedAt.plus(<span class="tok-n">10</span>, ChronoUnit.MINUTES).isBefore(expiresAt));
         System.out.println(issuedAt.plus(<span class="tok-n">16</span>, ChronoUnit.MINUTES).isBefore(expiresAt));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
-<figure class="code"><figcaption><span>PaginationMath.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
+<figure class="code code--runnable"><figcaption><span>PaginationMath.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PaginationMath {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -589,7 +589,7 @@ false</code></pre></figure>
         System.out.println(totalPages);
         System.out.println(itemsOnPage);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 5</code></pre></figure>
@@ -1055,7 +1055,7 @@ $ curl -s -X POST localhost:8080/cards -H &quot;Authorization: Bearer $TOKEN&quo
 {&quot;title&quot;:&quot;Validation failed&quot;,&quot;status&quot;:400,&quot;detail&quot;:&quot;request body is invalid&quot;,&quot;fields&quot;:{&quot;name&quot;:&quot;must not be blank&quot;}}</code></pre></figure>
 <p>Line by line: the first POST without a token is <code>401</code>, never reaches the controller, and its body is the entry point's ProblemDetail, not empty. After login, create is <code>201</code> and <code>Location: /cards/1</code> is the new row's address. The list carries its page information. PUT moves the fee from 40 to 55. Ravi can log in, but his delete is a <code>403</code> ProblemDetail because he is a MEMBER. Meera is ADMIN, so her delete is <code>204</code>. After that, GET on the same id is a <code>404</code> ProblemDetail, and a blank name is a <code>400</code> ProblemDetail with <code>name</code> inside <code>fields</code>. All four error bodies shown carry the same fields — <code>title</code>, <code>status</code>, <code>detail</code>, no <code>type</code> (the <code>400</code> adds <code>fields</code>) — matching the Boot 4 advice shape.</p>
 <p>Two small plain-Java programs model two calculations from this service: the 15-minute token expiry and the pagination page math. They do not run Spring or a JWT library; the real proof is the curl flow above. Guess: <code>true</code> then <code>false</code>, then <code>3</code> and <code>5</code>.</p>
-<figure class="code"><figcaption><span>TokenExpiry.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
+<figure class="code code--runnable"><figcaption><span>TokenExpiry.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
 
 <span class="tok-k">import</span> java.time.Instant;
 <span class="tok-k">import</span> java.time.temporal.ChronoUnit;
@@ -1069,11 +1069,11 @@ $ curl -s -X POST localhost:8080/cards -H &quot;Authorization: Bearer $TOKEN&quo
         System.out.println(issuedAt.plus(<span class="tok-n">10</span>, ChronoUnit.MINUTES).isBefore(expiresAt));
         System.out.println(issuedAt.plus(<span class="tok-n">16</span>, ChronoUnit.MINUTES).isBefore(expiresAt));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
-<figure class="code"><figcaption><span>PaginationMath.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
+<figure class="code code--runnable"><figcaption><span>PaginationMath.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">package</span> dev.learn.library;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PaginationMath {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -1086,7 +1086,7 @@ false</code></pre></figure>
         System.out.println(totalPages);
         System.out.println(itemsOnPage);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 5</code></pre></figure>
@@ -1135,6 +1135,6 @@ false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

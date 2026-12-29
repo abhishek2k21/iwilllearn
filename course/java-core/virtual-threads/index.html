@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -173,7 +173,7 @@ worker.join(); <span class="tok-c">// main yahan rukta hai jab tak worker khatam
 <p>Jab tasks zyada time network I/O, <code>Thread.sleep</code>, ya <code>ReentrantLock</code> jaise <code>java.util.concurrent</code> locks par wait karti hon (jo cleanly unmount hote hain, jabki Java 21 mein <code>synchronized</code> ya kuch file/native calls carrier thread ko pin kar sakte hain) to virtual threads chunein; pure CPU-heavy calculations ke liye platform thread pools hi sahi hain.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle ek virtual thread start karein, <code>join()</code> se wait karein, aur <code>main</code> se <code>done</code> print karein.</p>
-<figure class="code"><figcaption><span>VirtualDone.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> VirtualDone {
+<figure class="code code--runnable"><figcaption><span>VirtualDone.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> VirtualDone {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> InterruptedException {
         <span class="tok-c">// start a virtual thread, wait until it finishes, then print done</span>
         Thread worker = Thread.startVirtualThread(() -&gt; {
@@ -182,12 +182,12 @@ worker.join(); <span class="tok-c">// main yahan rukta hai jab tak worker khatam
         worker.join();
         System.out.println(<span class="tok-s">&quot;done&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>done</code></pre></figure>
 <p><code>worker.join()</code> <code>main</code> ko tab tak roke rakhta hai jab tak virtual thread <code>step</code> calculate karke khatam na ho jaaye, isliye <code>done</code> hamesha baad mein print hota hai.</p>
 <p>Ab do virtual threads ek saath <code>AtomicInteger</code> ko safely increment karte hain.</p>
-<figure class="code"><figcaption><span>TwoAdds.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
+<figure class="code code--runnable"><figcaption><span>TwoAdds.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> TwoAdds {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> InterruptedException {
@@ -203,7 +203,7 @@ worker.join(); <span class="tok-c">// main yahan rukta hai jab tak worker khatam
         second.join();
         System.out.println(count.get());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <p>Har virtual thread atomically <code>addAndGet(1)</code> call karta hai, aur <code>main</code> dono <code>first.join()</code> aur <code>second.join()</code> poore hone ke baad <code>2</code> print karta hai.</p>
@@ -287,7 +287,7 @@ worker.join(); <span class="tok-c">// main pauses here until worker finishes</sp
 <p>Use virtual threads whenever tasks spend most of their time waiting on network I/O, <code>Thread.sleep</code>, or <code>java.util.concurrent</code> locks like <code>ReentrantLock</code> (which unmount cleanly, unlike <code>synchronized</code> in Java 21 or certain file/native calls); keep fixed platform thread pools for pure CPU-heavy number crunching.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, start a virtual thread, wait with <code>join()</code>, and print <code>done</code> from <code>main</code>.</p>
-<figure class="code"><figcaption><span>VirtualDone.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> VirtualDone {
+<figure class="code code--runnable"><figcaption><span>VirtualDone.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> VirtualDone {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> InterruptedException {
         <span class="tok-c">// start a virtual thread, wait until it finishes, then print done</span>
         Thread worker = Thread.startVirtualThread(() -&gt; {
@@ -296,12 +296,12 @@ worker.join(); <span class="tok-c">// main pauses here until worker finishes</sp
         worker.join();
         System.out.println(<span class="tok-s">&quot;done&quot;</span>);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>done</code></pre></figure>
 <p><code>worker.join()</code> blocks <code>main</code> until the virtual thread finishes computing <code>step</code>, guaranteeing <code>done</code> prints only after <code>worker</code> completes.</p>
 <p>Next, two virtual threads safely increment an <code>AtomicInteger</code> concurrently.</p>
-<figure class="code"><figcaption><span>TwoAdds.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
+<figure class="code code--runnable"><figcaption><span>TwoAdds.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> TwoAdds {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> InterruptedException {
@@ -317,7 +317,7 @@ worker.join(); <span class="tok-c">// main pauses here until worker finishes</sp
         second.join();
         System.out.println(count.get());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
 <p>Each virtual thread calls <code>addAndGet(1)</code> atomically, and <code>main</code> waits for both <code>first.join()</code> and <code>second.join()</code> before printing <code>2</code>.</p>
@@ -369,6 +369,6 @@ worker.join(); <span class="tok-c">// main pauses here until worker finishes</sp
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

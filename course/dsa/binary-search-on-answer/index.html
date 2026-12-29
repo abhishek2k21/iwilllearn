@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -161,7 +161,7 @@
 <p><code>low = 4</code> (sabse bhaari box <code>max(w)</code>) aur <code>high = 10</code> (kul load <code>sum(w)</code>) se shuru karne par pehla <code>mid = 4 + (10 - 4) / 2 = 7</code> aata hai (<code>low + (high - low) / 2</code> likhte hain taaki bade numbers par <code>low + high</code> overflow na ho). Capacity <code>7</code> par <code>1 + 2 + 3</code> pehle din aur <code>4</code> agle din jaata hai, yani <code>2</code> din (<code>&lt;= 3</code>), isliye <code>high = 7</code> ho jaata hai. Phir <code>mid = 4 + (7 - 4) / 2 = 5</code> par <code>1 + 2</code>, <code>3</code>, aur <code>4</code> teen din lete hain, to <code>high = 5</code> hota hai. Aakhir mein <code>mid = 4 + (5 - 4) / 2 = 4</code> par bhi <code>3</code> din lagte hain, isliye <code>high = 4</code> hokar <code>low</code> se mil jaata hai aur output <code>4</code>, phir <code>3</code> aata hai.</p>
 <p>Bounds ka logic ek truck ki tarah samjho: truck ki capacity kam se kam sabse bhaari akele box (<code>max(w)</code>) jitni honi hi chahiye warna woh box kabhi load hi nahi hoga, aur zyada se zyada saare boxes ke total (<code>sum(w)</code>) jitni kaafi hai kyunki tab saara load <code>1</code> din mein chala jaata hai. Real code mein <code>low</code> aur <code>high</code> array par loop chala kar nikaalte hain.</p>
 <p>Capacity <code>6</code> par search nahi rukti kyunki woh <code>2</code> din leti hai—feasible zaroor hai, lekin minimum nahi. Monotonic rule ke kaaran aap chhote jawab ke liye left side search karte ho, jahan weights ki line wahi rehti hai aur sirf capacity ki line aadhi hoti hai.</p>
-<figure class="code"><figcaption><span>ShipDays.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ShipDays {
+<figure class="code code--runnable"><figcaption><span>ShipDays.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ShipDays {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// smallest capacity that ships 1,2,3,4 within 3 days</span>
         <span class="tok-k">int</span>[] w = {<span class="tok-n">1</span>, <span class="tok-n">2</span>, <span class="tok-n">3</span>, <span class="tok-n">4</span>};
@@ -187,12 +187,12 @@
         }
         <span class="tok-k">return</span> days;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4
 3</code></pre></figure>
 <p><code>ShipDays</code> low <code>4</code> aur high <code>10</code> se shuru karta hai. <code>days</code> teen se kam ya barabar ho to high mid ban jaata hai. Warna low <code>mid + 1</code> hota hai. Ant mein low <code>4</code> hai aur <code>days</code> bhi <code>3</code> hai.</p>
-<figure class="code"><figcaption><span>CheckCap.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CheckCap {
+<figure class="code code--runnable"><figcaption><span>CheckCap.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CheckCap {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// capacity 6 needs 2 days, capacity 10 needs 1</span>
         <span class="tok-k">int</span>[] w = {<span class="tok-n">1</span>, <span class="tok-n">2</span>, <span class="tok-n">3</span>, <span class="tok-n">4</span>};
@@ -211,7 +211,7 @@
         }
         <span class="tok-k">return</span> days;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 1</code></pre></figure>
@@ -289,7 +289,7 @@
 <p>Starting with <code>low = 4</code> (the heaviest box <code>max(w)</code>) and <code>high = 10</code> (the total load <code>sum(w)</code>), the first <code>mid = 4 + (10 - 4) / 2 = 7</code> (using <code>low + (high - low) / 2</code> so <code>low + high</code> cannot overflow on large values). At capacity <code>7</code>, <code>1 + 2 + 3</code> fit on day 1 and <code>4</code> goes on day 2, taking <code>2</code> days (<code>&lt;= 3</code>), so <code>high</code> becomes <code>7</code>. Next, <code>mid = 4 + (7 - 4) / 2 = 5</code>, where <code>1 + 2</code>, <code>3</code>, and <code>4</code> take <code>3</code> days (matching the limit), so <code>high</code> becomes <code>5</code>. Finally, <code>mid = 4 + (5 - 4) / 2 = 4</code>, which also takes <code>3</code> days, so <code>high</code> becomes <code>4</code> and meets <code>low</code>. The program prints <code>4</code>, then <code>3</code>.</p>
 <p>Think of the bounds like loading boxes onto a truck: the truck must hold at least the heaviest single box (<code>max(w)</code>) or that box can never ship, and it never needs more than the sum of all boxes (<code>sum(w)</code>) because that ships everything in <code>1</code> day. In general code, compute <code>low</code> and <code>high</code> by scanning the array.</p>
 <p>Capacity <code>6</code> is not where this search stops: it takes <code>2</code> days, so it is feasible, just not the minimum. Because of monotonicity, if one capacity works, larger ones work too, so you search left for the smallest answer—cutting the capacity line in half while leaving the weight array untouched.</p>
-<figure class="code"><figcaption><span>ShipDays.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ShipDays {
+<figure class="code code--runnable"><figcaption><span>ShipDays.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ShipDays {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// smallest capacity that ships 1,2,3,4 within 3 days</span>
         <span class="tok-k">int</span>[] w = {<span class="tok-n">1</span>, <span class="tok-n">2</span>, <span class="tok-n">3</span>, <span class="tok-n">4</span>};
@@ -315,12 +315,12 @@
         }
         <span class="tok-k">return</span> days;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4
 3</code></pre></figure>
 <p><code>ShipDays</code> starts with low <code>4</code> and high <code>10</code>. When <code>days</code> is less than or equal to three, high becomes mid. Otherwise low becomes <code>mid + 1</code>. At the end low is <code>4</code> and <code>days</code> is also <code>3</code>.</p>
-<figure class="code"><figcaption><span>CheckCap.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CheckCap {
+<figure class="code code--runnable"><figcaption><span>CheckCap.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CheckCap {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// capacity 6 needs 2 days, capacity 10 needs 1</span>
         <span class="tok-k">int</span>[] w = {<span class="tok-n">1</span>, <span class="tok-n">2</span>, <span class="tok-n">3</span>, <span class="tok-n">4</span>};
@@ -339,7 +339,7 @@
         }
         <span class="tok-k">return</span> days;
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 1</code></pre></figure>
@@ -397,6 +397,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

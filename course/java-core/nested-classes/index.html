@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -163,7 +163,7 @@
 <p>Isliye builders (<code>Order.Builder</code>) aur helper data carriers lagbhag hamesha <code>static</code> nested classes hote hain—woh outer class ke andar saaf grouped rehte hain bina outer <code>this</code> ko memory mein roke.</p>
 <h3 id="hi-anonymous-classes-local-classes-aur-effectively-final-rule"><a href="#hi-anonymous-classes-local-classes-aur-effectively-final-rule" tabindex="-1">Anonymous classes, local classes, aur effectively final rule</a></h3>
 <p><strong>Local class</strong> kisi method ya block ke andar declare ki gayi named helper class hoti hai—jab woh logic sirf usi ek method mein chahiye ho. <strong>Anonymous class</strong> naam bhi hata kar seedha <code>new Greeting() { public String hello(String name) { ... } }</code> expression banati hai. Dono ke liye compiler synthetic class file (jaise <code>AnonGreet$1.class</code>) banata hai. Lambdas ki tarah (ye ch40 me detail me hai, abhi sirf naam yaad rakho) local aur anonymous classes surrounding method ke sirf wahi local variables padh sakti hain jo <strong>effectively final</strong> hon (kabhi reassign na huye hon).</p>
-<figure class="code"><figcaption><span>LocalClassDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LocalClassDemo {
+<figure class="code code--runnable"><figcaption><span>LocalClassDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LocalClassDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// local class captures effectively-final variable prefix</span>
         String prefix = <span class="tok-s">&quot;ID-&quot;</span>;
@@ -175,14 +175,14 @@
         Formatter fmt = <span class="tok-k">new</span> Formatter();
         System.out.println(fmt.format(<span class="tok-n">42</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>ID-42</code></pre></figure>
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Inner class</th><th scope="col"><code>static</code> nested class</th><th scope="col">Local class</th><th scope="col">Anonymous class</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Ek outer instance se judi</td><td>Outer class name ke neeche grouped</td><td>Method/block ke andar named class</td><td>Bina naam ka inline one-off object</td></tr><tr><th scope="row">Syntax</th><td><code>class Counter</code></td><td><code>static class Slip</code></td><td>Method ke andar <code>class Formatter { ... }</code></td><td><code>new Greeting() { ... }</code></td></tr><tr><th scope="row">Outer instance chahiye</th><td>Haan</td><td>Nahi (<code>new Desk.Slip(...)</code>)</td><td>Sirf agar non-static method mein declare ho</td><td>Sirf agar non-static method mein ho</td></tr><tr><th scope="row">Outer <code>private</code> members dikhte hain</th><td>Haan, seedhe</td><td>Haan, par instance wale sirf explicit outer reference se (implicit outer <code>this</code> nahi)</td><td>Haan (instance wale non-static context mein)</td><td>Haan (instance wale non-static context mein)</td></tr><tr><th scope="row">Common pitfall</th><td>Outer <code>this</code> hold karke memory leak</td><td>Bina reference ke outer instance fields padhne ki ummeed</td><td>Captured local variable reassign karna</td><td>Named class ki jagah lambi body likhna</td></tr></tbody></table></div>
 <p>Jab tak helper ko sach mein outer instance na chahiye ho, <code>static</code> nested prefer karo, aur lambi anonymous class ke bajay named class (ya single-method interface par lambda) use karo.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Pehle, inner class <code>Counter</code> <code>Desk</code> ka <code>private int cups</code> seedhe padhta hai.</p>
-<figure class="code"><figcaption><span>OuterRead.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> OuterRead {
+<figure class="code code--runnable"><figcaption><span>OuterRead.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> OuterRead {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the inner object sees the outer field</span>
         Desk desk = <span class="tok-k">new</span> Desk(<span class="tok-n">3</span>);
@@ -206,12 +206,12 @@
             <span class="tok-k">return</span> cups;
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3</code></pre></figure>
 <p><code>Counter</code> <code>desk</code> ka hidden reference rakhta hai, isliye <code>value()</code> bina getter ke <code>private</code> <code>cups</code> padh leta hai.</p>
 <p>Agle example mein <code>static</code> nested class <code>Slip</code> bina kisi <code>Desk</code> instance ke banti hai.</p>
-<figure class="code"><figcaption><span>StaticNest.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticNest {
+<figure class="code code--runnable"><figcaption><span>StaticNest.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticNest {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// a static nested class does not need an outer object</span>
         Desk.Slip slip = <span class="tok-k">new</span> Desk.Slip(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -231,12 +231,12 @@
             <span class="tok-k">return</span> name;
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
 <p><code>new Desk.Slip(&quot;Meera&quot;)</code> ko koi <code>Desk</code> object nahi chahiye aur yeh bina outer <code>Desk</code> reference ke <code>Desk</code> ke instance fields access nahi kar sakti.</p>
 <p>Aakhiri example mein anonymous class bina class name ke inline <code>Greeting</code> implement karti hai.</p>
-<figure class="code"><figcaption><span>AnonGreet.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AnonGreet {
+<figure class="code code--runnable"><figcaption><span>AnonGreet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AnonGreet {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// one object, no class name</span>
         Greeting greet = <span class="tok-k">new</span> Greeting() {
@@ -250,7 +250,7 @@
 
 <span class="tok-k">interface</span> Greeting {
     String hello(String name);
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello, Meera</code></pre></figure>
 <p><code>{ ... }</code> block <code>Greeting</code> ki ek unnamed implementation define karke wahi ek single instance bana deta hai.</p>
@@ -324,7 +324,7 @@
 <p>That is why builders (<code>Order.Builder</code>) and helper data carriers are almost always <code>static</code> nested classes—they group cleanly under the outer class without retaining an outer <code>this</code> reference.</p>
 <h3 id="en-anonymous-classes-local-classes-and-the-effectively-final-rule"><a href="#en-anonymous-classes-local-classes-and-the-effectively-final-rule" tabindex="-1">Anonymous classes, local classes, and the effectively final rule</a></h3>
 <p>A <strong>local class</strong> is a named class declared right inside a method or block—handy when a small helper is only needed inside one method. An <strong>anonymous class</strong> drops even the name for a single <code>new Greeting() { public String hello(String name) { ... } }</code> expression. The compiler generates synthetic class files (like <code>AnonGreet$1.class</code>) for both. Like lambdas (covered in detail in ch40—just recognize the name for now), local and anonymous classes can only read local variables from the enclosing method if those variables are <strong>effectively final</strong> (never reassigned).</p>
-<figure class="code"><figcaption><span>LocalClassDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LocalClassDemo {
+<figure class="code code--runnable"><figcaption><span>LocalClassDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LocalClassDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// local class captures effectively-final variable prefix</span>
         String prefix = <span class="tok-s">&quot;ID-&quot;</span>;
@@ -336,14 +336,14 @@
         Formatter fmt = <span class="tok-k">new</span> Formatter();
         System.out.println(fmt.format(<span class="tok-n">42</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>ID-42</code></pre></figure>
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Inner class</th><th scope="col"><code>static</code> nested class</th><th scope="col">Local class</th><th scope="col">Anonymous class</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Tied to one outer instance</td><td>Grouped under outer class name</td><td>Named class inside a method/block</td><td>Unnamed inline one-off object</td></tr><tr><th scope="row">Syntax</th><td><code>class Counter</code></td><td><code>static class Slip</code></td><td><code>class Formatter { ... }</code> inside a method</td><td><code>new Greeting() { ... }</code></td></tr><tr><th scope="row">Outer instance needed</th><td>Yes</td><td>No (<code>new Desk.Slip(...)</code>)</td><td>Only if declared in a non-static method</td><td>Only if inside a non-static method</td></tr><tr><th scope="row">Sees outer <code>private</code> members</th><td>Yes, directly</td><td>Yes, but instance ones only via an explicit outer reference (no implicit outer <code>this</code>)</td><td>Yes (instance ones in non-static context)</td><td>Yes (instance ones in non-static context)</td></tr><tr><th scope="row">Common pitfall</th><td>Memory leak holding outer <code>this</code></td><td>Expecting it to read outer instance fields without a reference</td><td>Reassigning a captured local variable</td><td>Writing long bodies instead of a named class</td></tr></tbody></table></div>
 <p>Default to <code>static</code> nested unless the helper genuinely needs an outer instance, and reach for a named class (or a lambda for single-method interfaces) instead of a sprawling anonymous class.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>First, inner class <code>Counter</code> reads <code>Desk</code>'s <code>private int cups</code> directly.</p>
-<figure class="code"><figcaption><span>OuterRead.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> OuterRead {
+<figure class="code code--runnable"><figcaption><span>OuterRead.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> OuterRead {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the inner object sees the outer field</span>
         Desk desk = <span class="tok-k">new</span> Desk(<span class="tok-n">3</span>);
@@ -367,12 +367,12 @@
             <span class="tok-k">return</span> cups;
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3</code></pre></figure>
 <p><code>Counter</code> holds a hidden reference to <code>desk</code>, so <code>value()</code> reads <code>private</code> <code>cups</code> without needing a getter.</p>
 <p>Next, <code>static</code> nested class <code>Slip</code> is constructed without any <code>Desk</code> instance.</p>
-<figure class="code"><figcaption><span>StaticNest.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticNest {
+<figure class="code code--runnable"><figcaption><span>StaticNest.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticNest {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// a static nested class does not need an outer object</span>
         Desk.Slip slip = <span class="tok-k">new</span> Desk.Slip(<span class="tok-s">&quot;Meera&quot;</span>);
@@ -392,12 +392,12 @@
             <span class="tok-k">return</span> name;
         }
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
 <p><code>new Desk.Slip(&quot;Meera&quot;)</code> needs no <code>Desk</code> object and cannot touch <code>Desk</code>'s instance fields without an outer <code>Desk</code> reference.</p>
 <p>Finally, an anonymous class implements <code>Greeting</code> inline without a class name.</p>
-<figure class="code"><figcaption><span>AnonGreet.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AnonGreet {
+<figure class="code code--runnable"><figcaption><span>AnonGreet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AnonGreet {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// one object, no class name</span>
         Greeting greet = <span class="tok-k">new</span> Greeting() {
@@ -411,7 +411,7 @@
 
 <span class="tok-k">interface</span> Greeting {
     String hello(String name);
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello, Meera</code></pre></figure>
 <p>The <code>{ ... }</code> block defines an unnamed implementation of <code>Greeting</code> and creates a single instance on the spot.</p>
@@ -463,6 +463,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

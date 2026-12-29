@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -176,7 +176,7 @@ pool.shutdown(); <span class="tok-c">// naye tasks band karta hai; JVM exit ho s
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>synchronized</code></th><th scope="col"><code>ReentrantLock</code></th><th scope="col"><code>AtomicInteger</code></th><th scope="col"><code>ConcurrentHashMap</code></th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Intrinsic object lock</td><td>Explicit lock object</td><td>Lock-free atomic <code>int</code> (CAS)</td><td>Thread-safe concurrent map</td></tr><tr><th scope="row">Syntax</th><td><code>synchronized (first)</code></td><td><code>lock.lock()</code> + <code>finally { lock.unlock(); }</code></td><td><code>counter.incrementAndGet()</code></td><td><code>map.put(&quot;bus&quot;, 40)</code></td></tr><tr><th scope="row">Kab use karo</th><td>Simple critical sections</td><td>Jab <code>tryLock()</code>, fairness, ya timeouts chahiye</td><td>Single shared counter / sequence</td><td>Threads ke beech shared key-value state</td></tr><tr><th scope="row">Common pitfall</th><td>Ulte lock order se deadlock</td><td><code>finally</code> mein <code>unlock()</code> bhoolna</td><td>Check aur update do alag calls mein todna</td><td>Fixed iteration order ki ummeed</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Yeh chhah programs single-thread pool, fixed lock ordering, <code>AtomicInteger</code>, ek standalone <code>volatile</code> stop flag, <code>ConcurrentHashMap</code>, aur <code>ReentrantLock</code> dikhate hain.</p>
-<figure class="code"><figcaption><span>PoolCall.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
+<figure class="code code--runnable"><figcaption><span>PoolCall.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
 <span class="tok-k">import</span> java.util.concurrent.Executors;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PoolCall {
@@ -189,10 +189,10 @@ pool.shutdown(); <span class="tok-c">// naye tasks band karta hai; JVM exit ho s
         pool.shutdown();
         System.out.println(value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>21</code></pre></figure>
-<figure class="code"><figcaption><span>SameOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameOrder {
+<figure class="code code--runnable"><figcaption><span>SameOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameOrder {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// both threads take first, then second</span>
         LockPair locks = <span class="tok-k">new</span> LockPair();
@@ -218,10 +218,10 @@ pool.shutdown(); <span class="tok-c">// naye tasks band karta hai; JVM exit ho s
         }
     }
     <span class="tok-k">int</span> count() { <span class="tok-k">return</span> count; }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
-<figure class="code"><figcaption><span>ShareMap.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ConcurrentHashMap;
+<figure class="code code--runnable"><figcaption><span>ShareMap.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ConcurrentHashMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ShareMap {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
@@ -236,11 +236,11 @@ pool.shutdown(); <span class="tok-c">// naye tasks band karta hai; JVM exit ho s
         System.out.println(fee.size());
         System.out.println(fee.get(<span class="tok-s">&quot;bus&quot;</span>) + fee.get(<span class="tok-s">&quot;lab&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 60</code></pre></figure>
-<figure class="code"><figcaption><span>LockOnce.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.locks.ReentrantLock;
+<figure class="code code--runnable"><figcaption><span>LockOnce.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.locks.ReentrantLock;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> LockOnce {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -254,11 +254,11 @@ pool.shutdown(); <span class="tok-c">// naye tasks band karta hai; JVM exit ho s
         }
         System.out.println(lock.isHeldByCurrentThread());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
-<figure class="code"><figcaption><span>AtomicCounterDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
+<figure class="code code--runnable"><figcaption><span>AtomicCounterDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> AtomicCounterDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
@@ -277,10 +277,10 @@ false</code></pre></figure>
         b.join();
         System.out.println(counter.get());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2000</code></pre></figure>
-<figure class="code"><figcaption><span>VolatileStopDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> VolatileStopDemo {
+<figure class="code code--runnable"><figcaption><span>VolatileStopDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> VolatileStopDemo {
     <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">volatile</span> <span class="tok-k">boolean</span> stopped = <span class="tok-l">false</span>;
 
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
@@ -295,7 +295,7 @@ false</code></pre></figure>
         stopped = <span class="tok-l">true</span>;
         worker.join();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>worker stopped</code></pre></figure>
 <ul><li><code>PoolCall</code> worker thread par <code>Callable</code> chalakar <code>21</code> deta hai aur cleanly shut down hota hai.</li><li><code>SameOrder</code> dono threads par pehle <code>first</code> phir <code>second</code> lock karta hai, jisse bina deadlock ke <code>2</code> milta hai.</li><li><code>ShareMap</code> ek saath do keys insert karta hai (<code>size()</code> <code>2</code>, sum <code>60</code>).</li><li><code>LockOnce</code> <code>try</code> mein <code>true</code> aur <code>finally</code> mein <code>unlock()</code> ke baad <code>false</code> print karta hai.</li><li><code>AtomicCounterDemo</code> dono threads par 1,000 lock-free <code>incrementAndGet()</code> calls chala kar hamesha <code>2000</code> print karta hai.</li><li><code>VolatileStopDemo</code> standalone <code>volatile boolean</code> stop flag use karta hai taaki <code>worker</code> <code>stopped = true</code> dekh kar cleanly ruk jaaye.</li></ul>
@@ -382,7 +382,7 @@ pool.shutdown(); <span class="tok-c">// stops accepting new tasks; lets JVM exit
 <div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>synchronized</code></th><th scope="col"><code>ReentrantLock</code></th><th scope="col"><code>AtomicInteger</code></th><th scope="col"><code>ConcurrentHashMap</code></th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Intrinsic object lock</td><td>Explicit lock object</td><td>Lock-free atomic <code>int</code> (CAS)</td><td>Thread-safe concurrent map</td></tr><tr><th scope="row">Syntax</th><td><code>synchronized (first)</code></td><td><code>lock.lock()</code> + <code>finally { lock.unlock(); }</code></td><td><code>counter.incrementAndGet()</code></td><td><code>map.put(&quot;bus&quot;, 40)</code></td></tr><tr><th scope="row">Best suited for</th><td>Simple critical sections</td><td>Need <code>tryLock()</code>, fairness, or timeouts</td><td>Single shared counter / sequence</td><td>Shared key-value state across threads</td></tr><tr><th scope="row">Common pitfall</th><td>Opposite lock orders causing deadlock</td><td>Forgetting <code>unlock()</code> in <code>finally</code></td><td>Splitting check + update across two calls</td><td>Expecting fixed iteration order</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>These six programs demonstrate a single-thread pool, consistent lock ordering, <code>AtomicInteger</code>, a standalone <code>volatile</code> stop flag, <code>ConcurrentHashMap</code>, and <code>ReentrantLock</code>.</p>
-<figure class="code"><figcaption><span>PoolCall.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
+<figure class="code code--runnable"><figcaption><span>PoolCall.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ExecutorService;
 <span class="tok-k">import</span> java.util.concurrent.Executors;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> PoolCall {
@@ -395,10 +395,10 @@ pool.shutdown(); <span class="tok-c">// stops accepting new tasks; lets JVM exit
         pool.shutdown();
         System.out.println(value);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>21</code></pre></figure>
-<figure class="code"><figcaption><span>SameOrder.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameOrder {
+<figure class="code code--runnable"><figcaption><span>SameOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SameOrder {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
         <span class="tok-c">// both threads take first, then second</span>
         LockPair locks = <span class="tok-k">new</span> LockPair();
@@ -424,10 +424,10 @@ pool.shutdown(); <span class="tok-c">// stops accepting new tasks; lets JVM exit
         }
     }
     <span class="tok-k">int</span> count() { <span class="tok-k">return</span> count; }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
-<figure class="code"><figcaption><span>ShareMap.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ConcurrentHashMap;
+<figure class="code code--runnable"><figcaption><span>ShareMap.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.ConcurrentHashMap;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ShareMap {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
@@ -442,11 +442,11 @@ pool.shutdown(); <span class="tok-c">// stops accepting new tasks; lets JVM exit
         System.out.println(fee.size());
         System.out.println(fee.get(<span class="tok-s">&quot;bus&quot;</span>) + fee.get(<span class="tok-s">&quot;lab&quot;</span>));
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
 60</code></pre></figure>
-<figure class="code"><figcaption><span>LockOnce.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.locks.ReentrantLock;
+<figure class="code code--runnable"><figcaption><span>LockOnce.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.locks.ReentrantLock;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> LockOnce {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -460,11 +460,11 @@ pool.shutdown(); <span class="tok-c">// stops accepting new tasks; lets JVM exit
         }
         System.out.println(lock.isHeldByCurrentThread());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 false</code></pre></figure>
-<figure class="code"><figcaption><span>AtomicCounterDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
+<figure class="code code--runnable"><figcaption><span>AtomicCounterDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.atomic.AtomicInteger;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> AtomicCounterDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
@@ -483,10 +483,10 @@ false</code></pre></figure>
         b.join();
         System.out.println(counter.get());
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2000</code></pre></figure>
-<figure class="code"><figcaption><span>VolatileStopDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> VolatileStopDemo {
+<figure class="code code--runnable"><figcaption><span>VolatileStopDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> VolatileStopDemo {
     <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">volatile</span> <span class="tok-k">boolean</span> stopped = <span class="tok-l">false</span>;
 
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
@@ -501,7 +501,7 @@ false</code></pre></figure>
         stopped = <span class="tok-l">true</span>;
         worker.join();
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>worker stopped</code></pre></figure>
 <ul><li><code>PoolCall</code> executes the <code>Callable</code> on a worker thread (<code>21</code>) and shuts down cleanly.</li><li><code>SameOrder</code> acquires <code>first</code> then <code>second</code> on both threads, reaching <code>2</code> with no deadlock.</li><li><code>ShareMap</code> inserts two keys concurrently (<code>size()</code> is <code>2</code>, sum is <code>60</code>).</li><li><code>LockOnce</code> prints <code>true</code> inside <code>try</code> and <code>false</code> after <code>finally</code> calls <code>unlock()</code>.</li><li><code>AtomicCounterDemo</code> runs 1,000 lock-free <code>incrementAndGet()</code> calls on each thread and deterministically prints <code>2000</code>.</li><li><code>VolatileStopDemo</code> uses a standalone <code>volatile boolean</code> stop flag so <code>worker</code> observes <code>stopped = true</code> and exits cleanly.</li></ul>
@@ -553,6 +553,6 @@ false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>

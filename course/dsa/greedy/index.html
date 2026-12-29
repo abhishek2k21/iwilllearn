@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=f1723583">
+  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
   
 </head>
 <body>
@@ -167,7 +167,7 @@
 <p>Agli meeting <code>(2,4)</code> ka start <code>2</code> hai; <code>2 &gt;= 3</code> false hai kyunki yeh pehli meeting ke dauraan shuru hoti hai, isliye ise chhod dete hain aur <code>end</code> <code>3</code> hi rehta hai.</p>
 <p>Phir <code>(3,5)</code> ka start <code>3</code> hai; <code>3 &gt;= 3</code> true hone par ise lete hain, jisse <code>count</code> <code>2</code> aur <code>end</code> <code>5</code> ho jaata hai.</p>
 <p>Aakhir mein <code>(5,7)</code> ka start <code>5</code> hai; <code>5 &gt;= 5</code> true hone par ise bhi lete hain, aur <code>count</code> <code>3</code> tatha <code>end</code> <code>7</code> ho jaata hai. Yahan <code>&gt;=</code> us meeting ko allow karta hai jo pichhle end par hi shuru ho, jabki <code>&gt;</code> lagane se <code>(3,5)</code> chhoot jaati.</p>
-<figure class="code"><figcaption><span>ActivityPick.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>ActivityPick.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ActivityPick {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -188,14 +188,14 @@
         }
         System.out.println(count);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3</code></pre></figure>
 <h4 id="hi-31-largest-coin-first"><a href="#hi-31-largest-coin-first" tabindex="-1">3.1 Largest coin first</a></h4>
 <p><code>CoinGreedy</code> coins <code>10</code>, <code>5</code>, aur <code>1</code> se <code>16</code> banata hai, jahan bada coin pehle rakhna hi rule hai. Agar <code>1</code> pehle hota to loop solah <code>1</code> ke coins se amount bhar deta aur <code>10</code> kabhi kaam na aata.</p>
 <p><code>used = 0</code> aur <code>amount = 16</code> se: <code>10</code> par <code>16 / 10 = 1</code> (<code>used = 1</code>, bacha <code>6</code>), <code>5</code> par <code>6 / 5 = 1</code> (<code>used = 2</code>, bacha <code>1</code>), aur <code>1</code> par <code>1 / 1 = 1</code> (<code>used = 3</code>, bacha <code>0</code>). Output <code>3</code> aur <code>0</code> print hota hai (<code>10 + 5 + 1</code>), kyunki <code>10 + 5 = 15</code> aur <code>10 + 10 = 20</code> se kam mein <code>16</code> nahi banta.</p>
 <h4 id="hi-32-this-coin-set-is-safe"><a href="#hi-32-this-coin-set-is-safe" tabindex="-1">3.2 This coin set is safe</a></h4>
-<figure class="code"><figcaption><span>CoinGreedy.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CoinGreedy {
+<figure class="code code--runnable"><figcaption><span>CoinGreedy.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CoinGreedy {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample</span>
         <span class="tok-k">int</span>[] coins = {<span class="tok-n">10</span>, <span class="tok-n">5</span>, <span class="tok-n">1</span>};
@@ -208,7 +208,7 @@
         System.out.println(used);
         System.out.println(amount);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 0</code></pre></figure>
@@ -227,7 +227,7 @@
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li><code>(2,4)</code> skip kyun hoti hai jab <code>(3,5)</code> chun li jaati hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>(2,4)</code> skip hoti hai kyunki start <code>2</code> end <code>3</code> se pehle hai. <code>(3,5)</code> chunti hai kyunki <code>3 &gt;= 3</code>. Pehli meeting <code>(1,3)</code> le chuke hain, isliye end <code>3</code> hai. <code>(2,4)</code> us meeting ke andar shuru hoti hai.</p>
-<figure class="code"><figcaption><span>Dsa18Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa18Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa18Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa18Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// (2,4) starts before end 3; (3,5) starts on that end</span>
         <span class="tok-k">int</span> end = <span class="tok-n">3</span>;
@@ -236,13 +236,13 @@
         System.out.println(startSkip &gt;= end);
         System.out.println(startTake &gt;= end);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 true</code></pre></figure></div></details>
 <ol start="2"><li><code>count</code> shuru mein <code>0</code> kyun nahi hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> <code>count</code> <code>1</code> se shuru hota hai kyunki <code>(1,3)</code> loop se pehle chun li gayi hai. Uska end <code>3</code> hai. <code>0</code> se shuru karoge to pehli meeting ka hisaab gayab ho jaayega. Aakhri print <code>3</code> ki jagah <code>2</code> ban sakta hai.</p>
-<figure class="code"><figcaption><span>Dsa18Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa18Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa18Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa18Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the first meeting is taken before the loop, so count starts at 1</span>
         <span class="tok-k">int</span>[][] a = {{<span class="tok-n">1</span>, <span class="tok-n">3</span>}, {<span class="tok-n">2</span>, <span class="tok-n">4</span>}, {<span class="tok-n">3</span>, <span class="tok-n">5</span>}, {<span class="tok-n">5</span>, <span class="tok-n">7</span>}};
@@ -251,13 +251,13 @@ true</code></pre></figure></div></details>
         System.out.println(count);
         System.out.println(end);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 3</code></pre></figure></div></details>
 <ol start="3"><li>Naye input <code>{(4,6), (1,2), (2,4), (3,5)}</code> par end-time sort ke baad kitni meetings fit hongi, aur agar <code>&gt;=</code> ki jagah <code>&gt;</code> rakhein to kitni bachen?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Sort ke baad order <code>(1,2)</code>, <code>(2,4)</code>, <code>(3,5)</code>, <code>(4,6)</code> hota hai. <code>&gt;=</code> ke saath <code>(1,2)</code>, <code>(2,4)</code>, aur <code>(4,6)</code> fit hoti hain—kul <code>3</code> meetings. Strict <code>&gt;</code> ke saath <code>(2,4)</code> aur <code>(4,6)</code> skip ho jaati hain (kyunki <code>2 &gt; 2</code> aur <code>4 &gt; 4</code> false hain), aur <code>(1,2)</code> ke baad <code>(3,5)</code> chunti hai—kul <code>2</code> meetings.</p>
-<figure class="code"><figcaption><span>Dsa18Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>Dsa18Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa18Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -279,7 +279,7 @@ true</code></pre></figure></div></details>
         System.out.println(countGe);
         System.out.println(countGt);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 2</code></pre></figure></div></details>
@@ -346,7 +346,7 @@ true</code></pre></figure></div></details>
 <p>Next, <code>(2,4)</code> starts at <code>2</code>; since <code>2 &gt;= 3</code> is false, it overlaps with the first meeting, so we skip it and <code>end</code> stays <code>3</code>.</p>
 <p>Then <code>(3,5)</code> starts at <code>3</code>; <code>3 &gt;= 3</code> is true, so we take it, updating <code>count</code> to <code>2</code> and <code>end</code> to <code>5</code>.</p>
 <p>Finally, <code>(5,7)</code> starts at <code>5</code>; <code>5 &gt;= 5</code> is true, so we take it as well, making <code>count</code> <code>3</code> and <code>end</code> <code>7</code>. Using <code>&gt;=</code> accepts a meeting that starts right when the previous one ends, whereas <code>&gt;</code> would drop <code>(3,5)</code>.</p>
-<figure class="code"><figcaption><span>ActivityPick.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>ActivityPick.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ActivityPick {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -367,7 +367,7 @@ true</code></pre></figure></div></details>
         }
         System.out.println(count);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3</code></pre></figure>
 <h4 id="en-31-largest-coin-first"><a href="#en-31-largest-coin-first" tabindex="-1">3.1 Largest coin first</a></h4>
@@ -375,7 +375,7 @@ true</code></pre></figure></div></details>
 <p>Starting with <code>used = 0</code> and <code>amount = 16</code>, coin <code>10</code> gives <code>16 / 10 = 1</code>, so <code>used</code> becomes <code>1</code> and <code>6</code> is left over. Coin <code>5</code> gives <code>6 / 5 = 1</code>, bringing <code>used</code> to <code>2</code> with <code>1</code> left over. Coin <code>1</code> gives <code>1 / 1 = 1</code>, making <code>used</code> <code>3</code> and leaving <code>0</code>.</p>
 <p>The program prints <code>3</code> for <code>used</code> and <code>0</code> for the remaining <code>amount</code>, using <code>10 + 5 + 1</code>. You cannot make <code>16</code> with fewer than three coins from this set, since <code>10 + 5 = 15</code> and <code>10 + 10 = 20</code>.</p>
 <h4 id="en-32-this-coin-set-is-safe"><a href="#en-32-this-coin-set-is-safe" tabindex="-1">3.2 This coin set is safe</a></h4>
-<figure class="code"><figcaption><span>CoinGreedy.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CoinGreedy {
+<figure class="code code--runnable"><figcaption><span>CoinGreedy.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CoinGreedy {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// lesson sample</span>
         <span class="tok-k">int</span>[] coins = {<span class="tok-n">10</span>, <span class="tok-n">5</span>, <span class="tok-n">1</span>};
@@ -388,7 +388,7 @@ true</code></pre></figure></div></details>
         System.out.println(used);
         System.out.println(amount);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 0</code></pre></figure>
@@ -407,7 +407,7 @@ true</code></pre></figure></div></details>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Why is <code>(2,4)</code> skipped when <code>(3,5)</code> is chosen?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>(2,4)</code> is skipped because start <code>2</code> is before end <code>3</code>. <code>(3,5)</code> is chosen because <code>3 &gt;= 3</code>. The first meeting <code>(1,3)</code> is already taken, so the end is <code>3</code>. <code>(2,4)</code> begins during that meeting.</p>
-<figure class="code"><figcaption><span>Dsa18Q1.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa18Q1 {
+<figure class="code code--runnable"><figcaption><span>Dsa18Q1.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa18Q1 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// (2,4) starts before end 3; (3,5) starts on that end</span>
         <span class="tok-k">int</span> end = <span class="tok-n">3</span>;
@@ -416,13 +416,13 @@ true</code></pre></figure></div></details>
         System.out.println(startSkip &gt;= end);
         System.out.println(startTake &gt;= end);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
 true</code></pre></figure></div></details>
 <ol start="2"><li>Why does <code>count</code> not start at <code>0</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> <code>count</code> starts at <code>1</code> because <code>(1,3)</code> is chosen before the loop. Its end is <code>3</code>. A start of <code>0</code> would drop that first meeting. The final print could become <code>2</code> instead of <code>3</code>.</p>
-<figure class="code"><figcaption><span>Dsa18Q2.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa18Q2 {
+<figure class="code code--runnable"><figcaption><span>Dsa18Q2.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Dsa18Q2 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// the first meeting is taken before the loop, so count starts at 1</span>
         <span class="tok-k">int</span>[][] a = {{<span class="tok-n">1</span>, <span class="tok-n">3</span>}, {<span class="tok-n">2</span>, <span class="tok-n">4</span>}, {<span class="tok-n">3</span>, <span class="tok-n">5</span>}, {<span class="tok-n">5</span>, <span class="tok-n">7</span>}};
@@ -431,13 +431,13 @@ true</code></pre></figure></div></details>
         System.out.println(count);
         System.out.println(end);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1
 3</code></pre></figure></div></details>
 <ol start="3"><li>On a new input <code>{(4,6), (1,2), (2,4), (3,5)}</code>, how many meetings fit after sorting by end time with <code>&gt;=</code>, and how many remain if you use strict <code>&gt;</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> After sorting by end time, the order is <code>(1,2)</code>, <code>(2,4)</code>, <code>(3,5)</code>, <code>(4,6)</code>. With <code>&gt;=</code>, <code>(1,2)</code>, <code>(2,4)</code>, and <code>(4,6)</code> fit—<code>3</code> meetings total. With strict <code>&gt;</code>, <code>(2,4)</code> and <code>(4,6)</code> are rejected (since <code>2 &gt; 2</code> and <code>4 &gt; 4</code> are false), and <code>(3,5)</code> is chosen after <code>(1,2)</code>—<code>2</code> meetings total.</p>
-<figure class="code"><figcaption><span>Dsa18Q3.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
+<figure class="code code--runnable"><figcaption><span>Dsa18Q3.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Arrays;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> Dsa18Q3 {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
@@ -459,7 +459,7 @@ true</code></pre></figure></div></details>
         System.out.println(countGe);
         System.out.println(countGt);
     }
-}</code></pre></figure>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
 2</code></pre></figure></div></details>
@@ -499,6 +499,6 @@ true</code></pre></figure></div></details>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=cedf8667" defer></script>
+  <script src="../../../assets/site.js?v=82d064d6" defer></script>
 </body>
 </html>
