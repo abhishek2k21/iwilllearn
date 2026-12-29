@@ -262,6 +262,7 @@ export function codeCaption(lang, meta) {
     js: "JavaScript",
     javascript: "JavaScript",
     ts: "TypeScript",
+    tsx: "TSX (Next.js)",
     yaml: "YAML",
     yml: "YAML",
     json: "JSON",
@@ -284,7 +285,10 @@ export function renderCode(block) {
     ? highlightJava(block.text)
     : esc(block.text);
   const klass = block.lang === "output" || block.lang === "text" ? "code code--out" : "code";
-  const concept = (block.lang === "java" || block.lang === "junit" || block.lang === "js" || block.lang === "javascript" || block.lang === "ts") && /\/\/\s*concept-model\b/.test(block.text);
+  // tsx fences are real Next.js code that CI never executes (no Next runtime
+  // in the build), so they always carry the concept-model honesty chip.
+  const concept = block.lang === "tsx"
+    || ((block.lang === "java" || block.lang === "junit" || block.lang === "js" || block.lang === "javascript" || block.lang === "ts") && /\/\/\s*concept-model\b/.test(block.text));
   const conceptLabel = concept ? `<span class="code__concept">Concept model</span>` : "";
   const title = filename
     ? `<span>${esc(filename)}</span><span class="code__lang">${esc(label)}</span>${conceptLabel}`
@@ -1546,6 +1550,7 @@ export function verifiedBadge(chapter, lang) {
   if (v.javaCompiled) parts.push(lang === "en" ? `Java ×${v.javaCompiled} compile-check (JDK 21)` : `Java ×${v.javaCompiled} compile-check (JDK 21)`);
   if (v.sql) parts.push(`SQL ×${v.sql} run`);
   if (v.js) parts.push(`JS ×${v.js} run`);
+  if (v.ts) parts.push(`TS ×${v.ts} run`);
   if (v.yaml) parts.push(`YAML ×${v.yaml} syntax`);
   if (v.json) parts.push(`JSON ×${v.json} syntax`);
   if (v.groovy) parts.push(`Groovy ×${v.groovy} syntax`);

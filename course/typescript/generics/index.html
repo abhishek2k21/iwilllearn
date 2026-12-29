@@ -122,8 +122,8 @@
       <p class="kicker"><a href="../">TypeScript</a> · Chapter 5 of 8</p>
       <p class="lede">Type parameter call ka type yaad rakhta hai. any se alag hai. Constraint minimum shape maangta hai, aur runtime pe type erase ho jaata hai.</p>
       <ul class="meta">
-        <li>19 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        <li>20 min read</li>
+        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho." aria-label="✓ CI me verified: TS ×2 run. Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.">✓ CI me verified: TS ×2 run</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=generics">generics</a> <a class="tag" href="../../../search/?tag=constraint">constraint</a> <a class="tag" href="../../../search/?tag=erasure">erasure</a></li>
       </ul>
@@ -157,52 +157,82 @@
 <p>any loses the link woh idea hai jiska naam pehle lena chahiye. Agar first any return kare, to SKU string aur price number call ke baad ek hi unknown mush ban jaate hain. Jo Flipkart row SKU print kare aur jo price jode, woh any result bina extra checks ke share nahi kar sakte. Result ko dimagh mein string variable pe assign karo. any use allow karta hai chahe list numbers ki ho. Yahi bug any compile time pe chhupata hai. Types galat hone ke liye runtime exception zaroori nahi. Bolte waqt linked type ko any se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Helper ko any annotate kar diya jaata hai kyunki author chahta tha ki woh aaj dono lists le le. Maqsad accept karna tha, aur return type ka nuksan baad ki line tak nazar nahi aaya. Type parameter use karo taaki return item se match kare, aur helper pe any mat rakho. Catalogue helper string caller ko string SKU de aur number caller ko number, yahi sahi hai. any har list accept karta hai aur item bhool jaata hai. Generic list accept karta hai aur item yaad rakhta hai.</p>
 <h3 id="hi-12-type-parameter"><a href="#hi-12-type-parameter" tabindex="-1">1.2 Type parameter</a></h3>
-<p>Tools se pehle picture ka naam lo. Naam T hai. T is call ki item type ke liye khada hai. String list pe T string hai, aur number list pe T number hai. Flipkart sample string list ke liye narrowed:sku-a print karta hai aur number list ke liye narrowed:2. Khaali list rejected print karti hai, kyunki pehli item hai hi nahi jiska type return ho sake. Checker T ko compile time pe use karta hai. Sample runtime length test use karta hai taaki print safe branch se mile. Bolte waqt is call ka T ko jo value print hoti hai se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
-<p>Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. first items[0] return kar deta hai jab length zero ho, aur caller undefined ko SKU maan leta hai. Type parameter item invent nahi karta. Khaali list ke paas dene ke liye koi T nahi hota. Length check karo, saaf empty case return karo, aur tab index zero padho. Sample ki teesri line rejected hai, jo blank SKU ko product row se door rakhti hai. Generic first ka empty-list case phir bhi hota hai. T ka matlab yeh nahi ki item maujood hai.</p>
-<p>Yeh file plain Node hai. Pehli item tab print hoti hai jab list khaali na ho. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.</p>
-<figure class="code"><figcaption><span>FirstItem.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function first(items) {
-  if (!Array.isArray(items) || items.length === 0) return &quot;rejected&quot;;
-  return &quot;narrowed:&quot; + items[0];
+<p>Tools se pehle picture ka naam lo. Naam T hai. T is call ki item type ke liye khada hai. String list pe T string hai, aur number list pe T number hai. Flipkart sample string list ke liye narrowed:sku-a print karta hai aur number list ke liye narrowed:2. Khaali list rejected print karti hai, kyunki pehli item hai hi nahi jiska type return ho sake. Checker T ko compile time pe use karta hai. first khaali list pe undefined deta hai, aur label usi case ko rejected print karta hai. Bolte waqt is call ka T ko jo value print hoti hai se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. first items[0] return kar deta hai jab length zero ho, aur caller undefined ko SKU maan leta hai. Type parameter item invent nahi karta. Khaali list ke paas dene ke liye koi T nahi hota. Length check karo, khaali list pe undefined return karo, aur tab index zero padho. Sample ki teesri line rejected hai, jo blank SKU ko product row se door rakhti hai. Generic first ka empty-list case phir bhi hota hai. T ka matlab yeh nahi ki item maujood hai.</p>
+<p>Yeh file asli TypeScript hai. first&lt;T&gt; item type ko return type se jodta hai, Box&lt;string&gt; wahi T store karta hai, aur khaali list pe undefined milta hai jise label rejected print karta hai. Types sirf compile time pe hain; print runtime result hai, dono ko milao.</p>
+<figure class="code"><figcaption><span>FirstItem.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
+// first&lt;T&gt; links the item type to the return type, and Box&lt;T&gt; stores that same T. Types erase at runtime.
+interface Box&lt;T&gt; {
+  value: T;
 }
-console.log(first([&quot;sku-a&quot;, &quot;sku-b&quot;]));
-console.log(first([2, 4]));
-console.log(first([]));</code></pre></figure>
+function first&lt;T&gt;(items: readonly T[]): T | undefined {
+  return items.length === 0 ? undefined : items[0];
+}
+function label&lt;T&gt;(items: readonly T[]): string {
+  const item: T | undefined = first(items);
+  return item === undefined ? &quot;rejected&quot; : &quot;narrowed:&quot; + String(item);
+}
+const skuBox: Box&lt;string&gt; = { value: &quot;sku-a&quot; };
+console.log(label([skuBox.value, &quot;sku-b&quot;]));
+console.log(label([2, 4]));
+console.log(label&lt;string&gt;([]));</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>narrowed:sku-a
 narrowed:2
 rejected</code></pre></figure>
 <h2 id="hi-2-box"><a href="#hi-2-box" tabindex="-1">2. Box</a></h2>
 <h3 id="hi-21-wrap-aur-read"><a href="#hi-21-wrap-aur-read" tabindex="-1">2.1 Wrap aur read</a></h3>
-<p>Agar aap ek case dobara suna sako to samajh aa gaya hai ki A generic box kya hai. Generic box T store karta hai aur T return karta hai, isliye box ki string number bankar bahar nahi aati. Flipkart cart line SKU string ko box kar sakti hai, aur jo code box khole woh phir bhi string dekhta hai. Agar get method any ho to box apna promise bhool gaya. Agar woh T ho to promise barkarar hai. Yeh compile-time promise hai. Runtime pe box sirf ek object hai jo value pakde hai. Bolte waqt andar ki value ko bahar ki value se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>Agar aap ek case dobara suna sako to samajh aa gaya hai ki A generic box kya hai. Generic box T store karta hai aur T return karta hai, isliye box ki string number bankar bahar nahi aati. Flipkart cart line SKU string ko box kar sakti hai, aur jo code box khole woh phir bhi string dekhta hai. Agar value field any ho to box apna promise bhool gaya. Agar woh value: T ho, jaise Box&lt;string&gt; mein hai, to promise barkarar hai. Yeh compile-time promise hai. Runtime pe box sirf ek object hai jo value pakde hai. Bolte waqt andar ki value ko bahar ki value se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Galat move likh lo, phir use badal do. Yeh isliye karo. Box ko number store karne ke liye reuse kar diya jaata hai jab woh string SKU ke liye bana tha. Ek variable imaandari se dono promises nahi ho sakta jab tak type any na ho. Number ke liye naya box banao, ya jaan kar box ko union banao agar dono legal hon. Flipkart card pe SKU box aur price box do values honi chahiye, ek overwrite hota hua slot nahi. T ka box T return karta hai. Agar mujhe doosri type chahiye to main doosra box use karta hoon.</p>
 <h3 id="hi-22-list-helper"><a href="#hi-22-list-helper" tabindex="-1">2.2 List helper</a></h3>
 <p>Pehle definition rakho, phir use asli screen pe baithao. Yeh definition The link hai. Generic helper ka useful hissa link hai: output type is call ke input type se decide hoti hai. Jo Flipkart search products ko ids mein map kare use id type ki array return karni chahiye, nayi any array nahi. Function body ko dhak kar sirf signature dekho. Aapko phir bhi pata hona chahiye ki bahar kya aayega. Agar signature any kahe, body careful ho sakti hai aur caller phir bhi unsafe rehta hai. Bolte waqt signature ko call site se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Input T hai aur output hard-coded string hai, isliye number list text return karne ka natak karti hai. Link jaan kar toot gaya, aur parameter return ko describe nahi karta. T return karo, ya alag named parameter return karo agar output transformed type ho. Product ko uski id string mein map karna transformation hai. Agar types alag hon to input type aur output type alag naam do. Generic tab apni jagah kamata hai jab signature dikhaye ki input aur output kaise jude hain.</p>
 <h2 id="hi-3-constraint"><a href="#hi-3-constraint" tabindex="-1">3. Constraint</a></h2>
 <h3 id="hi-31-extends-shape"><a href="#hi-31-extends-shape" tabindex="-1">3.1 extends shape</a></h3>
-<p>A constraint woh idea hai jiska naam pehle lena chahiye. Constraint jaise id wali shape extends, kehta hai T zyada ameer ho sakta hai, lekin jin fields ko aap padho woh honi chahiye. Flipkart sample sku-2 isliye dhundhta hai kyunki us object ki id match karti hai, aur narrowed:sku-2 print karta hai. Jahan array chahiye wahan string bhejo. Sample rejected print karta hai, jo fail hue constraint ka runtime roop hai. Compile time pe constraint aapko aise items pe find call karne se rokta hai jinpe id na ho. any call ko allow kar deta. Bolte waqt minimum shape ko ameer product se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>A constraint woh idea hai jiska naam pehle lena chahiye. Constraint jaise id wali shape extends, kehta hai T zyada ameer ho sakta hai, lekin jin fields ko aap padho woh honi chahiye. Flipkart sample sku-2 isliye dhundhta hai kyunki us object ki id match karti hai, aur narrowed:sku-2 print karta hai. String ko typed findById mein bhejna checker rok dega, isliye sample use unknown boundary readCatalog se bhejta hai aur rejected print karta hai. Compile time pe T extends HasId constraint aapko aise items pe findById call karne se rokta hai jinpe id na ho, aur Product jaisi ameer type apne price field ke saath wapas aati hai. any call ko allow kar deta. Bolte waqt minimum shape ko ameer product se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Constraint poori product maangta hai, price aur title samet, jab helper sirf id compare karta hai. Chhote id object wale callers us helper ko use nahi kar paate jo unke kaam aa sakta tha. Sirf un fields ko constrain karo jo aap padhte ho. Product ka baaki hissa flexible rehne do. Wishlist row aur cart row dono id se mil sakti hain agar dono ke paas id ho, chahe baaki fields alag hon. Constraint utni chhoti shape honi chahiye jitni main sach mein padhta hoon, app ka sabse bada object nahi.</p>
-<p>Yeh file plain Node hai. Constraint jaisa check id tabhi padhta hai jab item object ho. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.</p>
-<figure class="code"><figcaption><span>FindById.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function findById(items, id) {
-  if (!Array.isArray(items)) return &quot;rejected&quot;;
-  for (const item of items) {
-    if (item &amp;&amp; typeof item === &quot;object&quot; &amp;&amp; item.id === id) return &quot;narrowed:&quot; + item.id;
-  }
-  return &quot;missing&quot;;
+<p>Yeh file asli TypeScript hai. findById&lt;T extends HasId&gt; constraint hai, Catalog&lt;T&gt; generic interface hai, aur readCatalog unknown boundary pe runtime guard lagata hai. Typed call aur boundary call dono ke print milao.</p>
+<figure class="code"><figcaption><span>FindById.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
+// T extends HasId is the constraint: T may be richer, but id must exist. Unknown data still needs a runtime guard.
+interface HasId {
+  id: string;
 }
-console.log(findById([{ id: &quot;sku-1&quot; }, { id: &quot;sku-2&quot; }], &quot;sku-2&quot;));
-console.log(findById([{ id: &quot;sku-1&quot; }], &quot;sku-9&quot;));
-console.log(findById(&quot;nope&quot;, &quot;sku-1&quot;));</code></pre></figure>
+interface Catalog&lt;T extends HasId&gt; {
+  items: readonly T[];
+}
+interface Product extends HasId {
+  price: number;
+}
+function findById&lt;T extends HasId&gt;(catalog: Catalog&lt;T&gt;, id: string): T | undefined {
+  return catalog.items.find((item) =&gt; item.id === id);
+}
+function isHasId(value: unknown): value is HasId {
+  return typeof value === &quot;object&quot; &amp;&amp; value !== null &amp;&amp; &quot;id&quot; in value &amp;&amp; typeof value.id === &quot;string&quot;;
+}
+function readCatalog(input: unknown, id: string): string {
+  if (!Array.isArray(input)) return &quot;rejected&quot;;
+  const items: HasId[] = [];
+  for (const item of input) {
+    if (!isHasId(item)) return &quot;rejected&quot;;
+    items.push(item);
+  }
+  const found = findById({ items }, id);
+  return found ? &quot;narrowed:&quot; + found.id : &quot;missing&quot;;
+}
+const products: Product[] = [
+  { id: &quot;sku-1&quot;, price: 100 },
+  { id: &quot;sku-2&quot;, price: 200 },
+];
+const found: Product | undefined = findById({ items: products }, &quot;sku-2&quot;);
+console.log(found ? &quot;narrowed:&quot; + found.id : &quot;missing&quot;);
+console.log(readCatalog(products, &quot;sku-9&quot;));
+console.log(readCatalog(&quot;nope&quot;, &quot;sku-1&quot;));</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>narrowed:sku-2
 missing
 rejected</code></pre></figure>
 <h3 id="hi-32-buri-value-bahar"><a href="#hi-32-buri-value-bahar" tabindex="-1">3.2 Buri value bahar</a></h3>
-<p>Tools se pehle picture ka naam lo. Naam Two gates hai. Constraint compile-time gate hai, aur runtime guard doosra gate hai us data ke liye jise checker ne kabhi nahi dekha. FindById string nope ko loop se pehle reject karta hai, aur missing tab deta hai jab id list mein na ho. Yeh alag results hain. rejected ka matlab container galat tha. missing ka matlab container sahi tha aur id gayab thi. Generic us doosre gate ki jagah nahi le sakta, kyunki erasure ne T ko JSON aane se pehle hata diya. Bolte waqt rejected ko missing se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>Tools se pehle picture ka naam lo. Naam Two gates hai. Constraint compile-time gate hai, aur runtime guard doosra gate hai us data ke liye jise checker ne kabhi nahi dekha. readCatalog string nope ko findById tak pahunchne se pehle reject karta hai, aur missing tab deta hai jab id list mein na ho. Yeh alag results hain. rejected ka matlab container galat tha. missing ka matlab container sahi tha aur id gayab thi. Generic us doosre gate ki jagah nahi le sakta, kyunki erasure ne T ko JSON aane se pehle hata diya. Bolte waqt rejected ko missing se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Missing id aur kharab container dono null return karte hain, isliye caller unhe alag nahi kar pata. Ek empty result do causes chhupa deta hai, aur UI dono ke liye wahi blank dikhati hai. Alag results use karo, jaise rejected aur missing, aur screen pe har ek ko handle karo. Flipkart search ko kehna chahiye ki query kharab thi, ya yeh ki SKU catalogue mein nahi hai. Yeh alag sentences hain. Main rejected aur missing ko alag rakhta hoon, kyunki kharab container aur gayab id alag events hain.</p>
 <h2 id="hi-4-kab-likhein"><a href="#hi-4-kab-likhein" tabindex="-1">4. Kab likhein</a></h2>
 <h3 id="hi-41-identity-aur-first"><a href="#hi-41-identity-aur-first" tabindex="-1">4.1 Identity aur first</a></h3>
@@ -224,7 +254,7 @@ rejected</code></pre></figure>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>1. any ki jagah.</strong> any loses the link woh idea hai jiska naam pehle lena chahiye. Agar first any return kare, to SKU string aur price number call ke baad ek hi unknown mush ban jaate hain. Jo Flipkart row SKU print kare aur jo price jode, woh any result bina extra checks ke share nahi kar sakte. Result ko dimagh mein string variable pe assign karo. any use allow karta hai chahe list numbers ki ho. Yahi bug any compile time pe chhupata hai. Types galat hone ke liye runtime exception zaroori nahi. Bolte waqt linked type ko any se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>2. Box.</strong> Agar aap ek case dobara suna sako to samajh aa gaya hai ki A generic box kya hai. Generic box T store karta hai aur T return karta hai, isliye box ki string number bankar bahar nahi aati. Flipkart cart line SKU string ko box kar sakti hai, aur jo code box khole woh phir bhi string dekhta hai. Agar get method any ho to box apna promise bhool gaya. Agar woh T ho to promise barkarar hai. Yeh compile-time promise hai. Runtime pe box sirf ek object hai jo value pakde hai. Bolte waqt andar ki value ko bahar ki value se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>3. Constraint.</strong> A constraint woh idea hai jiska naam pehle lena chahiye. Constraint jaise id wali shape extends, kehta hai T zyada ameer ho sakta hai, lekin jin fields ko aap padho woh honi chahiye. Flipkart sample sku-2 isliye dhundhta hai kyunki us object ki id match karti hai, aur narrowed:sku-2 print karta hai. Jahan array chahiye wahan string bhejo. Sample rejected print karta hai, jo fail hue constraint ka runtime roop hai. Compile time pe constraint aapko aise items pe find call karne se rokta hai jinpe id na ho. any call ko allow kar deta. Bolte waqt minimum shape ko ameer product se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>4. Kab likhein.</strong> Agar aap ek case dobara suna sako to samajh aa gaya hai ki Small generics kya hai. Identity aur first woh chhote generics hain jo jaanne layak hain, kyunki dono mein input se output ka link saaf hai. Jo Flipkart debug helper SKU ko echo kare use us SKU ka type return karna chahiye, jo chhoti identity hai. Agar aap link ek sentence mein na keh sako, to generic shayad jaldi hai. Yahi idea array map mein milega. Callback ka return output item ka type ban jaata hai. Bolte waqt identity ko first se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>5. Edge.</strong> Generic runtime pe type ko wapas nahi laata.</li></ul>
+<ul><li><strong>1. any ki jagah.</strong> any loses the link woh idea hai jiska naam pehle lena chahiye. Agar first any return kare, to SKU string aur price number call ke baad ek hi unknown mush ban jaate hain. Jo Flipkart row SKU print kare aur jo price jode, woh any result bina extra checks ke share nahi kar sakte. Result ko dimagh mein string variable pe assign karo. any use allow karta hai chahe list numbers ki ho. Yahi bug any compile time pe chhupata hai. Types galat hone ke liye runtime exception zaroori nahi. Bolte waqt linked type ko any se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>2. Box.</strong> Agar aap ek case dobara suna sako to samajh aa gaya hai ki A generic box kya hai. Generic box T store karta hai aur T return karta hai, isliye box ki string number bankar bahar nahi aati. Flipkart cart line SKU string ko box kar sakti hai, aur jo code box khole woh phir bhi string dekhta hai. Agar value field any ho to box apna promise bhool gaya. Agar woh value: T ho, jaise Box&lt;string&gt; mein hai, to promise barkarar hai. Yeh compile-time promise hai. Runtime pe box sirf ek object hai jo value pakde hai. Bolte waqt andar ki value ko bahar ki value se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>3. Constraint.</strong> A constraint woh idea hai jiska naam pehle lena chahiye. Constraint jaise id wali shape extends, kehta hai T zyada ameer ho sakta hai, lekin jin fields ko aap padho woh honi chahiye. Flipkart sample sku-2 isliye dhundhta hai kyunki us object ki id match karti hai, aur narrowed:sku-2 print karta hai. String ko typed findById mein bhejna checker rok dega, isliye sample use unknown boundary readCatalog se bhejta hai aur rejected print karta hai. Compile time pe T extends HasId constraint aapko aise items pe findById call karne se rokta hai jinpe id na ho, aur Product jaisi ameer type apne price field ke saath wapas aati hai. any call ko allow kar deta. Bolte waqt minimum shape ko ameer product se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>4. Kab likhein.</strong> Agar aap ek case dobara suna sako to samajh aa gaya hai ki Small generics kya hai. Identity aur first woh chhote generics hain jo jaanne layak hain, kyunki dono mein input se output ka link saaf hai. Jo Flipkart debug helper SKU ko echo kare use us SKU ka type return karna chahiye, jo chhoti identity hai. Agar aap link ek sentence mein na keh sako, to generic shayad jaldi hai. Yahi idea array map mein milega. Callback ka return output item ka type ban jaata hai. Bolte waqt identity ko first se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>5. Edge.</strong> Generic runtime pe type ko wapas nahi laata.</li></ul>
 <h2 id="hi-practice-questions"><a href="#hi-practice-questions" tabindex="-1">Practice Questions</a></h2>
 <ol><li>Generic any se alag kaise hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Generic ek type parameter hai jo call ke type ko yaad rakhta hai, any check band kar deta hai.</p>
@@ -240,7 +270,7 @@ rejected</code></pre></figure>
 <p><strong>Edges:</strong> Box ke andar type badal dena promise todta hai.</p></div></details>
 <ol start="4"><li>Constraint kya rokta hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Constraint kehta hai type parameter kam se kam id rakhe, tabhi find us field ko padh sake.</p>
-<ol><li>sku-2 milta hai kyunki object pe id hai.</li><li>Gayab id missing print karti hai.</li><li>String list rejected hoti hai kyunki woh array nahi hai.</li></ol>
+<ol><li>sku-2 milta hai kyunki object pe id hai.</li><li>Gayab id missing print karti hai.</li><li>String unknown boundary pe rejected hoti hai kyunki woh array nahi hai.</li></ol>
 <p><strong>Edges:</strong> Bina constraint ke id padhna any jaisa khula ho jaata hai.</p></div></details>
 <ol start="5"><li>Generic kab nahi likhna chahiye?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Agar helper hamesha string hi leta hai to seedha string likho, type parameter mat jodo.</p>
@@ -251,7 +281,7 @@ rejected</code></pre></figure>
 <ol><li>Checker galat push ko source mein rokta hai.</li><li>Runtime pe list ki values hoti hain, T nahi.</li><li>Bahar se aayi list ko phir bhi guard chahiye.</li></ol>
 <p><strong>Edges:</strong> JSON array generic promise ko tod sakti hai.</p></div></details>
 <h2 id="hi-assignment"><a href="#hi-assignment" tabindex="-1">Assignment</a></h2>
-<p>Aaj ek chhoti file khud likho aur chalao. Ek first function likho jo string list aur number list dono ki pehli item print kare, aur khaali list ko reject kare. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Flipkart ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.</p>
+<p>Aaj ek chhoti file khud likho aur chalao. Ek generic first&lt;T&gt;(items: readonly T[]): T | undefined function likho jo string list aur number list dono ki pehli item print kare, aur khaali list pe rejected print kare. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Flipkart ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.</p>
 <h2 id="hi-q-and-a"><a href="#hi-q-and-a" tabindex="-1">Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary>Generic ka interview definition kya hai?</summary><div class="qa__a prose"><p>Seedha jawab yeh hai. Generic ek type parameter hai jo call ke type ko yaad rakhta hai, any check band kar deta hai. first strings pe string rakhta hai aur numbers pe number. Flipkart jaisa chhota scene yeh point pakad leta hai. any dono ko ek hi khula type bana deta hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.</p>
 <p>Edge bhi bolo. Generic runtime pe type ko wapas nahi laata. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Khaali list ko alag se reject karo. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab ek helper kai lists pe chale, generic use karo aur any mat likho.</p></div></details>
@@ -260,7 +290,7 @@ rejected</code></pre></figure>
 <details class="note qa" id="hi-q3"><summary>Ek hi box class string aur number dono ke liye kaise kaam karti hai?</summary><div class="qa__a prose"><p>Seedha jawab yeh hai. Box type parameter yaad rakhta hai, isliye andar ki value bahar nikalte waqt wahi type rehti hai. Andar string gayi to bahar string aani chahiye. Flipkart jaisa chhota scene yeh point pakad leta hai. any box yeh yaad nahi rakhta. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.</p>
 <p>Edge bhi bolo. Box ke andar type badal dena promise todta hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Yeh compile-time yaad hai, runtime pe sirf value hoti hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab wrapper likho, input type aur output type ko same parameter se jodo.</p></div></details>
 <details class="note qa" id="hi-q4"><summary>extends id wali shape ka kya matlab hai?</summary><div class="qa__a prose"><p>Seedha jawab yeh hai. Constraint kehta hai type parameter kam se kam id rakhe, tabhi find us field ko padh sake. sku-2 milta hai kyunki object pe id hai. Flipkart jaisa chhota scene yeh point pakad leta hai. Gayab id missing print karti hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.</p>
-<p>Edge bhi bolo. Bina constraint ke id padhna any jaisa khula ho jaata hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. String list rejected hoti hai kyunki woh array nahi hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab sirf id chahiye, poori product shape mat maango.</p></div></details>
+<p>Edge bhi bolo. Bina constraint ke id padhna any jaisa khula ho jaata hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. String unknown boundary pe rejected hoti hai kyunki woh array nahi hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab sirf id chahiye, poori product shape mat maango.</p></div></details>
 <details class="note qa" id="hi-q5"><summary>Ek hi type ho to generic kyun extra hai?</summary><div class="qa__a prose"><p>Seedha jawab yeh hai. Agar helper hamesha string hi leta hai to seedha string likho, type parameter mat jodo. Parameter tab useful hai jab do calls alag types laayein. Flipkart jaisa chhota scene yeh point pakad leta hai. Ek hi type pe naam T padhne wale ko thakata hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.</p>
 <p>Edge bhi bolo. Generic se file serious nahi hoti, zaroorat se hoti hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Pehle concrete type likho, baad mein generic banao jab doosri type aaye. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab sirf SKU strings hon, function ko string array do.</p></div></details>
 <details class="note qa" id="hi-q6"><summary>Generic aur erasure ko ek saath kaise samjhaoge?</summary><div class="qa__a prose"><p>Seedha jawab yeh hai. Generic compile time pe rehta hai, emitted JavaScript mein type parameter nahi hota. Checker galat push ko source mein rokta hai. Flipkart jaisa chhota scene yeh point pakad leta hai. Runtime pe list ki values hoti hain, T nahi. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.</p>
@@ -273,7 +303,7 @@ rejected</code></pre></figure>
       <p class="lede">A type parameter remembers the caller's type. It is different from any. A constraint asks for a minimum shape, and the type is erased at runtime.</p>
       <ul class="meta">
         <li>19 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: TS ×2 run. The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: TS ×2 run</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=generics">generics</a> <a class="tag" href="../../../search/?tag=constraint">constraint</a> <a class="tag" href="../../../search/?tag=erasure">erasure</a></li>
       </ul>
@@ -307,52 +337,82 @@ rejected</code></pre></figure>
 <p>any loses the link is the idea to name first. If first is typed as returning any, a SKU string and a price number become the same unknown mush after the call. A Flipkart row that prints a SKU and a row that adds a price cannot share an any result without extra checks. Assign the result to a string variable in your head. any allows it even when the list was numbers. That is the bug any hides at compile time. No runtime exception is required for the types to be wrong. When you speak, keep a linked type separate from any.</p>
 <p>Retire this slip before it becomes a habit. The helper is annotated any because the author wanted it to accept both lists today. Acceptance was the goal, and the loss of the return type was not noticed until a later line. Use a type parameter so the return matches the item, and keep any off the helper. A catalogue helper should hand a string SKU back to a string caller and a number back to a number caller. any accepts every list and forgets the item. A generic accepts the list and remembers the item.</p>
 <h3 id="en-12-a-type-parameter"><a href="#en-12-a-type-parameter" tabindex="-1">1.2 A type parameter</a></h3>
-<p>Give the picture a name before you touch the tools. The name is T. T stands for the item type of this call. On a string list T is string, and on a number list T is number. The Flipkart sample prints narrowed:sku-a for a string list and narrowed:2 for a number list. The empty list prints rejected, because there is no first item whose type you could return. A checker uses T at compile time. The sample uses a runtime length test so the print matches the safe branch. When you speak, keep T on this call separate from the value that prints.</p>
-<p>Say the trap out loud so you can hear it. first returns items[0] even when the length is zero, and the caller treats undefined as a SKU. The type parameter does not invent an item. An empty list has no T to hand back. Check the length, return a clear empty case, and only then read index zero. The sample's third line is rejected, which keeps a blank SKU off the product row. A generic first still has an empty-list case. T does not mean an item exists.</p>
-<p>This file is plain Node. The first item prints only when the list is not empty. The comment states the compile-time idea, and the print is the runtime result, so match the two.</p>
-<figure class="code"><figcaption><span>FirstItem.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function first(items) {
-  if (!Array.isArray(items) || items.length === 0) return &quot;rejected&quot;;
-  return &quot;narrowed:&quot; + items[0];
+<p>Give the picture a name before you touch the tools. The name is T. T stands for the item type of this call. On a string list T is string, and on a number list T is number. The Flipkart sample prints narrowed:sku-a for a string list and narrowed:2 for a number list. The empty list prints rejected, because there is no first item whose type you could return. The checker uses T at compile time. first returns undefined for an empty list, and label prints that case as rejected. When you speak, keep T on this call separate from the value that prints.</p>
+<p>Say the trap out loud so you can hear it. first returns items[0] even when the length is zero, and the caller treats undefined as a SKU. The type parameter does not invent an item. An empty list has no T to hand back. Check the length, return undefined for an empty list, and only then read index zero. The sample's third line is rejected, which keeps a blank SKU off the product row. A generic first still has an empty-list case. T does not mean an item exists.</p>
+<p>This file is real TypeScript. first&lt;T&gt; links the item type to the return type, Box&lt;string&gt; stores that same T, and an empty list gives undefined, which label prints as rejected. The types are compile time only; the prints are the runtime result, so match the two.</p>
+<figure class="code"><figcaption><span>FirstItem.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
+// first&lt;T&gt; links the item type to the return type, and Box&lt;T&gt; stores that same T. Types erase at runtime.
+interface Box&lt;T&gt; {
+  value: T;
 }
-console.log(first([&quot;sku-a&quot;, &quot;sku-b&quot;]));
-console.log(first([2, 4]));
-console.log(first([]));</code></pre></figure>
+function first&lt;T&gt;(items: readonly T[]): T | undefined {
+  return items.length === 0 ? undefined : items[0];
+}
+function label&lt;T&gt;(items: readonly T[]): string {
+  const item: T | undefined = first(items);
+  return item === undefined ? &quot;rejected&quot; : &quot;narrowed:&quot; + String(item);
+}
+const skuBox: Box&lt;string&gt; = { value: &quot;sku-a&quot; };
+console.log(label([skuBox.value, &quot;sku-b&quot;]));
+console.log(label([2, 4]));
+console.log(label&lt;string&gt;([]));</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>narrowed:sku-a
 narrowed:2
 rejected</code></pre></figure>
 <h2 id="en-2-a-box"><a href="#en-2-a-box" tabindex="-1">2. A box</a></h2>
 <h3 id="en-21-wrap-and-read"><a href="#en-21-wrap-and-read" tabindex="-1">2.1 Wrap and read</a></h3>
-<p>One case you can retell is enough to show that you understand A generic box. A generic box stores T and returns T, so a string in a box does not come out as a number. A Flipkart cart line can box a SKU string, and the code that opens the box still sees a string. If the get method is typed as any, the box forgot its promise. If it is typed as T, the promise holds. This is a compile-time promise. At runtime the box is just an object holding a value. When you speak, keep the value in separate from the value out.</p>
+<p>One case you can retell is enough to show that you understand A generic box. A generic box stores T and returns T, so a string in a box does not come out as a number. A Flipkart cart line can box a SKU string, and the code that opens the box still sees a string. If the value field is typed as any, the box forgot its promise. If it is value: T, as in Box&lt;string&gt;, the promise holds. This is a compile-time promise. At runtime the box is just an object holding a value. When you speak, keep the value in separate from the value out.</p>
 <p>Write the wrong move down, then replace it. The box is reused to store a number after it was created for a string SKU. One variable cannot honestly be both promises unless the type was any. Make a new box for the number, or type the box as a union on purpose if both are legal. A SKU box and a price box on a Flipkart card should be two values, not one overwritten slot. A box of T returns T. If I need another type, I use another box.</p>
 <h3 id="en-22-a-list-helper"><a href="#en-22-a-list-helper" tabindex="-1">2.2 A list helper</a></h3>
 <p>Start with the definition, then place it on a real screen. This definition is The link. The useful part of a generic helper is the link: the output type is decided by the input type of this call. A Flipkart search that maps products to ids should return an array of the id type, not a fresh any array. Cover the function body and look only at the signature. You should still know what comes out. If the signature says any, the body can still be careful and the caller remains unsafe. When you speak, keep the signature separate from the call site.</p>
 <p>In review, hunt for this pattern first. The input is T and the output is hard-coded as string, so a number list pretends to return text. The link was broken on purpose, and the parameter no longer describes the return. Return T, or return a different named parameter if the output is a transformed type. Mapping a product to its id string is a transformation. Name the input type and the output type separately if they differ. A generic earns its place when the signature shows how input and output are tied.</p>
 <h2 id="en-3-a-constraint"><a href="#en-3-a-constraint" tabindex="-1">3. A constraint</a></h2>
 <h3 id="en-31-extends-a-shape"><a href="#en-31-extends-a-shape" tabindex="-1">3.1 extends a shape</a></h3>
-<p>A constraint is the idea to name first. A constraint such as extends a shape with id says T may be richer, but it must have the fields you read. The Flipkart sample finds sku-2 because that object has a matching id, and it prints narrowed:sku-2. Pass a string where an array is required. The sample prints rejected, which is the runtime form of a failed constraint. At compile time the constraint stops you from calling find on items that have no id. any would have allowed the call. When you speak, keep the minimum shape separate from a richer product.</p>
+<p>A constraint is the idea to name first. A constraint such as extends a shape with id says T may be richer, but it must have the fields you read. The Flipkart sample finds sku-2 because that object has a matching id, and it prints narrowed:sku-2. The checker would stop a string being passed to the typed findById, so the sample sends it through the unknown boundary readCatalog and prints rejected. At compile time the T extends HasId constraint stops you from calling findById on items that have no id, and a richer type such as Product comes back with its price field. any would have allowed the call. When you speak, keep the minimum shape separate from a richer product.</p>
 <p>Retire this slip before it becomes a habit. The constraint demands the entire product, including price and title, when the helper only compares id. Callers with a small id object then cannot use a helper that would have worked. Constrain only the fields you read. Let the rest of the product stay flexible. A wishlist row and a cart row can both be found by id if both have an id, even when their other fields differ. A constraint should be the smallest shape I actually read, not the biggest object in the app.</p>
-<p>This file is plain Node. A constraint-style check reads id only when the item is an object. The comment states the compile-time idea, and the print is the runtime result, so match the two.</p>
-<figure class="code"><figcaption><span>FindById.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function findById(items, id) {
-  if (!Array.isArray(items)) return &quot;rejected&quot;;
-  for (const item of items) {
-    if (item &amp;&amp; typeof item === &quot;object&quot; &amp;&amp; item.id === id) return &quot;narrowed:&quot; + item.id;
-  }
-  return &quot;missing&quot;;
+<p>This file is real TypeScript. findById&lt;T extends HasId&gt; is the constraint, Catalog&lt;T&gt; is a generic interface, and readCatalog puts a runtime guard on the unknown boundary. Match the prints from both the typed call and the boundary call.</p>
+<figure class="code"><figcaption><span>FindById.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
+// T extends HasId is the constraint: T may be richer, but id must exist. Unknown data still needs a runtime guard.
+interface HasId {
+  id: string;
 }
-console.log(findById([{ id: &quot;sku-1&quot; }, { id: &quot;sku-2&quot; }], &quot;sku-2&quot;));
-console.log(findById([{ id: &quot;sku-1&quot; }], &quot;sku-9&quot;));
-console.log(findById(&quot;nope&quot;, &quot;sku-1&quot;));</code></pre></figure>
+interface Catalog&lt;T extends HasId&gt; {
+  items: readonly T[];
+}
+interface Product extends HasId {
+  price: number;
+}
+function findById&lt;T extends HasId&gt;(catalog: Catalog&lt;T&gt;, id: string): T | undefined {
+  return catalog.items.find((item) =&gt; item.id === id);
+}
+function isHasId(value: unknown): value is HasId {
+  return typeof value === &quot;object&quot; &amp;&amp; value !== null &amp;&amp; &quot;id&quot; in value &amp;&amp; typeof value.id === &quot;string&quot;;
+}
+function readCatalog(input: unknown, id: string): string {
+  if (!Array.isArray(input)) return &quot;rejected&quot;;
+  const items: HasId[] = [];
+  for (const item of input) {
+    if (!isHasId(item)) return &quot;rejected&quot;;
+    items.push(item);
+  }
+  const found = findById({ items }, id);
+  return found ? &quot;narrowed:&quot; + found.id : &quot;missing&quot;;
+}
+const products: Product[] = [
+  { id: &quot;sku-1&quot;, price: 100 },
+  { id: &quot;sku-2&quot;, price: 200 },
+];
+const found: Product | undefined = findById({ items: products }, &quot;sku-2&quot;);
+console.log(found ? &quot;narrowed:&quot; + found.id : &quot;missing&quot;);
+console.log(readCatalog(products, &quot;sku-9&quot;));
+console.log(readCatalog(&quot;nope&quot;, &quot;sku-1&quot;));</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>narrowed:sku-2
 missing
 rejected</code></pre></figure>
 <h3 id="en-32-a-bad-value-stays-out"><a href="#en-32-a-bad-value-stays-out" tabindex="-1">3.2 A bad value stays out</a></h3>
-<p>Give the picture a name before you touch the tools. The name is Two gates. The constraint is the compile-time gate, and a runtime guard is the second gate for data the checker never saw. FindById rejects the string nope before it loops, and it returns missing when the id is simply not in the list. Those are different results. rejected means the container was wrong. missing means the container was right and the id was absent. A generic cannot replace that second gate, because erasure removed T before the JSON arrived. When you speak, keep rejected separate from missing.</p>
+<p>Give the picture a name before you touch the tools. The name is Two gates. The constraint is the compile-time gate, and a runtime guard is the second gate for data the checker never saw. readCatalog rejects the string nope before findById ever runs, and it returns missing when the id is simply not in the list. Those are different results. rejected means the container was wrong. missing means the container was right and the id was absent. A generic cannot replace that second gate, because erasure removed T before the JSON arrived. When you speak, keep rejected separate from missing.</p>
 <p>Say the trap out loud so you can hear it. A missing id and a bad container both return null, so the caller cannot tell them apart. One empty result hides two causes, and the UI shows the same blank for both. Use different results, such as rejected and missing, and handle each one on the screen. A Flipkart search should say the query was malformed, or say the SKU is not in the catalogue. Those are different sentences. I keep rejected and missing apart, because a bad container and an absent id are different events.</p>
 <h2 id="en-4-when-to-write-one"><a href="#en-4-when-to-write-one" tabindex="-1">4. When to write one</a></h2>
 <h3 id="en-41-identity-and-first"><a href="#en-41-identity-and-first" tabindex="-1">4.1 Identity and first</a></h3>
@@ -374,7 +434,7 @@ rejected</code></pre></figure>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>1. Instead of any.</strong> any loses the link is the idea to name first. If first is typed as returning any, a SKU string and a price number become the same unknown mush after the call. A Flipkart row that prints a SKU and a row that adds a price cannot share an any result without extra checks. Assign the result to a string variable in your head. any allows it even when the list was numbers. That is the bug any hides at compile time. No runtime exception is required for the types to be wrong. When you speak, keep a linked type separate from any.</li><li><strong>2. A box.</strong> One case you can retell is enough to show that you understand A generic box. A generic box stores T and returns T, so a string in a box does not come out as a number. A Flipkart cart line can box a SKU string, and the code that opens the box still sees a string. If the get method is typed as any, the box forgot its promise. If it is typed as T, the promise holds. This is a compile-time promise. At runtime the box is just an object holding a value. When you speak, keep the value in separate from the value out.</li><li><strong>3. A constraint.</strong> A constraint is the idea to name first. A constraint such as extends a shape with id says T may be richer, but it must have the fields you read. The Flipkart sample finds sku-2 because that object has a matching id, and it prints narrowed:sku-2. Pass a string where an array is required. The sample prints rejected, which is the runtime form of a failed constraint. At compile time the constraint stops you from calling find on items that have no id. any would have allowed the call. When you speak, keep the minimum shape separate from a richer product.</li><li><strong>4. When to write one.</strong> One case you can retell is enough to show that you understand Small generics. Identity and first are the small generics worth knowing, because each one has an obvious link from input to output. A Flipkart debug helper that echoes a SKU should return that SKU's type, which is identity in miniature. If you cannot say the link in one sentence, the generic is probably early. You will meet the same idea in array map. The callback's return becomes the output item type. When you speak, keep identity separate from first.</li><li><strong>5. Edge.</strong> A generic does not bring the type back at runtime.</li></ul>
+<ul><li><strong>1. Instead of any.</strong> any loses the link is the idea to name first. If first is typed as returning any, a SKU string and a price number become the same unknown mush after the call. A Flipkart row that prints a SKU and a row that adds a price cannot share an any result without extra checks. Assign the result to a string variable in your head. any allows it even when the list was numbers. That is the bug any hides at compile time. No runtime exception is required for the types to be wrong. When you speak, keep a linked type separate from any.</li><li><strong>2. A box.</strong> One case you can retell is enough to show that you understand A generic box. A generic box stores T and returns T, so a string in a box does not come out as a number. A Flipkart cart line can box a SKU string, and the code that opens the box still sees a string. If the value field is typed as any, the box forgot its promise. If it is value: T, as in Box&lt;string&gt;, the promise holds. This is a compile-time promise. At runtime the box is just an object holding a value. When you speak, keep the value in separate from the value out.</li><li><strong>3. A constraint.</strong> A constraint is the idea to name first. A constraint such as extends a shape with id says T may be richer, but it must have the fields you read. The Flipkart sample finds sku-2 because that object has a matching id, and it prints narrowed:sku-2. The checker would stop a string being passed to the typed findById, so the sample sends it through the unknown boundary readCatalog and prints rejected. At compile time the T extends HasId constraint stops you from calling findById on items that have no id, and a richer type such as Product comes back with its price field. any would have allowed the call. When you speak, keep the minimum shape separate from a richer product.</li><li><strong>4. When to write one.</strong> One case you can retell is enough to show that you understand Small generics. Identity and first are the small generics worth knowing, because each one has an obvious link from input to output. A Flipkart debug helper that echoes a SKU should return that SKU's type, which is identity in miniature. If you cannot say the link in one sentence, the generic is probably early. You will meet the same idea in array map. The callback's return becomes the output item type. When you speak, keep identity separate from first.</li><li><strong>5. Edge.</strong> A generic does not bring the type back at runtime.</li></ul>
 <h2 id="en-practice-questions"><a href="#en-practice-questions" tabindex="-1">Practice Questions</a></h2>
 <ol><li>How is a generic different from any?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> A generic is a type parameter that remembers the caller's type, while any turns the check off.</p>
@@ -390,7 +450,7 @@ rejected</code></pre></figure>
 <p><strong>Edges:</strong> Changing the type inside the box breaks the promise.</p></div></details>
 <ol start="4"><li>What does a constraint stop?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> A constraint says the type parameter has at least an id, so find is allowed to read that field.</p>
-<ol><li>sku-2 is found because the object has an id.</li><li>A missing id prints missing.</li><li>A string input is rejected because it is not an array.</li></ol>
+<ol><li>sku-2 is found because the object has an id.</li><li>A missing id prints missing.</li><li>A string input is rejected at the unknown boundary because it is not an array.</li></ol>
 <p><strong>Edges:</strong> Reading id without a constraint becomes as open as any.</p></div></details>
 <ol start="5"><li>When should you skip a generic?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> If a helper always takes a string, write string directly and do not add a type parameter.</p>
@@ -401,7 +461,7 @@ rejected</code></pre></figure>
 <ol><li>The checker stops a bad push in the source.</li><li>At runtime the list has values, not T.</li><li>A list from outside still needs a guard.</li></ol>
 <p><strong>Edges:</strong> A JSON array can break the promise a generic made.</p></div></details>
 <h2 id="en-assignment"><a href="#en-assignment" tabindex="-1">Assignment</a></h2>
-<p>Write one small file yourself today and run it. Write a first function that prints the first item of a string list and a number list, and rejects an empty list. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Flipkart. It is your practice, so do not invent a private number.</p>
+<p>Write one small file yourself today and run it. Write a generic first&lt;T&gt;(items: readonly T[]): T | undefined function that prints the first item of a string list and a number list, and prints rejected for an empty list. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Flipkart. It is your practice, so do not invent a private number.</p>
 <h2 id="en-q-and-a"><a href="#en-q-and-a" tabindex="-1">Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>What is the interview definition of a generic?</summary><div class="qa__a prose"><p>The direct answer is this. A generic is a type parameter that remembers the caller's type, while any turns the check off. first keeps a string on strings and a number on numbers. A small Flipkart scene makes the point concrete. any collapses both into one open type. Stop there if the interviewer nods, and add the scene only when they ask for a case.</p>
 <p>Name the edge as well. A generic does not bring the type back at runtime. It matters because a later review gets stuck on this part. Reject an empty list as its own case. If that part is missing, the happy path still sounds fine and the review fails later. When one helper runs on many lists, use a generic and do not write any.</p></div></details>
@@ -410,7 +470,7 @@ rejected</code></pre></figure>
 <details class="note qa" id="en-q3"><summary>How can one box work for both a string and a number?</summary><div class="qa__a prose"><p>The direct answer is this. A box remembers a type parameter, so the value that comes out keeps the type that went in. If a string went in, a string should come out. A small Flipkart scene makes the point concrete. A box of any does not remember that. Stop there if the interviewer nods, and add the scene only when they ask for a case.</p>
 <p>Name the edge as well. Changing the type inside the box breaks the promise. It matters because a later review gets stuck on this part. That memory is compile time, and runtime only has the value. If that part is missing, the happy path still sounds fine and the review fails later. When you write a wrapper, tie the input type and the output type to the same parameter.</p></div></details>
 <details class="note qa" id="en-q4"><summary>What does a constraint that extends a shape with id mean?</summary><div class="qa__a prose"><p>The direct answer is this. A constraint says the type parameter has at least an id, so find is allowed to read that field. sku-2 is found because the object has an id. A small Flipkart scene makes the point concrete. A missing id prints missing. Stop there if the interviewer nods, and add the scene only when they ask for a case.</p>
-<p>Name the edge as well. Reading id without a constraint becomes as open as any. It matters because a later review gets stuck on this part. A string input is rejected because it is not an array. If that part is missing, the happy path still sounds fine and the review fails later. When you only need an id, do not demand the entire product shape.</p></div></details>
+<p>Name the edge as well. Reading id without a constraint becomes as open as any. It matters because a later review gets stuck on this part. A string input is rejected at the unknown boundary because it is not an array. If that part is missing, the happy path still sounds fine and the review fails later. When you only need an id, do not demand the entire product shape.</p></div></details>
 <details class="note qa" id="en-q5"><summary>Why is a generic extra when there is only one type?</summary><div class="qa__a prose"><p>The direct answer is this. If a helper always takes a string, write string directly and do not add a type parameter. A parameter is useful when two calls bring different types. A small Flipkart scene makes the point concrete. The name T on a single type tires the reader. Stop there if the interviewer nods, and add the scene only when they ask for a case.</p>
 <p>Name the edge as well. A generic does not make a file serious. A need does. It matters because a later review gets stuck on this part. Write a concrete type first, and make it generic when a second type appears. If that part is missing, the happy path still sounds fine and the review fails later. When you only have SKU strings, give the function an array of strings.</p></div></details>
 <details class="note qa" id="en-q6"><summary>How do you explain a generic together with erasure?</summary><div class="qa__a prose"><p>The direct answer is this. A generic lives at compile time, and the emitted JavaScript does not contain the type parameter. The checker stops a bad push in the source. A small Flipkart scene makes the point concrete. At runtime the list has values, not T. Stop there if the interviewer nods, and add the scene only when they ask for a case.</p>

@@ -123,7 +123,7 @@
       <p class="lede">Result union, type guard, copy, optional chaining, aur literal list. Normal decline throw nahi hai.</p>
       <ul class="meta">
         <li>18 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho." aria-label="✓ CI me verified: TS ×2 run. Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.">✓ CI me verified: TS ×2 run</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=result">result</a> <a class="tag" href="../../../search/?tag=type-guard">type-guard</a> <a class="tag" href="../../../search/?tag=readonly">readonly</a></li>
       </ul>
@@ -156,15 +156,36 @@
 <h3 id="hi-11-ok-aur-error"><a href="#hi-11-ok-aur-error" tabindex="-1">1.1 ok aur error</a></h3>
 <p>Two shapes woh idea hai jiska naam pehle lena chahiye. Ek shape mein ok true aur id hai. Doosri mein ok false aur message hai. Value unme se sirf ek hoti hai. Razorpay sample narrowed:ok:pay_1, narrowed:error:declined print karta hai, aur rejected jab ok true ho lekin id gayab ho. id sirf tab padho jab ok true ho aur id string ho. Teesri call dikhati hai dono checks kyun matter karte hain. Yeh discriminated union hai. Checker ok pe compile time narrow kar sakta hai, aur if wahi kaam runtime pe karti hai. Bolte waqt success ko decline se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. ok true pe bharosa kar liya jaata hai jab id gayab ho, isliye receipt undefined print karti hai. Flag aur payload alag ho gaye, aur ek check ko dono maan liya gaya. Success branch mein jaane se pehle flag aur field dono maango. Bina payment id ki Razorpay receipt success nahi hai, chahe dhili flag ok kahe. Success ke liye ok true aur string id dono chahiye. Ek bina doosre ke rejected hai.</p>
-<p>Yeh file plain Node hai. ok true aur id string success branch hai, decline alag branch hai. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.</p>
-<figure class="code"><figcaption><span>PayResult.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function take(value) {
-  if (value &amp;&amp; value.ok === true &amp;&amp; typeof value.id === &quot;string&quot;) return &quot;narrowed:ok:&quot; + value.id;
-  if (value &amp;&amp; value.ok === false &amp;&amp; typeof value.message === &quot;string&quot;) return &quot;narrowed:error:&quot; + value.message;
-  return &quot;rejected&quot;;
+<p>Yeh file asli TypeScript hai. Result ok pe discriminated union hai, parseResult unknown ko usi union mein narrow karta hai, aur Pick ke saath satisfies summary ko check karta hai bina widen kiye. ok true aur id string success branch hai, decline alag branch hai.</p>
+<figure class="code"><figcaption><span>PayResult.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
+// Result is a discriminated union on ok. Pick keeps only id and status, and satisfies checks the summary without widening it.
+interface Payment {
+  id: string;
+  amount: number;
+  status: &quot;paid&quot; | &quot;failed&quot; | &quot;pending&quot;;
+  note: string;
 }
-console.log(take({ ok: true, id: &quot;pay_1&quot; }));
+type PaymentSummary = Pick&lt;Payment, &quot;id&quot; | &quot;status&quot;&gt;;
+type Result = { ok: true; id: string } | { ok: false; message: string };
+function parseResult(value: unknown): Result | null {
+  if (typeof value !== &quot;object&quot; || value === null) return null;
+  if (&quot;ok&quot; in value &amp;&amp; value.ok === true &amp;&amp; &quot;id&quot; in value &amp;&amp; typeof value.id === &quot;string&quot;) {
+    return { ok: true, id: value.id };
+  }
+  if (&quot;ok&quot; in value &amp;&amp; value.ok === false &amp;&amp; &quot;message&quot; in value &amp;&amp; typeof value.message === &quot;string&quot;) {
+    return { ok: false, message: value.message };
+  }
+  return null;
+}
+function describe(result: Result): string {
+  return result.ok ? &quot;narrowed:ok:&quot; + result.id : &quot;narrowed:error:&quot; + result.message;
+}
+function take(value: unknown): string {
+  const result: Result | null = parseResult(value);
+  return result === null ? &quot;rejected&quot; : describe(result);
+}
+const summary = { id: &quot;pay_1&quot;, status: &quot;paid&quot; } satisfies PaymentSummary;
+console.log(take({ ok: true, id: summary.id }));
 console.log(take({ ok: false, message: &quot;declined&quot; }));
 console.log(take({ ok: true }));</code></pre></figure>
 <p><strong>Expected output</strong></p>
@@ -176,23 +197,50 @@ rejected</code></pre></figure>
 <p>Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Catch block bugs aur declines dono ke liye generic something went wrong dikha deta hai. Dono causes mil gaye, isliye user bank ke na ko toote page se alag nahi kar pata. Result ko button ke paas handle karo, aur unexpected throw ko asli error boundary tak jaane do. Razorpay button form ke neeche declined dikha sakta hai, jabki null crash error screen le. Main declines return karta hoon. Throw sirf tab karta hoon jab program toota ho.</p>
 <h2 id="hi-2-guard-aur-copy"><a href="#hi-2-guard-aur-copy" tabindex="-1">2. Guard aur copy</a></h2>
 <h3 id="hi-21-type-guard"><a href="#hi-21-type-guard" tabindex="-1">2.1 Type guard</a></h3>
-<p>Agar aap ek case dobara suna sako to samajh aa gaya hai ki A type guard kya hai. Type guard aisi function hai jiska true result checker ko batata hai ki value ab chhoti shape se match karti hai. isPaid Razorpay sample mein paid object ke liye narrowed:pay_9 print karta hai aur bank decline ke liye rejected. if (isPaid(value)) block ke baad id safe hai. Us if se pehle id ho hi na. Sample mein guard runtime boolean hai. TypeScript mein usi function ko annotate kiya ja sakta hai taaki checker bhi narrow kare. Bolte waqt boolean ko chhoti shape se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>Agar aap ek case dobara suna sako to samajh aa gaya hai ki A type guard kya hai. Type guard aisi function hai jiska true result checker ko batata hai ki value ab chhoti shape se match karti hai. isPaid Razorpay sample mein paid object ke liye narrowed:pay_9 print karta hai aur bank decline ke liye rejected. if (isPaid(value)) block ke baad id safe hai. Us if se pehle id ho hi na. Sample mein guard ka type isPaid(value: unknown): value is Paid hai, isliye true ke baad checker bhi narrow karta hai aur runtime test bhi wahi shape prove karta hai. Bolte waqt boolean ko chhoti shape se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Galat move likh lo, phir use badal do. Yeh isliye karo. Guard tab true return karti hai jab value object ho, aur id phir bhi padh li jaati hai. Chauda true ok ya string id prove nahi karta, isliye narrow jhooth hai. Guard ke andar ok true aur typeof id string check karo, usse kamzor kuch nahi. Decline object bhi object hai, aur sample use sahi tareeke se reject karta hai. Guard ko us shape ko prove karna chahiye jise main use karne wala hoon, sirf itna nahi ki kuch aaya.</p>
-<p>Yeh file plain Node hai. Guard paid object ko narrow karta hai, aur copy purani list ko nahi badalti. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.</p>
-<figure class="code"><figcaption><span>GuardCopy.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function isPaid(value) {
-  return Boolean(value) &amp;&amp; typeof value === &quot;object&quot; &amp;&amp; value.ok === true &amp;&amp; typeof value.id === &quot;string&quot;;
+<p>Yeh file asli TypeScript hai. isPaid type predicate guard hai, STATUSES pe as const hai, aur Partial, Omit, Record, Readonly Payment se shapes banate hain. Copy purani readonly list ko nahi badalti.</p>
+<figure class="code"><figcaption><span>GuardCopy.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
+// as const fixes the status literals. Partial, Omit, Record and Readonly derive shapes from Payment instead of retyping them.
+const STATUSES = [&quot;paid&quot;, &quot;failed&quot;, &quot;pending&quot;] as const;
+type Status = (typeof STATUSES)[number];
+interface Payment {
+  id: string;
+  status: Status;
+  amount: number;
+  note: string;
 }
-function copyItems(items, extra) {
+type PublicPayment = Omit&lt;Payment, &quot;note&quot;&gt;;
+type PaymentPatch = Partial&lt;Pick&lt;Payment, &quot;status&quot; | &quot;amount&quot;&gt;&gt;;
+const statusLabels: Record&lt;Status, string&gt; = {
+  paid: &quot;Paid&quot;,
+  failed: &quot;Failed&quot;,
+  pending: &quot;Pending&quot;,
+};
+type Paid = { ok: true; id: string };
+type Result = Paid | { ok: false; message: string };
+function isPaid(value: unknown): value is Paid {
+  return (
+    typeof value === &quot;object&quot; &amp;&amp;
+    value !== null &amp;&amp;
+    &quot;ok&quot; in value &amp;&amp;
+    value.ok === true &amp;&amp;
+    &quot;id&quot; in value &amp;&amp;
+    typeof value.id === &quot;string&quot;
+  );
+}
+function copyItems(items: readonly string[], extra: string): string[] {
   return items.concat([extra]);
 }
-const paid = { ok: true, id: &quot;pay_9&quot; };
-const declined = { ok: false, message: &quot;bank&quot; };
-console.log(isPaid(paid) ? &quot;narrowed:&quot; + paid.id : &quot;rejected&quot;);
+const payment: Readonly&lt;PublicPayment&gt; = { id: &quot;pay_9&quot;, status: &quot;paid&quot;, amount: 100 };
+const patch: PaymentPatch = { status: payment.status };
+const paidInput: unknown = { ok: true, id: payment.id };
+const declined: Result = { ok: false, message: &quot;bank&quot; };
+console.log(isPaid(paidInput) ? &quot;narrowed:&quot; + paidInput.id : &quot;rejected&quot;);
 console.log(isPaid(declined) ? &quot;narrowed&quot; : &quot;rejected&quot;);
-const before = [&quot;a&quot;];
-const after = copyItems(before, &quot;b&quot;);
+const before: readonly string[] = [&quot;a&quot;];
+const label: string = statusLabels[patch.status ?? &quot;pending&quot;];
+const after: string[] = copyItems(before, label === &quot;Paid&quot; ? &quot;b&quot; : &quot;x&quot;);
 console.log(before.join(&quot;,&quot;));
 console.log(after.join(&quot;,&quot;));</code></pre></figure>
 <p><strong>Expected output</strong></p>
@@ -208,7 +256,7 @@ a,b</code></pre></figure>
 <p>Optional chaining woh idea hai jiska naam pehle lena chahiye. Optional chaining field tab padhti hai jab object maujood ho, aur throw karne ki jagah undefined deti hai. Razorpay receipt customer ka naam tab maang sakti hai jab customer maujood ho, warna placeholder dikhaye. Agar baad mein string chahiye, to render se pehle undefined ko narrow karke hatao. customer?.name ka question mark chhote roop mein likha runtime check hai. Yeh type assertion nahi hai. Bolte waqt chhota check ko type assertion se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Lambi chain yeh chhupa deti hai ki kaun sa step missing tha, isliye message ka bug missing customer jaisa dikhta hai. Har step alag reason se undefined deta hai, aur aakhri undefined reason mita deta hai. Ek step chain karo, phir us undefined ko handle karo, poori receipt ko chain mat karo. Missing Razorpay customer aur missing decline message ko ek silent undefined share nahi karna chahiye. Optional chaining throw rokti hai. Main us undefined ko phir bhi handle karta hoon jo woh return karti hai.</p>
 <h3 id="hi-32-record-aur-literals"><a href="#hi-32-record-aur-literals" tabindex="-1">3.2 Record aur literals</a></h3>
-<p>Tools se pehle picture ka naam lo. Naam A record hai. Record type key ko value se map karta hai, aur missing key ko present maan ne se pehle aap narrow karte ho; dhyaan do, type akela missing key ke liye undefined shamil na kare jab tak noUncheckedIndexedAccess on na ho, isliye runtime check asli kaam karta hai. Payment id se status tak ka Razorpay map key miss kar sakta hai, aur screen ko crash ki jagah unknown kehna chahiye. paid, failed, aur pending ki list pe as const un exact strings ko rokta hai, unhe string mein widen kiye bina. List runtime pe readonly tuple hai aur compile time pe literal types ka source hai. Runtime lookup phir bhi check karta hai ki key maujood hai. Bolte waqt key ko literal se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>Tools se pehle picture ka naam lo. Naam A record hai. Record type key ko value se map karta hai, aur missing key ko present maan ne se pehle aap narrow karte ho; dhyaan do, type akela missing key ke liye undefined shamil na kare jab tak noUncheckedIndexedAccess on na ho, isliye runtime check asli kaam karta hai. Payment id se status tak ka Razorpay map key miss kar sakta hai, aur screen ko crash ki jagah unknown kehna chahiye. Sample ki STATUSES list pe as const paid, failed, aur pending exact strings ko rokta hai, unhe string mein widen kiye bina, aur statusLabels: Record&lt;Status, string&gt; har status ka label maangta hai. List runtime pe readonly tuple hai aur compile time pe literal types ka source hai. Runtime lookup phir bhi check karta hai ki key maujood hai. Bolte waqt key ko literal se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Code map[id].message padh leta hai bina lookup check ke, kyunki record total laga. String key gayab ho sakti hai. Result undefined hota hai, aur agla field read throw karta hai. Lookup ko const mein rakho, use test karo, phir message padho. Razorpay status screen nayi id ke liye unknown dikhaye, message pe throw na kare. Record har key ka promise nahi karta. Main lookup narrow karta hoon, aur status literals exact rakhta hoon.</p>
 <h2 id="hi-4-ek-line-mein"><a href="#hi-4-ek-line-mein" tabindex="-1">4. Ek line mein</a></h2>
 <h3 id="hi-41-teen-naam"><a href="#hi-41-teen-naam" tabindex="-1">4.1 Teen naam</a></h3>
@@ -230,7 +278,7 @@ a,b</code></pre></figure>
   </div>
 <p>Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.</p>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>1. Result.</strong> Two shapes woh idea hai jiska naam pehle lena chahiye. Ek shape mein ok true aur id hai. Doosri mein ok false aur message hai. Value unme se sirf ek hoti hai. Razorpay sample narrowed:ok:pay_1, narrowed:error:declined print karta hai, aur rejected jab ok true ho lekin id gayab ho. id sirf tab padho jab ok true ho aur id string ho. Teesri call dikhati hai dono checks kyun matter karte hain. Yeh discriminated union hai. Checker ok pe compile time narrow kar sakta hai, aur if wahi kaam runtime pe karti hai. Bolte waqt success ko decline se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>2. Guard aur copy.</strong> Agar aap ek case dobara suna sako to samajh aa gaya hai ki A type guard kya hai. Type guard aisi function hai jiska true result checker ko batata hai ki value ab chhoti shape se match karti hai. isPaid Razorpay sample mein paid object ke liye narrowed:pay_9 print karta hai aur bank decline ke liye rejected. if (isPaid(value)) block ke baad id safe hai. Us if se pehle id ho hi na. Sample mein guard runtime boolean hai. TypeScript mein usi function ko annotate kiya ja sakta hai taaki checker bhi narrow kare. Bolte waqt boolean ko chhoti shape se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>3. Chhoti aadatein.</strong> Optional chaining woh idea hai jiska naam pehle lena chahiye. Optional chaining field tab padhti hai jab object maujood ho, aur throw karne ki jagah undefined deti hai. Razorpay receipt customer ka naam tab maang sakti hai jab customer maujood ho, warna placeholder dikhaye. Agar baad mein string chahiye, to render se pehle undefined ko narrow karke hatao. customer?.name ka question mark chhote roop mein likha runtime check hai. Yeh type assertion nahi hai. Bolte waqt chhota check ko type assertion se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>4. Ek line mein.</strong> Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three names kya hai. Interview mein aap result union, type guard, aur copy ka naam le sakte ho, aur har ek alag bug ka jawab hai. Razorpay kahani yeh hai: decline data hai, isPaid id prove karta hai, aur concat purani list rakhta hai. Agar aap sirf try catch kaho, to aapne yeh teen naam abhi nahi kahe. Samples saboot print karte hain: narrowed branches, rejected declines, aur a, phir a,b. Bolte waqt naam ko prints se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>5. Edge.</strong> Throw ko UI aksar crash samajh leti hai.</li></ul>
+<ul><li><strong>1. Result.</strong> Two shapes woh idea hai jiska naam pehle lena chahiye. Ek shape mein ok true aur id hai. Doosri mein ok false aur message hai. Value unme se sirf ek hoti hai. Razorpay sample narrowed:ok:pay_1, narrowed:error:declined print karta hai, aur rejected jab ok true ho lekin id gayab ho. id sirf tab padho jab ok true ho aur id string ho. Teesri call dikhati hai dono checks kyun matter karte hain. Yeh discriminated union hai. Checker ok pe compile time narrow kar sakta hai, aur if wahi kaam runtime pe karti hai. Bolte waqt success ko decline se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>2. Guard aur copy.</strong> Agar aap ek case dobara suna sako to samajh aa gaya hai ki A type guard kya hai. Type guard aisi function hai jiska true result checker ko batata hai ki value ab chhoti shape se match karti hai. isPaid Razorpay sample mein paid object ke liye narrowed:pay_9 print karta hai aur bank decline ke liye rejected. if (isPaid(value)) block ke baad id safe hai. Us if se pehle id ho hi na. Sample mein guard ka type isPaid(value: unknown): value is Paid hai, isliye true ke baad checker bhi narrow karta hai aur runtime test bhi wahi shape prove karta hai. Bolte waqt boolean ko chhoti shape se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>3. Chhoti aadatein.</strong> Optional chaining woh idea hai jiska naam pehle lena chahiye. Optional chaining field tab padhti hai jab object maujood ho, aur throw karne ki jagah undefined deti hai. Razorpay receipt customer ka naam tab maang sakti hai jab customer maujood ho, warna placeholder dikhaye. Agar baad mein string chahiye, to render se pehle undefined ko narrow karke hatao. customer?.name ka question mark chhote roop mein likha runtime check hai. Yeh type assertion nahi hai. Bolte waqt chhota check ko type assertion se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>4. Ek line mein.</strong> Agar aap ek case dobara suna sako to samajh aa gaya hai ki Three names kya hai. Interview mein aap result union, type guard, aur copy ka naam le sakte ho, aur har ek alag bug ka jawab hai. Razorpay kahani yeh hai: decline data hai, isPaid id prove karta hai, aur concat purani list rakhta hai. Agar aap sirf try catch kaho, to aapne yeh teen naam abhi nahi kahe. Samples saboot print karte hain: narrowed branches, rejected declines, aur a, phir a,b. Bolte waqt naam ko prints se alag rakho, kyunki yeh dono ek cheez nahi hote.</li><li><strong>5. Edge.</strong> Throw ko UI aksar crash samajh leti hai.</li></ul>
 <h2 id="hi-practice-questions"><a href="#hi-practice-questions" tabindex="-1">Practice Questions</a></h2>
 <ol><li>Normal decline ko throw kyun nahi karte?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><strong>Jawab:</strong> Normal decline expected result hai, isliye ok false wala object throw se behtar hai.</p>
@@ -257,7 +305,7 @@ a,b</code></pre></figure>
 <ol><li>List paid, failed, pending rakho.</li><li>Function sirf un literals ko accept kare.</li><li>Nayi status ek jagah jodein.</li></ol>
 <p><strong>Edges:</strong> Bina as const ke array string array ban jaati hai.</p></div></details>
 <h2 id="hi-assignment"><a href="#hi-assignment" tabindex="-1">Assignment</a></h2>
-<p>Aaj ek chhoti file khud likho aur chalao. Ek take function likho jo pay_1 ko ok aur declined message ko error print kare. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Razorpay ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.</p>
+<p>Aaj ek chhoti file khud likho aur chalao. Ek Result discriminated union aur take function likho jo pay_1 ko ok aur declined message ko error print kare. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Razorpay ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.</p>
 <h2 id="hi-q-and-a"><a href="#hi-q-and-a" tabindex="-1">Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary>Payment result ko union se kaise dikhaoge?</summary><div class="qa__a prose"><p>Seedha jawab yeh hai. Normal decline expected result hai, isliye ok false wala object throw se behtar hai. pay_1 success branch mein jaata hai. Razorpay jaisa chhota scene yeh point pakad leta hai. declined error branch mein jaata hai. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.</p>
 <p>Edge bhi bolo. Throw ko UI aksar crash samajh leti hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. ok true bina id ke rejected hota hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab bank decline kare, message dikhao aur page ko crash mat karo.</p></div></details>
@@ -279,7 +327,7 @@ a,b</code></pre></figure>
       <p class="lede">A result union, a type guard, a copy, optional chaining, and a literal list. A normal decline is not a throw.</p>
       <ul class="meta">
         <li>18 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: TS ×2 run. The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: TS ×2 run</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=result">result</a> <a class="tag" href="../../../search/?tag=type-guard">type-guard</a> <a class="tag" href="../../../search/?tag=readonly">readonly</a></li>
       </ul>
@@ -312,15 +360,36 @@ a,b</code></pre></figure>
 <h3 id="en-11-ok-and-error"><a href="#en-11-ok-and-error" tabindex="-1">1.1 ok and error</a></h3>
 <p>Two shapes is the idea to name first. One shape has ok true and an id. The other has ok false and a message. A value is only one of them. The Razorpay sample prints narrowed:ok:pay_1, narrowed:error:declined, and rejected when ok is true but the id is missing. Read id only after ok is true and the id is a string. The third call shows why both checks matter. This is a discriminated union. The checker can narrow on ok at compile time, and the if does the same job at runtime. When you speak, keep success separate from a decline.</p>
 <p>Retire this slip before it becomes a habit. ok true is trusted even when id is missing, so the receipt prints undefined. The flag and the payload drifted apart, and one check was treated as both. Require the flag and the field together before you enter the success branch. A Razorpay receipt with no payment id is not a success, even if a sloppy flag says ok. Success needs ok true and a string id. One without the other is rejected.</p>
-<p>This file is plain Node. ok true with a string id is the success branch, and a decline is a different branch. The comment states the compile-time idea, and the print is the runtime result, so match the two.</p>
-<figure class="code"><figcaption><span>PayResult.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function take(value) {
-  if (value &amp;&amp; value.ok === true &amp;&amp; typeof value.id === &quot;string&quot;) return &quot;narrowed:ok:&quot; + value.id;
-  if (value &amp;&amp; value.ok === false &amp;&amp; typeof value.message === &quot;string&quot;) return &quot;narrowed:error:&quot; + value.message;
-  return &quot;rejected&quot;;
+<p>This file is real TypeScript. Result is a discriminated union on ok, parseResult narrows unknown into that union, and Pick with satisfies checks the summary without widening it. ok true with a string id is the success branch, and a decline is a different branch.</p>
+<figure class="code"><figcaption><span>PayResult.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
+// Result is a discriminated union on ok. Pick keeps only id and status, and satisfies checks the summary without widening it.
+interface Payment {
+  id: string;
+  amount: number;
+  status: &quot;paid&quot; | &quot;failed&quot; | &quot;pending&quot;;
+  note: string;
 }
-console.log(take({ ok: true, id: &quot;pay_1&quot; }));
+type PaymentSummary = Pick&lt;Payment, &quot;id&quot; | &quot;status&quot;&gt;;
+type Result = { ok: true; id: string } | { ok: false; message: string };
+function parseResult(value: unknown): Result | null {
+  if (typeof value !== &quot;object&quot; || value === null) return null;
+  if (&quot;ok&quot; in value &amp;&amp; value.ok === true &amp;&amp; &quot;id&quot; in value &amp;&amp; typeof value.id === &quot;string&quot;) {
+    return { ok: true, id: value.id };
+  }
+  if (&quot;ok&quot; in value &amp;&amp; value.ok === false &amp;&amp; &quot;message&quot; in value &amp;&amp; typeof value.message === &quot;string&quot;) {
+    return { ok: false, message: value.message };
+  }
+  return null;
+}
+function describe(result: Result): string {
+  return result.ok ? &quot;narrowed:ok:&quot; + result.id : &quot;narrowed:error:&quot; + result.message;
+}
+function take(value: unknown): string {
+  const result: Result | null = parseResult(value);
+  return result === null ? &quot;rejected&quot; : describe(result);
+}
+const summary = { id: &quot;pay_1&quot;, status: &quot;paid&quot; } satisfies PaymentSummary;
+console.log(take({ ok: true, id: summary.id }));
 console.log(take({ ok: false, message: &quot;declined&quot; }));
 console.log(take({ ok: true }));</code></pre></figure>
 <p><strong>Expected output</strong></p>
@@ -332,23 +401,50 @@ rejected</code></pre></figure>
 <p>Say the trap out loud so you can hear it. The catch block shows a generic something went wrong for both bugs and declines. The two causes were merged, so the user cannot tell a bank no from a broken page. Handle the result near the button, and let an unexpected throw reach a real error boundary. A Razorpay button can show declined under the form, while a null crash still takes the error screen. I return declines. I throw only when the program is broken.</p>
 <h2 id="en-2-a-guard-and-a-copy"><a href="#en-2-a-guard-and-a-copy" tabindex="-1">2. A guard and a copy</a></h2>
 <h3 id="en-21-a-type-guard"><a href="#en-21-a-type-guard" tabindex="-1">2.1 A type guard</a></h3>
-<p>One case you can retell is enough to show that you understand A type guard. A type guard is a function whose true result tells the checker that the value matches a narrower shape. isPaid prints narrowed:pay_9 for a paid object and rejected for a bank decline in the Razorpay sample. After the if (isPaid(value)) block, id is safe. Before that if, id might not exist. In the sample the guard is a runtime boolean. In TypeScript the same function can be annotated so the checker narrows too. When you speak, keep the boolean separate from the narrower shape.</p>
+<p>One case you can retell is enough to show that you understand A type guard. A type guard is a function whose true result tells the checker that the value matches a narrower shape. isPaid prints narrowed:pay_9 for a paid object and rejected for a bank decline in the Razorpay sample. After the if (isPaid(value)) block, id is safe. Before that if, id might not exist. In the sample the guard is typed isPaid(value: unknown): value is Paid, so after true the checker narrows too and the runtime test proves the same shape. When you speak, keep the boolean separate from the narrower shape.</p>
 <p>Write the wrong move down, then replace it. The guard returns true whenever the value is an object, and the id is read anyway. A wide true does not prove ok or a string id, so the narrow is a lie. Check ok true and typeof id string inside the guard, and nothing weaker. A decline object is an object too, and the sample correctly rejects it. A guard must prove the shape I am about to use, not merely that something arrived.</p>
-<p>This file is plain Node. The guard narrows a paid object, and the copy does not change the old list. The comment states the compile-time idea, and the print is the runtime result, so match the two.</p>
-<figure class="code"><figcaption><span>GuardCopy.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function isPaid(value) {
-  return Boolean(value) &amp;&amp; typeof value === &quot;object&quot; &amp;&amp; value.ok === true &amp;&amp; typeof value.id === &quot;string&quot;;
+<p>This file is real TypeScript. isPaid is a type predicate guard, STATUSES uses as const, and Partial, Omit, Record and Readonly derive shapes from Payment. The copy does not change the old readonly list.</p>
+<figure class="code"><figcaption><span>GuardCopy.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
+// as const fixes the status literals. Partial, Omit, Record and Readonly derive shapes from Payment instead of retyping them.
+const STATUSES = [&quot;paid&quot;, &quot;failed&quot;, &quot;pending&quot;] as const;
+type Status = (typeof STATUSES)[number];
+interface Payment {
+  id: string;
+  status: Status;
+  amount: number;
+  note: string;
 }
-function copyItems(items, extra) {
+type PublicPayment = Omit&lt;Payment, &quot;note&quot;&gt;;
+type PaymentPatch = Partial&lt;Pick&lt;Payment, &quot;status&quot; | &quot;amount&quot;&gt;&gt;;
+const statusLabels: Record&lt;Status, string&gt; = {
+  paid: &quot;Paid&quot;,
+  failed: &quot;Failed&quot;,
+  pending: &quot;Pending&quot;,
+};
+type Paid = { ok: true; id: string };
+type Result = Paid | { ok: false; message: string };
+function isPaid(value: unknown): value is Paid {
+  return (
+    typeof value === &quot;object&quot; &amp;&amp;
+    value !== null &amp;&amp;
+    &quot;ok&quot; in value &amp;&amp;
+    value.ok === true &amp;&amp;
+    &quot;id&quot; in value &amp;&amp;
+    typeof value.id === &quot;string&quot;
+  );
+}
+function copyItems(items: readonly string[], extra: string): string[] {
   return items.concat([extra]);
 }
-const paid = { ok: true, id: &quot;pay_9&quot; };
-const declined = { ok: false, message: &quot;bank&quot; };
-console.log(isPaid(paid) ? &quot;narrowed:&quot; + paid.id : &quot;rejected&quot;);
+const payment: Readonly&lt;PublicPayment&gt; = { id: &quot;pay_9&quot;, status: &quot;paid&quot;, amount: 100 };
+const patch: PaymentPatch = { status: payment.status };
+const paidInput: unknown = { ok: true, id: payment.id };
+const declined: Result = { ok: false, message: &quot;bank&quot; };
+console.log(isPaid(paidInput) ? &quot;narrowed:&quot; + paidInput.id : &quot;rejected&quot;);
 console.log(isPaid(declined) ? &quot;narrowed&quot; : &quot;rejected&quot;);
-const before = [&quot;a&quot;];
-const after = copyItems(before, &quot;b&quot;);
+const before: readonly string[] = [&quot;a&quot;];
+const label: string = statusLabels[patch.status ?? &quot;pending&quot;];
+const after: string[] = copyItems(before, label === &quot;Paid&quot; ? &quot;b&quot; : &quot;x&quot;);
 console.log(before.join(&quot;,&quot;));
 console.log(after.join(&quot;,&quot;));</code></pre></figure>
 <p><strong>Expected output</strong></p>
@@ -364,7 +460,7 @@ a,b</code></pre></figure>
 <p>Optional chaining is the idea to name first. Optional chaining reads a field only when the object is present, and it yields undefined instead of throwing. A Razorpay receipt can ask for customer name only when customer exists, and otherwise show a placeholder. If you still need a string afterwards, narrow the undefined away before you render it. The question mark in customer?.name is a runtime check written in a short form. It is not a type assertion. When you speak, keep a short check separate from a type assertion.</p>
 <p>Retire this slip before it becomes a habit. A long chain hides which step was missing, so a bug in message looks like a missing customer. Every step returns undefined for a different reason, and the final undefined erases the reason. Chain one step, then handle that undefined, instead of chaining through the whole receipt. A missing Razorpay customer and a missing decline message should not share one silent undefined. Optional chaining stops a throw. I still handle the undefined it returns.</p>
 <h3 id="en-32-a-record-and-literals"><a href="#en-32-a-record-and-literals" tabindex="-1">3.2 A record and literals</a></h3>
-<p>Give the picture a name before you touch the tools. The name is A record. A record type maps a key to a value, and you still narrow a missing key before you treat the value as present; note the type alone may not include undefined for a missing key unless noUncheckedIndexedAccess is on, so the runtime check is doing real work. A Razorpay map from payment id to status can miss a key, and the screen should say unknown rather than crash. as const on a list of paid, failed, and pending keeps those exact strings instead of widening them to string. The list is a readonly tuple at runtime and a source of literal types at compile time. A runtime lookup still checks that the key exists. When you speak, keep the key separate from the literal.</p>
+<p>Give the picture a name before you touch the tools. The name is A record. A record type maps a key to a value, and you still narrow a missing key before you treat the value as present; note the type alone may not include undefined for a missing key unless noUncheckedIndexedAccess is on, so the runtime check is doing real work. A Razorpay map from payment id to status can miss a key, and the screen should say unknown rather than crash. as const on the sample STATUSES list keeps paid, failed, and pending as exact strings instead of widening them to string, and statusLabels: Record&lt;Status, string&gt; demands a label for every status. The list is a readonly tuple at runtime and a source of literal types at compile time. A runtime lookup still checks that the key exists. When you speak, keep the key separate from the literal.</p>
 <p>Say the trap out loud so you can hear it. The code reads map[id].message without checking the lookup, because the record felt total. A string key can be absent. The result is undefined, and the next field read throws. Save the lookup in a const, test it, then read the message. A Razorpay status screen should show unknown for a new id, not throw on message. A record does not promise every key. I narrow the lookup, and I keep status literals exact.</p>
 <h2 id="en-4-in-one-line"><a href="#en-4-in-one-line" tabindex="-1">4. In one line</a></h2>
 <h3 id="en-41-three-names"><a href="#en-41-three-names" tabindex="-1">4.1 Three names</a></h3>
@@ -386,7 +482,7 @@ a,b</code></pre></figure>
   </div>
 <p>Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.</p>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><strong>1. A result.</strong> Two shapes is the idea to name first. One shape has ok true and an id. The other has ok false and a message. A value is only one of them. The Razorpay sample prints narrowed:ok:pay_1, narrowed:error:declined, and rejected when ok is true but the id is missing. Read id only after ok is true and the id is a string. The third call shows why both checks matter. This is a discriminated union. The checker can narrow on ok at compile time, and the if does the same job at runtime. When you speak, keep success separate from a decline.</li><li><strong>2. A guard and a copy.</strong> One case you can retell is enough to show that you understand A type guard. A type guard is a function whose true result tells the checker that the value matches a narrower shape. isPaid prints narrowed:pay_9 for a paid object and rejected for a bank decline in the Razorpay sample. After the if (isPaid(value)) block, id is safe. Before that if, id might not exist. In the sample the guard is a runtime boolean. In TypeScript the same function can be annotated so the checker narrows too. When you speak, keep the boolean separate from the narrower shape.</li><li><strong>3. Small habits.</strong> Optional chaining is the idea to name first. Optional chaining reads a field only when the object is present, and it yields undefined instead of throwing. A Razorpay receipt can ask for customer name only when customer exists, and otherwise show a placeholder. If you still need a string afterwards, narrow the undefined away before you render it. The question mark in customer?.name is a runtime check written in a short form. It is not a type assertion. When you speak, keep a short check separate from a type assertion.</li><li><strong>4. In one line.</strong> One case you can retell is enough to show that you understand Three names. In an interview you can name a result union, a type guard, and a copy, and each one answers a different bug. A Razorpay story is: decline is data, isPaid proves the id, and concat keeps the old list. If you only say try catch, you have not said these three names yet. The samples print the proof: narrowed branches, rejected declines, and a, then a,b. When you speak, keep the names separate from the prints.</li><li><strong>5. Edge.</strong> The UI often treats a throw as a crash.</li></ul>
+<ul><li><strong>1. A result.</strong> Two shapes is the idea to name first. One shape has ok true and an id. The other has ok false and a message. A value is only one of them. The Razorpay sample prints narrowed:ok:pay_1, narrowed:error:declined, and rejected when ok is true but the id is missing. Read id only after ok is true and the id is a string. The third call shows why both checks matter. This is a discriminated union. The checker can narrow on ok at compile time, and the if does the same job at runtime. When you speak, keep success separate from a decline.</li><li><strong>2. A guard and a copy.</strong> One case you can retell is enough to show that you understand A type guard. A type guard is a function whose true result tells the checker that the value matches a narrower shape. isPaid prints narrowed:pay_9 for a paid object and rejected for a bank decline in the Razorpay sample. After the if (isPaid(value)) block, id is safe. Before that if, id might not exist. In the sample the guard is typed isPaid(value: unknown): value is Paid, so after true the checker narrows too and the runtime test proves the same shape. When you speak, keep the boolean separate from the narrower shape.</li><li><strong>3. Small habits.</strong> Optional chaining is the idea to name first. Optional chaining reads a field only when the object is present, and it yields undefined instead of throwing. A Razorpay receipt can ask for customer name only when customer exists, and otherwise show a placeholder. If you still need a string afterwards, narrow the undefined away before you render it. The question mark in customer?.name is a runtime check written in a short form. It is not a type assertion. When you speak, keep a short check separate from a type assertion.</li><li><strong>4. In one line.</strong> One case you can retell is enough to show that you understand Three names. In an interview you can name a result union, a type guard, and a copy, and each one answers a different bug. A Razorpay story is: decline is data, isPaid proves the id, and concat keeps the old list. If you only say try catch, you have not said these three names yet. The samples print the proof: narrowed branches, rejected declines, and a, then a,b. When you speak, keep the names separate from the prints.</li><li><strong>5. Edge.</strong> The UI often treats a throw as a crash.</li></ul>
 <h2 id="en-practice-questions"><a href="#en-practice-questions" tabindex="-1">Practice Questions</a></h2>
 <ol><li>Why not throw for a normal decline?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><strong>Answer:</strong> A normal decline is an expected result, so an object with ok false is better than a throw.</p>
@@ -413,7 +509,7 @@ a,b</code></pre></figure>
 <ol><li>Keep the list as paid, failed, and pending.</li><li>Let the function accept only those literals.</li><li>Add a new status in one place.</li></ol>
 <p><strong>Edges:</strong> Without as const the array becomes an array of string.</p></div></details>
 <h2 id="en-assignment"><a href="#en-assignment" tabindex="-1">Assignment</a></h2>
-<p>Write one small file yourself today and run it. Write a take function that prints pay_1 as ok and a declined message as error. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Razorpay. It is your practice, so do not invent a private number.</p>
+<p>Write one small file yourself today and run it. Write a Result discriminated union and a take function that prints pay_1 as ok and a declined message as error. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Razorpay. It is your practice, so do not invent a private number.</p>
 <h2 id="en-q-and-a"><a href="#en-q-and-a" tabindex="-1">Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>How would you show a payment result as a union?</summary><div class="qa__a prose"><p>The direct answer is this. A normal decline is an expected result, so an object with ok false is better than a throw. pay_1 goes down the success branch. A small Razorpay scene makes the point concrete. declined goes down the error branch. Stop there if the interviewer nods, and add the scene only when they ask for a case.</p>
 <p>Name the edge as well. The UI often treats a throw as a crash. It matters because a later review gets stuck on this part. ok true without an id is rejected. If that part is missing, the happy path still sounds fine and the review fails later. When the bank declines, show the message and do not crash the page.</p></div></details>

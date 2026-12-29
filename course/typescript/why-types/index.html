@@ -123,7 +123,7 @@
       <p class="lede">Compile time aur runtime alag pal hain. TypeScript check pehle karta hai, aur browser baad mein plain JavaScript chalata hai.</p>
       <ul class="meta">
         <li>20 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho." aria-label="✓ CI me verified: TS ×2 run. Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.">✓ CI me verified: TS ×2 run</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=compile-time">compile-time</a> <a class="tag" href="../../../search/?tag=runtime">runtime</a> <a class="tag" href="../../../search/?tag=narrowing">narrowing</a></li>
       </ul>
@@ -157,18 +157,19 @@
 <p>The checker woh idea hai jiska naam pehle lena chahiye. Checker woh program hai jo annotations padhta hai aur unhe value ke use se compare karta hai. Swiggy cart ki file mein number wali price parameter ko text coupon galti se pass nahi karna chahiye. Agar mark save pe dikhe, to aapne compile time apni aankhon se dekh liya hai. Abhi total mein kuch juda nahi hai, isliye customer is failure se galat fee nahi dekh sakta. Bolte waqt annotation ko chalta hua total se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Learner console message ka wait karta hai, tabhi maanta hai ki type galat hai. JavaScript ne unhe sikhaya ki failure sirf run ke baad dikhti hai, isliye khamoshi success lagti hai. Editor mark ko hi result samjho. Is stage pe print ka na hona expected hai. Cart total ki file checker se reject ho sakti hai jab food app khula aur shaant ho. Compile time ka result hota hai chahe terminal kuch print na kare.</p>
 <h3 id="hi-12-runtime-kya-hai"><a href="#hi-12-runtime-kya-hai" tabindex="-1">1.2 Runtime kya hai</a></h3>
-<p>Tools se pehle picture ka naam lo. Naam Runtime hai. Runtime woh baad ka pal hai jab Node ya browser us JavaScript ko chalata hai jo build ne nikali hai. Swiggy ka total tab screen pe aata hai, aur buri value throw kar sakti hai ya galat rupee dikha sakti hai. Stack trace, printed line, ya badli hui screen is baat ka saboot hai ki runtime shuru ho chuka hai. Sample guard typeof use karta hai, jo runtime test hai, aur woh bachi hui branch print karta hai. Bolte waqt thrown error ko type mark se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>Tools se pehle picture ka naam lo. Naam Runtime hai. Runtime woh baad ka pal hai jab Node ya browser us JavaScript ko chalata hai jo build ne nikali hai. Swiggy ka total tab screen pe aata hai, aur buri value throw kar sakti hai ya galat rupee dikha sakti hai. Stack trace, printed line, ya badli hui screen is baat ka saboot hai ki runtime shuru ho chuka hai. Sample mein value pe unknown annotation hai, aur guard typeof use karta hai, jo runtime test hai, aur woh bachi hui branch print karta hai. Bolte waqt thrown error ko type mark se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Log expect karte hain ki checker woh price pakad lega jo baad mein text field se aati hai. Checker ne source dekha tha, woh keystrokes nahi jo customer kal type karega. Boundary pe narrow karo. Field padho, type test karo, phir maths karo. Cart ka coupon box text deta hai, isliye fee ki maths use tab tak reject kare jab tak woh number na bane. Jo values bahar se aati hain unhe runtime narrowing chahiye, kyunki checker ne unhe kabhi nahi dekha.</p>
-<p>Yeh file plain Node hai. Guard number aur string ko alag branch mein bhejta hai. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.</p>
-<figure class="code"><figcaption><span>KindBranch.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function kind(value) {
+<p>Yeh file asal TypeScript hai. price pe number aur priceText pe string annotation hai, value unknown hai, aur guard number aur string ko alag branch mein bhejta hai. Annotations checker ke liye hain aur run pe erase ho jaati hain, isliye print runtime result hai.</p>
+<figure class="code"><figcaption><span>KindBranch.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>// Annotations are for the checker and erase at runtime; unknown must be narrowed before use.
+function kind(value: unknown): string {
   if (typeof value === &quot;number&quot;) return &quot;narrowed:number:&quot; + value;
   if (typeof value === &quot;string&quot;) return &quot;narrowed:string:&quot; + value;
   return &quot;rejected&quot;;
 }
-console.log(kind(199));
-console.log(kind(&quot;199&quot;));
+const price: number = 199;
+const priceText: string = &quot;199&quot;;
+console.log(kind(price));
+console.log(kind(priceText));
 console.log(kind(null));</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>narrowed:number:199
@@ -179,12 +180,11 @@ rejected</code></pre></figure>
 <p>Agar aap ek case dobara suna sako to samajh aa gaya hai ki Concatenation kya hai. Jab plus ki ek side text hoti hai, JavaScript maths ki jagah concatenate karta hai. Swiggy ki 20 ki fee text 199 pe chipak kar 19920 ban sakti hai, jo payable total nahi hai. Result print karke uski length dekho. Teen digit price se chaar digit string ek clue hai. Program crash nahi hota. Galat total shaant dikhta hai, isliye bug zinda rehta hai. Bolte waqt arithmetic ko concatenation se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Galat move likh lo, phir use badal do. Yeh isliye karo. Learner price + fee likh kar plus sign pe addition ka bharosa kar leta hai. Wahi symbol do kaam karta hai, aur text wala kaam jeet jaata hai jaise hi ek side string ho. Explicit number parse karo, ya text ko plus se pehle reject kar do. Cart ki row jo 19920 rupee dikhati hai woh shaant concatenation se aayi, kisi thrown error se nahi. Plus concatenate karta hai jab koi bhi side text ho, isliye main dono side narrow karke jodta hoon.</p>
 <h3 id="hi-22-jodne-se-pehle-narrow"><a href="#hi-22-jodne-se-pehle-narrow" tabindex="-1">2.2 Jodne se pehle narrow</a></h3>
-<p>Pehle definition rakho, phir use asli screen pe baithao. Yeh definition Narrowing hai. Narrowing woh check hai jo ek shape chhodta hai aur aage ki lines ke liye baaki shapes hata deta hai. Swiggy ka total function text 199 ke liye rejected deta hai, aur 219 tab deta hai jab dono inputs number hon. Printed word narrowed padho. Woh word saboot hai ki maths safe branch ke andar baithi thi. Agar parameter type number hota to checker galat call refuse karta. Sample wahi idea runtime test se dikhata hai. Bolte waqt rejected branch ko number branch se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>Pehle definition rakho, phir use asli screen pe baithao. Yeh definition Narrowing hai. Narrowing woh check hai jo ek shape chhodta hai aur aage ki lines ke liye baaki shapes hata deta hai. Swiggy ka total function text 199 ke liye rejected deta hai, aur 219 tab deta hai jab dono inputs number hon. Printed word narrowed padho. Woh word saboot hai ki maths safe branch ke andar baithi thi. Parameters unknown hain, isliye checker text call ko allow karta hai aur runtime guard use reject karta hai. Agar parameter type number hota to checker wahi call pehle hi refuse kar deta. Bolte waqt rejected branch ko number branch se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Jo guard hamesha true return kare, woh kuch narrow nahi karta. Branch ka structure safe dikhta hai, lekin dono shapes plus tak pahunch jaati hain. typeof ko string number se test karo, aur addition ko usi block ke andar rakho. Jo fee line if ke bahar ho woh concatenate karti rehti hai, chahe if ke andar wali line careful ho. Safe maths ko narrowed branch ke andar rehna chahiye, uske bagal mein nahi.</p>
-<p>Yeh file plain Node hai. Jod sirf tab hoti hai jab dono values number hon. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.</p>
-<figure class="code"><figcaption><span>PriceSum.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function total(price, fee) {
+<p>Yeh file asal TypeScript hai. Dono parameters unknown hain, aur jod sirf tab hoti hai jab runtime guard dono ko number narrow kar de. Annotations run pe erase ho jaati hain, isliye print runtime result hai.</p>
+<figure class="code"><figcaption><span>PriceSum.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>// Boundary values arrive as unknown; addition runs only inside the narrowed branch.
+function total(price: unknown, fee: unknown): string {
   if (typeof price !== &quot;number&quot; || typeof fee !== &quot;number&quot;) return &quot;rejected&quot;;
   return &quot;narrowed:&quot; + (price + fee);
 }
@@ -247,7 +247,7 @@ narrowed:219</code></pre></figure>
 <ol><li>File mein any dhoondo, wahan checker ne doosri taraf dekha hai.</li><li>JSON boundary pe unknown rakho, yeh safer hai.</li><li>Use se pehle typeof lagao, phir maths karo.</li></ol>
 <p><strong>Edges:</strong> Filename ts ho to bhi any check ko band kar deta hai.</p></div></details>
 <h2 id="hi-assignment"><a href="#hi-assignment" tabindex="-1">Assignment</a></h2>
-<p>Aaj ek chhoti file khud likho aur chalao. Ek function likho jo text price ko reject kare aur number price mein fee jod kar print kare. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Swiggy ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.</p>
+<p>Aaj ek chhoti TypeScript file khud likho aur chalao. Ek function likho jo text price ko reject kare aur number price mein fee jod kar print kare. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh Swiggy ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.</p>
 <h2 id="hi-q-and-a"><a href="#hi-q-and-a" tabindex="-1">Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary>Compile time aur runtime mein farak kya hai?</summary><div class="qa__a prose"><p>Seedha jawab yeh hai. Compile time check hai, aur runtime woh baad ka pal hai jab JavaScript sach mein chalti hai. Type mark tab bhi ho sakta hai jab terminal khaali ho, isliye yeh dono failure ek event nahi hain. Swiggy jaisa chhota scene yeh point pakad leta hai. Text price editor mein mark hoti hai, usse pehle ki koi customer cart pe galat fee dekhe. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.</p>
 <p>Edge bhi bolo. Thrown exception runtime ka event hota hai, chahe checker source ko pehle hi accept kar chuka ho. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Checker woh value nahi dekh sakta jo sirf network call ya keystroke ke baad aati hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab price text field se aaye, fee jodne se pehle us boundary pe use narrow karo.</p></div></details>
@@ -269,7 +269,7 @@ narrowed:219</code></pre></figure>
       <p class="lede">Compile time and runtime are different moments. TypeScript checks first, and the browser later runs plain JavaScript.</p>
       <ul class="meta">
         <li>19 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: TS ×2 run. The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: TS ×2 run</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=compile-time">compile-time</a> <a class="tag" href="../../../search/?tag=runtime">runtime</a> <a class="tag" href="../../../search/?tag=narrowing">narrowing</a></li>
       </ul>
@@ -303,18 +303,19 @@ narrowed:219</code></pre></figure>
 <p>The checker is the idea to name first. The checker is a program that reads annotations and compares them with the way each value is used. In a Swiggy cart file, a price parameter marked as a number cannot be passed a text coupon by accident. If the mark appears on save, you have seen compile time with your own eyes. Nothing has been added to a total yet, so a customer cannot see a wrong fee from this failure. When you speak, keep an annotation separate from a running total.</p>
 <p>Retire this slip before it becomes a habit. A learner waits for a console message before they believe the type is wrong. JavaScript taught them that failures show up only after a run, so silence feels like success. Read the editor mark as the result. The absence of a print is expected at this stage. A cart total file can be rejected by the checker while the food app is still open and quiet. Compile time has a result even when the terminal prints nothing.</p>
 <h3 id="en-12-what-runtime-is"><a href="#en-12-what-runtime-is" tabindex="-1">1.2 What runtime is</a></h3>
-<p>Give the picture a name before you touch the tools. The name is Runtime. Runtime is the later moment when Node or the browser executes the JavaScript that the build emitted. A Swiggy total then appears on screen, and a bad value can throw or show the wrong rupees. A stack trace, a printed line, or a changed screen is evidence that runtime has started. The sample guard uses typeof, which is a runtime test, and it prints the branch that remains. When you speak, keep a thrown error separate from a type mark.</p>
+<p>Give the picture a name before you touch the tools. The name is Runtime. Runtime is the later moment when Node or the browser executes the JavaScript that the build emitted. A Swiggy total then appears on screen, and a bad value can throw or show the wrong rupees. A stack trace, a printed line, or a changed screen is evidence that runtime has started. The sample annotates the value as unknown, and its guard uses typeof, which is a runtime test, and prints the branch that remains. When you speak, keep a thrown error separate from a type mark.</p>
 <p>Say the trap out loud so you can hear it. People expect the checker to catch a price that arrives later from a text field. The checker saw the source, not the keystrokes a customer will type tomorrow. Narrow at the boundary. Read the field, test the type, then do the math. A coupon box on a cart returns text, so the fee math must reject it until it becomes a number. Values that enter from the outside need a runtime narrowing, because the checker never saw them.</p>
-<p>This file is plain Node. The guard sends a number and a string down different branches. The comment states the compile-time idea, and the print is the runtime result, so match the two.</p>
-<figure class="code"><figcaption><span>KindBranch.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function kind(value) {
+<p>This file is real TypeScript. price carries a number annotation, priceText a string annotation, and value is unknown, so the guard sends a number and a string down different branches. Annotations are for the checker and erase at runtime, so the print is the runtime result.</p>
+<figure class="code"><figcaption><span>KindBranch.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>// Annotations are for the checker and erase at runtime; unknown must be narrowed before use.
+function kind(value: unknown): string {
   if (typeof value === &quot;number&quot;) return &quot;narrowed:number:&quot; + value;
   if (typeof value === &quot;string&quot;) return &quot;narrowed:string:&quot; + value;
   return &quot;rejected&quot;;
 }
-console.log(kind(199));
-console.log(kind(&quot;199&quot;));
+const price: number = 199;
+const priceText: string = &quot;199&quot;;
+console.log(kind(price));
+console.log(kind(priceText));
 console.log(kind(null));</code></pre></figure>
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>narrowed:number:199
@@ -325,12 +326,11 @@ rejected</code></pre></figure>
 <p>One case you can retell is enough to show that you understand Concatenation. When one side of plus is text, JavaScript concatenates instead of doing arithmetic. A Swiggy fee of 20 glued onto the text 199 becomes the text 19920, which is not a payable total. Print the result and look at its length. A four-digit string from a three-digit price is a clue. The program did not crash. A wrong total can look calm, which is why the bug survives. When you speak, keep arithmetic separate from concatenation.</p>
 <p>Write the wrong move down, then replace it. A learner writes price + fee and trusts the plus sign to mean addition. The same symbol does two jobs, and the text job wins as soon as one side is a string. Convert with an explicit number parse, or reject the text before the plus sign runs. A cart row that shows 19920 rupees came from a calm concatenation, not from a thrown error. Plus concatenates when either side is text, so I narrow both sides before I add.</p>
 <h3 id="en-22-narrow-before-you-add"><a href="#en-22-narrow-before-you-add" tabindex="-1">2.2 Narrow before you add</a></h3>
-<p>Start with the definition, then place it on a real screen. This definition is Narrowing. Narrowing is a check that leaves one possible shape and throws away the others for the lines that follow. A Swiggy total function returns rejected for the text 199, and it returns 219 only after both inputs are numbers. Read the printed word narrowed. That word is the proof that the math sat inside the safe branch. The checker would refuse the bad call if the parameter type were number. The sample shows the same idea with a runtime test. When you speak, keep the rejected branch separate from the number branch.</p>
+<p>Start with the definition, then place it on a real screen. This definition is Narrowing. Narrowing is a check that leaves one possible shape and throws away the others for the lines that follow. A Swiggy total function returns rejected for the text 199, and it returns 219 only after both inputs are numbers. Read the printed word narrowed. That word is the proof that the math sat inside the safe branch. The parameters are unknown, so the checker allows the text call and the runtime guard rejects it. If a parameter type were number, the checker would refuse that same call before any run. When you speak, keep the rejected branch separate from the number branch.</p>
 <p>In review, hunt for this pattern first. A guard that always returns true does not narrow anything. The branch structure looks safe, but both shapes still reach the plus sign. Test typeof against the string number, and keep the addition inside that block. A fee line that sits outside the if still concatenates, even when another line inside the if is careful. The safe math has to live inside the narrowed branch, not beside it.</p>
-<p>This file is plain Node. Addition runs only after both values have been narrowed to numbers. The comment states the compile-time idea, and the print is the runtime result, so match the two.</p>
-<figure class="code"><figcaption><span>PriceSum.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function total(price, fee) {
+<p>This file is real TypeScript. Both parameters are unknown, and addition runs only after the runtime guard narrows both values to numbers. Annotations erase at runtime, so the print is the runtime result.</p>
+<figure class="code"><figcaption><span>PriceSum.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>// Boundary values arrive as unknown; addition runs only inside the narrowed branch.
+function total(price: unknown, fee: unknown): string {
   if (typeof price !== &quot;number&quot; || typeof fee !== &quot;number&quot;) return &quot;rejected&quot;;
   return &quot;narrowed:&quot; + (price + fee);
 }
@@ -393,7 +393,7 @@ narrowed:219</code></pre></figure>
 <ol><li>Search for any. The checker looked away at each hit.</li><li>Keep unknown at a JSON boundary, because that is safer.</li><li>Apply typeof before use, and only then do the math.</li></ol>
 <p><strong>Edges:</strong> A ts filename does not help if any has turned the check off.</p></div></details>
 <h2 id="en-assignment"><a href="#en-assignment" tabindex="-1">Assignment</a></h2>
-<p>Write one small file yourself today and run it. Write a function that rejects a text price and prints a fee added only to a numeric price. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Swiggy. It is your practice, so do not invent a private number.</p>
+<p>Write one small TypeScript file yourself today and run it. Write a function that rejects a text price and prints a fee added only to a numeric price. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from Swiggy. It is your practice, so do not invent a private number.</p>
 <h2 id="en-q-and-a"><a href="#en-q-and-a" tabindex="-1">Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>What is the difference between compile time and runtime?</summary><div class="qa__a prose"><p>The direct answer is this. Compile time is the check, and runtime is the later moment when JavaScript actually runs. A type mark can exist while the terminal is still empty, so the two failures are not the same event. A small Swiggy scene makes the point concrete. A text price is marked in the editor before any customer sees a wrong fee on the cart. Stop there if the interviewer nods, and add the scene only when they ask for a case.</p>
 <p>Name the edge as well. A thrown exception is a runtime event, even when the checker had already accepted the source. It matters because a later review gets stuck on this part. The checker cannot see a value that arrives only after a network call or a keystroke. If that part is missing, the happy path still sounds fine and the review fails later. When the price comes from a text field, narrow it at that boundary before you add a fee.</p></div></details>

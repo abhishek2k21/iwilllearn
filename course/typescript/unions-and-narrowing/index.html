@@ -123,7 +123,7 @@
       <p class="lede">Ek value kai shapes rakh sakti hai. typeof, equality, aur in operator usme se ek shape chhodte hain. Yeh narrowing hai.</p>
       <ul class="meta">
         <li>20 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho." aria-label="✓ CI me verified: TS ×2 run. Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.">✓ CI me verified: TS ×2 run</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=union">union</a> <a class="tag" href="../../../search/?tag=narrowing">narrowing</a> <a class="tag" href="../../../search/?tag=discriminant">discriminant</a></li>
       </ul>
@@ -159,14 +159,19 @@
 <h3 id="hi-12-literal-status"><a href="#hi-12-literal-status" tabindex="-1">1.2 Literal status</a></h3>
 <p>Tools se pehle picture ka naam lo. Naam A literal union hai. Literal union exact values ki list hai, jaise paid, failed, aur pending, har possible string ki jagah. PhonePe result jiska kind paid ho narrowed:paid:p9 print karta hai, aur kind failed bank reason print karta hai. Dimagh mein aisa kind bhejo jo list mein nahi hai. Checker us call ko run se pehle mark karega. kind pe equality hi narrow hai. paid branch ke andar id padhna safe hai, aur reason us shape ka hissa nahi hai. Bolte waqt koi bhi string ko teen literals se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. pending branch woh reason field padh leti hai jo sirf failed shape ke paas hai. Teeno objects ek hi dimaghi bag mein the, isliye har field available lagi. id sirf tab padho jab kind paid ho, aur reason sirf tab jab kind failed ho. Sample ki pending line narrowed:pending print karti hai aur id ya reason ko chhuti nahi. Literal kind object ko narrow karti hai. Main sirf woh fields padhta hoon jo us kind ki hon.</p>
-<p>Yeh file plain Node hai. kind field branch chunti hai, aur print usi branch ka result hai. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.</p>
-<figure class="code"><figcaption><span>StatusLabel.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function read(result) {
+<p>Yeh file asal TypeScript hai. PaymentResult ek discriminated union hai, kind field branch chunti hai, aur bachi hui value never pe jaati hai. Annotations run pe erase ho jaati hain, isliye print runtime result hai.</p>
+<figure class="code"><figcaption><span>StatusLabel.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>// A discriminated union: the kind literal selects the shape, and never proves exhaustiveness.
+type PaymentResult =
+  | { kind: &quot;paid&quot;; id: string }
+  | { kind: &quot;failed&quot;; reason: string }
+  | { kind: &quot;pending&quot; };
+
+function read(result: PaymentResult): string {
   if (result.kind === &quot;paid&quot;) return &quot;narrowed:paid:&quot; + result.id;
   if (result.kind === &quot;failed&quot;) return &quot;narrowed:failed:&quot; + result.reason;
   if (result.kind === &quot;pending&quot;) return &quot;narrowed:pending&quot;;
-  return &quot;rejected&quot;;
+  const leftover: never = result;
+  return leftover;
 }
 console.log(read({ kind: &quot;paid&quot;, id: &quot;p9&quot; }));
 console.log(read({ kind: &quot;failed&quot;, reason: &quot;bank&quot; }));
@@ -182,13 +187,14 @@ narrowed:pending</code></pre></figure>
 <h3 id="hi-22-in-operator"><a href="#hi-22-in-operator" tabindex="-1">2.2 in operator</a></h3>
 <p>Pehle definition rakho, phir use asli screen pe baithao. Yeh definition in narrowing hai. in operator poochta hai ki property name object pe hai ya nahi, jo us shape tak narrow karta hai jiske paas woh property ho. Jis PhonePe value mein upi ho woh narrowed:upi:asha@bank print karti hai, aur last4 wali card branch print karti hai. upi sirf tab padho jab in use confirm kare. Sample ki rejected line woh string hai jiske paas koi field nahi. Yeh phir bhi runtime hai. Checker wahi test use karke block ki lines ke liye union ke baaki members hata deta hai. Bolte waqt property test ko field read se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. in ko number pe use kar diya jaata hai, ya result ignore karke field phir bhi padh li jaati hai. Test aur read alag ho gaye, isliye narrow us line ko cover nahi karta jise uski zaroorat hai. Confirm karo ki value object hai, in use karo, aur property read ko usi block mein rakho. Sample mein string cash reject hoti hai kyunki field padhne se pehle woh object tests pe fail hoti hai. Main in sirf objects pe use karta hoon, aur field true branch ke andar padhta hoon.</p>
-<p>Yeh file plain Node hai. typeof aur in operator alag shapes ko alag print dete hain. Comment compile-time idea batata hai, aur print runtime result hai, isliye dono ko milao.</p>
-<figure class="code"><figcaption><span>PayShape.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function route(value) {
+<p>Yeh file asal TypeScript hai. PaymentInput union mein number, do object shapes, aur text hai, aur typeof aur in operator alag shapes ko alag print dete hain. Annotations run pe erase ho jaati hain, isliye print runtime result hai.</p>
+<figure class="code"><figcaption><span>PayShape.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>// typeof removes the number and the text; in then selects the object shape that has the field.
+type PaymentInput = number | { upi: string } | { last4: string } | string;
+
+function route(value: PaymentInput): string {
   if (typeof value === &quot;number&quot;) return &quot;narrowed:number:&quot; + value;
-  if (value &amp;&amp; typeof value === &quot;object&quot; &amp;&amp; &quot;upi&quot; in value) return &quot;narrowed:upi:&quot; + value.upi;
-  if (value &amp;&amp; typeof value === &quot;object&quot; &amp;&amp; &quot;last4&quot; in value) return &quot;narrowed:card:&quot; + value.last4;
+  if (typeof value === &quot;object&quot; &amp;&amp; &quot;upi&quot; in value) return &quot;narrowed:upi:&quot; + value.upi;
+  if (typeof value === &quot;object&quot; &amp;&amp; &quot;last4&quot; in value) return &quot;narrowed:card:&quot; + value.last4;
   return &quot;rejected&quot;;
 }
 console.log(route(80));
@@ -205,7 +211,7 @@ rejected</code></pre></figure>
 <p>A discriminant woh idea hai jiska naam pehle lena chahiye. Discriminant ek shared field hai, aksar kind, jiski literal value object ka baaki hissa chunti hai. PhonePe paid id rakhta hai, failed reason rakhta hai, aur pending dono nahi rakhta, jo sample teen alag lines mein print karta hai. Ek object dekho aur baaki fields dhak do. Sirf kind bataye ki kaun si fields bachi hain. Ise unrelated objects ki union se narrow karna aasan hai, kyunki ek equality test poori shape chun leti hai. Bolte waqt tag ko baaki fields se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Do shapes status field share karti hain, lekin ek paid likhti hai aur doosri usi idea ke liye success. Narrow exact literals se compare karta hai, isliye synonym paid branch mein kabhi nahi jaata. Har state ke liye ek literal chuno aur use har shape aur har check mein use karo. Agar server success bheje aur code paid check kare, to payment galat branch mein gir jaati hai. Discriminant tab kaam karta hai jab har writer aur har reader wahi literals share karein.</p>
 <h3 id="hi-32-bachi-hui-case"><a href="#hi-32-bachi-hui-case" tabindex="-1">3.2 Bachi hui case</a></h3>
-<p>Tools se pehle picture ka naam lo. Naam Exhaustiveness hai. Exhaustiveness ka matlab hai union ke har member ki branch ho, taaki bhooli hui status chupchap paar na ho. Jo PhonePe handler paid, failed, aur pending ka naam le, uske paas in teen literals ke liye koi quiet path nahi rehta. Dimagh mein chauthi status jodo, jaise refunded. Careful checker missing branch ko compile time pe mark karta hai. Runtime pe default branch unexpected value ko log kar sakti hai, kyunki network aisi literal bhej sakta hai jo aapne list hi nahi ki. Bolte waqt listed members ko bahar se surprise se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>Tools se pehle picture ka naam lo. Naam Exhaustiveness hai. Exhaustiveness ka matlab hai union ke har member ki branch ho, taaki bhooli hui status chupchap paar na ho. Jo PhonePe handler paid, failed, aur pending ka naam le, uske paas in teen literals ke liye koi quiet path nahi rehta. Dimagh mein chauthi status jodo, jaise refunded. Careful checker missing branch ko compile time pe mark karta hai. Sample mein bachi hui value never pe assign hoti hai, isliye chauthi literal wahiin mark ho jayegi. Runtime pe default branch unexpected value ko log kar sakti hai, kyunki network aisi literal bhej sakta hai jo aapne list hi nahi ki. Bolte waqt listed members ko bahar se surprise se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Default branch success return kar deti hai taaki UI kabhi atki na dikhe. Quiet success nayi status ko chhupa deti hai, aur user paid dekhta hai jab payment kuch aur ho. Default ko dikhao. Use log karo, pending state dikhao, ya aisi error do jo UI samjha sake. Refunded payment agar nakli paid branch mein gire to user ko bolegi ki paisa settle ho gaya. Har known literal ko handle karo, aur unknown leftover ko success kehne ki jagah visible rakho.</p>
 <h2 id="hi-4-galat-narrow"><a href="#hi-4-galat-narrow" tabindex="-1">4. Galat narrow</a></h2>
 <h3 id="hi-41-test-jo-narrow-nahi-karta"><a href="#hi-41-test-jo-narrow-nahi-karta" tabindex="-1">4.1 Test jo narrow nahi karta</a></h3>
@@ -254,7 +260,7 @@ rejected</code></pre></figure>
 <ol><li>Known literals ko naam se handle karo.</li><li>Unexpected value ko log karo ya pending dikhao.</li><li>Use paid mat banao.</li></ol>
 <p><strong>Edges:</strong> Network aisi literal bhej sakta hai jo aapne list nahi ki.</p></div></details>
 <h2 id="hi-assignment"><a href="#hi-assignment" tabindex="-1">Assignment</a></h2>
-<p>Aaj ek chhoti file khud likho aur chalao. Ek function likho jo kind paid, failed, aur pending pe alag line print kare. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh PhonePe ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.</p>
+<p>Aaj ek chhoti TypeScript file khud likho aur chalao. Ek function likho jo kind paid, failed, aur pending pe alag line print kare. Output ko chapter ke sample se milao. Agar line alag aaye to pehle check dekho, phir value. Yeh PhonePe ka interview task nahi hai, sirf aapki practice hai, isliye koi private number guess mat karo.</p>
 <h2 id="hi-q-and-a"><a href="#hi-q-and-a" tabindex="-1">Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary>Union ko interview mein kaise define karoge?</summary><div class="qa__a prose"><p>Seedha jawab yeh hai. Union aisi value hai jo kai types mein se ek hoti hai, aur member ki fields se pehle aap use narrow karte ho. Test se pehle har member possible hota hai, aur asli test ke baad agali lines ke liye sirf ek rehta hai. PhonePe jaisa chhota scene yeh point pakad leta hai. Payment number 80 ho sakti hai ya UPI id wala object, dono ek saath nahi. Agar interviewer sir hila de to yahin ruk jao, aur example tab do jab woh ek case maange.</p>
 <p>Edge bhi bolo. Bina test ke aisi field padhna jo sirf ek member ke paas ho, wahi bug hai jise checker mark karta hai. Yeh isliye matter karta hai kyunki baad ka review isi pe atakta hai. Compile-time list us single value se chaudi hai jo runtime pe maujood hoti hai. Agar yeh hissa chhoot gaya to happy path sahi lagega aur review baad mein fail hoga. Jab samjhao, or kaho, phir woh if dikhao jo ek shape chhodti hai.</p></div></details>
@@ -276,7 +282,7 @@ rejected</code></pre></figure>
       <p class="lede">One value can have several shapes. typeof, equality, and the in operator leave one shape. That is narrowing.</p>
       <ul class="meta">
         <li>20 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: TS ×2 run. The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: TS ×2 run</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=typescript">typescript</a> <a class="tag" href="../../../search/?tag=union">union</a> <a class="tag" href="../../../search/?tag=narrowing">narrowing</a> <a class="tag" href="../../../search/?tag=discriminant">discriminant</a></li>
       </ul>
@@ -312,14 +318,19 @@ rejected</code></pre></figure>
 <h3 id="en-12-a-literal-status"><a href="#en-12-a-literal-status" tabindex="-1">1.2 A literal status</a></h3>
 <p>Give the picture a name before you touch the tools. The name is A literal union. A literal union lists exact values, such as paid, failed, and pending, instead of every possible string. A PhonePe result with kind paid prints narrowed:paid:p9, and kind failed prints the bank reason. Pass a kind that is not in the list only in your head. A checker would mark that call before a run. Equality on kind is the narrow. Inside the paid branch the id is safe to read, and the reason is not part of that shape. When you speak, keep any string separate from three literals.</p>
 <p>Say the trap out loud so you can hear it. The pending branch still reads a reason field that only the failed shape has. All three objects were stored in one mental bag, so every field looked available. Read id only when kind is paid, and read reason only when kind is failed. The sample's pending line prints narrowed:pending and does not touch an id or a reason. A literal kind narrows the object. I only read the fields that belong to that kind.</p>
-<p>This file is plain Node. The kind field picks the branch, and the print is that branch's result. The comment states the compile-time idea, and the print is the runtime result, so match the two.</p>
-<figure class="code"><figcaption><span>StatusLabel.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function read(result) {
+<p>This file is real TypeScript. PaymentResult is a discriminated union, the kind field picks the branch, and the leftover value is assigned to never. Annotations erase at runtime, so the print is the runtime result.</p>
+<figure class="code"><figcaption><span>StatusLabel.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>// A discriminated union: the kind literal selects the shape, and never proves exhaustiveness.
+type PaymentResult =
+  | { kind: &quot;paid&quot;; id: string }
+  | { kind: &quot;failed&quot;; reason: string }
+  | { kind: &quot;pending&quot; };
+
+function read(result: PaymentResult): string {
   if (result.kind === &quot;paid&quot;) return &quot;narrowed:paid:&quot; + result.id;
   if (result.kind === &quot;failed&quot;) return &quot;narrowed:failed:&quot; + result.reason;
   if (result.kind === &quot;pending&quot;) return &quot;narrowed:pending&quot;;
-  return &quot;rejected&quot;;
+  const leftover: never = result;
+  return leftover;
 }
 console.log(read({ kind: &quot;paid&quot;, id: &quot;p9&quot; }));
 console.log(read({ kind: &quot;failed&quot;, reason: &quot;bank&quot; }));
@@ -335,13 +346,14 @@ narrowed:pending</code></pre></figure>
 <h3 id="en-22-the-in-operator"><a href="#en-22-the-in-operator" tabindex="-1">2.2 The in operator</a></h3>
 <p>Start with the definition, then place it on a real screen. This definition is in narrowing. The in operator asks whether a property name exists on an object, which narrows to the shape that has that property. A PhonePe value with upi prints narrowed:upi:asha@bank, and a value with last4 prints the card branch. Read upi only after in confirms it. The sample's rejected line is the string that has neither field. This is still runtime. A checker uses the same test to drop the other members of the union for the lines inside the block. When you speak, keep a property test separate from a field read.</p>
 <p>In review, hunt for this pattern first. in is used on a number, or the result is ignored and the field is read anyway. The test and the read got separated, so the narrow does not cover the line that needs it. Confirm the value is an object, use in, and keep the property read inside that block. The string cash is rejected in the sample because it fails the object tests before any field is read. I use in only on objects, and I read the field inside the true branch.</p>
-<p>This file is plain Node. typeof and the in operator give different shapes different prints. The comment states the compile-time idea, and the print is the runtime result, so match the two.</p>
-<figure class="code"><figcaption><span>PayShape.js</span><span class="code__lang">JavaScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use strict&quot;;
-// Runnable Node model. Comments name the compile-time idea. Printed lines are the runtime result.
-function route(value) {
+<p>This file is real TypeScript. The PaymentInput union holds a number, two object shapes, and text, and typeof and the in operator give different shapes different prints. Annotations erase at runtime, so the print is the runtime result.</p>
+<figure class="code"><figcaption><span>PayShape.ts</span><span class="code__lang">TypeScript</span><button type="button" data-copy>Copy</button></figcaption><pre><code>// typeof removes the number and the text; in then selects the object shape that has the field.
+type PaymentInput = number | { upi: string } | { last4: string } | string;
+
+function route(value: PaymentInput): string {
   if (typeof value === &quot;number&quot;) return &quot;narrowed:number:&quot; + value;
-  if (value &amp;&amp; typeof value === &quot;object&quot; &amp;&amp; &quot;upi&quot; in value) return &quot;narrowed:upi:&quot; + value.upi;
-  if (value &amp;&amp; typeof value === &quot;object&quot; &amp;&amp; &quot;last4&quot; in value) return &quot;narrowed:card:&quot; + value.last4;
+  if (typeof value === &quot;object&quot; &amp;&amp; &quot;upi&quot; in value) return &quot;narrowed:upi:&quot; + value.upi;
+  if (typeof value === &quot;object&quot; &amp;&amp; &quot;last4&quot; in value) return &quot;narrowed:card:&quot; + value.last4;
   return &quot;rejected&quot;;
 }
 console.log(route(80));
@@ -358,7 +370,7 @@ rejected</code></pre></figure>
 <p>A discriminant is the idea to name first. A discriminant is a shared field, often called kind, whose literal value picks the rest of the object. PhonePe paid carries an id, failed carries a reason, and pending carries neither, which the sample prints as three different lines. Look at one object and cover the other fields. The kind alone should tell you which fields remain. This is easier to narrow than a union of unrelated objects, because one equality test selects the whole shape. When you speak, keep the tag separate from the other fields.</p>
 <p>Retire this slip before it becomes a habit. Two shapes share the field name status, but one uses paid and the other uses success for the same idea. The narrow compares exact literals, so a synonym never enters the paid branch. Pick one literal per state and use it in every shape and every check. If a server sends success while the code checks paid, the payment falls through to the wrong branch. A discriminant works when every writer and every reader share the same literals.</p>
 <h3 id="en-32-the-leftover-case"><a href="#en-32-the-leftover-case" tabindex="-1">3.2 The leftover case</a></h3>
-<p>Give the picture a name before you touch the tools. The name is Exhaustiveness. Exhaustiveness means every member of the union has a branch, so a forgotten status cannot pass in silence. A PhonePe handler that names paid, failed, and pending has no quiet path left for those three literals. Add a fourth status in your head, such as refunded. A careful checker marks the missing branch at compile time. At runtime a default branch can still log an unexpected value, because the network may send a literal you have never listed. When you speak, keep listed members separate from a surprise from outside.</p>
+<p>Give the picture a name before you touch the tools. The name is Exhaustiveness. Exhaustiveness means every member of the union has a branch, so a forgotten status cannot pass in silence. A PhonePe handler that names paid, failed, and pending has no quiet path left for those three literals. Add a fourth status in your head, such as refunded. A careful checker marks the missing branch at compile time. In the sample the leftover value is assigned to never, so a fourth literal would be marked right there. At runtime a default branch can still log an unexpected value, because the network may send a literal you have never listed. When you speak, keep listed members separate from a surprise from outside.</p>
 <p>Say the trap out loud so you can hear it. The default branch returns success so the UI never looks stuck. A quiet success hides a new status, and the user sees paid when the payment is something else. Make the default visible. Log it, show a pending state, or return an error the UI can explain. A refunded payment that falls into a fake paid branch would tell the user the money has settled. Handle every known literal, and make the unknown leftover visible instead of calling it success.</p>
 <h2 id="en-4-a-narrow-that-does-not-count"><a href="#en-4-a-narrow-that-does-not-count" tabindex="-1">4. A narrow that does not count</a></h2>
 <h3 id="en-41-a-test-that-does-not-narrow"><a href="#en-41-a-test-that-does-not-narrow" tabindex="-1">4.1 A test that does not narrow</a></h3>
@@ -407,7 +419,7 @@ rejected</code></pre></figure>
 <ol><li>Handle the known literals by name.</li><li>Log an unexpected value or show pending.</li><li>Do not turn it into paid.</li></ol>
 <p><strong>Edges:</strong> The network can send a literal you never listed.</p></div></details>
 <h2 id="en-assignment"><a href="#en-assignment" tabindex="-1">Assignment</a></h2>
-<p>Write one small file yourself today and run it. Write a function that prints a different line for kind paid, failed, and pending. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from PhonePe. It is your practice, so do not invent a private number.</p>
+<p>Write one small TypeScript file yourself today and run it. Write a function that prints a different line for kind paid, failed, and pending. Match your output with the sample in this chapter. If a line differs, look at the check first and the value second. This is not an interview task from PhonePe. It is your practice, so do not invent a private number.</p>
 <h2 id="en-q-and-a"><a href="#en-q-and-a" tabindex="-1">Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>How would you define a union in an interview?</summary><div class="qa__a prose"><p>The direct answer is this. A union is a value that is one of several types, and you narrow it before using a member's fields. Before the test every member is possible, and after a real test only one remains for the next lines. A small PhonePe scene makes the point concrete. A payment can be the number 80 or an object with a UPI id, not both at once. Stop there if the interviewer nods, and add the scene only when they ask for a case.</p>
 <p>Name the edge as well. Reading a field that only one member has, without a test, is the bug the checker is there to mark. It matters because a later review gets stuck on this part. The compile-time list is wider than the single value that exists at runtime. If that part is missing, the happy path still sounds fine and the review fails later. When you explain it, say or, then show the if that leaves one shape.</p></div></details>
