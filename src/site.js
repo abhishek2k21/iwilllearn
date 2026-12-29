@@ -534,6 +534,12 @@
       if (stdinText && !/\n$/.test(stdinText)) stdinText += "\n";
 
       var originalLabel = button.textContent;
+      var fixBox = fig.closest("[data-fix]");
+      var fixVerdict = fixBox ? fixBox.querySelector("[data-fix-verdict]") : null;
+      if (fixVerdict) {
+        fixVerdict.hidden = true;
+        fixVerdict.className = "fix__verdict";
+      }
       button.disabled = true;
       button.classList.add("is-loading");
       button.textContent = english ? "Running..." : "Chal raha hai...";
@@ -560,6 +566,14 @@
           outEl.innerHTML = "<div class=\"code__result-head\">" +
             esc(english ? "Compile error" : "Compile error") +
             "</div><pre>" + esc(data.compiler_error.trimEnd()) + "</pre>";
+          if (fixBox && fixVerdict) {
+            var expC = fixBox.getAttribute("data-expected") || "";
+            fixVerdict.className = "fix__verdict is-err";
+            fixVerdict.innerHTML = "<strong>" + esc(english ? "Not yet. Try again." : "Abhi nahi. Phir try karo.") + "</strong> " +
+              esc(english ? "Expected: " : "Chahiye: ") + "<code>" + esc(expC) + "</code> · " +
+              esc(english ? "Got: compile error" : "Mila: compile error");
+            fixVerdict.hidden = false;
+          }
           return;
         }
         var hasRuntimeErr = Boolean(data.program_error) || (data.status && data.status !== "0");
@@ -571,12 +585,34 @@
           outEl.innerHTML = "<div class=\"code__result-head\">" +
             esc(english ? "Runtime error (exit " + (data.status || "1") + ")" : "Runtime error (exit " + (data.status || "1") + ")") +
             "</div><pre>" + esc(combined || "(no output)") + "</pre>";
+          if (fixBox && fixVerdict) {
+            var expR = fixBox.getAttribute("data-expected") || "";
+            fixVerdict.className = "fix__verdict is-err";
+            fixVerdict.innerHTML = "<strong>" + esc(english ? "Not yet. Try again." : "Abhi nahi. Phir try karo.") + "</strong> " +
+              esc(english ? "Expected: " : "Chahiye: ") + "<code>" + esc(expR) + "</code> · " +
+              esc(english ? "Got: runtime error" : "Mila: runtime error");
+            fixVerdict.hidden = false;
+          }
           return;
         }
         outEl.className = "code__result is-ok";
         outEl.innerHTML = "<div class=\"code__result-head\">" +
           esc(english ? "Output" : "Output") +
           "</div><pre>" + esc(stdout || (english ? "(no output)" : "(koi output nahi)")) + "</pre>";
+        if (fixBox && fixVerdict) {
+          var expected = (fixBox.getAttribute("data-expected") || "").trim();
+          var why = fixBox.getAttribute("data-why") || "";
+          if (stdout.trim() === expected) {
+            fixVerdict.className = "fix__verdict is-ok";
+            fixVerdict.innerHTML = "<strong>" + esc(english ? "Correct! Fixed." : "Sahi ho gaya!") + "</strong> " + esc(why);
+          } else {
+            fixVerdict.className = "fix__verdict is-err";
+            fixVerdict.innerHTML = "<strong>" + esc(english ? "Not yet. Try again." : "Abhi nahi. Phir try karo.") + "</strong> " +
+              esc(english ? "Expected: " : "Chahiye: ") + "<code>" + esc(expected) + "</code> · " +
+              esc(english ? "Got: " : "Mila: ") + "<code>" + esc(stdout.trim() || "(empty)") + "</code>";
+          }
+          fixVerdict.hidden = false;
+        }
       }).catch(function (err) {
         outEl.className = "code__result is-err";
         outEl.innerHTML = "<div class=\"code__result-head\">" +
@@ -613,6 +649,21 @@
         fb.className = "check__fb " + (isCorrect ? "is-right" : "is-wrong");
         fb.hidden = false;
       }
+    });
+  });
+
+  document.querySelectorAll("[data-fix-hint]").forEach(function (button) {
+    var box = button.closest("[data-fix]");
+    var body = box ? box.querySelector("[data-fix-hint-body]") : null;
+    if (!body) return;
+    button.addEventListener("click", function () {
+      var english = root.getAttribute("data-lang") === "en";
+      var open = body.hidden;
+      body.hidden = !open;
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      button.textContent = open
+        ? (english ? "Hide hint" : "Hint chhupao")
+        : (english ? "Show hint" : "Hint dikhao");
     });
   });
 

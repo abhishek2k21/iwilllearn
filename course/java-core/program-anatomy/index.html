@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c07b19ac">
   
 </head>
 <body>
@@ -201,6 +201,10 @@ Course: Java</code></pre></figure>
     }
 }</code></pre></figure>
 <p>Output do lines me aayega: pehle naam, phir sheher.</p></div></details>
+<aside class="fix" data-fix data-expected="Anatomy fixed" data-why="Class block ka closing `}` miss hone par compiler reached end of file while parsing error deta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Is class ka missing closing brace theek karo taaki <code>Anatomy fixed</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>Anatomy fixed</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden>Har opening <code>{</code> ke liye ek matching closing <code>}</code> hona chahiye.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixBrace {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    System.out.println(<span class="tok-s">&quot;Anatomy fixed&quot;</span>);
+  }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary>Java program kahan se start hota hai?</summary><div class="qa__a prose"><p><code>main</code> method se. Java sabse pehle <code>main</code> ke andar wali lines chalata hai. Isliye har program me main method likhna zaroori hai, bina iske program start nahi hoga.</p></div></details>
 <details class="note qa" id="hi-q2"><summary><code>print</code> aur <code>println</code> me kya farak hai?</summary><div class="qa__a prose"><p><code>println</code> print ke baad nayi line par jata hai. <code>print</code> usi line par rehta hai. Isliye jab agli cheez nayi line se chahiye ho to println use karo.</p></div></details>
@@ -292,6 +296,10 @@ Course: Java</code></pre></figure>
     }
 }</code></pre></figure>
 <p>The output comes on two lines: first the name, then the city.</p></div></details>
+<aside class="fix" data-fix data-expected="Anatomy fixed" data-why="Leaving a class block unclosed triggers a compile-time `reached end of file while parsing` error."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Add the missing closing brace so this class compiles and prints <code>Anatomy fixed</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>Anatomy fixed</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Every opening <code>{</code> needs a matching closing <code>}</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixBrace {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    System.out.println(<span class="tok-s">&quot;Anatomy fixed&quot;</span>);
+  }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>Where does a Java program start?</summary><div class="qa__a prose"><p>From the <code>main</code> method. Java first runs the lines inside <code>main</code>. That is why every program must have a main method; without it the program will not start.</p></div></details>
 <details class="note qa" id="en-q2"><summary>What is the difference between <code>print</code> and <code>println</code>?</summary><div class="qa__a prose"><p><code>println</code> moves to a new line after printing. <code>print</code> stays on the same line. So use println when the next thing should start on a new line.</p></div></details>
@@ -323,6 +331,6 @@ Course: Java</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
+  <script src="../../../assets/site.js?v=192610bb" defer></script>
 </body>
 </html>

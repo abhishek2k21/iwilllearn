@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c07b19ac">
   
 </head>
 <body>
@@ -202,6 +202,11 @@ java RunNote</code></pre></figure>
 <p class="next-pointer">Agla chapter: <a href="../program-anatomy/"><strong>Program ka Structure</strong></a> — Har runnable Java program ek class ke andar main se shuru hota hai, aur System.out terminal pe lines likhta hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Ek dusre computer (server) par <code>javac</code> install nahi hai, phir bhi <code>java RunNote</code> chalane par dono lines print ho jati hain. Folder mein kaun si file zaroor hogi?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Folder mein <code>RunNote.class</code> file zaroor hogi. JVM <code>.class</code> file ke andar ka bytecode chalata hai. Program chalane ke liye <code>.java</code> file ki zaroorat nahi hoti.</p></div></details>
+<aside class="fix" data-fix data-expected="JVM ready" data-why="JVM program launch karte waqt `public static void main(String[] args)` signature dhundhta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>main</code> method ki signature theek karo taaki JVM ise chalakar <code>JVM ready</code> print kare.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>JVM ready</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden>Classic <code>main</code> method ko parameter <code>String[] args</code> chahiye hota hai.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixMain {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main() {
+    System.out.println(<span class="tok-s">&quot;JVM ready&quot;</span>);
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary>JDK, JRE aur JVM mein kya farak hai?</summary><div class="qa__a prose"><p>JVM bytecode chalata hai. JRE mein JVM aur ready-made library hoti hai, sirf program chalane ke liye. JDK mein JRE ke saath <code>javac</code> jaise tools bhi hote hain, code banane ke liye.</p></div></details>
 <details class="note qa" id="hi-q2"><summary>Bytecode kya hai?</summary><div class="qa__a prose"><p>Bytecode woh code hai jo <code>javac</code> <code>.class</code> file ke andar likhta hai. Yeh computer ki apni language nahi hai. JVM ise padh kar program chalata hai.</p></div></details>
@@ -294,6 +299,11 @@ java RunNote</code></pre></figure>
 <p class="next-pointer">Next chapter: <a href="../program-anatomy/"><strong>The Shape of a Program</strong></a> — Every runnable Java program starts in main inside a class, and System.out writes lines to standard output.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>On another computer (a server), <code>javac</code> is not installed, but running <code>java RunNote</code> still prints both lines. Which file must be in the folder?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>The <code>RunNote.class</code> file must be in the folder. The JVM runs the bytecode inside the <code>.class</code> file. The <code>.java</code> file is not needed to run the program.</p></div></details>
+<aside class="fix" data-fix data-expected="JVM ready" data-why="The JVM looks for `public static void main(String[] args)` as the entry point."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the <code>main</code> method signature so the JVM launches it and prints <code>JVM ready</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>JVM ready</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>The standard <code>main</code> method expects <code>(String[] args)</code> as its parameter.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixMain {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main() {
+    System.out.println(<span class="tok-s">&quot;JVM ready&quot;</span>);
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>What is the difference between JDK, JRE, and JVM?</summary><div class="qa__a prose"><p>The JVM runs bytecode. The JRE has the JVM and the ready-made library, only for running programs. The JDK has the JRE and also tools like <code>javac</code>, for making code.</p></div></details>
 <details class="note qa" id="en-q2"><summary>What is bytecode?</summary><div class="qa__a prose"><p>Bytecode is the code that <code>javac</code> writes inside the <code>.class</code> file. It is not the computer's own language. The JVM reads it and runs the program.</p></div></details>
@@ -325,6 +335,6 @@ java RunNote</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
+  <script src="../../../assets/site.js?v=192610bb" defer></script>
 </body>
 </html>

@@ -155,6 +155,19 @@ Why: The JDK wraps the JRE plus development tools like `javac`, and the JRE cont
 The `RunNote.class` file must be in the folder. The JVM runs the bytecode inside the `.class` file. The `.java` file is not needed to run the program.
 :::
 
+:::fix
+Task: Fix the `main` method signature so the JVM launches it and prints `JVM ready`.
+Hint: The standard `main` method expects `(String[] args)` as its parameter.
+Why: The JVM looks for `public static void main(String[] args)` as the entry point.
+Expected: JVM ready
+Code:
+public class FixMain {
+  public static void main() {
+    System.out.println("JVM ready");
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

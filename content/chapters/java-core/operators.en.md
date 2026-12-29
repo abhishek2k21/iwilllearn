@@ -164,6 +164,19 @@ true
 The output comes on three lines: `3`, then `2`, then `true`. In `20 / 6` the decimal is cut, so the answer is `3`. `6` goes three times and `2` is left.
 :::
 
+:::fix
+Task: Fix the integer division bug so this code prints `2.5`.
+Hint: Make at least one operand a `double`, such as `10.0 / 4`.
+Why: Dividing two `int` values performs integer division and truncates the decimal part.
+Expected: 2.5
+Code:
+public class FixDivision {
+  public static void main(String[] args) {
+    System.out.println(10 / 4);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

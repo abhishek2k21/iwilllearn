@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c07b19ac">
   
 </head>
 <body>
@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 5 of 68</p>
       <p class="lede">Variable ek named memory slot hai jiska declared type decide karta hai ki usmein kaun si value store hogi.</p>
       <ul class="meta">
-        <li>4 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=variables">variables</a> <a class="tag" href="../../../search/?tag=types">types</a> <a class="tag" href="../../../search/?tag=int">int</a> <a class="tag" href="../../../search/?tag=string">string</a></li>
       </ul>
@@ -215,6 +215,12 @@ A
 800001
 800002</code></pre></figure>
 <p>Output teen lines me aayega: <code>Patna</code>, phir <code>800001</code>, phir <code>800002</code>.</p></div></details>
+<aside class="fix" data-fix data-expected="17" data-why="`&quot;17&quot;` ek `String` hai, jise `int` variable mein seedha assign nahi kar sakte."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Type mismatch theek karo taaki <code>age</code> variable sahi se <code>17</code> print kare.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>17</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>int</code> variable mein double quotes ke bina number (<code>17</code>) store hota hai.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixType {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    <span class="tok-k">int</span> age = <span class="tok-s">&quot;17&quot;</span>;
+    System.out.println(age);
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary>Variable kya hota hai?</summary><div class="qa__a prose"><p>Ek naam jisme ek value store hoti hai. Type batata hai ki value kis tarah ki hogi.</p></div></details>
 <details class="note qa" id="hi-q2"><summary><code>int</code> aur <code>double</code> me kya farak hai?</summary><div class="qa__a prose"><p><code>int</code> poora number rakhta hai, jaise <code>17</code>. <code>double</code> decimal number rakhta hai, jaise <code>87.5</code>.</p></div></details>
@@ -320,6 +326,12 @@ A
 800001
 800002</code></pre></figure>
 <p>The output comes on three lines: <code>Patna</code>, then <code>800001</code>, then <code>800002</code>.</p></div></details>
+<aside class="fix" data-fix data-expected="17" data-why="`&quot;17&quot;` is a `String`, which cannot be assigned to an `int` variable."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the type mismatch so <code>age</code> compiles and prints <code>17</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>17</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>An <code>int</code> variable takes a plain number (<code>17</code>) without quotes.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixType {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    <span class="tok-k">int</span> age = <span class="tok-s">&quot;17&quot;</span>;
+    System.out.println(age);
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>What is a variable?</summary><div class="qa__a prose"><p>A name that stores one value. The type says what kind of value it holds. The type is written once when the variable is made.</p></div></details>
 <details class="note qa" id="en-q2"><summary>What is the difference between <code>int</code> and <code>double</code>?</summary><div class="qa__a prose"><p><code>int</code> holds a whole number, like <code>17</code>. <code>double</code> holds a decimal number, like <code>87.5</code>.</p></div></details>
@@ -351,6 +363,6 @@ A
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
+  <script src="../../../assets/site.js?v=192610bb" defer></script>
 </body>
 </html>

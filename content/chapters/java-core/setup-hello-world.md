@@ -167,6 +167,19 @@ Why: `java` command ko sirf class ka naam (`Hello`) chahiye hota hai, `.class` e
 JDK sahi se install nahi hai, ya sirf runtime install hai jisme `javac` nahi hota. JDK 21 install karo, naya terminal kholo, aur `javac -version` dobara check karo.
 :::
 
+:::fix
+Task: Is code mein method name ka typo theek karo taaki `Hello World!` print ho.
+Hint: `System.out` par sahi method `println` hai, `printline` nahi.
+Why: Java mein method ka exact naam `println` hai; galat spelling par symbol not found compile error aata hai.
+Expected: Hello World!
+Code:
+public class FixPrint {
+  public static void main(String[] args) {
+    System.out.printline("Hello World!");
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

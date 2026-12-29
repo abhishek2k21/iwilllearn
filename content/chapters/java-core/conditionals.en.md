@@ -175,6 +175,23 @@ Negative
 Both conditions are false, so the `Negative` in `else` prints.
 :::
 
+:::fix
+Task: Remove the stray semicolon after `if` so `score = 30` prints only `Done` and not `Pass`.
+Hint: Delete the `;` right after `if (score >= 40)`.
+Why: A semicolon right after `if (...)` ends the conditional as an empty statement, so the `{ ... }` block always runs.
+Expected: Done
+Code:
+public class FixIf {
+  public static void main(String[] args) {
+    int score = 30;
+    if (score >= 40); {
+      System.out.println("Pass");
+    }
+    System.out.println("Done");
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c07b19ac">
   
 </head>
 <body>
@@ -224,6 +224,17 @@ Marks: 87.5</code></pre></figure>
     }
 }</code></pre></figure>
 <p>User <code>5</code> type karke Enter dabaye, phir <code>Meera</code> type karke Enter dabaye, to output hoga: pehli line <code>Roll: 5</code>, dusri line <code>Name: Meera</code>.</p></div></details>
+<aside class="fix" data-fix data-expected="Hello Rahul" data-why="`nextInt()` number ke baad `\n` buffer mein chhod deta hai, jise agla `nextLine()` khaali string maan kar padh leta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>Scanner</code> buffer bug theek karo taaki input <code>17</code> aur <code>Rahul</code> ke saath <code>Hello Rahul</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>Hello Rahul</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>sc.nextInt();</code> ke turant baad leftover newline hatane ke liye ek extra <code>sc.nextLine();</code> likho.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> FixInput {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    Scanner sc = <span class="tok-k">new</span> Scanner(System.in);
+    <span class="tok-k">int</span> age = sc.nextInt();
+    String name = sc.nextLine();
+    System.out.println(<span class="tok-s">&quot;Hello &quot;</span> + name);
+  }
+}</code></pre><div class="code__stdin"><label class="code__stdin-label">Input (stdin)<textarea class="code__stdin-input" data-stdin rows="2" spellcheck="false" placeholder="Input lines likho...">17
+Rahul</textarea></label></div><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary><code>nextInt()</code> ke baad <code>nextLine()</code> khaali kyun deta hai?</summary><div class="qa__a prose"><p><code>nextInt()</code> number uthata hai lekin Enter wala hissa chhod deta hai. Agla <code>nextLine()</code> wahi bacha hua Enter padh kar khaali text de deta hai. Beech me ek extra <code>sc.nextLine();</code> likhne se yeh theek ho jata hai.</p></div></details>
 <details class="note qa" id="hi-q2"><summary><code>import java.util.Scanner;</code> kyun likhte hain?</summary><div class="qa__a prose"><p><code>Scanner</code> Java ke <code>java.util</code> hisse me hai. Import line Java ko batati hai ki yeh tool use hoga. Bina import ke <code>Scanner</code> par error aata hai.</p></div></details>
@@ -338,6 +349,17 @@ Marks: 87.5</code></pre></figure>
     }
 }</code></pre></figure>
 <p>If the user types <code>5</code> and presses Enter, then types <code>Meera</code> and presses Enter, the output is: first line <code>Roll: 5</code>, second line <code>Name: Meera</code>.</p></div></details>
+<aside class="fix" data-fix data-expected="Hello Rahul" data-why="`nextInt()` leaves the trailing `\n` in the buffer, causing the next `nextLine()` to read an empty string."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the <code>Scanner</code> buffer bug so inputs <code>17</code> and <code>Rahul</code> print <code>Hello Rahul</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>Hello Rahul</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Call an extra <code>sc.nextLine();</code> right after <code>sc.nextInt();</code> to consume the leftover newline.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> FixInput {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    Scanner sc = <span class="tok-k">new</span> Scanner(System.in);
+    <span class="tok-k">int</span> age = sc.nextInt();
+    String name = sc.nextLine();
+    System.out.println(<span class="tok-s">&quot;Hello &quot;</span> + name);
+  }
+}</code></pre><div class="code__stdin"><label class="code__stdin-label">Input (stdin)<textarea class="code__stdin-input" data-stdin rows="2" spellcheck="false" placeholder="Enter input lines...">17
+Rahul</textarea></label></div><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>Why does <code>nextLine()</code> return empty after <code>nextInt()</code>?</summary><div class="qa__a prose"><p><code>nextInt()</code> takes the number but leaves the Enter part behind. The next <code>nextLine()</code> reads that leftover Enter and returns empty text. Writing one extra <code>sc.nextLine();</code> in between fixes it.</p></div></details>
 <details class="note qa" id="en-q2"><summary>Why do we write <code>import java.util.Scanner;</code>?</summary><div class="qa__a prose"><p><code>Scanner</code> lives in Java's <code>java.util</code> part. The import line tells Java that this tool will be used. Without the import, <code>Scanner</code> gives an error.</p></div></details>
@@ -369,6 +391,6 @@ Marks: 87.5</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
+  <script src="../../../assets/site.js?v=192610bb" defer></script>
 </body>
 </html>

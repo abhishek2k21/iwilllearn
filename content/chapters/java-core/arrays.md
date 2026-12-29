@@ -155,6 +155,20 @@ public class Prices {
 `i` `0`, `1`, `2` hua aur teeno values print huin. `i` `3` hote hi condition `3 < 3` `false` ho gayi aur loop ruk gaya.
 :::
 
+:::fix
+Task: Array index out-of-bounds bug theek karo taaki aakhiri mark `90` print ho.
+Hint: 3 elements ke array mein valid indices `0, 1, 2` hote hain, `3` nahi.
+Why: Zero-based indexing ki wajah se length `3` wale array ka aakhiri element `marks[2]` par hota hai.
+Expected: 90
+Code:
+public class FixArray {
+  public static void main(String[] args) {
+    int[] marks = {70, 80, 90};
+    System.out.println(marks[3]);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

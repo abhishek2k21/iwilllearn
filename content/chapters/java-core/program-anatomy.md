@@ -140,6 +140,18 @@ public class AboutMe {
 Output do lines me aayega: pehle naam, phir sheher.
 :::
 
+:::fix
+Task: Is class ka missing closing brace theek karo taaki `Anatomy fixed` print ho.
+Hint: Har opening `{` ke liye ek matching closing `}` hona chahiye.
+Why: Class block ka closing `}` miss hone par compiler reached end of file while parsing error deta hai.
+Expected: Anatomy fixed
+Code:
+public class FixBrace {
+  public static void main(String[] args) {
+    System.out.println("Anatomy fixed");
+  }
+:::
+
 ## Interview Q&A
 
 :::qa

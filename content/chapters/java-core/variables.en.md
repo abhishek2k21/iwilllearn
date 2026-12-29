@@ -156,6 +156,20 @@ Patna
 The output comes on three lines: `Patna`, then `800001`, then `800002`.
 :::
 
+:::fix
+Task: Fix the type mismatch so `age` compiles and prints `17`.
+Hint: An `int` variable takes a plain number (`17`) without quotes.
+Why: `"17"` is a `String`, which cannot be assigned to an `int` variable.
+Expected: 17
+Code:
+public class FixType {
+  public static void main(String[] args) {
+    int age = "17";
+    System.out.println(age);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

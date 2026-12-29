@@ -167,6 +167,25 @@ public class RollName {
 If the user types `5` and presses Enter, then types `Meera` and presses Enter, the output is: first line `Roll: 5`, second line `Name: Meera`.
 :::
 
+:::fix
+Task: Fix the `Scanner` buffer bug so inputs `17` and `Rahul` print `Hello Rahul`.
+Hint: Call an extra `sc.nextLine();` right after `sc.nextInt();` to consume the leftover newline.
+Why: `nextInt()` leaves the trailing `\n` in the buffer, causing the next `nextLine()` to read an empty string.
+Expected: Hello Rahul
+Stdin: 17|Rahul
+Code:
+import java.util.Scanner;
+
+public class FixInput {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int age = sc.nextInt();
+    String name = sc.nextLine();
+    System.out.println("Hello " + name);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

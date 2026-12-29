@@ -167,6 +167,19 @@ Why: The `java` launcher takes the class name (`Hello`), not the `.class` file e
 The JDK is not installed correctly, or only the runtime is installed, which does not have `javac`. Install JDK 21, open a new terminal, and check `javac -version` again.
 :::
 
+:::fix
+Task: Fix the method name typo so this code prints `Hello World!`.
+Hint: The method on `System.out` is spelled `println`, not `printline`.
+Why: Java requires the exact method name `println`; any typo fails to compile.
+Expected: Hello World!
+Code:
+public class FixPrint {
+  public static void main(String[] args) {
+    System.out.printline("Hello World!");
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

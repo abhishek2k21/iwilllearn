@@ -167,6 +167,25 @@ public class RollName {
 User `5` type karke Enter dabaye, phir `Meera` type karke Enter dabaye, to output hoga: pehli line `Roll: 5`, dusri line `Name: Meera`.
 :::
 
+:::fix
+Task: `Scanner` buffer bug theek karo taaki input `17` aur `Rahul` ke saath `Hello Rahul` print ho.
+Hint: `sc.nextInt();` ke turant baad leftover newline hatane ke liye ek extra `sc.nextLine();` likho.
+Why: `nextInt()` number ke baad `\n` buffer mein chhod deta hai, jise agla `nextLine()` khaali string maan kar padh leta hai.
+Expected: Hello Rahul
+Stdin: 17|Rahul
+Code:
+import java.util.Scanner;
+
+public class FixInput {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int age = sc.nextInt();
+    String name = sc.nextLine();
+    System.out.println("Hello " + name);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

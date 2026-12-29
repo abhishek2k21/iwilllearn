@@ -116,6 +116,19 @@ Why: Bytecode stays identical; the target OS just needs its own JVM to execute i
 First mistake: Java and JavaScript are two different languages. Second mistake: to run a Java program, Java must be installed on the computer; without it, the program will not run.
 :::
 
+:::fix
+Task: Fix the syntax error in this code so it prints `Java is running`.
+Hint: Every Java statement must end with a semicolon `;`.
+Why: Missing a semicolon at the end of a statement causes a compile error.
+Expected: Java is running
+Code:
+public class FixSemicolon {
+  public static void main(String[] args) {
+    System.out.println("Java is running")
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

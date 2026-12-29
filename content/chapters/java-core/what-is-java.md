@@ -116,6 +116,19 @@ Why: Bytecode same rehta hai, bas target OS par installed JVM use machine instru
 Pehli galti: Java aur JavaScript do alag language hain. Dusri galti: Java program chalane ke liye computer par Java install hona chahiye, bina install kiye program nahi chalega.
 :::
 
+:::fix
+Task: Is code mein syntax error theek karo taaki `Java is running` print ho.
+Hint: Har Java statement ke end mein semicolon `;` lagta hai.
+Why: Statement ke end mein `;` miss hone par `javac` compile error deta hai.
+Expected: Java is running
+Code:
+public class FixSemicolon {
+  public static void main(String[] args) {
+    System.out.println("Java is running")
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

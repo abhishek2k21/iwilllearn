@@ -156,6 +156,20 @@ Patna
 Output teen lines me aayega: `Patna`, phir `800001`, phir `800002`.
 :::
 
+:::fix
+Task: Type mismatch theek karo taaki `age` variable sahi se `17` print kare.
+Hint: `int` variable mein double quotes ke bina number (`17`) store hota hai.
+Why: `"17"` ek `String` hai, jise `int` variable mein seedha assign nahi kar sakte.
+Expected: 17
+Code:
+public class FixType {
+  public static void main(String[] args) {
+    int age = "17";
+    System.out.println(age);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

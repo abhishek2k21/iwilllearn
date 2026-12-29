@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c07b19ac">
   
 </head>
 <body>
@@ -219,6 +219,11 @@ false
 2
 true</code></pre></figure>
 <p>Output teen lines me aayega: <code>3</code>, phir <code>2</code>, phir <code>true</code>. <code>20 / 6</code> me decimal kata, isliye <code>3</code>. <code>6</code> teen baar gaya, <code>2</code> bacha.</p></div></details>
+<aside class="fix" data-fix data-expected="2.5" data-why="Dono operands `int` hone par Java integer division karta hai aur decimal hissa kaat deta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Is code mein integer division bug theek karo taaki <code>2.5</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>2.5</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>10</code> ya <code>4</code> mein se ek ko <code>double</code> banao, jaise <code>10.0 / 4</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixDivision {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    System.out.println(<span class="tok-n">10</span> / <span class="tok-n">4</span>);
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary><code>17 / 5</code> ka jawab Java me <code>3</code> kyun aata hai?</summary><div class="qa__a prose"><p>Dono number <code>int</code> hain. Do <code>int</code> ka bhaag <code>int</code> deta hai aur decimal hissa kat jata hai. <code>17.0 / 5</code> likhne se <code>3.4</code> milega.</p></div></details>
 <details class="note qa" id="hi-q2"><summary><code>=</code> aur <code>==</code> me kya farak hai?</summary><div class="qa__a prose"><p><code>=</code> value daalta hai. <code>==</code> check karta hai ki do values barabar hain ya nahi, aur jawab <code>true</code> ya <code>false</code> deta hai.</p></div></details>
@@ -328,6 +333,11 @@ false
 2
 true</code></pre></figure>
 <p>The output comes on three lines: <code>3</code>, then <code>2</code>, then <code>true</code>. In <code>20 / 6</code> the decimal is cut, so the answer is <code>3</code>. <code>6</code> goes three times and <code>2</code> is left.</p></div></details>
+<aside class="fix" data-fix data-expected="2.5" data-why="Dividing two `int` values performs integer division and truncates the decimal part."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the integer division bug so this code prints <code>2.5</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>2.5</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Make at least one operand a <code>double</code>, such as <code>10.0 / 4</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixDivision {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    System.out.println(<span class="tok-n">10</span> / <span class="tok-n">4</span>);
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>Why does <code>17 / 5</code> give <code>3</code> in Java?</summary><div class="qa__a prose"><p>Both numbers are <code>int</code>. Division of two <code>int</code> values gives an <code>int</code> and the decimal part is cut off. Writing <code>17.0 / 5</code> gives <code>3.4</code>.</p></div></details>
 <details class="note qa" id="en-q2"><summary>What is the difference between <code>=</code> and <code>==</code>?</summary><div class="qa__a prose"><p><code>=</code> puts a value in. <code>==</code> checks whether two values are equal and answers <code>true</code> or <code>false</code>.</p></div></details>
@@ -359,6 +369,6 @@ true</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
+  <script src="../../../assets/site.js?v=192610bb" defer></script>
 </body>
 </html>

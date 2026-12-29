@@ -164,6 +164,19 @@ true
 Output teen lines me aayega: `3`, phir `2`, phir `true`. `20 / 6` me decimal kata, isliye `3`. `6` teen baar gaya, `2` bacha.
 :::
 
+:::fix
+Task: Is code mein integer division bug theek karo taaki `2.5` print ho.
+Hint: `10` ya `4` mein se ek ko `double` banao, jaise `10.0 / 4`.
+Why: Dono operands `int` hone par Java integer division karta hai aur decimal hissa kaat deta hai.
+Expected: 2.5
+Code:
+public class FixDivision {
+  public static void main(String[] args) {
+    System.out.println(10 / 4);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

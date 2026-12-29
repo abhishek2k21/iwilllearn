@@ -171,6 +171,23 @@ public class Countdown {
 `i` started at `5` and decreased by 1 after each print. When `i` became `0`, the condition `0 >= 1` became `false` and the loop stopped.
 :::
 
+:::fix
+Task: Fix the off-by-one loop condition so the sum of 1 through 5 prints `15`.
+Hint: `i < 5` stops at 4; change it to `i <= 5` to include 5.
+Why: Using `<` instead of `<=` skips `5` and prints `10` instead of `15`.
+Expected: 15
+Code:
+public class FixLoop {
+  public static void main(String[] args) {
+    int sum = 0;
+    for (int i = 1; i < 5; i++) {
+      sum += i;
+    }
+    System.out.println(sum);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

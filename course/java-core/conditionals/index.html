@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c07b19ac">
   
 </head>
 <body>
@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 8 of 68</p>
       <p class="lede">Conditionals code ka path choose karte hain—if/else boolean expressions check karta hai, aur switch exact case labels par jump karta hai.</p>
       <ul class="meta">
-        <li>4 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=if">if</a> <a class="tag" href="../../../search/?tag=else">else</a> <a class="tag" href="../../../search/?tag=switch">switch</a></li>
       </ul>
@@ -226,6 +226,15 @@ Pass ho, aur mehnat karo</code></pre></figure>
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Negative</code></pre></figure>
 <p>Dono conditions galat hain, isliye <code>else</code> wala <code>Negative</code> print hua.</p></div></details>
+<aside class="fix" data-fix data-expected="Done" data-why="`if (...)` ke turant baad `;` lagane se `if` wahin khatam ho jata hai aur `{ ... }` block hamesha chal padta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>if</code> ke baad laga extra semicolon hatao taaki <code>score = 30</code> par sirf <code>Done</code> print ho, <code>Pass</code> nahi.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>Done</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>if (score &gt;= 40);</code> ke end mein laga <code>;</code> hata do.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixIf {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    <span class="tok-k">int</span> score = <span class="tok-n">30</span>;
+    <span class="tok-k">if</span> (score &gt;= <span class="tok-n">40</span>); {
+      System.out.println(<span class="tok-s">&quot;Pass&quot;</span>);
+    }
+    System.out.println(<span class="tok-s">&quot;Done&quot;</span>);
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary><code>=</code> aur <code>==</code> me kya farak hai?</summary><div class="qa__a prose"><p>Ek <code>=</code> variable me value daalta hai, jaise <code>age = 20;</code>. Do <code>==</code> do values ko compare karta hai aur <code>true</code> ya <code>false</code> deta hai, jaise <code>age == 20</code>.</p></div></details>
 <details class="note qa" id="hi-q2"><summary><code>else if</code> chain me order kyun important hai?</summary><div class="qa__a prose"><p>Pehli <code>true</code> condition wala block chal kar ruk jata hai. Isliye <code>marks &gt;= 90</code> ko <code>marks &gt;= 50</code> se pehle likhte hain.</p></div></details>
@@ -342,6 +351,15 @@ You passed, work harder</code></pre></figure>
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Negative</code></pre></figure>
 <p>Both conditions are false, so the <code>Negative</code> in <code>else</code> prints.</p></div></details>
+<aside class="fix" data-fix data-expected="Done" data-why="A semicolon right after `if (...)` ends the conditional as an empty statement, so the `{ ... }` block always runs."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Remove the stray semicolon after <code>if</code> so <code>score = 30</code> prints only <code>Done</code> and not <code>Pass</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>Done</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Delete the <code>;</code> right after <code>if (score &gt;= 40)</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixIf {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    <span class="tok-k">int</span> score = <span class="tok-n">30</span>;
+    <span class="tok-k">if</span> (score &gt;= <span class="tok-n">40</span>); {
+      System.out.println(<span class="tok-s">&quot;Pass&quot;</span>);
+    }
+    System.out.println(<span class="tok-s">&quot;Done&quot;</span>);
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>What is the difference between <code>=</code> and <code>==</code>?</summary><div class="qa__a prose"><p>One <code>=</code> puts a value into a variable, like <code>age = 20;</code>. Two <code>==</code> compares two values and gives <code>true</code> or <code>false</code>, like <code>age == 20</code>.</p></div></details>
 <details class="note qa" id="en-q2"><summary>Why is order important in an <code>else if</code> chain?</summary><div class="qa__a prose"><p>It stops after the first <code>true</code> block runs. So <code>marks &gt;= 90</code> is written before <code>marks &gt;= 50</code>.</p></div></details>
@@ -373,6 +391,6 @@ You passed, work harder</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
+  <script src="../../../assets/site.js?v=192610bb" defer></script>
 </body>
 </html>

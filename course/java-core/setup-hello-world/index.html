@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c07b19ac">
   
 </head>
 <body>
@@ -206,6 +206,11 @@ Setup sahi hai</code></pre></figure>
 <p class="next-pointer">Agla chapter: <a href="../jdk-jre-jvm/"><strong>JDK, JRE, aur JVM</strong></a> — javac .java source ko portable bytecode mein compile karta hai, aur JVM us bytecode ko ek Java runtime (JDK ya runtime image) ke andar chalati hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li><code>java -version</code> mein 21 dikh raha hai, lekin <code>javac -version</code> par &quot;command not found&quot; aa raha hai. Kya galat hai aur kya karna chahiye?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>JDK sahi se install nahi hai, ya sirf runtime install hai jisme <code>javac</code> nahi hota. JDK 21 install karo, naya terminal kholo, aur <code>javac -version</code> dobara check karo.</p></div></details>
+<aside class="fix" data-fix data-expected="Hello World!" data-why="Java mein method ka exact naam `println` hai; galat spelling par symbol not found compile error aata hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Is code mein method name ka typo theek karo taaki <code>Hello World!</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>Hello World!</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>System.out</code> par sahi method <code>println</code> hai, <code>printline</code> nahi.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixPrint {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    System.out.printline(<span class="tok-s">&quot;Hello World!&quot;</span>);
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary><code>javac</code> aur <code>java</code> mein kya farak hai?</summary><div class="qa__a prose"><p><code>javac</code> compiler hai. Yeh <code>.java</code> file ko check karke <code>.class</code> file banata hai. <code>java</code> us <code>.class</code> file ko chalata hai. Pehle <code>javac</code> chalta hai, phir <code>java</code>.</p></div></details>
 <details class="note qa" id="hi-q2"><summary>File ka naam class ke naam jaisa kyun hona chahiye?</summary><div class="qa__a prose"><p>Java ka rule hai: <code>public class Hello</code> hai to file ka naam <code>Hello.java</code> hi hoga, bade chhote akshar bhi bilkul ek jaise. Naam alag hua to <code>javac</code> error de dega aur program nahi chalega.</p></div></details>
@@ -302,6 +307,11 @@ Setup sahi hai</code></pre></figure>
 <p class="next-pointer">Next chapter: <a href="../jdk-jre-jvm/"><strong>JDK, JRE, and the JVM</strong></a> — javac compiles .java source into portable bytecode, and the JVM executes that bytecode inside a Java runtime (a JDK or a runtime image).</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li><code>java -version</code> shows 21, but <code>javac -version</code> says &quot;command not found&quot;. What is wrong, and what should you do?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>The JDK is not installed correctly, or only the runtime is installed, which does not have <code>javac</code>. Install JDK 21, open a new terminal, and check <code>javac -version</code> again.</p></div></details>
+<aside class="fix" data-fix data-expected="Hello World!" data-why="Java requires the exact method name `println`; any typo fails to compile."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the method name typo so this code prints <code>Hello World!</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>Hello World!</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>The method on <code>System.out</code> is spelled <code>println</code>, not <code>printline</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixPrint {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    System.out.printline(<span class="tok-s">&quot;Hello World!&quot;</span>);
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>What is the difference between <code>javac</code> and <code>java</code>?</summary><div class="qa__a prose"><p><code>javac</code> is the compiler. It checks the <code>.java</code> file and makes a <code>.class</code> file. The <code>java</code> command runs that <code>.class</code> file. First <code>javac</code> runs, then <code>java</code>.</p></div></details>
 <details class="note qa" id="en-q2"><summary>Why must the file name match the class name?</summary><div class="qa__a prose"><p>It is a Java rule: if the code says <code>public class Hello</code>, the file name must be <code>Hello.java</code>, with capital and small letters exactly the same. If the name is different, <code>javac</code> gives an error and the program does not run.</p></div></details>
@@ -333,6 +343,6 @@ Setup sahi hai</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
+  <script src="../../../assets/site.js?v=192610bb" defer></script>
 </body>
 </html>

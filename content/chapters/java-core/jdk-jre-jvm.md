@@ -155,6 +155,19 @@ Why: JDK ke andar JRE (tools + compiler ke saath) hota hai, aur JRE ke andar JVM
 Folder mein `RunNote.class` file zaroor hogi. JVM `.class` file ke andar ka bytecode chalata hai. Program chalane ke liye `.java` file ki zaroorat nahi hoti.
 :::
 
+:::fix
+Task: `main` method ki signature theek karo taaki JVM ise chalakar `JVM ready` print kare.
+Hint: Classic `main` method ko parameter `String[] args` chahiye hota hai.
+Why: JVM program launch karte waqt `public static void main(String[] args)` signature dhundhta hai.
+Expected: JVM ready
+Code:
+public class FixMain {
+  public static void main() {
+    System.out.println("JVM ready");
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -140,6 +140,18 @@ public class AboutMe {
 The output comes on two lines: first the name, then the city.
 :::
 
+:::fix
+Task: Add the missing closing brace so this class compiles and prints `Anatomy fixed`.
+Hint: Every opening `{` needs a matching closing `}`.
+Why: Leaving a class block unclosed triggers a compile-time `reached end of file while parsing` error.
+Expected: Anatomy fixed
+Code:
+public class FixBrace {
+  public static void main(String[] args) {
+    System.out.println("Anatomy fixed");
+  }
+:::
+
 ## Interview Q&A
 
 :::qa

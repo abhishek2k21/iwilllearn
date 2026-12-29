@@ -175,6 +175,23 @@ Negative
 Dono conditions galat hain, isliye `else` wala `Negative` print hua.
 :::
 
+:::fix
+Task: `if` ke baad laga extra semicolon hatao taaki `score = 30` par sirf `Done` print ho, `Pass` nahi.
+Hint: `if (score >= 40);` ke end mein laga `;` hata do.
+Why: `if (...)` ke turant baad `;` lagane se `if` wahin khatam ho jata hai aur `{ ... }` block hamesha chal padta hai.
+Expected: Done
+Code:
+public class FixIf {
+  public static void main(String[] args) {
+    int score = 30;
+    if (score >= 40); {
+      System.out.println("Pass");
+    }
+    System.out.println("Done");
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

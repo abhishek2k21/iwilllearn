@@ -68,6 +68,7 @@ export function isBlockStart(line) {
     line.trim() === ":::speak" ||
     line.trim() === ":::answer" ||
     line.trim() === ":::check" ||
+    line.trim() === ":::fix" ||
     line.trim().startsWith(":::code-ref ") ||
     /^#{1,4}\s+/.test(line) ||
     /^---+$/.test(line.trim()) ||
@@ -214,6 +215,52 @@ export function parseBlocks(markdown) {
       if (!options.some((o) => o.correct)) throw new Error("a :::check block needs a [x] correct option");
       if (!why) throw new Error("a :::check block needs a Why: line");
       blocks.push({ type: "check", question, options, why });
+      continue;
+    }
+
+    if (line.trim() === ":::fix") {
+      const buf = [];
+      i += 1;
+      while (i < lines.length && lines[i].trim() !== ":::") {
+        buf.push(lines[i]);
+        i += 1;
+      }
+      if (i >= lines.length) throw new Error("a :::fix block is not closed with :::");
+      i += 1;
+      let task = "";
+      let hint = "";
+      let why = "";
+      let expected = "";
+      let stdin = null;
+      let inCode = false;
+      const codeLines = [];
+      for (const row of buf) {
+        if (inCode) {
+          codeLines.push(row);
+          continue;
+        }
+        if (/^Code:\s*$/.test(row)) {
+          inCode = true;
+          continue;
+        }
+        const m = row.match(/^(Task|Hint|Why|Expected|Stdin):\s*(.*)$/);
+        if (m) {
+          const key = m[1];
+          const val = m[2].trim();
+          if (key === "Task") task = val;
+          else if (key === "Hint") hint = val;
+          else if (key === "Why") why = val;
+          else if (key === "Expected") expected = val;
+          else if (key === "Stdin") stdin = val;
+        }
+      }
+      const code = codeLines.join("\n").trim();
+      if (!task) throw new Error("a :::fix block needs a Task: line");
+      if (!hint) throw new Error("a :::fix block needs a Hint: line");
+      if (!why) throw new Error("a :::fix block needs a Why: line");
+      if (!expected) throw new Error("a :::fix block needs an Expected: line");
+      if (!code) throw new Error("a :::fix block needs a Code: section");
+      blocks.push({ type: "fix", task, hint, why, expected, stdin, code });
       continue;
     }
 

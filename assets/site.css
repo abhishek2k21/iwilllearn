@@ -1244,6 +1244,108 @@ a.is-done .tick::before { content: "✓ "; color: var(--accent); font-weight: 70
   margin-right: 0.25rem;
 }
 
+.fix {
+  margin: 1.4rem 0;
+  padding: 1rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-raise);
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.fix__kicker {
+  margin: 0 0 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.fix__task {
+  margin: 0 0 0.7rem;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.fix__expected {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.fix__expected-label {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.fix__hint-wrap {
+  margin: 0 0 0.65rem;
+}
+
+.fix__hint-btn {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+
+.fix__hint-btn:hover {
+  border-color: var(--accent);
+}
+
+.fix__hint {
+  margin: 0.55rem 0 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.fix .code {
+  margin: 0.6rem 0 0;
+}
+
+.fix__verdict {
+  margin: 0.75rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.fix__verdict.is-ok {
+  background: color-mix(in srgb, #16a34a 12%, var(--bg));
+  border-left: 3px solid #16a34a;
+}
+
+.fix__verdict.is-err {
+  background: color-mix(in srgb, #dc2626 10%, var(--bg));
+  border-left: 3px solid #dc2626;
+}
+
 .tok-k { color: var(--tok-k); }
 .tok-s { color: var(--tok-s); }
 .tok-c { color: var(--tok-c); font-style: italic; }

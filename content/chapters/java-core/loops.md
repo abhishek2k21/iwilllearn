@@ -171,6 +171,23 @@ public class Countdown {
 `i` `5` se shuru hua, har baar print hokar 1 kam hua. `i` `0` hote hi condition `0 >= 1` `false` ho gayi aur loop ruk gaya.
 :::
 
+:::fix
+Task: Loop ki off-by-one condition theek karo taaki 1 se 5 tak ka sum `15` print ho.
+Hint: `i < 5` sirf 4 tak chalta hai; 5 ko include karne ke liye `i <= 5` karo.
+Why: `i < 5` likhne par `5` skip ho jata hai aur sum `10` aata hai.
+Expected: 15
+Code:
+public class FixLoop {
+  public static void main(String[] args) {
+    int sum = 0;
+    for (int i = 1; i < 5; i++) {
+      sum += i;
+    }
+    System.out.println(sum);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

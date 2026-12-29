@@ -132,6 +132,25 @@ Why: Dono operands `int` hain, isliye integer division decimal ko kaat deta hai.
 :::
 ```
 
+## Fix the broken code (`:::fix`)
+
+Place an optional `:::fix` exercise at the end of `## Practice` in both `.md` and `.en.md`. It renders the task, expected output box, collapsible hint, and runnable Java editor (`Chalao`/`Run`, `Badlo`/`Edit`, optional `Stdin:` for `Scanner` code), and checks the output against `Expected:`:
+
+```
+:::fix
+Task: Is code mein integer division ka bug theek karo taaki `2.5` print ho.
+Hint: Ek operand ko `double` banao (`10.0 / 4`).
+Why: Kam se kam ek operand `double` hone par Java floating-point division karta hai.
+Expected: 2.5
+Code:
+class FixDivision {
+  public static void main(String[] args) {
+    System.out.println(10 / 4);
+  }
+}
+:::
+```
+
 `prompt` is the 90-second English senior prompt (40-400 characters), `junior` is the weak phrasing a fresher gives (20-400), `senior` is the strong phrasing with trade-offs and numbers (40-600). Prompt and phrasing stay in English in both files; the panel intro is Hinglish in the `.md` file. The build fails on a missing field, an unknown field, or a length outside the bounds, and when only one language file has the block. On the page, the Interview Mode toggle hides hints, answers, quiz and say-lines, shows the prompt with a 90-second timer, and reveals junior-vs-senior phrasing on demand. Write the senior line the way the chapter teaches: mechanism, trade-off, number, failure guard — not a definition.
 
 ## Language, claims, pictures

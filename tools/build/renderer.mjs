@@ -290,7 +290,7 @@ export function isRunnableJava(block) {
   return true;
 }
 
-export function renderCode(block, lang = "hi") {
+export function renderCode(block, lang = "hi", options = {}) {
   const { filename, label } = codeCaption(block.lang, block.meta);
   const highlighted = block.lang === "java" || block.lang === "junit"
     ? highlightJava(block.text)
@@ -304,7 +304,7 @@ export function renderCode(block, lang = "hi") {
   const title = filename
     ? `<span>${esc(filename)}</span><span class="code__lang">${esc(label)}</span>${conceptLabel}`
     : `<span>${esc(label)}</span>${conceptLabel}`;
-  const runnable = isRunnableJava(block);
+  const runnable = options.forceRunnable || isRunnableJava(block);
   if (!runnable) {
     return `<figure class="${klass}"><figcaption>${title}<button type="button" data-copy>Copy</button></figcaption><pre><code>${highlighted}</code></pre></figure>`;
   }
@@ -328,6 +328,15 @@ export function renderCodeRef(block) {
   const range = resolved.start === resolved.end ? `L${resolved.start}` : `L${resolved.start}–L${resolved.end}`;
   const title = `<a class="code__ref" href="${esc(resolved.url)}">${esc(block.path)}:${range}</a><span class="code__lang">${esc(label)}</span><span class="code__concept">Live code</span>`;
   return `<figure class="code code--ref"><figcaption>${title}<button type="button" data-copy>Copy</button></figcaption><pre><code>${highlighted}</code></pre></figure>`;
+}
+
+export function renderFix(block, lang = "hi") {
+  const kicker = lang === "en" ? "Fix the broken code" : "Toota code theek karo";
+  const expectedLabel = lang === "en" ? "Expected output" : "Sahi output";
+  const hintLabel = lang === "en" ? "Show hint" : "Hint dikhao";
+  const meta = block.stdin ? `run stdin:${block.stdin}` : "run";
+  const codeHtml = renderCode({ type: "code", lang: "java", meta, text: block.code }, lang, { forceRunnable: true });
+  return `<aside class="fix" data-fix data-expected="${esc(block.expected.trim())}" data-why="${esc(block.why)}"><p class="fix__kicker">${kicker}</p><p class="fix__task">${renderInline(block.task)}</p><div class="fix__expected"><span class="fix__expected-label">${expectedLabel}</span><code>${esc(block.expected)}</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">${hintLabel}</button><p class="fix__hint" data-fix-hint-body hidden>${renderInline(block.hint)}</p></div>${codeHtml}<div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>`;
 }
 
 export function renderCheck(block, lang = "hi") {
@@ -582,6 +591,7 @@ export function renderBlocks(blocks, options = {}) {
       }
       if (block.type === "company") return renderCompany(block);
       if (block.type === "check") return renderCheck(block, lang);
+      if (block.type === "fix") return renderFix(block, lang);
       if (block.type === "speak") return renderSpeak(block);
       if (block.type === "diagram") return renderDiagram(block);
       if (block.type === "steps") return "";
@@ -603,6 +613,7 @@ export function plainText(blocks, options = {}) {
     else if (block.type === "ul" || block.type === "ol") parts.push(block.items.join(" "));
     else if (block.type === "qa") parts.push(`${block.question} ${block.answer}`);
     else if (block.type === "check") parts.push(`${block.question} ${block.options.map((o) => o.text).join(" ")} ${block.why}`);
+    else if (block.type === "fix") parts.push(`${block.task} ${block.hint} ${block.why}`);
     else if (block.type === "answer") parts.push(block.text);
     else if (block.type === "steps") parts.push([block.title, block.subtitle, ...block.steps.map((step) => `${step.title} ${step.line}`)].join(" "));
     else if (block.type === "diagram") {

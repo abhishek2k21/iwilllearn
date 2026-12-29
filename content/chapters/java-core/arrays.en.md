@@ -155,6 +155,20 @@ public class Prices {
 `i` became `0`, `1`, `2` and all three values printed. As soon as `i` became `3`, the condition `3 < 3` became `false` and the loop stopped.
 :::
 
+:::fix
+Task: Fix the out-of-bounds array index so the last mark `90` is printed.
+Hint: A 3-element array has valid indices `0, 1, 2`, not `3`.
+Why: Zero-based indexing puts the last element of a 3-item array at `marks[2]`.
+Expected: 90
+Code:
+public class FixArray {
+  public static void main(String[] args) {
+    int[] marks = {70, 80, 90};
+    System.out.println(marks[3]);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

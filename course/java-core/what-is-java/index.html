@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c07b19ac">
   
 </head>
 <body>
@@ -184,6 +184,11 @@
 <p class="next-pointer">Agla chapter: <a href="../setup-hello-world/"><strong>Setup aur Hello World</strong></a> — JDK 21 install karo, PATH set karo, aur terminal se apna pehla Java program compile aur run karo.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Ek dost kehta hai: &quot;Java aur JavaScript ek hi hai, aur Java file bina kuch install kiye har computer par chal jayegi.&quot; Usne do galtiyan ki hain. Woh do galtiyan batao.</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Pehli galti: Java aur JavaScript do alag language hain. Dusri galti: Java program chalane ke liye computer par Java install hona chahiye, bina install kiye program nahi chalega.</p></div></details>
+<aside class="fix" data-fix data-expected="Java is running" data-why="Statement ke end mein `;` miss hone par `javac` compile error deta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Is code mein syntax error theek karo taaki <code>Java is running</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>Java is running</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden>Har Java statement ke end mein semicolon <code>;</code> lagta hai.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixSemicolon {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    System.out.println(<span class="tok-s">&quot;Java is running&quot;</span>)
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary>Java kahan use hoti hai?</summary><div class="qa__a prose"><p>Java zyada tar backend server programs mein use hoti hai, jaise bank, payment aur e-commerce systems. Badi companies ke bade systems aur bahut saara Android code bhi Java mein hai.</p></div></details>
 <details class="note qa" id="hi-q2"><summary>Hum JDK 21 kyun use karte hain?</summary><div class="qa__a prose"><p>JDK 21 ek LTS version hai, matlab ise lambe samay tak support milta hai. Companies bhi LTS version hi use karti hain, isliye seekhne ke liye bhi wahi sahi hai.</p></div></details>
@@ -258,6 +263,11 @@
 <p class="next-pointer">Next chapter: <a href="../setup-hello-world/"><strong>Setup and Hello World</strong></a> — Install JDK 21, configure PATH, and compile and run your first Java program from the terminal.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>A friend says: &quot;Java and JavaScript are the same thing, and a Java file will run on every computer with nothing installed.&quot; He has made two mistakes. Name the two mistakes.</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>First mistake: Java and JavaScript are two different languages. Second mistake: to run a Java program, Java must be installed on the computer; without it, the program will not run.</p></div></details>
+<aside class="fix" data-fix data-expected="Java is running" data-why="Missing a semicolon at the end of a statement causes a compile error."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the syntax error in this code so it prints <code>Java is running</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>Java is running</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Every Java statement must end with a semicolon <code>;</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixSemicolon {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    System.out.println(<span class="tok-s">&quot;Java is running&quot;</span>)
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>Where is Java used?</summary><div class="qa__a prose"><p>Java is mostly used in backend server programs, like bank, payment, and e-commerce systems. Many large company systems and a lot of Android code are also written in Java.</p></div></details>
 <details class="note qa" id="en-q2"><summary>Why do we use JDK 21?</summary><div class="qa__a prose"><p>JDK 21 is an LTS version, which means it gets support for a long time. Companies also use LTS versions, so it is the right version to learn with.</p></div></details>
@@ -289,6 +299,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
+  <script src="../../../assets/site.js?v=192610bb" defer></script>
 </body>
 </html>

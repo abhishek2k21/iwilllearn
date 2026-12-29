@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
+  <link rel="stylesheet" href="../../../assets/site.css?v=c07b19ac">
   
 </head>
 <body>
@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 9 of 68</p>
       <p class="lede">Loops condition true rehne tak block repeat karte hain—for counter sambhalta hai, while event check karta hai, aur break/continue flow control karte hain.</p>
       <ul class="meta">
-        <li>4 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=for">for</a> <a class="tag" href="../../../search/?tag=while">while</a> <a class="tag" href="../../../search/?tag=loops">loops</a></li>
       </ul>
@@ -226,6 +226,15 @@ Sum: 15</code></pre></figure>
 2
 1</code></pre></figure>
 <p><code>i</code> <code>5</code> se shuru hua, har baar print hokar 1 kam hua. <code>i</code> <code>0</code> hote hi condition <code>0 &gt;= 1</code> <code>false</code> ho gayi aur loop ruk gaya.</p></div></details>
+<aside class="fix" data-fix data-expected="15" data-why="`i &lt; 5` likhne par `5` skip ho jata hai aur sum `10` aata hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Loop ki off-by-one condition theek karo taaki 1 se 5 tak ka sum <code>15</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>15</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>i &lt; 5</code> sirf 4 tak chalta hai; 5 ko include karne ke liye <code>i &lt;= 5</code> karo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixLoop {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    <span class="tok-k">int</span> sum = <span class="tok-n">0</span>;
+    <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">1</span>; i &lt; <span class="tok-n">5</span>; i++) {
+      sum += i;
+    }
+    System.out.println(sum);
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary><code>for</code> aur <code>while</code> loop me kya farak hai?</summary><div class="qa__a prose"><p><code>for</code> me shuruaat, condition aur <code>i++</code> ek line me hote hain. <code>while</code> me sirf condition hoti hai.</p></div></details>
 <details class="note qa" id="hi-q2"><summary>Infinite loop kyun banta hai?</summary><div class="qa__a prose"><p>Jab condition kabhi <code>false</code> nahi hoti, loop rukta hi nahi. Sabse aam wajah hai <code>while</code> loop me <code>i++</code> bhool jana, kyunki phir <code>i</code> ki value kabhi badalti nahi aur condition hamesha <code>true</code> rehti hai.</p></div></details>
@@ -237,7 +246,7 @@ Sum: 15</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 9 of 68</p>
       <p class="lede">Loops repeat a block while a condition holds—for manages a counter, while checks an event condition, and break/continue control flow.</p>
       <ul class="meta">
-        <li>4 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=for">for</a> <a class="tag" href="../../../search/?tag=while">while</a> <a class="tag" href="../../../search/?tag=loops">loops</a></li>
       </ul>
@@ -342,6 +351,15 @@ Sum: 15</code></pre></figure>
 2
 1</code></pre></figure>
 <p><code>i</code> started at <code>5</code> and decreased by 1 after each print. When <code>i</code> became <code>0</code>, the condition <code>0 &gt;= 1</code> became <code>false</code> and the loop stopped.</p></div></details>
+<aside class="fix" data-fix data-expected="15" data-why="Using `&lt;` instead of `&lt;=` skips `5` and prints `10` instead of `15`."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the off-by-one loop condition so the sum of 1 through 5 prints <code>15</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>15</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden><code>i &lt; 5</code> stops at 4; change it to <code>i &lt;= 5</code> to include 5.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixLoop {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    <span class="tok-k">int</span> sum = <span class="tok-n">0</span>;
+    <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">1</span>; i &lt; <span class="tok-n">5</span>; i++) {
+      sum += i;
+    }
+    System.out.println(sum);
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>What is the difference between a <code>for</code> loop and a <code>while</code> loop?</summary><div class="qa__a prose"><p>In <code>for</code>, the start, condition, and <code>i++</code> are in one line. In <code>while</code>, there is only the condition.</p></div></details>
 <details class="note qa" id="en-q2"><summary>Why does an infinite loop happen?</summary><div class="qa__a prose"><p>When the condition never becomes <code>false</code>, the loop never stops. The most common reason is forgetting <code>i++</code> in a <code>while</code> loop, because then the value of <code>i</code> never changes and the condition stays <code>true</code> forever.</p></div></details>
@@ -373,6 +391,6 @@ Sum: 15</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
+  <script src="../../../assets/site.js?v=192610bb" defer></script>
 </body>
 </html>
