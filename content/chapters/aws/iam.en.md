@@ -18,6 +18,8 @@ Granting both `"Action": "*"` and `"Resource": "*"` opens up data deletion and f
 
 ## Definition
 
+Start with an analogy: in an office, the ID card says who you are, and the permission list says which rooms open for you. A room not on the list stays locked, and a `Deny` is an explicit no on that room. IAM does exactly this.
+
 **IAM (Identity and Access Management)** is the AWS service that controls who (principal) can call which API action on which resource. An explicit `Allow` permits a call (unless overridden by an explicit `Deny`), while anything not explicitly allowed is denied by default.
 
 In the sample identity policy below, `Action` allows only `s3:ListAllMyBuckets` on `Resource` `*`. Listing all buckets is an account-wide call, so object reads (`s3:GetObject`) are still denied, and no account ID or user ARN appears in the JSON.

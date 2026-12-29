@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Please drop me at the gate, not on the main road". Gate pe utaaro, main road pe nahi. Jagah ka naam badal dena. Cab, bus, dukaan, khana, address. Landmark apna lagao. Blue board ko apne gate ke rang se badal do. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Cab mein baithe ho, driver main road par rok raha hai, aur aapka gate andar hai. Sheher ki roz wali lines ready hon to ishare ki zaroorat nahi padti: "Please drop me at the gate, not on the main road."
+
+Is chapter ki pehli line yeh hai: "Please drop me at the gate, not on the main road". Gate pe utaaro, main road pe nahi. Jagah ka naam badal dena. Cab, bus, dukaan, khana, address. Landmark apna lagao. Blue board ko apne gate ke rang se badal do. Rule baad mein aata hai. Pehle muh se bolo; cab driver ko gate batana, main road nahi mein table dekhne ka time nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I will recite every direction line in the cab" ki jagah "Please drop me at the gate. It is near the metro". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "Please drop me at the gate, not on the main road". Gate pe utaaro, main road pe nahi. Jagah ka naam badal dena.
 
-Cab, bus, dukaan, khana, address. Landmark apna lagao. Blue board ko apne gate ke rang se badal do. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Cab, bus, dukaan, khana, address. Landmark apna lagao. Blue board ko apne gate ke rang se badal do. Aaj yeh ek baar bolo aur ruk jao — cab driver ko gate batana, main road nahi. Woh point le jayein, grammar label nahi. Translate shuru ho to gate se restart.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Point pehle batao khud ko: pehle jagah, phir landmark, aakhir mein payment ya preference. Galat point, off line.
 
-Place: Society ya station ka naam. Landmark: Jo dikhe: metro, board, gate. Pay: App ya cash. Stop: Do lines, phir chup. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Place: Society ya station ka naam. Landmark: Jo dikhe: metro, board, gate. Pay: App ya cash. Stop: Do lines, phir chup. Usi point wali line bolo, phir main road pe cab driver ko react karne do. Atko to gate pe wapas.
 
 ## 2. Line kaise banti hai
 
@@ -49,15 +51,15 @@ Price wali lines tab, jab dukaan pe rate likha hua final na ho. Online fixed pri
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Gate main road nahi, visitor parking left pe, metro ke paas, aur phone mare to landmark, isi order mein, notes bina.
 
 Left lijiye, gate pe utaarna, kitne ka hai, receipt chahiye. English mein wahi turn: Please take a left. Drop me at the gate. How much is this? I need a receipt. Phir sawal: What is the landmark if the phone dies? Phone band ho jaye to landmark kya hai?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Ek point, teen audience: main road pe cab driver, visitor parking pe guard, aur counter pe dukaanwala.
 
-Office: "Visitor parking is on the left." — Visitor parking left pe hai. Street: "How much to the station?" — Station tak kitna? Home: "Please call when you arrive." — Pahunch ke call kar dena. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Visitor parking is on the left." — Visitor parking left pe hai. Street: "How much to the station?" — Station tak kitna? Home: "Please call when you arrive." — Pahunch ke call kar dena. Aaj ek practice karo: guard ke liye visitor-parking wali line.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "Visitor parking is on the left." — Visitor parking left pe hai. Stree
 
 "I will recite every direction line in the cab" mat bolo. "Please drop me at the gate. It is near the metro" bolo.
 
-Driver ko do lines chahiye, bees nahi.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Driver ko do lines chahiye, bees nahi.  Word-for-word translate ki aadat hai; "Please drop me at the…" apni awaaz mein suno.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+"I will recite every…" ki rehearsal mat karo. Fix ko do pass do.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Please drop me at the gate, not on the main road" bolo. Address poora tab do jab delivery ho. Stranger ko flat number mat do.
+Atko to Let me think bolo, phir gate se line poori karo. Khamoshi mat rakho. Phir "Please drop me at the gate, not on the main road" bolo. Address poora tab do jab delivery ho. Stranger ko flat number mat do.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Har line ke saath chalo, paragraph end ka wait nahi: kachchi 0.75×, pakki 1×.
 
 :::speak
 voice: en-US
@@ -166,112 +168,112 @@ line: Please open the door. | Darwaza kholiye.
 line: Thank you. Have a good day. | Shukriya. Din achha ho.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Pace, pause gate ke baad, gate zor mark karo. Teenon theek? Ruko.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "Please drop me at the gate, not on the main road". Gate pe utaaro, main road pe nahi. Jagah ka naam badal dena.
 - **2. Line kaise banti hai.** Pehle jagah, phir landmark, phir payment.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Gate main road nahi, visitor parking left pe, metro ke paas, aur phone mare to landmark, isi order mein, notes bina.
 - **4. Galti aur repair.** "I will recite every direction line in the cab" mat bolo. "Please drop me at the gate. It is near the metro" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Gate saaf rakho; scene wahi rakho.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Gate pe drop maango, main road pe nahi.
 
 :::answer
-**Jawab:** Model: Please drop me at the gate, not on the main road. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: Please drop me at the gate, not on the main road. Gate saaf rakho; scene wahi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Please drop me at…" — gate saaf.
+2. Normal raftaar, gate phir bhi saaf.
 3. Yeh shabd clear rakho: Please drop me at the gate, not on the main road
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, gate se khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Gate saaf rakho; scene wahi rakho.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Visitor parking left pe batao.
 
 :::answer
-**Jawab:** Model: Visitor parking is on the left. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: Visitor parking is on the left. Gate gire to wahi line dubara bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Visitor parking is on…" — left saaf.
+2. Normal raftaar, left phir bhi saaf.
 3. Yeh shabd clear rakho: Visitor parking is on the left
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, left se khatam karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Gate gire to wahi line dubara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Gate maango aur metro landmark jodo.
 
 :::answer
-**Jawab:** Model: Please drop me at the gate. It is near the metro. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: Please drop me at the gate. It is near the metro. Naa zor se bolo; ishara gate nahi sambhalega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Please drop me at…" — gate saaf.
+2. Normal raftaar, gate phir bhi saaf.
 3. Yeh shabd clear rakho: Please drop me at the gate. It is near the metro
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, gate se khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa zor se bolo; ishara gate nahi sambhalega.
 :::
 
-4. Sawal banao.
+4. Poochho phone mare to kaun sa landmark chalega.
 
 :::answer
-**Jawab:** Model: What is the landmark if the phone dies? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: What is the landmark if the phone dies? Sawal ke baad ruko; agli line main road pe cab driver ki hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "What is the landmark…" — dies saaf.
+2. Normal raftaar, dies phir bhi saaf.
 3. Yeh shabd clear rakho: What is the landmark if the phone dies?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, dies se khatam karo.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad ruko; agli line main road pe cab driver ki hai.
 :::
 
-5. Galat line ko repair karo.
+5. Rati list ko gate aur metro mein badlo.
 
 :::answer
 **Jawab:** Model: Please drop me at the gate. It is near the metro. Driver ko do lines chahiye, bees nahi.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Please drop me at…" — gate saaf.
+2. Normal raftaar, gate phir bhi saaf.
 3. Yeh shabd clear rakho: Please drop me at the gate. It is near the metro
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, gate se khatam karo.
 
 **Edges:** Driver ko do lines chahiye, bees nahi.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Gate drop maango, phir gate seedha dubara bolo.
 
 :::answer
 **Jawab:** Model: Please drop me at the gate, not on the main road. Drop me at the gate. Address poora tab do jab delivery ho. Stranger ko flat number mat do.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Please drop me at…" — gate saaf.
+2. Normal raftaar, gate phir bhi saaf.
 3. Yeh shabd clear rakho: Please drop me at the gate, not on the main road. Drop me at the gate.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, gate se khatam karo.
 
 **Edges:** Address poora tab do jab delivery ho. Stranger ko flat number mat do.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "Please drop me at the gate, not on the main road" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Address poora tab do jab delivery ho. Stranger ko flat number mat do.
+Aaj office mein ek colleague ko "Please drop me at the gate, not on the main road" bolo, phir turn ka agla move. Ek take; sirf gate dubara agar jaldi hua. Address poora tab do jab delivery ho. Stranger ko flat number mat do.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Cab driver ko gate batana, main road nahi mein freeze — pehli line kaun si?
 ---
 Pehli line yeh rakho: "Please drop me at the gate, not on the main road". Gate pe utaaro, main road pe nahi. Jagah ka naam badal dena. Cab, bus, dukaan, khana, address. Landmark apna lagao. Blue board ko apne gate ke rang se badal do.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to "Let me think." Phir gate pe wapas, wahi line.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Order kya hai: pehle jagah, phir landmark, aakhir mein payment ya preference?
 ---
 Pehle jagah, phir landmark, phir payment. Palm Residency ki jagah apna society. Metro ki jagah apna stop.
 
@@ -279,23 +281,23 @@ Price wali lines tab, jab dukaan pe rate likha hua final na ho. Online fixed pri
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log "I will recite every…" guess kar lete hain. Kyun chhodun?
 ---
 Driver ko do lines chahiye, bees nahi. Sahi line: "Please drop me at the gate. It is near the metro".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess kabhi fail hota hai: lines ki list driver ko stop guess karne chhod deti hai. Fix guess khatam karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Guard ke liye visitor-parking wali line kaisi sunegi?
 ---
 Visitor parking left pe hai. Line: "Visitor parking is on the left".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Woh gate wali line kaafi hai; blocker tabhi jab chahiye ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Bahar how-much-to-station wali line kaise bolun, bina office shabdon ke?
 ---
 Station tak kitna? Pahunch ke call kar dena.
 
@@ -303,10 +305,10 @@ Left lijiye, gate pe utaarna, kitne ka hai, receipt chahiye.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Cab driver ko gate batana, main road nahi mein shabd bhool jaun to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Atko to Let me think bolo, phir gate se line poori karo. Khamoshi mat rakho. Cheez ko kaam se batao; gate nazar mein rakho.
 
-Phone band ho jaye to landmark kya hai? Doosre insaan ko turn dene se aap ko ek second milta hai.
+Phone band ho jaye to landmark kya hai? Main road pe cab driver ko turn dene se woh second milta hai.
 :::
 

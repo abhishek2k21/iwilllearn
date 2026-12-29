@@ -18,6 +18,8 @@ Database ko public internet par khol dene se koi bhi port scan aur brute-force a
 
 ## Definition
 
+Ek analogy se shuru karte hain: RDS hotel ki kitchen jaisa hai — safai, gas, aur maintenance hotel ka kaam hai, menu aur recipe aapki hai. Waise hi patching aur backup AWS sambhalta hai, lekin schema aur SQL aapke hi rehte hain.
+
 **Amazon RDS (Relational Database Service)** ek managed relational database service hai jahan aap PostgreSQL ya MySQL jaisa engine chunte ho aur AWS host provisioning, OS patching, aur automated backups handle karta hai, jabki aap schema design aur SQL queries par focus karte ho.
 
 Neeche diye gaye chhote example mein `DBInstanceIdentifier` `demo-orders-db` hai, `MasterUsername` `demo_admin` hai, `ManageMasterUserPassword` `true` hai (taaki password JSON mein na likhna pade), `PubliclyAccessible` `false` hai, aur `AllocatedStorage` `20` GiB rakha gaya hai. Account ID aur generated endpoint is file mein nahi hain.

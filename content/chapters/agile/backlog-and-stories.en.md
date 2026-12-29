@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A backlog is like a restaurant's waiting list of dishes people actually asked for, ordered by what the kitchen should cook first. A story names the hungry person and why, not just the ingredient to chop.
+
 Writing "add column" does not tell a tester when the page is done. If the shopper's name and the reason are missing, the team can build a handsome column that never answers the question. An interviewer asks for the story shape and the acceptance check. Where you'll see this in a real job: the top story says a shopper wants refund status so they know the money is coming, and acceptance is the line you can run on the order page.
 
 ## Definition

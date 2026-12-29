@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Auth header darwaaze pe apna entry pass dikhane jaisa hota hai, guard ko apne baare mein batane jaisa nahi. Pass na ho ya pass expired ho, dono mein aap rukte ho, par dono ka fix alag hai.
+
 Protected card us caller ke liye nahi khulna chahiye jise server pehchaan hi na paaye. Bina header ke jawab 401 hai, 200 nahi. Galat ya expired token bhi 401 hai, par fix alag hai: ek row mein header jodna hai, doosri mein value badalni hai. Sirf number report karoge to developer yeh nahi jaanta kaun si line theek karni hai. Asli job mein share hui report mein copy hua token leak hua secret hai, isliye test status aur body assert karta hai, token kabhi print nahi karta. Interviewer poochta hai ki missing header 500 kyun nahi hai.
 
 ## Definition

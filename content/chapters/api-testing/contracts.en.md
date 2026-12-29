@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A contract is like the menu a kitchen promises to honour: the dish names and choices are fixed before you order. If a promised item silently vanishes, the order breaks even though the kitchen is open.
+
 The client reads the name and takes the next step from state paid or draft. If the name is missing, the client gets no value at all and stops. If the state is mystery, the client treats it as paid and does the wrong work. A contract writes the list first, not after a sample body. Where you'll see this in a real job, the user breaks after the response changes, so an unknown state should fail in the test. An interviewer asks why `containsString` does not make paid true.
 
 ## Definition

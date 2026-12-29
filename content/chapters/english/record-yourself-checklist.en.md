@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "One take. Pace, pause, stress, filler, one sound". One take. Pace, pause, stress, filler, one sound. Phone voice memo. One minute. Listen for five things: pace is not a race, a pause at the comma, stress on the important word, a long umm, and the sound you swap, such as v and w. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+You recorded your voice on the phone and on listening thought, is that really me? Take one recording and check five things: pace, pause, stress, filler, one sound. Listen once, fix one thing, then stop.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will re-record until it sounds like a film" into "One take. I rushed the word build. I will say that word again". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Hold one take, one fix in one line: "One take. Pace, pause, stress, filler, one sound". One take. Pace, pause, stress, filler, one sound. Phone voice memo. One minute. Listen for five things: pace is not a race, a pause at the comma, stress on the important word, a long umm, and the sound you swap, such as v and w. One take, one fix is easier in the mouth than on a chart. Start with 'rushed the word build' and let your one fix land.
+
+Work through: main line, one take, one fix, three situations, "I will re-record until it sounds like a film" to "One take. I rushed the word build. I will say that word again". Record once; check the rushed 'build'.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "One take. Pace, pause, stress, filler, one sound". One take. Pace, pause, stress, filler, one sound.
+Open with one take, one fix: "One take. Pace, pause, stress, filler, one sound". One take. Pace, pause, stress, filler, one sound.
 
-Phone voice memo. One minute. Listen for five things: pace is not a race, a pause at the comma, stress on the important word, a long umm, and the sound you swap, such as v and w. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Phone voice memo. One minute. Listen for five things: pace is not a race, a pause at the comma, stress on the important word, a long umm, and the sound you swap, such as v and w. One real use today: say it to the 'build'-stress listener and stop. Your one fix is the whole payload. A translated first draft means one more pass at 'rushed the word build', not a grammar lecture.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Each point below guards one part of one take, one fix. Pick the point your sentence needs, or 'rushed the word build' lands wrong.
 
-Pace: Not a race. Pause: Pause at the comma. Stress: Force on the important word. Filler: A long umm counts. Sound: One sound, such as v or th. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "One take. Pace, pause, stress, filler, one sound" again.
+Pace: Not a race. Pause: Pause at the comma. Stress: Force on the important word. Filler: A long umm counts. Sound: One sound, such as v or th. Match point to line, nothing more. A stall is fine: "Let me think.", then "One take. Pace, pause, stress, filler, one sound" from the top.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Fix only one thing per take. Not all five at once. The second take is only for t
 
 The second take is only for that one thing.
 
-The second take is only for that one thing. Then stop. Write in a note: rushed the word build. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "One take. Pace, pause, stress, filler, one sound".
+The second take is only for that one thing. Then stop. Write in a note: rushed the word build. Say it slowly enough to hear the rushed 'build', then normally. A stall earns "Let me think." and a restart at "One take. Pace, pause, stress, filler, one sound".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep the turn to four lines and leave the notes shut; your one fix is the load.
 
-Here is the turn: I recorded one minute. The pace was a race. I paused at the comma the second time. The v in very was clear. Then ask: Which one thing will I fix? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+For your one fix, the turn is: I recorded one minute. The pace was a race. I paused at the comma the second time. The v in very was clear. Then ask: Which one thing will I fix? Your one fix has landed; do not pad the turn for the 'build'-stress listener.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Watch one take, one fix change clothes: one line for the 'build'-stress listener, one for the 'left'-t listener, one for the umm-hearing family.
 
-Office: "Stress was on build, which is what I wanted." Street: "I dropped the t in left. I will say left again." Home: "One umm in the middle. Next time Let me think." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "Stress was on build, which is what I wanted." Street: "I dropped the t in left. I will say left again." Home: "One umm in the middle. Next time Let me think." That version is for the 'build'-stress listener. Outside work, that one fits the 'left'-t listener. At home, save that one for the umm-hearing family. Choose the umm-hearing family today, or one of the others, but only one; one take, one fix settles one room at a time.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "Stress was on build, which is what I wanted." Street: "I dropped the t 
 
 Do not keep "I will re-record until it sounds like a film". Keep "One take. I rushed the word build. I will say that word again".
 
-A film sound is not the job. One rushed word is the job.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+A film sound is not the job. One rushed word is the job.  The old habit built the slip. 'rushed the word build' protects your one fix.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Hear the slip once. Then 'rushed the word build' twice for the 'build'-stress listener, slower second time.
 
-If you stall on the repair, say "Let me think." and then "One take. Pace, pause, stress, filler, one sound". Do not send the raw recording to a public chat. It is for you.
+A pause is allowed: "Let me think.", then straight back to "One take. Pace, pause, stress, filler, one sound" for the 'build'-stress listener. Do not send the raw recording to a public chat. It is for you.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Hear the slip, then outnumber it with 'rushed the word build' twice. That ratio sticks one take, one fix.
 
 ### 5.1 The slip and the fix
 
@@ -88,130 +90,130 @@ voice: en-US
 line: One take. I rushed the word build. I will say that word again | A film sound is not the job. One rushed word is the job.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Listen once, fill the gap with the rushed 'build'. Do not read ahead.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadowing here means chasing 'rushed the word build' and its neighbours at 0.75×, then 1×. One sitting is these lines only, ears on the rushed 'build'.
 
 :::speak
 voice: en-US
 line: One take. Pace, pause, stress, filler, one sound.
-line: Stress was on build, which is what I wanted. | Use this with a teammate or a manager.
-line: I dropped the t in left. I will say left again. | Use this outside, with a driver, a shop, or a stranger.
-line: One umm in the middle. Next time Let me think. | Use this at home, with family or the people you live with.
+line: Stress was on build, which is what I wanted. | For the 'build'-stress listener.
+line: I dropped the t in left. I will say left again. | For the 'left'-t listener.
+line: One umm in the middle. Next time Let me think. | For the umm-hearing family.
 line: One take. I rushed the word build. I will say that word again. | A film sound is not the job. One rushed word is the job.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Which one thing will I fix? | Ask this back so the other person has a turn.
-line: The pace was a race. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | A pause before 'rushed the word build', then finish it.
+line: Which one thing will I fix? | Hand the turn to the 'left'-t listener.
+line: The pace was a race. | Extra detail on your one fix; add it if asked.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Judge the take on the rushed 'build' and on whether your one fix arrived. One note is enough; more notes become delay.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "One take. Pace, pause, stress, filler, one sound". One take. Pace, pause, stress, filler, one sound.
+- **1. Say the line first.** 'rushed the word build', like this: "One take. Pace, pause, stress, filler, one sound". One take. Pace, pause, stress, filler, one sound.
 - **2. How the line is built.** Checklist: pace, pause, stress, filler, sound.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Keep the turn to four lines and leave the notes shut; your one fix is the load.
 - **4. The mistake and the repair.** Do not keep "I will re-record until it sounds like a film". Keep "One take. I rushed the word build. I will say that word again".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep 'rushed the word build' unchanged this pass.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'rushed the word build' to the 'build'-stress listener.
 
 :::answer
-**Answer:** Model: One take. Pace, pause, stress, filler, one sound. Do not change your city or your job in this first pass.
+**Answer:** Model: One take. Pace, pause, stress, filler, one sound. Keep 'rushed the word build' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'rushed the word build', slowly; watch the rushed 'build'.
+2. Talking pace, for the 'build'-stress listener.
 3. Keep this wording: One take. Pace, pause, stress, filler, one sound
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'rushed the word build'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'rushed the word build' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the 'build'-stress listener.
 
 :::answer
-**Answer:** Model: Stress was on build, which is what I wanted. If an ending drops, say the line twice.
+**Answer:** Model: Stress was on build, which is what I wanted. Blurred the rushed 'build'? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the 'build'-stress listener.
+2. Normal pace; one take, one fix unchanged.
 3. Keep this wording: Stress was on build, which is what I wanted
-4. If you stall, say Let me think, then finish the line.
+4. Stall on one take, one fix? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred the rushed 'build'? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean one take, one fix line, once.
 
 :::answer
-**Answer:** Model: One take. I rushed the word build. I will say that word again. Say it once, clearly, and stop.
+**Answer:** Model: One take. I rushed the word build. I will say that word again. One clean pass at one take, one fix, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land the rushed 'build'.
+2. Normal pace; do not rush the rushed 'build'.
 3. Keep this wording: One take. I rushed the word build. I will say that word again
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the rushed 'build'? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at one take, one fix, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the 'left'-t listener; hand over the turn.
 
 :::answer
-**Answer:** Model: Which one thing will I fix? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Which one thing will I fix? After the question, let the 'left'-t listener answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the 'left'-t listener again at normal pace; leave the gap empty.
 3. Keep this wording: Which one thing will I fix?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on one take, one fix? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the 'left'-t listener answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "I will re-record until it sounds like a film" out loud.
 
 :::answer
 **Answer:** Model: One take. I rushed the word build. I will say that word again. A film sound is not the job. One rushed word is the job.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: One take. I rushed the word build. I will say that word again
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair the rushed 'build'.
 
 **Edges:** A film sound is not the job. One rushed word is the job.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Your one fix, plus one detail.
 
 :::answer
 **Answer:** Model: One take. Pace, pause, stress, filler, one sound. The pace was a race. Do not send the raw recording to a public chat. It is for you.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Your one fix, slowly, two lines.
+2. Both lines at talking pace: your one fix.
 3. Keep this wording: One take. Pace, pause, stress, filler, one sound. The pace was a race.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land the rushed 'build'.
 
 **Edges:** Do not send the raw recording to a public chat. It is for you.
 :::
 
 ## Assignment
 
-Today, say "One take. Pace, pause, stress, filler, one sound" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not send the raw recording to a public chat. It is for you.
+Say "One take. Pace, pause, stress, filler, one sound" today, add a detail, and record the pair. Play it once; fix the rushed 'build' if it blurred. Do not send the raw recording to a public chat. It is for you.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'rushed the word build'. First line?
 ---
 Keep this line ready: "One take. Pace, pause, stress, filler, one sound". One take. Pace, pause, stress, filler, one sound. Phone voice memo. One minute. Listen for five things: pace is not a race, a pause at the comma, stress on the important word, a long umm, and the sound you swap, such as v and w.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stuck midway, buy a second with "Let me think." and return to 'rushed the word build'. The line, not a fresh anecdote, is the rescue.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does one take, one fix sit?
 ---
 Checklist: pace, pause, stress, filler, sound. Fix only one thing per take. Not all five at once.
 
@@ -219,34 +221,34 @@ The second take is only for that one thing. Then stop. Write in a note: rushed t
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"I will re-record until it sounds like a film" feels close enough. Why change it?
 ---
 A film sound is not the job. One rushed word is the job. The line to keep is: "One take. I rushed the word build. I will say that word again".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Yes, people decode the slip. They should not have to. 'rushed the word build' makes one take, one fix clear on first hearing.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use one take, one fix with the 'build'-stress listener?
 ---
-Use this with a teammate or a manager. The line is: "Stress was on build, which is what I wanted".
+That version is for the 'build'-stress listener. The line is: "Stress was on build, which is what I wanted".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That is the whole message for the 'build'-stress listener; a follow-up earns its place only by adding your one fix.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the 'left'-t listener or the umm-hearing family, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I dropped the t in left. I will say left again". Use this at home, with family or the people you live with. Say: "One umm in the middle. Next time Let me think".
+Outside work, that one fits the 'left'-t listener. Say: "I dropped the t in left. I will say left again". At home, save that one for the umm-hearing family. Say: "One umm in the middle. Next time Let me think".
 
 You can also use the short turn: I recorded one minute The pace was a race I paused at the comma the second time The v in very was clear
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'rushed the word build'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Buy the second with "Let me think." and downgrade the missing word. One take, one fix survives a plain substitute.
 
-You can also ask: "Which one thing will I fix?" Giving the other person a turn buys you a second.
+You can also ask: "Which one thing will I fix?" Handing the 'left'-t listener that turn also buys you a second to find the rushed 'build'.
 :::
 

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "How is your week going?" Ask about the week, which gives the other person something to answer. In a lobby, a lift, or over tea. Use their name, one question, one short line of your own, then give them the turn. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+You meet a new teammate in the office in the morning and jump straight into work; his face goes cold. Say one light line first: "How is your week going?" Small talk is the door to the bigger conversation.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "How are you? Fine. How are you? Fine" into "How is your week going? Mine is busy until Friday". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "How is your week going?" Ask about the week, which gives the other person something to answer. In a lobby, a lift, or over tea. Use their name, one question, one short line of your own, then give them the turn.
+
+Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "How are you? Fine. How are you? Fine" into "How is your week going? Mine is busy until Friday".
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "How is your week going?" Ask about the week, which gives the other person something to answer.
 
-In a lobby, a lift, or over tea. Use their name, one question, one short line of your own, then give them the turn. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+In a lobby, a lift, or over tea. Use their name, one question, one short line of your own, then give them the turn. Today, try it once while opening small talk with a new teammate by the lift, then stop. Leave a teammate before standup with the point, not a grammar label. Translating? Restart from week.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Before opening small talk with a new teammate by the lift, find your spot: name, week question, one fact of yours, then the turn back. Wrong spot, odd line.
 
-Name: Use the name. Hi Priya. Week: How is your week going? Fact: One short line of your own. Turn: How about yours? Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "How is your week going?" again.
+Name: Use the name. Hi Priya. Week: How is your week going? Fact: One short line of your own. Turn: How about yours? Say that point's line, then let a teammate before standup react. If you stall, use "Let me think." and then say "How is your week going?" again.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ How is your week going? Mine is busy, the release is on Friday. How about yours?
 
 Fine is the answer to how are you, and then the topic dies.
 
-Fine is the answer to how are you, and then the topic dies. The week, the project, or weather that affects the commute keeps the talk moving. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "How is your week going?"
+Fine is the answer to how are you, and then the topic dies. The week, the project, or weather that affects the commute keeps the talk moving. Say it slow once, then normal, week clear both times. If you stall, say "Let me think." and then return to "How is your week going?"
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four lines: a greeting, the week question, your Friday fact, and How about yours. From memory, no notes.
 
-Here is the turn: Hi Priya. How is your week going? Mine is busy until Friday. How about yours? Then ask: How about yours? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: Hi Priya. How is your week going? Mine is busy until Friday. How about yours? Then ask: How about yours? That covers opening small talk with a new teammate by the lift; add more only if asked.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Three listeners: a teammate before standup, a fellow commuter after rain, and family over tea. Wording bends, point does not.
 
-Office: "The release is on Friday, so this week is tight." Street: "The rain slowed the metro. How was your commute?" Home: "Long day. I am making tea. Do you want a cup?" Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "The release is on Friday, so this week is tight." Street: "The rain slowed the metro. How was your commute?" Home: "Long day. I am making tea. Do you want a cup?" Use the Friday-release version for a teammate. Outside, use the metro-rain version for a fellow commuter. At home, use the tea version at home. Practise one today: the Friday-release version for a teammate.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "The release is on Friday, so this week is tight." Street: "The rain slo
 
 Do not keep "How are you? Fine. How are you? Fine". Keep "How is your week going? Mine is busy until Friday".
 
-After fine, there is nothing left to say. The week gives you one fact.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+After fine, there is nothing left to say. The week gives you one fact.  Word-for-word translation causes it; hear "How is your week going?…" in your voice instead.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Hear "How are you? Fine.…" once, then "How is your week going?…" twice; the repair stays.
 
 If you stall on the repair, say "Let me think." and then "How is your week going?" Do not ask about salary or family detail in a first meeting.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Slip once, fix twice; the reason stops "How are you? Fine.…" returning tomorrow.
 
 ### 5.1 The slip and the fix
 
@@ -94,7 +96,7 @@ line: I am Kabir, from Pune. | Myself and side are translation habits.
 line: Which team are you on? | The order is not the question order.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Play, repeat in the gap, check week, next line.
 
 ## 6. A real dialogue
 
@@ -208,7 +210,7 @@ Before you speak, name the listener in your head: friend, colleague, or stranger
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadow the opening small talk with a new teammate by the lift lines a beat behind the voice: five to ten, 0.75× if frozen, then 1×, week audible.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: I have to get to a standup. | Exit cleanly.
 line: Talk later. | A short close.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Check: pause after the name, stress week, no long umm. One phone note, stop.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "How is your week going?" Ask about the week, which gives the other person something to answer.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four lines: a greeting, the week question, your Friday fact, and How about yours. From memory, no notes.
 - **4. The mistake and the repair.** Do not keep "How are you? Fine. How are you? Fine". Keep "How is your week going? Mine is busy until Friday".
-- **4. Edge.** Do not change your city or your job in this first pass.
-- **5. Edge.** If an ending drops, say the line twice.
+- **4. Edge.** Keep week clear; same scene throughout.
+- **5. Edge.** If week drops, repeat this line.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Greet Priya and ask how her week is going.
 
 :::answer
-**Answer:** Model: How is your week going? Do not change your city or your job in this first pass.
+**Answer:** Model: How is your week going? Keep week clear; same scene throughout.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "How is your week…" — week clear.
+2. Normal pace, week still clear.
 3. Keep this wording: How is your week going?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from week.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep week clear; same scene throughout.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say why your week is tight with Friday's release.
 
 :::answer
-**Answer:** Model: The release is on Friday, so this week is tight. If an ending drops, say the line twice.
+**Answer:** Model: The release is on Friday, so this week is tight. If week drops, repeat this line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The release is on…" — week clear.
+2. Normal pace, week still clear.
 3. Keep this wording: The release is on Friday, so this week is tight
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from week.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If week drops, repeat this line.
 :::
 
-3. Say the negative, so the no is clear.
+3. Ask about the week and add your busy-until-Friday fact.
 
 :::answer
-**Answer:** Model: How is your week going? Mine is busy until Friday. A head shake is not a sentence.
+**Answer:** Model: How is your week going? Mine is busy until Friday. Say the no aloud; a gesture will not carry week.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "How is your week…" — week clear.
+2. Normal pace, week still clear.
 3. Keep this wording: How is your week going? Mine is busy until Friday
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from week.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no aloud; a gesture will not carry week.
 :::
 
-4. Turn it into a question.
+4. Hand the turn back with one short question, then wait.
 
 :::answer
-**Answer:** Model: How about yours? Stop after the question. Do not answer it yourself.
+**Answer:** Model: How about yours? Wait after asking a teammate before standup; their turn next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "How about yours…" — yours clear.
+2. Normal pace, yours still clear.
 3. Keep this wording: How about yours?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from yours.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Wait after asking a teammate before standup; their turn next.
 :::
 
-5. Repair the wrong line.
+5. Repair the dead Fine exchange into a week question with a fact.
 
 :::answer
 **Answer:** Model: How is your week going? Mine is busy until Friday. After fine, there is nothing left to say. The week gives you one fact.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "How is your week…" — week clear.
+2. Normal pace, week still clear.
 3. Keep this wording: How is your week going? Mine is busy until Friday
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from week.
 
 **Edges:** After fine, there is nothing left to say. The week gives you one fact.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Open with the week question, then hand that same question back.
 
 :::answer
 **Answer:** Model: How is your week going? How is your week going? Do not ask about salary or family detail in a first meeting.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "How is your week…" — week clear.
+2. Normal pace, week still clear.
 3. Keep this wording: How is your week going? How is your week going?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from week.
 
 **Edges:** Do not ask about salary or family detail in a first meeting.
 :::
 
 ## Assignment
 
-Today, say "How is your week going?" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not ask about salary or family detail in a first meeting.
+Today, say "How is your week going?" to a teammate before standup, then the turn's next move. One take; redo only week if rushed. Do not ask about salary or family detail in a first meeting.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+Freeze while opening small talk with a new teammate by the lift — which line first?
 ---
 Keep this line ready: "How is your week going?" Ask about the week, which gives the other person something to answer. In a lobby, a lift, or over tea. Use their name, one question, one short line of your own, then give them the turn.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall? "Let me think." Then back to week, same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order: name, week question, one fact of yours, then the turn back?
 ---
 Hi Priya. How is your week going? Mine is busy, the release is on Friday. How about yours?
 
@@ -335,34 +337,34 @@ Fine is the answer to how are you, and then the topic dies. The week, the projec
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People guess past "How are you? Fine.…". Why drop it?
 ---
 After fine, there is nothing left to say. The week gives you one fact. The line to keep is: "How is your week going? Mine is busy until Friday".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing fails eventually: Fine closes the chat before it starts. The fix removes the guess.
 :::
 
 :::qa
-What is one version of this line at work?
+Version for a teammate?
 ---
-Use this with a teammate or a manager. The line is: "The release is on Friday, so this week is tight".
+Use the Friday-release version for a teammate. The line is: "The release is on Friday, so this week is tight".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That week line suffices; blocker only if needed.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Outside version: the metro-rain version for a fellow commuter?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "The rain slowed the metro. How was your commute?" Use this at home, with family or the people you live with. Say: "Long day. I am making tea. Do you want a cup?"
+Outside, use the metro-rain version for a fellow commuter. Say: "The rain slowed the metro. How was your commute?" At home, use the tea version at home. Say: "Long day. I am making tea. Do you want a cup?"
 
 You can also use the short turn: Hi Priya How is your week going? Mine is busy until Friday How about yours?
 :::
 
 :::qa
-What do I say if I forget a word?
+Word vanishes while opening small talk with a new teammate by the lift — then what?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Describe it by its job; keep week in view.
 
-You can also ask: "How about yours?" Giving the other person a turn buys you a second.
+You can also ask: "How about yours?" Handing them the turn buys that second.
 :::
 

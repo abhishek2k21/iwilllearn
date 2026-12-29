@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "The order is forty minutes late. I would like a refund". Order chaalees minute late hai. Refund chahiye. Fact, phir ask. Kuch toota, maafi, complaint, tech, ghar. Har baat mein do lines: kya hua, ab kya chahiye. Needful mat bolo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Order chaalees minute late aaya hai aur aapko baat bigaade bina refund maangna hai. Repair wali lines yahi kaam karti hain: "The order is forty minutes late. I would like a refund." Fact pehle, maang baad mein.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Please do the needful" ki jagah "Please reset the password and reply here". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Is chapter ki pehli line yeh hai: "The order is forty minutes late. I would like a refund". Order chaalees minute late hai. Refund chahiye. Fact, phir ask. Kuch toota, maafi, complaint, tech, ghar. Har baat mein do lines: kya hua, ab kya chahiye. Needful mat bolo.
+
+Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Please do the needful" ki jagah "Please reset the password and reply here".
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "The order is forty minutes late. I would like a refund". Order chaalees minute late hai. Refund chahiye. Fact, phir ask.
 
-Kuch toota, maafi, complaint, tech, ghar. Har baat mein do lines: kya hua, ab kya chahiye. Needful mat bolo. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Kuch toota, maafi, complaint, tech, ghar. Har baat mein do lines: kya hua, ab kya chahiye. Needful mat bolo. Aaj yeh ek baar bolo aur ruk jao — chaalis minute late order pe baat bigaade bina refund maangna. Woh point le jayein, grammar label nahi. Translate shuru ho to forty minutes se restart.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Flow: pehle fact, doosra ask, poori baat shaant tone mein. Apna point pakdo, agla nahi.
 
-Fact: Kya hua, number ke saath. Ask: Ek hi maang. Sorry: Sorry, phir next step. Check: Sach mein theek hua ya nahi. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Fact: Kya hua, number ke saath. Ask: Ek hi maang. Sorry: Sorry, phir next step. Check: Sach mein theek hua ya nahi. Usi point wali line bolo, phir delivery support agent ko react karne do. Atko to forty minutes pe wapas.
 
 ## 2. Line kaise banti hai
 
@@ -49,15 +51,15 @@ Gussa line se kaam nahi chalta. Time aur id se chalta hai. Main gussa nahi hoon,
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Poora turn: chaalis minute late, refund ask, refund-case test failure, aur reply ke saath password reset. Kaafi hai; padh ke mat bolo.
 
 Order late, refund, sorry aur note teen baje, ab chal raha hai. English mein wahi turn: The order is forty minutes late. I would like a refund. Sorry I am late. I will send the note by three. It is working now. Phir sawal: What can you do today? Aaj aap kya kar sakte ho?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Saamne wale kaan ke hisaab se: delivery support agent, failing refund tests wala teammate, aur helpdesk reader.
 
-Office: "The tests failed on the refund case." — Refund case pe tests fail hue. Street: "The rider has not arrived." — Rider nahi aaya. Home: "The tap is still leaking." — Tap abhi bhi tapak raha hai. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "The tests failed on the refund case." — Refund case pe tests fail hue. Street: "The rider has not arrived." — Rider nahi aaya. Home: "The tap is still leaking." — Tap abhi bhi tapak raha hai. Aaj ek practice karo: teammate ke liye refund-case-tests wali line.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "The tests failed on the refund case." — Refund case pe tests fail hue
 
 "Please do the needful" mat bolo. "Please reset the password and reply here" bolo.
 
-Needful kaam ka naam nahi leta. Reset password leta hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Needful kaam ka naam nahi leta. Reset password leta hai.  Word-for-word translate ki aadat hai; "Please reset the password and…" apni awaaz mein suno.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Repair: slip ek baar, "Please reset the password and…" do baar, forty minutes pe zor.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "The order is forty minutes late. I would like a refund" bolo. Ticket band mat hone do jab error abhi bhi ho. It is not solved bolo.
+Atko to Let me think bolo, phir forty minutes se line poori karo. Khamoshi mat rakho. Phir "The order is forty minutes late. I would like a refund" bolo. Ticket band mat hone do jab error abhi bhi ho. It is not solved bolo.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Paanch-dus line, awaaz se thoda peeche. Forty minutes dhundla ho to 0.75×.
 
 :::speak
 voice: en-US
@@ -167,112 +169,112 @@ line: Stop there. That step failed. | Wahin ruko. Woh step fail hua.
 line: I will try again after a restart. | Restart ke baad dubara try karunga.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Checklist: forty minutes saaf, saans late ke baad, ending rakho. Ek note hi.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "The order is forty minutes late. I would like a refund". Order chaalees minute late hai. Refund chahiye. Fact, phir ask.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Poora turn: chaalis minute late, refund ask, refund-case test failure, aur reply ke saath password reset. Kaafi hai; padh ke mat bolo.
 - **4. Galti aur repair.** "Please do the needful" mat bolo. "Please reset the password and reply here" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** Forty minutes saaf rakho; scene wahi rakho.
+- **5. Edge.** Forty minutes gire to wahi line dubara bolo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Chaalis minute delay batao, phir refund maango.
 
 :::answer
-**Jawab:** Model: The order is forty minutes late. I would like a refund. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: The order is forty minutes late. I would like a refund. Forty minutes saaf rakho; scene wahi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The order is forty…" — forty minutes saaf.
+2. Normal raftaar, forty minutes phir bhi saaf.
 3. Yeh shabd clear rakho: The order is forty minutes late. I would like a refund
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, forty minutes se khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Forty minutes saaf rakho; scene wahi rakho.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Batao tests refund case pe fail hue.
 
 :::answer
-**Jawab:** Model: The tests failed on the refund case. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: The tests failed on the refund case. Forty minutes gire to wahi line dubara bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The tests failed on…" — case saaf.
+2. Normal raftaar, case phir bhi saaf.
 3. Yeh shabd clear rakho: The tests failed on the refund case
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, case se khatam karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Forty minutes gire to wahi line dubara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Password reset aur yahin reply maango.
 
 :::answer
-**Jawab:** Model: Please reset the password and reply here. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: Please reset the password and reply here. Naa zor se bolo; ishara forty minutes nahi sambhalega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Please reset the password…" — here saaf.
+2. Normal raftaar, here phir bhi saaf.
 3. Yeh shabd clear rakho: Please reset the password and reply here
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, here se khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa zor se bolo; ishara forty minutes nahi sambhalega.
 :::
 
-4. Sawal banao.
+4. Poochho aaj kya kar sakte hain, phir ruko.
 
 :::answer
-**Jawab:** Model: What can you do today? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: What can you do today? Sawal ke baad ruko; agli line delivery support agent ki hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "What can you do…" — today saaf.
+2. Normal raftaar, today phir bhi saaf.
 3. Yeh shabd clear rakho: What can you do today?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, today se khatam karo.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad ruko; agli line delivery support agent ki hai.
 :::
 
-5. Galat line ko repair karo.
+5. Needful ko reset-plus-reply shabdon mein badlo.
 
 :::answer
 **Jawab:** Model: Please reset the password and reply here. Needful kaam ka naam nahi leta. Reset password leta hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Please reset the password…" — here saaf.
+2. Normal raftaar, here phir bhi saaf.
 3. Yeh shabd clear rakho: Please reset the password and reply here
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, here se khatam karo.
 
 **Edges:** Needful kaam ka naam nahi leta. Reset password leta hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Late fact aur refund ask do, phir ask dubara bolo.
 
 :::answer
 **Jawab:** Model: The order is forty minutes late. I would like a refund. I would like a refund. Ticket band mat hone do jab error abhi bhi ho. It is not solved bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The order is forty…" — forty minutes saaf.
+2. Normal raftaar, forty minutes phir bhi saaf.
 3. Yeh shabd clear rakho: The order is forty minutes late. I would like a refund. I would like a refund.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, forty minutes se khatam karo.
 
 **Edges:** Ticket band mat hone do jab error abhi bhi ho. It is not solved bolo.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "The order is forty minutes late. I would like a refund" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Ticket band mat hone do jab error abhi bhi ho. It is not solved bolo.
+Aaj office mein ek colleague ko "The order is forty minutes late. I would like a refund" bolo, phir turn ka agla move. Ek take; sirf forty minutes dubara agar jaldi hua. Ticket band mat hone do jab error abhi bhi ho. It is not solved bolo.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Chaalis minute late order pe baat bigaade bina refund maangna mein freeze — pehli line kaun si?
 ---
 Pehli line yeh rakho: "The order is forty minutes late. I would like a refund". Order chaalees minute late hai. Refund chahiye. Fact, phir ask. Kuch toota, maafi, complaint, tech, ghar. Har baat mein do lines: kya hua, ab kya chahiye. Needful mat bolo.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to "Let me think." Phir forty minutes pe wapas, wahi line.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Order kya hai: pehle fact, doosra ask, poori baat shaant tone mein?
 ---
 Sorry plus next step. Refund ya replacement, ek. Case number dobara suno. OTP kabhi mat do.
 
@@ -280,23 +282,23 @@ Gussa line se kaam nahi chalta. Time aur id se chalta hai. Main gussa nahi hoon,
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log "Please do the needful…" guess kar lete hain. Kyun chhodun?
 ---
 Needful kaam ka naam nahi leta. Reset password leta hai. Sahi line: "Please reset the password and reply here".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess kabhi fail hota hai: needful chhupata hai refund chahiye ya replacement. Fix guess khatam karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Teammate ke liye refund-case-tests wali line kaisi sunegi?
 ---
 Refund case pe tests fail hue. Line: "The tests failed on the refund case".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Woh forty minutes wali line kaafi hai; blocker tabhi jab chahiye ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Bahar bahar rider-not-arrived wali line kaise bolun, bina office shabdon ke?
 ---
 Rider nahi aaya. Tap abhi bhi tapak raha hai.
 
@@ -304,10 +306,10 @@ Order late, refund, sorry aur note teen baje, ab chal raha hai.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Chaalis minute late order pe baat bigaade bina refund maangna mein shabd bhool jaun to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Atko to Let me think bolo, phir forty minutes se line poori karo. Khamoshi mat rakho. Cheez ko kaam se batao; forty minutes nazar mein rakho.
 
-Aaj aap kya kar sakte ho? Doosre insaan ko turn dene se aap ko ek second milta hai.
+Aaj aap kya kar sakte ho? Delivery support agent ko turn dene se woh second milta hai.
 :::
 

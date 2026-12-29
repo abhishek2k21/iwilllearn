@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+KQL librarian se poora sentence kehne ke bajaye exact field naam se poochhne jaisa hota hai: author yeh hai, aur year woh hai. Chhota roop isliye sahi hai kyunki har shabd ek shelf ka naam leta hai.
+
 KQL ka matlab hai Kibana Query Language, jahan aap SQL ke bajaye `field: "value"` expressions ko `and`, `or`, aur `not` se jodkar logs filter karte ho. Full syntax ke liye aap [KQL](https://www.elastic.co/docs/explore-analyze/query-filter/languages/kql) docs dekh sakte ho, aur dhyaan rakho ki is page par har example sirf ek static filter hai, koi live cluster result nahi.
 
 Hamari sample query `level: "ERROR"`, `service: "checkout"`, aur `cid: "ord-1042"` ko `and` se jodti hai. Yeh teen ya tees hazar documents hone ka koi claim nahi karti—yeh sirf ek filter hai, aur `ord-1042` Myntra ka order ID nahi balki ek placeholder hai.

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Artifact us band parcel jaisa hota hai jo kitchen ek baar pack karti hai, taaki jo khana chakhha gaya wahi khana safar kare. Manzil pe naya parcel banana bilkul alag dish ka risk leta hai.
+
 Ek hi pipeline run ki stages ek workspace share karti hain, isliye agli stage ke paas wahi bytes pehle se hoti hai; khatra baad ka hai. Archive ke bina file workspace cleanup ya agent ke saath mar jaati hai, aur phir deploy job dubara compile karke alag file bana sakti hai. Isse test wali jar aur deploy hone wali jar alag-alag ho jaati hain. Asli job mein build ek baar hoti hai, aur phir wahi artifact aage jaata hai. Interviewer aksar archive path, empty match, aur fingerprint ke baare mein poochta hai. Yeh chapter usi saved file ke baare mein sikhata hai; Jenkins yahan start nahi hota.
 
 ## Definition

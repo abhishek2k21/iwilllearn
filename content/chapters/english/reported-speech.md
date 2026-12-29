@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Priya said that the logs were empty". Priya ne kaha logs khaali the. Said that. Said me nahi. Standup mein doosre ki baat laani ho to said that ya told me that. Direct quote tab jab exact words matter karein. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Priya ne subah bola tha logs khali hain, aur ab manager ko wahi baat batani hai. Uske shabd apni line mein badlo: "Priya said that the logs were empty." Were isliye aaya kyunki baat purani ho gayi.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "He said me that the build was red" ki jagah "He told me that the build was red". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Said/told aur badla verb ek line mein aise aata hai: "Priya said that the logs were empty". Priya ne kaha logs khaali the. Said that. Said me nahi. Standup mein doosre ki baat laani ho to said that ya told me that. Direct quote tab jab exact words matter karein. Said/told aur badla verb chart se zyada muh mein aasan hai. 'were empty' se shuru karo, kisne kya kaha land hone do.
+
+Aise chalo: main line, said/told aur badla verb, teen jagah, "He said me that the build was red" se "He told me that the build was red". Ek record; 'said me' nahi, 'told me' check karo.
 
 ## 1. Pehle line bolo
 
 ### 1.1 Muh ki line
 
-Pehle yeh bolo: "Priya said that the logs were empty". Priya ne kaha logs khaali the. Said that. Said me nahi.
+Said/told aur badla verb aise bolo: "Priya said that the logs were empty". Priya ne kaha logs khaali the. Said that. Said me nahi.
 
-Standup mein doosre ki baat laani ho to said that ya told me that. Direct quote tab jab exact words matter karein. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Standup mein doosre ki baat laani ho to said that ya told me that. Direct quote tab jab exact words matter karein. Aaj ek asli use: Friday-demo wali team ko bolo aur ruk jao. Poora bojh kisne kya kaha hai. Pehla draft translate ho jaye to 'were empty' ka ek aur pass, grammar lecture nahi.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Neeche ka har point said/told aur badla verb ke ek hisse ko bachata hai. Apni line wala point chuno, warna 'were empty' galat land karega.
 
-Said: She said that the logs were empty. Told: She told me that the build was red. Shift: I am blocked se she was blocked. Ask: I asked whether the tests had passed. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Said: She said that the logs were empty. Told: She told me that the build was red. Shift: I am blocked se she was blocked. Ask: I asked whether the tests had passed. Point ko line se milao, zyada nahi. Atakna theek hai: "Let me think.", phir 'were empty' upar se.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ He said that the build was red. He told me that the build was red. He said me th
 
 Uska tomorrow aapke muh se the next day ban sakta hai: She said she would deploy the next day.
 
-Uska tomorrow aapke muh se the next day ban sakta hai: She said she would deploy the next day. Agar aaj bhi sach ho to shift zaroori nahi: She said the sky is blue. Kaam pe shift safe hai. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Priya said that the logs were empty" pe wapas aao.
+Uska tomorrow aapke muh se the next day ban sakta hai: She said she would deploy the next day. Agar aaj bhi sach ho to shift zaroori nahi: She said the sky is blue. Kaam pe shift safe hai. Itna dheere bolo ki 'said me' nahi, 'told me' sunai de, phir normal. Atakne pe "Let me think." aur "Priya said that the logs were empty" se restart.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Turn ko char line pe rakho aur notes band rakho; bojh kisne kya kaha hai.
 
 Priya ne kaha logs khaali the, build red thi, Ravi agle din deploy karega, maine poocha tests pass hue ya nahi. English mein wahi turn: Priya said that the logs were empty. She told me the build was red. Ravi said he would deploy the next day. I asked whether the tests had passed. Phir sawal: What did she say about the logs? Logs ke baare mein usne kya kaha.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Dekho said/told aur badla verb kapde kaise badalta hai: ek line Friday-demo wali team ke liye, ek bridge-band wala passenger ke liye, ek dinner-ready sunta parivaar ke liye.
 
-Office: "My manager said that the demo stays on Friday." — Manager ne kaha demo Friday ko hi hai. Street: "The driver said that the bridge was closed." — Driver ne kaha bridge band hai. Home: "She said dinner was ready." — Usne kaha dinner ready hai. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "My manager said that the demo stays on Friday." — Manager ne kaha demo Friday ko hi hai. Street: "The driver said that the bridge was closed." — Driver ne kaha bridge band hai. Home: "She said dinner was ready." — Usne kaha dinner ready hai. Aaj dinner-ready sunta parivaar chuno, ya baaki mein se ek, lekin sirf ek; said/told aur badla verb ek kamre mein ek baar baithta hai.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "My manager said that the demo stays on Friday." — Manager ne kaha dem
 
 "He said me that the build was red" mat bolo. "He told me that the build was red" bolo.
 
-Say person nahi leta. Tell person leta hai. Said to me bhi chalega, said me nahi.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Say person nahi leta. Tell person leta hai. Said to me bhi chalega, said me nahi.  Purani aadat ne slip banaya. 'were empty' kisne kya kaha bachata hai.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Slip ek hi baar suno. Phir Friday-demo wali team ko 'were empty' do baar, doosri dheere.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Priya said that the logs were empty" bolo. Whether sawal report karta hai: I asked whether the tests had passed. He asked me that why lamba aur galat lagta hai.
+Pause chalega: "Let me think.", phir seedha "Priya said that the logs were empty" pe, Friday-demo wali team ke liye. Whether sawal report karta hai: I asked whether the tests had passed. He asked me that why lamba aur galat lagta hai.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip suno, phir 'were empty' do baar se outnumber karo. Yahi ratio said/told aur badla verb baithata hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: He told me that the build was red | Say person nahi leta. Tell person leta hai. Said to me bhi chalega, said me nahi.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Ek baar suno, gap 'said me' nahi, 'told me' wale pass se bharo. Aage mat padho.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Yahan shadowing matlab 'were empty' aur uske padosiyon ke peeche 0.75×, phir 1×. Ek sitting sirf yeh lines, kaan 'said me' nahi, 'told me' pe.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: My manager said that the demo stays on Friday. | Manager ne kaha demo Frid
 line: The driver said that the bridge was closed. | Driver ne kaha bridge band hai.
 line: She said dinner was ready. | Usne kaha dinner ready hai.
 line: He told me that the build was red. | Say person nahi leta. Tell person leta hai. Said to me bhi chalega, said me nahi.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | 'were empty' se pehle ka pause, phir line poori karo.
 line: What did she say about the logs? | Logs ke baare mein usne kya kaha.
-line: She told me the build was red. | Turn ki doosri line, detail ke liye.
+line: She told me the build was red. | Kisne kya kaha ki extra detail; poochhe to bolo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Take ko 'said me' nahi, 'told me' pe judge karo aur is pe ki kisne kya kaha pahuncha ya nahi. Ek note kaafi hai; zyada note delay ban jaate hain.
 
 ## Summary
 
-- **1. Pehle line bolo.** Pehle yeh bolo: "Priya said that the logs were empty". Priya ne kaha logs khaali the. Said that. Said me nahi.
+- **1. Pehle line bolo.** 'were empty' aise: "Priya said that the logs were empty". Priya ne kaha logs khaali the. Said that. Said me nahi.
 - **2. Line kaise banti hai.** Say ke baad insaan bina to ke nahi aata.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Turn ko char line pe rakho aur notes band rakho; bojh kisne kya kaha hai.
 - **4. Galti aur repair.** "He said me that the build was red" mat bolo. "He told me that the build was red" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** 'were empty' is pass mein mat badlo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. 'were empty' Friday-demo wali team ko bolo.
 
 :::answer
-**Jawab:** Model: Priya said that the logs were empty. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: Priya said that the logs were empty. 'were empty' is pass mein mat badlo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. 'were empty' dheere; 'said me' nahi, 'told me' dekho.
+2. Bolne wali raftaar, Friday-demo wali team ke liye.
 3. Yeh shabd clear rakho: Priya said that the logs were empty
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko? Let me think, phir 'were empty'.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** 'were empty' is pass mein mat badlo.
 :::
 
-2. Office wali line bolo.
+2. Friday-demo wali team ke liye kaam wali line.
 
 :::answer
-**Jawab:** Model: My manager said that the demo stays on Friday. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: My manager said that the demo stays on Friday. 'said me' nahi, 'told me' dhundla? Ek baar dheere repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Friday-demo wali team ke liye pehle dheere.
+2. Normal raftaar; said/told aur badla verb mat badlo.
 3. Yeh shabd clear rakho: My manager said that the demo stays on Friday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Said/told aur badla verb atke? Let me think, poora karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** 'said me' nahi, 'told me' dhundla? Ek baar dheere repeat karo.
 :::
 
-3. Sahi line saaf bolo.
+3. Said/told aur badla verb ki saaf line, ek baar.
 
 :::answer
-**Jawab:** Model: He told me that the build was red. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: He told me that the build was red. Said/told aur badla verb ka ek saaf pass, phir ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere saaf pass; 'said me' nahi, 'told me' land karo.
+2. Normal raftaar; 'said me' nahi, 'told me' jaldi mat karo.
 3. Yeh shabd clear rakho: He told me that the build was red
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. 'said me' nahi, 'told me' pe atko? Let me think, saaf repeat.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Said/told aur badla verb ka ek saaf pass, phir ruk jao.
 :::
 
-4. Sawal banao.
+4. Bridge-band wala passenger se sawal; turn unhe do.
 
 :::answer
-**Jawab:** Model: What did she say about the logs? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: What did she say about the logs? Sawal ke baad bridge-band wala passenger ko jawab dene do.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere poochho, phir ruko.
+2. Bridge-band wala passenger se normal raftaar pe dobara poochho; gap khaali chhodo.
 3. Yeh shabd clear rakho: What did she say about the logs?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Said/told aur badla verb atke? Let me think, sawal poochh hi do.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad bridge-band wala passenger ko jawab dene do.
 :::
 
-5. Galat line ko repair karo.
+5. "He said me that the build was red" ko zor se repair karo.
 
 :::answer
 **Jawab:** Model: He told me that the build was red. Say person nahi leta. Tell person leta hai. Said to me bhi chalega, said me nahi.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Slip ek baar dheere suno.
+2. Sahi line normal raftaar pe.
 3. Yeh shabd clear rakho: He told me that the build was red
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Slip wapas? Let me think, 'said me' nahi, 'told me' repair karo.
 
 **Edges:** Say person nahi leta. Tell person leta hai. Said to me bhi chalega, said me nahi.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Kisne kya kaha, aur ek detail.
 
 :::answer
 **Jawab:** Model: Priya said that the logs were empty. She told me the build was red. Whether sawal report karta hai: I asked whether the tests had passed. He asked me that why lamba aur galat lagta hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Kisne kya kaha dheere, do line mein.
+2. Dono line bolne wali raftaar pe: kisne kya kaha.
 3. Yeh shabd clear rakho: Priya said that the logs were empty. She told me the build was red.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Lineon ke beech atko? Let me think, 'said me' nahi, 'told me' land karo.
 
 **Edges:** Whether sawal report karta hai: I asked whether the tests had passed. He asked me that why lamba aur galat lagta hai.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "Priya said that the logs were empty" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Whether sawal report karta hai: I asked whether the tests had passed. He asked me that why lamba aur galat lagta hai.
+Aaj "Priya said that the logs were empty" bolo, ek detail jodo, aur jodi record karo. Ek baar chalao; 'said me' nahi, 'told me' dhundla ho to fix karo. Whether sawal report karta hai: I asked whether the tests had passed. He asked me that why lamba aur galat lagta hai.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main 'were empty' se pehle freeze hota hoon. Pehli line?
 ---
 Pehli line yeh rakho: "Priya said that the logs were empty". Priya ne kaha logs khaali the. Said that. Said me nahi. Standup mein doosre ki baat laani ho to said that ya told me that. Direct quote tab jab exact words matter karein.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Beech mein atko to "Let me think." se ek second kharido aur 'were empty' pe wapas aao. Line hi bachaav hai, nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Said/told aur badla verb kahan baithta hai?
 ---
 Say ke baad insaan bina to ke nahi aata. He said that the build was red. He told me that the build was red. He said me that galat hai. Careful speech mein time peeche khisakta hai: I am blocked se She said she was blocked.
 
@@ -219,23 +221,23 @@ Uska tomorrow aapke muh se the next day ban sakta hai: She said she would deploy
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"He said me that the build was red" itna bura nahi lagta. Kyun badlun?
 ---
 Say person nahi leta. Tell person leta hai. Said to me bhi chalega, said me nahi. Sahi line: "He told me that the build was red".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Haan, log slip decode kar lete hain. Unhe karna nahi chahiye. 'were empty' said/told aur badla verb ko pehli sunai mein saaf karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Said/told aur badla verb ko Friday-demo wali team ke saath kaise use karun?
 ---
 Manager ne kaha demo Friday ko hi hai. Line: "My manager said that the demo stays on Friday".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Friday-demo wali team ke liye poora message yahi hai; follow-up tabhi jagah paaye jab kisne kya kaha jode.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Bridge-band wala passenger ya dinner-ready sunta parivaar ke saath, kaam se door?
 ---
 Driver ne kaha bridge band hai. Usne kaha dinner ready hai.
 
@@ -243,10 +245,10 @@ Priya ne kaha logs khaali the, build red thi, Ravi agle din deploy karega, maine
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+'were empty' ke baad shabd kho jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think." se second kharido aur khoye shabd ko simple kar do. Said/told aur badla verb simple badli mein bhi bachta hai.
 
-Logs ke baare mein usne kya kaha. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Logs ke baare mein usne kya kaha. Bridge-band wala passenger ko woh turn dene se aap ko 'said me' nahi, 'told me' dhoondhne ka ek second bhi milta hai.
 :::
 

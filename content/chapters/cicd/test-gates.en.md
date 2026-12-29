@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A test gate is like the exit barrier of a parking lot that lifts only when the ticket truly scans. A blank ticket and a rejected ticket both keep the barrier down, for different reasons you can read.
+
 If you only write an XML file and let the command exit zero, the pipeline moves on even when an assertion failed. An empty report can look green too, once you allow an empty result. Where you'll see this in a real job: the test command is the red gate, and junit shows the detail. An interviewer often asks how the exit code, unstable, and an empty report differ. This chapter teaches those two signals.
 
 ## Definition

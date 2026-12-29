@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+A dashboard is like the saved arrangement of instruments on a pilot's panel: the dials you need are already in place before trouble starts. Rebuilding the panel mid-flight is the failure this page prevents.
+
 A Kibana dashboard is a saved page of panels—such as tables, time charts, or filters—that saves your team from rebuilding the same query during every outage. Our sample shows only the columns of a saved search without any chart numbers or live IRCTC dashboard data, and remember to include a correlation ID on every log line.
 
 The selected columns are `@timestamp`, `level`, `service`, `cid`, and `msg`, which are field names rather than hit counts. Sorting by `@timestamp` descending puts the newest log lines at the top, without inventing any top-10 error counts.

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "How is your week going?" Ask about their week, then move to the work. Ninety seconds. Open a client call with one human line, then the agenda. Do not open politics, salary, or religion. A joke only if you can explain it. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+There are two minutes before the client call starts and the screen is silent. Jumping straight into work feels cold. Ask one light question: "How is your week going?" Listen to the answer, then start on the work.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "So, who did you vote for" into "How is your week going? Shall we start with the refund bug?" Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "How is your week going?" Ask about their week, then move to the work. Ninety seconds. Open a client call with one human line, then the agenda. Do not open politics, salary, or religion. A joke only if you can explain it. The rule follows the line: say "your week" out loud in the client's first ninety seconds before you study why it works.
+
+For the client's first ninety seconds, keep this order — line first, pieces next, three listeners, then repair "So, who did you vote for" into "How is your week going? Shall we start with the refund bug?" Record once, hunt for the rushed "your week", say it clean, done.
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "How is your week going?" Ask about their week, then move to the work. Ninety seconds.
 
-Open a client call with one human line, then the agenda. Do not open politics, salary, or religion. A joke only if you can explain it. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Open a client call with one human line, then the agenda. Do not open politics, salary, or religion. A joke only if you can explain it. Today, in the client's first ninety seconds, say just that line to the client and stop. If Hindi word order creeps in, say it again — "your week" first, grammar name never.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+In the client's first ninety seconds, pick the flow step you are actually on — jump ahead and "your week" sounds off.
 
-Hello: How is your week going? Hear: Hear one line from them. Bridge: Shall we start with the bug? Stop: Work after ninety seconds. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "How is your week going?" again.
+Hello: How is your week going? Hear: Hear one line from them. Bridge: Shall we start with the bug? Stop: Work after ninety seconds. Speak from your step only. Lost? Buy a second, return to "your week".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Hear one line from them. Then: Shall we start with the refund bug? Keep the brid
 
 If they want to start on the work, drop the small talk.
 
-If they want to start on the work, drop the small talk. Sure, let us start with the bug. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "How is your week going?"
+If they want to start on the work, drop the small talk. Sure, let us start with the bug. Slow once, talking speed once — "your week" clear both times. Stall? "Let me think," then finish.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+This turn is four lines, no notes: the client's first ninety seconds in miniature.
 
-Here is the turn: How is your week going? Glad to hear the trip was smooth. Shall we start with the refund bug? I have three points and then questions. Then ask: Shall we start with the first item? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: How is your week going? Glad to hear the trip was smooth. Shall we start with the refund bug? I have three points and then questions. Then ask: Shall we start with the first item? That closes the client's first ninety seconds. A fifth line only if the client asks for one.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Watch "your week" survive three listeners: work, street, home.
 
-Office: "Before we start, how was the release on your side?" Street: "Busy morning. Shall we walk and talk, or stand here?" Home: "How was your day? Mine was long. Dinner is simple." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "Before we start, how was the release on your side?" Street: "Busy morning. Shall we walk and talk, or stand here?" Home: "How was your day? Mine was long. Dinner is simple." This one is for the client at work. The outside version — the corridor walk. At home: a long day, simple dinner. Choose one of the three for today. "your week" in one real ear beats three rehearsals.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "Before we start, how was the release on your side?" Street: "Busy morni
 
 Do not keep "So, who did you vote for". Keep "How is your week going? Shall we start with the refund bug?"
 
-A vote is personal and risky. The week is a safe question.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+A vote is personal and risky. The week is a safe question.  "So, who did you vote…" is Hindi wearing English words; in the client's first ninety seconds it costs you, because the chat eats the meeting.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong once, right twice. The client should only ever hear the right one.
 
-If you stall on the repair, say "Let me think." and then "How is your week going?" Do not ask for detail about their children or health unless they bring it up.
+Lost in the client's first ninety seconds? Buy a second and finish with "your week". Do not ask for detail about their children or health unless they bring it up.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Read "So, who did you vote for" once, "How is your week going? Shall…" twice. The reason between them is your guardrail in the client's first ninety seconds.
 
 ### 5.1 The slip and the fix
 
@@ -88,130 +90,130 @@ voice: en-US
 line: How is your week going? Shall we start with the refund bug? | A vote is personal and risky. The week is a safe question.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Listen first, then say it back to the client in the pause. Eyes off the next line.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak with the voice, not after it. Slow to 0.75× only where "week" breaks in the client's first ninety seconds.
 
 :::speak
 voice: en-US
 line: How is your week going? | Ask about their week, then move to the work. Ninety seconds.
-line: Before we start, how was the release on your side? | Use this with a teammate or a manager.
-line: Busy morning. Shall we walk and talk, or stand here? | Use this outside, with a driver, a shop, or a stranger.
-line: How was your day? Mine was long. Dinner is simple. | Use this at home, with family or the people you live with.
+line: Before we start, how was the release on your side? | At work, for the client.
+line: Busy morning. Shall we walk and talk, or stand here? | Outside, at the corridor walk.
+line: How was your day? Mine was long. Dinner is simple. | Home version — a long day, simple dinner.
 line: How is your week going? Shall we start with the refund bug? | A vote is personal and risky. The week is a safe question.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Shall we start with the first item? | Ask this back so the other person has a turn.
-line: Glad to hear the trip was smooth. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | Your pause in the client's first ninety seconds — then back to "your week".
+line: Shall we start with the first item? | Hand the client's first ninety seconds back to the client with this.
+line: Glad to hear the trip was smooth. | The detail line: the smooth trip. Optional if the point landed.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Pace steady, "week" unrushed, ending audible. That is the whole checklist for the client's first ninety seconds.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "How is your week going?" Ask about their week, then move to the work. Ninety seconds.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four lines, no notes, the client listening.
 - **4. The mistake and the repair.** Do not keep "So, who did you vote for". Keep "How is your week going? Shall we start with the refund bug?"
-- **4. Edge.** Do not change your city or your job in this first pass.
-- **5. Edge.** If an ending drops, say the line twice.
+- **4. Edge.** Keep "your week" exact in the client's first ninety seconds — drop it and the chat eats the meeting.
+- **5. Edge.** Personal questions — votes, salary, family plans — are not small talk; come back to the work line.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. In the client's first ninety seconds, say your line to the client, with "your week" clear.
 
 :::answer
-**Answer:** Model: How is your week going? Do not change your city or your job in this first pass.
+**Answer:** Model: How is your week going? Do not improvise around "your week" yet.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "going" land.
+2. Normal pace, as if to the client.
 3. Keep this wording: How is your week going?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "going" and finish.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep the wording; in the client's first ninety seconds a swapped "your week" is how the chat eats the meeting.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Same move at work — say it as the client would hear it.
 
 :::answer
-**Answer:** Model: Before we start, how was the release on your side? If an ending drops, say the line twice.
+**Answer:** Model: Before we start, how was the release on your side? Guard "release" — repeat if it drops.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "release" clear — then the refund bug.
+2. Talking speed now, as in the client's first ninety seconds.
 3. Keep this wording: Before we start, how was the release on your side?
-4. If you stall, say Let me think, then finish the line.
+4. If "release" slips, pause, say Let me think, finish — then the refund bug.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** In the client's first ninety seconds, a dropped "release" is how the chat eats the meeting; say it again clean.
 :::
 
-3. Say the negative, so the no is clear.
+3. Give the version the client cannot misread.
 
 :::answer
-**Answer:** Model: How is your week going? Shall we start with the refund bug? A head shake is not a sentence.
+**Answer:** Model: How is your week going? Shall we start with the refund bug? Words, not a head shake — "your week" must be heard.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "refund".
+2. Full pace, "your week" still clear.
 3. Keep this wording: How is your week going? Shall we start with the refund bug?
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "refund".
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Nodding here is how the chat eats the meeting. Say the line.
 :::
 
-4. Turn it into a question.
+4. Ask the question that hands the client's first ninety seconds back to the client.
 
 :::answer
-**Answer:** Model: Shall we start with the first item? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Shall we start with the first item? Ask the client, then wait.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "Shall" land.
+2. Normal pace, as if to the client.
 3. Keep this wording: Shall we start with the first item?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "Shall" and finish.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Answering it yourself ends the client's first ninety seconds; waiting keeps it alive.
 :::
 
-5. Repair the wrong line.
+5. The wrong line was just spoken in the client's first ninety seconds. Answer with the right one.
 
 :::answer
 **Answer:** Model: How is your week going? Shall we start with the refund bug? A vote is personal and risky. The week is a safe question.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "personal" clear.
+2. Talking speed now, as in the client's first ninety seconds.
 3. Keep this wording: How is your week going? Shall we start with the refund bug?
-4. If you stall, say Let me think, then finish the line.
+4. If "personal" slips, pause, say Let me think, finish.
 
 **Edges:** A vote is personal and risky. The week is a safe question.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Line plus proof — finish with the smooth trip.
 
 :::answer
 **Answer:** Model: How is your week going? Glad to hear the trip was smooth. Do not ask for detail about their children or health unless they bring it up.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "children".
+2. Full pace, "your week" still clear.
 3. Keep this wording: How is your week going? Glad to hear the trip was smooth.
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "children".
 
 **Edges:** Do not ask for detail about their children or health unless they bring it up.
 :::
 
 ## Assignment
 
-Today, say "How is your week going?" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not ask for detail about their children or health unless they bring it up.
+Your assignment is the client's first ninety seconds itself — the line to the client, then the smooth trip. Record, check "your week", stop. Do not ask for detail about their children or health unless they bring it up.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze in the client's first ninety seconds. Which line do I keep ready?
 ---
 Keep this line ready: "How is your week going?" Ask about their week, then move to the work. Ninety seconds. Open a client call with one human line, then the agenda. Do not open politics, salary, or religion. A joke only if you can explain it.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+If you stall, buy a second and return to "your week". The client is still listening.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Does Hello come before Bridge here, or after?
 ---
 How is your week going? Hear one line from them. Then: Shall we start with the refund bug? Keep the bridge short.
 
@@ -219,34 +221,34 @@ If they want to start on the work, drop the small talk. Sure, let us start with 
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+Is "So, who did you vote for" really so bad? They understood me.
 ---
 A vote is personal and risky. The week is a safe question. The line to keep is: "How is your week going? Shall we start with the refund bug?"
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+They got it this time. Next time in the client's first ninety seconds, the same slip is how the chat eats the meeting.
 :::
 
 :::qa
-What is one version of this line at work?
+How does this sound at work, to the client?
 ---
-Use this with a teammate or a manager. The line is: "Before we start, how was the release on your side?"
+For the client, on a workday. The line is: "Before we start, how was the release on your side?"
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That line to the client is enough; add the smooth trip only if they ask.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+How do I say it at the corridor walk, without office words?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "Busy morning. Shall we walk and talk, or stand here?" Use this at home, with family or the people you live with. Say: "How was your day? Mine was long. Dinner is simple".
+For the corridor walk, no office words. Say: "Busy morning. Shall we walk and talk, or stand here?" For home, where it is a long day, simple dinner. Say: "How was your day? Mine was long. Dinner is simple".
 
 You can also use the short turn: How is your week going? Glad to hear the trip was smooth Shall we start with the refund bug? I have three points and then questions
 :::
 
 :::qa
-What do I say if I forget a word?
+Blank on "week" — how do I keep going?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Buy a second, swap "week" for a simpler word, and finish the line to the client.
 
-You can also ask: "Shall we start with the first item?" Giving the other person a turn buys you a second.
+You can also ask: "Shall we start with the first item?" The turn you hand over is thinking time in the client's first ninety seconds.
 :::
 

@@ -18,6 +18,8 @@ Har chhoti event-based call ke liye EC2 instance 24/7 chalu rakhoge to bekaar ka
 
 ## Definition
 
+Ek analogy se shuru karte hain: Lambda apni gaadi khareed kar khadi rakhna nahi hai, taxi bulana hai — call aayi, taxi aayi, kaam khatm to taxi chali gayi. Event woh call hai, aur bill sirf safar ka banta hai, khadi gaadi ka nahi.
+
 **AWS Lambda** ek serverless compute service hai jo event aane par aapka code chalaati hai, bina aapko koi server provision ya patch kiye. AWS runtime environment manage karta hai, aur aap sirf **handler** likhte ho—woh entry-point function jo event aate hi execute hota hai.
 
 Neeche diye gaye chhote example mein `FunctionName` `demo-order-hook` hai, `Runtime` `nodejs20.x` hai, aur `Handler` `index.handler` hai (yaani `index` file ka `handler` export). `Timeout` (`10` seconds) aur `MemorySize` (`256` MB) seekhne ke liye safe defaults hain, aur `Role` ARN isliye nahi diya gaya kyunki usme aapki account ID hoti hai.

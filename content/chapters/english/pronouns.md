@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Please send it to me". Mujhe bhejo. To I nahi, to me. Object pe me aata hai. Subject: I, you, he, she, it, we, they. Object: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Subject wali jagah me mat lagao. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Chat par file maangni hai aur aapne likha, "Please send file to I," senior ne wahi rok diya. Lene wale ke liye me aata hai: "Please send it to me." Chhote shabd hi line ko sahi ya galat karte hain.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Please send it to I" ki jagah "Please send it to me". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Her, him ya me ek line mein aise aata hai: "Please send it to me". Mujhe bhejo. To I nahi, to me. Object pe me aata hai. Subject: I, you, he, she, it, we, they. Object: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Subject wali jagah me mat lagao. Her, him ya me chart se zyada muh mein aasan hai. 'it to me' se shuru karo, cheez kisko milegi land hone do.
+
+Aise chalo: main line, her, him ya me, teen jagah, "Please send it to I" se "Please send it to me". Ek record; 'to' ke baad 'me' check karo.
 
 ## 1. Pehle line bolo
 
 ### 1.1 Muh ki line
 
-Pehle yeh bolo: "Please send it to me". Mujhe bhejo. To I nahi, to me. Object pe me aata hai.
+Her, him ya me aise bolo: "Please send it to me". Mujhe bhejo. To I nahi, to me. Object pe me aata hai.
 
-Subject: I, you, he, she, it, we, they. Object: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Subject wali jagah me mat lagao. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Subject: I, you, he, she, it, we, they. Object: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Subject wali jagah me mat lagao. Aaj ek asli use: her jodta reviewer ko bolo aur ruk jao. Poora bojh cheez kisko milegi hai. Pehla draft translate ho jaye to 'it to me' ka ek aur pass, grammar lecture nahi.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Neeche ka har point her, him ya me ke ek hisse ko bachata hai. Apni line wala point chuno, warna 'it to me' galat land karega.
 
-I: I reviewed it. Subject mein I. Me: Send it to me. Object mein me. My: My laptop. Mine jab noun dohraane ki zaroorat na ho. They: Agar pata na ho: The candidate sent their form. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+I: I reviewed it. Subject mein I. Me: Send it to me. Object mein me. My: My laptop. Mine jab noun dohraane ki zaroorat na ho. They: Agar pata na ho: The candidate sent their form. Point ko line se milao, zyada nahi. Atakna theek hai: "Let me think.", phir 'it to me' upar se.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ This laptop is mine. Her build, the build is hers. Agar pronoun pata na ho to th
 
 It cheez ke liye hai, insaan ke liye nahi.
 
-It cheez ke liye hai, insaan ke liye nahi. The build failed. It failed. Priya called. She called. It called for a person rude lagta hai. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Please send it to me" pe wapas aao.
+It cheez ke liye hai, insaan ke liye nahi. The build failed. It failed. Priya called. She called. It called for a person rude lagta hai. Itna dheere bolo ki 'to' ke baad 'me' sunai de, phir normal. Atakne pe "Let me think." aur "Please send it to me" se restart.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Turn ko char line pe rakho aur notes band rakho; bojh cheez kisko milegi hai.
 
 Mujhe bhejo, manager aur maine review kiya, usne bug dhunda, candidate ne form bheja. English mein wahi turn: Please send it to me. My manager and I reviewed it. She found the bug. The candidate sent their form. Phir sawal: Should I send it to you or to her? You aur her, dono object forms.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Dekho her, him ya me kapde kaise badalta hai: ek line her jodta reviewer ke liye, ek gate pe rukta driver ke liye, ek chaabi alag karta parivaar ke liye.
 
-Office: "Please add her to the review." — Her object hai. She nahi. Street: "Tell him to stop at the gate." — Him object hai. He ko tell ke baad mat lagao. Home: "This is our key. The other one is theirs." — Our aur theirs. Possessive alag hai. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Please add her to the review." — Her object hai. She nahi. Street: "Tell him to stop at the gate." — Him object hai. He ko tell ke baad mat lagao. Home: "This is our key. The other one is theirs." — Our aur theirs. Possessive alag hai. Aaj chaabi alag karta parivaar chuno, ya baaki mein se ek, lekin sirf ek; her, him ya me ek kamre mein ek baar baithta hai.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "Please add her to the review." — Her object hai. She nahi. Street: "T
 
 "Please send it to I" mat bolo. "Please send it to me" bolo.
 
-To ke baad object aata hai. I subject hai. Me object hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+To ke baad object aata hai. I subject hai. Me object hai.  Purani aadat ne slip banaya. 'it to me' cheez kisko milegi bachata hai.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Slip ek hi baar suno. Phir her jodta reviewer ko 'it to me' do baar, doosri dheere.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Please send it to me" bolo. Me and my manager reviewed it subject mein kamzor hai. My manager and I reviewed it bolo.
+Pause chalega: "Let me think.", phir seedha "Please send it to me" pe, her jodta reviewer ke liye. Me and my manager reviewed it subject mein kamzor hai. My manager and I reviewed it bolo.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip suno, phir 'it to me' do baar se outnumber karo. Yahi ratio her, him ya me baithata hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: Please send it to me | To ke baad object aata hai. I subject hai. Me object hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Ek baar suno, gap 'to' ke baad 'me' wale pass se bharo. Aage mat padho.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Yahan shadowing matlab 'it to me' aur uske padosiyon ke peeche 0.75×, phir 1×. Ek sitting sirf yeh lines, kaan 'to' ke baad 'me' pe.
 
 :::speak
 voice: en-US
@@ -100,117 +102,117 @@ line: Please send it to me. | Mujhe bhejo. To I nahi, to me. Object pe me aata h
 line: Please add her to the review. | Her object hai. She nahi.
 line: Tell him to stop at the gate. | Him object hai. He ko tell ke baad mat lagao.
 line: This is our key. The other one is theirs. | Our aur theirs. Possessive alag hai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | 'it to me' se pehle ka pause, phir line poori karo.
 line: Should I send it to you or to her? | You aur her, dono object forms.
-line: My manager and I reviewed it. | Turn ki doosri line, detail ke liye.
+line: My manager and I reviewed it. | Cheez kisko milegi ki extra detail; poochhe to bolo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Take ko 'to' ke baad 'me' pe judge karo aur is pe ki cheez kisko milegi pahuncha ya nahi. Ek note kaafi hai; zyada note delay ban jaate hain.
 
 ## Summary
 
-- **1. Pehle line bolo.** Pehle yeh bolo: "Please send it to me". Mujhe bhejo. To I nahi, to me. Object pe me aata hai.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **1. Pehle line bolo.** 'it to me' aise: "Please send it to me". Mujhe bhejo. To I nahi, to me. Object pe me aata hai.
+- **3. Teen jagah, ek fact.** Turn ko char line pe rakho aur notes band rakho; bojh cheez kisko milegi hai.
 - **4. Galti aur repair.** "Please send it to I" mat bolo. "Please send it to me" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** 'it to me' is pass mein mat badlo.
+- **5. Edge.** 'to' ke baad 'me' dhundla? Ek baar dheere repeat karo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. 'it to me' her jodta reviewer ko bolo.
 
 :::answer
-**Jawab:** Model: Please send it to me. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: Please send it to me. 'it to me' is pass mein mat badlo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. 'it to me' dheere; 'to' ke baad 'me' dekho.
+2. Bolne wali raftaar, her jodta reviewer ke liye.
 3. Yeh shabd clear rakho: Please send it to me
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko? Let me think, phir 'it to me'.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** 'it to me' is pass mein mat badlo.
 :::
 
-2. Office wali line bolo.
+2. Her jodta reviewer ke liye kaam wali line.
 
 :::answer
-**Jawab:** Model: Please add her to the review. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: Please add her to the review. 'to' ke baad 'me' dhundla? Ek baar dheere repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Her jodta reviewer ke liye pehle dheere.
+2. Normal raftaar; her, him ya me mat badlo.
 3. Yeh shabd clear rakho: Please add her to the review
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Her, him ya me atke? Let me think, poora karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** 'to' ke baad 'me' dhundla? Ek baar dheere repeat karo.
 :::
 
-3. Sahi line saaf bolo.
+3. Her, him ya me ki saaf line, ek baar.
 
 :::answer
-**Jawab:** Model: Please send it to me. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: Please send it to me. Her, him ya me ka ek saaf pass, phir ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere saaf pass; 'to' ke baad 'me' land karo.
+2. Normal raftaar; 'to' ke baad 'me' jaldi mat karo.
 3. Yeh shabd clear rakho: Please send it to me
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. 'to' ke baad 'me' pe atko? Let me think, saaf repeat.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Her, him ya me ka ek saaf pass, phir ruk jao.
 :::
 
-4. Sawal banao.
+4. Gate pe rukta driver se sawal; turn unhe do.
 
 :::answer
-**Jawab:** Model: Should I send it to you or to her? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Should I send it to you or to her? Sawal ke baad gate pe rukta driver ko jawab dene do.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere poochho, phir ruko.
+2. Gate pe rukta driver se normal raftaar pe dobara poochho; gap khaali chhodo.
 3. Yeh shabd clear rakho: Should I send it to you or to her?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Her, him ya me atke? Let me think, sawal poochh hi do.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad gate pe rukta driver ko jawab dene do.
 :::
 
-5. Galat line ko repair karo.
+5. "Please send it to I" ko zor se repair karo.
 
 :::answer
 **Jawab:** Model: Please send it to me. To ke baad object aata hai. I subject hai. Me object hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Slip ek baar dheere suno.
+2. Sahi line normal raftaar pe.
 3. Yeh shabd clear rakho: Please send it to me
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Slip wapas? Let me think, 'to' ke baad 'me' repair karo.
 
 **Edges:** To ke baad object aata hai. I subject hai. Me object hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Cheez kisko milegi, aur ek detail.
 
 :::answer
 **Jawab:** Model: Please send it to me. My manager and I reviewed it. Me and my manager reviewed it subject mein kamzor hai. My manager and I reviewed it bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Cheez kisko milegi dheere, do line mein.
+2. Dono line bolne wali raftaar pe: cheez kisko milegi.
 3. Yeh shabd clear rakho: Please send it to me. My manager and I reviewed it.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Lineon ke beech atko? Let me think, 'to' ke baad 'me' land karo.
 
 **Edges:** Me and my manager reviewed it subject mein kamzor hai. My manager and I reviewed it bolo.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "Please send it to me" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Me and my manager reviewed it subject mein kamzor hai. My manager and I reviewed it bolo.
+Aaj "Please send it to me" bolo, ek detail jodo, aur jodi record karo. Ek baar chalao; 'to' ke baad 'me' dhundla ho to fix karo. Me and my manager reviewed it subject mein kamzor hai. My manager and I reviewed it bolo.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main 'it to me' se pehle freeze hota hoon. Pehli line?
 ---
 Pehli line yeh rakho: "Please send it to me". Mujhe bhejo. To I nahi, to me. Object pe me aata hai. Subject: I, you, he, she, it, we, they. Object: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Subject wali jagah me mat lagao.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Beech mein atko to "Let me think." se ek second kharido aur 'it to me' pe wapas aao. Line hi bachaav hai, nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Her, him ya me kahan baithta hai?
 ---
 My laptop. This laptop is mine. Her build, the build is hers. Agar pronoun pata na ho to they use karo: The candidate sent their form. Guess karke he mat laga do.
 
@@ -218,23 +220,23 @@ It cheez ke liye hai, insaan ke liye nahi. The build failed. It failed. Priya ca
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"Please send it to I" itna bura nahi lagta. Kyun badlun?
 ---
 To ke baad object aata hai. I subject hai. Me object hai. Sahi line: "Please send it to me".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Haan, log slip decode kar lete hain. Unhe karna nahi chahiye. 'it to me' her, him ya me ko pehli sunai mein saaf karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Her, him ya me ko her jodta reviewer ke saath kaise use karun?
 ---
 Her object hai. She nahi. Line: "Please add her to the review".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Her jodta reviewer ke liye poora message yahi hai; follow-up tabhi jagah paaye jab cheez kisko milegi jode.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Gate pe rukta driver ya chaabi alag karta parivaar ke saath, kaam se door?
 ---
 Him object hai. He ko tell ke baad mat lagao. Our aur theirs. Possessive alag hai.
 
@@ -242,10 +244,10 @@ Mujhe bhejo, manager aur maine review kiya, usne bug dhunda, candidate ne form b
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+'it to me' ke baad shabd kho jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think." se second kharido aur khoye shabd ko simple kar do. Her, him ya me simple badli mein bhi bachta hai.
 
-You aur her, dono object forms. Doosre insaan ko turn dene se aap ko ek second milta hai.
+You aur her, dono object forms. Gate pe rukta driver ko woh turn dene se aap ko 'to' ke baad 'me' dhoondhne ka ek second bhi milta hai.
 :::
 

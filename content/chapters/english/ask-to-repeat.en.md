@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Could you say that again, slowly?" Again, slowly. Not the whole meeting. The part you missed. Repeat, spell, the last part, confirm. Four tools. Do not nod and pretend. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+On the call, the client is speaking fast and one line disappears in the middle. Nodding along can lead to the wrong work. Stop right there and say: "Could you say that again, slowly?" Hearing one line again is cheaper than redoing the whole meeting.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Yes yes, I got it" into "Could you say that again, slowly?" Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "Could you say that again, slowly?" Again, slowly. Not the whole meeting. The part you missed. Repeat, spell, the last part, confirm. Four tools. Do not nod and pretend. Say it first, rule later — the speaker will not wait while you check a chart for "slowly".
+
+Work the token call in order: say it, build it, try three listeners, then repair "Yes yes, I got it" into "Could you say that again, slowly?" Record one take; check "slowly" once, redo only that, then stop.
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "Could you say that again, slowly?" Again, slowly. Not the whole meeting. The part you missed.
 
-Repeat, spell, the last part, confirm. Four tools. Do not nod and pretend. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Repeat, spell, the last part, confirm. Four tools. Do not nod and pretend. Say it today to the speaker, once, and stop. One fact is the whole job; if you start translating, restart from "slowly".
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Locate yourself in the token call first. Each step has its own line, and "slowly" belongs to one of them.
 
-Again: Say that again, slowly. Spell: Spell the name. Last: Only the last part. Confirm: So you mean Friday, right? Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Could you say that again, slowly?" again.
+Again: Say that again, slowly. Spell: Spell the name. Last: Only the last part. Confirm: So you mean Friday, right? Say the step you are on; if you stall, "Let me think," then back to "slowly".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Could you spell the name? Could you repeat the last part? So you mean Friday, ri
 
 After two asks, use a confirm line.
 
-After two asks, use a confirm line. Do not ask for the whole speech a third time. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Could you say that again, slowly?"
+After two asks, use a confirm line. Do not ask for the whole speech a third time. Say it slow, then as the speaker would hear it. If "slowly" slips, pause and come back to it.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep the the token call turn to four lines and look at the speaker, not paper.
 
-Here is the turn: Could you say that again, slowly? Could you spell that? The last part only. So you mean Friday, right? Then ask: Which part should I repeat? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: Could you say that again, slowly? Could you spell that? The last part only. So you mean Friday, right? Then ask: Which part should I repeat? Stop there — the speaker has the fact and the question. More lines dilute "slowly".
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+The listener changes the wrapping in the token call; the fact inside stays.
 
-Office: "I lost you after the word token. From there, please." Street: "Sorry, the traffic is loud. Was that gate two?" Home: "You said eight, right?" Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I lost you after the word token. From there, please." Street: "Sorry, the traffic is loud. Was that gate two?" Home: "You said eight, right?" This one is for the speaker at work. The outside version — the loud traffic. At home: dinner at eight. Pick the the token call version today; the other two can wait their turn.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I lost you after the word token. From there, please." Street: "Sorry, t
 
 Do not keep "Yes yes, I got it". Keep "Could you say that again, slowly?"
 
-Yes yes shows up when you did not hear. The wrong action comes later.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Yes yes shows up when you did not hear. The wrong action comes later.  That slip is word-for-word translation. Keep the repair ready, or you nod yes and do the wrong task.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+One wrong pass to hear the slip, two right passes so "slowly" sticks.
 
-If you stall on the repair, say "Let me think." and then "Could you say that again, slowly?" Do not joke about their accent. Ask for the word.
+Stall mid-repair? "Let me think," then land on "slowly". Do not joke about their accent. Ask for the word.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Wrong line aloud once, right line twice — so tomorrow in the token call your mouth picks "slowly", not the slip.
 
 ### 5.1 The slip and the fix
 
@@ -88,129 +90,129 @@ voice: en-US
 line: Could you say that again, slowly? | Yes yes shows up when you did not hear. The wrong action comes later.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+One line, one gap, your voice — with "slowly" landing clean.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+One sitting, five to ten the token call lines, trailing the speaker. "slowly" clean at 1× is the finish.
 
 :::speak
 voice: en-US
 line: Could you say that again, slowly? | Again, slowly. Not the whole meeting. The part you missed.
-line: I lost you after the word token. From there, please. | Use this with a teammate or a manager.
-line: Sorry, the traffic is loud. Was that gate two? | Use this outside, with a driver, a shop, or a stranger.
-line: You said eight, right? | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Which part should I repeat? | Ask this back so the other person has a turn.
-line: Could you spell that? | The second line of the short turn. Add it only if they are still listening.
+line: I lost you after the word token. From there, please. | At work, for the speaker.
+line: Sorry, the traffic is loud. Was that gate two? | Outside, at the loud traffic.
+line: You said eight, right? | Home version — dinner at eight.
+line: Let me think. | Your pause in the token call — then back to "slowly".
+line: Which part should I repeat? | Their turn now — ask and wait.
+line: Could you spell that? | Follow with the spelling of the name when the speaker wants more.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Check only this: a pause before "slowly", stress on it, no long umm, and the spelling of the name still clear. One phone note, then stop.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "Could you say that again, slowly?" Again, slowly. Not the whole meeting. The part you missed.
 - **2. How the line is built.** Could you say that again, slowly?
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four lines for the token call; notes closed.
 - **4. The mistake and the repair.** Do not keep "Yes yes, I got it". Keep "Could you say that again, slowly?"
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** "slowly" carries the token call; swap it and you nod yes and do the wrong task.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. You are in the token call. Give the speaker the line, "slowly" and all.
 
 :::answer
-**Answer:** Model: Could you say that again, slowly? Do not change your city or your job in this first pass.
+**Answer:** Model: Could you say that again, slowly? "slowly" stays; change nothing else this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "slowly" clear.
+2. Talking speed now, as in the token call.
 3. Keep this wording: Could you say that again, slowly?
-4. If you stall, say Let me think, then finish the line.
+4. If "slowly" slips, pause, say Let me think, finish.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** First pass rule for the token call: "slowly" verbatim — no improvising yet.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Office version next, "slowly" still doing the work.
 
 :::answer
-**Answer:** Model: I lost you after the word token. From there, please. If an ending drops, say the line twice.
+**Answer:** Model: I lost you after the word token. From there, please. If "please" blurs, say that line again.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "please".
+2. Full pace, "slowly" still clear.
 3. Keep this wording: I lost you after the word token. From there, please
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "please".
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** The speaker needs "please" audible — repeat the line if it faded.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the firm version, where "slowly" does the work.
 
 :::answer
-**Answer:** Model: Could you say that again, slowly? A head shake is not a sentence.
+**Answer:** Model: Could you say that again, slowly? The speaker needs "slowly" spoken, not gestured.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "slowly" land.
+2. Normal pace, as if to the speaker.
 3. Keep this wording: Could you say that again, slowly?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "slowly" and finish.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** In the token call, silence reads as agreement; "slowly" in words does not.
 :::
 
-4. Turn it into a question.
+4. Your turn to ask the speaker one question, then silence.
 
 :::answer
-**Answer:** Model: Which part should I repeat? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Which part should I repeat? Question out, mouth shut — their answer next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "repeat" clear.
+2. Talking speed now, as in the token call.
 3. Keep this wording: Which part should I repeat?
-4. If you stall, say Let me think, then finish the line.
+4. If "repeat" slips, pause, say Let me think, finish.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Let the speaker speak next — that answer is the point of asking.
 :::
 
-5. Repair the wrong line.
+5. Fix the slip out loud, the way the speaker should hear it.
 
 :::answer
 **Answer:** Model: Could you say that again, slowly? Yes yes shows up when you did not hear. The wrong action comes later.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "slowly".
+2. Full pace, "slowly" still clear.
 3. Keep this wording: Could you say that again, slowly?
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "slowly".
 
 **Edges:** Yes yes shows up when you did not hear. The wrong action comes later.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Say the line, then add the spelling of the name.
 
 :::answer
 **Answer:** Model: Could you say that again, slowly? Could you spell that? Do not joke about their accent. Ask for the word.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "slowly" land.
+2. Normal pace, as if to the speaker.
 3. Keep this wording: Could you say that again, slowly? Could you spell that?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "slowly" and finish.
 
 **Edges:** Do not joke about their accent. Ask for the word.
 :::
 
 ## Assignment
 
-Today, say "Could you say that again, slowly?" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not joke about their accent. Ask for the word.
+Today, in the token call, say "Could you say that again, slowly?" to the speaker, then add the spelling of the name. Record it, listen once, redo only "slowly". Do not joke about their accent. Ask for the word.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+In the token call I go blank halfway. Which line saves me?
 ---
 Keep this line ready: "Could you say that again, slowly?" Again, slowly. Not the whole meeting. The part you missed. Repeat, spell, the last part, confirm. Four tools. Do not nod and pretend.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Mid-line blank: pause, breathe, land on "slowly". Do not restart the token call.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Order check for the token call: Again, then Spell?
 ---
 Could you say that again, slowly? Could you spell the name? Could you repeat the last part? So you mean Friday, right?
 
@@ -218,34 +220,34 @@ After two asks, use a confirm line. Do not ask for the whole speech a third time
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+Why not just say "Yes yes, I got it"? People get it.
 ---
 Yes yes shows up when you did not hear. The wrong action comes later. The line to keep is: "Could you say that again, slowly?"
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+The speaker may guess — but guessing is how you nod yes and do the wrong task. The right line spares them that work.
 :::
 
 :::qa
-What is one version of this line at work?
+What do I say to the speaker on a normal workday?
 ---
-Use this with a teammate or a manager. The line is: "I lost you after the word token. From there, please".
+For the speaker, on a workday. The line is: "I lost you after the word token. From there, please".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+At work, stop after that line. The spelling of the name is for when the speaker wants more.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+What changes at the loud traffic?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "Sorry, the traffic is loud. Was that gate two?" Use this at home, with family or the people you live with. Say: "You said eight, right?"
+For the loud traffic, no office words. Say: "Sorry, the traffic is loud. Was that gate two?" For home, where it is dinner at eight. Say: "You said eight, right?"
 
 You can also use the short turn: Could you say that again, slowly? Could you spell that? The last part only So you mean Friday, right?
 :::
 
 :::qa
-What do I say if I forget a word?
+What if I forget "slowly" mid-line?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think" plus any honest word beats silence while the speaker waits.
 
-You can also ask: "Which part should I repeat?" Giving the other person a turn buys you a second.
+You can also ask: "Which part should I repeat?" Asking the speaker back buys you that second.
 :::
 

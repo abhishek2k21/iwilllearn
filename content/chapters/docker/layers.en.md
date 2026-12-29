@@ -18,6 +18,8 @@ Putting `COPY` in the wrong order forces Docker to rerun your dependency downloa
 
 ## Definition
 
+Start with an analogy: with transparent sheets stacked one over another, changing the top sheet is easy, but changing a lower one means restacking everything above it. Image layers work exactly like that — which is why stable things go low and changing code goes on top.
+
 A Docker image is a stack of layers, where each layer is the result of an instruction such as `RUN`, `COPY`, or `ADD`. The English term is image layers. The lower layers are read-only and shared across many containers, while each running container gets a thin writable layer on top. The first time a process modifies a file from a lower layer, copy-on-write copies that file into the container's writable layer while leaving the base file untouched, so two containers never see each other's writes.
 
 For example, if you run `COPY pom.xml`, then a `RUN` to download dependencies, and finally `COPY src`, editing your source code only invalidates the final layer while the dependency layer stays `CACHED`.

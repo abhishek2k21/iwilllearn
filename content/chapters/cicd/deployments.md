@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Deploy karna band, chakhha hua parcel manager ke haan kehne ke baad hi customer ko dene jaisa hota hai. Aap counter pe nayi dish nahi banate, aur tijori ka combination parcel pe kabhi nahi likhte.
+
 Agar deploy dubara compile kare ya feature branch se chale, to users woh file dekhte hain jise tests ne kabhi nahi dekha. Aur agar token ki value file mein ho, to git history use pakad leti hai. Asli job mein deploy stage main branch par, kisi insaan ki haan ke baad, wahi artifact bhejti hai. Interviewer input, branch, aur credential id ke baare mein poochta hai. Yeh chapter wahi teen rules sikhata hai; yeh page koi asli deploy nahi karta.
 
 ## Definition

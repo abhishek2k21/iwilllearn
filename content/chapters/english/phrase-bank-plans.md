@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Does Thursday at 7 work?" Thursday 7 baje chalega? Din aur time badal dena. Ek option do, ruko, phir confirm. Teen din ek saans mein mat ginao. Backup ek rakho. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Dost ko milne ka time dena hai par teen options ek saans mein bol diye, woh confuse ho gaya. Plan wali line ek hi option rakhti hai: "Does Thursday at 7 work?" Phir chup chaap jawab ka wait karo.
+
+Is chapter ki pehli line yeh hai: "Does Thursday at 7 work?" Thursday 7 baje chalega? Din aur time badal dena. Ek option do, ruko, phir confirm. Teen din ek saans mein mat ginao. Backup ek rakho. Rule baad mein aata hai. Pehle muh se bolo; teen confusing options ki jagah ek meeting time dena mein table dekhne ka time nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "We will see, maybe sometime" ki jagah "Does Thursday at 7 work?" Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "Does Thursday at 7 work?" Thursday 7 baje chalega? Din aur time badal dena.
 
-Ek option do, ruko, phir confirm. Teen din ek saans mein mat ginao. Backup ek rakho. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Ek option do, ruko, phir confirm. Teen din ek saans mein mat ginao. Backup ek rakho. Aaj yeh ek baar bolo aur ruk jao — teen confusing options ki jagah ek meeting time dena. Woh point le jayein, grammar label nahi. Translate shuru ho to Thursday at 7 se restart.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Order pehle: ek option, wait, confirm, ek backup rakho. Apne point wali line hi fit hai.
 
-Offer: Ek din, ek time. Backup: Ek backup. Place: Jagah alag line. Confirm: Teen cheezein dobara. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Offer: Ek din, ek time. Backup: Ek backup. Place: Jagah alag line. Confirm: Teen cheezein dobara. Usi point wali line bolo, phir time chunta dost ko react karne do. Atko to Thursday at 7 pe wapas.
 
 ## 2. Line kaise banti hai
 
@@ -49,15 +51,15 @@ Prepone mat bolo. Can we move it earlier bolo. Sometime plan nahi hai. Ek baar d
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Turn: Thursday 7 baje, Friday deadline, Friday 7 backup, aur doosra-chunun sawal — char move, notes nahi.
 
 Thursday 7, nahi to Friday 7, table book, confirm Friday 7. English mein wahi turn: Does Thursday at 7 work? Friday at 7 is fine. I will book a table. Just to confirm: Friday at 7. Phir sawal: Does that time work, or should I pick another? Yeh time chalega ya doosra chunun?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Sunne wala line badalta hai: time chunta dost, Friday deadline wala colleague, aur dinner confirm karti family.
 
-Office: "The deadline is Friday." — Deadline Friday hai. Street: "Text me when you leave." — Nikalte waqt text kar dena. Home: "Dinner at 8 at our place." — 8 baje dinner, hamare yahan. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "The deadline is Friday." — Deadline Friday hai. Street: "Text me when you leave." — Nikalte waqt text kar dena. Home: "Dinner at 8 at our place." — 8 baje dinner, hamare yahan. Aaj ek practice karo: colleague ke liye Friday-deadline wali line.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "The deadline is Friday." — Deadline Friday hai. Street: "Text me when
 
 "We will see, maybe sometime" mat bolo. "Does Thursday at 7 work?" bolo.
 
-Sometime mein din nahi hai. Thursday mein din hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Sometime mein din nahi hai. Thursday mein din hai.  Word-for-word translate ki aadat hai; "Does Thursday at 7 work…" apni awaaz mein suno.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Galat ek pass, "Does Thursday at 7 work…" do pass — doosra rakho.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Does Thursday at 7 work?" bolo. Assume mat karo. Unka haan sun ke calendar mein daalo.
+Atko to Let me think bolo, phir Thursday at 7 se line poori karo. Khamoshi mat rakho. Phir "Does Thursday at 7 work?" bolo. Assume mat karo. Unka haan sun ke calendar mein daalo.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Recording ke just peeche bolo, line-line. Pehle 0.75× agar chahiye, phir 1×; Thursday at 7 saaf.
 
 :::speak
 voice: en-US
@@ -167,112 +169,112 @@ line: Let us not add more people. | Aur log mat jodo.
 line: I will check with my manager and reply. | Manager se pooch ke reply karunga.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Pace, pause Thursday at 7 ke baad, Thursday at 7 pe zor suno. Ek note, bas.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "Does Thursday at 7 work?" Thursday 7 baje chalega? Din aur time badal dena.
 - **2. Line kaise banti hai.** Does Thursday at 7 work?
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Turn: Thursday 7 baje, Friday deadline, Friday 7 backup, aur doosra-chunun sawal — char move, notes nahi.
 - **4. Galti aur repair.** "We will see, maybe sometime" mat bolo. "Does Thursday at 7 work?" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Thursday at 7 saaf rakho; scene wahi rakho.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Thursday 7 baje eklauta option do.
 
 :::answer
-**Jawab:** Model: Does Thursday at 7 work? Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: Does Thursday at 7 work? Thursday at 7 saaf rakho; scene wahi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Does Thursday at 7…" — Thursday at 7 saaf.
+2. Normal raftaar, Thursday at 7 phir bhi saaf.
 3. Yeh shabd clear rakho: Does Thursday at 7 work?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, Thursday at 7 se khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Thursday at 7 saaf rakho; scene wahi rakho.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Friday deadline batao jo plan ko bandhti hai.
 
 :::answer
-**Jawab:** Model: The deadline is Friday. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: The deadline is Friday. Thursday at 7 gire to wahi line dubara bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The deadline is Friday…" — Friday saaf.
+2. Normal raftaar, Friday phir bhi saaf.
 3. Yeh shabd clear rakho: The deadline is Friday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, Friday se khatam karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Thursday at 7 gire to wahi line dubara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Thursday 7 phir offer karo, backup abhi bina bole.
 
 :::answer
-**Jawab:** Model: Does Thursday at 7 work? Sirf head shake kaafi nahi hai.
+**Jawab:** Model: Does Thursday at 7 work? Naa zor se bolo; ishara Thursday at 7 nahi sambhalega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Does Thursday at 7…" — Thursday at 7 saaf.
+2. Normal raftaar, Thursday at 7 phir bhi saaf.
 3. Yeh shabd clear rakho: Does Thursday at 7 work?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, Thursday at 7 se khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa zor se bolo; ishara Thursday at 7 nahi sambhalega.
 :::
 
-4. Sawal banao.
+4. Poochho woh time chalega ya doosra chunun.
 
 :::answer
-**Jawab:** Model: Does that time work, or should I pick another? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Does that time work, or should I pick another? Sawal ke baad ruko; agli line time chunta dost ki hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Does that time work,…" — another saaf.
+2. Normal raftaar, another phir bhi saaf.
 3. Yeh shabd clear rakho: Does that time work, or should I pick another?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, another se khatam karo.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad ruko; agli line time chunta dost ki hai.
 :::
 
-5. Galat line ko repair karo.
+5. Teen-din list ko ek Thursday offer mein badlo.
 
 :::answer
 **Jawab:** Model: Does Thursday at 7 work? Sometime mein din nahi hai. Thursday mein din hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Does Thursday at 7…" — Thursday at 7 saaf.
+2. Normal raftaar, Thursday at 7 phir bhi saaf.
 3. Yeh shabd clear rakho: Does Thursday at 7 work?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, Thursday at 7 se khatam karo.
 
 **Edges:** Sometime mein din nahi hai. Thursday mein din hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Thursday 7 offer karo, phir Friday 7 backup confirm karo.
 
 :::answer
 **Jawab:** Model: Does Thursday at 7 work? Friday at 7 is fine. Assume mat karo. Unka haan sun ke calendar mein daalo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Does Thursday at 7…" — Thursday at 7 saaf.
+2. Normal raftaar, Thursday at 7 phir bhi saaf.
 3. Yeh shabd clear rakho: Does Thursday at 7 work? Friday at 7 is fine.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, Thursday at 7 se khatam karo.
 
 **Edges:** Assume mat karo. Unka haan sun ke calendar mein daalo.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "Does Thursday at 7 work?" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Assume mat karo. Unka haan sun ke calendar mein daalo.
+Aaj office mein ek colleague ko "Does Thursday at 7 work?" bolo, phir turn ka agla move. Ek take; sirf Thursday at 7 dubara agar jaldi hua. Assume mat karo. Unka haan sun ke calendar mein daalo.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Teen confusing options ki jagah ek meeting time dena mein freeze — pehli line kaun si?
 ---
 Pehli line yeh rakho: "Does Thursday at 7 work?" Thursday 7 baje chalega? Din aur time badal dena. Ek option do, ruko, phir confirm. Teen din ek saans mein mat ginao. Backup ek rakho.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to "Let me think." Phir Thursday at 7 pe wapas, wahi line.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Order kya hai: ek option, wait, confirm, ek backup rakho?
 ---
 Does Thursday at 7 work? Agar na, Friday at 7. Place alag line. Confirm: Friday at 7 at the cafe.
 
@@ -280,23 +282,23 @@ Prepone mat bolo. Can we move it earlier bolo. Sometime plan nahi hai.
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log "We will see, maybe…" guess kar lete hain. Kyun chhodun?
 ---
 Sometime mein din nahi hai. Thursday mein din hai. Sahi line: "Does Thursday at 7 work?"
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess kabhi fail hota hai: ek saath teen din pe confused maybe milta hai. Fix guess khatam karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Colleague ke liye Friday-deadline wali line kaisi sunegi?
 ---
 Deadline Friday hai. Line: "The deadline is Friday".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Woh Thursday at 7 wali line kaafi hai; blocker tabhi jab chahiye ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Bahar text-me-when-leave wali line kaise bolun, bina office shabdon ke?
 ---
 Nikalte waqt text kar dena. 8 baje dinner, hamare yahan.
 
@@ -304,10 +306,10 @@ Thursday 7, nahi to Friday 7, table book, confirm Friday 7.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Teen confusing options ki jagah ek meeting time dena mein shabd bhool jaun to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Atko to Let me think bolo, phir Thursday at 7 se line poori karo. Khamoshi mat rakho. Cheez ko kaam se batao; Thursday at 7 nazar mein rakho.
 
-Yeh time chalega ya doosra chunun? Doosre insaan ko turn dene se aap ko ek second milta hai.
+Yeh time chalega ya doosra chunun? Time chunta dost ko turn dene se woh second milta hai.
 :::
 

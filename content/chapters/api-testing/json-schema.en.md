@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A JSON schema is like the printed form that says which boxes must be filled and what belongs in each box. A form can arrive on time and still be useless if the fee box is empty or holds a word.
+
 Status 200 and the name Meera can both show up, and the fee can still be missing. The client will read the fee as a number and stop when the field is absent. An `equalTo(40)` on one path does check the type, but it cannot catch a missing key on a path you never wrote. A schema writes the list first: name is a string, and fee is an integer. Where you'll see this in a real job, a broken shape hides behind a 200, so the checker reads fields and types. An interviewer asks why an extra field does not fail.
 
 ## Definition

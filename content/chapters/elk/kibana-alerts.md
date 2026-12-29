@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Kibana alert us chowkidaar jaisa hota hai jise kaha gaya ho ki har minute gate pe galtiyaan gino aur tabhi ghanti bajao jab ginti zyada bani rahe. Ek akeli awaaz poori building ko nahi jagati.
+
 Kibana alert ek rule hoti hai jo scheduled interval par ek KQL filter chalati hai aur matching logs ke count ko threshold se compare karti hai. Hamare sample mein interval 1 minute (`1m`), window 5 minutes (`5m`), aur threshold `20` hai—yeh teeno seekhne ke liye choices hain, koi measured spike nahi, jiske baare mein aap [alerting](https://www.elastic.co/docs/explore-analyze/alerting) docs mein padh sakte ho.
 
 Rule ka naam `checkout-error-lesson` hai aur filter `level: "ERROR" and service: "checkout"` hai. Yahan Uber ka koi live alert nahi hai, aur is page par koi alert fire nahi hua hai.

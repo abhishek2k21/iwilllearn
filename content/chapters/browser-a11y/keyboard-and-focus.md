@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Keyboard focus woh idea hai jiska naam pehle lena chahiye. Keyboard focus woh control hai jo agli key lega. Tab use hilata hai, Enter activate karta hai, aur Escape layer band karta hai. Ola booking screen tab ke liye next, enter ke liye activate, aur click ke liye rejected print karti hai. Dialog band hone pe focus book pe laut ta hai. Khula dialog inside rehta hai. Gayab opener rejected hai. Focus ring rakho. Order banane ke liye positive tabIndex mat use karo. Skip link lamba header kood sakti hai. Bolte waqt tab ko enter se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Keyboard focus stage ki ek spotlight jaisa hota hai: Tab roshni hilata hai, Enter us actor ko bolne deta hai, aur Escape scene band karta hai.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Book ek div hai jo sirf click sunta hai, aur dialog focus wapas nahi laata. Keyboard path nahi hai, aur band hone ke baad user kho jaata hai. Button use karo, dialog ke andar tab roko, aur focus book pe lao. Ola ko bina pointer ke ride book karne dena chahiye. Main tab se chalta hoon, enter se activate karta hoon, aur dialog band hone pe focus wapas laata hoon.
+Keyboard focus woh control hai jo agli key lega. Tab use hilata hai, Enter activate karta hai, aur Escape layer band karta hai. Ola booking screen tab ke liye next, enter ke liye activate, aur click ke liye rejected print karti hai. Dialog band hone pe focus book pe laut ta hai. Khula dialog inside rehta hai. Gayab opener rejected hai. Focus ring rakho. Order banane ke liye positive tabIndex mat use karo. Skip link lamba header kood sakti hai.
+
+Book ek div hai jo sirf click sunta hai, aur dialog focus wapas nahi laata. Keyboard path nahi hai, aur band hone ke baad user kho jaata hai. Button use karo, dialog ke andar tab roko, aur focus book pe lao. Ola ko bina pointer ke ride book karne dena chahiye. Main tab se chalta hoon, enter se activate karta hoon, aur dialog band hone pe focus wapas laata hoon.
 
 ## 1. Keys
 

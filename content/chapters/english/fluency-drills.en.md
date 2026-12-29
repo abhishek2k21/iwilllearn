@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Give me a second. Here is the short version". Buy a second, then give the short version. Fluency is flow, not speed. Tell a story in four beats, then the same story in three, then in two. Do not speed up. Replace a long umm with a chunk: on the other hand, the short version, the next step. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+In the meeting you start speaking, a word gets stuck midway, and the whole line falls apart. Pausing is not wrong; just keep a pause line ready: "Give me a second. Here is the short version." Then restart with a shorter line.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will speak faster so nobody notices the freeze" into "Give me a second. Here is the short version". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "Give me a second. Here is the short version". Buy a second, then give the short version. Fluency is flow, not speed. Tell a story in four beats, then the same story in three, then in two. Do not speed up. Replace a long umm with a chunk: on the other hand, the short version, the next step. Say it first, rule later — the team will not wait while you check a chart for "short version".
+
+Work the refund-test story in standup in order: say it, build it, try three listeners, then repair "I will speak faster so nobody notices the freeze" into "Give me a second. Here is the short version". Record one take; check "short version" once, redo only that, then stop.
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "Give me a second. Here is the short version". Buy a second, then give the short version. Fluency is flow, not speed.
 
-Tell a story in four beats, then the same story in three, then in two. Do not speed up. Replace a long umm with a chunk: on the other hand, the short version, the next step. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Tell a story in four beats, then the same story in three, then in two. Do not speed up. Replace a long umm with a chunk: on the other hand, the short version, the next step. Say it today to the team, once, and stop. One fact is the whole job; if you start translating, restart from "short version".
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Locate yourself in the refund-test story in standup first. Each step has its own line, and "short version" belongs to one of them.
 
-Four: Four beats, the full story. Three: Three beats, the same facts. Two: Two beats, the short version. Chunk: A chunk instead of a long umm. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Give me a second. Here is the short version" again.
+Four: Four beats, the full story. Three: Three beats, the same facts. Two: Two beats, the short version. Chunk: A chunk instead of a long umm. Say the step you are on; if you stall, "Let me think," then back to "short version".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Do not break it into separate words until the chunk is easy. One sitting, ten mi
 
 One sitting, ten minutes.
 
-One sitting, ten minutes. One story, one recording, one fix. Do not start a second story until the first is smooth. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Give me a second. Here is the short version".
+One sitting, ten minutes. One story, one recording, one fix. Do not start a second story until the first is smooth. Say it slow, then as the team would hear it. If "second" slips, pause and come back to it.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep the the refund-test story in standup turn to four lines and look at the team, not paper.
 
-Here is the turn: Yesterday the refund test failed. I held the release. I reran it at four. It passed. Then ask: Do you want the short version or the detail? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: Yesterday the refund test failed. I held the release. I reran it at four. It passed. Then ask: Do you want the short version or the detail? Stop there — the team has the fact and the question. More lines dilute "short version".
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+The listener changes the wrapping in the refund-test story in standup; the fact inside stays.
 
-Office: "The short version: the tests failed, I held the release, the rerun passed." Street: "The short version: the cab is late, I am at the gate, I will take the metro." Home: "The short version: I am tired, dinner is simple, I will sleep by eleven." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "The short version: the tests failed, I held the release, the rerun passed." Street: "The short version: the cab is late, I am at the gate, I will take the metro." Home: "The short version: I am tired, dinner is simple, I will sleep by eleven." This one is for the team at work. The outside version — the late cab at the gate. At home: sleep by eleven. Pick the the refund-test story in standup version today; the other two can wait their turn.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "The short version: the tests failed, I held the release, the rerun pass
 
 Do not keep "I will speak faster so nobody notices the freeze". Keep "Give me a second. Here is the short version".
 
-Speed does not hide a freeze. It drops words. Take a second, then give the short version.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Speed does not hide a freeze. It drops words. Take a second, then give the short version.  That slip is word-for-word translation. Keep the repair ready, or the passed rerun drops out.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+One wrong pass to hear the slip, two right passes so "short version" sticks.
 
-If you stall on the repair, say "Let me think." and then "Give me a second. Here is the short version". Do not add a new fact in the two-beat version. Same story, fewer words.
+Stall mid-repair? "Let me think," then land on "short version". Do not add a new fact in the two-beat version. Same story, fewer words.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Wrong line aloud once, right line twice — so tomorrow in the refund-test story in standup your mouth picks "short version", not the slip.
 
 ### 5.1 The slip and the fix
 
@@ -88,129 +90,129 @@ voice: en-US
 line: Give me a second. Here is the short version | Speed does not hide a freeze. It drops words. Take a second, then give the short version.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+One line, one gap, your voice — with "short version" landing clean.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+One sitting, five to ten the refund-test story in standup lines, trailing the speaker. "short version" clean at 1× is the finish.
 
 :::speak
 voice: en-US
 line: Give me a second. Here is the short version. | Buy a second, then give the short version. Fluency is flow, not speed.
-line: The short version: the tests failed, I held the release, the rerun passed. | Use this with a teammate or a manager.
-line: The short version: the cab is late, I am at the gate, I will take the metro. | Use this outside, with a driver, a shop, or a stranger.
-line: The short version: I am tired, dinner is simple, I will sleep by eleven. | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Do you want the short version or the detail? | Ask this back so the other person has a turn.
-line: I held the release. | The second line of the short turn. Add it only if they are still listening.
+line: The short version: the tests failed, I held the release, the rerun passed. | At work, for the team.
+line: The short version: the cab is late, I am at the gate, I will take the metro. | Outside, at the late cab at the gate.
+line: The short version: I am tired, dinner is simple, I will sleep by eleven. | Home version — sleep by eleven.
+line: Let me think. | Your pause in the refund-test story in standup — then back to "short version".
+line: Do you want the short version or the detail? | Their turn now — ask and wait.
+line: I held the release. | Follow with the four o'clock rerun when the team wants more.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Check only this: a pause before "short version", stress on it, no long umm, and the four o'clock rerun still clear. One phone note, then stop.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "Give me a second. Here is the short version". Buy a second, then give the short version. Fluency is flow, not speed.
 - **2. How the line is built.** A chunk is said as one piece: as far as I know, the point is, I will follow up.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four lines for the refund-test story in standup; notes closed.
 - **4. The mistake and the repair.** Do not keep "I will speak faster so nobody notices the freeze". Keep "Give me a second. Here is the short version".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** "short version" carries the refund-test story in standup; swap it and the passed rerun drops out.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. You are in the refund-test story in standup. Give the team the line, "short version" and all.
 
 :::answer
-**Answer:** Model: Give me a second. Here is the short version. Do not change your city or your job in this first pass.
+**Answer:** Model: Give me a second. Here is the short version. "short version" stays; change nothing else this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "version" clear.
+2. Talking speed now, as in the refund-test story in standup.
 3. Keep this wording: Give me a second. Here is the short version
-4. If you stall, say Let me think, then finish the line.
+4. If "version" slips, pause, say Let me think, finish.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** First pass rule for the refund-test story in standup: "short version" verbatim — no improvising yet.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Office version next, "short version" still doing the work.
 
 :::answer
-**Answer:** Model: The short version: the tests failed, I held the release, the rerun passed. If an ending drops, say the line twice.
+**Answer:** Model: The short version: the tests failed, I held the release, the rerun passed. If "version" blurs, say that line again.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "version".
+2. Full pace, "short version" still clear.
 3. Keep this wording: The short version: the tests failed, I held the release, the rerun passed
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "version".
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** The team needs "version" audible — repeat the line if it faded.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the firm version, where "short version" does the work.
 
 :::answer
-**Answer:** Model: Give me a second. Here is the short version. A head shake is not a sentence.
+**Answer:** Model: Give me a second. Here is the short version. The team needs "short version" spoken, not gestured.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "version" land.
+2. Normal pace, as if to the team.
 3. Keep this wording: Give me a second. Here is the short version
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "version" and finish.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** In the refund-test story in standup, silence reads as agreement; "short version" in words does not.
 :::
 
-4. Turn it into a question.
+4. Your turn to ask the team one question, then silence.
 
 :::answer
-**Answer:** Model: Do you want the short version or the detail? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Do you want the short version or the detail? Question out, mouth shut — their answer next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "version" clear.
+2. Talking speed now, as in the refund-test story in standup.
 3. Keep this wording: Do you want the short version or the detail?
-4. If you stall, say Let me think, then finish the line.
+4. If "version" slips, pause, say Let me think, finish.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Let the team speak next — that answer is the point of asking.
 :::
 
-5. Repair the wrong line.
+5. Fix the slip out loud, the way the team should hear it.
 
 :::answer
 **Answer:** Model: Give me a second. Here is the short version. Speed does not hide a freeze. It drops words. Take a second, then give the short version.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "version".
+2. Full pace, "short version" still clear.
 3. Keep this wording: Give me a second. Here is the short version
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "version".
 
 **Edges:** Speed does not hide a freeze. It drops words. Take a second, then give the short version.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Say the line, then add the four o'clock rerun.
 
 :::answer
 **Answer:** Model: Give me a second. Here is the short version. I held the release. Do not add a new fact in the two-beat version. Same story, fewer words.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "version" land.
+2. Normal pace, as if to the team.
 3. Keep this wording: Give me a second. Here is the short version. I held the release.
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "version" and finish.
 
 **Edges:** Do not add a new fact in the two-beat version. Same story, fewer words.
 :::
 
 ## Assignment
 
-Today, say "Give me a second. Here is the short version" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not add a new fact in the two-beat version. Same story, fewer words.
+Today, in the refund-test story in standup, say "Give me a second. Here is the short version" to the team, then add the four o'clock rerun. Record it, listen once, redo only "short version". Do not add a new fact in the two-beat version. Same story, fewer words.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+In the refund-test story in standup I go blank halfway. Which line saves me?
 ---
 Keep this line ready: "Give me a second. Here is the short version". Buy a second, then give the short version. Fluency is flow, not speed. Tell a story in four beats, then the same story in three, then in two. Do not speed up. Replace a long umm with a chunk: on the other hand, the short version, the next step.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Mid-line blank: pause, breathe, land on "short version". Do not restart the refund-test story in standup.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Order check for the refund-test story in standup: Four, then Three?
 ---
 A chunk is said as one piece: as far as I know, the point is, I will follow up. Do not break it into separate words until the chunk is easy.
 
@@ -218,34 +220,34 @@ One sitting, ten minutes. One story, one recording, one fix. Do not start a seco
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+Why not just say "I will speak faster so nobody…"? People get it.
 ---
 Speed does not hide a freeze. It drops words. Take a second, then give the short version. The line to keep is: "Give me a second. Here is the short version".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+The team may guess — but guessing is how the passed rerun drops out. The right line spares them that work.
 :::
 
 :::qa
-What is one version of this line at work?
+What do I say to the team on a normal workday?
 ---
-Use this with a teammate or a manager. The line is: "The short version: the tests failed, I held the release, the rerun passed".
+For the team, on a workday. The line is: "The short version: the tests failed, I held the release, the rerun passed".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+At work, stop after that line. The four o'clock rerun is for when the team wants more.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+What changes at the late cab at the gate?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "The short version: the cab is late, I am at the gate, I will take the metro". Use this at home, with family or the people you live with. Say: "The short version: I am tired, dinner is simple, I will sleep by eleven".
+For the late cab at the gate, no office words. Say: "The short version: the cab is late, I am at the gate, I will take the metro". For home, where it is sleep by eleven. Say: "The short version: I am tired, dinner is simple, I will sleep by eleven".
 
 You can also use the short turn: Yesterday the refund test failed I held the release I reran it at four It passed
 :::
 
 :::qa
-What do I say if I forget a word?
+What if I forget "second" mid-line?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think" plus any honest word beats silence while the team waits.
 
-You can also ask: "Do you want the short version or the detail?" Giving the other person a turn buys you a second.
+You can also ask: "Do you want the short version or the detail?" Asking the team back buys you that second.
 :::
 

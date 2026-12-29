@@ -12,6 +12,8 @@ interview:
 
 ## Introduction
 
+SLF4J and Logback are like a standard plug socket and the wiring behind the wall: your code plugs into the socket shape, while the wiring decides where the current actually goes. Changing wiring does not mean rewiring every appliance.
+
 SLF4J is a logging facade (API) that your application code calls, while Logback is an underlying implementation that formats and writes each log line according to a pattern. Because this site does not bundle the Logback JAR, the runnable programs use `java.util.logging` and a tiny hand-rolled logger instead—see the JDK [Logger](https://docs.oracle.com/en/java/javase/21/docs/api/java.logging/java/util/logging/Logger.html) docs for details.
 
 Both programs print a correlation ID (`ord-1042` or `pay-77`), which ties together every log line belonging to a single request. These are lesson placeholders rather than real Swiggy order IDs.

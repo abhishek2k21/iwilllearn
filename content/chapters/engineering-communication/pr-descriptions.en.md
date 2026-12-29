@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+The reviewer opens your PR, sees only code, and asks why this change exists. Write three parts: what, why, how to test. "The tax bug charged twice. Tests are in the PR." The reviewer moves forward without asking.
+
 The first line in this chapter is: "What, why, how to test. The tax bug charged twice. Tests are in the PR". What, why, how to test. The tax bug charged twice. The tests are in the PR. The title names the problem. The body has why and the test steps. A screenshot when the UI changes. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Fixed stuff. Please check" into "Fix double charge on retry. Run the retry test. Risk is payments only". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

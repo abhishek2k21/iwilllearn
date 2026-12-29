@@ -18,6 +18,8 @@ Agar ek instance crash ho jaaye aur koi naya instance start na ho, to users ke l
 
 ## Definition
 
+Ek analogy se shuru karte hain: restaurant manager bheed dekhkar table badhata hai, lekin table ek had se zyada kabhi nahi lagte, aur bimar waiter ki jagah naya aa jaata hai. Auto Scaling group wahi manager hai: `MinSize` aur `MaxSize` woh had hain, unhealthy instance replace ho jaata hai.
+
 **Auto Scaling group (ASG)** ek AWS service hai jo EC2 instances ki count ko ek target number ke paas rakhti hai aur unhealthy ya band hue instances ko automatically replace karti hai. Yeh load balancer se bilkul alag hai: load balancer incoming traffic ko healthy targets tak bhejta hai, jabki ASG peeche chal rahe instances ki count manage karta hai.
 
 Neeche diye gaye chhote example mein `MinSize` `1`, `MaxSize` `2`, aur `DesiredCapacity` `1` rakha gaya hai. Yeh sirf seekhne ke liye safe defaults hain, kisi live load test ka result nahi. `HealthCheckType` `ELB` hai, `demo-orders-asg` ek placeholder naam hai, aur subnet ID, launch template ID, ya account ID is JSON mein jaan-boojh kar nahi daale gaye hain.

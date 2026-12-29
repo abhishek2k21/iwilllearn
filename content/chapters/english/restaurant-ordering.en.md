@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I will have the veg thali, less spicy, please". The veg thali, less spicy. Please at the end. A restaurant or a Zomato pickup counter. Order, one preference, the bill. Say a bottle of water, not one water. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The waiter is standing at your table, the menu is long, and you want a thali with less spice. Say one clear line: "I will have the veg thali, less spicy, please." The dish, the preference, please; order done.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Give me bill" into "Could we get the bill, please?" Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Begin with order plus preference, in one line: "I will have the veg thali, less spicy, please". The veg thali, less spicy. Please at the end. A restaurant or a Zomato pickup counter. Order, one preference, the bill. Say a bottle of water, not one water.
+
+Sequence: 'less spicy, please', order plus preference, three listeners, "Give me bill" into "Could we get the bill, please?". One phone take, ears on the final 'please'.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "I will have the veg thali, less spicy, please". The veg thali, less spicy. Please at the end.
+Open with order plus preference: "I will have the veg thali, less spicy, please". The veg thali, less spicy. Please at the end.
 
-A restaurant or a Zomato pickup counter. Order, one preference, the bill. Say a bottle of water, not one water. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+A restaurant or a Zomato pickup counter. Order, one preference, the bill. Say a bottle of water, not one water. Use the line once today, with the pre-meeting colleague. Leave them dish, spice, bill and nothing extra. If the sentence bends toward Hindi, return to 'less spicy, please'.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Do not start at the top of the flow. Start where order plus preference sits; that is what keeps 'less spicy, please' clean.
 
-Table: A table for two. Order: I will have the veg thali. Change: Less spicy. Bill: Could we get the bill? Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I will have the veg thali, less spicy, please" again.
+Table: A table for two. Order: I will have the veg thali. Change: Less spicy. Bill: Could we get the bill? Let the point choose the line. Lost? "Let me think." first, "I will have the veg thali, less spicy, please" second.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ I will have the veg thali. Less spicy. Water, please. Could we get the bill? If 
 
 If the order is wrong, stay calm.
 
-If the order is wrong, stay calm. This is not what I ordered. I asked for less spice. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I will have the veg thali, less spicy, please".
+If the order is wrong, stay calm. This is not what I ordered. I asked for less spice. First pass for accuracy on the final 'please', second for pace. Lost midway: "Let me think.", then "I will have the veg thali, less spicy, please".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four spoken lines, from memory, holding dish, spice, bill.
 
-Here is the turn: A table for two, please. I will have the veg thali. Less spicy, please. Could we get the bill? Then ask: Is the thali very spicy? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Out loud, to the pre-meeting colleague: A table for two, please. I will have the veg thali. Less spicy, please. Could we get the bill? Then ask: Is the thali very spicy? End on the question. The pre-meeting colleague can pull the next detail out of you.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Three rooms, one load of dish, spice, bill — the pre-meeting colleague first, then the parcel counter, then family ordering in.
 
-Office: "I will have whatever is quick. I have a meeting at two." Street: "Parcel, please. Not for here." Home: "We are ordering in. What do you want?" Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I will have whatever is quick. I have a meeting at two." Street: "Parcel, please. Not for here." Home: "We are ordering in. What do you want?" That version is for the pre-meeting colleague. Outside work, that one fits the parcel counter. At home, save that one for family ordering in. One room today. The other two versions of order plus preference wait their turn.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I will have whatever is quick. I have a meeting at two." Street: "Parce
 
 Do not keep "Give me bill". Keep "Could we get the bill, please?"
 
-Give me without please can sound sharp. Could we get is polite.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Give me without please can sound sharp. Could we get is polite.  Habit, not carelessness. Answer with 'less spicy, please' until order plus preference is automatic.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong once, right twice; last sound in your ear: the final 'please'.
 
-If you stall on the repair, say "Let me think." and then "I will have the veg thali, less spicy, please". If you have an allergy, say it first. I cannot eat nuts. Not after the food arrives.
+Lost the repair? "Let me think.", breathe, and land "I will have the veg thali, less spicy, please". If you have an allergy, say it first. I cannot eat nuts. Not after the food arrives.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Name the slip once, replace it with 'less spicy, please' twice. Tomorrow, the pre-meeting colleague gets that version.
 
 ### 5.1 The slip and the fix
 
@@ -94,11 +96,11 @@ line: Could we get the bill, please? | The polite form.
 line: I am hungry. | Hungry, not having hunger.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+One play, one repeat of 'less spicy, please', watching the final 'please'.
 
 ## 6. A real dialogue
 
-This is a conversation you can have today. Names are ordinary. Nothing here is a private script from a company. Read both parts, then cover one side and answer from memory.
+This exchange runs through the table-to-bill exchange, with ordinary names and no company script. Read both sides, cover one, and answer from memory — watch the final 'please'.
 
 ### 6.1 Listen, then speak
 
@@ -127,7 +129,7 @@ line: Server: Sure. | Close.
 
 ## 7. Hindi-to-English traps
 
-A trap is a line that is grammatical in your head because each English word replaced a Hindi word. Listeners still stumble. Say the right column, not the left.
+These traps are Hindi sentences with English words pasted in; the parcel counter still stumbles over them. Say the natural line, especially around 'less spicy, please'.
 
 ### 7.1 Do not say the left line
 
@@ -167,11 +169,11 @@ line: Server: I will replace it. | The fix.
 
 ### 8.2 Swap tomorrow
 
-Record yourself on the phone voice memo. Play it once. Mark one rushed word and one missing pause. Do not re-record ten times. One clean second take is enough.
+Record both sides of the table-to-bill exchange on the phone. Play it once, mark where the final 'please' rushed or a pause vanished, and do one clean second take.
 
 ## 9. Say it in three ways
 
-The fact stays the same. The tone changes. Casual is for a friend. Neutral is the line you can use with a neighbour or a colleague. Polite is for a stranger, a doctor, a bank, or a client.
+Dish, spice, bill stays fixed; only the tone moves. Casual suits a friend, neutral suits the parcel counter, and polite is for when respect matters more than speed.
 
 ### 9.1 Same fact, three tones
 
@@ -179,36 +181,36 @@ Ask for the bill.
 
 :::speak
 voice: en-US
-line: Bill, please. | Casual, with a friend.
-line: Could we get the bill? | Neutral, the everyday line.
-line: When you have a moment, could we get the bill? | Polite, when you need respect.
+line: Bill, please. | Casual, to ask for the bill with a friend.
+line: Could we get the bill? | Neutral, to ask for the bill every day.
+line: When you have a moment, could we get the bill? | Polite, to ask for the bill with respect.
 :::
 
 Ask for less spice.
 
 :::speak
 voice: en-US
-line: Less spicy. | Casual, with a friend.
-line: Could you make it less spicy? | Neutral, the everyday line.
-line: I would prefer it less spicy, if that is possible. | Polite, when you need respect.
+line: Less spicy. | Casual, to ask for less spice with a friend.
+line: Could you make it less spicy? | Neutral, to ask for less spice every day.
+line: I would prefer it less spicy, if that is possible. | Polite, to ask for less spice with respect.
 :::
 
 Say the order is wrong.
 
 :::speak
 voice: en-US
-line: This is not mine. | Casual, with a friend.
-line: This is not what I ordered. | Neutral, the everyday line.
-line: I am sorry, this is not what I ordered. Could you check? | Polite, when you need respect.
+line: This is not mine. | Casual, to say the order is wrong with a friend.
+line: This is not what I ordered. | Neutral, to say the order is wrong every day.
+line: I am sorry, this is not what I ordered. Could you check? | Polite, to say the order is wrong with respect.
 :::
 
 ### 9.2 Pick before you speak
 
-Before you speak, name the listener in your head: friend, colleague, or stranger. Then pick one of the three lines. Do not mix a casual opener with a polite request in the same breath.
+Name the listener first — friend, the parcel counter, or someone you must respect — then pick that tone for 'less spicy, please'. Do not open casual and close polite.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Ride half a second behind the voice for order plus preference. If a line trips you, drop to 0.75×, recover the final 'please', and climb back to 1×.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: I cannot eat nuts. | An allergy.
 line: Parcel, please. | Takeaway.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Listen back for the final 'please', one rushed word, and one missing pause around 'less spicy, please'. Write that down and end the drill.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "I will have the veg thali, less spicy, please". The veg thali, less spicy. Please at the end.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **1. Say the line first.** 'less spicy, please', like this: "I will have the veg thali, less spicy, please". The veg thali, less spicy. Please at the end.
+- **3. Three situations, one fact.** Four spoken lines, from memory, holding dish, spice, bill.
 - **4. The mistake and the repair.** Do not keep "Give me bill". Keep "Could we get the bill, please?"
-- **4. Edge.** Do not change your city or your job in this first pass.
-- **5. Edge.** If an ending drops, say the line twice.
+- **4. Edge.** Keep 'less spicy, please' unchanged this pass.
+- **5. Edge.** Blurred the final 'please'? Repeat once, slower.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'less spicy, please' to the pre-meeting colleague.
 
 :::answer
-**Answer:** Model: I will have the veg thali, less spicy, please. Do not change your city or your job in this first pass.
+**Answer:** Model: I will have the veg thali, less spicy, please. Keep 'less spicy, please' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'less spicy, please', slowly; watch the final 'please'.
+2. Talking pace, for the pre-meeting colleague.
 3. Keep this wording: I will have the veg thali, less spicy, please
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'less spicy, please'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'less spicy, please' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the pre-meeting colleague.
 
 :::answer
-**Answer:** Model: I will have whatever is quick. I have a meeting at two. If an ending drops, say the line twice.
+**Answer:** Model: I will have whatever is quick. I have a meeting at two. Blurred the final 'please'? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the pre-meeting colleague.
+2. Normal pace; order plus preference unchanged.
 3. Keep this wording: I will have whatever is quick. I have a meeting at two
-4. If you stall, say Let me think, then finish the line.
+4. Stall on order plus preference? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred the final 'please'? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean order plus preference line, once.
 
 :::answer
-**Answer:** Model: Could we get the bill, please? Say it once, clearly, and stop.
+**Answer:** Model: Could we get the bill, please? One clean pass at order plus preference, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land the final 'please'.
+2. Normal pace; do not rush the final 'please'.
 3. Keep this wording: Could we get the bill, please?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the final 'please'? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at order plus preference, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the parcel counter; hand over the turn.
 
 :::answer
-**Answer:** Model: Is the thali very spicy? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Is the thali very spicy? After the question, let the parcel counter answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the parcel counter again at normal pace; leave the gap empty.
 3. Keep this wording: Is the thali very spicy?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on order plus preference? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the parcel counter answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "Give me bill" out loud.
 
 :::answer
 **Answer:** Model: Could we get the bill, please? Give me without please can sound sharp. Could we get is polite.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: Could we get the bill, please?
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair the final 'please'.
 
 **Edges:** Give me without please can sound sharp. Could we get is polite.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Dish, spice, bill, plus one detail.
 
 :::answer
 **Answer:** Model: I will have the veg thali, less spicy, please. I will have the veg thali. If you have an allergy, say it first. I cannot eat nuts. Not after the food arrives.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Dish, spice, bill, slowly, two lines.
+2. Both lines at talking pace: dish, spice, bill.
 3. Keep this wording: I will have the veg thali, less spicy, please. I will have the veg thali.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land the final 'please'.
 
 **Edges:** If you have an allergy, say it first. I cannot eat nuts. Not after the food arrives.
 :::
 
 ## Assignment
 
-Today, say "I will have the veg thali, less spicy, please" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. If you have an allergy, say it first. I cannot eat nuts. Not after the food arrives.
+One assignment: "I will have the veg thali, less spicy, please" plus one detail, recorded once. Your only homework in the playback is the final 'please'. If you have an allergy, say it first. I cannot eat nuts. Not after the food arrives.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'less spicy, please'. First line?
 ---
 Keep this line ready: "I will have the veg thali, less spicy, please". The veg thali, less spicy. Please at the end. A restaurant or a Zomato pickup counter. Order, one preference, the bill. Say a bottle of water, not one water.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Say "Let me think.", find the final 'please' in your head, and finish the same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does order plus preference sit?
 ---
 A table for two. I will have the veg thali. Less spicy. Water, please. Could we get the bill?
 
@@ -335,34 +337,34 @@ If the order is wrong, stay calm. This is not what I ordered. I asked for less s
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"Give me bill" feels close enough. Why change it?
 ---
 Give me without please can sound sharp. Could we get is polite. The line to keep is: "Could we get the bill, please?"
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+A guessable line is a tax on family ordering in. 'less spicy, please' removes the tax and keeps dish, spice, bill intact.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use order plus preference with the pre-meeting colleague?
 ---
-Use this with a teammate or a manager. The line is: "I will have whatever is quick. I have a meeting at two".
+For the pre-meeting colleague. The line is: "I will have whatever is quick. I have a meeting at two".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+One line to the pre-meeting colleague is a complete update here. Padding it buries order plus preference.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the parcel counter or family ordering in, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "Parcel, please. Not for here". Use this at home, with family or the people you live with. Say: "We are ordering in. What do you want?"
+For the parcel counter. Say: "Parcel, please. Not for here". For family ordering in. Say: "We are ordering in. What do you want?"
 
 You can also use the short turn: A table for two, please I will have the veg thali Less spicy, please Could we get the bill?
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'less spicy, please'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Pause on "Let me think.", pick the everyday word, and finish. Chasing the perfect noun loses the parcel counter.
 
-You can also ask: "Is the thali very spicy?" Giving the other person a turn buys you a second.
+You can also ask: "Is the thali very spicy?" Handing the parcel counter that turn also buys you a second to find the final 'please'.
 :::
 

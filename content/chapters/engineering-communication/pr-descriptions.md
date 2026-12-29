@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Reviewer ne aapka PR khola, sirf code dikha, aur woh pooch raha hai yeh badlaav kyun hai. Teen hisse likho: kya, kyun, kaise test. "The tax bug charged twice. Tests are in the PR." Reviewer bina poochhe aage badhega.
+
 Is chapter ki pehli line yeh hai: "What, why, how to test. The tax bug charged twice. Tests are in the PR". Kya, kyun, kaise test. Tax bug ne do baar charge kiya. Tests PR mein hain. Title mein problem. Body mein why aur test steps. Screenshot tab jab UI ho. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Fixed stuff. Please check" ki jagah "Fix double charge on retry. Run the retry test. Risk is payments only". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

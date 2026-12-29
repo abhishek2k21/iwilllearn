@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+An artifact is like the sealed parcel a kitchen packs once, so the same food that was tasted is the food that travels. Cooking a fresh parcel at the destination risks a different dish entirely.
+
 Stages in one pipeline run share one workspace, so the next stage already sees the same bytes; the danger is later. Without an archive, the file dies with the workspace cleanup or the agent, and a deploy job then compiles again and can build a different file. That separates the jar the tests verified from the jar you ship. Where you'll see this in a real job: the build happens once, and that same artifact moves forward. An interviewer often asks about the archive path, an empty match, and a fingerprint. This chapter teaches that saved file.
 
 ## Definition

@@ -18,6 +18,8 @@ Agar koi container turant crash ho jaaye aur aap bina soche `docker rm` chala de
 
 ## Definition
 
+Ek analogy se shuru karte hain: doctor pehle pulse aur report dekhta hai, ilaaj baad mein karta hai. Report phenk kar mareez ko discharge kar dena matlab wajah kabhi nahi milegi. Container debugging bhi aisi hi hai: pehle status aur logs, `docker rm` sabse baad mein.
+
 Container tab rukta hai jab uska main process exit ho jaata hai. English mein isko container exit kehte hain. `docker ps -a` status aur exit code dikhata hai, `docker logs` stdout aur stderr dikhata hai, aur `docker inspect` ke `State` mein `Status`, `ExitCode`, `OOMKilled`, aur `Error` milte hain. `docker exec` sirf chalte hue container par kaam karta hai; ruke hue container par yeh fail ho jaata hai.
 
 Ek chhota example dekhein: exit code `137` ke saath `OOMKilled: false` ka matlab hai ki process ko memory limit ne nahi balki `SIGKILL` ne maara, jabki `OOMKilled: true` ka matlab cgroup ne memory zyada hone par kill kiya. Kabhi bhi sirf number dekh kar kahani mat banaiye.

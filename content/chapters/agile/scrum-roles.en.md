@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Scrum roles are like a film set where the producer chooses which scene matters most, the crew shoots it, and the coordinator clears the roadblocks. The coordinator is not the director of every shot.
+
 Without roles, everyone talks and nobody decides the order. The team waits, because two people call two different things first. Without that split, the cause of a delay stays hidden. An interviewer asks whether the scrum master is the boss, and who orders the backlog. Where you'll see this in a real job: the product owner puts refund status first, the team builds that page, and the scrum master gets a stuck test account opened.
 
 ## Definition

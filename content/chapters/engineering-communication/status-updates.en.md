@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+The weekly report holds only a colour, green, and your manager asks what green means. Open the colour into words: "Green: refunds are healthy. Yellow: the queue is slow. Red: charges are failing."
+
 The first line in this chapter is: "Green: refunds are healthy. Yellow: the queue is slow. Red: charges are failing". Green: refunds are healthy. Yellow: the queue is slow. Red: charges are failing. Write the colour in words. A reader who cannot see the colour should still understand. Impact, cause, next. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "All good, kind of, mostly fine I think" into "Yellow. The refund queue is slow. Next update at 5". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

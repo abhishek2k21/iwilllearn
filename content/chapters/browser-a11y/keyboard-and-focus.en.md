@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Keyboard focus is the idea to name first. Keyboard focus is the control that will receive the next key. Tab moves it, Enter activates it, and Escape closes a layer. An Ola booking screen prints next for tab, activate for enter, and rejected for click. When the dialog closes, focus returns to book. An open dialog stays inside. A missing opener is rejected. Keep the focus ring. Do not use a positive tabIndex to invent an order. A skip link can jump a long header. When you speak, keep tab separate from enter.
+Keyboard focus is like the single spotlight on a stage: Tab moves the light, Enter lets that actor speak, and Escape dims the scene.
 
-Retire this slip before it becomes a habit. Book is a div that only listens for click, and the dialog never returns focus. There is no keyboard path, and after close the user is lost. Use a button, trap tab inside the dialog, and return focus to book. Ola should let someone book a ride without a pointer. I move with tab, activate with enter, and return focus when a dialog closes.
+Keyboard focus is the control that will receive the next key. Tab moves it, Enter activates it, and Escape closes a layer. An Ola booking screen prints next for tab, activate for enter, and rejected for click. When the dialog closes, focus returns to book. An open dialog stays inside. A missing opener is rejected. Keep the focus ring. Do not use a positive tabIndex to invent an order. A skip link can jump a long header.
+
+Book is a div that only listens for click, and the dialog never returns focus. There is no keyboard path, and after close the user is lost. Use a button, trap tab inside the dialog, and return focus to book. Ola should let someone book a ride without a pointer. I move with tab, activate with enter, and return focus when a dialog closes.
 
 ## 1. Keys
 

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Ten minutes. Shadow, story, one real line, stop". Ten minutes. Shadow, a story, one real line, then stop. Ten to fifteen minutes. Two minutes of shadowing, three minutes of one story, three minutes of one role line, two minutes to record or to say it to a person. Do not add more. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+With your morning tea the phone is open and English practice has slipped to tomorrow, like it does every day. You do not need an hour, only ten minutes. Shadow a line, tell a short story, say one real line, then stop.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will practise for two hours on Sunday and skip the week" into "Ten minutes today. Shadow, story, one real line, stop". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "Ten minutes. Shadow, story, one real line, stop". Ten minutes. Shadow, a story, one real line, then stop. Ten to fifteen minutes. Two minutes of shadowing, three minutes of one story, three minutes of one role line, two minutes to record or to say it to a person. Do not add more. The rule follows the line: say "ten minutes" out loud in the ten tea minutes before you study why it works.
+
+For the ten tea minutes, keep this order — line first, pieces next, three listeners, then repair "I will practise for two hours on Sunday and skip the week" into "Ten minutes today. Shadow, story, one real line, stop". Record once, hunt for the rushed "ten minutes", say it clean, done.
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "Ten minutes. Shadow, story, one real line, stop". Ten minutes. Shadow, a story, one real line, then stop.
 
-Ten to fifteen minutes. Two minutes of shadowing, three minutes of one story, three minutes of one role line, two minutes to record or to say it to a person. Do not add more. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Ten to fifteen minutes. Two minutes of shadowing, three minutes of one story, three minutes of one role line, two minutes to record or to say it to a person. Do not add more. Today, in the ten tea minutes, say just that line to the one real person and stop. If Hindi word order creeps in, say it again — "ten minutes" first, grammar name never.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+In the ten tea minutes, pick the flow step you are actually on — jump ahead and "ten minutes" sounds off.
 
-Shadow: Speak along with the lines. Story: One problem, one result. Role: A driver, a recruiter, or a server. Stop: Stop at ten minutes. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Ten minutes. Shadow, story, one real line, stop" again.
+Shadow: Speak along with the lines. Story: One problem, one result. Role: A driver, a recruiter, or a server. Stop: Stop at ten minutes. Speak from your step only. Lost? Buy a second, return to "ten minutes".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Story: one problem and a result from yesterday. Role: a driver, a recruiter, or 
 
 Keep the same time, morning or night.
 
-Keep the same time, morning or night. If the slot moves every day, the habit does not form. Set a timer on the phone. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Ten minutes. Shadow, story, one real line, stop".
+Keep the same time, morning or night. If the slot moves every day, the habit does not form. Set a timer on the phone. Slow once, talking speed once — "ten minutes" clear both times. Stall? "Let me think," then finish.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+This turn is four lines, no notes: the ten tea minutes in miniature.
 
-Here is the turn: Two minutes of shadow. Three minutes, one story. Three minutes, one role. Two minutes, one real person or one recording. Then ask: Which ten minutes today? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: Two minutes of shadow. Three minutes, one story. Three minutes, one role. Two minutes, one real person or one recording. Then ask: Which ten minutes today? That closes the ten tea minutes. A fifth line only if the one real person asks for one.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Watch "ten minutes" survive three listeners: work, street, home.
 
-Office: "I will say my blocker out loud before standup." Street: "I will say the gate line before I sit in the cab." Home: "I will tell the day in four lines at dinner." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I will say my blocker out loud before standup." Street: "I will say the gate line before I sit in the cab." Home: "I will tell the day in four lines at dinner." This one is for the one real person at work. The outside version — the cab gate line. At home: the day in four lines. Choose one of the three for today. "ten minutes" in one real ear beats three rehearsals.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I will say my blocker out loud before standup." Street: "I will say the
 
 Do not keep "I will practise for two hours on Sunday and skip the week". Keep "Ten minutes today. Shadow, story, one real line, stop".
 
-A long Sunday does not win the week. Ten minutes a day does.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+A long Sunday does not win the week. Ten minutes a day does.  "I will practise for two…" is Hindi wearing English words; in the ten tea minutes it costs you, because Sunday replaces the week's habit.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong once, right twice. The one real person should only ever hear the right one.
 
-If you stall on the repair, say "Let me think." and then "Ten minutes. Shadow, story, one real line, stop". If you miss a day, do the same ten minutes the next day. Do not build a debt of two days.
+Lost in the ten tea minutes? Buy a second and finish with "ten minutes". If you miss a day, do the same ten minutes the next day. Do not build a debt of two days.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Read "I will practise for two hours…" once, "Ten minutes today. Shadow, story, one…" twice. The reason between them is your guardrail in the ten tea minutes.
 
 ### 5.1 The slip and the fix
 
@@ -88,130 +90,130 @@ voice: en-US
 line: Ten minutes today. Shadow, story, one real line, stop | A long Sunday does not win the week. Ten minutes a day does.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Listen first, then say it back to the one real person in the pause. Eyes off the next line.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak with the voice, not after it. Slow to 0.75× only where "shadow" breaks in the ten tea minutes.
 
 :::speak
 voice: en-US
 line: Ten minutes. Shadow, story, one real line, stop. | Ten minutes. Shadow, a story, one real line, then stop.
-line: I will say my blocker out loud before standup. | Use this with a teammate or a manager.
-line: I will say the gate line before I sit in the cab. | Use this outside, with a driver, a shop, or a stranger.
-line: I will tell the day in four lines at dinner. | Use this at home, with family or the people you live with.
+line: I will say my blocker out loud before standup. | At work, for the one real person.
+line: I will say the gate line before I sit in the cab. | Outside, at the cab gate line.
+line: I will tell the day in four lines at dinner. | Home version — the day in four lines.
 line: Ten minutes today. Shadow, story, one real line, stop. | A long Sunday does not win the week. Ten minutes a day does.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Which ten minutes today? | Ask this back so the other person has a turn.
-line: Three minutes, one story. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | Your pause in the ten tea minutes — then back to "ten minutes".
+line: Which ten minutes today? | Hand the ten tea minutes back to the one real person with this.
+line: Three minutes, one story. | The detail line: yesterday's story. Optional if the point landed.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Pace steady, "shadow" unrushed, ending audible. That is the whole checklist for the ten tea minutes.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "Ten minutes. Shadow, story, one real line, stop". Ten minutes. Shadow, a story, one real line, then stop.
 - **2. How the line is built.** Shadow: the speak lines of a chapter, at 0.75 if you freeze, then at 1.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four lines, no notes, the one real person listening.
 - **4. The mistake and the repair.** Do not keep "I will practise for two hours on Sunday and skip the week". Keep "Ten minutes today. Shadow, story, one real line, stop".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep "ten minutes" exact in the ten tea minutes — drop it and Sunday replaces the week's habit.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. In the ten tea minutes, say your line to the one real person, with "ten minutes" clear.
 
 :::answer
-**Answer:** Model: Ten minutes. Shadow, story, one real line, stop. Do not change your city or your job in this first pass.
+**Answer:** Model: Ten minutes. Shadow, story, one real line, stop. Do not improvise around "ten minutes" yet.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "minutes" land — timer running.
+2. Normal pace, as if to the one real person.
 3. Keep this wording: Ten minutes. Shadow, story, one real line, stop
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "minutes" and finish — timer running.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep the wording; in the ten tea minutes a swapped "ten minutes" is how Sunday replaces the week's habit.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Same move at work — say it as the one real person would hear it.
 
 :::answer
-**Answer:** Model: I will say my blocker out loud before standup. If an ending drops, say the line twice.
+**Answer:** Model: I will say my blocker out loud before standup. Guard "blocker" — repeat if it drops.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "blocker" clear — timer running.
+2. Talking speed now, as in the ten tea minutes.
 3. Keep this wording: I will say my blocker out loud before standup
-4. If you stall, say Let me think, then finish the line.
+4. If "blocker" slips, pause, say Let me think, finish — timer running.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** In the ten tea minutes, a dropped "blocker" is how Sunday replaces the week's habit; say it again clean.
 :::
 
-3. Say the negative, so the no is clear.
+3. Give the version the one real person cannot misread.
 
 :::answer
-**Answer:** Model: Ten minutes today. Shadow, story, one real line, stop. A head shake is not a sentence.
+**Answer:** Model: Ten minutes today. Shadow, story, one real line, stop. Words, not a head shake — "ten minutes" must be heard.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "minutes".
+2. Full pace, "ten minutes" still clear.
 3. Keep this wording: Ten minutes today. Shadow, story, one real line, stop
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "minutes".
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Nodding here is how Sunday replaces the week's habit. Say the line.
 :::
 
-4. Turn it into a question.
+4. Ask the question that hands the ten tea minutes back to the one real person.
 
 :::answer
-**Answer:** Model: Which ten minutes today? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Which ten minutes today? Ask the one real person, then wait.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "minutes" land — timer running.
+2. Normal pace, as if to the one real person.
 3. Keep this wording: Which ten minutes today?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "minutes" and finish — timer running.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Answering it yourself ends the ten tea minutes; waiting keeps it alive.
 :::
 
-5. Repair the wrong line.
+5. The wrong line was just spoken in the ten tea minutes. Answer with the right one.
 
 :::answer
 **Answer:** Model: Ten minutes today. Shadow, story, one real line, stop. A long Sunday does not win the week. Ten minutes a day does.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "minutes" clear.
+2. Talking speed now, as in the ten tea minutes.
 3. Keep this wording: Ten minutes today. Shadow, story, one real line, stop
-4. If you stall, say Let me think, then finish the line.
+4. If "minutes" slips, pause, say Let me think, finish.
 
 **Edges:** A long Sunday does not win the week. Ten minutes a day does.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Line plus proof — finish with yesterday's story.
 
 :::answer
 **Answer:** Model: Ten minutes. Shadow, story, one real line, stop. Three minutes, one story. If you miss a day, do the same ten minutes the next day. Do not build a debt of two days.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "minutes".
+2. Full pace, "ten minutes" still clear.
 3. Keep this wording: Ten minutes. Shadow, story, one real line, stop. Three minutes, one story.
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "minutes".
 
 **Edges:** If you miss a day, do the same ten minutes the next day. Do not build a debt of two days.
 :::
 
 ## Assignment
 
-Today, say "Ten minutes. Shadow, story, one real line, stop" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. If you miss a day, do the same ten minutes the next day. Do not build a debt of two days.
+Your assignment is the ten tea minutes itself — the line to the one real person, then yesterday's story. Record, check "ten minutes", stop. If you miss a day, do the same ten minutes the next day. Do not build a debt of two days.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze in the ten tea minutes. Which line do I keep ready?
 ---
 Keep this line ready: "Ten minutes. Shadow, story, one real line, stop". Ten minutes. Shadow, a story, one real line, then stop. Ten to fifteen minutes. Two minutes of shadowing, three minutes of one story, three minutes of one role line, two minutes to record or to say it to a person. Do not add more.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+If you stall, buy a second and return to "ten minutes". The one real person is still listening.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Does Shadow come before Story here, or after?
 ---
 Shadow: the speak lines of a chapter, at 0.75 if you freeze, then at 1. Story: one problem and a result from yesterday. Role: a driver, a recruiter, or a server. Record: one take.
 
@@ -219,34 +221,34 @@ Keep the same time, morning or night. If the slot moves every day, the habit doe
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+Is "I will practise for two hours…" really so bad? They understood me.
 ---
 A long Sunday does not win the week. Ten minutes a day does. The line to keep is: "Ten minutes today. Shadow, story, one real line, stop".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+They got it this time. Next time in the ten tea minutes, the same slip is how Sunday replaces the week's habit.
 :::
 
 :::qa
-What is one version of this line at work?
+How does this sound at work, to the one real person?
 ---
-Use this with a teammate or a manager. The line is: "I will say my blocker out loud before standup".
+For the one real person, on a workday. The line is: "I will say my blocker out loud before standup".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That line to the one real person is enough; add yesterday's story only if they ask.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+How do I say it at the cab gate line, without office words?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I will say the gate line before I sit in the cab". Use this at home, with family or the people you live with. Say: "I will tell the day in four lines at dinner".
+For the cab gate line, no office words. Say: "I will say the gate line before I sit in the cab". For home, where it is the day in four lines. Say: "I will tell the day in four lines at dinner".
 
 You can also use the short turn: Two minutes of shadow Three minutes, one story Three minutes, one role Two minutes, one real person or one recording
 :::
 
 :::qa
-What do I say if I forget a word?
+Blank on "shadow" — how do I keep going?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Buy a second, swap "shadow" for a simpler word, and finish the line to the one real person.
 
-You can also ask: "Which ten minutes today?" Giving the other person a turn buys you a second.
+You can also ask: "Which ten minutes today?" The turn you hand over is thinking time in the ten tea minutes.
 :::
 

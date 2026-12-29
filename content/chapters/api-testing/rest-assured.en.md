@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+REST Assured reads like a three-line story: set the scene, do the action, check the result. Keeping those three beats apart means a failure points at the beat that broke.
+
 A Java test needs the request and the check in one method. If you mix setup, the call, and the assert on one long line, the fail loses its place. Given keeps the base address, when reads the path, and then checks the status and the name. Where you'll see this in a real job, a tester reads that chain from top to bottom, so 200 and Meera sit on then. An interviewer asks whether a wrong number blames the setup or the check.
 
 ## Definition

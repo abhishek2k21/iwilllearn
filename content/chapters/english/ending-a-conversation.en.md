@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I have to get back to a release. Let us talk at 4". You have to get back to a release. Talk at 4. Close it, do not slam it. A reason, a next time, goodbye. I have to go is for now. Let us talk at 4 is the next point. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The corridor chat has stretched long and your release call is in five minutes. Walking away without a word feels rude. Give the reason and a new time: "I have to get back to a release. Let us talk at 4."
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Okay okay bye bye bye I go now" into "I have to get back to a release. Let us talk at 4". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "I have to get back to a release. Let us talk at 4". You have to get back to a release. Talk at 4. Close it, do not slam it. A reason, a next time, goodbye. I have to go is for now. Let us talk at 4 is the next point.
+
+Practise the chat ending for the release in this order: the line, how it is built, the three listeners, then repair "Okay okay bye bye bye I go now" into "I have to get back to a release. Let us talk at 4".
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I have to get back to a release. Let us talk at 4". You have to get back to a release. Talk at 4. Close it, do not slam it.
 
-A reason, a next time, goodbye. I have to go is for now. Let us talk at 4 is the next point. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+A reason, a next time, goodbye. I have to go is for now. Let us talk at 4 is the next point. Try it on the colleague back at 4 today and stop there. They need "at 4" clear, not the name of the rule behind it.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Find your step in the chat ending for the release before you speak; the wrong step makes "at 4" land oddly.
 
-Useful: This was useful. Reason: I have to get back. Next: Let us talk at 4. Bye: One bye. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I have to get back to a release. Let us talk at 4" again.
+Useful: This was useful. Reason: I have to get back. Next: Let us talk at 4. Bye: One bye. One step, one line. Stall in the chat ending for the release? "Let me think," then "at 4" again.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ I have to get back to the release. Let us talk at 4. Bye. Do not say okay okay b
 
 Do not say okay okay bye bye bye.
 
-Do not say okay okay bye bye bye. One bye is enough. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I have to get back to a release. Let us talk at 4".
+Do not say okay okay bye bye bye. One bye is enough. Two passes: careful, then natural. The second pass is the the chat ending for the release version.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four lines carry the chat ending for the release. Notes closed — the colleague back at 4 is waiting.
 
-Here is the turn: This was useful. I have to get back to the release. Let us talk at 4. Bye. Then ask: Is 4 a good time to pick this up? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: This was useful. I have to get back to the release. Let us talk at 4. Bye. Then ask: Is 4 a good time to pick this up? Enough for the chat ending for the release. Wait for their answer before adding anything.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Same fact in the chat ending for the release, three listeners — the line bends, "at 4" does not.
 
-Office: "I have a hard stop at 3. Let us take the rest tomorrow." Street: "I need to catch this metro. Message me the rest." Home: "I am tired. Let us finish this in the morning." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I have a hard stop at 3. Let us take the rest tomorrow." Street: "I need to catch this metro. Message me the rest." Home: "I am tired. Let us finish this in the morning." This one is for the colleague back at 4 at work. The outside version — the metro you must catch. At home: finishing in the morning. One listener today — start with the colleague back at 4. Stacking all three teaches none.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I have a hard stop at 3. Let us take the rest tomorrow." Street: "I nee
 
 Do not keep "Okay okay bye bye bye I go now". Keep "I have to get back to a release. Let us talk at 4".
 
-Three byes and I go now sound rushed and unfinished.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Three byes and I go now sound rushed and unfinished.  It sounds translated because it is. In front of the colleague back at 4, that is how the work stays hanging.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Say "Okay okay bye bye bye…" once, then the repair twice — the second repair is your the chat ending for the release line.
 
-If you stall on the repair, say "Let me think." and then "I have to get back to a release. Let us talk at 4". Do not cut off unfinished work without a next time.
+If the repair breaks, pause, breathe, restart from "at 4". Do not cut off unfinished work without a next time.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Hear the slip once, then drill the repair twice. That order is what stops the slip returning in the chat ending for the release.
 
 ### 5.1 The slip and the fix
 
@@ -94,11 +96,11 @@ line: I have to go. | Plain.
 line: Let us talk at 4. | A time.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Press play and repeat "I have to get back to…" into the gap. Do not read ahead.
 
 ## 6. A real dialogue
 
-This is a conversation you can have today. Names are ordinary. Nothing here is a private script from a company. Read both parts, then cover one side and answer from memory.
+The full the chat ending for the release exchange, both voices. Then hide one side and hold your own.
 
 ### 6.1 Listen, then speak
 
@@ -127,7 +129,7 @@ line: Priya: Bye. | She ends too.
 
 ## 7. Hindi-to-English traps
 
-A trap is a line that is grammatical in your head because each English word replaced a Hindi word. Listeners still stumble. Say the right column, not the left.
+Left column: what your head builds. Right column: what the colleague back at 4 needs to hear.
 
 ### 7.1 Do not say the left line
 
@@ -166,11 +168,11 @@ line: You: Bye. | One bye.
 
 ### 8.2 Swap tomorrow
 
-Record yourself on the phone voice memo. Play it once. Mark one rushed word and one missing pause. Do not re-record ten times. One clean second take is enough.
+Record both sides of the chat ending for the release; mark where "at 4" rushed, fix that one take, stop.
 
 ## 9. Say it in three ways
 
-The fact stays the same. The tone changes. Casual is for a friend. Neutral is the line you can use with a neighbour or a colleague. Polite is for a stranger, a doctor, a bank, or a client.
+Three tones for the chat ending for the release: short for a friend, plain for the colleague back at 4, careful for a stranger.
 
 ### 9.1 Same fact, three tones
 
@@ -178,35 +180,35 @@ Say you have to go.
 
 :::speak
 voice: en-US
-line: I have to go. | Casual, with a friend.
-line: I have to get back to the release. | Neutral, the everyday line.
-line: I need to get back to the release. Could we stop here? | Polite, when you need respect.
+line: I have to go. | Casual — say you have to go, friend to friend.
+line: I have to get back to the release. | Neutral — say you have to go, for the colleague back at 4.
+line: I need to get back to the release. Could we stop here? | Polite — say you have to go, with respect.
 :::
 
 Set the next time.
 
 :::speak
 voice: en-US
-line: Talk at 4? | Casual, with a friend.
-line: Let us talk at 4. | Neutral, the everyday line.
-line: Could we pick this up at 4? | Polite, when you need respect.
+line: Talk at 4? | Casual — set the next time, friend to friend.
+line: Let us talk at 4. | Neutral — set the next time, for the colleague back at 4.
+line: Could we pick this up at 4? | Polite — set the next time, with respect.
 :::
 
 Say goodbye.
 
 :::speak
 voice: en-US
-line: Bye. | Casual, with a friend.
-line: Bye. Talk at 4. | Polite, when you need respect.
+line: Bye. | Casual — say goodbye, friend to friend.
+line: Bye. Talk at 4. | Polite — say goodbye, with respect.
 :::
 
 ### 9.2 Pick before you speak
 
-Before you speak, name the listener in your head: friend, colleague, or stranger. Then pick one of the three lines. Do not mix a casual opener with a polite request in the same breath.
+Pick the tone for the colleague back at 4 before the first word. Mixing tones mid-line is how the work stays hanging.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadow the the chat ending for the release lines a beat behind the voice, five to ten at a time. If "at 4" slips, drop to 0.75×, then back to 1×.
 
 :::speak
 voice: en-US
@@ -220,112 +222,112 @@ line: Talk at 4. | Confirm.
 line: Bye. | One goodbye.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+For the chat ending for the release: "at 4" stressed, commas breathed, the release waiting not swallowed. Note one thing and stop.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "I have to get back to a release. Let us talk at 4". You have to get back to a release. Talk at 4. Close it, do not slam it.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The chat ending for the release turn, in four lines, from memory.
 - **4. The mistake and the repair.** Do not keep "Okay okay bye bye bye I go now". Keep "I have to get back to a release. Let us talk at 4".
-- **4. Edge.** Do not change your city or your job in this first pass.
-- **5. Edge.** If an ending drops, say the line twice.
+- **4. Edge.** In the chat ending for the release, guard "at 4": without it, the work stays hanging.
+- **5. Edge.** Before you close, lock the next step: always keep the time in "Let us talk at 4".
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Open the chat ending for the release with your line; land on "at 4".
 
 :::answer
-**Answer:** Model: I have to get back to a release. Let us talk at 4. Do not change your city or your job in this first pass.
+**Answer:** Model: I have to get back to a release. Let us talk at 4. Keep "at 4" exactly as written this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "release".
+2. Full pace, "at 4" still clear.
 3. Keep this wording: I have to get back to a release. Let us talk at 4
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "release".
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** In the chat ending for the release, verbatim first — "at 4" is the part the colleague back at 4 must hear.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Now the work version, the one the colleague back at 4 hears on a normal day.
 
 :::answer
-**Answer:** Model: I have a hard stop at 3. Let us take the rest tomorrow. If an ending drops, say the line twice.
+**Answer:** Model: I have a hard stop at 3. Let us take the rest tomorrow. "tomorrow" swallowed? Repeat the line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "tomorrow" land.
+2. Normal pace, as if to the colleague back at 4.
 3. Keep this wording: I have a hard stop at 3. Let us take the rest tomorrow
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "tomorrow" and finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Check "tomorrow" on playback; blurry means one more pass.
 :::
 
-3. Say the negative, so the no is clear.
+3. Now the clear version — no nod, just "at 4" in words.
 
 :::answer
-**Answer:** Model: I have to get back to a release. Let us talk at 4. A head shake is not a sentence.
+**Answer:** Model: I have to get back to a release. Let us talk at 4. Say it in words; a nod will not carry "at 4".
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "release" clear — back to it at 4.
+2. Talking speed now, as in the chat ending for the release.
 3. Keep this wording: I have to get back to a release. Let us talk at 4
-4. If you stall, say Let me think, then finish the line.
+4. If "release" slips, pause, say Let me think, finish — back to it at 4.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** A gesture cannot say "at 4" to the colleague back at 4. Use the sentence.
 :::
 
-4. Turn it into a question.
+4. End with the question the colleague back at 4 has to answer.
 
 :::answer
-**Answer:** Model: Is 4 a good time to pick this up? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Is 4 a good time to pick this up? Put it to the colleague back at 4 and stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "good".
+2. Full pace, "at 4" still clear.
 3. Keep this wording: Is 4 a good time to pick this up?
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "good".
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** In the chat ending for the release, the pause after the question is where the colleague back at 4 answers. Do not fill it.
 :::
 
-5. Repair the wrong line.
+5. Repair it: someone in the chat ending for the release just said the wrong version.
 
 :::answer
 **Answer:** Model: I have to get back to a release. Let us talk at 4. Three byes and I go now sound rushed and unfinished.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "unfinished" land.
+2. Normal pace, as if to the colleague back at 4.
 3. Keep this wording: I have to get back to a release. Let us talk at 4
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "unfinished" and finish.
 
 **Edges:** Three byes and I go now sound rushed and unfinished.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Two lines: the main one, then the release waiting.
 
 :::answer
 **Answer:** Model: I have to get back to a release. Let us talk at 4. I have to get back to the release. Do not cut off unfinished work without a next time.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "unfinished" clear.
+2. Talking speed now, as in the chat ending for the release.
 3. Keep this wording: I have to get back to a release. Let us talk at 4. I have to get back to the release.
-4. If you stall, say Let me think, then finish the line.
+4. If "unfinished" slips, pause, say Let me think, finish.
 
 **Edges:** Do not cut off unfinished work without a next time.
 :::
 
 ## Assignment
 
-Today, say "I have to get back to a release. Let us talk at 4" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not cut off unfinished work without a next time.
+Use it today: "I have to get back to a release. Let us talk at 4" to the colleague back at 4, plus the release waiting. One recording, one listen, fix "at 4" only. Do not cut off unfinished work without a next time.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+What is my rescue line for the chat ending for the release?
 ---
 Keep this line ready: "I have to get back to a release. Let us talk at 4". You have to get back to a release. Talk at 4. Close it, do not slam it. A reason, a next time, goodbye. I have to go is for now. Let us talk at 4 is the next point.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Freeze in the chat ending for the release? "Let me think," then back to "at 4" — same line, no new story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+In the chat ending for the release, what comes first — Useful or Reason?
 ---
 This was useful. I have to get back to the release. Let us talk at 4. Bye.
 
@@ -333,34 +335,34 @@ Do not say okay okay bye bye bye. One bye is enough.
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"Okay okay bye bye bye I…" feels close enough in the chat ending for the release. Why change?
 ---
 Three byes and I go now sound rushed and unfinished. The line to keep is: "I have to get back to a release. Let us talk at 4".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Understood is not the same as clear: in the chat ending for the release, the guess is where the work stays hanging.
 :::
 
 :::qa
-What is one version of this line at work?
+Work version, please — the one for the colleague back at 4.
 ---
-Use this with a teammate or a manager. The line is: "I have a hard stop at 3. Let us take the rest tomorrow".
+At work, for the colleague back at 4. The line is: "I have a hard stop at 3. Let us take the rest tomorrow".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+One line for the colleague back at 4, then wait. Extra detail is how the work stays hanging.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+And outside work, at the metro you must catch?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I need to catch this metro. Message me the rest". Use this at home, with family or the people you live with. Say: "I am tired. Let us finish this in the morning".
+Outside, at the metro you must catch. Say: "I need to catch this metro. Message me the rest". Home version — finishing in the morning. Say: "I am tired. Let us finish this in the morning".
 
 You can also use the short turn: This was useful I have to get back to the release Let us talk at 4 Bye
 :::
 
 :::qa
-What do I say if I forget a word?
+"get back" slips my mind in the chat ending for the release. Then what?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Say "Let me think," then a plain word for "get back". The perfect noun is not coming to the chat ending for the release.
 
-You can also ask: "Is 4 a good time to pick this up?" Giving the other person a turn buys you a second.
+You can also ask: "Is 4 a good time to pick this up?" Their answer gives you time to find "get back".
 :::
 

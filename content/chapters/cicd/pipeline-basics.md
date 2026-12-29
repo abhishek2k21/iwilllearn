@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Pipeline us assembly line jaisi hoti hai jahan har station ko piece pass karna padta hai tabhi agla station use chhoota hai. Fail hua check line rok deta hai, toote piece ko pack hone nahi deta.
+
 Bina pipeline ke har laptop pe alag test command chalti hai, aur fail hua test package step ko nahi rokta. Aap ek change ko compile, test, aur package ke fixed order se nahi guzaar paate. Asli job mein pull request tabhi merge hoti hai jab yahi checks green hon. Interviewer poochta hai ki ek step fail hone par agla step kyun ruk jaata hai. Yeh chapter wahi order aur rukne ka rule sikhata hai.
 
 ## Definition

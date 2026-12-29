@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Please drop me at the gate, not on the main road". The drop is the gate, not the main road. Change the place name for your own city. Cab, bus, shop, food, address. Put in your own landmark. Change the blue board to the colour of your own gate. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+You are in a cab, the driver is stopping on the main road, and your gate is inside. When everyday city lines are ready, you do not need gestures: "Please drop me at the gate, not on the main road."
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will recite every direction line in the cab" into "Please drop me at the gate. It is near the metro". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "Please drop me at the gate, not on the main road". The drop is the gate, not the main road. Change the place name for your own city. Cab, bus, shop, food, address. Put in your own landmark. Change the blue board to the colour of your own gate.
+
+Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will recite every direction line in the cab" into "Please drop me at the gate. It is near the metro".
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "Please drop me at the gate, not on the main road". The drop is the gate, not the main road. Change the place name for your own city.
 
-Cab, bus, shop, food, address. Put in your own landmark. Change the blue board to the colour of your own gate. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Cab, bus, shop, food, address. Put in your own landmark. Change the blue board to the colour of your own gate. Today, try it once while telling a cab driver the gate, not the main road, then stop. Leave a cab driver at the main road with the point, not a grammar label. Translating? Restart from gate.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Name your point first: place first, landmark next, payment or preference last. Wrong point, off-sounding line.
 
-Place: The society or the station. Landmark: What they can see: metro, board, gate. Pay: App or cash. Stop: Two lines, then quiet. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Please drop me at the gate, not on the main road" again.
+Place: The society or the station. Landmark: What they can see: metro, board, gate. Pay: App or cash. Stop: Two lines, then quiet. Say that point's line, then let a cab driver at the main road react. If you stall, use "Let me think." and then say "Please drop me at the gate, not on the main road" again.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Replace Palm Residency with your society. Replace the metro with your stop. Use 
 
 Use the price lines in a shop where the rate is not printed as final.
 
-Use the price lines in a shop where the rate is not printed as final. Do not bargain a fixed online price. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Please drop me at the gate, not on the main road".
+Use the price lines in a shop where the rate is not printed as final. Do not bargain a fixed online price. Say it slow once, then normal, gate clear both times. If you stall, say "Let me think." and then return to "Please drop me at the gate, not on the main road".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Say gate not main road, visitor parking on the left, near the metro, and a landmark if the phone dies, in order, no notes.
 
-Here is the turn: Please take a left. Drop me at the gate. How much is this? I need a receipt. Then ask: What is the landmark if the phone dies? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: Please take a left. Drop me at the gate. How much is this? I need a receipt. Then ask: What is the landmark if the phone dies? That covers telling a cab driver the gate, not the main road; add more only if asked.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+One point, three audiences: a cab driver at the main road, a guard at visitor parking, and a shopkeeper at the counter.
 
-Office: "Visitor parking is on the left." Street: "How much to the station?" Home: "Please call when you arrive." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "Visitor parking is on the left." Street: "How much to the station?" Home: "Please call when you arrive." Use the visitor-parking version for a guard. Outside, use the how-much-to-the-station version. At home, use the call-when-you-arrive version at home. Practise one today: the visitor-parking version for a guard.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "Visitor parking is on the left." Street: "How much to the station?" Hom
 
 Do not keep "I will recite every direction line in the cab". Keep "Please drop me at the gate. It is near the metro".
 
-A driver needs two lines, not twenty.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+A driver needs two lines, not twenty.  Word-for-word translation causes it; hear "Please drop me at the…" in your voice instead.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Do not rehearse "I will recite every…". Hear it once; give the fix two passes.
 
 If you stall on the repair, say "Let me think." and then "Please drop me at the gate, not on the main road". Give the full address for a delivery. Do not give a stranger your flat number.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Ride each line as it plays, not the paragraph end: 0.75× while shaky, 1× when it holds.
 
 :::speak
 voice: en-US
@@ -166,112 +168,112 @@ line: Please open the door. | Use this in a cab when you are getting out.
 line: Thank you. Have a good day. | Use this when you leave a driver or a shop.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Mark pace, pause after gate, stress gate. All three held? Stop.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "Please drop me at the gate, not on the main road". The drop is the gate, not the main road. Change the place name for your own city.
 - **2. How the line is built.** Place, then landmark, then payment.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Say gate not main road, visitor parking on the left, near the metro, and a landmark if the phone dies, in order, no notes.
 - **4. The mistake and the repair.** Do not keep "I will recite every direction line in the cab". Keep "Please drop me at the gate. It is near the metro".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep gate clear; same scene throughout.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Ask for the gate drop, not the main road.
 
 :::answer
-**Answer:** Model: Please drop me at the gate, not on the main road. Do not change your city or your job in this first pass.
+**Answer:** Model: Please drop me at the gate, not on the main road. Keep gate clear; same scene throughout.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Please drop me at…" — gate clear.
+2. Normal pace, gate still clear.
 3. Keep this wording: Please drop me at the gate, not on the main road
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from gate.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep gate clear; same scene throughout.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Point out visitor parking on the left.
 
 :::answer
-**Answer:** Model: Visitor parking is on the left. If an ending drops, say the line twice.
+**Answer:** Model: Visitor parking is on the left. If gate drops, repeat this line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Visitor parking is on…" — left clear.
+2. Normal pace, left still clear.
 3. Keep this wording: Visitor parking is on the left
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from left.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If gate drops, repeat this line.
 :::
 
-3. Say the negative, so the no is clear.
+3. Ask for the gate and add the metro landmark.
 
 :::answer
-**Answer:** Model: Please drop me at the gate. It is near the metro. A head shake is not a sentence.
+**Answer:** Model: Please drop me at the gate. It is near the metro. Say the no aloud; a gesture will not carry gate.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Please drop me at…" — gate clear.
+2. Normal pace, gate still clear.
 3. Keep this wording: Please drop me at the gate. It is near the metro
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from gate.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no aloud; a gesture will not carry gate.
 :::
 
-4. Turn it into a question.
+4. Ask what landmark works if the phone dies.
 
 :::answer
-**Answer:** Model: What is the landmark if the phone dies? Stop after the question. Do not answer it yourself.
+**Answer:** Model: What is the landmark if the phone dies? Wait after asking a cab driver at the main road; their turn next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "What is the landmark…" — dies clear.
+2. Normal pace, dies still clear.
 3. Keep this wording: What is the landmark if the phone dies?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from dies.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Wait after asking a cab driver at the main road; their turn next.
 :::
 
-5. Repair the wrong line.
+5. Repair the recited list into gate plus metro.
 
 :::answer
 **Answer:** Model: Please drop me at the gate. It is near the metro. A driver needs two lines, not twenty.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Please drop me at…" — gate clear.
+2. Normal pace, gate still clear.
 3. Keep this wording: Please drop me at the gate. It is near the metro
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from gate.
 
 **Edges:** A driver needs two lines, not twenty.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Ask for the gate drop, then repeat the gate plainly.
 
 :::answer
 **Answer:** Model: Please drop me at the gate, not on the main road. Drop me at the gate. Give the full address for a delivery. Do not give a stranger your flat number.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Please drop me at…" — gate clear.
+2. Normal pace, gate still clear.
 3. Keep this wording: Please drop me at the gate, not on the main road. Drop me at the gate.
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from gate.
 
 **Edges:** Give the full address for a delivery. Do not give a stranger your flat number.
 :::
 
 ## Assignment
 
-Today, say "Please drop me at the gate, not on the main road" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Give the full address for a delivery. Do not give a stranger your flat number.
+Today, say "Please drop me at the gate, not on the main road" to a cab driver at the main road, then the turn's next move. One take; redo only gate if rushed. Give the full address for a delivery. Do not give a stranger your flat number.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+Freeze while telling a cab driver the gate, not the main road — which line first?
 ---
 Keep this line ready: "Please drop me at the gate, not on the main road". The drop is the gate, not the main road. Change the place name for your own city. Cab, bus, shop, food, address. Put in your own landmark. Change the blue board to the colour of your own gate.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall? "Let me think." Then back to gate, same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order: place first, landmark next, payment or preference last?
 ---
 Place, then landmark, then payment. Replace Palm Residency with your society. Replace the metro with your stop.
 
@@ -279,34 +281,34 @@ Use the price lines in a shop where the rate is not printed as final. Do not bar
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People guess past "I will recite every…". Why drop it?
 ---
 A driver needs two lines, not twenty. The line to keep is: "Please drop me at the gate. It is near the metro".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing fails eventually: a list of lines leaves the driver guessing the stop. The fix removes the guess.
 :::
 
 :::qa
-What is one version of this line at work?
+Version for a guard?
 ---
-Use this with a teammate or a manager. The line is: "Visitor parking is on the left".
+Use the visitor-parking version for a guard. The line is: "Visitor parking is on the left".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That gate line suffices; blocker only if needed.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Outside version: the how-much-to-the-station version?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "How much to the station?" Use this at home, with family or the people you live with. Say: "Please call when you arrive".
+Outside, use the how-much-to-the-station version. Say: "How much to the station?" At home, use the call-when-you-arrive version at home. Say: "Please call when you arrive".
 
 You can also use the short turn: Please take a left Drop me at the gate How much is this? I need a receipt
 :::
 
 :::qa
-What do I say if I forget a word?
+Word vanishes while telling a cab driver the gate, not the main road — then what?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Describe it by its job; keep gate in view.
 
-You can also ask: "What is the landmark if the phone dies?" Giving the other person a turn buys you a second.
+You can also ask: "What is the landmark if the phone dies?" Handing them the turn buys that second.
 :::
 

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The accessibility tree woh idea hai jiska naam pehle lena chahiye. Accessibility tree woh simplified tree hai jo browser DOM se assistive technology ke liye banata hai. Har node ka role, name, aur state hota hai. WhatsApp send control button:Send:enabled print karta hai, khaali naam pe nameless, aur div pe rejected. Hidden node absent hai. Bina role ka visible node generic hai. Render tree alag tree hai jo pixels ke liye hai. Native button prefer karo taaki role element ke saath aaye. Icon ko phir bhi naam chahiye. Bolte waqt role ko name se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Accessibility tree darwaaze pe zor se padhi jaane wali naam-aur-role list jaisi hoti hai: har control kya hai, uska naam kya hai, aur woh uplabdh hai ya nahi.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Send ek div hai jisme click aur paper-plane icon hai, aur naam nahi. Tree ko na button role milta hai na naam. Send naam ka button use karo, state enabled ya disabled ke saath. WhatsApp ko us div ko reject karna chahiye jo sirf send jaisa dikhe. Control ko role, naam, aur state chahiye. Div kaafi nahi.
+Accessibility tree woh simplified tree hai jo browser DOM se assistive technology ke liye banata hai. Har node ka role, name, aur state hota hai. WhatsApp send control button:Send:enabled print karta hai, khaali naam pe nameless, aur div pe rejected. Hidden node absent hai. Bina role ka visible node generic hai. Render tree alag tree hai jo pixels ke liye hai. Native button prefer karo taaki role element ke saath aaye. Icon ko phir bhi naam chahiye.
+
+Send ek div hai jisme click aur paper-plane icon hai, aur naam nahi. Tree ko na button role milta hai na naam. Send naam ka button use karo, state enabled ya disabled ke saath. WhatsApp ko us div ko reject karna chahiye jo sirf send jaisa dikhe. Control ko role, naam, aur state chahiye. Div kaafi nahi.
 
 ## 1. Teen hisson
 

@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Could you review this today?" Aaj review kar doge, polite. Can se naram, must se alag. Can ability ya informal request. Could polite request, past ability, ya possibility. Should advice. Must strong need. Might possible. Will future ya promise. Ek hi fact, alag modal, alag power. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Senior ke paas review ke liye jaana hai, par "can you review" aur "could you review" mein atak gaye. Ek hi baat, do alag taakat. Naram aur pakki line hai: "Could you review this today?"
+
+Is chapter ki pehli line yeh hai: "Could you review this today?" Aaj review kar doge, polite. Can se naram, must se alag. Can ability ya informal request. Could polite request, past ability, ya possibility. Should advice. Must strong need. Might possible. Will future ya promise. Ek hi fact, alag modal, alag power. Rule baad mein aata hai. Pehle muh se bolo; order lage bina senior se review maangna mein table dekhne ka time nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I can able to finish it today" ki jagah "I can finish it today". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "Could you review this today?" Aaj review kar doge, polite. Can se naram, must se alag.
 
-Can ability ya informal request. Could polite request, past ability, ya possibility. Should advice. Must strong need. Might possible. Will future ya promise. Ek hi fact, alag modal, alag power. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Can ability ya informal request. Could polite request, past ability, ya possibility. Should advice. Must strong need. Might possible. Will future ya promise. Ek hi fact, alag modal, alag power. Aaj yeh ek baar bolo aur ruk jao — order lage bina senior se review maangna. Woh point le jayein, grammar label nahi. Translate shuru ho to could se restart.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Point pehle batao khud ko: ability ke liye can, polite ask ke liye could, advice ke liye should, possible ke liye might. Galat point, off line.
 
-Can: I can finish it. Ability. Could: Could you review this? Polite request. Should: You should hold the release. Advice. Might: I might be late. Possible, promise nahi. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Can: I can finish it. Ability. Could: Could you review this? Polite request. Should: You should hold the release. Advice. Might: I might be late. Possible, promise nahi. Usi point wali line bolo, phir demo se pehle senior ko react karne do. Atko to could pe wapas.
 
 ## 2. Line kaise banti hai
 
@@ -49,15 +51,15 @@ Fact wahi rakho, insaan badlo. Khud ke liye: I can finish it today. She ke liye:
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Could request, tests jo khatam kar sakte ho, release rokne ki advice, aur might-be-late, isi order mein, notes bina.
 
 Review maanga, tests khatam kar sakta hoon, release rokni chahiye, barish ho sakti hai isliye late ho sakta hoon. English mein wahi turn: Could you review this today? I can finish the tests. You should hold the release. It might rain, so I might be late. Phir sawal: Could you say that again? Could you say that again?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Ek point, teen audience: demo se pehle senior, gate pe driver, aur train pakadti family.
 
-Office: "Could you take a look before the demo?" — Demo se pehle dekh loge, could you. Street: "Can you stop at the gate?" — Gate pe ruko, can you. Cab mein yeh theek hai. Home: "You should leave by seven if you want the train." — Train chahiye to saat baje nikalna chahiye. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Could you take a look before the demo?" — Demo se pehle dekh loge, could you. Street: "Can you stop at the gate?" — Gate pe ruko, can you. Cab mein yeh theek hai. Home: "You should leave by seven if you want the train." — Train chahiye to saat baje nikalna chahiye. Aaj ek practice karo: senior ke liye demo-se-pehle wali line.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "Could you take a look before the demo?" — Demo se pehle dekh loge, co
 
 "I can able to finish it today" mat bolo. "I can finish it today" bolo.
 
-Can ke andar ability pehle se hai. Able doosri baar ability bolta hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Can ke andar ability pehle se hai. Able doosri baar ability bolta hai.  Word-for-word translate ki aadat hai; "I can finish it today…" apni awaaz mein suno.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+"I can able to…" ki rehearsal mat karo. Fix ko do pass do.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Could you review this today?" bolo. Must not aur do not have to alag hain. You must not deploy matlab mana. You do not have to deploy matlab zaroori nahi.
+Atko to Let me think bolo, phir could se line poori karo. Khamoshi mat rakho. Phir "Could you review this today?" bolo. Must not aur do not have to alag hain. You must not deploy matlab mana. You do not have to deploy matlab zaroori nahi.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Galti ek baar kaafi. Fix repeat karo; padho "I can able to…" kyun gumrah karta hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: I can finish it today | Can ke andar ability pehle se hai. Able doosri baar ability bolta hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Chalao, gap mein repeat karo, could check karo, agli line.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Har line ke saath chalo, paragraph end ka wait nahi: kachchi 0.75×, pakki 1×.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: Could you take a look before the demo? | Demo se pehle dekh loge, could yo
 line: Can you stop at the gate? | Gate pe ruko, can you. Cab mein yeh theek hai.
 line: You should leave by seven if you want the train. | Train chahiye to saat baje nikalna chahiye.
 line: I can finish it today. | Can ke andar ability pehle se hai. Able doosri baar ability bolta hai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Ek second lo, phir could pe land karo.
 line: Could you say that again?
-line: I can finish the tests. | Turn ki doosri line, detail ke liye.
+line: I can finish the tests. | Turn ka doosra move (tests jo khatam kar sakte ho); sun rahe hon tabhi jodo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Pace, pause today ke baad, could zor mark karo. Teenon theek? Ruko.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "Could you review this today?" Aaj review kar doge, polite. Can se naram, must se alag.
 - **2. Line kaise banti hai.** Modal ke baad base verb.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Could request, tests jo khatam kar sakte ho, release rokne ki advice, aur might-be-late, isi order mein, notes bina.
 - **4. Galti aur repair.** "I can able to finish it today" mat bolo. "I can finish it today" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Could saaf rakho; scene wahi rakho.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Senior se aaj review maango, could se naram karke.
 
 :::answer
-**Jawab:** Model: Could you review this today? Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: Could you review this today? Could saaf rakho; scene wahi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Could you review this…" — could saaf.
+2. Normal raftaar, could phir bhi saaf.
 3. Yeh shabd clear rakho: Could you review this today?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, could se khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Could saaf rakho; scene wahi rakho.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Batao woh aaj kya khatam kar sakti hai, can bina badle.
 
 :::answer
-**Jawab:** Model: She can finish it today. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: She can finish it today. Could gire to wahi line dubara bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "She can finish it…" — today saaf.
+2. Normal raftaar, today phir bhi saaf.
 3. Yeh shabd clear rakho: She can finish it today
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, today se khatam karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Could gire to wahi line dubara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Saaf naa bolo: aaj khatam nahi kar sakte.
 
 :::answer
-**Jawab:** Model: I cannot finish it today. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I cannot finish it today. Naa zor se bolo; ishara could nahi sambhalega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "I cannot finish it…" — today saaf.
+2. Normal raftaar, today phir bhi saaf.
 3. Yeh shabd clear rakho: I cannot finish it today
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, today se khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa zor se bolo; ishara could nahi sambhalega.
 :::
 
-4. Sawal banao.
+4. Finish line ko can-you sawal banao.
 
 :::answer
-**Jawab:** Model: Can you finish it today? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Can you finish it today? Sawal ke baad ruko; agli line demo se pehle senior ki hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Can you finish it…" — today saaf.
+2. Normal raftaar, today phir bhi saaf.
 3. Yeh shabd clear rakho: Can you finish it today?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, today se khatam karo.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad ruko; agli line demo se pehle senior ki hai.
 :::
 
-5. Galat line ko repair karo.
+5. Can able to ko seedha can banao finish line mein.
 
 :::answer
 **Jawab:** Model: I can finish it today. Can ke andar ability pehle se hai. Able doosri baar ability bolta hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "I can finish it…" — today saaf.
+2. Normal raftaar, today phir bhi saaf.
 3. Yeh shabd clear rakho: I can finish it today
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, today se khatam karo.
 
 **Edges:** Can ke andar ability pehle se hai. Able doosri baar ability bolta hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Review maango, phir tests batao jo khatam kar sakte ho.
 
 :::answer
 **Jawab:** Model: Could you review this today? I can finish the tests. Must not aur do not have to alag hain. You must not deploy matlab mana. You do not have to deploy matlab zaroori nahi.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Could you review this…" — could saaf.
+2. Normal raftaar, could phir bhi saaf.
 3. Yeh shabd clear rakho: Could you review this today? I can finish the tests.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, could se khatam karo.
 
 **Edges:** Must not aur do not have to alag hain. You must not deploy matlab mana. You do not have to deploy matlab zaroori nahi.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "Could you review this today?" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Must not aur do not have to alag hain. You must not deploy matlab mana. You do not have to deploy matlab zaroori nahi.
+Aaj office mein ek colleague ko "Could you review this today?" bolo, phir turn ka agla move. Ek take; sirf could dubara agar jaldi hua. Must not aur do not have to alag hain. You must not deploy matlab mana. You do not have to deploy matlab zaroori nahi.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Order lage bina senior se review maangna mein freeze — pehli line kaun si?
 ---
 Pehli line yeh rakho: "Could you review this today?" Aaj review kar doge, polite. Can se naram, must se alag. Can ability ya informal request. Could polite request, past ability, ya possibility. Should advice. Must strong need. Might possible. Will future ya promise. Ek hi fact, alag modal, alag power.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to "Let me think." Phir could pe wapas, wahi line.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Order kya hai: ability ke liye can, polite ask ke liye could, advice ke liye should, possible ke liye might?
 ---
 Modal ke baad base verb. I can do it. I can to do it nahi. I can able to nahi. Able chahiye to I am able to do it, can ke saath able mat jodo.
 
@@ -219,23 +221,23 @@ Client ke saath Could you. Teammate ke saath Can you bhi chalega. Must sirf jab 
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log "I can able to…" guess kar lete hain. Kyun chhodun?
 ---
 Can ke andar ability pehle se hai. Able doosri baar ability bolta hai. Sahi line: "I can finish it today".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess kabhi fail hota hai: able woh ability dubara bolta hai jo can mein pehle se hai. Fix guess khatam karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Senior ke liye demo-se-pehle wali line kaisi sunegi?
 ---
 Demo se pehle dekh loge, could you. Line: "Could you take a look before the demo?"
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Woh could wali line kaafi hai; blocker tabhi jab chahiye ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Bahar driver ke liye gate-pe-ruko wali line kaise bolun, bina office shabdon ke?
 ---
 Gate pe ruko, can you. Cab mein yeh theek hai. Train chahiye to saat baje nikalna chahiye.
 
@@ -243,10 +245,10 @@ Review maanga, tests khatam kar sakta hoon, release rokni chahiye, barish ho sak
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Order lage bina senior se review maangna mein shabd bhool jaun to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Atko to Let me think bolo, phir could se line poori karo. Khamoshi mat rakho. Cheez ko kaam se batao; could nazar mein rakho.
 
-Could you say that again? Doosre insaan ko turn dene se aap ko ek second milta hai.
+Could you say that again? Demo se pehle senior ko turn dene se woh second milta hai.
 :::
 

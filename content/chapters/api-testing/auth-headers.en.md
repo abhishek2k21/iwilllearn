@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+An auth header is like showing your entry pass at the door instead of describing yourself to the guard. No pass and an expired pass both stop you, but the fix is different in each case.
+
 A protected card should not open for a caller the server cannot identify. Without the header, the answer is 401, not 200. A wrong or expired token is also 401, but the fix is different: add the header in one row, replace the value in the other. If you report only the number, the developer does not know which line to fix. Where you'll see this in a real job, a token copied into a shared report is a leaked secret, so the test asserts the status and body, never prints the token. An interviewer asks why a missing header is not a 500.
 
 ## Definition

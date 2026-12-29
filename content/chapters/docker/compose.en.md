@@ -18,6 +18,8 @@ Running three separate `docker run` commands often leaves containers on differen
 
 ## Definition
 
+Start with an analogy: one list for a function names the hall, the food, and the music, so a single order sets up the whole event. A Compose file is that list, for services. A name appearing first on the list does not mean the food is ready — `depends_on` works the same way.
+
 Compose is a YAML file that defines and runs multiple containers as a single project. The English term is Compose. Each service specifies an image or a build context along with its ports, environment variables, volumes, and networks. Running `docker compose up` reads that file and creates the network, volumes, and containers, while `docker compose down` stops and removes the containers and the file's network (the older `docker-compose` with a hyphen was v1, whereas today `docker compose` is a built-in plugin of the Docker CLI).
 
 For example, you can define a `web` service with `image: nginx:1.27` and `"127.0.0.1:8080:80"` under `ports`. Compose manages a stack on one host; it is not a multi-machine scheduler.

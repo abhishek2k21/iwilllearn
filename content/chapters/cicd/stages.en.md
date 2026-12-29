@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Stages are like labelled rooms on that assembly line: testing happens in one room on every visit, while the shipping room opens only for finished goods. A closed room is skipped, not failed.
+
 Without stages, the log shows one long step, and a feature branch ends up running deploy too. That mixes testing and shipping in one phase. Where you'll see this in a real job: Test runs on every branch, and Deploy runs only on main, because `when` checks the branch. An interviewer often asks how a skip differs from a failure. This chapter teaches that order and that condition; Jenkins does not start an actual run here.
 
 ## Definition

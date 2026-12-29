@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I will have one real conversation today, then stop". One real conversation today, then stop. Not ten recordings. Confidence comes from speaking, not from thinking about speaking. One small talk: tea, a cab, one standup line. Then one note: what was clear. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+A colleague is standing in the office lift and you are pretending to look at your phone, because starting in English feels scary. Have just one small conversation today, then stop. Confidence comes from one real conversation a day, not from one big speech.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will wait until I feel confident and then start" into "I will have one real conversation today, then stop". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "I will have one real conversation today, then stop". One real conversation today, then stop. Not ten recordings. Confidence comes from speaking, not from thinking about speaking. One small talk: tea, a cab, one standup line. Then one note: what was clear. Say it first, rule later — today's one person will not wait while you check a chart for "today".
+
+Work today's one real conversation in order: say it, build it, try three listeners, then repair "I will wait until I feel confident and then start" into "I will have one real conversation today, then stop". Record one take; check "today" once, redo only that, then stop.
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I will have one real conversation today, then stop". One real conversation today, then stop. Not ten recordings.
 
-Confidence comes from speaking, not from thinking about speaking. One small talk: tea, a cab, one standup line. Then one note: what was clear. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Confidence comes from speaking, not from thinking about speaking. One small talk: tea, a cab, one standup line. Then one note: what was clear. Say it today to today's one person, once, and stop. One fact is the whole job; if you start translating, restart from "today".
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Locate yourself in today's one real conversation first. Each step has its own line, and "today" belongs to one of them.
 
-One: One real conversation. Line: One line ready. Answer: Hear their answer. Stop: Stop. Note one thing. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I will have one real conversation today, then stop" again.
+One: One real conversation. Line: One line ready. Answer: Hear their answer. Stop: Stop. Note one thing. Say the step you are on; if you stall, "Let me think," then back to "today".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ A recording is optional. Their answer is required, because that is what makes it
 
 Do not repeat the same line tomorrow if it already worked.
 
-Do not repeat the same line tomorrow if it already worked. Pick the next line. Take the one thing you missed and make that the next drill. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I will have one real conversation today, then stop".
+Do not repeat the same line tomorrow if it already worked. Pick the next line. Take the one thing you missed and make that the next drill. Say it slow, then as today's one person would hear it. If "conversation" slips, pause and come back to it.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep the today's one real conversation turn to four lines and look at today's one person, not paper.
 
-Here is the turn: One real conversation today. The line is I work in Pune. I will listen to their answer. Then I will stop. Then ask: What is the one line I will say to a person today? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: One real conversation today. The line is I work in Pune. I will listen to their answer. Then I will stop. Then ask: What is the one line I will say to a person today? Stop there — today's one person has the fact and the question. More lines dilute "today".
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+The listener changes the wrapping in today's one real conversation; the fact inside stays.
 
-Office: "In standup I will say the blocker in one line." Street: "I will tell the driver the gate, out loud, clearly." Home: "I will tell the story of the day in four lines." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "In standup I will say the blocker in one line." Street: "I will tell the driver the gate, out loud, clearly." Home: "I will tell the story of the day in four lines." This one is for today's one person at work. The outside version — the cab gate. At home: the day's story at home. Pick the today's one real conversation version today; the other two can wait their turn.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "In standup I will say the blocker in one line." Street: "I will tell th
 
 Do not keep "I will wait until I feel confident and then start". Keep "I will have one real conversation today, then stop".
 
-The feeling arrives after the conversation, not before it.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+The feeling arrives after the conversation, not before it.  That slip is word-for-word translation. Keep the repair ready, or confidence stays a mood you wait for.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+One wrong pass to hear the slip, two right passes so "today" sticks.
 
-If you stall on the repair, say "Let me think." and then "I will have one real conversation today, then stop". Do not tie confidence to accent. A clear line is enough.
+Stall mid-repair? "Let me think," then land on "today". Do not tie confidence to accent. A clear line is enough.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Wrong line aloud once, right line twice — so tomorrow in today's one real conversation your mouth picks "today", not the slip.
 
 ### 5.1 The slip and the fix
 
@@ -88,129 +90,129 @@ voice: en-US
 line: I will have one real conversation today, then stop | The feeling arrives after the conversation, not before it.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+One line, one gap, your voice — with "today" landing clean.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+One sitting, five to ten today's one real conversation lines, trailing the speaker. "today" clean at 1× is the finish.
 
 :::speak
 voice: en-US
 line: I will have one real conversation today, then stop. | One real conversation today, then stop. Not ten recordings.
-line: In standup I will say the blocker in one line. | Use this with a teammate or a manager.
-line: I will tell the driver the gate, out loud, clearly. | Use this outside, with a driver, a shop, or a stranger.
-line: I will tell the story of the day in four lines. | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: What is the one line I will say to a person today? | Ask this back so the other person has a turn.
-line: The line is I work in Pune. | The second line of the short turn. Add it only if they are still listening.
+line: In standup I will say the blocker in one line. | At work, for today's one person.
+line: I will tell the driver the gate, out loud, clearly. | Outside, at the cab gate.
+line: I will tell the story of the day in four lines. | Home version — the day's story at home.
+line: Let me think. | Your pause in today's one real conversation — then back to "today".
+line: What is the one line I will say to a person today? | Their turn now — ask and wait.
+line: The line is I work in Pune. | Follow with the Pune line when today's one person wants more.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Check only this: a pause before "today", stress on it, no long umm, and the Pune line still clear. One phone note, then stop.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "I will have one real conversation today, then stop". One real conversation today, then stop. Not ten recordings.
 - **2. How the line is built.** Today's target is one line you say to another person.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four lines for today's one real conversation; notes closed.
 - **4. The mistake and the repair.** Do not keep "I will wait until I feel confident and then start". Keep "I will have one real conversation today, then stop".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** "today" carries today's one real conversation; swap it and confidence stays a mood you wait for.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. You are in today's one real conversation. Give today's one person the line, "today" and all.
 
 :::answer
-**Answer:** Model: I will have one real conversation today, then stop. Do not change your city or your job in this first pass.
+**Answer:** Model: I will have one real conversation today, then stop. "today" stays; change nothing else this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "conversation" clear.
+2. Talking speed now, as in today's one real conversation.
 3. Keep this wording: I will have one real conversation today, then stop
-4. If you stall, say Let me think, then finish the line.
+4. If "conversation" slips, pause, say Let me think, finish.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** First pass rule for today's one real conversation: "today" verbatim — no improvising yet.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Office version next, "today" still doing the work.
 
 :::answer
-**Answer:** Model: In standup I will say the blocker in one line. If an ending drops, say the line twice.
+**Answer:** Model: In standup I will say the blocker in one line. If "standup" blurs, say that line again.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "standup".
+2. Full pace, "today" still clear.
 3. Keep this wording: In standup I will say the blocker in one line
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "standup".
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Today's one person needs "standup" audible — repeat the line if it faded.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the firm version, where "today" does the work.
 
 :::answer
-**Answer:** Model: I will have one real conversation today, then stop. A head shake is not a sentence.
+**Answer:** Model: I will have one real conversation today, then stop. Today's one person needs "today" spoken, not gestured.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "conversation" land.
+2. Normal pace, as if to today's one person.
 3. Keep this wording: I will have one real conversation today, then stop
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "conversation" and finish.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** In today's one real conversation, silence reads as agreement; "today" in words does not.
 :::
 
-4. Turn it into a question.
+4. Your turn to ask today's one person one question, then silence.
 
 :::answer
-**Answer:** Model: What is the one line I will say to a person today? Stop after the question. Do not answer it yourself.
+**Answer:** Model: What is the one line I will say to a person today? Question out, mouth shut — their answer next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "person" clear.
+2. Talking speed now, as in today's one real conversation.
 3. Keep this wording: What is the one line I will say to a person today?
-4. If you stall, say Let me think, then finish the line.
+4. If "person" slips, pause, say Let me think, finish.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Let today's one person speak next — that answer is the point of asking.
 :::
 
-5. Repair the wrong line.
+5. Fix the slip out loud, the way today's one person should hear it.
 
 :::answer
 **Answer:** Model: I will have one real conversation today, then stop. The feeling arrives after the conversation, not before it.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "conversation".
+2. Full pace, "today" still clear.
 3. Keep this wording: I will have one real conversation today, then stop
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "conversation".
 
 **Edges:** The feeling arrives after the conversation, not before it.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Say the line, then add the Pune line.
 
 :::answer
 **Answer:** Model: I will have one real conversation today, then stop. The line is I work in Pune. Do not tie confidence to accent. A clear line is enough.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "conversation" land.
+2. Normal pace, as if to today's one person.
 3. Keep this wording: I will have one real conversation today, then stop. The line is I work in Pune.
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "conversation" and finish.
 
 **Edges:** Do not tie confidence to accent. A clear line is enough.
 :::
 
 ## Assignment
 
-Today, say "I will have one real conversation today, then stop" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not tie confidence to accent. A clear line is enough.
+Today, in today's one real conversation, say "I will have one real conversation today, then stop" to today's one person, then add the Pune line. Record it, listen once, redo only "today". Do not tie confidence to accent. A clear line is enough.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+In today's one real conversation I go blank halfway. Which line saves me?
 ---
 Keep this line ready: "I will have one real conversation today, then stop". One real conversation today, then stop. Not ten recordings. Confidence comes from speaking, not from thinking about speaking. One small talk: tea, a cab, one standup line. Then one note: what was clear.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Mid-line blank: pause, breathe, land on "today". Do not restart today's one real conversation.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Order check for today's one real conversation: One, then Line?
 ---
 Today's target is one line you say to another person. A recording is optional. Their answer is required, because that is what makes it real.
 
@@ -218,34 +220,34 @@ Do not repeat the same line tomorrow if it already worked. Pick the next line. T
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+Why not just say "I will wait until I feel…"? People get it.
 ---
 The feeling arrives after the conversation, not before it. The line to keep is: "I will have one real conversation today, then stop".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Today's one person may guess — but guessing is how confidence stays a mood you wait for. The right line spares them that work.
 :::
 
 :::qa
-What is one version of this line at work?
+What do I say to today's one person on a normal workday?
 ---
-Use this with a teammate or a manager. The line is: "In standup I will say the blocker in one line".
+For today's one person, on a workday. The line is: "In standup I will say the blocker in one line".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+At work, stop after that line. The Pune line is for when today's one person wants more.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+What changes at the cab gate?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I will tell the driver the gate, out loud, clearly". Use this at home, with family or the people you live with. Say: "I will tell the story of the day in four lines".
+For the cab gate, no office words. Say: "I will tell the driver the gate, out loud, clearly". For home, where it is the day's story at home. Say: "I will tell the story of the day in four lines".
 
 You can also use the short turn: One real conversation today The line is I work in Pune I will listen to their answer Then I will stop
 :::
 
 :::qa
-What do I say if I forget a word?
+What if I forget "conversation" mid-line?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think" plus any honest word beats silence while today's one person waits.
 
-You can also ask: "What is the one line I will say to a person today?" Giving the other person a turn buys you a second.
+You can also ask: "What is the one line I will say to a person today?" Asking today's one person back buys you that second.
 :::
 

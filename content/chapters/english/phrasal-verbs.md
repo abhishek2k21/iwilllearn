@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I will look into the bug after lunch". Lunch ke baad bug dekhunga. Look into matlab investigate. Phrasal verb verb plus chhota shabd hai, milke naya matlab. Look into, call back, roll back, figure out, pick up, follow up. Har ek ko ek kaam ki line mein rakho. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Bug ki report aayi hai aur aap bolte ho, "I will see the bug after lunch," senior halka sa muskurata hai. Dekhne ke liye look into aata hai: "I will look into the bug after lunch." Chhote shabd, pakka matlab.
+
+Is chapter ki pehli line yeh hai: "I will look into the bug after lunch". Lunch ke baad bug dekhunga. Look into matlab investigate. Phrasal verb verb plus chhota shabd hai, milke naya matlab. Look into, call back, roll back, figure out, pick up, follow up. Har ek ko ek kaam ki line mein rakho. Rule baad mein aata hai. Pehle muh se bolo; lunch ke baad bug investigate karne ka waada senior jaise karna mein table dekhne ka time nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I look forward the meeting" ki jagah "I look forward to the meeting". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I will look into the bug after lunch". Lunch ke baad bug dekhunga. Look into matlab investigate.
 
-Phrasal verb verb plus chhota shabd hai, milke naya matlab. Look into, call back, roll back, figure out, pick up, follow up. Har ek ko ek kaam ki line mein rakho. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Phrasal verb verb plus chhota shabd hai, milke naya matlab. Look into, call back, roll back, figure out, pick up, follow up. Har ek ko ek kaam ki line mein rakho. Aaj yeh ek baar bolo aur ruk jao — lunch ke baad bug investigate karne ka waada senior jaise karna. Woh point le jayein, grammar label nahi. Translate shuru ho to look into se restart.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Flow: verb plus chhota shabd, ek meaning, work line ke andar. Apna point pakdo, agla nahi.
 
-Look into: Investigate. Look into the bug. Call back: Wapas call. Call you back. Roll back: Pichhla version. Roll back the release. Follow up: Baad mein yaad. Follow up on Friday. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Look into: Investigate. Look into the bug. Call back: Wapas call. Call you back. Roll back: Pichhla version. Roll back the release. Follow up: Baad mein yaad. Follow up on Friday. Usi point wali line bolo, phir see the bug sunta senior ko react karne do. Atko to look into pe wapas.
 
 ## 2. Line kaise banti hai
 
@@ -49,15 +51,15 @@ Roll back the release matlab pichhle version pe wapas. Follow up matlab baad mei
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Poora turn: bug look into, flaky test figure out, meeting look forward, das minute mein call back. Kaafi hai; padh ke mat bolo.
 
 Lunch ke baad bug dekhunga, das minute mein call back karunga, release rollback ho sakta hai, Friday ko follow up. English mein wahi turn: I will look into the bug after lunch. I will call you back in ten minutes. We may need to roll back the release. I will follow up on Friday. Phir sawal: Can you look into it today? Aaj dekh loge kya.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Saamne wale kaan ke hisaab se: see the bug sunta senior, callback wait karta teammate, aur follow-up padhta manager.
 
-Office: "I cannot figure out why the test is flaky." — Test flaky kyun hai, abhi samajh nahi aa raha. Street: "Please pick up. I am at the gate." — Phone uthao. Main gate pe hoon. Home: "I will figure out dinner after this call." — Is call ke baad dinner decide karunga. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I cannot figure out why the test is flaky." — Test flaky kyun hai, abhi samajh nahi aa raha. Street: "Please pick up. I am at the gate." — Phone uthao. Main gate pe hoon. Home: "I will figure out dinner after this call." — Is call ke baad dinner decide karunga. Aaj ek practice karo: teammate ke liye figure-out-flaky wali line.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I cannot figure out why the test is flaky." — Test flaky kyun hai, ab
 
 "I look forward the meeting" mat bolo. "I look forward to the meeting" bolo.
 
-Look forward ke baad to aata hai. To gira doge to line adhuri lagegi. "I will look the bug" mat bolo. "I will look into the bug" bolo. Investigate ke liye into chahiye. "Please call me back again again" mat bolo. "Please call me back" bolo. Back ka matlab wapas call. Again extra hai. "We need to roll the release" mat bolo. "We need to roll back the release" bolo. Roll akela alag matlab hai. Roll back pichhla version hai. Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Look forward ke baad to aata hai. To gira doge to line adhuri lagegi. "I will look the bug" mat bolo. "I will look into the bug" bolo. Investigate ke liye into chahiye. "Please call me back again again" mat bolo. "Please call me back" bolo. Back ka matlab wapas call. Again extra hai. "We need to roll the release" mat bolo. "We need to roll back the release" bolo. Roll akela alag matlab hai. Roll back pichhla version hai. Word-for-word translate ki aadat hai; "I look forward to the…" apni awaaz mein suno.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Repair: slip ek baar, "I look forward to the…" do baar, look into pe zor.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I will look into the bug after lunch" bolo. Client ke saath phrasal verb theek hai jab matlab seedha ho. Teen phrasal verbs ek line mein mat jodo.
+Atko to Let me think bolo, phir look into se line poori karo. Khamoshi mat rakho. Phir "I will look into the bug after lunch" bolo. Client ke saath phrasal verb theek hai jab matlab seedha ho. Teen phrasal verbs ek line mein mat jodo.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip suno, overwrite karo: fix do pass, beech mein reason.
 
 ### 5.1 Slip aur fix
 
@@ -97,11 +99,11 @@ line: Please call me back | Back ka matlab wapas call. Again extra hai.
 line: We need to roll back the release | Roll akela alag matlab hai. Roll back pichhla version hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Chalao, gap mein repeat karo, look into check karo, agli line.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Paanch-dus line, awaaz se thoda peeche. Look into dhundla ho to 0.75×.
 
 :::speak
 voice: en-US
@@ -110,117 +112,117 @@ line: I cannot figure out why the test is flaky. | Test flaky kyun hai, abhi sam
 line: Please pick up. I am at the gate. | Phone uthao. Main gate pe hoon.
 line: I will figure out dinner after this call. | Is call ke baad dinner decide karunga.
 line: I look forward to the meeting. | Look forward ke baad to aata hai. To gira doge to line adhuri lagegi.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Ek second lo, phir look into pe land karo.
 line: Can you look into it today? | Aaj dekh loge kya.
-line: I will call you back in ten minutes. | Turn ki doosri line, detail ke liye.
+line: I will call you back in ten minutes. | Turn ka doosra move (flaky test figure out); sun rahe hon tabhi jodo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Checklist: look into saaf, saans after lunch ke baad, ending rakho. Ek note hi.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "I will look into the bug after lunch". Lunch ke baad bug dekhunga. Look into matlab investigate.
 - **2. Line kaise banti hai.** Look the bug mat bolo jab matlab investigate ho.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Poora turn: bug look into, flaky test figure out, meeting look forward, das minute mein call back. Kaafi hai; padh ke mat bolo.
 - **4. Galti aur repair.** "I look forward the meeting" mat bolo. "I look forward to the meeting" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Look into saaf rakho; scene wahi rakho.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Lunch ke baad bug look into karne ka waada karo.
 
 :::answer
-**Jawab:** Model: I will look into the bug after lunch. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I will look into the bug after lunch. Look into saaf rakho; scene wahi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "I will look into…" — look into saaf.
+2. Normal raftaar, look into phir bhi saaf.
 3. Yeh shabd clear rakho: I will look into the bug after lunch
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, look into se khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Look into saaf rakho; scene wahi rakho.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Batao figure out nahi ho raha test flaky kyun hai.
 
 :::answer
-**Jawab:** Model: I cannot figure out why the test is flaky. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: I cannot figure out why the test is flaky. Look into gire to wahi line dubara bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "I cannot figure out…" — flaky saaf.
+2. Normal raftaar, flaky phir bhi saaf.
 3. Yeh shabd clear rakho: I cannot figure out why the test is flaky
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, flaky se khatam karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Look into gire to wahi line dubara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Meeting look forward bolo, particle ke saath.
 
 :::answer
-**Jawab:** Model: I look forward to the meeting. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I look forward to the meeting. Naa zor se bolo; ishara look into nahi sambhalega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "I look forward to…" — meeting saaf.
+2. Normal raftaar, meeting phir bhi saaf.
 3. Yeh shabd clear rakho: I look forward to the meeting
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, meeting se khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa zor se bolo; ishara look into nahi sambhalega.
 :::
 
-4. Sawal banao.
+4. Poochho kya woh aaj look into kar sakte hain.
 
 :::answer
-**Jawab:** Model: Can you look into it today? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Can you look into it today? Sawal ke baad ruko; agli line see the bug sunta senior ki hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Can you look into…" — look into saaf.
+2. Normal raftaar, look into phir bhi saaf.
 3. Yeh shabd clear rakho: Can you look into it today?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, look into se khatam karo.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad ruko; agli line see the bug sunta senior ki hai.
 :::
 
-5. Galat line ko repair karo.
+5. See-the-bug ko look-forward line mein badlo.
 
 :::answer
 **Jawab:** Model: I look forward to the meeting. Look forward ke baad to aata hai. To gira doge to line adhuri lagegi.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "I look forward to…" — meeting saaf.
+2. Normal raftaar, meeting phir bhi saaf.
 3. Yeh shabd clear rakho: I look forward to the meeting
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, meeting se khatam karo.
 
 **Edges:** Look forward ke baad to aata hai. To gira doge to line adhuri lagegi.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Bug check ka waada karo, phir das minute mein call back.
 
 :::answer
 **Jawab:** Model: I will look into the bug after lunch. I will call you back in ten minutes. Client ke saath phrasal verb theek hai jab matlab seedha ho. Teen phrasal verbs ek line mein mat jodo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "I will look into…" — look into saaf.
+2. Normal raftaar, look into phir bhi saaf.
 3. Yeh shabd clear rakho: I will look into the bug after lunch. I will call you back in ten minutes.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, look into se khatam karo.
 
 **Edges:** Client ke saath phrasal verb theek hai jab matlab seedha ho. Teen phrasal verbs ek line mein mat jodo.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I will look into the bug after lunch" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Client ke saath phrasal verb theek hai jab matlab seedha ho. Teen phrasal verbs ek line mein mat jodo.
+Aaj office mein ek colleague ko "I will look into the bug after lunch" bolo, phir turn ka agla move. Ek take; sirf look into dubara agar jaldi hua. Client ke saath phrasal verb theek hai jab matlab seedha ho. Teen phrasal verbs ek line mein mat jodo.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Lunch ke baad bug investigate karne ka waada senior jaise karna mein freeze — pehli line kaun si?
 ---
 Pehli line yeh rakho: "I will look into the bug after lunch". Lunch ke baad bug dekhunga. Look into matlab investigate. Phrasal verb verb plus chhota shabd hai, milke naya matlab. Look into, call back, roll back, figure out, pick up, follow up. Har ek ko ek kaam ki line mein rakho.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to "Let me think." Phir look into pe wapas, wahi line.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Order kya hai: verb plus chhota shabd, ek meaning, work line ke andar?
 ---
 Look the bug mat bolo jab matlab investigate ho. Look into the bug. I look forward the meeting nahi. I look forward to the meeting. To yahan zaroori hai.
 
@@ -228,23 +230,23 @@ Roll back the release matlab pichhle version pe wapas. Follow up matlab baad mei
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log "I look forward the…" guess kar lete hain. Kyun chhodun?
 ---
 Look forward ke baad to aata hai. To gira doge to line adhuri lagegi. Sahi line: "I look forward to the meeting".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess kabhi fail hota hai: see dekhna lagta hai; look into investigate ka waada hai. Fix guess khatam karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Teammate ke liye figure-out-flaky wali line kaisi sunegi?
 ---
 Test flaky kyun hai, abhi samajh nahi aa raha. Line: "I cannot figure out why the test is flaky".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Woh look into wali line kaafi hai; blocker tabhi jab chahiye ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Bahar bahar pick-up-at-the-gate wali line kaise bolun, bina office shabdon ke?
 ---
 Phone uthao. Main gate pe hoon. Is call ke baad dinner decide karunga.
 
@@ -252,10 +254,10 @@ Lunch ke baad bug dekhunga, das minute mein call back karunga, release rollback 
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Lunch ke baad bug investigate karne ka waada senior jaise karna mein shabd bhool jaun to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Atko to Let me think bolo, phir look into se line poori karo. Khamoshi mat rakho. Cheez ko kaam se batao; look into nazar mein rakho.
 
-Aaj dekh loge kya. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Aaj dekh loge kya. See the bug sunta senior ko turn dene se woh second milta hai.
 :::
 

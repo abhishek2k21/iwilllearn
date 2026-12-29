@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I sent the release". I subject hai, sent verb hai, release noun hai. Kaam pe yahi teen kaafi hain shuruat ke liye. Part of speech shabd ka job hai, uski spelling nahi. Release noun bhi hai, The release went out, aur verb bhi, We release on Friday. Sentence mein job dekho. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Standup mein bola, "I sent the release," par koi poochhe sent kya hai aur release kya hai to atak gaye. Har shabd ka ek kaam hai: I karne wala, sent kaam, release cheez. Shabd ka kaam pehchano to line khud banti hai.
+
+Is chapter ki pehli line yeh hai: "I sent the release". I subject hai, sent verb hai, release noun hai. Kaam pe yahi teen kaafi hain shuruat ke liye. Part of speech shabd ka job hai, uski spelling nahi. Release noun bhi hai, The release went out, aur verb bhi, We release on Friday. Sentence mein job dekho. Rule baad mein aata hai. Pehle muh se bolo; standup mein I sent the release ke har shabd ka kaam batana mein table dekhne ka time nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "The quickly deploy failed" ki jagah "The quick deploy failed". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I sent the release". I subject hai, sent verb hai, release noun hai. Kaam pe yahi teen kaafi hain shuruat ke liye.
 
-Part of speech shabd ka job hai, uski spelling nahi. Release noun bhi hai, The release went out, aur verb bhi, We release on Friday. Sentence mein job dekho. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Part of speech shabd ka job hai, uski spelling nahi. Release noun bhi hai, The release went out, aur verb bhi, We release on Friday. Sentence mein job dekho. Aaj yeh ek baar bolo aur ruk jao — standup mein I sent the release ke har shabd ka kaam batana. Woh point le jayein, grammar label nahi. Translate shuru ho to sent se restart.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Point pehle batao khud ko: karne wala, action, cheez, aur wahi shabd kaam badalta hua. Galat point, off line.
 
-Noun: Bug, Pune, receipt cheezein ya naam hain. Verb: Sent kaam hai. Is line ka dil yahi hai. Adjective: Quick deploy mein quick noun ko badal raha hai. Adverb: Quickly verb ko badalta hai, noun ko nahi; very quick mein adjective ko bhi. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Noun: Bug, Pune, receipt cheezein ya naam hain. Verb: Sent kaam hai. Is line ka dil yahi hai. Adjective: Quick deploy mein quick noun ko badal raha hai. Adverb: Quickly verb ko badalta hai, noun ko nahi; very quick mein adjective ko bhi. Usi point wali line bolo, phir standup sunne wala ko react karne do. Atko to sent pe wapas.
 
 ## 2. Line kaise banti hai
 
@@ -49,15 +51,15 @@ Agar aap quickly ko noun ke aage laga doge to line tutegi. The quickly deploy ga
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+I karne wala, sent action, release cheez, aur quick deploy ko describe karta, isi order mein, notes bina.
 
 Maine release bheja, deploy quick thi, tests jaldi fail hue, aur maine bug file kiya. Noun, adjective, adverb, verb charon kaam kar rahe hain. English mein wahi turn: I sent the release. It was a quick deploy. The tests failed quickly. I filed a bug. Phir sawal: Which word is the verb in that line? Unse poochho ki line mein verb kaun sa shabd hai.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Ek point, teen audience: standup sunne wala, release notes padhta teammate, aur verb poochhta learner.
 
-Office: "I sent the release notes to the team." — Release notes noun hai, sent verb hai. Street: "The evening bus is late." — Bus noun hai, evening adjective hai, late bhi noun ko bata raha hai. Home: "I closed the kitchen window quietly." — closed verb hai, quietly adverb hai. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I sent the release notes to the team." — Release notes noun hai, sent verb hai. Street: "The evening bus is late." — Bus noun hai, evening adjective hai, late bhi noun ko bata raha hai. Home: "I closed the kitchen window quietly." — closed verb hai, quietly adverb hai. Aaj ek practice karo: team ke liye release-notes wali line.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I sent the release notes to the team." — Release notes noun hai, sent
 
 "The quickly deploy failed" mat bolo. "The quick deploy failed" bolo.
 
-quickly adverb hai. Noun ke aage quick jaisa adjective, ya release note mein release jaisa noun jo describe kare.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+quickly adverb hai. Noun ke aage quick jaisa adjective, ya release note mein release jaisa noun jo describe kare.  Word-for-word translate ki aadat hai; "The quick deploy failed…" apni awaaz mein suno.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+"The quickly deploy failed…" ki rehearsal mat karo. Fix ko do pass do.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I sent the release" bolo. Ek shabd ko hamesha ek hi job mat do. Release kabhi naam hai, kabhi kaam.
+Atko to Let me think bolo, phir sent se line poori karo. Khamoshi mat rakho. Phir "I sent the release" bolo. Ek shabd ko hamesha ek hi job mat do. Release kabhi naam hai, kabhi kaam.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Galti ek baar kaafi. Fix repeat karo; padho "The quickly deploy failed…" kyun gumrah karta hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: The quick deploy failed | quickly adverb hai. Noun ke aage quick jaisa adjective, ya release note mein release jaisa noun jo describe kare.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Chalao, gap mein repeat karo, sent check karo, agli line.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Har line ke saath chalo, paragraph end ka wait nahi: kachchi 0.75×, pakki 1×.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: I sent the release notes to the team. | Release notes noun hai, sent verb 
 line: The evening bus is late. | Bus noun hai, evening adjective hai, late bhi noun ko bata raha hai.
 line: I closed the kitchen window quietly. | closed verb hai, quietly adverb hai.
 line: The quick deploy failed. | quickly adverb hai. Noun ke aage quick jaisa adjective, ya release note mein release jaisa noun jo describe kare.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Ek second lo, phir sent pe land karo.
 line: Which word is the verb in that line? | Unse poochho ki line mein verb kaun sa shabd hai.
-line: It was a quick deploy. | Turn ki doosri line, detail ke liye.
+line: It was a quick deploy. | Turn ka doosra move (sent action); sun rahe hon tabhi jodo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Pace, pause sent ke baad, sent zor mark karo. Teenon theek? Ruko.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "I sent the release". I subject hai, sent verb hai, release noun hai. Kaam pe yahi teen kaafi hain shuruat ke liye.
 - **2. Line kaise banti hai.** Noun cheez ya naam hai: bug, Pune, receipt.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** I karne wala, sent action, release cheez, aur quick deploy ko describe karta, isi order mein, notes bina.
 - **4. Galti aur repair.** "The quickly deploy failed" mat bolo. "The quick deploy failed" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Sent saaf rakho; scene wahi rakho.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. I sent the release bolo, doer action thing mehsoos karo.
 
 :::answer
-**Jawab:** Model: I sent the release. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I sent the release. Sent saaf rakho; scene wahi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "I sent the release…" — sent saaf.
+2. Normal raftaar, sent phir bhi saaf.
 3. Yeh shabd clear rakho: I sent the release
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, sent se khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Sent saaf rakho; scene wahi rakho.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Release notes team ko ek line mein bhejo.
 
 :::answer
-**Jawab:** Model: I sent the release notes to the team. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: I sent the release notes to the team. Sent gire to wahi line dubara bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "I sent the release…" — sent saaf.
+2. Normal raftaar, sent phir bhi saaf.
 3. Yeh shabd clear rakho: I sent the release notes to the team
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, sent se khatam karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Sent gire to wahi line dubara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. The quick deploy failed bolo, quick deploy ko describe kare.
 
 :::answer
-**Jawab:** Model: The quick deploy failed. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: The quick deploy failed. Naa zor se bolo; ishara sent nahi sambhalega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The quick deploy failed…" — failed saaf.
+2. Normal raftaar, failed phir bhi saaf.
 3. Yeh shabd clear rakho: The quick deploy failed
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, failed se khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa zor se bolo; ishara sent nahi sambhalega.
 :::
 
-4. Sawal banao.
+4. Poochho us line mein verb kaun sa shabd hai.
 
 :::answer
-**Jawab:** Model: Which word is the verb in that line? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Which word is the verb in that line? Sawal ke baad ruko; agli line standup sunne wala ki hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Which word is the…" — line saaf.
+2. Normal raftaar, line phir bhi saaf.
 3. Yeh shabd clear rakho: Which word is the verb in that line?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, line se khatam karo.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad ruko; agli line standup sunne wala ki hai.
 :::
 
-5. Galat line ko repair karo.
+5. Spelling andaaze ko quick-deploy line mein badlo.
 
 :::answer
 **Jawab:** Model: The quick deploy failed. quickly adverb hai. Noun ke aage quick jaisa adjective, ya release note mein release jaisa noun jo describe kare.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The quick deploy failed…" — failed saaf.
+2. Normal raftaar, failed phir bhi saaf.
 3. Yeh shabd clear rakho: The quick deploy failed
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, failed se khatam karo.
 
 **Edges:** quickly adverb hai. Noun ke aage quick jaisa adjective, ya release note mein release jaisa noun jo describe kare.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Release line bolo, phir jodo it was a quick deploy.
 
 :::answer
 **Jawab:** Model: I sent the release. It was a quick deploy. Ek shabd ko hamesha ek hi job mat do. Release kabhi naam hai, kabhi kaam.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "I sent the release.…" — sent saaf.
+2. Normal raftaar, sent phir bhi saaf.
 3. Yeh shabd clear rakho: I sent the release. It was a quick deploy.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, sent se khatam karo.
 
 **Edges:** Ek shabd ko hamesha ek hi job mat do. Release kabhi naam hai, kabhi kaam.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I sent the release" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Ek shabd ko hamesha ek hi job mat do. Release kabhi naam hai, kabhi kaam.
+Aaj office mein ek colleague ko "I sent the release" bolo, phir turn ka agla move. Ek take; sirf sent dubara agar jaldi hua. Ek shabd ko hamesha ek hi job mat do. Release kabhi naam hai, kabhi kaam.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Standup mein I sent the release ke har shabd ka kaam batana mein freeze — pehli line kaun si?
 ---
 Pehli line yeh rakho: "I sent the release". I subject hai, sent verb hai, release noun hai. Kaam pe yahi teen kaafi hain shuruat ke liye. Part of speech shabd ka job hai, uski spelling nahi. Release noun bhi hai, The release went out, aur verb bhi, We release on Friday. Sentence mein job dekho.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to "Let me think." Phir sent pe wapas, wahi line.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Order kya hai: karne wala, action, cheez, aur wahi shabd kaam badalta hua?
 ---
 Noun cheez ya naam hai: bug, Pune, receipt. Verb kaam hai: send, test, wait. Adjective noun ko badalta hai: a quick fix. Adverb verb, adjective, ya doosre adverb ko badalta hai: she tested it quickly; very quick. Preposition rishta batata hai: on the table, at 10. Pronoun naam ki jagah aata hai: I, she, it.
 
@@ -219,23 +221,23 @@ Agar aap quickly ko noun ke aage laga doge to line tutegi. The quickly deploy ga
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log "The quickly deploy failed…" guess kar lete hain. Kyun chhodun?
 ---
 quickly adverb hai. Noun ke aage quick jaisa adjective, ya release note mein release jaisa noun jo describe kare. Sahi line: "The quick deploy failed".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess kabhi fail hota hai: spelling dhokha deti hai; line mein kaam decide karta hai. Fix guess khatam karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Team ke liye release-notes wali line kaisi sunegi?
 ---
 Release notes noun hai, sent verb hai. Line: "I sent the release notes to the team".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Woh sent wali line kaafi hai; blocker tabhi jab chahiye ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Bahar bahar evening-bus-late wali line kaise bolun, bina office shabdon ke?
 ---
 Bus noun hai, evening adjective hai, late bhi noun ko bata raha hai. closed verb hai, quietly adverb hai.
 
@@ -243,10 +245,10 @@ Maine release bheja, deploy quick thi, tests jaldi fail hue, aur maine bug file 
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Standup mein I sent the release ke har shabd ka kaam batana mein shabd bhool jaun to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Atko to Let me think bolo, phir sent se line poori karo. Khamoshi mat rakho. Cheez ko kaam se batao; sent nazar mein rakho.
 
-Unse poochho ki line mein verb kaun sa shabd hai. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Unse poochho ki line mein verb kaun sa shabd hai. Standup sunne wala ko turn dene se woh second milta hai.
 :::
 

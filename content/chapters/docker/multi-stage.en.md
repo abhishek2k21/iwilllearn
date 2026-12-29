@@ -18,6 +18,8 @@ A single-stage JDK image leaves the compiler, source code, and Maven cache insid
 
 ## Definition
 
+Start with an analogy: food is cooked in the kitchen, but only the plate reaches the dining table — the stove and pans stay in the kitchen. A multi-stage build is the same: the compiler stays in the build stage, and only the jar reaches the final image.
+
 A multi-stage Dockerfile contains more than one `FROM` instruction. The English term is multi-stage build. The first stage compiles the application and can include the JDK, Maven, and source code, while the final `FROM` starts a fresh image—often containing only a JRE. Using `COPY --from=build` copies only the compiled jar from the earlier stage, so anything you do not explicitly copy never enters the final image (the stage name comes from `AS build`).
 
 For example, you write `FROM eclipse-temurin:21-jdk AS build`, followed by `FROM eclipse-temurin:21-jre`, and then `COPY --from=build /src/target/app.jar app.jar`. The second `FROM` does not stack on top of the first; it starts a brand-new image stack.

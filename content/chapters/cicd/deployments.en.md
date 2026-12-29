@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Deploying is like handing the sealed, tasted parcel to the customer only after the manager nods. You do not cook a new dish at the counter, and you never write the safe combination on the parcel.
+
 If deploy compiles again or runs from a feature branch, users see a file the tests never saw, and if the token value is in the file, git history keeps it. Where you'll see this in a real job: the deploy stage sends that same artifact from main, after a person says yes. An interviewer often asks about `input`, the branch, and a credential id. This chapter teaches those three rules, and this page does not deploy anything.
 
 ## Definition

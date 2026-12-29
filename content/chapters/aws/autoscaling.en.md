@@ -18,6 +18,8 @@ If an instance crashes and nothing replaces it, users lose access to that servic
 
 ## Definition
 
+Start with an analogy: a restaurant manager adds tables as the crowd grows, but never beyond a limit, and a sick waiter is replaced. An Auto Scaling group is that manager: `MinSize` and `MaxSize` are the limit, and an unhealthy instance gets replaced.
+
 An **Auto Scaling group (ASG)** is an AWS construct that maintains a fleet of EC2 instances around a target count, automatically replacing unhealthy or terminated machines. Unlike a load balancer—which routes incoming traffic to healthy targets—an ASG manages the number of running instances behind it.
 
 In the sample configuration below, `MinSize` is `1`, `MaxSize` is `2`, and `DesiredCapacity` is `1`. These values are conservative lesson defaults rather than production load-test numbers. `HealthCheckType` is set to `ELB`, the name `demo-orders-asg` is a placeholder, and account-specific fields such as subnet IDs, a launch template ID, and an account ID are intentionally omitted.

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I see it differently. The refund test is still red". You see it differently, and you give one fact. You do not say you are wrong. A meeting or at home. Catch their point first, then your fact. I agree, and I see it differently. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+In the meeting, everyone is saying yes to shipping on Friday, but the refund test is still red. A bare "no" turns it into a fight. Hear them first, then give your side: "I see it differently. The refund test is still red."
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "You are wrong" into "I see it differently. The refund test is still red". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "I see it differently. The refund test is still red". You see it differently, and you give one fact. You do not say you are wrong. A meeting or at home. Catch their point first, then your fact. I agree, and I see it differently.
+
+Work the Friday ship meeting in order: say it, build it, try three listeners, then repair "You are wrong" into "I see it differently. The refund test is still red".
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I see it differently. The refund test is still red". You see it differently, and you give one fact. You do not say you are wrong.
 
-A meeting or at home. Catch their point first, then your fact. I agree, and I see it differently. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+A meeting or at home. Catch their point first, then your fact. I agree, and I see it differently. Say it today to the Friday teammate, once, and stop. One fact is the whole job; if you start translating, restart from "red".
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Locate yourself in the Friday ship meeting first. Each step has its own line, and "red" belongs to one of them.
 
-Catch: Their point in one line. Agree: The part you agree with. Fact: Your one fact. Ask: What would change their mind. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I see it differently. The refund test is still red" again.
+Catch: Their point in one line. Agree: The part you agree with. Fact: Your one fact. Ask: What would change their mind. Say the step you are on; if you stall, "Let me think," then back to "red".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ I see it differently on the ship date, because the refund test is red. You are w
 
 You are wrong shuts the listener down.
 
-You are wrong shuts the listener down. A fact gives them something to think about. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I see it differently. The refund test is still red".
+You are wrong shuts the listener down. A fact gives them something to think about. Say it slow, then as the Friday teammate would hear it. If "differently" slips, pause and come back to it.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep the the Friday ship meeting turn to four lines and look at the Friday teammate, not paper.
 
-Here is the turn: I agree the copy is ready. I see it differently on the date. The refund test is still red. I would ship on Monday. Then ask: What would change your mind? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I agree the copy is ready. I see it differently on the date. The refund test is still red. I would ship on Monday. Then ask: What would change your mind? Stop there — the Friday teammate has the fact and the question. More lines dilute "red".
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+The listener changes the wrapping in the Friday ship meeting; the fact inside stays.
 
-Office: "I agree with the approach. I want one more test." Street: "I see what you mean. The left gate is still closer." Home: "I agree we are tired. I still want to cook, not order." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I agree with the approach. I want one more test." Street: "I see what you mean. The left gate is still closer." Home: "I agree we are tired. I still want to cook, not order." This one is for the Friday teammate at work. The outside version — the left gate. At home: cooking, not ordering. Pick the the Friday ship meeting version today; the other two can wait their turn.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I agree with the approach. I want one more test." Street: "I see what y
 
 Do not keep "You are wrong". Keep "I see it differently. The refund test is still red".
 
-Wrong lands on them. The fact lands on the work.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Wrong lands on them. The fact lands on the work.  That slip is word-for-word translation. Keep the repair ready, or your no sounds like an attack.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+One wrong pass to hear the slip, two right passes so "red" sticks.
 
-If you stall on the repair, say "Let me think." and then "I see it differently. The refund test is still red". Do not agree just to keep the peace. Say the small fact.
+Stall mid-repair? "Let me think," then land on "red". Do not agree just to keep the peace. Say the small fact.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Wrong line aloud once, right line twice — so tomorrow in the Friday ship meeting your mouth picks "red", not the slip.
 
 ### 5.1 The slip and the fix
 
@@ -94,11 +96,11 @@ line: I do not agree with the date. | Name the part.
 line: I need a minute. I see a risk in the refund test. | Name the risk.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+One line, one gap, your voice — with "red" landing clean.
 
 ## 6. A real dialogue
 
-This is a conversation you can have today. Names are ordinary. Nothing here is a private script from a company. Read both parts, then cover one side and answer from memory.
+Here is the Friday ship meeting as a dialogue. Read both sides aloud, then cover the Friday teammate and answer from memory.
 
 ### 6.1 Listen, then speak
 
@@ -127,7 +129,7 @@ line: Priya: Then Monday. I can live with that. | She moves.
 
 ## 7. Hindi-to-English traps
 
-A trap is a line that is grammatical in your head because each English word replaced a Hindi word. Listeners still stumble. Say the right column, not the left.
+Each left line below is Hindi translated word for word. In the Friday ship meeting, that is how your no sounds like an attack.
 
 ### 7.1 Do not say the left line
 
@@ -167,11 +169,11 @@ line: You: Monday works for me. Thank you. | Close without a victory lap.
 
 ### 8.2 Swap tomorrow
 
-Record yourself on the phone voice memo. Play it once. Mark one rushed word and one missing pause. Do not re-record ten times. One clean second take is enough.
+Record, listen once for "red", re-record only if it blurred. No ten-take loops.
 
 ## 9. Say it in three ways
 
-The fact stays the same. The tone changes. Casual is for a friend. Neutral is the line you can use with a neighbour or a colleague. Polite is for a stranger, a doctor, a bank, or a client.
+In the Friday ship meeting the fact stays; the listener changes — friend, colleague, stranger — and "red" stays in all three.
 
 ### 9.1 Same fact, three tones
 
@@ -179,36 +181,36 @@ Agree.
 
 :::speak
 voice: en-US
-line: Yes, that works. | Casual, with a friend.
-line: I agree. | Neutral, the everyday line.
-line: I agree with that. | Polite, when you need respect.
+line: Yes, that works. | Casual — agree, friend to friend.
+line: I agree. | Neutral — agree, for the Friday teammate.
+line: I agree with that. | Polite — agree, with respect.
 :::
 
 Disagree.
 
 :::speak
 voice: en-US
-line: I see it differently. | Casual, with a friend.
-line: I see it differently. The test is red. | Neutral, the everyday line.
-line: I see it differently, and I want to put one fact on the table. | Polite, when you need respect.
+line: I see it differently. | Casual — disagree, friend to friend.
+line: I see it differently. The test is red. | Neutral — disagree, for the Friday teammate.
+line: I see it differently, and I want to put one fact on the table. | Polite — disagree, with respect.
 :::
 
 Partial agree.
 
 :::speak
 voice: en-US
-line: Copy yes, date no. | Casual, with a friend.
-line: I agree on the copy, not on the date. | Neutral, the everyday line.
-line: I agree the copy is ready. I do not agree on the ship date. | Polite, when you need respect.
+line: Copy yes, date no. | Casual — partial agree, friend to friend.
+line: I agree on the copy, not on the date. | Neutral — partial agree, for the Friday teammate.
+line: I agree the copy is ready. I do not agree on the ship date. | Polite — partial agree, with respect.
 :::
 
 ### 9.2 Pick before you speak
 
-Before you speak, name the listener in your head: friend, colleague, or stranger. Then pick one of the three lines. Do not mix a casual opener with a polite request in the same breath.
+Friend, colleague, or stranger — decide first, then say the the Friday ship meeting line that matches.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+One sitting, five to ten the Friday ship meeting lines, trailing the speaker. "red" clean at 1× is the finish.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: Monday works for me. | A landing.
 line: Thank you for moving on the date. | Close well.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Check only this: a pause before "red", stress on it, no long umm, and the Monday option still clear. One phone note, then stop.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "I see it differently. The refund test is still red". You see it differently, and you give one fact. You do not say you are wrong.
 - **2. How the line is built.** I agree that the copy is ready.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four lines for the Friday ship meeting; notes closed.
 - **4. The mistake and the repair.** Do not keep "You are wrong". Keep "I see it differently. The refund test is still red".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** "red" carries the Friday ship meeting; swap it and your no sounds like an attack.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. You are in the Friday ship meeting. Give the Friday teammate the line, "red" and all.
 
 :::answer
-**Answer:** Model: I see it differently. The refund test is still red. Do not change your city or your job in this first pass.
+**Answer:** Model: I see it differently. The refund test is still red. "red" stays; change nothing else this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "differently" clear.
+2. Talking speed now, as in the Friday ship meeting.
 3. Keep this wording: I see it differently. The refund test is still red
-4. If you stall, say Let me think, then finish the line.
+4. If "differently" slips, pause, say Let me think, finish.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** First pass rule for the Friday ship meeting: "red" verbatim — no improvising yet.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Office version next, "red" still doing the work.
 
 :::answer
-**Answer:** Model: I agree with the approach. I want one more test. If an ending drops, say the line twice.
+**Answer:** Model: I agree with the approach. I want one more test. If "approach" blurs, say that line again.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "approach".
+2. Full pace, "red" still clear.
 3. Keep this wording: I agree with the approach. I want one more test
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "approach".
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** The Friday teammate needs "approach" audible — repeat the line if it faded.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the firm version, where "red" does the work.
 
 :::answer
-**Answer:** Model: I see it differently. The refund test is still red. A head shake is not a sentence.
+**Answer:** Model: I see it differently. The refund test is still red. The Friday teammate needs "red" spoken, not gestured.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "differently" land.
+2. Normal pace, as if to the Friday teammate.
 3. Keep this wording: I see it differently. The refund test is still red
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "differently" and finish.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** In the Friday ship meeting, silence reads as agreement; "red" in words does not.
 :::
 
-4. Turn it into a question.
+4. Your turn to ask the Friday teammate one question, then silence.
 
 :::answer
-**Answer:** Model: What would change your mind? Stop after the question. Do not answer it yourself.
+**Answer:** Model: What would change your mind? Question out, mouth shut — their answer next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "change" clear.
+2. Talking speed now, as in the Friday ship meeting.
 3. Keep this wording: What would change your mind?
-4. If you stall, say Let me think, then finish the line.
+4. If "change" slips, pause, say Let me think, finish.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Let the Friday teammate speak next — that answer is the point of asking.
 :::
 
-5. Repair the wrong line.
+5. Fix the slip out loud, the way the Friday teammate should hear it.
 
 :::answer
 **Answer:** Model: I see it differently. The refund test is still red. Wrong lands on them. The fact lands on the work.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "differently".
+2. Full pace, "red" still clear.
 3. Keep this wording: I see it differently. The refund test is still red
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "differently".
 
 **Edges:** Wrong lands on them. The fact lands on the work.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Say the line, then add the Monday option.
 
 :::answer
 **Answer:** Model: I see it differently. The refund test is still red. I see it differently on the date. Do not agree just to keep the peace. Say the small fact.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "differently" land.
+2. Normal pace, as if to the Friday teammate.
 3. Keep this wording: I see it differently. The refund test is still red. I see it differently on the date.
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "differently" and finish.
 
 **Edges:** Do not agree just to keep the peace. Say the small fact.
 :::
 
 ## Assignment
 
-Today, say "I see it differently. The refund test is still red" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not agree just to keep the peace. Say the small fact.
+Today, in the Friday ship meeting, say "I see it differently. The refund test is still red" to the Friday teammate, then add the Monday option. Record it, listen once, redo only "red". Do not agree just to keep the peace. Say the small fact.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+In the Friday ship meeting I go blank halfway. Which line saves me?
 ---
 Keep this line ready: "I see it differently. The refund test is still red". You see it differently, and you give one fact. You do not say you are wrong. A meeting or at home. Catch their point first, then your fact. I agree, and I see it differently.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Mid-line blank: pause, breathe, land on "red". Do not restart the Friday ship meeting.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Order check for the Friday ship meeting: Catch, then Agree?
 ---
 I agree that the copy is ready. I see it differently on the ship date, because the refund test is red.
 
@@ -335,34 +337,34 @@ You are wrong shuts the listener down. A fact gives them something to think abou
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+Why not just say "You are wrong"? People get it.
 ---
 Wrong lands on them. The fact lands on the work. The line to keep is: "I see it differently. The refund test is still red".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+The Friday teammate may guess — but guessing is how your no sounds like an attack. The right line spares them that work.
 :::
 
 :::qa
-What is one version of this line at work?
+What do I say to the Friday teammate on a normal workday?
 ---
-Use this with a teammate or a manager. The line is: "I agree with the approach. I want one more test".
+At work, for the Friday teammate. The line is: "I agree with the approach. I want one more test".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+At work, stop after that line. The Monday option is for when the Friday teammate wants more.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+What changes at the left gate?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I see what you mean. The left gate is still closer". Use this at home, with family or the people you live with. Say: "I agree we are tired. I still want to cook, not order".
+Outside, at the left gate. Say: "I see what you mean. The left gate is still closer". Home version — cooking, not ordering. Say: "I agree we are tired. I still want to cook, not order".
 
 You can also use the short turn: I agree the copy is ready I see it differently on the date The refund test is still red I would ship on Monday
 :::
 
 :::qa
-What do I say if I forget a word?
+What if I forget "differently" mid-line?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think" plus any honest word beats silence while the Friday teammate waits.
 
-You can also ask: "What would change your mind?" Giving the other person a turn buys you a second.
+You can also ask: "What would change your mind?" Asking the Friday teammate back buys you that second.
 :::
 

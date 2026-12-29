@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Scrum events relay race ki tay beats jaise hain: leg ki planning karo, chhota check-in karo, result dikhao, aur handover ki review karo. Har beat ka ek kaam hai, isliye koi bhi aam meeting nahi banti.
+
 Char meetings ek jaisi lagti hain jab har ek ka kaam likha na ho. Planning status ban jati hai, standup novel ban jata hai, aur retro shikayaton ki list ban jati hai. Interviewer poochta hai ki standup mein kya bolna hai aur retro mein kitne changes nikalne hain. Asli job mein planning refund status ko is sprint ka goal banati hai, standup atke hue test account ko naam deti hai, review page dikhati hai, aur retro agle sprint ke liye ek habit likhti hai.
 
 ## Definition

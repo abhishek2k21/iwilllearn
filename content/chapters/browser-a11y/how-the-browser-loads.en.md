@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A page load is the idea to name first. A page load is the path from a name to HTML: find the address, connect, request, then read the document. A Google results page prints step:1:dns, step:4:html, and rejected for paint. CSS can block paint. A parser-blocking script stops HTML. Defer runs after the document is read. The DOM and CSSOM come after those bytes. Paint is a later step, which is why it is rejected in the load list. When you speak, keep HTML separate from paint.
+Loading a page is like ordering a parcel by name: find the address, connect to the shop, place the order, then receive the box.
 
-Retire this slip before it becomes a habit. A large script sits in the head without defer, so the browser stops reading HTML. The parser waits for the script to download and run. Defer the script, or put it after the document if it can wait. Google should not hold the results HTML for a widget script. I let HTML finish. Scripts that can wait use defer.
+A page load is the path from a name to HTML: find the address, connect, request, then read the document. A Google results page prints step:1:dns, step:4:html, and rejected for paint. CSS can block paint. A parser-blocking script stops HTML. Defer runs after the document is read. The DOM and CSSOM come after those bytes. Paint is a later step, which is why it is rejected in the load list.
+
+A large script sits in the head without defer, so the browser stops reading HTML. The parser waits for the script to download and run. Defer the script, or put it after the document if it can wait. Google should not hold the results HTML for a widget script. I let HTML finish. Scripts that can wait use defer.
 
 ## 1. From the name to HTML
 

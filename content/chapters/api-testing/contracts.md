@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Contract us menu jaisa hota hai jise kitchen nibhane ka waada karti hai: dish ke naam aur choices order se pehle tay hote hain. Agar waada ki hui cheez chupchaap gayab ho jaaye, to kitchen khuli hote hue bhi order toot jaata hai.
+
 Client name padhta hai aur state paid ya draft samajh kar agla step chalata hai. Name gayab ho to client ko value hi nahi milti aur woh ruk jaata hai. State mystery ho to client use paid maan kar galat kaam karta hai. Contract pehle list likhta hai, sample body ke baad nahi likhta. Asli job mein response badalne ke baad user tootta hai, isliye unknown state test mein fail hona chahiye. Interviewer poochta hai ki `containsString` paid ko sach kyun nahi maanta.
 
 ## Definition

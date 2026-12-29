@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "The engineer who owns the service is on leave". The engineer, the one who owns the service, is on leave. Who is for a person. Who is for people. That or which is for things. That can also be for people: the engineer that owns it. That can also be for people: the engineer that owns it. The bug that we saw yesterday is back. A defining clause has no comma, because it tells you which one. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+There are two engineers on the team and you must say which one is on leave. Attach his identity after the noun: "The engineer who owns the service is on leave." The who line leads to the right person.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "The engineer which owns the service is on leave" into "The engineer who owns the service is on leave". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The line to carry for the which-one clause is: "The engineer who owns the service is on leave". The engineer, the one who owns the service, is on leave. Who is for a person. Who is for people. That or which is for things. That can also be for people: the engineer that owns it. That can also be for people: the engineer that owns it. The bug that we saw yesterday is back. A defining clause has no comma, because it tells you which one. Say 'owns the service' before you explain the which-one clause. The failed-PR reviewer will not wait for a chart.
+
+Practice order: 'owns the service', the which-one clause, three listeners, "The engineer which owns the service is on leave" repaired as "The engineer who owns the service is on leave". One take; judge 'who' for the engineer.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "The engineer who owns the service is on leave". The engineer, the one who owns the service, is on leave. Who is for a person.
+Open with the which-one clause: "The engineer who owns the service is on leave". The engineer, the one who owns the service, is on leave. Who is for a person.
 
-Who is for people. That or which is for things. That can also be for people: the engineer that owns it. That can also be for people: the engineer that owns it. The bug that we saw yesterday is back. A defining clause has no comma, because it tells you which one. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Who is for people. That or which is for things. That can also be for people: the engineer that owns it. That can also be for people: the engineer that owns it. The bug that we saw yesterday is back. A defining clause has no comma, because it tells you which one. Try it today on the failed-PR reviewer: the line, then silence. What must land is which one exactly. If you start translating, restart at 'owns the service' instead of explaining the which-one clause.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Walk the flow until the which-one clause is the point you are on. One point off and 'owns the service' misleads the failed-PR reviewer.
 
-Who: The engineer who owns the service. That: The bug that we saw yesterday. No comma: Without a comma, it tells you which one. Commas: Priya, who owns it, is on leave. An extra fact. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "The engineer who owns the service is on leave" again.
+Who: The engineer who owns the service. That: The bug that we saw yesterday. No comma: Without a comma, it tells you which one. Commas: Priya, who owns it, is on leave. An extra fact. One point, one line. If 'who' for the engineer slips, pause with "Let me think." and re-enter at "The engineer who owns the service is on leave".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Which is for a thing. In speech, who also works as the object: the person who I 
 
 Extra information takes commas: Priya, who owns the service, is on leave.
 
-Extra information takes commas: Priya, who owns the service, is on leave. Priya is already clear. If you remove the comma piece, the name remains. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "The engineer who owns the service is on leave".
+Extra information takes commas: Priya, who owns the service, is on leave. Priya is already clear. If you remove the comma piece, the name remains. One slow pass, one natural pass. If the which-one clause wobbles, "Let me think." and back to "The engineer who owns the service is on leave".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+The turn is four lines: enough for which one exactly, no notes.
 
-Here is the turn: The engineer who owns the service is on leave. The bug that we saw yesterday is back. The cab that you booked is outside. Priya, who owns the service, is in Jaipur. Then ask: Which service do you mean, the one that failed or the new one? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Said to the failed-PR reviewer, it runs: The engineer who owns the service is on leave. The bug that we saw yesterday is back. The cab that you booked is outside. Priya, who owns the service, is in Jaipur. Then ask: Which service do you mean, the one that failed or the new one? Stop there: The failed-PR reviewer now has which one exactly. More detail waits for a question.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Which one exactly does not change. The wording bends for the failed-PR reviewer, the metro-gate visitor, then family hunting the back-door key.
 
-Office: "The pull request that failed the tests is still open." Street: "The gate that faces the metro is closed." Home: "The key that opens the back door is in the bowl." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "The pull request that failed the tests is still open." Street: "The gate that faces the metro is closed." Home: "The key that opens the back door is in the bowl." That version is for the failed-PR reviewer. Outside work, that one fits the metro-gate visitor. At home, save that one for family hunting the back-door key. Today, use only the line for the metro-gate visitor. Stacking all three teaches none of them.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "The pull request that failed the tests is still open." Street: "The gat
 
 Do not keep "The engineer which owns the service is on leave". Keep "The engineer who owns the service is on leave".
 
-An engineer is a person. Who, not which.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+An engineer is a person. Who, not which.  That slip is the old habit. Keep 'owns the service' loaded so 'who' for the engineer survives.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+One slip pass, two right passes. End on 'who' for the engineer, clean.
 
-If you stall on the repair, say "Let me think." and then "The engineer who owns the service is on leave". Do not chain two defining clauses. One who or one that is enough.
+If the repair stalls, "Let me think." covers the gap before "The engineer who owns the service is on leave". Do not chain two defining clauses. One who or one that is enough.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+One loud slip, two right passes. The reason guards 'who' for the engineer when tired.
 
 ### 5.1 The slip and the fix
 
@@ -88,129 +90,129 @@ voice: en-US
 line: The engineer who owns the service is on leave | An engineer is a person. Who, not which.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Speaker first, your voice after. Repeat 'owns the service' before reading on.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak just behind the recording, line by line, through the which-one clause. Do not wait for a whole paragraph. Slow to 0.75× when you freeze; finish at 1×.
 
 :::speak
 voice: en-US
 line: The engineer who owns the service is on leave. | The engineer, the one who owns the service, is on leave. Who is for a person.
-line: The pull request that failed the tests is still open. | Use this with a teammate or a manager.
-line: The gate that faces the metro is closed. | Use this outside, with a driver, a shop, or a stranger.
-line: The key that opens the back door is in the bowl. | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Which service do you mean, the one that failed or the new one? | Ask this back so the other person has a turn.
-line: The bug that we saw yesterday is back. | The second line of the short turn. Add it only if they are still listening.
+line: The pull request that failed the tests is still open. | For the failed-PR reviewer.
+line: The gate that faces the metro is closed. | For the metro-gate visitor.
+line: The key that opens the back door is in the bowl. | For family hunting the back-door key.
+line: Let me think. | A pause before 'owns the service', then finish it.
+line: Which service do you mean, the one that failed or the new one? | Hand the turn to the metro-gate visitor.
+line: The bug that we saw yesterday is back. | Extra detail on which one exactly; add it if asked.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+For the which-one clause, the checklist is short: steady pace, 'who' for the engineer landed, commas breathed at. Note one thing and stop.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "The engineer who owns the service is on leave". The engineer, the one who owns the service, is on leave. Who is for a person.
+- **1. Say the line first.** 'owns the service', like this: "The engineer who owns the service is on leave". The engineer, the one who owns the service, is on leave. Who is for a person.
 - **2. How the line is built.** Do not say the engineer which owns the service.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The turn is four lines: enough for which one exactly, no notes.
 - **4. The mistake and the repair.** Do not keep "The engineer which owns the service is on leave". Keep "The engineer who owns the service is on leave".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep 'owns the service' unchanged this pass.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'owns the service' to the failed-PR reviewer.
 
 :::answer
-**Answer:** Model: The engineer who owns the service is on leave. Do not change your city or your job in this first pass.
+**Answer:** Model: The engineer who owns the service is on leave. Keep 'owns the service' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'owns the service', slowly; watch 'who' for the engineer.
+2. Talking pace, for the failed-PR reviewer.
 3. Keep this wording: The engineer who owns the service is on leave
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'owns the service'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'owns the service' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the failed-PR reviewer.
 
 :::answer
-**Answer:** Model: The pull request that failed the tests is still open. If an ending drops, say the line twice.
+**Answer:** Model: The pull request that failed the tests is still open. Blurred 'who' for the engineer? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the failed-PR reviewer.
+2. Normal pace; the which-one clause unchanged.
 3. Keep this wording: The pull request that failed the tests is still open
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the which-one clause? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred 'who' for the engineer? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean the which-one clause line, once.
 
 :::answer
-**Answer:** Model: The engineer who owns the service is on leave. Say it once, clearly, and stop.
+**Answer:** Model: The engineer who owns the service is on leave. One clean pass at the which-one clause, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land 'who' for the engineer.
+2. Normal pace; do not rush 'who' for the engineer.
 3. Keep this wording: The engineer who owns the service is on leave
-4. If you stall, say Let me think, then finish the line.
+4. Stall on 'who' for the engineer? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at the which-one clause, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the metro-gate visitor; hand over the turn.
 
 :::answer
-**Answer:** Model: Which service do you mean, the one that failed or the new one? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Which service do you mean, the one that failed or the new one? After the question, let the metro-gate visitor answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the metro-gate visitor again at normal pace; leave the gap empty.
 3. Keep this wording: Which service do you mean, the one that failed or the new one?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the which-one clause? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the metro-gate visitor answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "The engineer which owns the service is on leave" out loud.
 
 :::answer
 **Answer:** Model: The engineer who owns the service is on leave. An engineer is a person. Who, not which.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: The engineer who owns the service is on leave
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair 'who' for the engineer.
 
 **Edges:** An engineer is a person. Who, not which.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Which one exactly, plus one detail.
 
 :::answer
 **Answer:** Model: The engineer who owns the service is on leave. The bug that we saw yesterday is back. Do not chain two defining clauses. One who or one that is enough.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Which one exactly, slowly, two lines.
+2. Both lines at talking pace: which one exactly.
 3. Keep this wording: The engineer who owns the service is on leave. The bug that we saw yesterday is back.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land 'who' for the engineer.
 
 **Edges:** Do not chain two defining clauses. One who or one that is enough.
 :::
 
 ## Assignment
 
-Today, say "The engineer who owns the service is on leave" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not chain two defining clauses. One who or one that is enough.
+Today's rep: "The engineer who owns the service is on leave" out loud to the failed-PR reviewer, one detail after it, one recording. Judge 'who' for the engineer and stop. Do not chain two defining clauses. One who or one that is enough.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'owns the service'. First line?
 ---
 Keep this line ready: "The engineer who owns the service is on leave". The engineer, the one who owns the service, is on leave. Who is for a person. Who is for people. That or which is for things. That can also be for people: the engineer that owns it. That can also be for people: the engineer that owns it. The bug that we saw yesterday is back. A defining clause has no comma, because it tells you which one.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+A freeze is not a failure: "Let me think.", then 'owns the service' again. The failed-PR reviewer would rather wait than hear a new story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does the which-one clause sit?
 ---
 Do not say the engineer which owns the service. Which is for a thing. In speech, who also works as the object: the person who I called. Whom is the careful writing form. Do not freeze on whom.
 
@@ -218,34 +220,34 @@ Extra information takes commas: Priya, who owns the service, is on leave. Priya 
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"The engineer which owns the service is on leave" feels close enough. Why change it?
 ---
 An engineer is a person. Who, not which. The line to keep is: "The engineer who owns the service is on leave".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Being understood through the slip costs the metro-gate visitor a guess every time. 'owns the service' spends that effort once, on 'who' for the engineer.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use the which-one clause with the failed-PR reviewer?
 ---
-Use this with a teammate or a manager. The line is: "The pull request that failed the tests is still open".
+That version is for the failed-PR reviewer. The line is: "The pull request that failed the tests is still open".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Send the failed-PR reviewer that line and stop. Extra lines dilute 'who' for the engineer.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the metro-gate visitor or family hunting the back-door key, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "The gate that faces the metro is closed". Use this at home, with family or the people you live with. Say: "The key that opens the back door is in the bowl".
+Outside work, that one fits the metro-gate visitor. Say: "The gate that faces the metro is closed". At home, save that one for family hunting the back-door key. Say: "The key that opens the back door is in the bowl".
 
 You can also use the short turn: The engineer who owns the service is on leave The bug that we saw yesterday is back The cab that you booked is outside Priya, who owns the service, is in Jaipur
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'owns the service'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." first; then a simple word that keeps which one exactly moving. The exact noun can arrive later.
 
-You can also ask: "Which service do you mean, the one that failed or the new one?" Giving the other person a turn buys you a second.
+You can also ask: "Which service do you mean, the one that failed or the new one?" Handing the metro-gate visitor that turn also buys you a second to find 'who' for the engineer.
 :::
 

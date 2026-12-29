@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Do hafte ka kaam shuru hone wala hai aur team ke teen log teen alag raaste soch rahe hain. Pehle ek page par faisla likho: problem, do options, decision, aur kya nahi karenge. Baad ki ladai pehle hi khatam ho jaati hai.
+
 Is chapter ki pehli line yeh hai: "Problem, two options, the decision, and what we will not do". Problem, do options, decision, aur kya nahi karenge. Design doc tab jab do hafte se zyada kaam ho ya rollback mehnga ho. Chhoti bug ke liye ticket kaafi hai. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "We should just build it, docs are waste" ki jagah "The problem is double charge. Option A is a lock. Option B is an idempotency key. We pick B". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

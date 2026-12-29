@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I need to deploy this today". Deploy is required today. A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. Some verbs take ing: enjoy testing, finish writing, avoid deploying on Friday. Some take to: want to test, need to deploy, decide to wait. Stop has two meanings. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+Your manager asks when the deploy will happen, and out comes "I need deploy today." Need takes to after it: "I need to deploy this today." Some verbs take to and some take ing; that is this chapter's job.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I need deploying this today" into "I need to deploy this today". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "I need to deploy this today". Deploy is required today. A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. Some verbs take ing: enjoy testing, finish writing, avoid deploying on Friday. Some take to: want to test, need to deploy, decide to wait. Stop has two meanings. The rule follows the line: say "to deploy" out loud in today's deploy before you study why it works.
+
+For today's deploy, keep this order — line first, pieces next, three listeners, then repair "I need deploying this today" into "I need to deploy this today". Record once, hunt for the rushed "to deploy", say it clean, done.
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I need to deploy this today". Deploy is required today. A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying.
 
-Some verbs take ing: enjoy testing, finish writing, avoid deploying on Friday. Some take to: want to test, need to deploy, decide to wait. Stop has two meanings. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Some verbs take ing: enjoy testing, finish writing, avoid deploying on Friday. Some take to: want to test, need to deploy, decide to wait. Stop has two meanings. Today, in today's deploy, say just that line to the waiting teammate and stop. If Hindi word order creeps in, say it again — "to deploy" first, grammar name never.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+In today's deploy, pick the flow step you are actually on — jump ahead and "to deploy" sounds off.
 
-Ing: Enjoy, finish, and avoid take ing. To: Need (for a person), want, and decide take to. Stop ing: Stopped reviewing: the activity ended. Stop to: Stopped to review: you paused in order to look. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I need to deploy this today" again.
+Ing: Enjoy, finish, and avoid take ing. To: Need (for a person), want, and decide take to. Stop ing: Stopped reviewing: the activity ended. Stop to: Stopped to review: you paused in order to look. Speak from your step only. Lost? Buy a second, return to "to deploy".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Not I enjoy to test. I want to test this. Not I want testing this. After suggest
 
 I stopped reviewing means the review ended.
 
-I stopped reviewing means the review ended. I stopped to review the logs means you paused in order to look at the logs. The first ends an activity. The second gives a purpose. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I need to deploy this today".
+I stopped reviewing means the review ended. I stopped to review the logs means you paused in order to look at the logs. The first ends an activity. The second gives a purpose. Slow once, talking speed once — "to deploy" clear both times. Stall? "Let me think," then finish.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+This turn is four lines, no notes: today's deploy in miniature.
 
-Here is the turn: I need to deploy this today. I enjoy testing the edge cases. I suggest waiting until the logs are clear. I stopped to review the error. Then ask: Do you want to review it now or after lunch? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I need to deploy this today. I enjoy testing the edge cases. I suggest waiting until the logs are clear. I stopped to review the error. Then ask: Do you want to review it now or after lunch? That closes today's deploy. A fifth line only if the waiting teammate asks for one.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Watch "to deploy" survive three listeners: work, street, home.
 
-Office: "I want to add one more test before we ship." Street: "I need to get off at the next stop." Home: "I finished cooking and started to wash up." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I want to add one more test before we ship." Street: "I need to get off at the next stop." Home: "I finished cooking and started to wash up." This one is for the waiting teammate at work. The outside version — the next stop. At home: washing up after cooking. Choose one of the three for today. "to deploy" in one real ear beats three rehearsals.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I want to add one more test before we ship." Street: "I need to get off
 
 Do not keep "I need deploying this today". Keep "I need to deploy this today".
 
-A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. The ing form does not sit after I need here.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. The ing form does not sit after I need here.  "I need deploying this today" is Hindi wearing English words; in today's deploy it costs you, because a person sounds like a thing.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong once, right twice. The waiting teammate should only ever hear the right one.
 
-If you stall on the repair, say "Let me think." and then "I need to deploy this today". Avoid deploying on Friday. Not avoid to deploy.
+Lost in today's deploy? Buy a second and finish with "to deploy". Avoid deploying on Friday. Not avoid to deploy.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Read "I need deploying this today" once, "I need to deploy this today" twice. The reason between them is your guardrail in today's deploy.
 
 ### 5.1 The slip and the fix
 
@@ -88,129 +90,129 @@ voice: en-US
 line: I need to deploy this today | A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. The ing form does not sit after I need here.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Listen first, then say it back to the waiting teammate in the pause. Eyes off the next line.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak with the voice, not after it. Slow to 0.75× only where "waiting" breaks in today's deploy.
 
 :::speak
 voice: en-US
 line: I need to deploy this today. | Deploy is required today. A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying.
-line: I want to add one more test before we ship. | Use this with a teammate or a manager.
-line: I need to get off at the next stop. | Use this outside, with a driver, a shop, or a stranger.
-line: I finished cooking and started to wash up. | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Do you want to review it now or after lunch? | Ask this back so the other person has a turn.
-line: I enjoy testing the edge cases. | The second line of the short turn. Add it only if they are still listening.
+line: I want to add one more test before we ship. | At work, for the waiting teammate.
+line: I need to get off at the next stop. | Outside, at the next stop.
+line: I finished cooking and started to wash up. | Home version — washing up after cooking.
+line: Let me think. | Your pause in today's deploy — then back to "to deploy".
+line: Do you want to review it now or after lunch? | Hand today's deploy back to the waiting teammate with this.
+line: I enjoy testing the edge cases. | The detail line: the edge cases. Optional if the point landed.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Pace steady, "waiting" unrushed, ending audible. That is the whole checklist for today's deploy.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "I need to deploy this today". Deploy is required today. A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four lines, no notes, the waiting teammate listening.
 - **4. The mistake and the repair.** Do not keep "I need deploying this today". Keep "I need to deploy this today".
-- **4. Edge.** Do not change your city or your job in this first pass.
-- **5. Edge.** If an ending drops, say the line twice.
+- **4. Edge.** Keep "to deploy" exact in today's deploy — drop it and a person sounds like a thing.
+- **5. Edge.** For a thing, flip it: in "This needs deploying" the -ing form is the right one, not "to deploy".
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. In today's deploy, say your line to the waiting teammate, with "to deploy" clear.
 
 :::answer
-**Answer:** Model: I need to deploy this today. Do not change your city or your job in this first pass.
+**Answer:** Model: I need to deploy this today. Do not improvise around "to deploy" yet.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "deploy" land.
+2. Normal pace, as if to the waiting teammate.
 3. Keep this wording: I need to deploy this today
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "deploy" and finish.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep the wording; in today's deploy a swapped "to deploy" is how a person sounds like a thing.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Same move at work — say it as the waiting teammate would hear it.
 
 :::answer
-**Answer:** Model: I want to add one more test before we ship. If an ending drops, say the line twice.
+**Answer:** Model: I want to add one more test before we ship. Guard "before" — repeat if it drops.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "before" clear.
+2. Talking speed now, as in today's deploy.
 3. Keep this wording: I want to add one more test before we ship
-4. If you stall, say Let me think, then finish the line.
+4. If "before" slips, pause, say Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** In today's deploy, a dropped "before" is how a person sounds like a thing; say it again clean.
 :::
 
-3. Say the negative, so the no is clear.
+3. Give the version the waiting teammate cannot misread.
 
 :::answer
-**Answer:** Model: I need to deploy this today. A head shake is not a sentence.
+**Answer:** Model: I need to deploy this today. Words, not a head shake — "to deploy" must be heard.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "deploy".
+2. Full pace, "to deploy" still clear.
 3. Keep this wording: I need to deploy this today
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "deploy".
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Nodding here is how a person sounds like a thing. Say the line.
 :::
 
-4. Turn it into a question.
+4. Ask the question that hands today's deploy back to the waiting teammate.
 
 :::answer
-**Answer:** Model: Do you want to review it now or after lunch? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Do you want to review it now or after lunch? Ask the waiting teammate, then wait.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "review" land.
+2. Normal pace, as if to the waiting teammate.
 3. Keep this wording: Do you want to review it now or after lunch?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "review" and finish.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Answering it yourself ends today's deploy; waiting keeps it alive.
 :::
 
-5. Repair the wrong line.
+5. The wrong line was just spoken in today's deploy. Answer with the right one.
 
 :::answer
 **Answer:** Model: I need to deploy this today. A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. The ing form does not sit after I need here.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "deploying" clear.
+2. Talking speed now, as in today's deploy.
 3. Keep this wording: I need to deploy this today
-4. If you stall, say Let me think, then finish the line.
+4. If "deploying" slips, pause, say Let me think, finish.
 
 **Edges:** A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. The ing form does not sit after I need here.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Line plus proof — finish with the edge cases.
 
 :::answer
 **Answer:** Model: I need to deploy this today. I enjoy testing the edge cases. Avoid deploying on Friday. Not avoid to deploy.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "deploying".
+2. Full pace, "to deploy" still clear.
 3. Keep this wording: I need to deploy this today. I enjoy testing the edge cases.
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "deploying".
 
 **Edges:** Avoid deploying on Friday. Not avoid to deploy.
 :::
 
 ## Assignment
 
-Today, say "I need to deploy this today" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Avoid deploying on Friday. Not avoid to deploy.
+Your assignment is today's deploy itself — the line to the waiting teammate, then the edge cases. Record, check "to deploy", stop. Avoid deploying on Friday. Not avoid to deploy.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze in today's deploy. Which line do I keep ready?
 ---
 Keep this line ready: "I need to deploy this today". Deploy is required today. A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. Some verbs take ing: enjoy testing, finish writing, avoid deploying on Friday. Some take to: want to test, need to deploy, decide to wait. Stop has two meanings.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+If you stall, buy a second and return to "to deploy". The waiting teammate is still listening.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Does Ing come before To here, or after?
 ---
 I enjoy testing. Not I enjoy to test. I want to test this. Not I want testing this. After suggest, use ing or that: I suggest waiting. I suggest that we wait.
 
@@ -218,34 +220,34 @@ I stopped reviewing means the review ended. I stopped to review the logs means y
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+Is "I need deploying this today" really so bad? They understood me.
 ---
 A person needs to do it: need plus to plus the verb. A thing can need doing: This needs deploying. The ing form does not sit after I need here. The line to keep is: "I need to deploy this today".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+They got it this time. Next time in today's deploy, the same slip is how a person sounds like a thing.
 :::
 
 :::qa
-What is one version of this line at work?
+How does this sound at work, to the waiting teammate?
 ---
-Use this with a teammate or a manager. The line is: "I want to add one more test before we ship".
+For the waiting teammate, on a workday. The line is: "I want to add one more test before we ship".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That line to the waiting teammate is enough; add the edge cases only if they ask.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+How do I say it at the next stop, without office words?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I need to get off at the next stop". Use this at home, with family or the people you live with. Say: "I finished cooking and started to wash up".
+For the next stop, no office words. Say: "I need to get off at the next stop". For home, where it is washing up after cooking. Say: "I finished cooking and started to wash up".
 
 You can also use the short turn: I need to deploy this today I enjoy testing the edge cases I suggest waiting until the logs are clear I stopped to review the error
 :::
 
 :::qa
-What do I say if I forget a word?
+Blank on "waiting" — how do I keep going?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Buy a second, swap "waiting" for a simpler word, and finish the line to the waiting teammate.
 
-You can also ask: "Do you want to review it now or after lunch?" Giving the other person a turn buys you a second.
+You can also ask: "Do you want to review it now or after lunch?" The turn you hand over is thinking time in today's deploy.
 :::
 

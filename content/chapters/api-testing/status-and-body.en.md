@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Status and body are like a courier's stamp and the parcel's contents: the stamp can say delivered while the box holds the wrong item. You check both before calling the delivery correct.
+
 Status 200 looks green on its own, and the body state can still be draft. The server accepted the request, but the card is not paid yet. If you assert only the number, the wrong state becomes a pass. The name Meera and the fee 40 are facts in that same response. Where you'll see this in a real job, a wrong state hides behind a 200, so the ticket writes the number first and then the field. An interviewer asks why 200 is not the whole pass.
 
 ## Definition

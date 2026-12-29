@@ -18,6 +18,8 @@ Agar users seedha ek instance ke IP par hit karein, to us machine ke down hote h
 
 ## Definition
 
+Ek analogy se shuru karte hain: bank ki reception graahak ko khaali counter par bhejti hai, band counter par kabhi nahi bhejti. Load balancer wahi reception hai: health check batata hai kaun sa counter khula hai, aur traffic sirf healthy targets ko jaata hai.
+
 **Load balancer** incoming traffic ko multiple targets mein distribute karta hai aur kisi bhi unhealthy target ko automatically rotation se hata deta hai. Ek instance ke private IP ki jagah users ek single DNS endpoint se baat karte hain, jiske peeche ek **target group** mein instances registered hote hain.
 
 Neeche diye gaye chhote example mein `Name` `demo-orders-tg` placeholder hai, `Protocol` `HTTP` aur `Port` `80` hai, aur health check `/health` par HTTP `200` expect karta hai. `HealthyThresholdCount` (`2`) aur `UnhealthyThresholdCount` (`2`) seekhne ke defaults hain, aur balancer ARN ya subnet IDs is file mein nahi rakhe gaye hain.

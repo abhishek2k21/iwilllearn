@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "What we need is a rollback". Jo chahiye woh rollback hai. Cleft emphasis ke liye, har line ke liye nahi. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Formal subjunctive mein join base rehta hai; joins informal British English mein sunai bhi deta hai. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Release meeting mein sab nayi feature ki baat kar rahe hain, jabki asal zaroorat rollback ki hai. Baat ko zor dekar rakho: "What we need is a rollback." Line ka shape hi batata hai ki kaun si cheez sabse zaroori hai.
+
+Is chapter ki pehli line yeh hai: "What we need is a rollback". Jo chahiye woh rollback hai. Cleft emphasis ke liye, har line ke liye nahi. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Formal subjunctive mein join base rehta hai; joins informal British English mein sunai bhi deta hai. Rule baad mein aata hai. Pehle muh se bolo; release meeting mein rollback wala point zor se rakhna mein table dekhne ka time nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I suggest that he joins the call" ki jagah "I suggest that he join the call". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "What we need is a rollback". Jo chahiye woh rollback hai. Cleft emphasis ke liye, har line ke liye nahi.
 
-Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Formal subjunctive mein join base rehta hai; joins informal British English mein sunai bhi deta hai. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Formal subjunctive mein join base rehta hai; joins informal British English mein sunai bhi deta hai. Aaj yeh ek baar bolo aur ruk jao — release meeting mein rollback wala point zor se rakhna. Woh point le jayein, grammar label nahi. Translate shuru ho to rollback se restart.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Point pehle batao khud ko: emphasis ke liye cleft, had ke baad inversion, suggest ke baad subjunctive. Galat point, off line.
 
-Cleft: What we need is a rollback. Had: Had I seen the alert, I would have called. Not only: Not only did the build fail, the logs were empty. Suggest: I suggest that he join the call. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Cleft: What we need is a rollback. Had: Had I seen the alert, I would have called. Not only: Not only did the build fail, the logs were empty. Suggest: I suggest that he join the call. Usi point wali line bolo, phir release manager ko react karne do. Atko to rollback pe wapas.
 
 ## 2. Line kaise banti hai
 
@@ -49,15 +51,15 @@ Yeh shapes careful speech aur writing ke liye hain. Roz ki chai pe Had I seen ma
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Rollback cleft, token-service wali line, suggest line, aur emphasis sawal, isi order mein, notes bina.
 
 Rollback chahiye tha, alert dekh leta to call karta, build fail hui aur logs bhi khaali the, suggest hai ki woh call pe aaye. English mein wahi turn: What we need is a rollback. Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. I suggest that he join the call. Phir sawal: Is the emphasis on the rollback or on the owner? Emphasis rollback pe hai ya owner pe.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Ek point, teen audience: release manager, on-call engineer, aur formal mail padhne wala.
 
-Office: "It was the token service that failed, not the database." — Token service fail hui, database nahi. It was X that. Street: "What I need is the west gate, not the mall entrance." — West gate chahiye, mall entrance nahi. Home: "I ask that everyone be home by ten." — Das baje tak ghar pe, be base form. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "It was the token service that failed, not the database." — Token service fail hui, database nahi. It was X that. Street: "What I need is the west gate, not the mall entrance." — West gate chahiye, mall entrance nahi. Home: "I ask that everyone be home by ten." — Das baje tak ghar pe, be base form. Aaj ek practice karo: incident call ke liye token-service wali line.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "It was the token service that failed, not the database." — Token serv
 
 "I suggest that he joins the call" mat bolo. "I suggest that he join the call" bolo.
 
-Suggest ke baad formal subjunctive base verb rakhta hai: he join. Joins bhi sunai deta hai, khaas kar informal British English mein; join careful formal choice hai. Joins normal present hai, yahan nahi.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Suggest ke baad formal subjunctive base verb rakhta hai: he join. Joins bhi sunai deta hai, khaas kar informal British English mein; join careful formal choice hai. Joins normal present hai, yahan nahi.  Word-for-word translate ki aadat hai; "I suggest that he join…" apni awaaz mein suno.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+"I suggest that he…" ki rehearsal mat karo. Fix ko do pass do.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "What we need is a rollback" bolo. Ek meeting mein ek cleft kaafi hai. Teesra cleft sunne wale ko theatre lagta hai.
+Atko to Let me think bolo, phir rollback se line poori karo. Khamoshi mat rakho. Phir "What we need is a rollback" bolo. Ek meeting mein ek cleft kaafi hai. Teesra cleft sunne wale ko theatre lagta hai.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Galti ek baar kaafi. Fix repeat karo; padho "I suggest that he…" kyun gumrah karta hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: I suggest that he join the call | Suggest ke baad formal subjunctive base verb rakhta hai: he join. Joins bhi sunai deta hai, khaas kar informal British English mein; join careful formal choice hai. Joins normal present hai, yahan nahi.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Chalao, gap mein repeat karo, rollback check karo, agli line.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Har line ke saath chalo, paragraph end ka wait nahi: kachchi 0.75×, pakki 1×.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: It was the token service that failed, not the database. | Token service fa
 line: What I need is the west gate, not the mall entrance. | West gate chahiye, mall entrance nahi.
 line: I ask that everyone be home by ten. | Das baje tak ghar pe, be base form.
 line: I suggest that he join the call. | Suggest ke baad formal subjunctive base verb rakhta hai: he join. Joins bhi sunai deta hai, khaas kar informal British English mein; join careful formal choice hai. Joins normal present hai, yahan nahi.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Ek second lo, phir rollback pe land karo.
 line: Is the emphasis on the rollback or on the owner? | Emphasis rollback pe hai ya owner pe.
-line: Had I seen the alert, I would have called. | Turn ki doosri line, detail ke liye.
+line: Had I seen the alert, I would have called. | Turn ka doosra move (token-service wali line); sun rahe hon tabhi jodo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Pace, pause is a rollback se pehle, rollback zor mark karo. Teenon theek? Ruko.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "What we need is a rollback". Jo chahiye woh rollback hai. Cleft emphasis ke liye, har line ke liye nahi.
 - **2. Line kaise banti hai.** Cleft: What we need is X.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Rollback cleft, token-service wali line, suggest line, aur emphasis sawal, isi order mein, notes bina.
 - **4. Galti aur repair.** "I suggest that he joins the call" mat bolo. "I suggest that he join the call" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Rollback saaf rakho; scene wahi rakho.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Rollback ko cleft mein rakho taaki zor ek jagah pade.
 
 :::answer
-**Jawab:** Model: What we need is a rollback. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: What we need is a rollback. Rollback saaf rakho; scene wahi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "What we need is…" — rollback saaf.
+2. Normal raftaar, rollback phir bhi saaf.
 3. Yeh shabd clear rakho: What we need is a rollback
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, rollback se khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Rollback saaf rakho; scene wahi rakho.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Token service ko blame karo, database ko nahi, cleft se.
 
 :::answer
-**Jawab:** Model: It was the token service that failed, not the database. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: It was the token service that failed, not the database. Rollback gire to wahi line dubara bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "It was the token…" — database saaf.
+2. Normal raftaar, database phir bhi saaf.
 3. Yeh shabd clear rakho: It was the token service that failed, not the database
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, database se khatam karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Rollback gire to wahi line dubara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Suggest karo ki woh call join kare, join base form mein.
 
 :::answer
-**Jawab:** Model: I suggest that he join the call. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I suggest that he join the call. Naa zor se bolo; ishara rollback nahi sambhalega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "I suggest that he…" — call saaf.
+2. Normal raftaar, call phir bhi saaf.
 3. Yeh shabd clear rakho: I suggest that he join the call
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, call se khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa zor se bolo; ishara rollback nahi sambhalega.
 :::
 
-4. Sawal banao.
+4. Poochho zor rollback pe hai ya owner pe.
 
 :::answer
-**Jawab:** Model: Is the emphasis on the rollback or on the owner? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Is the emphasis on the rollback or on the owner? Sawal ke baad ruko; agli line release manager ki hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Is the emphasis on…" — rollback saaf.
+2. Normal raftaar, rollback phir bhi saaf.
 3. Yeh shabd clear rakho: Is the emphasis on the rollback or on the owner?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, rollback se khatam karo.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad ruko; agli line release manager ki hai.
 :::
 
-5. Galat line ko repair karo.
+5. Suggest line repair karo, join base form rakho.
 
 :::answer
 **Jawab:** Model: I suggest that he join the call. Suggest ke baad formal subjunctive base verb rakhta hai: he join. Joins bhi sunai deta hai, khaas kar informal British English mein; join careful formal choice hai. Joins normal present hai, yahan nahi.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "I suggest that he…" — call saaf.
+2. Normal raftaar, call phir bhi saaf.
 3. Yeh shabd clear rakho: I suggest that he join the call
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, call se khatam karo.
 
 **Edges:** Suggest ke baad formal subjunctive base verb rakhta hai: he join. Joins bhi sunai deta hai, khaas kar informal British English mein; join careful formal choice hai. Joins normal present hai, yahan nahi.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Rollback need bolo, phir had-I-seen alert wali line.
 
 :::answer
 **Jawab:** Model: What we need is a rollback. Had I seen the alert, I would have called. Ek meeting mein ek cleft kaafi hai. Teesra cleft sunne wale ko theatre lagta hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "What we need is…" — rollback saaf.
+2. Normal raftaar, rollback phir bhi saaf.
 3. Yeh shabd clear rakho: What we need is a rollback. Had I seen the alert, I would have called.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, rollback se khatam karo.
 
 **Edges:** Ek meeting mein ek cleft kaafi hai. Teesra cleft sunne wale ko theatre lagta hai.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "What we need is a rollback" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Ek meeting mein ek cleft kaafi hai. Teesra cleft sunne wale ko theatre lagta hai.
+Aaj office mein ek colleague ko "What we need is a rollback" bolo, phir turn ka agla move. Ek take; sirf rollback dubara agar jaldi hua. Ek meeting mein ek cleft kaafi hai. Teesra cleft sunne wale ko theatre lagta hai.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Release meeting mein rollback wala point zor se rakhna mein freeze — pehli line kaun si?
 ---
 Pehli line yeh rakho: "What we need is a rollback". Jo chahiye woh rollback hai. Cleft emphasis ke liye, har line ke liye nahi. Inversion: Had I seen the alert, I would have called. Not only did the build fail, the logs were empty. Subjunctive: I suggest that he join the call. Formal subjunctive mein join base rehta hai; joins informal British English mein sunai bhi deta hai.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to "Let me think." Phir rollback pe wapas, wahi line.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Order kya hai: emphasis ke liye cleft, had ke baad inversion, suggest ke baad subjunctive?
 ---
 Cleft: What we need is X. It was Priya who found the bug. Inversion had ya not only did se shuru ho sakta hai; never, rarely, only then bhi inversion laate hain. Subjunctive suggest, recommend, ask ke baad base verb.
 
@@ -219,23 +221,23 @@ Yeh shapes careful speech aur writing ke liye hain. Roz ki chai pe Had I seen ma
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log "I suggest that he…" guess kar lete hain. Kyun chhodun?
 ---
 Suggest ke baad formal subjunctive base verb rakhta hai: he join. Joins bhi sunai deta hai, khaas kar informal British English mein; join careful formal choice hai. Joins normal present hai, yahan nahi. Sahi line: "I suggest that he join the call".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess kabhi fail hota hai: room feature pe atka rehta hai, rollback pe nahi. Fix guess khatam karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Incident call ke liye token-service wali line kaisi sunegi?
 ---
 Token service fail hui, database nahi. It was X that. Line: "It was the token service that failed, not the database".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Woh rollback wali line kaafi hai; blocker tabhi jab chahiye ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Bahar bahar west-gate emphasis wali line kaise bolun, bina office shabdon ke?
 ---
 West gate chahiye, mall entrance nahi. Das baje tak ghar pe, be base form.
 
@@ -243,10 +245,10 @@ Rollback chahiye tha, alert dekh leta to call karta, build fail hui aur logs bhi
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Release meeting mein rollback wala point zor se rakhna mein shabd bhool jaun to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Atko to Let me think bolo, phir rollback se line poori karo. Khamoshi mat rakho. Cheez ko kaam se batao; rollback nazar mein rakho.
 
-Emphasis rollback pe hai ya owner pe. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Emphasis rollback pe hai ya owner pe. Release manager ko turn dene se woh second milta hai.
 :::
 

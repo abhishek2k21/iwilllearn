@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A1 and A2 are foundation. B1 and B2 are intermediate. C1 is advanced. C2 is expert. These are public level names that teachers use. They are not a score from a company, and they are not a rank on a job portal. The first line in this chapter is: "I am Kabir. I live in Pune. I work as a software tester". Name, city, and work. Three facts, in three short lines, not one breathless sentence. Speak this check before you study the other foundation chapters. Open the model only after you have spoken. If you read the model first, you are copying. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+You are meeting someone new and they ask what you do. Answer in three short lines: "I am Kabir. I live in Pune. I work as a software tester." Name, city, work; that is the foundation check.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will read the model answer and then repeat it" into "I will speak first, then open the model". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+A1 and A2 are foundation. B1 and B2 are intermediate. C1 is advanced. C2 is expert. These are public level names that teachers use. They are not a score from a company, and they are not a rank on a job portal. The first line in this chapter is: "I am Kabir. I live in Pune. I work as a software tester". Name, city, and work. Three facts, in three short lines, not one breathless sentence. Speak this check before you study the other foundation chapters. Open the model only after you have spoken. If you read the model first, you are copying.
+
+Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will read the model answer and then repeat it" into "I will speak first, then open the model".
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I am Kabir. I live in Pune. I work as a software tester". Name, city, and work. Three facts, in three short lines, not one breathless sentence.
 
-Speak this check before you study the other foundation chapters. Open the model only after you have spoken. If you read the model first, you are copying. Today, in a video call, say only that line to a recruiter and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Speak this check before you study the other foundation chapters. Open the model only after you have spoken. If you read the model first, you are copying. Today, try it once while introducing yourself to someone new without reading the model, then stop. Leave a recruiter on a video call with the point, not a grammar label. Translating? Restart from Pune.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Before introducing yourself to someone new without reading the model, find your spot: name, city, work, then what you test now. Wrong spot, odd line.
 
-Speak: Speak first, with the model still closed. Open: Then open the model and mark one missing fact. Repair: Say the same prompt again, with the missing fact in it. Next: The gap that remains is the next drill. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I am Kabir. I live in Pune. I work as a software tester" again.
+Speak: Speak first, with the model still closed. Open: Then open the model and mark one missing fact. Repair: Say the same prompt again, with the missing fact in it. Next: The gap that remains is the next drill. Say that point's line, then let a recruiter on a video call react. If you stall, use "Let me think." and then say "I am Kabir. I live in Pune. I work as a software tester" again.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Each prompt needs a clear fact. You do not need to name the grammar. Score it in
 
 Score it in a plain way.
 
-Score it in a plain way. You said it, one fact was missing, or you froze. Mark one of those three. The missing piece is the next chapter to drill. Do not restart the whole list. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I am Kabir. I live in Pune. I work as a software tester".
+Score it in a plain way. You said it, one fact was missing, or you froze. Mark one of those three. The missing piece is the next chapter to drill. Do not restart the whole list. Say it slow once, then normal, Pune clear both times. If you stall, say "Let me think." and then return to "I am Kabir. I live in Pune. I work as a software tester".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four lines: name, Pune, tester work, and the checkout flow you test. From memory, no notes.
 
-Here is the turn: I am Kabir. I live in Pune. I work as a software tester. I test the checkout flow. Then ask: What do you work on? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I am Kabir. I live in Pune. I work as a software tester. I test the checkout flow. Then ask: What do you work on? That covers introducing yourself to someone new without reading the model; add more only if asked.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Three listeners: a recruiter on a video call, a new colleague, and a cafe stranger. Wording bends, point does not.
 
-Office: "I am in a standup. My blocker is test data." Street: "Please drop me at the society gate." Home: "I am making dinner. I will call you after eight." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I am in a standup. My blocker is test data." Street: "Please drop me at the society gate." Home: "I am making dinner. I will call you after eight." Use the standup-blocker version for a teammate. Outside, use the society-gate drop version for a driver. At home, use the call-after-eight version at home. Practise one today: the standup-blocker version for a teammate.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I am in a standup. My blocker is test data." Street: "Please drop me at
 
 Do not keep "I will read the model answer and then repeat it". Keep "I will speak first, then open the model".
 
-If you read the model first, you never find out whether the line was already in your mouth. The check exists to show you that.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+If you read the model first, you never find out whether the line was already in your mouth. The check exists to show you that.  Word-for-word translation causes it; hear "I will speak first, then…" in your voice instead.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Hear "I will read the…" once, then "I will speak first, then…" twice; the repair stays.
 
 If you stall on the repair, say "Let me think." and then "I am Kabir. I live in Pune. I work as a software tester". If you say your name and skip the work, the introduction is unfinished. Add one line about the work.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Slip once, fix twice; the reason stops "I will read the…" returning tomorrow.
 
 ### 5.1 The slip and the fix
 
@@ -88,31 +90,31 @@ voice: en-US
 line: I will speak first, then open the model | If you read the model first, you never find out whether the line was already in your mouth. The check exists to show you that.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Play, repeat in the gap, check Pune, next line.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadow the introducing yourself to someone new without reading the model lines a beat behind the voice: five to ten, 0.75× if frozen, then 1×, Pune audible.
 
 :::speak
 voice: en-US
 line: I am Kabir. I live in Pune. I work as a software tester. | Name, city, and work. Three facts, in three short lines, not one breathless sentence.
-line: I am in a standup. My blocker is test data. | Use this with a teammate or a manager.
-line: Please drop me at the society gate. | Use this outside, with a driver, a shop, or a stranger.
-line: I am making dinner. I will call you after eight. | Use this at home, with family or the people you live with.
+line: I am in a standup. My blocker is test data. | Use the standup-blocker version for a teammate.
+line: Please drop me at the society gate. | Outside, use the society-gate drop version for a driver.
+line: I am making dinner. I will call you after eight. | At home, use the call-after-eight version at home.
 line: I will speak first, then open the model. | If you read the model first, you never find out whether the line was already in your mouth. The check exists to show you that.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: What do you work on? | Ask this back so the other person has a turn.
-line: I live in Pune. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | Buy a second, then land on Pune.
+line: What do you work on? | Ask this back so a recruiter on a video call carries the next turn.
+line: I live in Pune. | Second move of the turn (Pune); add it only while they listen.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Check: pause between name, city, and work, stress Pune, no long umm. One phone note, stop.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "I am Kabir. I live in Pune. I work as a software tester". Name, city, and work. Three facts, in three short lines, not one breathless sentence.
 - **2. How the line is built.** A foundation speaker can do six things: a short introduction, what is happening now, what happened yesterday, one question, one order, and one destination.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four lines: name, Pune, tester work, and the checkout flow you test. From memory, no notes.
 - **4. The mistake and the repair.** Do not keep "I will read the model answer and then repeat it". Keep "I will speak first, then open the model".
 - **5. Edge.** If you say your name and skip the work, the introduction is unfinished. Add one line about the work.
 
@@ -124,11 +126,11 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** Model answer: I am Kabir. I live in Pune. I work as a software tester. I test the checkout flow on a payments team. Four facts. The city and the work both need to be there.
 
 1. Four facts. The city and the work both need to be there.
-2. Say it once before you look at the model. If a fact is missing, do not collapse into silence.
+2. Answer cold first, model shut. If Pune or a fact slips, keep talking around the gap.
 3. Then compare with the model: I am Kabir. I live in Pune. I work as a software tester. I test the checkout flow on a payments team.
-4. Mark one missing fact and say the full line again.
+4. Mark what was missing in "I am Kabir. I live…" and rerun the whole answer.
 
-**Edges:** If you say your name and skip the work, the introduction is unfinished. Add one line about the work.
+**Edges:** This prompt needs it: Four facts. The city and the work both need to be there.
 :::
 
 2. What are you doing at this minute? Two lines.
@@ -137,11 +139,11 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** Model answer: I am reading a bug report. I am not in a meeting. The present continuous line needs am, is, or are plus the ing form.
 
 1. The present continuous line needs am, is, or are plus the ing form.
-2. Say it once before you look at the model. If a fact is missing, do not collapse into silence.
+2. Answer cold first, model shut. If Pune or a fact slips, keep talking around the gap.
 3. Then compare with the model: I am reading a bug report. I am not in a meeting.
-4. Mark one missing fact and say the full line again.
+4. Mark what was missing in "I am reading a bug…" and rerun the whole answer.
 
-**Edges:** If you say your name and skip the work, the introduction is unfinished. Add one line about the work.
+**Edges:** This prompt needs it: The present continuous line needs am, is, or are plus the ing form.
 :::
 
 3. What did you do yesterday evening? Three lines, in the past.
@@ -150,11 +152,11 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** Model answer: I left the office at seven. I took a cab home. I cooked dinner and slept by eleven. Do not use the present perfect (have/has plus participle) with yesterday. A finished day stays in the past simple.
 
 1. Do not use the present perfect (have/has plus participle) with yesterday. A finished day stays in the past simple.
-2. Say it once before you look at the model. If a fact is missing, do not collapse into silence.
+2. Answer cold first, model shut. If Pune or a fact slips, keep talking around the gap.
 3. Then compare with the model: I left the office at seven. I took a cab home. I cooked dinner and slept by eleven.
-4. Mark one missing fact and say the full line again.
+4. Mark what was missing in "I left the office at…" and rerun the whole answer.
 
-**Edges:** If you say your name and skip the work, the introduction is unfinished. Add one line about the work.
+**Edges:** This prompt needs it: Do not use the present perfect (have/has plus participle) with yesterday. A finished day stays in the past simple.
 :::
 
 4. Ask a colleague one question about their work, then one follow-up.
@@ -163,11 +165,11 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** Model answer: What are you working on this week? Is it the same service as last month? Two questions. The second one should attach to the first answer.
 
 1. Two questions. The second one should attach to the first answer.
-2. Say it once before you look at the model. If a fact is missing, do not collapse into silence.
+2. Answer cold first, model shut. If Pune or a fact slips, keep talking around the gap.
 3. Then compare with the model: What are you working on this week? Is it the same service as last month?
-4. Mark one missing fact and say the full line again.
+4. Mark what was missing in "What are you working on…" and rerun the whole answer.
 
-**Edges:** If you say your name and skip the work, the introduction is unfinished. Add one line about the work.
+**Edges:** This prompt needs it: Two questions. The second one should attach to the first answer.
 :::
 
 5. Order a drink at a cafe, with one preference.
@@ -176,11 +178,11 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** Model answer: I will have a coffee, less sugar, and not too hot. The order plus one condition. The item name alone is thin.
 
 1. The order plus one condition. The item name alone is thin.
-2. Say it once before you look at the model. If a fact is missing, do not collapse into silence.
+2. Answer cold first, model shut. If Pune or a fact slips, keep talking around the gap.
 3. Then compare with the model: I will have a coffee, less sugar, and not too hot.
-4. Mark one missing fact and say the full line again.
+4. Mark what was missing in "I will have a coffee,…" and rerun the whole answer.
 
-**Edges:** If you say your name and skip the work, the introduction is unfinished. Add one line about the work.
+**Edges:** This prompt needs it: The order plus one condition. The item name alone is thin.
 :::
 
 6. Give a cab driver a destination and one landmark.
@@ -189,29 +191,29 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** Model answer: Please drop me at Palm Residency, near the metro gate. I will pay in the app. Place and landmark. Say the payment in a separate line.
 
 1. Place and landmark. Say the payment in a separate line.
-2. Say it once before you look at the model. If a fact is missing, do not collapse into silence.
+2. Answer cold first, model shut. If Pune or a fact slips, keep talking around the gap.
 3. Then compare with the model: Please drop me at Palm Residency, near the metro gate. I will pay in the app.
-4. Mark one missing fact and say the full line again.
+4. Mark what was missing in "Please drop me at Palm…" and rerun the whole answer.
 
-**Edges:** If you say your name and skip the work, the introduction is unfinished. Add one line about the work.
+**Edges:** This prompt needs it: Place and landmark. Say the payment in a separate line.
 :::
 
 ## Assignment
 
-Today, say "I am Kabir. I live in Pune. I work as a software tester" to a recruiter in a video call, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. If you say your name and skip the work, the introduction is unfinished. Add one line about the work.
+Today, say "I am Kabir. I live in Pune. I work as a software tester" to a recruiter in a video call, then the turn's next move. One take; redo only Pune if rushed. If you say your name and skip the work, the introduction is unfinished. Add one line about the work.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+Freeze while introducing yourself to someone new without reading the model — which line first?
 ---
 Keep this line ready: "I am Kabir. I live in Pune. I work as a software tester". Name, city, and work. Three facts, in three short lines, not one breathless sentence. Speak this check before you study the other foundation chapters. Open the model only after you have spoken. If you read the model first, you are copying.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall? "Let me think." Then back to Pune, same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order: name, city, work, then what you test now?
 ---
 A foundation speaker can do six things: a short introduction, what is happening now, what happened yesterday, one question, one order, and one destination. Each prompt needs a clear fact. You do not need to name the grammar.
 
@@ -219,34 +221,34 @@ Score it in a plain way. You said it, one fact was missing, or you froze. Mark o
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People guess past "I will read the…". Why drop it?
 ---
 If you read the model first, you never find out whether the line was already in your mouth. The check exists to show you that. The line to keep is: "I will speak first, then open the model".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing fails eventually: a copied intro proves reading, not speaking. The fix removes the guess.
 :::
 
 :::qa
-What is one version of this line at work?
+Version for a teammate?
 ---
-Use this with a teammate or a manager. The line is: "I am in a standup. My blocker is test data".
+Use the standup-blocker version for a teammate. The line is: "I am in a standup. My blocker is test data".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That Pune line suffices; blocker only if needed.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Outside version: the society-gate drop version for a driver?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "Please drop me at the society gate". Use this at home, with family or the people you live with. Say: "I am making dinner. I will call you after eight".
+Outside, use the society-gate drop version for a driver. Say: "Please drop me at the society gate". At home, use the call-after-eight version at home. Say: "I am making dinner. I will call you after eight".
 
 You can also use the short turn: I am Kabir I live in Pune I work as a software tester I test the checkout flow
 :::
 
 :::qa
-What do I say if I forget a word?
+Word vanishes while introducing yourself to someone new without reading the model — then what?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Describe it by its job; keep Pune in view.
 
-You can also ask: "What do you work on?" Giving the other person a turn buys you a second.
+You can also ask: "What do you work on?" Handing them the turn buys that second.
 :::
 

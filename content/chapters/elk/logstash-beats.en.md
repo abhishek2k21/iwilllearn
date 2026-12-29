@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Filebeat and Logstash are like a courier who collects letters from every desk and a sorting office that stamps and routes them. Collection stays light; the sorting office does the heavy checking.
+
 Filebeat is a lightweight Beat agent that tails log files for new lines and ships them forward, while Logstash acts as a middle-tier pipeline that can filter or enrich events—such as tagging missing `cid` values—before sending them to Elasticsearch. You can explore the official [Filebeat](https://www.elastic.co/docs/reference/beats/filebeat) and [Logstash](https://www.elastic.co/docs/reference/logstash) docs, and remember that this site does not start a live log cluster.
 
 In our sample configs, `localhost:9200` and `/var/log/app/*.log` are local laptop examples rather than a production cluster or a Flipkart log host.

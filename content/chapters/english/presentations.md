@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Today I will show why checkout failed, what we changed, and what I need from you". Teen hisse: kyun fail hua, kya badla, aapse kya chahiye. Slide padho mat. Slide pe number, muh se line. Ek number kaafi hai. Time pe khatam karo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Demo shuru hone wala hai aur pehli slide par hi sab chup hain, kyunki kisi ko nahi pata aaj hoga kya. Pehli line mein poora raasta bata do: "Today I will show why checkout failed, what we changed, and what I need from you."
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I will read every bullet on the slide" ki jagah "Checkout failed for an hour. We rolled back. I need a decision on the tax rule". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Decision wala opener wali line yeh rakho: "Today I will show why checkout failed, what we changed, and what I need from you". Teen hisse: kyun fail hua, kya badla, aapse kya chahiye. Slide padho mat. Slide pe number, muh se line. Ek number kaafi hai. Time pe khatam karo. Rule samjhane se pehle 'need from you' bolo. Tax-rule wale manager chart ka wait nahi karega.
+
+Order rakho: 'need from you', decision wala opener, teen listener, "I will read every bullet on the slide" ki repair "Checkout failed for an hour. We rolled back. I need a decision on the tax rule". Ek take; decision wali maang judge karo.
 
 ## 1. Pehle line bolo
 
 ### 1.1 Muh ki line
 
-Pehle yeh bolo: "Today I will show why checkout failed, what we changed, and what I need from you". Teen hisse: kyun fail hua, kya badla, aapse kya chahiye.
+Decision wala opener aise bolo: "Today I will show why checkout failed, what we changed, and what I need from you". Teen hisse: kyun fail hua, kya badla, aapse kya chahiye.
 
-Slide padho mat. Slide pe number, muh se line. Ek number kaafi hai. Time pe khatam karo. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Slide padho mat. Slide pe number, muh se line. Ek number kaafi hai. Time pe khatam karo. Aaj tax-rule wale manager pe try karo: line, phir khamoshi. Land karna hai failure aur decision. Translate karne lago to decision wala opener samjhane ki jagah 'need from you' se restart karo.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Flow mein tab tak chalo jab tak decision wala opener wala point na aaye. Ek point idhar-udhar aur 'need from you' tax-rule wale manager ko ghuma dega.
 
-Promise: Kyun, kya badla, kya chahiye. Number: Ek number: one hour, forty minutes. Ask: Decision ya madad, phir ruko. Time: Jo time bola, uspe khatam. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Promise: Kyun, kya badla, kya chahiye. Number: Ek number: one hour, forty minutes. Ask: Decision ya madad, phir ruko. Time: Jo time bola, uspe khatam. Ek point, ek line. Decision wali maang fisle to "Let me think." bolo aur 'need from you' se dobara ghuso.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ Body: problem, change, proof. Close: ask, phir ruko. Sawal ke liye time bacha ke
 
 Agar time kam ho, proof rakho aur story kaato.
 
-Agar time kam ho, proof rakho aur story kaato. Number ke bina story kamzor padti hai. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Today I will show why checkout failed, what we changed, and what I need from you" pe wapas aao.
+Agar time kam ho, proof rakho aur story kaato. Number ke bina story kamzor padti hai. Ek slow pass, ek natural pass. Decision wala opener hile to "Let me think." aur "Today I will show why checkout failed, what we changed, and what I need from you" pe laut jao.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Turn char line ka hai: failure aur decision ke liye kaafi, notes band.
 
 Checkout ek ghanta fail, rollback kiya, tax rule theek, Friday se pehle decision chahiye. English mein wahi turn: Checkout failed for an hour. We rolled back the release. The bad tax rule is fixed. I need a decision before Friday. Phir sawal: What do you need from us before Friday? Friday se pehle aapse kya chahiye.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Failure aur decision nahi badalta. Shabd tax-rule wale manager, gate-rasta wala traveller, phir trip tay karta parivaar ke hisaab se mudte hain.
 
-Office: "I will take eight minutes, then questions." — Aath minute, phir sawal. Street: "The short version: left gate, five minutes, then the metro." — Chhota version, direction. Home: "Three things about the trip: train, hotel time, who pays." — Teen baatein. Hotel yahan time ka hissa hai, bacchon wali kahani nahi. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I will take eight minutes, then questions." — Aath minute, phir sawal. Street: "The short version: left gate, five minutes, then the metro." — Chhota version, direction. Home: "Three things about the trip: train, hotel time, who pays." — Teen baatein. Hotel yahan time ka hissa hai, bacchon wali kahani nahi. Aaj sirf gate-rasta wala traveller wali line use karo. Teenon ek saath bolne se ek bhi nahi baithti.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I will take eight minutes, then questions." — Aath minute, phir sawal
 
 "I will read every bullet on the slide" mat bolo. "Checkout failed for an hour. We rolled back. I need a decision on the tax rule" bolo.
 
-Bullet padhne se log slide dekhte hain, aapko nahi sunte.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Bullet padhne se log slide dekhte hain, aapko nahi sunte.  Yeh slip purani aadat hai. 'need from you' ready rakho, decision wali maang bachega.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Slip ka ek pass, sahi ke do. Ant decision wali maang pe, saaf.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Today I will show why checkout failed, what we changed, and what I need from you" bolo. Hotel word agar trip mein aaye to time bolo, review mat sunao.
+Repair atak jaye to "Let me think." "Today I will show why checkout failed, what we changed, and what I need from you" se pehle ka gap bhar deta hai. Hotel word agar trip mein aaye to time bolo, review mat sunao.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip ka ek zor wala pass, sahi ke do. Reason thake din mein decision wali maang bachata hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: Checkout failed for an hour. We rolled back. I need a decision on the tax rule | Bullet padhne se log slide dekhte hain, aapko nahi sunte.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Pehle speaker, phir aapki aawaz. Aage padhne se pehle 'need from you' repeat karo.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Recording se thoda peeche bolo, line dar line, decision wala opener ke through. Poore paragraph ka wait mat karo. Freeze ho to 0.75×; ant 1× pe.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: I will take eight minutes, then questions. | Aath minute, phir sawal.
 line: The short version: left gate, five minutes, then the metro. | Chhota version, direction.
 line: Three things about the trip: train, hotel time, who pays. | Teen baatein. Hotel yahan time ka hissa hai, bacchon wali kahani nahi.
 line: Checkout failed for an hour. We rolled back. I need a decision on the tax rule. | Bullet padhne se log slide dekhte hain, aapko nahi sunte.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | 'need from you' se pehle ka pause, phir line poori karo.
 line: What do you need from us before Friday? | Friday se pehle aapse kya chahiye.
-line: We rolled back the release. | Turn ki doosri line, detail ke liye.
+line: We rolled back the release. | Failure aur decision ki extra detail; poochhe to bolo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Decision wala opener ke liye checklist chhoti hai: steady pace, decision wali maang land hua, comma pe saans. Ek cheez note karo aur ruk jao.
 
 ## Summary
 
-- **1. Pehle line bolo.** Pehle yeh bolo: "Today I will show why checkout failed, what we changed, and what I need from you". Teen hisse: kyun fail hua, kya badla, aapse kya chahiye.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **1. Pehle line bolo.** 'need from you' aise: "Today I will show why checkout failed, what we changed, and what I need from you". Teen hisse: kyun fail hua, kya badla, aapse kya chahiye.
+- **3. Teen jagah, ek fact.** Turn char line ka hai: failure aur decision ke liye kaafi, notes band.
 - **4. Galti aur repair.** "I will read every bullet on the slide" mat bolo. "Checkout failed for an hour. We rolled back. I need a decision on the tax rule" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** 'need from you' is pass mein mat badlo.
+- **5. Edge.** Decision wali maang dhundla? Ek baar dheere repeat karo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. 'need from you' tax-rule wale manager ko bolo.
 
 :::answer
-**Jawab:** Model: Today I will show why checkout failed, what we changed, and what I need from you. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: Today I will show why checkout failed, what we changed, and what I need from you. 'need from you' is pass mein mat badlo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. 'need from you' dheere; decision wali maang dekho.
+2. Bolne wali raftaar, tax-rule wale manager ke liye.
 3. Yeh shabd clear rakho: Today I will show why checkout failed, what we changed, and what I need from you
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko? Let me think, phir 'need from you'.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** 'need from you' is pass mein mat badlo.
 :::
 
-2. Office wali line bolo.
+2. Tax-rule wale manager ke liye kaam wali line.
 
 :::answer
-**Jawab:** Model: I will take eight minutes, then questions. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: I will take eight minutes, then questions. Decision wali maang dhundla? Ek baar dheere repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Tax-rule wale manager ke liye pehle dheere.
+2. Normal raftaar; decision wala opener mat badlo.
 3. Yeh shabd clear rakho: I will take eight minutes, then questions
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Decision wala opener atke? Let me think, poora karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Decision wali maang dhundla? Ek baar dheere repeat karo.
 :::
 
-3. Sahi line saaf bolo.
+3. Decision wala opener ki saaf line, ek baar.
 
 :::answer
-**Jawab:** Model: Checkout failed for an hour. We rolled back. I need a decision on the tax rule. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: Checkout failed for an hour. We rolled back. I need a decision on the tax rule. Decision wala opener ka ek saaf pass, phir ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere saaf pass; decision wali maang land karo.
+2. Normal raftaar; decision wali maang jaldi mat karo.
 3. Yeh shabd clear rakho: Checkout failed for an hour. We rolled back. I need a decision on the tax rule
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Decision wali maang pe atko? Let me think, saaf repeat.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Decision wala opener ka ek saaf pass, phir ruk jao.
 :::
 
-4. Sawal banao.
+4. Gate-rasta wala traveller se sawal; turn unhe do.
 
 :::answer
-**Jawab:** Model: What do you need from us before Friday? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: What do you need from us before Friday? Sawal ke baad gate-rasta wala traveller ko jawab dene do.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere poochho, phir ruko.
+2. Gate-rasta wala traveller se normal raftaar pe dobara poochho; gap khaali chhodo.
 3. Yeh shabd clear rakho: What do you need from us before Friday?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Decision wala opener atke? Let me think, sawal poochh hi do.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad gate-rasta wala traveller ko jawab dene do.
 :::
 
-5. Galat line ko repair karo.
+5. "I will read every bullet on the slide" ko zor se repair karo.
 
 :::answer
 **Jawab:** Model: Checkout failed for an hour. We rolled back. I need a decision on the tax rule. Bullet padhne se log slide dekhte hain, aapko nahi sunte.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Slip ek baar dheere suno.
+2. Sahi line normal raftaar pe.
 3. Yeh shabd clear rakho: Checkout failed for an hour. We rolled back. I need a decision on the tax rule
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Slip wapas? Let me think, decision wali maang repair karo.
 
 **Edges:** Bullet padhne se log slide dekhte hain, aapko nahi sunte.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Failure aur decision, aur ek detail.
 
 :::answer
 **Jawab:** Model: Today I will show why checkout failed, what we changed, and what I need from you. We rolled back the release. Hotel word agar trip mein aaye to time bolo, review mat sunao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Failure aur decision dheere, do line mein.
+2. Dono line bolne wali raftaar pe: failure aur decision.
 3. Yeh shabd clear rakho: Today I will show why checkout failed, what we changed, and what I need from you. We rolled back the release.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Lineon ke beech atko? Let me think, decision wali maang land karo.
 
 **Edges:** Hotel word agar trip mein aaye to time bolo, review mat sunao.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "Today I will show why checkout failed, what we changed, and what I need from you" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Hotel word agar trip mein aaye to time bolo, review mat sunao.
+Aaj ka rep: "Today I will show why checkout failed, what we changed, and what I need from you" zor se tax-rule wale manager ko, uske baad ek detail, ek recording. Decision wali maang judge karo aur ruk jao. Hotel word agar trip mein aaye to time bolo, review mat sunao.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main 'need from you' se pehle freeze hota hoon. Pehli line?
 ---
 Pehli line yeh rakho: "Today I will show why checkout failed, what we changed, and what I need from you". Teen hisse: kyun fail hua, kya badla, aapse kya chahiye. Slide padho mat. Slide pe number, muh se line. Ek number kaafi hai. Time pe khatam karo.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Freeze failure nahi hai: "Let me think.", phir 'need from you' dobara. Tax-rule wale manager nayi kahani se zyada wait karna pasand karega.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Decision wala opener kahan baithta hai?
 ---
 Opening teen promises. Body: problem, change, proof. Close: ask, phir ruko. Sawal ke liye time bacha ke rakho.
 
@@ -219,23 +221,23 @@ Agar time kam ho, proof rakho aur story kaato. Number ke bina story kamzor padti
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"I will read every bullet on the slide" itna bura nahi lagta. Kyun badlun?
 ---
 Bullet padhne se log slide dekhte hain, aapko nahi sunte. Sahi line: "Checkout failed for an hour. We rolled back. I need a decision on the tax rule".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Slip se samajh aana gate-rasta wala traveller ko har baar ek guess ka kharcha deta hai. 'need from you' woh mehnat ek baar karta hai, decision wali maang pe.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Decision wala opener ko tax-rule wale manager ke saath kaise use karun?
 ---
 Aath minute, phir sawal. Line: "I will take eight minutes, then questions".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Tax-rule wale manager ko yahi line bhejo aur ruk jao. Extra line decision wali maang ko halka kar deti hain.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Gate-rasta wala traveller ya trip tay karta parivaar ke saath, kaam se door?
 ---
 Chhota version, direction. Teen baatein. Hotel yahan time ka hissa hai, bacchon wali kahani nahi.
 
@@ -243,10 +245,10 @@ Checkout ek ghanta fail, rollback kiya, tax rule theek, Friday se pehle decision
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+'need from you' ke baad shabd kho jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Pehle "Let me think."; phir simple shabd jo failure aur decision ko chalata rakhe. Exact noun baad mein aa sakta hai.
 
-Friday se pehle aapse kya chahiye. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Friday se pehle aapse kya chahiye. Gate-rasta wala traveller ko woh turn dene se aap ko decision wali maang dhoondhne ka ek second bhi milta hai.
 :::
 

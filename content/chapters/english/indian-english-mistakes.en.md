@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I have two years of experience". Two years of experience. Have, not am having. These lines are heard every day in Indian offices. A listener can often guess the meaning, and a global team still stumbles. Six lines: I am having, do the needful, revert back, prepone, discuss about, return back. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+In the interview you say, "I am having two years of experience," and the interviewer pauses slightly. Experience is something you have, not something running: "I have two years of experience." Small slips like this are the ones heard most in Indian English.
+
+The first line in this chapter is: "I have two years of experience". Two years of experience. Have, not am having. These lines are heard every day in Indian offices. A listener can often guess the meaning, and a global team still stumbles. Six lines: I am having, do the needful, revert back, prepone, discuss about, return back. The rule comes after the line. Say it with your mouth first. While stating your experience in an interview without the am-having slip, nobody waits for a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I am having two years of experience" into "I have two years of experience". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I have two years of experience". Two years of experience. Have, not am having.
 
-These lines are heard every day in Indian offices. A listener can often guess the meaning, and a global team still stumbles. Six lines: I am having, do the needful, revert back, prepone, discuss about, return back. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+These lines are heard every day in Indian offices. A listener can often guess the meaning, and a global team still stumbles. Six lines: I am having, do the needful, revert back, prepone, discuss about, return back. Today, try it once while stating your experience in an interview without the am-having slip, then stop. Leave an interviewer with the point, not a grammar label. Translating? Restart from have.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Order first: have for experience, a named task instead of needful, reply instead of revert back, earlier instead of prepone. Your spot decides the line for stating your experience in an interview without the am-having slip.
 
-Have: I have two years of experience. Name: Reset the password. Not needful. Reply: Please reply. Not revert back. Earlier: Move it earlier. Not prepone. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I have two years of experience" again.
+Have: I have two years of experience. Name: Reset the password. Not needful. Reply: Please reply. Not revert back. Earlier: Move it earlier. Not prepone. Say that point's line, then let an interviewer react. If you stall, use "Let me think." and then say "I have two years of experience" again.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Have for experience. Name the action instead of needful. Reply, or I will get ba
 
 These lines are not a lack of intelligence.
 
-These lines are not a lack of intelligence. They are translation and office habit. Drop them so the other person can see the action in one second. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I have two years of experience".
+These lines are not a lack of intelligence. They are translation and office habit. Drop them so the other person can see the action in one second. Say it slow once, then normal, have clear both times. If you stall, say "Let me think." and then return to "I have two years of experience".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Turn: experience, a password reset, a reply here, and a time to get back by four — four moves, no notes.
 
-Here is the turn: I have two years of experience. Please reset the password and reply here. Can we move the call earlier? Let us discuss the plan. Then ask: What exactly do you need me to do? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I have two years of experience. Please reset the password and reply here. Can we move the call earlier? Let us discuss the plan. Then ask: What exactly do you need me to do? That covers stating your experience in an interview without the am-having slip; add more only if asked.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Listener changes the line: an interviewer, a client on mail, and a teammate waiting for numbers.
 
-Office: "I will get back to you by four with the numbers." Street: "I will return the bag to the counter." Home: "Let us discuss the rent, not the neighbours." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I will get back to you by four with the numbers." Street: "I will return the bag to the counter." Home: "Let us discuss the rent, not the neighbours." Use the numbers-by-four version for a client. Outside, use the return-the-bag version at a counter. At home, use the discuss-the-rent version at home. Practise one today: the numbers-by-four version for a client.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I will get back to you by four with the numbers." Street: "I will retur
 
 Do not keep "I am having two years of experience". Keep "I have two years of experience".
 
-Experience is something you hold. Am having is for an activity in progress, like having lunch, not for possession or years of experience. Do not say "Please do the needful". Say "Please reset the password and reply here". Needful does not name the action. Say the action. Do not say "Please revert back". Say "Please reply on this thread". Revert can mean turn back. Reply is direct. Back is extra. Do not say "Can we prepone the call". Say "Can we move the call earlier". Prepone is not understood in many places. Move it earlier is clear. Do not say "Let us discuss about the plan". Say "Let us discuss the plan". Discuss does not take about. Do not say "Please return back the laptop". Say "Please return the laptop". Return already means send it back. Back says it twice. The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Experience is something you hold. Am having is for an activity in progress, like having lunch, not for possession or years of experience. Do not say "Please do the needful". Say "Please reset the password and reply here". Needful does not name the action. Say the action. Do not say "Please revert back". Say "Please reply on this thread". Revert can mean turn back. Reply is direct. Back is extra. Do not say "Can we prepone the call". Say "Can we move the call earlier". Prepone is not understood in many places. Move it earlier is clear. Do not say "Let us discuss about the plan". Say "Let us discuss the plan". Discuss does not take about. Do not say "Please return back the laptop". Say "Please return the laptop". Return already means send it back. Back says it twice. Word-for-word translation causes it; hear "I have two years of…" in your voice instead.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong line once, "I have two years of…" twice — keep the second pass.
 
 If you stall on the repair, say "Let me think." and then "I have two years of experience". Say out of town or away, not out of station. Say Here is what we can do, not Do one thing.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Each pair: wrong once, right twice, have clear. Reason is the glue.
 
 ### 5.1 The slip and the fix
 
@@ -103,129 +105,129 @@ line: Let us discuss the plan | Discuss does not take about.
 line: Please return the laptop | Return already means send it back. Back says it twice.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Play, repeat in the gap, check have, next line.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak just behind the recording, line by line. 0.75× first if needed, then 1×; keep have clear.
 
 :::speak
 voice: en-US
 line: I have two years of experience. | Two years of experience. Have, not am having.
-line: I will get back to you by four with the numbers. | Use this with a teammate or a manager.
-line: I will return the bag to the counter. | Use this outside, with a driver, a shop, or a stranger.
-line: Let us discuss the rent, not the neighbours. | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: What exactly do you need me to do? | Ask this back so the other person has a turn.
-line: Please reset the password and reply here. | The second line of the short turn. Add it only if they are still listening.
+line: I will get back to you by four with the numbers. | Use the numbers-by-four version for a client.
+line: I will return the bag to the counter. | Outside, use the return-the-bag version at a counter.
+line: Let us discuss the rent, not the neighbours. | At home, use the discuss-the-rent version at home.
+line: Let me think. | Buy a second, then land on have.
+line: What exactly do you need me to do? | Ask this back so an interviewer carries the next turn.
+line: Please reset the password and reply here. | Second move of the turn (a password reset); add it only while they listen.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Listen for pace, pause after experience, stress have. One note, done.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "I have two years of experience". Two years of experience. Have, not am having.
 - **2. How the line is built.** Each wrong line has a direct replacement.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Turn: experience, a password reset, a reply here, and a time to get back by four — four moves, no notes.
 - **4. The mistake and the repair.** Do not keep "I am having two years of experience". Keep "I have two years of experience".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep have clear; same scene throughout.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. State your two years of experience with have, not am having.
 
 :::answer
-**Answer:** Model: I have two years of experience. Do not change your city or your job in this first pass.
+**Answer:** Model: I have two years of experience. Keep have clear; same scene throughout.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "I have two years…" — have clear.
+2. Normal pace, have still clear.
 3. Keep this wording: I have two years of experience
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from have.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep have clear; same scene throughout.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Promise the numbers by four without revert back.
 
 :::answer
-**Answer:** Model: I will get back to you by four with the numbers. If an ending drops, say the line twice.
+**Answer:** Model: I will get back to you by four with the numbers. If have drops, repeat this line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "I will get back…" — numbers clear.
+2. Normal pace, numbers still clear.
 3. Keep this wording: I will get back to you by four with the numbers
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from numbers.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If have drops, repeat this line.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the experience line cleanly, as in an interview.
 
 :::answer
-**Answer:** Model: I have two years of experience. A head shake is not a sentence.
+**Answer:** Model: I have two years of experience. Say the no aloud; a gesture will not carry have.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "I have two years…" — have clear.
+2. Normal pace, have still clear.
 3. Keep this wording: I have two years of experience
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from have.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no aloud; a gesture will not carry have.
 :::
 
-4. Turn it into a question.
+4. Ask exactly what task they want, without do the needful.
 
 :::answer
-**Answer:** Model: What exactly do you need me to do? Stop after the question. Do not answer it yourself.
+**Answer:** Model: What exactly do you need me to do? Wait after asking an interviewer; their turn next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "What exactly do you…" — do clear.
+2. Normal pace, do still clear.
 3. Keep this wording: What exactly do you need me to do?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from do.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Wait after asking an interviewer; their turn next.
 :::
 
-5. Repair the wrong line.
+5. Repair am having into have in the experience line.
 
 :::answer
 **Answer:** Model: I have two years of experience. Experience is something you hold. Am having is for an activity in progress, like having lunch, not for possession or years of experience.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "I have two years…" — have clear.
+2. Normal pace, have still clear.
 3. Keep this wording: I have two years of experience
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from have.
 
 **Edges:** Experience is something you hold. Am having is for an activity in progress, like having lunch, not for possession or years of experience.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Give the experience fact, then the reset-and-reply instruction.
 
 :::answer
 **Answer:** Model: I have two years of experience. Please reset the password and reply here. Say out of town or away, not out of station. Say Here is what we can do, not Do one thing.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "I have two years…" — have clear.
+2. Normal pace, have still clear.
 3. Keep this wording: I have two years of experience. Please reset the password and reply here.
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from have.
 
 **Edges:** Say out of town or away, not out of station. Say Here is what we can do, not Do one thing.
 :::
 
 ## Assignment
 
-Today, say "I have two years of experience" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Say out of town or away, not out of station. Say Here is what we can do, not Do one thing.
+Today, say "I have two years of experience" to an interviewer, then the turn's next move. One take; redo only have if rushed. Say out of town or away, not out of station. Say Here is what we can do, not Do one thing.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+Freeze while stating your experience in an interview without the am-having slip — which line first?
 ---
 Keep this line ready: "I have two years of experience". Two years of experience. Have, not am having. These lines are heard every day in Indian offices. A listener can often guess the meaning, and a global team still stumbles. Six lines: I am having, do the needful, revert back, prepone, discuss about, return back.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall? "Let me think." Then back to have, same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order: have for experience, a named task instead of needful, reply instead of revert back, earlier instead of prepone?
 ---
 Each wrong line has a direct replacement. Have for experience. Name the action instead of needful. Reply, or I will get back to you. Move it earlier. Discuss the plan. Return the file.
 
@@ -233,34 +235,34 @@ These lines are not a lack of intelligence. They are translation and office habi
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People guess past "I am having two…". Why drop it?
 ---
 Experience is something you hold. Am having is for an activity in progress, like having lunch, not for possession or years of experience. The line to keep is: "I have two years of experience".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing fails eventually: a global team hears a running action, not a fact you own. The fix removes the guess.
 :::
 
 :::qa
-What is one version of this line at work?
+Version for a client?
 ---
-Use this with a teammate or a manager. The line is: "I will get back to you by four with the numbers".
+Use the numbers-by-four version for a client. The line is: "I will get back to you by four with the numbers".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That have line suffices; blocker only if needed.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Outside version: the return-the-bag version at a counter?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I will return the bag to the counter". Use this at home, with family or the people you live with. Say: "Let us discuss the rent, not the neighbours".
+Outside, use the return-the-bag version at a counter. Say: "I will return the bag to the counter". At home, use the discuss-the-rent version at home. Say: "Let us discuss the rent, not the neighbours".
 
 You can also use the short turn: I have two years of experience Please reset the password and reply here Can we move the call earlier? Let us discuss the plan
 :::
 
 :::qa
-What do I say if I forget a word?
+Word vanishes while stating your experience in an interview without the am-having slip — then what?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Describe it by its job; keep have in view.
 
-You can also ask: "What exactly do you need me to do?" Giving the other person a turn buys you a second.
+You can also ask: "What exactly do you need me to do?" Handing them the turn buys that second.
 :::
 

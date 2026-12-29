@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+In standup the whole team must speak in fifteen minutes and your turn has come. Keep three lines: what happened yesterday, what is today, what the blocker is. "Yesterday I fixed the tax case. Today I am on refunds. Blocker: log access."
+
 The first line in this chapter is: "Yesterday I fixed the tax case. Today I am on refunds. Blocker: log access". Yesterday the tax case. Today refunds. Blocker: log access. Three lines. Fifteen minutes is the Scrum timebox for the whole team. Yesterday/today/blocker is one format; the point is progress toward the goal and the plan for today. Detail afterwards, with the people who need it. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Yesterday I did a lot of things and today also I will see" into "Yesterday I fixed the tax case. Today I am on refunds. No blocker". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

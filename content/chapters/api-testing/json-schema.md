@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+JSON schema us chhape hue form jaisa hota hai jo batata hai ki kaun se box bharne hain aur har box mein kya aayega. Form samay pe aa sakta hai, par fee wala box khaali ho ya usme shabd ho to form bekaar hai.
+
 Status 200 aur name Meera dikh sakte hain, phir bhi fee gayab ho sakti hai. Client fee ko number samajh kar padhega aur field gayab milne pe ruk jaayega. Ek-ek path ka `equalTo(40)` type to check karta hai, par jo path aapne likha hi nahi, uski missing key woh nahi pakadta. Schema pehle list likhti hai: name string hai, fee integer hai. Asli job mein 200 ke peeche toota hua shape chhup jaata hai, isliye checker fields aur types dekhta hai. Interviewer poochta hai ki extra field fail kyun nahi hota.
 
 ## Definition

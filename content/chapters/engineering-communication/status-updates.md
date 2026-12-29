@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Hafte ki report mein sirf rang likha hai, green, aur manager pooch raha hai green matlab kya. Rang ko shabdon mein kholo: "Green: refunds are healthy. Yellow: the queue is slow. Red: charges are failing."
+
 Is chapter ki pehli line yeh hai: "Green: refunds are healthy. Yellow: the queue is slow. Red: charges are failing". Green: refunds theek. Yellow: queue slow. Red: charges fail ho rahe hain. Rang ko words mein likho. Reader colour na dekh sake to bhi samajh aaye. Impact, cause, next. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "All good, kind of, mostly fine I think" ki jagah "Yellow. The refund queue is slow. Next update at 5". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

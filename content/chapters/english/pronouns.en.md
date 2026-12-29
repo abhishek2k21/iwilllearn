@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Please send it to me". Send it to me. To I is the wrong shape. The object form is me. Subject forms: I, you, he, she, it, we, they. Object forms: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Do not put me in the subject slot. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+You need a file over chat and you wrote, "Please send file to I"; your senior stopped you there. The receiver takes me: "Please send it to me." The small words are what make a line right or wrong.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Please send it to I" into "Please send it to me". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Hold her, him or me in one line: "Please send it to me". Send it to me. To I is the wrong shape. The object form is me. Subject forms: I, you, he, she, it, we, they. Object forms: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Do not put me in the subject slot. Her, him or me is easier in the mouth than on a chart. Start with 'it to me' and let who receives it land.
+
+Work through: main line, her, him or me, three situations, "Please send it to I" to "Please send it to me". Record once; check the 'me' after 'to'.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "Please send it to me". Send it to me. To I is the wrong shape. The object form is me.
+Open with her, him or me: "Please send it to me". Send it to me. To I is the wrong shape. The object form is me.
 
-Subject forms: I, you, he, she, it, we, they. Object forms: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Do not put me in the subject slot. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Subject forms: I, you, he, she, it, we, they. Object forms: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Do not put me in the subject slot. One real use today: say it to the reviewer adding her and stop. Who receives it is the whole payload. A translated first draft means one more pass at 'it to me', not a grammar lecture.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Each point below guards one part of her, him or me. Pick the point your sentence needs, or 'it to me' lands wrong.
 
-I: I reviewed it. I is the subject. Me: Send it to me. Me is the object. My: My laptop. Mine when you do not repeat the noun. They: If you do not know: The candidate sent their form. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Please send it to me" again.
+I: I reviewed it. I is the subject. Me: Send it to me. Me is the object. My: My laptop. Mine when you do not repeat the noun. They: If you do not know: The candidate sent their form. Match point to line, nothing more. A stall is fine: "Let me think.", then "Please send it to me" from the top.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ This laptop is mine. Her build. The build is hers. If you do not know the pronou
 
 It is for a thing, not for a person.
 
-It is for a thing, not for a person. The build failed. It failed. Priya called. She called. It called for a person sounds rude. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Please send it to me".
+It is for a thing, not for a person. The build failed. It failed. Priya called. She called. It called for a person sounds rude. Say it slowly enough to hear the 'me' after 'to', then normally. A stall earns "Let me think." and a restart at "Please send it to me".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep the turn to four lines and leave the notes shut; who receives it is the load.
 
-Here is the turn: Please send it to me. My manager and I reviewed it. She found the bug. The candidate sent their form. Then ask: Should I send it to you or to her? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+For who receives it, the turn is: Please send it to me. My manager and I reviewed it. She found the bug. The candidate sent their form. Then ask: Should I send it to you or to her? Who receives it has landed; do not pad the turn for the reviewer adding her.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Watch her, him or me change clothes: one line for the reviewer adding her, one for the gate-stopping driver, one for family sorting keys.
 
-Office: "Please add her to the review." Street: "Tell him to stop at the gate." Home: "This is our key. The other one is theirs." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "Please add her to the review." Street: "Tell him to stop at the gate." Home: "This is our key. The other one is theirs." That version is for the reviewer adding her. Outside work, that one fits the gate-stopping driver. At home, save that one for family sorting keys. Choose family sorting keys today, or one of the others, but only one; her, him or me settles one room at a time.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "Please add her to the review." Street: "Tell him to stop at the gate." 
 
 Do not keep "Please send it to I". Keep "Please send it to me".
 
-After to, you need the object form. I is the subject form. Me is the object form.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+After to, you need the object form. I is the subject form. Me is the object form.  The old habit built the slip. 'it to me' protects who receives it.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Hear the slip once. Then 'it to me' twice for the reviewer adding her, slower second time.
 
-If you stall on the repair, say "Let me think." and then "Please send it to me". Me and my manager reviewed it is weak in the subject slot. Say My manager and I reviewed it.
+A pause is allowed: "Let me think.", then straight back to "Please send it to me" for the reviewer adding her. Me and my manager reviewed it is weak in the subject slot. Say My manager and I reviewed it.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Hear the slip, then outnumber it with 'it to me' twice. That ratio sticks her, him or me.
 
 ### 5.1 The slip and the fix
 
@@ -88,129 +90,129 @@ voice: en-US
 line: Please send it to me | After to, you need the object form. I is the subject form. Me is the object form.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Listen once, fill the gap with the 'me' after 'to'. Do not read ahead.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadowing here means chasing 'it to me' and its neighbours at 0.75×, then 1×. One sitting is these lines only, ears on the 'me' after 'to'.
 
 :::speak
 voice: en-US
 line: Please send it to me. | Send it to me. To I is the wrong shape. The object form is me.
-line: Please add her to the review. | Use this with a teammate or a manager.
-line: Tell him to stop at the gate. | Use this outside, with a driver, a shop, or a stranger.
-line: This is our key. The other one is theirs. | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Should I send it to you or to her? | Ask this back so the other person has a turn.
-line: My manager and I reviewed it. | The second line of the short turn. Add it only if they are still listening.
+line: Please add her to the review. | For the reviewer adding her.
+line: Tell him to stop at the gate. | For the gate-stopping driver.
+line: This is our key. The other one is theirs. | For family sorting keys.
+line: Let me think. | A pause before 'it to me', then finish it.
+line: Should I send it to you or to her? | Hand the turn to the gate-stopping driver.
+line: My manager and I reviewed it. | Extra detail on who receives it; add it if asked.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Judge the take on the 'me' after 'to' and on whether who receives it arrived. One note is enough; more notes become delay.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "Please send it to me". Send it to me. To I is the wrong shape. The object form is me.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **1. Say the line first.** 'it to me', like this: "Please send it to me". Send it to me. To I is the wrong shape. The object form is me.
+- **3. Three situations, one fact.** Keep the turn to four lines and leave the notes shut; who receives it is the load.
 - **4. The mistake and the repair.** Do not keep "Please send it to I". Keep "Please send it to me".
-- **4. Edge.** Do not change your city or your job in this first pass.
-- **5. Edge.** If an ending drops, say the line twice.
+- **4. Edge.** Keep 'it to me' unchanged this pass.
+- **5. Edge.** Blurred the 'me' after 'to'? Repeat once, slower.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'it to me' to the reviewer adding her.
 
 :::answer
-**Answer:** Model: Please send it to me. Do not change your city or your job in this first pass.
+**Answer:** Model: Please send it to me. Keep 'it to me' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'it to me', slowly; watch the 'me' after 'to'.
+2. Talking pace, for the reviewer adding her.
 3. Keep this wording: Please send it to me
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'it to me'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'it to me' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the reviewer adding her.
 
 :::answer
-**Answer:** Model: Please add her to the review. If an ending drops, say the line twice.
+**Answer:** Model: Please add her to the review. Blurred the 'me' after 'to'? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the reviewer adding her.
+2. Normal pace; her, him or me unchanged.
 3. Keep this wording: Please add her to the review
-4. If you stall, say Let me think, then finish the line.
+4. Stall on her, him or me? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred the 'me' after 'to'? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean her, him or me line, once.
 
 :::answer
-**Answer:** Model: Please send it to me. Say it once, clearly, and stop.
+**Answer:** Model: Please send it to me. One clean pass at her, him or me, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land the 'me' after 'to'.
+2. Normal pace; do not rush the 'me' after 'to'.
 3. Keep this wording: Please send it to me
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the 'me' after 'to'? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at her, him or me, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the gate-stopping driver; hand over the turn.
 
 :::answer
-**Answer:** Model: Should I send it to you or to her? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Should I send it to you or to her? After the question, let the gate-stopping driver answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the gate-stopping driver again at normal pace; leave the gap empty.
 3. Keep this wording: Should I send it to you or to her?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on her, him or me? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the gate-stopping driver answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "Please send it to I" out loud.
 
 :::answer
 **Answer:** Model: Please send it to me. After to, you need the object form. I is the subject form. Me is the object form.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: Please send it to me
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair the 'me' after 'to'.
 
 **Edges:** After to, you need the object form. I is the subject form. Me is the object form.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Who receives it, plus one detail.
 
 :::answer
 **Answer:** Model: Please send it to me. My manager and I reviewed it. Me and my manager reviewed it is weak in the subject slot. Say My manager and I reviewed it.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Who receives it, slowly, two lines.
+2. Both lines at talking pace: who receives it.
 3. Keep this wording: Please send it to me. My manager and I reviewed it.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land the 'me' after 'to'.
 
 **Edges:** Me and my manager reviewed it is weak in the subject slot. Say My manager and I reviewed it.
 :::
 
 ## Assignment
 
-Today, say "Please send it to me" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Me and my manager reviewed it is weak in the subject slot. Say My manager and I reviewed it.
+Say "Please send it to me" today, add a detail, and record the pair. Play it once; fix the 'me' after 'to' if it blurred. Me and my manager reviewed it is weak in the subject slot. Say My manager and I reviewed it.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'it to me'. First line?
 ---
 Keep this line ready: "Please send it to me". Send it to me. To I is the wrong shape. The object form is me. Subject forms: I, you, he, she, it, we, they. Object forms: me, you, him, her, it, us, them. My manager and I reviewed it. Between my manager and me. Do not put me in the subject slot.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stuck midway, buy a second with "Let me think." and return to 'it to me'. The line, not a fresh anecdote, is the rescue.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does her, him or me sit?
 ---
 My laptop. This laptop is mine. Her build. The build is hers. If you do not know the pronoun, use they: The candidate sent their form. Do not guess he.
 
@@ -218,34 +220,34 @@ It is for a thing, not for a person. The build failed. It failed. Priya called. 
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"Please send it to I" feels close enough. Why change it?
 ---
 After to, you need the object form. I is the subject form. Me is the object form. The line to keep is: "Please send it to me".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Yes, people decode the slip. They should not have to. 'it to me' makes her, him or me clear on first hearing.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use her, him or me with the reviewer adding her?
 ---
-Use this with a teammate or a manager. The line is: "Please add her to the review".
+That version is for the reviewer adding her. The line is: "Please add her to the review".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That is the whole message for the reviewer adding her; a follow-up earns its place only by adding who receives it.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the gate-stopping driver or family sorting keys, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "Tell him to stop at the gate". Use this at home, with family or the people you live with. Say: "This is our key. The other one is theirs".
+Outside work, that one fits the gate-stopping driver. Say: "Tell him to stop at the gate". At home, save that one for family sorting keys. Say: "This is our key. The other one is theirs".
 
 You can also use the short turn: Please send it to me My manager and I reviewed it She found the bug The candidate sent their form
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'it to me'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Buy the second with "Let me think." and downgrade the missing word. Her, him or me survives a plain substitute.
 
-You can also ask: "Should I send it to you or to her?" Giving the other person a turn buys you a second.
+You can also ask: "Should I send it to you or to her?" Handing the gate-stopping driver that turn also buys you a second to find the 'me' after 'to'.
 :::
 

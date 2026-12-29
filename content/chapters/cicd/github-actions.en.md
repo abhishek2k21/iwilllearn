@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+GitHub Actions is like a workshop that reads the instruction sheet pinned inside your own toolbox. Every time you bring new work in, the same sheet runs the same checks on a borrowed bench.
+
 Without a workflow, every pull request runs a different command, and a test that is green on a laptop goes red here when the runner picks a different JDK than your laptop, or you might forget checkout altogether. GitHub-hosted images preinstall several JDKs, so the risk is the wrong version, not a missing one. Where you'll see this in a real job: the file under `.github/workflows` runs the same steps on every push and pull request. An interviewer often asks about the trigger, permissions, and `uses` versus `run`. This chapter teaches you how to read that YAML.
 
 ## Definition

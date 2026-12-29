@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Story points are like judging luggage by size against a bag you know, instead of promising exact kilograms. Severity is how badly a leak floods the room; priority is whether you fix it before tonight's guests.
+
 Hours feel exact and then slip. A point only says whether this story is bigger than the last one or about the same. One bug can stop every shopper, and another can show the wrong money once a year. An interviewer asks how severity differs from priority. Where you'll see this in a real job: the refund page says failed after the bank has sent the money, the harm is high, and the priority can stay medium if today's other bug is stopping every shopper.
 
 ## Definition

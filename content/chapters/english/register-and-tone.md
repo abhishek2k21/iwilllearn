@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "We have paused the release while we fix checkout". Checkout fix hone tak release ruki hai. Client wali line, calm. Fact same, tone alag. Teammate: The build is red. Manager: The tests are failing, so I have held the release. Client: We found a problem in checkout, and we have paused the release while we fix it. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Client ko release rukne ki khabar deni hai aur "release band hai" likhna sakht lag raha hai. Wahi baat naram lehje mein bolo: "We have paused the release while we fix checkout." Baat wahi, lehja alag.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Hey, your API is busted" ki jagah "We found a problem in the API, and we are fixing it". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Shaant register ke liye pehli line yeh hai: "We have paused the release while we fix checkout". Checkout fix hone tak release ruki hai. Client wali line, calm. Fact same, tone alag. Teammate: The build is red. Manager: The tests are failing, so I have held the release. Client: We found a problem in checkout, and we have paused the release while we fix it. Shaant register ka naam baad mein. Pehle 'paused the release' bolo; 'build is red' wala teammate ko fact chahiye, label nahi.
+
+Order: 'paused the release', shaant register, teen jagah ki line, phir "Hey, your API is busted" se "We found a problem in the API, and we are fixing it". Ek take; sirf blame-free 'we' suno.
 
 ## 1. Pehle line bolo
 
 ### 1.1 Muh ki line
 
-Pehle yeh bolo: "We have paused the release while we fix checkout". Checkout fix hone tak release ruki hai. Client wali line, calm.
+Shaant register aise bolo: "We have paused the release while we fix checkout". Checkout fix hone tak release ruki hai. Client wali line, calm.
 
-Fact same, tone alag. Teammate: The build is red. Manager: The tests are failing, so I have held the release. Client: We found a problem in checkout, and we have paused the release while we fix it. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Fact same, tone alag. Teammate: The build is red. Manager: The tests are failing, so I have held the release. Client: We found a problem in checkout, and we have paused the release while we fix it. Aaj 'build is red' wala teammate ko sirf yeh line bolo aur ruk jao. Unke paas ruki release, fix aa raha hai jana chahiye. Hindi order ghus aaye to 'paused the release' dobara bolo; grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Bolne se pehle flow mein shaant register wala point dhoondho. Galat point pe 'paused the release' bigad jayega.
 
-Who: Pehle sunne wala decide karo. Fact: Build fail hai. Fact mat badlo. Tone: Red, held, ya paused. Shabd badalte hain. Blame: Client line mein villain nahi. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Who: Pehle sunne wala decide karo. Fact: Build fail hai. Fact mat badlo. Tone: Red, held, ya paused. Shabd badalte hain. Blame: Client line mein villain nahi. Us point ki line bolo, bas. Atak jao to "Let me think." se 'paused the release' pe wapas aane ka rasta banta hai.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ Neutral mein poora verb. Polite mein we, aur problem ka naam, blame ka naam nahi
 
 Sorry tab jab aapki galti ho.
 
-Sorry tab jab aapki galti ho. Sorry for the noise tab jab aapne unka time liya. Har message sorry se mat kholo. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "We have paused the release while we fix checkout" pe wapas aao.
+Sorry tab jab aapki galti ho. Sorry for the noise tab jab aapne unka time liya. Har message sorry se mat kholo. Blame-free 'we' ke liye ek baar dheere, phir bolne wali raftaar pe. Atak jao to "Let me think." bolo aur "We have paused the release while we fix checkout" pe wapas aao.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line ruki release, fix aa raha hai le jaati hain. Bina notes bolo.
 
 Build red hai, tests fail ho rahe hain isliye release roki, checkout mein problem hai, fix tak release ruki hai. English mein wahi turn: The build is red. The tests are failing, so I have held the release. We found a problem in checkout. We have paused the release while we fix it. Phir sawal: Who is listening, a teammate or a client? Sunne wala teammate hai ya client.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Wahi ruki release, fix aa raha hai, teen sunne wale: 'build is red' wala teammate, hold-wajah wala manager, aur shaant-action wala client.
 
-Team: "The build is red." — Teammate ke saath chhoti line. Manager: "The tests are failing, so I have held the release." — Manager ko reason chahiye. Client: "We have paused the release while we fix checkout." — Client ko calm action chahiye. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Team: "The build is red." — Teammate ke saath chhoti line. Manager: "The tests are failing, so I have held the release." — Manager ko reason chahiye. Client: "We have paused the release while we fix checkout." — Client ko calm action chahiye. Aaj ek sunne wala chuno — maan lo 'build is red' wala teammate — baaki do line kal ke liye chhodo.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Team: "The build is red." — Teammate ke saath chhoti line. Manager: "The tests
 
 "Hey, your API is busted" mat bolo. "We found a problem in the API, and we are fixing it" bolo.
 
-Busted casual hai aur your blame hai. Client ko problem aur action chahiye.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Busted casual hai aur your blame hai. Client ko problem aur action chahiye.  Slip safe lagta hai. 'paused the release' 'build is red' wala teammate ke liye ready rakho.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Slip ek baar, phir 'paused the release' do baar; doosra pass rukna chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "We have paused the release while we fix checkout" bolo. Emoji client email mein mat daalo. Teammate chat mein ek theek hai, agar team pehle se use karti hai.
+Repair ke beech atak jao? "Let me think.", phir "We have paused the release while we fix checkout" — shaant register ki vyakhya dobara mat shuru karo. Emoji client email mein mat daalo. Teammate chat mein ek theek hai, agar team pehle se use karti hai.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip zor se ek baar, 'paused the release' do baar. Beech ka reason kal shaant register ko fisalne se rokta hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: We found a problem in the API, and we are fixing it | Busted casual hai aur your blame hai. Client ko problem aur action chahiye.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Chalao, gap mein repeat karo. Agli line mat padho; nishana blame-free 'we'.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+In lines ko shadow karo: awaaz se ek saans peeche bolo, 'paused the release' se shuru karke. Paanch se dus line ek sitting hai; blame-free 'we' freeze kare to pehle 0.75×, phir 1×.
 
 :::speak
 voice: en-US
@@ -100,116 +102,116 @@ line: We have paused the release while we fix checkout. | Checkout fix hone tak 
 line: The build is red. | Teammate ke saath chhoti line.
 line: The tests are failing, so I have held the release. | Manager ko reason chahiye.
 line: We found a problem in the API, and we are fixing it. | Busted casual hai aur your blame hai. Client ko problem aur action chahiye.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | 'paused the release' se pehle ka pause, phir line poori karo.
 line: Who is listening, a teammate or a client? | Sunne wala teammate hai ya client.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Sirf yeh drill check karo: 'paused the release' se pehle pause, blame-free 'we' saaf, lamba umm nahi. Phone pe ek note, phir ruk jao.
 
 ## Summary
 
-- **1. Pehle line bolo.** Pehle yeh bolo: "We have paused the release while we fix checkout". Checkout fix hone tak release ruki hai. Client wali line, calm.
+- **1. Pehle line bolo.** 'paused the release' aise: "We have paused the release while we fix checkout". Checkout fix hone tak release ruki hai. Client wali line, calm.
 - **2. Line kaise banti hai.** Casual mein short words.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Char line ruki release, fix aa raha hai le jaati hain. Bina notes bolo.
 - **4. Galti aur repair.** "Hey, your API is busted" mat bolo. "We found a problem in the API, and we are fixing it" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** 'paused the release' is pass mein mat badlo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. 'paused the release' 'build is red' wala teammate ko bolo.
 
 :::answer
-**Jawab:** Model: We have paused the release while we fix checkout. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: We have paused the release while we fix checkout. 'paused the release' is pass mein mat badlo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. 'paused the release' dheere; blame-free 'we' dekho.
+2. Bolne wali raftaar, 'build is red' wala teammate ke liye.
 3. Yeh shabd clear rakho: We have paused the release while we fix checkout
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko? Let me think, phir 'paused the release'.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** 'paused the release' is pass mein mat badlo.
 :::
 
-2. Office wali line bolo.
+2. Hold-wajah wala manager ke liye kaam wali line.
 
 :::answer
-**Jawab:** Model: The build is red. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: The build is red. Blame-free 'we' dhundla? Ek baar dheere repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Hold-wajah wala manager ke liye pehle dheere.
+2. Normal raftaar; shaant register mat badlo.
 3. Yeh shabd clear rakho: The build is red
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Shaant register atke? Let me think, poora karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Blame-free 'we' dhundla? Ek baar dheere repeat karo.
 :::
 
-3. Sahi line saaf bolo.
+3. Shaant register ki saaf line, ek baar.
 
 :::answer
-**Jawab:** Model: We found a problem in the API, and we are fixing it. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: We found a problem in the API, and we are fixing it. Shaant register ka ek saaf pass, phir ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere saaf pass; blame-free 'we' land karo.
+2. Normal raftaar; blame-free 'we' jaldi mat karo.
 3. Yeh shabd clear rakho: We found a problem in the API, and we are fixing it
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Blame-free 'we' pe atko? Let me think, saaf repeat.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Shaant register ka ek saaf pass, phir ruk jao.
 :::
 
-4. Sawal banao.
+4. Hold-wajah wala manager se sawal; turn unhe do.
 
 :::answer
-**Jawab:** Model: Who is listening, a teammate or a client? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Who is listening, a teammate or a client? Sawal ke baad hold-wajah wala manager ko jawab dene do.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere poochho, phir ruko.
+2. Hold-wajah wala manager se normal raftaar pe dobara poochho; gap khaali chhodo.
 3. Yeh shabd clear rakho: Who is listening, a teammate or a client?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Shaant register atke? Let me think, sawal poochh hi do.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad hold-wajah wala manager ko jawab dene do.
 :::
 
-5. Galat line ko repair karo.
+5. "Hey, your API is busted" ko zor se repair karo.
 
 :::answer
 **Jawab:** Model: We found a problem in the API, and we are fixing it. Busted casual hai aur your blame hai. Client ko problem aur action chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Slip ek baar dheere suno.
+2. Sahi line normal raftaar pe.
 3. Yeh shabd clear rakho: We found a problem in the API, and we are fixing it
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Slip wapas? Let me think, blame-free 'we' repair karo.
 
 **Edges:** Busted casual hai aur your blame hai. Client ko problem aur action chahiye.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Ruki release, fix aa raha hai, aur ek detail.
 
 :::answer
 **Jawab:** Model: We have paused the release while we fix checkout. The tests are failing, so I have held the release. Emoji client email mein mat daalo. Teammate chat mein ek theek hai, agar team pehle se use karti hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ruki release, fix aa raha hai dheere, do line mein.
+2. Dono line bolne wali raftaar pe: ruki release, fix aa raha hai.
 3. Yeh shabd clear rakho: We have paused the release while we fix checkout. The tests are failing, so I have held the release.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Lineon ke beech atko? Let me think, blame-free 'we' land karo.
 
 **Edges:** Emoji client email mein mat daalo. Teammate chat mein ek theek hai, agar team pehle se use karti hai.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "We have paused the release while we fix checkout" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Emoji client email mein mat daalo. Teammate chat mein ek theek hai, agar team pehle se use karti hai.
+Aaj "We have paused the release while we fix checkout" wahan use karo jahan shaant register matter karta hai, phir turn ki ek detail jodo. Record karo aur sirf blame-free 'we' suno. Emoji client email mein mat daalo. Teammate chat mein ek theek hai, agar team pehle se use karti hai.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main 'paused the release' se pehle freeze hota hoon. Pehli line?
 ---
 Pehli line yeh rakho: "We have paused the release while we fix checkout". Checkout fix hone tak release ruki hai. Client wali line, calm. Fact same, tone alag. Teammate: The build is red. Manager: The tests are failing, so I have held the release. Client: We found a problem in checkout, and we have paused the release while we fix it.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Ruk jao to "Let me think." bolo aur 'paused the release' se dobara ghuso. Shaant register ki nayi vyakhya mat shuru karo.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Shaant register kahan baithta hai?
 ---
 Casual mein short words. Neutral mein poora verb. Polite mein we, aur problem ka naam, blame ka naam nahi. Hey, your API is busted client ke liye galat register hai.
 
@@ -217,23 +219,23 @@ Sorry tab jab aapki galti ho. Sorry for the noise tab jab aapne unka time liya. 
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"Hey, your API is busted" itna bura nahi lagta. Kyun badlun?
 ---
 Busted casual hai aur your blame hai. Client ko problem aur action chahiye. Sahi line: "We found a problem in the API, and we are fixing it".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+'build is red' wala teammate aksar slip ke paar guess kar sakta hai, lekin guess woh kaam hai jo aap unhe de rahe ho. 'paused the release' ruki release, fix aa raha hai bina unki madad ke le jaata hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Shaant register ko 'build is red' wala teammate ke saath kaise use karun?
 ---
 Teammate ke saath chhoti line. Line: "The build is red".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+'build is red' wala teammate ke liye yahi line ruki release, fix aa raha hai le jaati hai. Blocker ya sawal tabhi jodo jab asli ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Hold-wajah wala manager ya shaant-action wala client ke saath, kaam se door?
 ---
 Manager ko reason chahiye. Client ko calm action chahiye.
 
@@ -241,10 +243,10 @@ Build red hai, tests fail ho rahe hain isliye release roki, checkout mein proble
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+'paused the release' ke baad shabd kho jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think." bolo, phir shaant register ke sabse paas wala simple shabd use karo. 'build is red' wala teammate ke wait karte perfect noun ka wait mat karo.
 
-Sunne wala teammate hai ya client. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Sunne wala teammate hai ya client. Hold-wajah wala manager ko woh turn dene se aap ko blame-free 'we' dhoondhne ka ek second bhi milta hai.
 :::
 

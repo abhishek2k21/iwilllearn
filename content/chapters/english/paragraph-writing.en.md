@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "The refund test failed on two banks. I held the release. I will rerun it at four". One idea: the refund test failed, the release is held, the rerun is at four. Three lines, one paragraph. A paragraph is one idea. The first line is the point. The middle is a fact or an example. The last line is the next step. A new topic starts a new paragraph. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+You have to send your manager a three-line update and you are stuffing everything into one long line. Let each line do one job: "The refund test failed on two banks. I held the release. I will rerun it at four."
+
+The first line in this chapter is: "The refund test failed on two banks. I held the release. I will rerun it at four". One idea: the refund test failed, the release is held, the rerun is at four. Three lines, one paragraph. A paragraph is one idea. The first line is the point. The middle is a fact or an example. The last line is the next step. A new topic starts a new paragraph. The rule comes after the line. Say it with your mouth first. While sending your manager a three-line update on the failed refund test, nobody waits for a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "The tests failed and also the commute was bad and the canteen was closed and I am tired" into "The refund test failed on two banks. I will rerun it at four". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "The refund test failed on two banks. I held the release. I will rerun it at four". One idea: the refund test failed, the release is held, the rerun is at four. Three lines, one paragraph.
 
-A paragraph is one idea. The first line is the point. The middle is a fact or an example. The last line is the next step. A new topic starts a new paragraph. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+A paragraph is one idea. The first line is the point. The middle is a fact or an example. The last line is the next step. A new topic starts a new paragraph. Today, try it once while sending your manager a three-line update on the failed refund test, then stop. Leave a manager skimming mail with the point, not a grammar label. Translating? Restart from two banks.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Order first: point first, one fact or example in the middle, next step last. Your spot decides the line for sending your manager a three-line update on the failed refund test.
 
-Point: The first line is the point. Fact: The middle is one fact or example. Step: The last line is the next step. Cut: Cut whatever leaves the topic. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "The refund test failed on two banks. I held the release. I will rerun it at four" again.
+Point: The first line is the point. Fact: The middle is one fact or example. Step: The last line is the next step. Cut: Cut whatever leaves the topic. Say that point's line, then let a manager skimming mail react. If you stall, use "Let me think." and then say "The refund test failed on two banks. I held the release. I will rerun it at four" again.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ The refund test failed on two banks. It failed on the same step both times. I wi
 
 The same shape works when you speak.
 
-The same shape works when you speak. First line the point, then one example, then what you need. Do not put four topics in one breath. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "The refund test failed on two banks. I held the release. I will rerun it at four".
+The same shape works when you speak. First line the point, then one example, then what you need. Do not put four topics in one breath. Say it slow once, then normal, two banks clear both times. If you stall, say "Let me think." and then return to "The refund test failed on two banks. I held the release. I will rerun it at four".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Turn: refund test failed, release held, rerun at four, and the same-step detail — four moves, no notes.
 
-Here is the turn: The refund test failed on two banks. It failed on the same step both times. I held the release. I will rerun it at four. Then ask: What is the one point of this paragraph? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: The refund test failed on two banks. It failed on the same step both times. I held the release. I will rerun it at four. Then ask: What is the one point of this paragraph? That covers sending your manager a three-line update on the failed refund test; add more only if asked.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Listener changes the line: a manager skimming mail, a teammate reading evidence, and a reader who stops at line one.
 
-Office: "Please read the first line. The rest is evidence." Street: "I am at the gate. The cab has not moved for ten minutes. I will cancel if it stays." Home: "The rent is due tomorrow. I will pay it tonight." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "Please read the first line. The rest is evidence." Street: "I am at the gate. The cab has not moved for ten minutes. I will cancel if it stays." Home: "The rent is due tomorrow. I will pay it tonight." Use the read-the-first-line version for a busy manager. Outside, use the gate-cab-ten-minutes version outside. At home, use the rent-due-tonight version at home. Practise one today: the read-the-first-line version for a busy manager.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "Please read the first line. The rest is evidence." Street: "I am at the
 
 Do not keep "The tests failed and also the commute was bad and the canteen was closed and I am tired". Keep "The refund test failed on two banks. I will rerun it at four".
 
-The commute and the canteen are other topics. A paragraph stays on one piece of work.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+The commute and the canteen are other topics. A paragraph stays on one piece of work.  Word-for-word translation causes it; hear "The refund test failed on…" in your voice instead.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong line once, "The refund test failed on…" twice — keep the second pass.
 
 If you stall on the repair, say "Let me think." and then "The refund test failed on two banks. I held the release. I will rerun it at four". If there are two next steps, write two sentences, not two paragraphs, unless the topic changes.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Each pair: wrong once, right twice, two banks clear. Reason is the glue.
 
 ### 5.1 The slip and the fix
 
@@ -88,110 +90,110 @@ voice: en-US
 line: The refund test failed on two banks. I will rerun it at four | The commute and the canteen are other topics. A paragraph stays on one piece of work.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Play, repeat in the gap, check two banks, next line.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak just behind the recording, line by line. 0.75× first if needed, then 1×; keep two banks clear.
 
 :::speak
 voice: en-US
 line: The refund test failed on two banks. I held the release. I will rerun it at four. | One idea: the refund test failed, the release is held, the rerun is at four. Three lines, one paragraph.
-line: Please read the first line. The rest is evidence. | Use this with a teammate or a manager.
-line: I am at the gate. The cab has not moved for ten minutes. I will cancel if it stays. | Use this outside, with a driver, a shop, or a stranger.
-line: The rent is due tomorrow. I will pay it tonight. | Use this at home, with family or the people you live with.
+line: Please read the first line. The rest is evidence. | Use the read-the-first-line version for a busy manager.
+line: I am at the gate. The cab has not moved for ten minutes. I will cancel if it stays. | Outside, use the gate-cab-ten-minutes version outside.
+line: The rent is due tomorrow. I will pay it tonight. | At home, use the rent-due-tonight version at home.
 line: The refund test failed on two banks. I will rerun it at four. | The commute and the canteen are other topics. A paragraph stays on one piece of work.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: What is the one point of this paragraph? | Ask this back so the other person has a turn.
-line: It failed on the same step both times. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | Buy a second, then land on two banks.
+line: What is the one point of this paragraph? | Ask this back so a manager skimming mail carries the next turn.
+line: It failed on the same step both times. | Second move of the turn (release held); add it only while they listen.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Listen for pace, pause after two banks, stress two banks. One note, done.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "The refund test failed on two banks. I held the release. I will rerun it at four". One idea: the refund test failed, the release is held, the rerun is at four. Three lines, one paragraph.
 - **2. How the line is built.** Topic sentence, proof, next step.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Turn: refund test failed, release held, rerun at four, and the same-step detail — four moves, no notes.
 - **4. The mistake and the repair.** Do not keep "The tests failed and also the commute was bad and the canteen was closed and I am tired". Keep "The refund test failed on two banks. I will rerun it at four".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep two banks clear; same scene throughout.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Write the refund update: failed, held, rerun at four.
 
 :::answer
-**Answer:** Model: The refund test failed on two banks. I held the release. I will rerun it at four. Do not change your city or your job in this first pass.
+**Answer:** Model: The refund test failed on two banks. I held the release. I will rerun it at four. Keep two banks clear; same scene throughout.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The refund test failed…" — two banks clear.
+2. Normal pace, two banks still clear.
 3. Keep this wording: The refund test failed on two banks. I held the release. I will rerun it at four
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from two banks.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep two banks clear; same scene throughout.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Tell the reader to read line one; the rest is evidence.
 
 :::answer
-**Answer:** Model: Please read the first line. The rest is evidence. If an ending drops, say the line twice.
+**Answer:** Model: Please read the first line. The rest is evidence. If two banks drops, repeat this line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Please read the first…" — evidence clear.
+2. Normal pace, evidence still clear.
 3. Keep this wording: Please read the first line. The rest is evidence
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from evidence.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If two banks drops, repeat this line.
 :::
 
-3. Say the negative, so the no is clear.
+3. Give the failure and the four o'clock rerun, nothing else.
 
 :::answer
-**Answer:** Model: The refund test failed on two banks. I will rerun it at four. A head shake is not a sentence.
+**Answer:** Model: The refund test failed on two banks. I will rerun it at four. Say the no aloud; a gesture will not carry two banks.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The refund test failed…" — two banks clear.
+2. Normal pace, two banks still clear.
 3. Keep this wording: The refund test failed on two banks. I will rerun it at four
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from two banks.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no aloud; a gesture will not carry two banks.
 :::
 
-4. Turn it into a question.
+4. Ask what the one point of this paragraph is.
 
 :::answer
-**Answer:** Model: What is the one point of this paragraph? Stop after the question. Do not answer it yourself.
+**Answer:** Model: What is the one point of this paragraph? Wait after asking a manager skimming mail; their turn next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "What is the one…" — paragraph clear.
+2. Normal pace, paragraph still clear.
 3. Keep this wording: What is the one point of this paragraph?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from paragraph.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Wait after asking a manager skimming mail; their turn next.
 :::
 
-5. Repair the wrong line.
+5. Repair the stuffed update into failure plus rerun time.
 
 :::answer
 **Answer:** Model: The refund test failed on two banks. I will rerun it at four. The commute and the canteen are other topics. A paragraph stays on one piece of work.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The refund test failed…" — two banks clear.
+2. Normal pace, two banks still clear.
 3. Keep this wording: The refund test failed on two banks. I will rerun it at four
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from two banks.
 
 **Edges:** The commute and the canteen are other topics. A paragraph stays on one piece of work.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Give the three lines, then the same-step-both-times detail.
 
 :::answer
 **Answer:** Model: The refund test failed on two banks. I held the release. I will rerun it at four. It failed on the same step both times. If there are two next steps, write two sentences, not two paragraphs, unless the topic changes.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The refund test failed…" — two banks clear.
+2. Normal pace, two banks still clear.
 3. Keep this wording: The refund test failed on two banks. I held the release. I will rerun it at four. It failed on the same step both times.
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from two banks.
 
 **Edges:** If there are two next steps, write two sentences, not two paragraphs, unless the topic changes.
 :::
@@ -203,15 +205,15 @@ Write a four-line paragraph about one piece of work: the point, a fact, the next
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+Freeze while sending your manager a three-line update on the failed refund test — which line first?
 ---
 Keep this line ready: "The refund test failed on two banks. I held the release. I will rerun it at four". One idea: the refund test failed, the release is held, the rerun is at four. Three lines, one paragraph. A paragraph is one idea. The first line is the point. The middle is a fact or an example. The last line is the next step. A new topic starts a new paragraph.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall? "Let me think." Then back to two banks, same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order: point first, one fact or example in the middle, next step last?
 ---
 Topic sentence, proof, next step. The refund test failed on two banks. It failed on the same step both times. I will rerun it at four and update this thread.
 
@@ -219,34 +221,34 @@ The same shape works when you speak. First line the point, then one example, the
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People guess past "The tests failed and…". Why drop it?
 ---
 The commute and the canteen are other topics. A paragraph stays on one piece of work. The line to keep is: "The refund test failed on two banks. I will rerun it at four".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing fails eventually: extra topics bury the rerun-at-four decision. The fix removes the guess.
 :::
 
 :::qa
-What is one version of this line at work?
+Version for a busy manager?
 ---
-Use this with a teammate or a manager. The line is: "Please read the first line. The rest is evidence".
+Use the read-the-first-line version for a busy manager. The line is: "Please read the first line. The rest is evidence".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That two banks line suffices; blocker only if needed.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Outside version: the gate-cab-ten-minutes version outside?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I am at the gate. The cab has not moved for ten minutes. I will cancel if it stays". Use this at home, with family or the people you live with. Say: "The rent is due tomorrow. I will pay it tonight".
+Outside, use the gate-cab-ten-minutes version outside. Say: "I am at the gate. The cab has not moved for ten minutes. I will cancel if it stays". At home, use the rent-due-tonight version at home. Say: "The rent is due tomorrow. I will pay it tonight".
 
 You can also use the short turn: The refund test failed on two banks It failed on the same step both times I held the release I will rerun it at four
 :::
 
 :::qa
-What do I say if I forget a word?
+Word vanishes while sending your manager a three-line update on the failed refund test — then what?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Describe it by its job; keep two banks in view.
 
-You can also ask: "What is the one point of this paragraph?" Giving the other person a turn buys you a second.
+You can also ask: "What is the one point of this paragraph?" Handing them the turn buys that second.
 :::
 

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A Postman test script is like the checker who opens the parcel and reads the contents, not the label on the box. A correct label on the wrong contents is still a wrong delivery.
+
 The collection name can be desk-cards while the body name is Asha. If you look at the title, you can write a pass, because the list looks like Meera. The script runs on the request response, not on the folder title. Status 200 and the field Meera are both required. Where you'll see this in a real job, a 200 with the wrong field hides behind a green collection, so the script writes its own expected name. An interviewer asks why `pm.test` is separate from the collection name.
 
 ## Definition

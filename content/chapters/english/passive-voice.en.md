@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "The build was deployed at noon". The build went out at noon. The doer is not the point of this line. Use the passive when the result matters and the doer is unknown or less important. Use the active when who did it is the point: Priya fixed the bug. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+Your manager asks when the build went out, and who sent it does not matter here. Put the work first: "The build was deployed at noon." When the doer is not important, the passive does that job.
+
+The first line in this chapter is: "The build was deployed at noon". The build went out at noon. The doer is not the point of this line. Use the passive when the result matters and the doer is unknown or less important. Use the active when who did it is the point: Priya fixed the bug. The rule comes after the line. Say it with your mouth first. While telling your manager when the build went out, doer aside, nobody waits for a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "The bug was fix yesterday" into "The bug was fixed yesterday". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "The build was deployed at noon". The build went out at noon. The doer is not the point of this line.
 
-Use the passive when the result matters and the doer is unknown or less important. Use the active when who did it is the point: Priya fixed the bug. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Use the passive when the result matters and the doer is unknown or less important. Use the active when who did it is the point: Priya fixed the bug. Today, try it once while telling your manager when the build went out, doer aside, then stop. Leave a manager asking when with the point, not a grammar label. Translating? Restart from deployed.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Before telling your manager when the build went out, doer aside, find your spot: result first, was plus participle, time last, doer only if it matters. Wrong spot, odd line.
 
-Result: The build was deployed. The result is the focus. Be: Was carries the past at noon. Participle: Deployed, not deploy. By: By Priya only when the name is needed. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "The build was deployed at noon" again.
+Result: The build was deployed. The result is the focus. Be: Was carries the past at noon. Participle: Deployed, not deploy. By: By Priya only when the name is needed. Say that point's line, then let a manager asking when react. If you stall, use "Let me think." and then say "The build was deployed at noon" again.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ The tense sits on be. It is fixed. It was fixed. It has been fixed. It will be f
 
 Add by Priya only when you still want the passive and the doer matters.
 
-Add by Priya only when you still want the passive and the doer matters. The bug was fixed by Priya. Otherwise the active is shorter: Priya fixed the bug. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "The build was deployed at noon".
+Add by Priya only when you still want the passive and the doer matters. The bug was fixed by Priya. Otherwise the active is shorter: Priya fixed the bug. Say it slow once, then normal, deployed clear both times. If you stall, say "Let me think." and then return to "The build was deployed at noon".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four lines: build deployed at noon, ticket closed without a note, bug fixed yesterday, bug found in checkout. From memory, no notes.
 
-Here is the turn: The build was deployed at noon. The bug was found in checkout. The user was charged twice. A refund was issued. Then ask: When was it deployed? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: The build was deployed at noon. The bug was found in checkout. The user was charged twice. A refund was issued. Then ask: When was it deployed? That covers telling your manager when the build went out, doer aside; add more only if asked.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Three listeners: a manager asking when, a teammate asking who, and a reader of the ticket. Wording bends, point does not.
 
-Office: "The ticket was closed without a note." Street: "The road was closed for an hour." Home: "The rent was paid on the second." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "The ticket was closed without a note." Street: "The road was closed for an hour." Home: "The rent was paid on the second." Use the ticket-closed version for a status update. Outside, use the road-closed-for-an-hour version. At home, use the rent-paid-on-the-second version at home. Practise one today: the ticket-closed version for a status update.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "The ticket was closed without a note." Street: "The road was closed for
 
 Do not keep "The bug was fix yesterday". Keep "The bug was fixed yesterday".
 
-In this passive line, after was you need the past participle. Fix is the base. Fixed is the participle.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+In this passive line, after was you need the past participle. Fix is the base. Fixed is the participle.  Word-for-word translation causes it; hear "The bug was fixed yesterday…" in your voice instead.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Hear "The bug was fix…" once, then "The bug was fixed yesterday…" twice; the repair stays.
 
 If you stall on the repair, say "Let me think." and then "The build was deployed at noon". Do not make every line passive. If who did it is clear and useful, the active is the straight line.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Slip once, fix twice; the reason stops "The bug was fix…" returning tomorrow.
 
 ### 5.1 The slip and the fix
 
@@ -88,130 +90,130 @@ voice: en-US
 line: The bug was fixed yesterday | In this passive line, after was you need the past participle. Fix is the base. Fixed is the participle.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Play, repeat in the gap, check deployed, next line.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadow the telling your manager when the build went out, doer aside lines a beat behind the voice: five to ten, 0.75× if frozen, then 1×, deployed audible.
 
 :::speak
 voice: en-US
 line: The build was deployed at noon. | The build went out at noon. The doer is not the point of this line.
-line: The ticket was closed without a note. | Use this with a teammate or a manager.
-line: The road was closed for an hour. | Use this outside, with a driver, a shop, or a stranger.
-line: The rent was paid on the second. | Use this at home, with family or the people you live with.
+line: The ticket was closed without a note. | Use the ticket-closed version for a status update.
+line: The road was closed for an hour. | Outside, use the road-closed-for-an-hour version.
+line: The rent was paid on the second. | At home, use the rent-paid-on-the-second version at home.
 line: The bug was fixed yesterday. | In this passive line, after was you need the past participle. Fix is the base. Fixed is the participle.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: When was it deployed? | Ask this back so the other person has a turn.
-line: The bug was found in checkout. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | Buy a second, then land on deployed.
+line: When was it deployed? | Ask this back so a manager asking when carries the next turn.
+line: The bug was found in checkout. | Second move of the turn (ticket closed without a note); add it only while they listen.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Check: pause after deployed, stress deployed, no long umm. One phone note, stop.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "The build was deployed at noon". The build went out at noon. The doer is not the point of this line.
 - **2. How the line is built.** Be plus the past participle.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four lines: build deployed at noon, ticket closed without a note, bug fixed yesterday, bug found in checkout. From memory, no notes.
 - **4. The mistake and the repair.** Do not keep "The bug was fix yesterday". Keep "The bug was fixed yesterday".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep deployed clear; same scene throughout.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Put the build first: deployed at noon, doer aside.
 
 :::answer
-**Answer:** Model: The build was deployed at noon. Do not change your city or your job in this first pass.
+**Answer:** Model: The build was deployed at noon. Keep deployed clear; same scene throughout.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The build was deployed…" — deployed clear.
+2. Normal pace, deployed still clear.
 3. Keep this wording: The build was deployed at noon
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from deployed.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep deployed clear; same scene throughout.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say the ticket was closed without a note.
 
 :::answer
-**Answer:** Model: The ticket was closed without a note. If an ending drops, say the line twice.
+**Answer:** Model: The ticket was closed without a note. If deployed drops, repeat this line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The ticket was closed…" — note clear.
+2. Normal pace, note still clear.
 3. Keep this wording: The ticket was closed without a note
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from note.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If deployed drops, repeat this line.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the bug was fixed yesterday, result first.
 
 :::answer
-**Answer:** Model: The bug was fixed yesterday. A head shake is not a sentence.
+**Answer:** Model: The bug was fixed yesterday. Say the no aloud; a gesture will not carry deployed.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The bug was fixed…" — yesterday clear.
+2. Normal pace, yesterday still clear.
 3. Keep this wording: The bug was fixed yesterday
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from yesterday.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no aloud; a gesture will not carry deployed.
 :::
 
-4. Turn it into a question.
+4. Ask when it was deployed, then wait.
 
 :::answer
-**Answer:** Model: When was it deployed? Stop after the question. Do not answer it yourself.
+**Answer:** Model: When was it deployed? Wait after asking a manager asking when; their turn next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "When was it deployed…" — deployed clear.
+2. Normal pace, deployed still clear.
 3. Keep this wording: When was it deployed?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from deployed.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Wait after asking a manager asking when; their turn next.
 :::
 
-5. Repair the wrong line.
+5. Repair the who-first habit into the bug-fixed line.
 
 :::answer
 **Answer:** Model: The bug was fixed yesterday. In this passive line, after was you need the past participle. Fix is the base. Fixed is the participle.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The bug was fixed…" — yesterday clear.
+2. Normal pace, yesterday still clear.
 3. Keep this wording: The bug was fixed yesterday
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from yesterday.
 
 **Edges:** In this passive line, after was you need the past participle. Fix is the base. Fixed is the participle.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. State the noon deploy, then the bug found in checkout.
 
 :::answer
 **Answer:** Model: The build was deployed at noon. The bug was found in checkout. Do not make every line passive. If who did it is clear and useful, the active is the straight line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The build was deployed…" — deployed clear.
+2. Normal pace, deployed still clear.
 3. Keep this wording: The build was deployed at noon. The bug was found in checkout.
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from deployed.
 
 **Edges:** Do not make every line passive. If who did it is clear and useful, the active is the straight line.
 :::
 
 ## Assignment
 
-Today, say "The build was deployed at noon" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not make every line passive. If who did it is clear and useful, the active is the straight line.
+Today, say "The build was deployed at noon" to a manager asking when, then the turn's next move. One take; redo only deployed if rushed. Do not make every line passive. If who did it is clear and useful, the active is the straight line.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+Freeze while telling your manager when the build went out, doer aside — which line first?
 ---
 Keep this line ready: "The build was deployed at noon". The build went out at noon. The doer is not the point of this line. Use the passive when the result matters and the doer is unknown or less important. Use the active when who did it is the point: Priya fixed the bug.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall? "Let me think." Then back to deployed, same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order: result first, was plus participle, time last, doer only if it matters?
 ---
 Be plus the past participle. The tense sits on be. It is fixed. It was fixed. It has been fixed. It will be fixed. Do not say was fix.
 
@@ -219,34 +221,34 @@ Add by Priya only when you still want the passive and the doer matters. The bug 
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People guess past "The bug was fix…". Why drop it?
 ---
 In this passive line, after was you need the past participle. Fix is the base. Fixed is the participle. The line to keep is: "The bug was fixed yesterday".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing fails eventually: passive everywhere hides the person who should act. The fix removes the guess.
 :::
 
 :::qa
-What is one version of this line at work?
+Version for a status update?
 ---
-Use this with a teammate or a manager. The line is: "The ticket was closed without a note".
+Use the ticket-closed version for a status update. The line is: "The ticket was closed without a note".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That deployed line suffices; blocker only if needed.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Outside version: the road-closed-for-an-hour version?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "The road was closed for an hour". Use this at home, with family or the people you live with. Say: "The rent was paid on the second".
+Outside, use the road-closed-for-an-hour version. Say: "The road was closed for an hour". At home, use the rent-paid-on-the-second version at home. Say: "The rent was paid on the second".
 
 You can also use the short turn: The build was deployed at noon The bug was found in checkout The user was charged twice A refund was issued
 :::
 
 :::qa
-What do I say if I forget a word?
+Word vanishes while telling your manager when the build went out, doer aside — then what?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Describe it by its job; keep deployed in view.
 
-You can also ask: "When was it deployed?" Giving the other person a turn buys you a second.
+You can also ask: "When was it deployed?" Handing them the turn buys that second.
 :::
 

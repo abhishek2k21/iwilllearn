@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-INP woh idea hai jiska naam pehle lena chahiye. INP, Interaction to Next Paint, tap ya key se us agle paint tak ka time hai jo result dikhaye. Public guidance 200 milliseconds ya usse kam ko good kehti hai. Is lesson mein PhonePe pay tap 180 aur 200 pe good, aur 600 pe poor print karta hai. Delay handler se pehle lamba task ho sakta hai, handler ke andar kaam, ya uske baad ka paint. Yeh milliseconds lesson inputs hain, measured company score nahi. Chhota pressed state jaldi dikhao. Bhaari sorting ko tap se hatao. Jab main thread busy ho to network ko ilzaam mat do. Bolte waqt input delay ko paint se alag rakho, kyunki yeh dono ek cheez nahi hote.
+INP dukaan ke counter ko uske sabse dheere palon se judge karne jaisa hota hai, sabse tez se nahi: till pe ek lamba intezaar hi logon ko yaad rehta hai.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Pay handler pressed state paint karne se pehle badi list sort karta hai, aur tap mara hua lagta hai. Handler delay paint ke aage baith gaya. Pehle pressed state paint karo. Bhaari kaam baad mein, chhote tukdon mein karo. PhonePe ko tap turant dikhana chahiye, chahe receipt der se aaye. Main pehle feedback paint karta hoon. Bhaari kaam tap ke andar nahi baithta.
+INP, Interaction to Next Paint, tap ya key se us agle paint tak ka time hai jo result dikhaye. Public guidance 200 milliseconds ya usse kam ko good kehti hai. Is lesson mein PhonePe pay tap 180 aur 200 pe good, aur 600 pe poor print karta hai. Delay handler se pehle lamba task ho sakta hai, handler ke andar kaam, ya uske baad ka paint. Yeh milliseconds lesson inputs hain, measured company score nahi. Chhota pressed state jaldi dikhao. Bhaari sorting ko tap se hatao. Jab main thread busy ho to network ko ilzaam mat do.
+
+Pay handler pressed state paint karne se pehle badi list sort karta hai, aur tap mara hua lagta hai. Handler delay paint ke aage baith gaya. Pehle pressed state paint karo. Bhaari kaam baad mein, chhote tukdon mein karo. PhonePe ko tap turant dikhana chahiye, chahe receipt der se aaye. Main pehle feedback paint karta hoon. Bhaari kaam tap ke andar nahi baithta.
 
 ## 1. Band
 

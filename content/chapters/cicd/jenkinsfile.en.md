@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A Jenkinsfile is like keeping the recipe inside the cookbook that travels with the dish, instead of in one cook's memory. Anyone can read exactly which steps ran, and changes get reviewed like any other page.
+
 If the job config lives only in the Jenkins UI, a pull request does not show the command, and two weeks later nobody can say which step ran. You end up changing the pipeline without a review. Where you'll see this in a real job: what runs is the Jenkinsfile in the repo, travelling with the change. An interviewer often asks about the declarative pipeline block, what a stage does, and why `post always` is used. This chapter teaches you how to read that file.
 
 ## Definition

@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+KQL is like asking a librarian with exact field names instead of a full sentence: author is this, and year is that. The short form is precise because every word names a shelf.
+
 KQL stands for Kibana Query Language, where you filter logs using `field: "value"` expressions joined by `and`, `or`, and `not` rather than SQL syntax. You can explore the official [KQL](https://www.elastic.co/docs/explore-analyze/query-filter/languages/kql) reference for full syntax, and remember that every example on this page is a static learning filter rather than a live cluster result.
 
 Our sample query combines `level: "ERROR"`, `service: "checkout"`, and `cid: "ord-1042"` with `and`. It makes no claim about three documents or thirty thousand documents—it is purely a filter, and `ord-1042` is a placeholder rather than a Myntra order ID.

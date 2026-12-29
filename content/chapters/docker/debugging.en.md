@@ -18,6 +18,8 @@ When a container crashes immediately and you run `docker rm`, its logs disappear
 
 ## Definition
 
+Start with an analogy: a doctor checks the pulse and the report first, and treats later. Throwing the report away and discharging the patient means the cause is never found. Container debugging is the same: status and logs first, `docker rm` last.
+
 A container stops whenever its main process exits. The English term is container exit. `docker ps -a` shows the container's status and exit code, `docker logs` prints its stdout and stderr, and the `State` object in `docker inspect` records `Status`, `ExitCode`, `OOMKilled`, and `Error`. `docker exec` only works on a running container; it fails on a stopped one.
 
 For example, exit code `137` with `OOMKilled: false` means `SIGKILL` killed the process rather than a memory limit, whereas `OOMKilled: true` means the cgroup killed it for exceeding memory. Never guess the cause from the exit number alone.

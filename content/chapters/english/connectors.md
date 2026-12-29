@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "The tests failed, so I held the release". Tests fail hue, isliye release roki. So result dikhata hai. So result. Because reason. Although contrast, bina but ke. However aksar naya sentence shuru karta hai. Then order dikha sakta hai. For example example. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Standup mein aapne do baatein boli, test fail hue aur release ruka, par dono ka rishta sunai nahi diya. Beech mein ek chhota shabd jodo: "The tests failed, so I held the release." So batata hai ki doosri baat pehli ka natija hai.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Although the tests failed, but I held the release" ki jagah "Although the tests failed, I held the release". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Is chapter ki pehli line yeh hai: "The tests failed, so I held the release". Tests fail hue, isliye release roki. So result dikhata hai. So result. Because reason. Although contrast, bina but ke. However aksar naya sentence shuru karta hai. Then order dikha sakta hai. For example example. Pehle muh, phir grammar — manager chart dekhne ka wait nahi karega.
+
+Ruki hui release ko is order mein karo: bolo, banao, teen jagah try karo, phir galat line ko sahi line mein badlo: "Although the tests failed, but I held the release" ki jagah "Although the tests failed, I held the release". Phone pe ek take lo; "so" check karo, wahi theek karo, ruk jao.
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "The tests failed, so I held the release". Tests fail hue, isliye release roki. So result dikhata hai.
 
-So result. Because reason. Although contrast, bina but ke. However aksar naya sentence shuru karta hai. Then order dikha sakta hai. For example example. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+So result. Because reason. Although contrast, bina but ke. However aksar naya sentence shuru karta hai. Then order dikha sakta hai. For example example. Yeh line aaj manager ko ek baar bolo, bas. Ek fact hi kaam hai; translate karne lago to "so" pe wapas aao.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Pehle dekho ruki hui release mein kahan khade ho. Har step ki apni line hai, "so" ek hi step ka hai.
 
-So: Tests failed, so I held it. Because: I held it because the tests failed. Although: Although it failed, we learned the gap. However: Aksar naya sentence. However, the logs were noisy. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+So: Tests failed, so I held it. Because: I held it because the tests failed. Although: Although it failed, we learned the gap. However: Aksar naya sentence. However, the logs were noisy. Apne step ki line bolo; atak jao to "Let me think," phir "so" pe wapas.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ Although ... but mat bolo. Ek connector kaafi hai. Because aur so ek hi baat ko 
 
 However ke baad comma.
 
-However ke baad comma. The tests passed. However, the logs were noisy. And however ek saath nahi. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "The tests failed, so I held the release" pe wapas aao.
+However ke baad comma. The tests passed. However, the logs were noisy. And however ek saath nahi. Dheere bolo, phir jaise manager sunega. "although" fisle to ruko aur wapas aao.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Ruki hui release ko char line mein rakho aur manager ko dekho, kagaz ko nahi.
 
 Tests fail hue isliye release roki. Release isliye roki kyunki tests fail hue. Logs noisy the phir bhi fix aa gaya. English mein wahi turn: The tests failed, so I held the release. I held the release because the tests failed. Although the logs were noisy, the fix is in. For example, the refund test failed twice. Phir sawal: Is the reason the tests, or something else? Reason tests hain ya kuch aur.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Ruki hui release mein sunne wala upar ki parat badalta hai; andar ka fact wahi.
 
-Office: "The build is green. However, I want one more pass." — Build green hai. Phir bhi ek pass aur chahiye. Street: "The metro was late, so I took a cab." — Metro late thi, isliye cab li. Home: "I am tired because the commute was long." — Thak gaya hoon kyunki commute lamba tha. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "The build is green. However, I want one more pass." — Build green hai. Phir bhi ek pass aur chahiye. Street: "The metro was late, so I took a cab." — Metro late thi, isliye cab li. Home: "I am tired because the commute was long." — Thak gaya hoon kyunki commute lamba tha. Aaj ruki hui release wali jagah chuno; baaki do apni baari ka wait karein.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "The build is green. However, I want one more pass." — Build green hai
 
 "Although the tests failed, but I held the release" mat bolo. "Although the tests failed, I held the release" bolo.
 
-Although aur but dono contrast hain. Ek kaafi hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Although aur but dono contrast hain. Ek kaafi hai.  Yeh slip shabd-dar-shabd translation hai. Repair ready rakho, warna although aur but ek sentence mein ladte hain.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Ek galat pass slip sunne ke liye, do sahi pass taaki "so" chipak jaye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "The tests failed, so I held the release" bolo. Then aksar time order dikhata hai; therefore bhi ho sakta hai. So reason-result jodta hai. Dono ko ek mat samjho.
+Repair ke beech atko to "Let me think," phir "so" pe land karo. Then aksar time order dikhata hai; therefore bhi ho sakta hai. So reason-result jodta hai. Dono ko ek mat samjho.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Galat line zor se ek baar, sahi do baar — taaki kal ruki hui release mein muh "so" chune, slip nahi.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: Although the tests failed, I held the release | Although aur but dono contrast hain. Ek kaafi hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Ek line, ek gap, aapki aawaz — "so" saaf land kare.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Ek sitting, ruki hui release ki paanch se dus lines, speaker ke peeche-peeche. 1× pe "so" saaf matlab khatam.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: The build is green. However, I want one more pass. | Build green hai. Phir
 line: The metro was late, so I took a cab. | Metro late thi, isliye cab li.
 line: I am tired because the commute was long. | Thak gaya hoon kyunki commute lamba tha.
 line: Although the tests failed, I held the release. | Although aur but dono contrast hain. Ek kaafi hai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Ruki hui release mein aapka pause — phir "so" pe wapas.
 line: Is the reason the tests, or something else? | Reason tests hain ya kuch aur.
-line: I held the release because the tests failed. | Turn ki doosri line, detail ke liye.
+line: I held the release because the tests failed. | manager aur chahe to noisy logs se aage badhao.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Sirf yeh check karo: "so" se pehle pause, usi pe stress, lamba umm nahi, aur noisy logs saaf. Phone pe ek note, phir ruk jao.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "The tests failed, so I held the release". Tests fail hue, isliye release roki. So result dikhata hai.
 - **2. Line kaise banti hai.** Although the tests failed, I held the release.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Ruki hui release ke liye char line; notes band.
 - **4. Galti aur repair.** "Although the tests failed, but I held the release" mat bolo. "Although the tests failed, I held the release" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** "so" hi ruki hui release ko sambhalta hai; badla to although aur but ek sentence mein ladte hain.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Aap ruki hui release mein ho. Manager ko line do, "so" ke saath.
 
 :::answer
-**Jawab:** Model: The tests failed, so I held the release. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: The tests failed, so I held the release. "so" wahi rahega; is pass mein aur kuch mat badlo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "release" clear rakh ke — ruki hui, wajah ke saath.
+2. Ab ruki hui release wali raftaar pe.
 3. Yeh shabd clear rakho: The tests failed, so I held the release
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "release" fisle to ruko, Let me think bolo, khatam karo — ruki hui, wajah ke saath.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Ruki hui release ka pehla rule: "so" verbatim — abhi improvisation nahi.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Agla office version, "so" ab bhi kaam kar raha hai.
 
 :::answer
-**Jawab:** Model: The build is green. However, I want one more pass. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: The build is green. However, I want one more pass. "However" dab jaye to woh line dobara bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "However" jaldi mat karo.
+2. Poori raftaar, "so" ab bhi clear.
 3. Yeh shabd clear rakho: The build is green. However, I want one more pass
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "However" pe wapas.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Manager ko "However" sunai dena chahiye — faded ho to line repeat karo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Pakka wala version bolo, jahan "so" kaam karta hai.
 
 :::answer
-**Jawab:** Model: Although the tests failed, I held the release. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: Although the tests failed, I held the release. Manager ko "so" bola hua chahiye, ishara nahi.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "Although" land kare.
+2. Normal raftaar, manager ke saamne jaise.
 3. Yeh shabd clear rakho: Although the tests failed, I held the release
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "Although" aur khatam.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ruki hui release mein khamoshi haan lagti hai; shabdon mein "so" nahi.
 :::
 
-4. Sawal banao.
+4. Ab aapki baari: manager se ek sawal, phir khamoshi.
 
 :::answer
-**Jawab:** Model: Is the reason the tests, or something else? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Is the reason the tests, or something else? Sawal bahar, muh band — ab unka jawab.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "something" clear rakh ke.
+2. Ab ruki hui release wali raftaar pe.
 3. Yeh shabd clear rakho: Is the reason the tests, or something else?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "something" fisle to ruko, Let me think bolo, khatam karo.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Agla manager bole — poochhne ka point wahi jawab hai.
 :::
 
-5. Galat line ko repair karo.
+5. Slip ko zor se theek karo, jaise manager ko sunna chahiye.
 
 :::answer
 **Jawab:** Model: Although the tests failed, I held the release. Although aur but dono contrast hain. Ek kaafi hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "Although" jaldi mat karo.
+2. Poori raftaar, "so" ab bhi clear.
 3. Yeh shabd clear rakho: Although the tests failed, I held the release
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "Although" pe wapas.
 
 **Edges:** Although aur but dono contrast hain. Ek kaafi hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Line bolo, phir noisy logs jodo.
 
 :::answer
 **Jawab:** Model: The tests failed, so I held the release. I held the release because the tests failed. Then aksar time order dikhata hai; therefore bhi ho sakta hai. So reason-result jodta hai. Dono ko ek mat samjho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "therefore" land kare.
+2. Normal raftaar, manager ke saamne jaise.
 3. Yeh shabd clear rakho: The tests failed, so I held the release. I held the release because the tests failed.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "therefore" aur khatam.
 
 **Edges:** Then aksar time order dikhata hai; therefore bhi ho sakta hai. So reason-result jodta hai. Dono ko ek mat samjho.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "The tests failed, so I held the release" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Then aksar time order dikhata hai; therefore bhi ho sakta hai. So reason-result jodta hai. Dono ko ek mat samjho.
+Aaj ruki hui release mein manager ko "The tests failed, so I held the release" bolo, phir noisy logs jodo. Record karo, ek baar suno, sirf "so" dobara bolo. Then aksar time order dikhata hai; therefore bhi ho sakta hai. So reason-result jodta hai. Dono ko ek mat samjho.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Ruki hui release mein beech mein blank ho jaata hoon. Kaun si line bachayegi?
 ---
 Pehli line yeh rakho: "The tests failed, so I held the release". Tests fail hue, isliye release roki. So result dikhata hai. So result. Because reason. Although contrast, bina but ke. However aksar naya sentence shuru karta hai. Then order dikha sakta hai. For example example.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Beech line mein blank: ruko, saans lo, "so" pe land karo. Ruki hui release dobara shuru mat karo.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Ruki hui release ka order check: So, phir Because?
 ---
 Although the tests failed, I held the release. Although ... but mat bolo. Ek connector kaafi hai. Because aur so ek hi baat ko do taraf se kahte hain. Reason pehle ho to so. Result pehle ho to because.
 
@@ -219,23 +221,23 @@ However ke baad comma. The tests passed. However, the logs were noisy. And howev
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Sirf "Although the tests failed, but I…" kyun nahi? Log samajh jaate hain.
 ---
 Although aur but dono contrast hain. Ek kaafi hai. Sahi line: "Although the tests failed, I held the release".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Manager guess kar sakta hai — par guess hi woh jagah hai jahan although aur but ek sentence mein ladte hain. Sahi line unki mehnat bachati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Normal workday pe manager ko kya bolun?
 ---
 Build green hai. Phir bhi ek pass aur chahiye. Line: "The build is green. However, I want one more pass".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Office mein us line ke baad ruk jao. Noisy logs tab ke liye hai jab manager aur chahe.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+late metro pe kya badalta hai?
 ---
 Metro late thi, isliye cab li. Thak gaya hoon kyunki commute lamba tha.
 
@@ -243,10 +245,10 @@ Tests fail hue isliye release roki. Release isliye roki kyunki tests fail hue. L
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Agar beech line mein "although" bhool jaun to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think" aur koi imaandar shabd, manager ke wait karte hue khamoshi se behtar hai.
 
-Reason tests hain ya kuch aur. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Reason tests hain ya kuch aur. Manager se wapas poochhna hi woh ek second hai.
 :::
 

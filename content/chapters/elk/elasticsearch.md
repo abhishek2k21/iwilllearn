@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Elasticsearch us library jaisi hoti hai jo har kitaab ke liye shabd-dar-shabd index card rakhti hai, taaki ek line dhoondhne ka matlab har shelf padhna na ho. Catalogue ke niyam tay karte hain ki naam poora rakha jaayega ya shabdon mein toda jaayega.
+
 Elasticsearch JSON documents ko store karta hai aur unhe fast search ke liye index karta hai. Index documents ka collection hota hai—ek database table jaisa, jahan har row ek JSON object (jaise ek log line) hoti hai—jiske baare mein aap [index basics](https://www.elastic.co/docs/manage-data/data-store/index-basics) mein padh sakte ho. Yahan sab kuch seekhne ke liye static example hai, koi live cluster nahi.
 
 Mapping har field ka data type batati hai: sample mein `cid`, `level`, aur `service` exact match ke liye `keyword` hain, `msg` word search ke liye `text` hai, aur `@timestamp` `date` hai. Yahan koi document count, shard count, ya cluster health color measure nahi kiya gaya hai, aur Amazon box sirf homepage reference hai.

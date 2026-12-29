@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Semantics is the idea to name first. Semantics means the element says what it is. A button is a button. ARIA is extra information for the accessibility tree when native HTML is not enough. A Paytm pay control prints native:button, aria:button for a div with a role, and rejected for a plain div. An error is assertive, a quiet status is polite, and decoration is off. A role does not add keyboard behaviour. Use one main landmark and a real heading outline. Tie a label to the amount field. Do not use a placeholder as the name. When you speak, keep native HTML separate from ARIA.
+Semantics is like labelling jars by what they truly hold: a button jar should say button, not borrow a sticker while behaving like a lid.
 
-Retire this slip before it becomes a habit. Pay is a div with role button and no keyboard, and every balance tick is assertive. The role did not add keys, and assertive speech never stops. Use a native button. Keep errors assertive and ordinary updates polite. Paytm should pay from a real button and should not shout every balance change. I use native controls first. ARIA fills a gap, and live regions stay quiet unless it is an error.
+Semantics means the element says what it is. A button is a button. ARIA is extra information for the accessibility tree when native HTML is not enough. A Paytm pay control prints native:button, aria:button for a div with a role, and rejected for a plain div. An error is assertive, a quiet status is polite, and decoration is off. A role does not add keyboard behaviour. Use one main landmark and a real heading outline. Tie a label to the amount field. Do not use a placeholder as the name.
+
+Pay is a div with role button and no keyboard, and every balance tick is assertive. The role did not add keys, and assertive speech never stops. Use a native button. Keep errors assertive and ordinary updates polite. Paytm should pay from a real button and should not shout every balance change. I use native controls first. ARIA fills a gap, and live regions stay quiet unless it is an error.
 
 ## 1. HTML first
 

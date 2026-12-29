@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A Jenkins controller and its agents are like a dispatch desk and its delivery riders: the desk takes orders and tracks them, while riders do the heavy travelling. Making the desk also ride every route stalls the whole office.
+
 A heavy compile on the controller stalls the UI under the same load, and one bad test can stop all of Jenkins. That mixes scheduling and heavy build work in one process. Where you'll see this in a real job: the build runs on an agent, and the controller only shows the job and manages the queue. An interviewer often asks how a controller, an agent, and a label differ. This chapter teaches those two roles and that tag.
 
 ## Definition

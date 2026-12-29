@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Does Thursday at 7 work?" Thursday at 7. Change the day and the time for your own plan. Offer one option, wait, then confirm. Do not list three days in one breath. Keep one backup. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+You have to give your friend a meeting time but offered three options in one breath; he got confused. A plan line holds one option: "Does Thursday at 7 work?" Then quietly wait for the answer.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "We will see, maybe sometime" into "Does Thursday at 7 work?" Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "Does Thursday at 7 work?" Thursday at 7. Change the day and the time for your own plan. Offer one option, wait, then confirm. Do not list three days in one breath. Keep one backup.
+
+Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "We will see, maybe sometime" into "Does Thursday at 7 work?"
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "Does Thursday at 7 work?" Thursday at 7. Change the day and the time for your own plan.
 
-Offer one option, wait, then confirm. Do not list three days in one breath. Keep one backup. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Offer one option, wait, then confirm. Do not list three days in one breath. Keep one backup. Today, try it once while offering one meeting time instead of three confusing options, then stop. Leave a friend choosing a time with the point, not a grammar label. Translating? Restart from Thursday at 7.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Order first: one option, wait, confirm, keep one backup. Your spot decides the line for offering one meeting time instead of three confusing options.
 
-Offer: One day, one time. Backup: One backup. Place: The place in its own line. Confirm: Say the three things again. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Does Thursday at 7 work?" again.
+Offer: One day, one time. Backup: One backup. Place: The place in its own line. Confirm: Say the three things again. Say that point's line, then let a friend choosing a time react. If you stall, use "Let me think." and then say "Does Thursday at 7 work?" again.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ If not, Friday at 7. The place is a separate line. Confirm: Friday at 7 at the c
 
 Do not say prepone.
 
-Do not say prepone. Say can we move it earlier. Sometime is not a plan. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Does Thursday at 7 work?"
+Do not say prepone. Say can we move it earlier. Sometime is not a plan. Say it slow once, then normal, Thursday at 7 clear both times. If you stall, say "Let me think." and then return to "Does Thursday at 7 work?"
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Turn: Thursday at 7, Friday deadline, Friday at 7 backup, and a pick-another question — four moves, no notes.
 
-Here is the turn: Does Thursday at 7 work? Friday at 7 is fine. I will book a table. Just to confirm: Friday at 7. Then ask: Does that time work, or should I pick another? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: Does Thursday at 7 work? Friday at 7 is fine. I will book a table. Just to confirm: Friday at 7. Then ask: Does that time work, or should I pick another? That covers offering one meeting time instead of three confusing options; add more only if asked.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Listener changes the line: a friend choosing a time, a colleague against a Friday deadline, and family confirming dinner.
 
-Office: "The deadline is Friday." Street: "Text me when you leave." Home: "Dinner at 8 at our place." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "The deadline is Friday." Street: "Text me when you leave." Home: "Dinner at 8 at our place." Use the Friday-deadline version for a colleague. Outside, use the text-me-when-you-leave version. At home, use the dinner-at-8 version at home. Practise one today: the Friday-deadline version for a colleague.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "The deadline is Friday." Street: "Text me when you leave." Home: "Dinne
 
 Do not keep "We will see, maybe sometime". Keep "Does Thursday at 7 work?"
 
-Sometime has no day. Thursday has a day.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Sometime has no day. Thursday has a day.  Word-for-word translation causes it; hear "Does Thursday at 7 work…" in your voice instead.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong line once, "Does Thursday at 7 work…" twice — keep the second pass.
 
 If you stall on the repair, say "Let me think." and then "Does Thursday at 7 work?" Do not assume. Hear their yes, then put it on the calendar.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak just behind the recording, line by line. 0.75× first if needed, then 1×; keep Thursday at 7 clear.
 
 :::speak
 voice: en-US
@@ -167,112 +169,112 @@ line: Let us not add more people. | Use this to keep a meeting small.
 line: I will check with my manager and reply. | Use this when you cannot promise alone.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Listen for pace, pause after Thursday at 7, stress Thursday at 7. One note, done.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "Does Thursday at 7 work?" Thursday at 7. Change the day and the time for your own plan.
 - **2. How the line is built.** Does Thursday at 7 work?
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Turn: Thursday at 7, Friday deadline, Friday at 7 backup, and a pick-another question — four moves, no notes.
 - **4. The mistake and the repair.** Do not keep "We will see, maybe sometime". Keep "Does Thursday at 7 work?"
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep Thursday at 7 clear; same scene throughout.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Offer Thursday at 7 as the single option.
 
 :::answer
-**Answer:** Model: Does Thursday at 7 work? Do not change your city or your job in this first pass.
+**Answer:** Model: Does Thursday at 7 work? Keep Thursday at 7 clear; same scene throughout.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Does Thursday at 7…" — Thursday at 7 clear.
+2. Normal pace, Thursday at 7 still clear.
 3. Keep this wording: Does Thursday at 7 work?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from Thursday at 7.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep Thursday at 7 clear; same scene throughout.
 :::
 
-2. Say the same kind of fact about someone else.
+2. State the Friday deadline that bounds the plan.
 
 :::answer
-**Answer:** Model: The deadline is Friday. If an ending drops, say the line twice.
+**Answer:** Model: The deadline is Friday. If Thursday at 7 drops, repeat this line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The deadline is Friday…" — Friday clear.
+2. Normal pace, Friday still clear.
 3. Keep this wording: The deadline is Friday
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from Friday.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If Thursday at 7 drops, repeat this line.
 :::
 
-3. Say the negative, so the no is clear.
+3. Offer Thursday at 7 again, backup still unspoken.
 
 :::answer
-**Answer:** Model: Does Thursday at 7 work? A head shake is not a sentence.
+**Answer:** Model: Does Thursday at 7 work? Say the no aloud; a gesture will not carry Thursday at 7.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Does Thursday at 7…" — Thursday at 7 clear.
+2. Normal pace, Thursday at 7 still clear.
 3. Keep this wording: Does Thursday at 7 work?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from Thursday at 7.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no aloud; a gesture will not carry Thursday at 7.
 :::
 
-4. Turn it into a question.
+4. Ask whether that time works or you should pick another.
 
 :::answer
-**Answer:** Model: Does that time work, or should I pick another? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Does that time work, or should I pick another? Wait after asking a friend choosing a time; their turn next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Does that time work,…" — another clear.
+2. Normal pace, another still clear.
 3. Keep this wording: Does that time work, or should I pick another?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from another.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Wait after asking a friend choosing a time; their turn next.
 :::
 
-5. Repair the wrong line.
+5. Repair the three-days list into one Thursday offer.
 
 :::answer
 **Answer:** Model: Does Thursday at 7 work? Sometime has no day. Thursday has a day.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Does Thursday at 7…" — Thursday at 7 clear.
+2. Normal pace, Thursday at 7 still clear.
 3. Keep this wording: Does Thursday at 7 work?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from Thursday at 7.
 
 **Edges:** Sometime has no day. Thursday has a day.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Offer Thursday at 7, then confirm Friday at 7 as backup.
 
 :::answer
 **Answer:** Model: Does Thursday at 7 work? Friday at 7 is fine. Do not assume. Hear their yes, then put it on the calendar.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Does Thursday at 7…" — Thursday at 7 clear.
+2. Normal pace, Thursday at 7 still clear.
 3. Keep this wording: Does Thursday at 7 work? Friday at 7 is fine.
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from Thursday at 7.
 
 **Edges:** Do not assume. Hear their yes, then put it on the calendar.
 :::
 
 ## Assignment
 
-Today, say "Does Thursday at 7 work?" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not assume. Hear their yes, then put it on the calendar.
+Today, say "Does Thursday at 7 work?" to a friend choosing a time, then the turn's next move. One take; redo only Thursday at 7 if rushed. Do not assume. Hear their yes, then put it on the calendar.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+Freeze while offering one meeting time instead of three confusing options — which line first?
 ---
 Keep this line ready: "Does Thursday at 7 work?" Thursday at 7. Change the day and the time for your own plan. Offer one option, wait, then confirm. Do not list three days in one breath. Keep one backup.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall? "Let me think." Then back to Thursday at 7, same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order: one option, wait, confirm, keep one backup?
 ---
 Does Thursday at 7 work? If not, Friday at 7. The place is a separate line. Confirm: Friday at 7 at the cafe.
 
@@ -280,34 +282,34 @@ Do not say prepone. Say can we move it earlier. Sometime is not a plan.
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People guess past "We will see, maybe…". Why drop it?
 ---
 Sometime has no day. Thursday has a day. The line to keep is: "Does Thursday at 7 work?"
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing fails eventually: three days at once get a confused maybe. The fix removes the guess.
 :::
 
 :::qa
-What is one version of this line at work?
+Version for a colleague?
 ---
-Use this with a teammate or a manager. The line is: "The deadline is Friday".
+Use the Friday-deadline version for a colleague. The line is: "The deadline is Friday".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That Thursday at 7 line suffices; blocker only if needed.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Outside version: the text-me-when-you-leave version?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "Text me when you leave". Use this at home, with family or the people you live with. Say: "Dinner at 8 at our place".
+Outside, use the text-me-when-you-leave version. Say: "Text me when you leave". At home, use the dinner-at-8 version at home. Say: "Dinner at 8 at our place".
 
 You can also use the short turn: Does Thursday at 7 work? Friday at 7 is fine I will book a table Just to confirm: Friday at 7
 :::
 
 :::qa
-What do I say if I forget a word?
+Word vanishes while offering one meeting time instead of three confusing options — then what?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Describe it by its job; keep Thursday at 7 in view.
 
-You can also ask: "Does that time work, or should I pick another?" Giving the other person a turn buys you a second.
+You can also ask: "Does that time work, or should I pick another?" Handing them the turn buys that second.
 :::
 

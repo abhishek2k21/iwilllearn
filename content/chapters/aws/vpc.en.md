@@ -18,6 +18,8 @@ Overlapping CIDR ranges make peering two VPCs painful later, and opening SSH (`2
 
 ## Definition
 
+Start with an analogy: a VPC is your walled colony inside the AWS city. The street near the gate is public, the houses inside are private. A subnet is one neighbourhood of the colony, and a security group is the lock on each house's door.
+
 A **VPC (Virtual Private Cloud)** is your logically isolated private network inside AWS. Inside a VPC, you carve out smaller IP address ranges called **subnets**, written in **CIDR** notation (such as the RFC 1918 private block `10.0.0.0/16`).
 
 In the sample request below, only `CidrBlock` (`10.0.0.0/16`) and the placeholder `Name` tag (`demo-vpc`) are specified. Account-generated IDs (`vpc-...`, `subnet-...`, `sg-...`) are omitted until AWS creates the resources.

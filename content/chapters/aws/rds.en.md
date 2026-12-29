@@ -18,6 +18,8 @@ Exposing a database directly to the public internet invites constant brute-force
 
 ## Definition
 
+Start with an analogy: RDS is like a hotel kitchen — cleaning, gas, and maintenance are the hotel's job, while the menu and recipe are yours. In the same way AWS handles patching and backups, but the schema and SQL stay yours.
+
 **Amazon RDS (Relational Database Service)** is a managed relational database service where you pick an engine—such as PostgreSQL or MySQL—and AWS automates host provisioning, OS patching, and backups while you focus on your schema and SQL queries.
 
 In the sample create request below, `DBInstanceIdentifier` is the placeholder `demo-orders-db`, `MasterUsername` is `demo_admin`, `ManageMasterUserPassword` is `true` (so no password appears in JSON), `PubliclyAccessible` is `false`, and `AllocatedStorage` is `20` GiB. Account IDs and generated endpoints are omitted.

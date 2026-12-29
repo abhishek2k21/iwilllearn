@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Sorry, let me say that again. I sent the build". Sorry, dubara bolta hoon. Build bheji. Lambi maafi nahi. Galat tense ya galat shabd. Ek sorry, sahi line, aage badho. Galti explain mat karo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Meeting mein galat line nikal gayi aur sab aapki taraf dekh rahe hain. Wahi ruk kar line dobara bolo: "Sorry, let me say that again. I sent the build." Galti ke baad sambhalna hi asli fluency hai.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Sorry sorry I am so bad, let me explain why I said that" ki jagah "Sorry, let me say that again. I sent the build". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Maafi se zyada correction se shuru karo, is line se: "Sorry, let me say that again. I sent the build". Sorry, dubara bolta hoon. Build bheji. Lambi maafi nahi. Galat tense ya galat shabd. Ek sorry, sahi line, aage badho. Galti explain mat karo. Pehle maafi se zyada correction mat padho. 'say that again' bolo, sudhra number suno, phir rule dekho.
+
+Sequence chhota: 'say that again', maafi se zyada correction, teen listener, "Sorry sorry I am so bad, let me explain why I said that" ki jagah "Sorry, let me say that again. I sent the build". Ek take, kaan sudhra number pe.
 
 ## 1. Pehle line bolo
 
 ### 1.1 Muh ki line
 
-Pehle yeh bolo: "Sorry, let me say that again. I sent the build". Sorry, dubara bolta hoon. Build bheji. Lambi maafi nahi.
+Maafi se zyada correction aise bolo: "Sorry, let me say that again. I sent the build". Sorry, dubara bolta hoon. Build bheji. Lambi maafi nahi.
 
-Galat tense ya galat shabd. Ek sorry, sahi line, aage badho. Galti explain mat karo. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Galat tense ya galat shabd. Ek sorry, sahi line, aage badho. Galti explain mat karo. Aaj line ek baar eighteen-minute wali team ke saath use karo. Unhe sahi number/jagah do, extra kuch nahi. Sentence Hindi ki taraf mude to 'say that again' pe wapas aao.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Flow ke top se mat shuru karo. Wahan se shuru karo jahan maafi se zyada correction hai; wahi 'say that again' ko saaf rakhta hai.
 
-Sorry: Ek sorry. Again: Sahi line. Drop: Purani line chhodo. Next: Agla point. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Sorry: Ek sorry. Again: Sahi line. Drop: Purani line chhodo. Next: Agla point. Point ko line chunne do. Kho jao to pehle "Let me think.", phir 'say that again'.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ I sent the build yesterday. Phir agla point. Grammar ka lecture khud ko mat do. 
 
 Agar number galat ho, sahi number do.
 
-Agar number galat ho, sahi number do. Chaalees nahi, atharah. Sorry optional hai jab fact turant theek ho jaye. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Sorry, let me say that again. I sent the build" pe wapas aao.
+Agar number galat ho, sahi number do. Chaalees nahi, atharah. Sorry optional hai jab fact turant theek ho jaye. Pehla pass sudhra number ki accuracy ke liye, doosra raftaar ke liye. Beech mein kho jao: "Let me think.", phir "Sorry, let me say that again. I sent the build".
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char boli hui line, yaad se, sahi number/jagah sambhale hue.
 
 Dubara bolta hoon. Build bheji. Notes nahi. Agle tests hain. English mein wahi turn: Sorry, let me say that again. I sent the build. Not the notes. The tests are next. Phir sawal: Is the corrected line clear? Sahi line clear hai?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Teen kamre, ek bojh sahi number/jagah — pehle eighteen-minute wali team, phir left-gate wala driver, phir 8 sunta parivaar.
 
-Office: "Let me correct that. The run took eighteen minutes, not forty." — Sahi karta hoon. Atharah minute, chaalees nahi. Street: "Sorry, the left gate, not the right." — Left gate, right nahi. Home: "I meant 8, not 7." — 8 baje, 7 nahi. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Let me correct that. The run took eighteen minutes, not forty." — Sahi karta hoon. Atharah minute, chaalees nahi. Street: "Sorry, the left gate, not the right." — Left gate, right nahi. Home: "I meant 8, not 7." — 8 baje, 7 nahi. Aaj ek kamra. Maafi se zyada correction ke baaki do version apni baari ka wait karein.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "Let me correct that. The run took eighteen minutes, not forty." — Sah
 
 "Sorry sorry I am so bad, let me explain why I said that" mat bolo. "Sorry, let me say that again. I sent the build" bolo.
 
-Explanation se galti badi ho jaati hai. Sahi line use chhoti karti hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Explanation se galti badi ho jaati hai. Sahi line use chhoti karti hai.  Aadat hai, laparwahi nahi. 'say that again' se jawab do jab tak maafi se zyada correction automatic na ho.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Galat ek baar, sahi do baar; kaan mein aakhiri awaaz sudhra number.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Sorry, let me say that again. I sent the build" bolo. Do baar se zyada same line mat theek karo. Ek repair, aage badho.
+Repair kho gaya? "Let me think.", saans lo, aur "Sorry, let me say that again. I sent the build" land karo. Do baar se zyada same line mat theek karo. Ek repair, aage badho.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip ka naam ek baar lo, 'say that again' do baar se badlo. Kal eighteen-minute wali team ko wahi version milega.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: Sorry, let me say that again. I sent the build | Explanation se galti badi ho jaati hai. Sahi line use chhoti karti hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Ek play, ek repeat 'say that again' ka, sudhra number dekhte hue.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Maafi se zyada correction ke liye awaaz se aadha second peeche raho. Line atke to 0.75× pe utro, sudhra number sambhalo, 1× pe wapas chadho.
 
 :::speak
 voice: en-US
@@ -100,117 +102,117 @@ line: Sorry, let me say that again. I sent the build. | Sorry, dubara bolta hoon
 line: Let me correct that. The run took eighteen minutes, not forty. | Sahi karta hoon. Atharah minute, chaalees nahi.
 line: Sorry, the left gate, not the right. | Left gate, right nahi.
 line: I meant 8, not 7. | 8 baje, 7 nahi.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | 'say that again' se pehle ka pause, phir line poori karo.
 line: Is the corrected line clear? | Sahi line clear hai?
-line: I sent the build. | Turn ki doosri line, detail ke liye.
+line: I sent the build. | Sahi number/jagah ki extra detail; poochhe to bolo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Playback mein sudhra number, ek jaldi shabd, aur 'say that again' ke aas-paas ek gayab pause suno. Woh likho aur drill band karo.
 
 ## Summary
 
-- **1. Pehle line bolo.** Pehle yeh bolo: "Sorry, let me say that again. I sent the build". Sorry, dubara bolta hoon. Build bheji. Lambi maafi nahi.
+- **1. Pehle line bolo.** 'say that again' aise: "Sorry, let me say that again. I sent the build". Sorry, dubara bolta hoon. Build bheji. Lambi maafi nahi.
 - **2. Line kaise banti hai.** Sorry, let me say that again.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Char boli hui line, yaad se, sahi number/jagah sambhale hue.
 - **4. Galti aur repair.** "Sorry sorry I am so bad, let me explain why I said that" mat bolo. "Sorry, let me say that again. I sent the build" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** 'say that again' is pass mein mat badlo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. 'say that again' eighteen-minute wali team ko bolo.
 
 :::answer
-**Jawab:** Model: Sorry, let me say that again. I sent the build. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: Sorry, let me say that again. I sent the build. 'say that again' is pass mein mat badlo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. 'say that again' dheere; sudhra number dekho.
+2. Bolne wali raftaar, eighteen-minute wali team ke liye.
 3. Yeh shabd clear rakho: Sorry, let me say that again. I sent the build
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko? Let me think, phir 'say that again'.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** 'say that again' is pass mein mat badlo.
 :::
 
-2. Office wali line bolo.
+2. Eighteen-minute wali team ke liye kaam wali line.
 
 :::answer
-**Jawab:** Model: Let me correct that. The run took eighteen minutes, not forty. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: Let me correct that. The run took eighteen minutes, not forty. Sudhra number dhundla? Ek baar dheere repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Eighteen-minute wali team ke liye pehle dheere.
+2. Normal raftaar; maafi se zyada correction mat badlo.
 3. Yeh shabd clear rakho: Let me correct that. The run took eighteen minutes, not forty
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Maafi se zyada correction atke? Let me think, poora karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Sudhra number dhundla? Ek baar dheere repeat karo.
 :::
 
-3. Sahi line saaf bolo.
+3. Maafi se zyada correction ki saaf line, ek baar.
 
 :::answer
-**Jawab:** Model: Sorry, let me say that again. I sent the build. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: Sorry, let me say that again. I sent the build. Maafi se zyada correction ka ek saaf pass, phir ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere saaf pass; sudhra number land karo.
+2. Normal raftaar; sudhra number jaldi mat karo.
 3. Yeh shabd clear rakho: Sorry, let me say that again. I sent the build
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Sudhra number pe atko? Let me think, saaf repeat.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Maafi se zyada correction ka ek saaf pass, phir ruk jao.
 :::
 
-4. Sawal banao.
+4. Left-gate wala driver se sawal; turn unhe do.
 
 :::answer
-**Jawab:** Model: Is the corrected line clear? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Is the corrected line clear? Sawal ke baad left-gate wala driver ko jawab dene do.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere poochho, phir ruko.
+2. Left-gate wala driver se normal raftaar pe dobara poochho; gap khaali chhodo.
 3. Yeh shabd clear rakho: Is the corrected line clear?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Maafi se zyada correction atke? Let me think, sawal poochh hi do.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad left-gate wala driver ko jawab dene do.
 :::
 
-5. Galat line ko repair karo.
+5. "Sorry sorry I am so bad, let me explain why I said that" ko zor se repair karo.
 
 :::answer
 **Jawab:** Model: Sorry, let me say that again. I sent the build. Explanation se galti badi ho jaati hai. Sahi line use chhoti karti hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Slip ek baar dheere suno.
+2. Sahi line normal raftaar pe.
 3. Yeh shabd clear rakho: Sorry, let me say that again. I sent the build
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Slip wapas? Let me think, sudhra number repair karo.
 
 **Edges:** Explanation se galti badi ho jaati hai. Sahi line use chhoti karti hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Sahi number/jagah, aur ek detail.
 
 :::answer
 **Jawab:** Model: Sorry, let me say that again. I sent the build. I sent the build. Do baar se zyada same line mat theek karo. Ek repair, aage badho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sahi number/jagah dheere, do line mein.
+2. Dono line bolne wali raftaar pe: sahi number/jagah.
 3. Yeh shabd clear rakho: Sorry, let me say that again. I sent the build. I sent the build.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Lineon ke beech atko? Let me think, sudhra number land karo.
 
 **Edges:** Do baar se zyada same line mat theek karo. Ek repair, aage badho.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "Sorry, let me say that again. I sent the build" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Do baar se zyada same line mat theek karo. Ek repair, aage badho.
+Ek assignment: "Sorry, let me say that again. I sent the build" aur ek detail, ek baar recorded. Playback mein aapka sirf ek kaam hai sudhra number. Do baar se zyada same line mat theek karo. Ek repair, aage badho.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main 'say that again' se pehle freeze hota hoon. Pehli line?
 ---
 Pehli line yeh rakho: "Sorry, let me say that again. I sent the build". Sorry, dubara bolta hoon. Build bheji. Lambi maafi nahi. Galat tense ya galat shabd. Ek sorry, sahi line, aage badho. Galti explain mat karo.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+"Let me think." bolo, dimagh mein sudhra number dhoondho, aur wahi line khatam karo.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Maafi se zyada correction kahan baithta hai?
 ---
 Sorry, let me say that again. I sent the build yesterday. Phir agla point. Grammar ka lecture khud ko mat do.
 
@@ -218,23 +220,23 @@ Agar number galat ho, sahi number do. Chaalees nahi, atharah. Sorry optional hai
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"Sorry sorry I am so bad, let me explain why I said that" itna bura nahi lagta. Kyun badlun?
 ---
 Explanation se galti badi ho jaati hai. Sahi line use chhoti karti hai. Sahi line: "Sorry, let me say that again. I sent the build".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess ho jaane wali line 8 sunta parivaar pe tax hai. 'say that again' tax hatata hai aur sahi number/jagah sahi rakhta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Maafi se zyada correction ko eighteen-minute wali team ke saath kaise use karun?
 ---
 Sahi karta hoon. Atharah minute, chaalees nahi. Line: "Let me correct that. The run took eighteen minutes, not forty".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Eighteen-minute wali team ko ek line yahan poora update hai. Bharne se maafi se zyada correction dab jaata hai.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Left-gate wala driver ya 8 sunta parivaar ke saath, kaam se door?
 ---
 Left gate, right nahi. 8 baje, 7 nahi.
 
@@ -242,10 +244,10 @@ Dubara bolta hoon. Build bheji. Notes nahi. Agle tests hain.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+'say that again' ke baad shabd kho jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think." pe ruko, roz wala shabd chuno, aur khatam karo. Perfect noun ke peeche left-gate wala driver kho jaata hai.
 
-Sahi line clear hai? Doosre insaan ko turn dene se aap ko ek second milta hai.
+Sahi line clear hai? Left-gate wala driver ko woh turn dene se aap ko sudhra number dhoondhne ka ek second bhi milta hai.
 :::
 

@@ -12,6 +12,8 @@ interview:
 
 ## Introduction
 
+SLF4J aur Logback standard plug socket aur deewar ke peeche ki wiring jaise hain: aapka code socket ki banawat mein lagta hai, jabki wiring tay karti hai ki current asal mein kahan jaayega. Wiring badalne ka matlab har appliance dobara jodna nahi hai.
+
 SLF4J ek logging facade (API) hai jise aapka application code call karta hai, jabki Logback uski ek implementation hai jo har log line ko pattern ke hisaab se format karti hai. Kyunki is site par Logback JAR maujood nahi hai, isliye runnable programs `java.util.logging` aur ek chhote hand-rolled logger ka use karte hain—zyada details ke liye JDK [Logger](https://docs.oracle.com/en/java/javase/21/docs/api/java.logging/java/util/logging/Logger.html) docs dekh sakte ho.
 
 Dono programs ek correlation ID (`ord-1042` ya `pay-77`) print karte hain jo ek hi request ki saari log lines ko aapas mein jodta hai. Yeh sirf lesson placeholders hain, Swiggy ke real order IDs nahi.

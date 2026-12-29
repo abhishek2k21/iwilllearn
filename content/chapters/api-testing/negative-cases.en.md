@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A negative case is like deliberately trying a wrong key in a lock to prove the lock refuses it. If the wrong key also opens the door, the lock is broken, not convenient.
+
 The happy path shows 201 for a fee of 40. If a bad fee also comes back as 201, you can call it a pass, because the number is green. A negative case expects the opposite. A missing fee is 400, an empty fee is 400, and a negative fee is 400 too. Where you'll see this in a real job, a 201 on bad input creates the wrong fee, so the expected status is 4xx, not success. An interviewer asks why 201 is a fail on the negative row.
 
 ## Definition

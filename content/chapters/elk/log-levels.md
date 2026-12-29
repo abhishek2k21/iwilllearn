@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Log levels announcements ke volume settings jaise hain: errors chillate hain, warnings zor se bolte hain, roz ki khabar aam awaaz mein hoti hai, aur debug phusphusaata hai. Dial ghumana tay karta hai ki kaun si awaazein aapke kaan tak pahunchenge hi.
+
 Log level ek severity filter hota hai jo batata hai ki koi log line kitni zaroori hai. Sabse serious se lekar sabse noisy tak paanch standard levels hain: `ERROR`, `WARN`, `INFO`, `DEBUG`, aur `TRACE`. Jab aap threshold `INFO` rakhte ho, to `DEBUG` aur `TRACE` logs mein nahi aate, aur yahan Zomato ke kisi real log volume ka koi claim nahi hai.
 
 Is chapter mein JDK ki `logging.properties` file `INFO` aur `SimpleFormatter` set karti hai, jise humne yahan run nahi kiya kyunki woh live date print karta hai. Yeh sirf ek static example hai—yahan JVM ya Elasticsearch start nahi hota, aur logs mein kabhi secrets, passwords, ya customer body mat daalna.

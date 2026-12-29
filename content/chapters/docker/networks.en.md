@@ -18,6 +18,8 @@ If you connect two containers using `localhost`, each container ends up talking 
 
 ## Definition
 
+Start with an analogy: flats in one building find each other by flat number, but an outsider enters only through the main gate. A Docker network is that building: containers reach each other by service name, and your laptop comes in only through the published-port gate.
+
 A Docker network places containers on a shared virtual bridge and assigns them addresses. The English term is user-defined bridge when you create one with `docker network create`. On that network, each container's `--name` acts as a DNS name, so a container named `api` can be reached at `http://api:8080` from another container on the same network—using the container's internal port, not the host port.
 
 For example, you run `docker network create demo-net` and pass `--network demo-net` to both `docker run` commands. Your laptop does not resolve those internal names; your laptop reaches containers through `-p`.

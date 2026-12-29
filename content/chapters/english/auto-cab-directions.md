@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Please drop me at the society gate, not on the main road". Society ke gate pe utaro, main road pe nahi. Auto, Ola, ya Uber. Destination, landmark, aur payment. Left, right, straight seedhe bolo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Cab driver main road par gaadi rok raha hai, jabki aapka gate andar wali gali mein hai. Haath se ishara karne se woh aage nikal jaayega. Saaf bolo: "Please drop me at the society gate, not on the main road." Jagah aur mana, dono ek line mein.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Left side lo and straight jao" ki jagah "Please take a left, then go straight". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Is chapter ki pehli line yeh hai: "Please drop me at the society gate, not on the main road". Society ke gate pe utaro, main road pe nahi. Auto, Ola, ya Uber. Destination, landmark, aur payment. Left, right, straight seedhe bolo.
+
+Palm Residency ki ride ka order: pehle line, phir line kaise banti hai, phir teen jagah, phir galat line ko sahi line mein badlo: "Left side lo and straight jao" ki jagah "Please take a left, then go straight".
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "Please drop me at the society gate, not on the main road". Society ke gate pe utaro, main road pe nahi.
 
-Auto, Ola, ya Uber. Destination, landmark, aur payment. Left, right, straight seedhe bolo. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Auto, Ola, ya Uber. Destination, landmark, aur payment. Left, right, straight seedhe bolo. Driver pe aaj try karo aur wahin ruk jao. Unhe "society gate" clear chahiye, rule ka naam nahi.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Bolne se pehle Palm Residency ki ride mein apna step pehchano; galat step pe "society gate" ajeeb lagega.
 
-Where: Palm Residency. Landmark: Near the metro. Drop: Gate pe, road pe nahi. Pay: App mein pay karunga. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Where: Palm Residency. Landmark: Near the metro. Drop: Gate pe, road pe nahi. Pay: App mein pay karunga. Ek step, ek line. Palm Residency ki ride mein ruko to ek second lo, phir "society gate" bolo.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ Drop me at the gate. I will pay in the app. Google Maps khol ke dikha sakte ho, 
 
 Google Maps khol ke dikha sakte ho, lekin pehle line muh se bolo.
 
-Google Maps khol ke dikha sakte ho, lekin pehle line muh se bolo. Phone down ho to landmark kaam aata hai. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Please drop me at the society gate, not on the main road" pe wapas aao.
+Google Maps khol ke dikha sakte ho, lekin pehle line muh se bolo. Phone down ho to landmark kaam aata hai. Do pass: pehle sambhal ke, phir natural. Doosra pass hi Palm Residency ki ride wala hai.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line mein Palm Residency ki ride poora hota hai. Notes band — driver wait kar raha hai.
 
 Palm Residency, metro ke paas, gate pe utaarna, payment app mein. English mein wahi turn: Please go to Palm Residency. It is near the metro. Drop me at the gate. I will pay in the app. Phir sawal: How long will it take from here? Yahan se kitni der lagegi.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Palm Residency ki ride mein fact wahi, sunne wale teen — line badlegi, "society gate" nahi.
 
-Office: "Please wait. I will be down in five minutes." — Ruko. Paanch minute mein neeche aata hoon. Street: "Please stop here. I will get out." — Yahin ruko. Main utar jaunga. Home: "The driver is at the gate. I am coming down." — Driver gate pe hai. Main neeche aa raha hoon. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Please wait. I will be down in five minutes." — Ruko. Paanch minute mein neeche aata hoon. Street: "Please stop here. I will get out." — Yahin ruko. Main utar jaunga. Home: "The driver is at the gate. I am coming down." — Driver gate pe hai. Main neeche aa raha hoon. Aaj ek hi sunne wala — driver se shuru karo. Teenon ek saath matlab koi nahi.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "Please wait. I will be down in five minutes." — Ruko. Paanch minute m
 
 "Left side lo and straight jao" mat bolo. "Please take a left, then go straight" bolo.
 
-Lo aur jao Hindi verbs hain. Take a left aur go straight English hain.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Lo aur jao Hindi verbs hain. Take a left aur go straight English hain.  Yeh translated isliye lagta hai kyunki hai hi. Driver ke saamne yahin woh aapko gate se aage utaar dega.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+"Left side lo and straight…" ek baar, repair do baar — doosri repair hi Palm Residency ki ride wali line hai.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Please drop me at the society gate, not on the main road" bolo. Stop here itself mat bolo. Please stop here kaafi hai.
+Repair toote to ruko, saans lo, "society gate" se dobara shuru karo. Stop here itself mat bolo. Please stop here kaafi hai.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip ek baar suno, repair do baar drill karo. Yahi order slip ko Palm Residency ki ride mein wapas aane se rokta hai.
 
 ### 5.1 Slip aur fix
 
@@ -94,11 +96,11 @@ line: I will get out here. | Get out cab ke liye poora verb hai.
 line: Please stop here. | Itself hatao.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Speaker dabao aur gap mein "Please take a left, then go…" repeat karo. Aage mat padho.
 
 ## 6. Ek asli dialogue
 
-Yeh woh baat hai jo aap aaj kar sakte ho. Naam ordinary hain. Yeh kisi company ka private script nahi hai. Dono side padho, phir ek side dhak kar yaad se jawab do.
+Palm Residency ki ride ki poori baat, dono aawazein. Phir ek side chhupao aur apna hissa sambhalo.
 
 ### 6.1 Suno, phir bolo
 
@@ -127,7 +129,7 @@ line: Driver: Here? | Yahan?
 
 ## 7. Hindi se English ke traps
 
-Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah ek English shabd aa gaya. Sunne wala phir bhi atakta hai. Left column nahi, right column bolo.
+Left column: jo dimagh banata hai. Right column: jo driver ko sunna hai.
 
 ### 7.1 Left line mat bolo
 
@@ -167,11 +169,11 @@ line: Driver: Got it. | Samajh gaya.
 
 ### 8.2 Kal side badlo
 
-Phone ke voice memo pe record karo. Ek baar suno. Ek jaldi word aur ek missing pause mark karo. Dus baar dubara record mat karo. Ek saaf doosra take kaafi hai.
+Palm Residency ki ride ki dono side record karo; jahan "society gate" jaldi hua use mark karo, ek take theek karo, ruk jao.
 
 ## 9. Ise teen tarah bolo
 
-Fact wahi rehta hai. Tone badalti hai. Casual dost ke liye hai. Neutral padosi ya colleague ke liye safe line hai. Polite stranger, doctor, bank, ya client ke liye hai.
+Palm Residency ki ride ke teen tone: dost ke liye chhota, driver ke liye saada, stranger ke liye sambhala hua.
 
 ### 9.1 Wahi fact, teen tone
 
@@ -179,36 +181,36 @@ Gate pe utaaro.
 
 :::speak
 voice: en-US
-line: Gate, please. | Casual, dost ke saath.
-line: Please drop me at the gate. | Neutral, roz ki line.
-line: Could you drop me at the society gate, not on the main road? | Polite, jab respect chahiye.
+line: Gate, please. | Casual, dost ke saath: Gate pe utaaro.
+line: Please drop me at the gate. | Neutral, driver ke liye: Gate pe utaaro.
+line: Could you drop me at the society gate, not on the main road? | Polite, respect ke saath: Gate pe utaaro.
 :::
 
 Yahin ruko.
 
 :::speak
 voice: en-US
-line: Stop here. | Casual, dost ke saath.
-line: Please stop here. | Neutral, roz ki line.
-line: Could you stop here, please? | Polite, jab respect chahiye.
+line: Stop here. | Casual, dost ke saath: Yahin ruko.
+line: Please stop here. | Neutral, driver ke liye: Yahin ruko.
+line: Could you stop here, please? | Polite, respect ke saath: Yahin ruko.
 :::
 
 Kitni der lagegi?
 
 :::speak
 voice: en-US
-line: How long? | Casual, dost ke saath.
-line: How long will it take? | Neutral, roz ki line.
-line: Could you tell me how long it will take from here? | Polite, jab respect chahiye.
+line: How long? | Casual, dost ke saath: Kitni der lagegi?
+line: How long will it take? | Neutral, driver ke liye: Kitni der lagegi?
+line: Could you tell me how long it will take from here? | Polite, respect ke saath: Kitni der lagegi?
 :::
 
 ### 9.2 Bolne se pehle chuno
 
-Bolne se pehle dimagh mein sunne wale ka naam lo: dost, colleague, ya stranger. Phir teen mein se ek line chuno. Ek hi saans mein casual opener aur polite request mat milao.
+Driver ke liye tone pehle shabd se pehle chuno. Beech mein tone badalna hi woh jagah hai jahan woh aapko gate se aage utaar dega.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Palm Residency ki ride wali lines ko aawaz se ek beat peeche bolo, paanch se dus ek baar mein. "society gate" fisle to 0.75×, phir 1×.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: I will get out here. | Yahin utarta hoon.
 line: I will pay in the app. | App mein pay karunga.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Palm Residency ki ride ke liye: "society gate" pe zor, comma pe saans, metro wala landmark dabi nahi. Ek cheez note karo aur ruk jao.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "Please drop me at the society gate, not on the main road". Society ke gate pe utaro, main road pe nahi.
 - **2. Line kaise banti hai.** Please go to Palm Residency, near the metro.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Palm Residency ki ride wala turn, char line, yaad se.
 - **4. Galti aur repair.** "Left side lo and straight jao" mat bolo. "Please take a left, then go straight" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Palm Residency ki ride mein "society gate" ki hifazat karo: bina iske woh aapko gate se aage utaar dega.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Palm Residency ki ride apni line se kholo; "society gate" pe land karo.
 
 :::answer
-**Jawab:** Model: Please drop me at the society gate, not on the main road. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: Please drop me at the society gate, not on the main road. Is pass mein "society gate" bilkul waisa hi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "society" jaldi mat karo.
+2. Poori raftaar, "society gate" ab bhi clear.
 3. Yeh shabd clear rakho: Please drop me at the society gate, not on the main road
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "society" pe wapas.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Palm Residency ki ride mein pehle verbatim — "society gate" hi woh hissa hai jo driver ko sunna hai.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Ab office wala version, jo driver roz sunta hai.
 
 :::answer
-**Jawab:** Model: Please wait. I will be down in five minutes. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: Please wait. I will be down in five minutes. "minutes" nigal gaye? Line repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "minutes" land kare — driver wait kar raha hai.
+2. Normal raftaar, driver ke saamne jaise.
 3. Yeh shabd clear rakho: Please wait. I will be down in five minutes
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "minutes" aur khatam — driver wait kar raha hai.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Playback pe "minutes" check karo; dhundla matlab ek pass aur.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Ab clear version — sir hilana nahi, shabdon mein "society gate".
 
 :::answer
-**Jawab:** Model: Please take a left, then go straight. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: Please take a left, then go straight. Shabdon mein bolo; sir hilane se "society gate" nahi pahunchega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "straight" clear rakh ke.
+2. Ab Palm Residency ki ride wali raftaar pe.
 3. Yeh shabd clear rakho: Please take a left, then go straight
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "straight" fisle to ruko, Let me think bolo, khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ishara driver ko "society gate" nahi bol sakta. Sentence bolo.
 :::
 
-4. Sawal banao.
+4. Us sawal pe khatam karo jiska jawab driver ko dena hai.
 
 :::answer
-**Jawab:** Model: How long will it take from here? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: How long will it take from here? Driver ke saamne rakho aur ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "long" jaldi mat karo.
+2. Poori raftaar, "society gate" ab bhi clear.
 3. Yeh shabd clear rakho: How long will it take from here?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "long" pe wapas.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Palm Residency ki ride mein sawal ke baad ka pause hi woh jagah hai jahan driver jawab deta hai. Use bharo mat.
 :::
 
-5. Galat line ko repair karo.
+5. Repair karo: Palm Residency ki ride mein kisi ne abhi galat version bola.
 
 :::answer
 **Jawab:** Model: Please take a left, then go straight. Lo aur jao Hindi verbs hain. Take a left aur go straight English hain.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "straight" land kare.
+2. Normal raftaar, driver ke saamne jaise.
 3. Yeh shabd clear rakho: Please take a left, then go straight
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "straight" aur khatam.
 
 **Edges:** Lo aur jao Hindi verbs hain. Take a left aur go straight English hain.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Do line: main wali, phir metro wala landmark.
 
 :::answer
 **Jawab:** Model: Please drop me at the society gate, not on the main road. It is near the metro. Stop here itself mat bolo. Please stop here kaafi hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "society" clear rakh ke.
+2. Ab Palm Residency ki ride wali raftaar pe.
 3. Yeh shabd clear rakho: Please drop me at the society gate, not on the main road. It is near the metro.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "society" fisle to ruko, Let me think bolo, khatam karo.
 
 **Edges:** Stop here itself mat bolo. Please stop here kaafi hai.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "Please drop me at the society gate, not on the main road" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Stop here itself mat bolo. Please stop here kaafi hai.
+Aaj istemal karo: driver ko "Please drop me at the society gate, not on the main road", saath mein metro wala landmark. Ek recording, ek baar sunna, sirf "society gate" theek karna. Stop here itself mat bolo. Please stop here kaafi hai.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Palm Residency ki ride ke liye meri rescue line kya hai?
 ---
 Pehli line yeh rakho: "Please drop me at the society gate, not on the main road". Society ke gate pe utaro, main road pe nahi. Auto, Ola, ya Uber. Destination, landmark, aur payment. Left, right, straight seedhe bolo.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Palm Residency ki ride mein freeze ho to "Let me think," phir "society gate" pe wapas — wahi line, nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Palm Residency ki ride mein pehle kya aata hai — Where ya Landmark?
 ---
 Please go to Palm Residency, near the metro. Drop me at the gate. I will pay in the app.
 
@@ -335,23 +337,23 @@ Google Maps khol ke dikha sakte ho, lekin pehle line muh se bolo. Phone down ho 
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"Left side lo and straight jao" Palm Residency ki ride mein kaafi close lagta hai. Kyun badlun?
 ---
 Lo aur jao Hindi verbs hain. Take a left aur go straight English hain. Sahi line: "Please take a left, then go straight".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Samajh aana aur clear hona alag hai: Palm Residency ki ride mein guess hi woh jagah hai jahan woh aapko gate se aage utaar dega.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Office version batao — driver wala.
 ---
 Ruko. Paanch minute mein neeche aata hoon. Line: "Please wait. I will be down in five minutes".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Driver ke liye ek line, phir wait. Zyada detail hi woh jagah hai jahan woh aapko gate se aage utaar dega.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Aur office ke bahar, blue board pe?
 ---
 Yahin ruko. Main utar jaunga. Driver gate pe hai. Main neeche aa raha hoon.
 
@@ -359,10 +361,10 @@ Palm Residency, metro ke paas, gate pe utaarna, payment app mein.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Palm Residency ki ride mein "society gate" dimagh se nikal jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think" bolo, phir "society gate" ki jagah saada shabd. Perfect noun Palm Residency ki ride mein nahi aayega.
 
-Yahan se kitni der lagegi. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Yahan se kitni der lagegi. Unka jawab aapko "society gate" dhoondhne ka time deta hai.
 :::
 

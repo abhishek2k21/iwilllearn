@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I have had a fever since yesterday". The fever started yesterday and is still there. Tell the doctor the symptom, since when, and any allergy. At the pharmacy, the prescription or the name. Repeat the dose. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+You are sitting in front of the doctor, the fever started yesterday, but all that comes out is "I have fever." For the doctor, since when is the most useful part. Say: "I have had a fever since yesterday." The time completes the line about the illness.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I am having fever and weakness" into "I have a fever, and I feel weak". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "I have had a fever since yesterday". The fever started yesterday and is still there. Tell the doctor the symptom, since when, and any allergy. At the pharmacy, the prescription or the name. Repeat the dose.
+
+Work the fever clinic visit in order: say it, build it, try three listeners, then repair "I am having fever and weakness" into "I have a fever, and I feel weak".
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I have had a fever since yesterday". The fever started yesterday and is still there.
 
-Tell the doctor the symptom, since when, and any allergy. At the pharmacy, the prescription or the name. Repeat the dose. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Tell the doctor the symptom, since when, and any allergy. At the pharmacy, the prescription or the name. Repeat the dose. Say it today to the doctor, once, and stop. One fact is the whole job; if you start translating, restart from "since yesterday".
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Locate yourself in the fever clinic visit first. Each step has its own line, and "since yesterday" belongs to one of them.
 
-Symptom: Fever, throat, pain. Since: Since yesterday. Allergy: No known allergy. Dose: How many times a day. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I have had a fever since yesterday" again.
+Symptom: Fever, throat, pain. Since: Since yesterday. Allergy: No known allergy. Dose: How many times a day. Say the step you are on; if you stall, "Let me think," then back to "since yesterday".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ I am not allergic to any medicine I know of. How many times a day? Do not say I 
 
 Do not say I am having fever.
 
-Do not say I am having fever. Say I have a fever. For pain, It hurts here, and point. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I have had a fever since yesterday".
+Do not say I am having fever. Say I have a fever. For pain, It hurts here, and point. Say it slow, then as the doctor would hear it. If "allergy" slips, pause and come back to it.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep the the fever clinic visit turn to four lines and look at the doctor, not paper.
 
-Here is the turn: I have had a fever since yesterday. My throat hurts. I have no known allergy. How many times a day do I take this? Then ask: Should I come back if the fever stays? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I have had a fever since yesterday. My throat hurts. I have no known allergy. How many times a day do I take this? Then ask: Should I come back if the fever stays? Stop there — the doctor has the fact and the question. More lines dilute "since yesterday".
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+The listener changes the wrapping in the fever clinic visit; the fact inside stays.
 
-Office: "I need to leave for a doctor's appointment at 4." Street: "Where is the nearest pharmacy?" Home: "The dose is one tablet after food, twice a day." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I need to leave for a doctor's appointment at 4." Street: "Where is the nearest pharmacy?" Home: "The dose is one tablet after food, twice a day." This one is for the doctor at work. The outside version — the pharmacy counter. At home: the dose after food. Pick the the fever clinic visit version today; the other two can wait their turn.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I need to leave for a doctor's appointment at 4." Street: "Where is the
 
 Do not keep "I am having fever and weakness". Keep "I have a fever, and I feel weak".
 
-Fever takes have. Weakness becomes feel weak.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Fever takes have. Weakness becomes feel weak.  That slip is word-for-word translation. Keep the repair ready, or the fever sounds like a habit.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+One wrong pass to hear the slip, two right passes so "since yesterday" sticks.
 
-If you stall on the repair, say "Let me think." and then "I have had a fever since yesterday". Do not give the doctor a diagnosis from the internet. Say the symptom.
+Stall mid-repair? "Let me think," then land on "since yesterday". Do not give the doctor a diagnosis from the internet. Say the symptom.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Wrong line aloud once, right line twice — so tomorrow in the fever clinic visit your mouth picks "since yesterday", not the slip.
 
 ### 5.1 The slip and the fix
 
@@ -94,11 +96,11 @@ line: My head hurts. | Hurts.
 line: I feel weak. | Feel weak.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+One line, one gap, your voice — with "since yesterday" landing clean.
 
 ## 6. A real dialogue
 
-This is a conversation you can have today. Names are ordinary. Nothing here is a private script from a company. Read both parts, then cover one side and answer from memory.
+Here is the fever clinic visit as a dialogue. Read both sides aloud, then cover the doctor and answer from memory.
 
 ### 6.1 Listen, then speak
 
@@ -127,7 +129,7 @@ line: Kabir: Thank you. I will come back if it stays past Friday. | A plan.
 
 ## 7. Hindi-to-English traps
 
-A trap is a line that is grammatical in your head because each English word replaced a Hindi word. Listeners still stumble. Say the right column, not the left.
+Each left line below is Hindi translated word for word. In the fever clinic visit, that is how the fever sounds like a habit.
 
 ### 7.1 Do not say the left line
 
@@ -167,11 +169,11 @@ line: Chemist: Yes. Come back if the fever stays. | A warning.
 
 ### 8.2 Swap tomorrow
 
-Record yourself on the phone voice memo. Play it once. Mark one rushed word and one missing pause. Do not re-record ten times. One clean second take is enough.
+Record, listen once for "since yesterday", re-record only if it blurred. No ten-take loops.
 
 ## 9. Say it in three ways
 
-The fact stays the same. The tone changes. Casual is for a friend. Neutral is the line you can use with a neighbour or a colleague. Polite is for a stranger, a doctor, a bank, or a client.
+In the fever clinic visit the fact stays; the listener changes — friend, colleague, stranger — and "since yesterday" stays in all three.
 
 ### 9.1 Same fact, three tones
 
@@ -179,36 +181,36 @@ Say you have a fever.
 
 :::speak
 voice: en-US
-line: I have a fever. | Casual, with a friend.
-line: I have had a fever since yesterday. | Neutral, the everyday line.
-line: I would like to see someone about a fever I have had since yesterday. | Polite, when you need respect.
+line: I have a fever. | Casual — say you have a fever, friend to friend.
+line: I have had a fever since yesterday. | Neutral — say you have a fever, for the doctor.
+line: I would like to see someone about a fever I have had since yesterday. | Polite — say you have a fever, with respect.
 :::
 
 Say where it hurts.
 
 :::speak
 voice: en-US
-line: It hurts here. | Casual, with a friend.
-line: The pain is here, since morning. | Neutral, the everyday line.
-line: Could you look at this? It has hurt since morning. | Polite, when you need respect.
+line: It hurts here. | Casual — say where it hurts, friend to friend.
+line: The pain is here, since morning. | Neutral — say where it hurts, for the doctor.
+line: Could you look at this? It has hurt since morning. | Polite — say where it hurts, with respect.
 :::
 
 Ask for the dose again.
 
 :::speak
 voice: en-US
-line: How many a day? | Casual, with a friend.
-line: How many times a day do I take this? | Neutral, the everyday line.
-line: Could you repeat the dose, slowly? | Polite, when you need respect.
+line: How many a day? | Casual — ask for the dose again, friend to friend.
+line: How many times a day do I take this? | Neutral — ask for the dose again, for the doctor.
+line: Could you repeat the dose, slowly? | Polite — ask for the dose again, with respect.
 :::
 
 ### 9.2 Pick before you speak
 
-Before you speak, name the listener in your head: friend, colleague, or stranger. Then pick one of the three lines. Do not mix a casual opener with a polite request in the same breath.
+Friend, colleague, or stranger — decide first, then say the the fever clinic visit line that matches.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+One sitting, five to ten the fever clinic visit lines, trailing the speaker. "since yesterday" clean at 1× is the finish.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: One tablet after food. | Repeat the dose.
 line: I will come back if it stays. | A plan.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Check only this: a pause before "since yesterday", stress on it, no long umm, and the hurting throat still clear. One phone note, then stop.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "I have had a fever since yesterday". The fever started yesterday and is still there.
 - **2. How the line is built.** I have had a sore throat since Monday.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four lines for the fever clinic visit; notes closed.
 - **4. The mistake and the repair.** Do not keep "I am having fever and weakness". Keep "I have a fever, and I feel weak".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** "since yesterday" carries the fever clinic visit; swap it and the fever sounds like a habit.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. You are in the fever clinic visit. Give the doctor the line, "since yesterday" and all.
 
 :::answer
-**Answer:** Model: I have had a fever since yesterday. Do not change your city or your job in this first pass.
+**Answer:** Model: I have had a fever since yesterday. "since yesterday" stays; change nothing else this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "yesterday" clear.
+2. Talking speed now, as in the fever clinic visit.
 3. Keep this wording: I have had a fever since yesterday
-4. If you stall, say Let me think, then finish the line.
+4. If "yesterday" slips, pause, say Let me think, finish.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** First pass rule for the fever clinic visit: "since yesterday" verbatim — no improvising yet.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Office version next, "since yesterday" still doing the work.
 
 :::answer
-**Answer:** Model: I need to leave for a doctor's appointment at 4. If an ending drops, say the line twice.
+**Answer:** Model: I need to leave for a doctor's appointment at 4. If "appointment" blurs, say that line again.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "appointment".
+2. Full pace, "since yesterday" still clear.
 3. Keep this wording: I need to leave for a doctor's appointment at 4
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "appointment".
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** The doctor needs "appointment" audible — repeat the line if it faded.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the firm version, where "since yesterday" does the work.
 
 :::answer
-**Answer:** Model: I have a fever, and I feel weak. A head shake is not a sentence.
+**Answer:** Model: I have a fever, and I feel weak. The doctor needs "since yesterday" spoken, not gestured.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "fever" land.
+2. Normal pace, as if to the doctor.
 3. Keep this wording: I have a fever, and I feel weak
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "fever" and finish.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** In the fever clinic visit, silence reads as agreement; "since yesterday" in words does not.
 :::
 
-4. Turn it into a question.
+4. Your turn to ask the doctor one question, then silence.
 
 :::answer
-**Answer:** Model: Should I come back if the fever stays? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Should I come back if the fever stays? Question out, mouth shut — their answer next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "fever" clear.
+2. Talking speed now, as in the fever clinic visit.
 3. Keep this wording: Should I come back if the fever stays?
-4. If you stall, say Let me think, then finish the line.
+4. If "fever" slips, pause, say Let me think, finish.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Let the doctor speak next — that answer is the point of asking.
 :::
 
-5. Repair the wrong line.
+5. Fix the slip out loud, the way the doctor should hear it.
 
 :::answer
 **Answer:** Model: I have a fever, and I feel weak. Fever takes have. Weakness becomes feel weak.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "Weakness".
+2. Full pace, "since yesterday" still clear.
 3. Keep this wording: I have a fever, and I feel weak
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "Weakness".
 
 **Edges:** Fever takes have. Weakness becomes feel weak.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Say the line, then add the hurting throat.
 
 :::answer
 **Answer:** Model: I have had a fever since yesterday. My throat hurts. Do not give the doctor a diagnosis from the internet. Say the symptom.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "yesterday" land.
+2. Normal pace, as if to the doctor.
 3. Keep this wording: I have had a fever since yesterday. My throat hurts.
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "yesterday" and finish.
 
 **Edges:** Do not give the doctor a diagnosis from the internet. Say the symptom.
 :::
 
 ## Assignment
 
-Today, say "I have had a fever since yesterday" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not give the doctor a diagnosis from the internet. Say the symptom.
+Today, in the fever clinic visit, say "I have had a fever since yesterday" to the doctor, then add the hurting throat. Record it, listen once, redo only "since yesterday". Do not give the doctor a diagnosis from the internet. Say the symptom.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+In the fever clinic visit I go blank halfway. Which line saves me?
 ---
 Keep this line ready: "I have had a fever since yesterday". The fever started yesterday and is still there. Tell the doctor the symptom, since when, and any allergy. At the pharmacy, the prescription or the name. Repeat the dose.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Mid-line blank: pause, breathe, land on "since yesterday". Do not restart the fever clinic visit.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Order check for the fever clinic visit: Symptom, then Since?
 ---
 I have had a sore throat since Monday. I am not allergic to any medicine I know of. How many times a day?
 
@@ -335,34 +337,34 @@ Do not say I am having fever. Say I have a fever. For pain, It hurts here, and p
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+Why not just say "I am having fever and weakness"? People get it.
 ---
 Fever takes have. Weakness becomes feel weak. The line to keep is: "I have a fever, and I feel weak".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+The doctor may guess — but guessing is how the fever sounds like a habit. The right line spares them that work.
 :::
 
 :::qa
-What is one version of this line at work?
+What do I say to the doctor on a normal workday?
 ---
-Use this with a teammate or a manager. The line is: "I need to leave for a doctor's appointment at 4".
+At work, for the doctor. The line is: "I need to leave for a doctor's appointment at 4".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+At work, stop after that line. The hurting throat is for when the doctor wants more.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+What changes at the pharmacy counter?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "Where is the nearest pharmacy?" Use this at home, with family or the people you live with. Say: "The dose is one tablet after food, twice a day".
+Outside, at the pharmacy counter. Say: "Where is the nearest pharmacy?" Home version — the dose after food. Say: "The dose is one tablet after food, twice a day".
 
 You can also use the short turn: I have had a fever since yesterday My throat hurts I have no known allergy How many times a day do I take this?
 :::
 
 :::qa
-What do I say if I forget a word?
+What if I forget "allergy" mid-line?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think" plus any honest word beats silence while the doctor waits.
 
-You can also ask: "Should I come back if the fever stays?" Giving the other person a turn buys you a second.
+You can also ask: "Should I come back if the fever stays?" Asking the doctor back buys you that second.
 :::
 

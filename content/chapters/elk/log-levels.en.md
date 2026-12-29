@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Log levels are like volume settings on announcements: errors shout, warnings speak up, routine news talks normally, and debug whispers. Turning the dial decides which voices reach your ears at all.
+
 A log level acts as a severity filter telling you how important a log line is. Ordered from most serious to most verbose, the five standard levels are `ERROR`, `WARN`, `INFO`, `DEBUG`, and `TRACE`. Setting the threshold to `INFO` keeps `DEBUG` and `TRACE` out of your logs, and no real Zomato log volume is claimed here.
 
 In this chapter, the JDK `logging.properties` config sets `INFO` alongside `SimpleFormatter`, which we do not execute here because it prints live timestamps. Every file here is a static example—this site does not start a JVM or Elasticsearch, and you should never log secrets, passwords, or customer payloads.

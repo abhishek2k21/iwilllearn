@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "The refund test failed on two banks. I held the release. I will rerun it at four". Ek idea: refund test fail, release roki, chaar baje dubara. Teen lines, ek paragraph. Paragraph ek idea hai. Pehli line point. Beech mein fact ya example. Aakhri line next step. Naya topic aaya to naya paragraph. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Manager ko teen lines ka update bhejna hai aur aap ek lambi line mein sab ghusa rahe ho. Har line ek kaam kare: "The refund test failed on two banks. I held the release. I will rerun it at four."
+
+Is chapter ki pehli line yeh hai: "The refund test failed on two banks. I held the release. I will rerun it at four". Ek idea: refund test fail, release roki, chaar baje dubara. Teen lines, ek paragraph. Paragraph ek idea hai. Pehli line point. Beech mein fact ya example. Aakhri line next step. Naya topic aaya to naya paragraph. Rule baad mein aata hai. Pehle muh se bolo; manager ko failed refund test pe teen-line update bhejna mein table dekhne ka time nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "The tests failed and also the commute was bad and the canteen was closed and I am tired" ki jagah "The refund test failed on two banks. I will rerun it at four". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "The refund test failed on two banks. I held the release. I will rerun it at four". Ek idea: refund test fail, release roki, chaar baje dubara. Teen lines, ek paragraph.
 
-Paragraph ek idea hai. Pehli line point. Beech mein fact ya example. Aakhri line next step. Naya topic aaya to naya paragraph. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Paragraph ek idea hai. Pehli line point. Beech mein fact ya example. Aakhri line next step. Naya topic aaya to naya paragraph. Aaj yeh ek baar bolo aur ruk jao — manager ko failed refund test pe teen-line update bhejna. Woh point le jayein, grammar label nahi. Translate shuru ho to two banks se restart.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Order pehle: pehle point, beech mein ek fact ya example, aakhir mein next step. Apne point wali line hi fit hai.
 
-Point: Pehli line point hai. Fact: Beech mein ek fact ya example. Step: Aakhri line next step. Cut: Jo topic chhode, use kaat do. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Point: Pehli line point hai. Fact: Beech mein ek fact ya example. Step: Aakhri line next step. Cut: Jo topic chhode, use kaat do. Usi point wali line bolo, phir mail skim karta manager ko react karne do. Atko to two banks pe wapas.
 
 ## 2. Line kaise banti hai
 
@@ -49,15 +51,15 @@ Bolte waqt bhi yahi shape hai. Pehli line point, phir ek example, phir kya chahi
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Turn: refund test fail, release ruka, chaar baje rerun, aur same-step detail — char move, notes nahi.
 
 Do banks pe refund test fail hua, same step pe, release roki, chaar baje dubara chalaunga. English mein wahi turn: The refund test failed on two banks. It failed on the same step both times. I held the release. I will rerun it at four. Phir sawal: What is the one point of this paragraph? Is paragraph ka ek point kya hai.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Sunne wala line badalta hai: mail skim karta manager, evidence padhta teammate, aur pehli line pe rukta reader.
 
-Office: "Please read the first line. The rest is evidence." — Pehli line padho. Baaki saboot hai. Street: "I am at the gate. The cab has not moved for ten minutes. I will cancel if it stays." — Gate pe hoon, cab das minute se nahi hili, ruki to cancel karunga. Ek idea. Home: "The rent is due tomorrow. I will pay it tonight." — Rent kal due hai. Aaj raat de dunga. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Please read the first line. The rest is evidence." — Pehli line padho. Baaki saboot hai. Street: "I am at the gate. The cab has not moved for ten minutes. I will cancel if it stays." — Gate pe hoon, cab das minute se nahi hili, ruki to cancel karunga. Ek idea. Home: "The rent is due tomorrow. I will pay it tonight." — Rent kal due hai. Aaj raat de dunga. Aaj ek practice karo: busy manager ke liye pehli-line-padho wali line.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "Please read the first line. The rest is evidence." — Pehli line padho
 
 "The tests failed and also the commute was bad and the canteen was closed and I am tired" mat bolo. "The refund test failed on two banks. I will rerun it at four" bolo.
 
-Commute aur canteen alag topic hain. Paragraph ek kaam pe rehta hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Commute aur canteen alag topic hain. Paragraph ek kaam pe rehta hai.  Word-for-word translate ki aadat hai; "The refund test failed on…" apni awaaz mein suno.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Galat ek pass, "The refund test failed on…" do pass — doosra rakho.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "The refund test failed on two banks. I held the release. I will rerun it at four" bolo. Agar do next steps hain, do sentences likho, do paragraphs nahi, jab tak topic na badle.
+Atko to Let me think bolo, phir two banks se line poori karo. Khamoshi mat rakho. Phir "The refund test failed on two banks. I held the release. I will rerun it at four" bolo. Agar do next steps hain, do sentences likho, do paragraphs nahi, jab tak topic na badle.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Har jodi: galat ek baar, sahi do baar, two banks saaf. Reason glue hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: The refund test failed on two banks. I will rerun it at four | Commute aur canteen alag topic hain. Paragraph ek kaam pe rehta hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Chalao, gap mein repeat karo, two banks check karo, agli line.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Recording ke just peeche bolo, line-line. Pehle 0.75× agar chahiye, phir 1×; two banks saaf.
 
 :::speak
 voice: en-US
@@ -101,97 +103,97 @@ line: Please read the first line. The rest is evidence. | Pehli line padho. Baak
 line: I am at the gate. The cab has not moved for ten minutes. I will cancel if it stays. | Gate pe hoon, cab das minute se nahi hili, ruki to cancel karunga. Ek idea.
 line: The rent is due tomorrow. I will pay it tonight. | Rent kal due hai. Aaj raat de dunga.
 line: The refund test failed on two banks. I will rerun it at four. | Commute aur canteen alag topic hain. Paragraph ek kaam pe rehta hai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Ek second lo, phir two banks pe land karo.
 line: What is the one point of this paragraph? | Is paragraph ka ek point kya hai.
-line: It failed on the same step both times. | Turn ki doosri line, detail ke liye.
+line: It failed on the same step both times. | Turn ka doosra move (release ruka); sun rahe hon tabhi jodo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Pace, pause two banks ke baad, two banks pe zor suno. Ek note, bas.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "The refund test failed on two banks. I held the release. I will rerun it at four". Ek idea: refund test fail, release roki, chaar baje dubara. Teen lines, ek paragraph.
 - **2. Line kaise banti hai.** Topic sentence, proof, next step.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Turn: refund test fail, release ruka, chaar baje rerun, aur same-step detail — char move, notes nahi.
 - **4. Galti aur repair.** "The tests failed and also the commute was bad and the canteen was closed and I am tired" mat bolo. "The refund test failed on two banks. I will rerun it at four" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Two banks saaf rakho; scene wahi rakho.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Refund update likho: fail, ruka, chaar baje rerun.
 
 :::answer
-**Jawab:** Model: The refund test failed on two banks. I held the release. I will rerun it at four. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: The refund test failed on two banks. I held the release. I will rerun it at four. Two banks saaf rakho; scene wahi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The refund test failed…" — two banks saaf.
+2. Normal raftaar, two banks phir bhi saaf.
 3. Yeh shabd clear rakho: The refund test failed on two banks. I held the release. I will rerun it at four
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, two banks se khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Two banks saaf rakho; scene wahi rakho.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Reader ko kaho pehli line padhe; baaki evidence hai.
 
 :::answer
-**Jawab:** Model: Please read the first line. The rest is evidence. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: Please read the first line. The rest is evidence. Two banks gire to wahi line dubara bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Please read the first…" — evidence saaf.
+2. Normal raftaar, evidence phir bhi saaf.
 3. Yeh shabd clear rakho: Please read the first line. The rest is evidence
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, evidence se khatam karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Two banks gire to wahi line dubara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Failure aur chaar baje rerun do, aur kuch nahi.
 
 :::answer
-**Jawab:** Model: The refund test failed on two banks. I will rerun it at four. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: The refund test failed on two banks. I will rerun it at four. Naa zor se bolo; ishara two banks nahi sambhalega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The refund test failed…" — two banks saaf.
+2. Normal raftaar, two banks phir bhi saaf.
 3. Yeh shabd clear rakho: The refund test failed on two banks. I will rerun it at four
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, two banks se khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa zor se bolo; ishara two banks nahi sambhalega.
 :::
 
-4. Sawal banao.
+4. Poochho is paragraph ka ek point kya hai.
 
 :::answer
-**Jawab:** Model: What is the one point of this paragraph? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: What is the one point of this paragraph? Sawal ke baad ruko; agli line mail skim karta manager ki hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "What is the one…" — paragraph saaf.
+2. Normal raftaar, paragraph phir bhi saaf.
 3. Yeh shabd clear rakho: What is the one point of this paragraph?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, paragraph se khatam karo.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad ruko; agli line mail skim karta manager ki hai.
 :::
 
-5. Galat line ko repair karo.
+5. Bhari update ko failure aur rerun time mein badlo.
 
 :::answer
 **Jawab:** Model: The refund test failed on two banks. I will rerun it at four. Commute aur canteen alag topic hain. Paragraph ek kaam pe rehta hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The refund test failed…" — two banks saaf.
+2. Normal raftaar, two banks phir bhi saaf.
 3. Yeh shabd clear rakho: The refund test failed on two banks. I will rerun it at four
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, two banks se khatam karo.
 
 **Edges:** Commute aur canteen alag topic hain. Paragraph ek kaam pe rehta hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Teen line do, phir same-step-both-times detail.
 
 :::answer
 **Jawab:** Model: The refund test failed on two banks. I held the release. I will rerun it at four. It failed on the same step both times. Agar do next steps hain, do sentences likho, do paragraphs nahi, jab tak topic na badle.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The refund test failed…" — two banks saaf.
+2. Normal raftaar, two banks phir bhi saaf.
 3. Yeh shabd clear rakho: The refund test failed on two banks. I held the release. I will rerun it at four. It failed on the same step both times.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, two banks se khatam karo.
 
 **Edges:** Agar do next steps hain, do sentences likho, do paragraphs nahi, jab tak topic na badle.
 :::
@@ -203,15 +205,15 @@ Ek kaam ki baat pe chaar line ka paragraph likho: point, fact, next step, aur ka
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Manager ko failed refund test pe teen-line update bhejna mein freeze — pehli line kaun si?
 ---
 Pehli line yeh rakho: "The refund test failed on two banks. I held the release. I will rerun it at four". Ek idea: refund test fail, release roki, chaar baje dubara. Teen lines, ek paragraph. Paragraph ek idea hai. Pehli line point. Beech mein fact ya example. Aakhri line next step. Naya topic aaya to naya paragraph.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to "Let me think." Phir two banks pe wapas, wahi line.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Order kya hai: pehle point, beech mein ek fact ya example, aakhir mein next step?
 ---
 Topic sentence, proof, next step. The refund test failed on two banks. It failed on the same step both times. I will rerun it at four and update this thread.
 
@@ -219,23 +221,23 @@ Bolte waqt bhi yahi shape hai. Pehli line point, phir ek example, phir kya chahi
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log "The tests failed and…" guess kar lete hain. Kyun chhodun?
 ---
 Commute aur canteen alag topic hain. Paragraph ek kaam pe rehta hai. Sahi line: "The refund test failed on two banks. I will rerun it at four".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess kabhi fail hota hai: extra topics chaar-baje-rerun decision daba dete hain. Fix guess khatam karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Busy manager ke liye pehli-line-padho wali line kaisi sunegi?
 ---
 Pehli line padho. Baaki saboot hai. Line: "Please read the first line. The rest is evidence".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Woh two banks wali line kaafi hai; blocker tabhi jab chahiye ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Bahar bahar gate-cab-ten-minutes wali line kaise bolun, bina office shabdon ke?
 ---
 Gate pe hoon, cab das minute se nahi hili, ruki to cancel karunga. Ek idea. Rent kal due hai. Aaj raat de dunga.
 
@@ -243,10 +245,10 @@ Do banks pe refund test fail hua, same step pe, release roki, chaar baje dubara 
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Manager ko failed refund test pe teen-line update bhejna mein shabd bhool jaun to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Atko to Let me think bolo, phir two banks se line poori karo. Khamoshi mat rakho. Cheez ko kaam se batao; two banks nazar mein rakho.
 
-Is paragraph ka ek point kya hai. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Is paragraph ka ek point kya hai. Mail skim karta manager ko turn dene se woh second milta hai.
 :::
 

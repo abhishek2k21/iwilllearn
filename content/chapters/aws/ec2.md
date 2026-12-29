@@ -18,6 +18,8 @@ Agar aap EC2 instance start karke band karna bhool jaao, to bill chalta rehta ha
 
 ## Definition
 
+Ek analogy se shuru karte hain: EC2 ghar khareedna nahi, hotel room kiraye par lena hai — size aap chunte ho, aur jab tak room rakha hai bill chalta hai, chahe aap so rahe ho. AMI us room ka ready setup hai jo aapke aane se pehle laga hota hai.
+
 **Amazon EC2 (Elastic Compute Cloud)** cloud mein resizable virtual machines (instances) deta hai taaki aap bina hardware khareede apne workloads chala sako. Aap ek OS image aur compute/memory size chunte ho, aur AWS instance boot kar deta hai. **AMI (Amazon Machine Image)** ek prepackaged disk template hai jisme operating system aur initial software hota hai.
 
 Neeche diye gaye chhote example mein `ImageId` ko `ami-placeholder` rakha gaya hai, `InstanceType` `t3.micro` hai, `MinCount` aur `MaxCount` dono `1` hain, aur `Name` tag `demo-web` hai. Account ID, security group ID, aur private key jaise sensitive ya account-specific fields is JSON mein jaan-boojh kar nahi diye gaye hain.

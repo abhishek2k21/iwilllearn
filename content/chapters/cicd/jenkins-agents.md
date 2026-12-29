@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Jenkins controller aur uske agents dispatch desk aur uske delivery riders jaise hain: desk order leta hai aur unhe track karta hai, jabki bhaari safar riders karte hain. Desk ko har route pe bhejna poore office ko rok deta hai.
+
 Agar controller pe heavy compile chalaoge, to UI usi load mein atak jaati hai, aur ek galat test poore Jenkins ko rok sakta hai. Isse scheduling aur build ka kaam ek hi process mein mix ho jaata hai. Asli job mein build agent pe chalta hai, aur controller sirf job dikhata aur queue manage karta hai. Interviewer controller, agent, aur label ka farak poochta hai. Yeh chapter woh do roles aur woh tag sikhata hai.
 
 ## Definition

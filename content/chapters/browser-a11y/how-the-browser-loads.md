@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A page load woh idea hai jiska naam pehle lena chahiye. Page load naam se HTML tak ka raasta hai: address dhundo, connect karo, request bhejo, phir document padho. Google results page step:1:dns, step:4:html, aur paint ke liye rejected print karti hai. CSS paint rok sakta hai. Parser-blocking script HTML rok deta hai. Defer document padhne ke baad chalta hai. DOM aur CSSOM un bytes ke baad aate hain. Paint baad ka step hai, isliye load list mein rejected hai. Bolte waqt HTML ko paint se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Page load karna naam se parcel mangaane jaisa hota hai: address dhoondho, dukaan se judo, order do, phir dabba paao.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Bada script head mein bina defer ke baithta hai, isliye browser HTML padhna rok deta hai. Parser script ke download aur run ka intezar karta hai. Script defer karo, ya use document ke baad rakho agar woh ruk sake. Google ko results HTML widget script ke liye nahi rokna chahiye. Main HTML ko khatam hone deta hoon. Jo script ruk sake use defer milta hai.
+Page load naam se HTML tak ka raasta hai: address dhundo, connect karo, request bhejo, phir document padho. Google results page step:1:dns, step:4:html, aur paint ke liye rejected print karti hai. CSS paint rok sakta hai. Parser-blocking script HTML rok deta hai. Defer document padhne ke baad chalta hai. DOM aur CSSOM un bytes ke baad aate hain. Paint baad ka step hai, isliye load list mein rejected hai.
+
+Bada script head mein bina defer ke baithta hai, isliye browser HTML padhna rok deta hai. Parser script ke download aur run ka intezar karta hai. Script defer karo, ya use document ke baad rakho agar woh ruk sake. Google ko results HTML widget script ke liye nahi rokna chahiye. Main HTML ko khatam hone deta hoon. Jo script ruk sake use defer milta hai.
 
 ## 1. Naam se HTML
 

@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I will say both sides, then swap tomorrow". Dono side bolunga, kal side badal dunga. Akela practice: ek side aaj, doosri kal. Scene likho: jagah, kaun, kya chahiye. Char lines har side. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Kal client call hai aur aaj akele kamre mein practice karni hai, koi saathi nahi hai. Dono taraf ki lines khud bolo: "I will say both sides, then swap tomorrow." Aaj aap client bhi ho aur jawab dene wale bhi.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I will only practise my side until it is perfect" ki jagah "I will say both sides, then swap tomorrow". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Kal ka side-swap ke liye pehli line yeh hai: "I will say both sides, then swap tomorrow". Dono side bolunga, kal side badal dunga. Akela practice: ek side aaj, doosri kal. Scene likho: jagah, kaun, kya chahiye. Char lines har side. Kal ka side-swap ka naam baad mein. Pehle 'say both sides' bolo; kal ka PR author ko fact chahiye, label nahi.
+
+Order: 'say both sides', kal ka side-swap, teen jagah ki line, phir "I will only practise my side until it is perfect" se "I will say both sides, then swap tomorrow". Ek take; sirf chhodi hui side suno.
 
 ## 1. Pehle line bolo
 
 ### 1.1 Muh ki line
 
-Pehle yeh bolo: "I will say both sides, then swap tomorrow". Dono side bolunga, kal side badal dunga.
+Kal ka side-swap aise bolo: "I will say both sides, then swap tomorrow". Dono side bolunga, kal side badal dunga.
 
-Akela practice: ek side aaj, doosri kal. Scene likho: jagah, kaun, kya chahiye. Char lines har side. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Akela practice: ek side aaj, doosri kal. Scene likho: jagah, kaun, kya chahiye. Char lines har side. Aaj kal ka PR author ko sirf yeh line bolo aur ruk jao. Unke paas dono aawazein jana chahiye. Hindi order ghus aaye to 'say both sides' dobara bolo; grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Bolne se pehle flow mein kal ka side-swap wala point dhoondho. Galat point pe 'say both sides' bigad jayega.
 
-Scene: Jagah, kaun, kya chahiye. A: Aaj ek side. B: Kal doosri side. One: Ek record. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Scene: Jagah, kaun, kya chahiye. A: Aaj ek side. B: Kal doosri side. One: Ek record. Us point ki line bolo, bas. Atak jao to "Let me think." se 'say both sides' pe wapas aane ka rasta banta hai.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ Side A order. Side B server. Kal server ki side zor se, taaki aap unka pressure 
 
 Record ek baar.
 
-Record ek baar. Ek jaldi shabd mark karo. Dus take mat lo. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I will say both sides, then swap tomorrow" pe wapas aao.
+Record ek baar. Ek jaldi shabd mark karo. Dus take mat lo. Chhodi hui side ke liye ek baar dheere, phir bolne wali raftaar pe. Atak jao to "Let me think." bolo aur "I will say both sides, then swap tomorrow" pe wapas aao.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line dono aawazein le jaati hain. Bina notes bolo.
 
 Scene late order. Aaj customer. Kal agent. Char lines. English mein wahi turn: The scene is a late order. I am the customer. Tomorrow I am the agent. Four lines each. Phir sawal: Which side am I skipping? Kaun si side chhod raha hoon?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Wahi dono aawazein, teen sunne wale: kal ka PR author, kal ka driver, aur kal ka sawal-poochhne wala.
 
-Office: "Today I am the reviewer. Tomorrow I am the author of the pull request." — Aaj reviewer. Kal pull request ka author. Street: "Today I am the passenger. Tomorrow I am the driver asking for the gate." — Aaj passenger. Kal driver jo gate poochta hai. Home: "Today I tell the day. Tomorrow I ask, "How was your day?"." — Aaj din sunata hoon. Kal poochta hoon din kaisa tha. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Today I am the reviewer. Tomorrow I am the author of the pull request." — Aaj reviewer. Kal pull request ka author. Street: "Today I am the passenger. Tomorrow I am the driver asking for the gate." — Aaj passenger. Kal driver jo gate poochta hai. Home: "Today I tell the day. Tomorrow I ask, "How was your day?"." — Aaj din sunata hoon. Kal poochta hoon din kaisa tha. Aaj ek sunne wala chuno — maan lo kal ka PR author — baaki do line kal ke liye chhodo.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "Today I am the reviewer. Tomorrow I am the author of the pull request."
 
 "I will only practise my side until it is perfect" mat bolo. "I will say both sides, then swap tomorrow" bolo.
 
-Sirf apni side se aap unka sawal miss karte ho.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Sirf apni side se aap unka sawal miss karte ho.  Slip safe lagta hai. 'say both sides' kal ka PR author ke liye ready rakho.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Slip ek baar, phir 'say both sides' do baar; doosra pass rukna chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I will say both sides, then swap tomorrow" bolo. Scene ko bachchon wala mat banao. Office, dukaan, cab, ghar.
+Repair ke beech atak jao? "Let me think.", phir "I will say both sides, then swap tomorrow" — kal ka side-swap ki vyakhya dobara mat shuru karo. Scene ko bachchon wala mat banao. Office, dukaan, cab, ghar.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip zor se ek baar, 'say both sides' do baar. Beech ka reason kal kal ka side-swap ko fisalne se rokta hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: I will say both sides, then swap tomorrow | Sirf apni side se aap unka sawal miss karte ho.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Chalao, gap mein repeat karo. Agli line mat padho; nishana chhodi hui side.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+In lines ko shadow karo: awaaz se ek saans peeche bolo, 'say both sides' se shuru karke. Paanch se dus line ek sitting hai; chhodi hui side freeze kare to pehle 0.75×, phir 1×.
 
 :::speak
 voice: en-US
@@ -100,117 +102,117 @@ line: I will say both sides, then swap tomorrow. | Dono side bolunga, kal side b
 line: Today I am the reviewer. Tomorrow I am the author of the pull request. | Aaj reviewer. Kal pull request ka author.
 line: Today I am the passenger. Tomorrow I am the driver asking for the gate. | Aaj passenger. Kal driver jo gate poochta hai.
 line: Today I tell the day. Tomorrow I ask, "How was your day?". | Aaj din sunata hoon. Kal poochta hoon din kaisa tha.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | 'say both sides' se pehle ka pause, phir line poori karo.
 line: Which side am I skipping? | Kaun si side chhod raha hoon?
-line: I am the customer. | Turn ki doosri line, detail ke liye.
+line: I am the customer. | Dono aawazein ki extra detail; poochhe to bolo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Sirf yeh drill check karo: 'say both sides' se pehle pause, chhodi hui side saaf, lamba umm nahi. Phone pe ek note, phir ruk jao.
 
 ## Summary
 
-- **1. Pehle line bolo.** Pehle yeh bolo: "I will say both sides, then swap tomorrow". Dono side bolunga, kal side badal dunga.
+- **1. Pehle line bolo.** 'say both sides' aise: "I will say both sides, then swap tomorrow". Dono side bolunga, kal side badal dunga.
 - **2. Line kaise banti hai.** Scene: restaurant, you and the server, you want a less spicy thali and the bill.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Char line dono aawazein le jaati hain. Bina notes bolo.
 - **4. Galti aur repair.** "I will only practise my side until it is perfect" mat bolo. "I will say both sides, then swap tomorrow" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** 'say both sides' is pass mein mat badlo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. 'say both sides' kal ka PR author ko bolo.
 
 :::answer
-**Jawab:** Model: I will say both sides, then swap tomorrow. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I will say both sides, then swap tomorrow. 'say both sides' is pass mein mat badlo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. 'say both sides' dheere; chhodi hui side dekho.
+2. Bolne wali raftaar, kal ka PR author ke liye.
 3. Yeh shabd clear rakho: I will say both sides, then swap tomorrow
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko? Let me think, phir 'say both sides'.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** 'say both sides' is pass mein mat badlo.
 :::
 
-2. Office wali line bolo.
+2. Kal ka PR author ke liye kaam wali line.
 
 :::answer
-**Jawab:** Model: Today I am the reviewer. Tomorrow I am the author of the pull request. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: Today I am the reviewer. Tomorrow I am the author of the pull request. Chhodi hui side dhundla? Ek baar dheere repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Kal ka PR author ke liye pehle dheere.
+2. Normal raftaar; kal ka side-swap mat badlo.
 3. Yeh shabd clear rakho: Today I am the reviewer. Tomorrow I am the author of the pull request
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Kal ka side-swap atke? Let me think, poora karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Chhodi hui side dhundla? Ek baar dheere repeat karo.
 :::
 
-3. Sahi line saaf bolo.
+3. Kal ka side-swap ki saaf line, ek baar.
 
 :::answer
-**Jawab:** Model: I will say both sides, then swap tomorrow. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: I will say both sides, then swap tomorrow. Kal ka side-swap ka ek saaf pass, phir ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere saaf pass; chhodi hui side land karo.
+2. Normal raftaar; chhodi hui side jaldi mat karo.
 3. Yeh shabd clear rakho: I will say both sides, then swap tomorrow
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Chhodi hui side pe atko? Let me think, saaf repeat.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** Kal ka side-swap ka ek saaf pass, phir ruk jao.
 :::
 
-4. Sawal banao.
+4. Kal ka driver se sawal; turn unhe do.
 
 :::answer
-**Jawab:** Model: Which side am I skipping? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Which side am I skipping? Sawal ke baad kal ka driver ko jawab dene do.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere poochho, phir ruko.
+2. Kal ka driver se normal raftaar pe dobara poochho; gap khaali chhodo.
 3. Yeh shabd clear rakho: Which side am I skipping?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Kal ka side-swap atke? Let me think, sawal poochh hi do.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad kal ka driver ko jawab dene do.
 :::
 
-5. Galat line ko repair karo.
+5. "I will only practise my side until it is perfect" ko zor se repair karo.
 
 :::answer
 **Jawab:** Model: I will say both sides, then swap tomorrow. Sirf apni side se aap unka sawal miss karte ho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Slip ek baar dheere suno.
+2. Sahi line normal raftaar pe.
 3. Yeh shabd clear rakho: I will say both sides, then swap tomorrow
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Slip wapas? Let me think, chhodi hui side repair karo.
 
 **Edges:** Sirf apni side se aap unka sawal miss karte ho.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Dono aawazein, aur ek detail.
 
 :::answer
 **Jawab:** Model: I will say both sides, then swap tomorrow. I am the customer. Scene ko bachchon wala mat banao. Office, dukaan, cab, ghar.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dono aawazein dheere, do line mein.
+2. Dono line bolne wali raftaar pe: dono aawazein.
 3. Yeh shabd clear rakho: I will say both sides, then swap tomorrow. I am the customer.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Lineon ke beech atko? Let me think, chhodi hui side land karo.
 
 **Edges:** Scene ko bachchon wala mat banao. Office, dukaan, cab, ghar.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I will say both sides, then swap tomorrow" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Scene ko bachchon wala mat banao. Office, dukaan, cab, ghar.
+Aaj "I will say both sides, then swap tomorrow" wahan use karo jahan kal ka side-swap matter karta hai, phir turn ki ek detail jodo. Record karo aur sirf chhodi hui side suno. Scene ko bachchon wala mat banao. Office, dukaan, cab, ghar.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main 'say both sides' se pehle freeze hota hoon. Pehli line?
 ---
 Pehli line yeh rakho: "I will say both sides, then swap tomorrow". Dono side bolunga, kal side badal dunga. Akela practice: ek side aaj, doosri kal. Scene likho: jagah, kaun, kya chahiye. Char lines har side.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Ruk jao to "Let me think." bolo aur 'say both sides' se dobara ghuso. Kal ka side-swap ki nayi vyakhya mat shuru karo.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Kal ka side-swap kahan baithta hai?
 ---
 Scene: restaurant, you and the server, you want a less spicy thali and the bill. Side A order. Side B server. Kal server ki side zor se, taaki aap unka pressure suno.
 
@@ -218,23 +220,23 @@ Record ek baar. Ek jaldi shabd mark karo. Dus take mat lo.
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"I will only practise my side until it is perfect" itna bura nahi lagta. Kyun badlun?
 ---
 Sirf apni side se aap unka sawal miss karte ho. Sahi line: "I will say both sides, then swap tomorrow".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Kal ka PR author aksar slip ke paar guess kar sakta hai, lekin guess woh kaam hai jo aap unhe de rahe ho. 'say both sides' dono aawazein bina unki madad ke le jaata hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Kal ka side-swap ko kal ka PR author ke saath kaise use karun?
 ---
 Aaj reviewer. Kal pull request ka author. Line: "Today I am the reviewer. Tomorrow I am the author of the pull request".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Kal ka PR author ke liye yahi line dono aawazein le jaati hai. Blocker ya sawal tabhi jodo jab asli ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Kal ka driver ya kal ka sawal-poochhne wala ke saath, kaam se door?
 ---
 Aaj passenger. Kal driver jo gate poochta hai. Aaj din sunata hoon. Kal poochta hoon din kaisa tha.
 
@@ -242,10 +244,10 @@ Scene late order. Aaj customer. Kal agent. Char lines.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+'say both sides' ke baad shabd kho jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think." bolo, phir kal ka side-swap ke sabse paas wala simple shabd use karo. Kal ka PR author ke wait karte perfect noun ka wait mat karo.
 
-Kaun si side chhod raha hoon? Doosre insaan ko turn dene se aap ko ek second milta hai.
+Kaun si side chhod raha hoon? Kal ka driver ko woh turn dene se aap ko chhodi hui side dhoondhne ka ek second bhi milta hai.
 :::
 

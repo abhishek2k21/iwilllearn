@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Agile ek dish bana kar is hafte logon ko chakhaane jaisa hota hai, saal bhar baad poori daawat kholne jaisa nahi. Galat masala pehli dish mein sasta theek hota hai aur daawat mein mehanga.
+
 Saal ke end wala ek bada release tax bug, galat words, aur missing button ko aakhri hafte tak chhupa deta hai. Is hafte ka chhota slice unhi galtiyon ko usi hafte dikha deta hai, jab sudharna abhi sasta hota hai. Bina likhe hue plan ke team yeh faisla nahi kar paati ki is hafte kaun sa tukda ship hoga. Interviewer yeh poochta hai ki Agile ek release ko chhota kyun rakhta hai aur plan ko kaise likhta hai. Asli job mein refund status is hafte users ke paas jata hai, aur receipt agle hafte ke slice mein rehti hai.
 
 ## Definition

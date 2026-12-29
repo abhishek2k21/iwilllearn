@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "How is your week going?" Hafte kaise chal rahe hain. How are you se ek step aage. Lobby, lift, ya chai pe. Naam lo, ek sawal, ek apni chhoti line, phir unhe turn do. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Subah office mein naya teammate mila hai aur aap seedha kaam ki baat par kud gaye, uska chehra thanda pad gaya. Pehle ek halki line bolo: "How is your week going?" Chhoti baat se hi badi baat ka darwaza khulta hai.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "How are you? Fine. How are you? Fine" ki jagah "How is your week going? Mine is busy until Friday". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Is chapter ki pehli line yeh hai: "How is your week going?" Hafte kaise chal rahe hain. How are you se ek step aage. Lobby, lift, ya chai pe. Naam lo, ek sawal, ek apni chhoti line, phir unhe turn do.
+
+Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "How are you? Fine. How are you? Fine" ki jagah "How is your week going? Mine is busy until Friday".
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "How is your week going?" Hafte kaise chal rahe hain. How are you se ek step aage.
 
-Lobby, lift, ya chai pe. Naam lo, ek sawal, ek apni chhoti line, phir unhe turn do. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Lobby, lift, ya chai pe. Naam lo, ek sawal, ek apni chhoti line, phir unhe turn do. Aaj yeh ek baar bolo aur ruk jao — lift ke paas naye teammate se small talk shuru karna. Woh point le jayein, grammar label nahi. Translate shuru ho to week se restart.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Lift ke paas naye teammate se small talk shuru karna se pehle jagah chuno: naam, week ka sawal, apna ek fact, phir turn wapas. Galat jagah, ajeeb line.
 
-Name: Naam lo. Hi Priya. Week: How is your week going? Fact: Ek apni chhoti line. Turn: How about yours? Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Name: Naam lo. Hi Priya. Week: How is your week going? Fact: Ek apni chhoti line. Turn: How about yours? Usi point wali line bolo, phir standup se pehle teammate ko react karne do. Atko to week pe wapas.
 
 ## 2. Line kaise banti hai
 
@@ -49,15 +51,15 @@ How are you ka jawab fine hai, phir topic khatam. Week, project, ya weather jo k
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line: hi, week ka sawal, Friday wala fact, aur How about yours. Notes bina bolo.
 
 Priya ko hi, hafte ka sawal, mera Friday tak busy, aapka kaisa hai. English mein wahi turn: Hi Priya. How is your week going? Mine is busy until Friday. How about yours? Phir sawal: How about yours? Aapka kya haal hai, turn wapas do.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Teen sunne wale: standup se pehle teammate, barish ke baad commuter, aur ghar pe chai ke saath family. Shabd badlein, point nahi.
 
-Office: "The release is on Friday, so this week is tight." — Friday ko release hai, isliye hafta tight hai. Street: "The rain slowed the metro. How was your commute?" — Barish ne metro slow ki. Aapka commute kaisa raha? Home: "Long day. I am making tea. Do you want a cup?" — Lamba din. Chai bana raha hoon. Aapko chahiye? Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "The release is on Friday, so this week is tight." — Friday ko release hai, isliye hafta tight hai. Street: "The rain slowed the metro. How was your commute?" — Barish ne metro slow ki. Aapka commute kaisa raha? Home: "Long day. I am making tea. Do you want a cup?" — Lamba din. Chai bana raha hoon. Aapko chahiye? Aaj ek practice karo: teammate ke liye Friday-release wali line.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "The release is on Friday, so this week is tight." — Friday ko release
 
 "How are you? Fine. How are you? Fine" mat bolo. "How is your week going? Mine is busy until Friday" bolo.
 
-Fine ke baad bolne ko kuch nahi bachta. Week pe ek fact hota hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Fine ke baad bolne ko kuch nahi bachta. Week pe ek fact hota hai.  Word-for-word translate ki aadat hai; "How is your week going?…" apni awaaz mein suno.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+"How are you? Fine.…" ek baar, phir "How is your week going?…" do baar; repair ruke.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "How is your week going?" bolo. Pehli meeting mein salary ya family detail mat poochho.
+Atko to Let me think bolo, phir week se line poori karo. Khamoshi mat rakho. Phir "How is your week going?" bolo. Pehli meeting mein salary ya family detail mat poochho.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip ek baar, fix do baar; reason "How are you? Fine.…" ko kal rokta hai.
 
 ### 5.1 Slip aur fix
 
@@ -94,7 +96,7 @@ line: I am Kabir, from Pune. | Myself aur side translate hain.
 line: Which team are you on? | Order sawal wala nahi hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Chalao, gap mein repeat karo, week check karo, agli line.
 
 ## 6. Ek asli dialogue
 
@@ -208,7 +210,7 @@ Bolne se pehle dimagh mein sunne wale ka naam lo: dost, colleague, ya stranger. 
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Lift ke paas naye teammate se small talk shuru karna wali lines ek beat peeche shadow karo: paanch-dus, 0.75× atko to, phir 1×.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: I have to get to a standup. | Standup pe jaana hai.
 line: Talk later. | Baad mein baat.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Check: pause naam ke baad, week pe zor, lamba umm nahi. Ek note, ruko.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "How is your week going?" Hafte kaise chal rahe hain. How are you se ek step aage.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Char line: hi, week ka sawal, Friday wala fact, aur How about yours. Notes bina bolo.
 - **4. Galti aur repair.** "How are you? Fine. How are you? Fine" mat bolo. "How is your week going? Mine is busy until Friday" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** Week saaf rakho; scene wahi rakho.
+- **5. Edge.** Week gire to wahi line dubara bolo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Priya ko greet karo aur week ka haal poochho.
 
 :::answer
-**Jawab:** Model: How is your week going? Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: How is your week going? Week saaf rakho; scene wahi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "How is your week…" — week saaf.
+2. Normal raftaar, week phir bhi saaf.
 3. Yeh shabd clear rakho: How is your week going?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, week se khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Week saaf rakho; scene wahi rakho.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Batao Friday release se hafta kyun tight hai.
 
 :::answer
-**Jawab:** Model: The release is on Friday, so this week is tight. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: The release is on Friday, so this week is tight. Week gire to wahi line dubara bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The release is on…" — week saaf.
+2. Normal raftaar, week phir bhi saaf.
 3. Yeh shabd clear rakho: The release is on Friday, so this week is tight
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, week se khatam karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Week gire to wahi line dubara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Week poochho aur busy-until-Friday wala fact jodo.
 
 :::answer
-**Jawab:** Model: How is your week going? Mine is busy until Friday. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: How is your week going? Mine is busy until Friday. Naa zor se bolo; ishara week nahi sambhalega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "How is your week…" — week saaf.
+2. Normal raftaar, week phir bhi saaf.
 3. Yeh shabd clear rakho: How is your week going? Mine is busy until Friday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, week se khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa zor se bolo; ishara week nahi sambhalega.
 :::
 
-4. Sawal banao.
+4. Ek chhote sawal se turn wapas do, phir ruko.
 
 :::answer
-**Jawab:** Model: How about yours? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: How about yours? Sawal ke baad ruko; agli line standup se pehle teammate ki hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "How about yours…" — yours saaf.
+2. Normal raftaar, yours phir bhi saaf.
 3. Yeh shabd clear rakho: How about yours?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, yours se khatam karo.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad ruko; agli line standup se pehle teammate ki hai.
 :::
 
-5. Galat line ko repair karo.
+5. Fine wali band baat ko week sawal aur fact mein badlo.
 
 :::answer
 **Jawab:** Model: How is your week going? Mine is busy until Friday. Fine ke baad bolne ko kuch nahi bachta. Week pe ek fact hota hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "How is your week…" — week saaf.
+2. Normal raftaar, week phir bhi saaf.
 3. Yeh shabd clear rakho: How is your week going? Mine is busy until Friday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, week se khatam karo.
 
 **Edges:** Fine ke baad bolne ko kuch nahi bachta. Week pe ek fact hota hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Week sawal se kholo, phir wahi sawal wapas do.
 
 :::answer
 **Jawab:** Model: How is your week going? How is your week going? Pehli meeting mein salary ya family detail mat poochho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "How is your week…" — week saaf.
+2. Normal raftaar, week phir bhi saaf.
 3. Yeh shabd clear rakho: How is your week going? How is your week going?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, week se khatam karo.
 
 **Edges:** Pehli meeting mein salary ya family detail mat poochho.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "How is your week going?" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Pehli meeting mein salary ya family detail mat poochho.
+Aaj office mein ek colleague ko "How is your week going?" bolo, phir turn ka agla move. Ek take; sirf week dubara agar jaldi hua. Pehli meeting mein salary ya family detail mat poochho.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Lift ke paas naye teammate se small talk shuru karna mein freeze — pehli line kaun si?
 ---
 Pehli line yeh rakho: "How is your week going?" Hafte kaise chal rahe hain. How are you se ek step aage. Lobby, lift, ya chai pe. Naam lo, ek sawal, ek apni chhoti line, phir unhe turn do.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to "Let me think." Phir week pe wapas, wahi line.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Order kya hai: naam, week ka sawal, apna ek fact, phir turn wapas?
 ---
 Hi Priya. How is your week going? Mine is busy, the release is on Friday. How about yours?
 
@@ -335,23 +337,23 @@ How are you ka jawab fine hai, phir topic khatam. Week, project, ya weather jo k
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log "How are you? Fine.…" guess kar lete hain. Kyun chhodun?
 ---
 Fine ke baad bolne ko kuch nahi bachta. Week pe ek fact hota hai. Sahi line: "How is your week going? Mine is busy until Friday".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess kabhi fail hota hai: Fine bolte hi baat band ho jaati hai. Fix guess khatam karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Teammate ke liye Friday-release wali line kaisi sunegi?
 ---
 Friday ko release hai, isliye hafta tight hai. Line: "The release is on Friday, so this week is tight".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Woh week wali line kaafi hai; blocker tabhi jab chahiye ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Bahar commuter ke liye metro-barish wali line kaise bolun, bina office shabdon ke?
 ---
 Barish ne metro slow ki. Aapka commute kaisa raha? Lamba din. Chai bana raha hoon. Aapko chahiye?
 
@@ -359,10 +361,10 @@ Priya ko hi, hafte ka sawal, mera Friday tak busy, aapka kaisa hai.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Lift ke paas naye teammate se small talk shuru karna mein shabd bhool jaun to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Atko to Let me think bolo, phir week se line poori karo. Khamoshi mat rakho. Cheez ko kaam se batao; week nazar mein rakho.
 
-Aapka kya haal hai, turn wapas do. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Aapka kya haal hai, turn wapas do. Standup se pehle teammate ko turn dene se woh second milta hai.
 :::
 

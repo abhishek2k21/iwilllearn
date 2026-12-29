@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Postman test script us checker jaisi hoti hai jo parcel khol kar andar ka saaman padhta hai, dabbe ke label ko nahi. Galat saaman pe sahi label bhi galat delivery hi hai.
+
 Collection ka naam desk-cards ho sakta hai aur body mein naam Asha ho sakta hai. Title dekh kar aap pass likh dete ho, kyunki list Meera jaisi lagti hai. Script request ke response pe chalti hai, folder ke title pe nahi chalti. Status 200 aur field Meera dono chahiye. Asli job mein galat field wala 200 green collection ke peeche chhup jaata hai, isliye script apna expected naam khud likhti hai. Interviewer poochta hai ki `pm.test` collection ke naam se alag kyun hai.
 
 ## Definition

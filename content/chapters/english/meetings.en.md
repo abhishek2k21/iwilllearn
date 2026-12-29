@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "The decision we need today is whether we ship on Friday". Today's decision is whether to ship on Friday. A meeting is for a decision or for alignment. An update can be an email. The agenda has a time, a decision, and who decides. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The meeting has run for half an hour and nobody yet knows what must be decided today. Put the decision up front: "The decision we need today is whether we ship on Friday." Then every point connects to that decision.
+
+The first line in this chapter is: "The decision we need today is whether we ship on Friday". Today's decision is whether to ship on Friday. A meeting is for a decision or for alignment. An update can be an email. The agenda has a time, a decision, and who decides. The rule comes after the line. Say it with your mouth first. While opening a meeting that has run thirty minutes with no decision named, nobody waits for a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Let us just discuss and see what happens" into "The decision we need today is whether we ship on Friday". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "The decision we need today is whether we ship on Friday". Today's decision is whether to ship on Friday.
 
-A meeting is for a decision or for alignment. An update can be an email. The agenda has a time, a decision, and who decides. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+A meeting is for a decision or for alignment. An update can be an email. The agenda has a time, a decision, and who decides. Today, try it once while opening a meeting that has run thirty minutes with no decision named, then stop. Leave a team drifting in updates with the point, not a grammar label. Translating? Restart from decision.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Flow: decision first, options, who decides, and by when. Use your actual point's line for opening a meeting that has run thirty minutes with no decision named, not the next.
 
-Decision: What has to be decided today. Options: Two options, one fact each. Owner: Who decides. Date: By when. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "The decision we need today is whether we ship on Friday" again.
+Decision: What has to be decided today. Options: Two options, one fact each. Owner: Who decides. Date: By when. Say that point's line, then let a team drifting in updates react. If you stall, use "Let me think." and then say "The decision we need today is whether we ship on Friday" again.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ In the middle, two options, one fact each. Close with the decision, the owner, a
 
 Let us just discuss leaves the meeting open.
 
-Let us just discuss leaves the meeting open. Twenty-five minutes disappear without a decision. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "The decision we need today is whether we ship on Friday".
+Let us just discuss leaves the meeting open. Twenty-five minutes disappear without a decision. Say it slow once, then normal, decision clear both times. If you stall, say "Let me think." and then return to "The decision we need today is whether we ship on Friday".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Whole turn: the ship-Friday decision, fifteen minutes, option A with the refund bug, and an owner question. Enough; do not read it.
 
-Here is the turn: The decision we need today is whether we ship on Friday. Option A is to ship with the known refund bug. Option B is to wait until Monday. Priya decides by 4. Then ask: Who decides, and by when? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: The decision we need today is whether we ship on Friday. Option A is to ship with the known refund bug. Option B is to wait until Monday. Priya decides by 4. Then ask: Who decides, and by when? That covers opening a meeting that has run thirty minutes with no decision named; add more only if asked.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Fit it to the ears present: a team drifting in updates, a manager who decides, and a client waiting on Friday.
 
-Office: "We have 15 minutes. The decision is the ship date." Street: "We need to decide: wait for this cab or take the metro." Home: "The decision is whether we order in or cook." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "We have 15 minutes. The decision is the ship date." Street: "We need to decide: wait for this cab or take the metro." Home: "The decision is whether we order in or cook." Use the fifteen-minutes version for a drifting team. Outside, use the cab-or-metro version outside. At home, use the order-in-or-cook version at home. Practise one today: the fifteen-minutes version for a drifting team.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "We have 15 minutes. The decision is the ship date." Street: "We need to
 
 Do not keep "Let us just discuss and see what happens". Keep "The decision we need today is whether we ship on Friday".
 
-Discuss has no end. A decision does.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Discuss has no end. A decision does.  Word-for-word translation causes it; hear "The decision we need today…" in your voice instead.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Repair: slip once, "The decision we need today…" twice, stress decision.
 
 If you stall on the repair, say "Let me think." and then "The decision we need today is whether we ship on Friday". If the decision is already made, cancel the meeting and send the note.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Hear the slip, overwrite it: two fix passes, reason between, so it sticks.
 
 ### 5.1 The slip and the fix
 
@@ -88,129 +90,129 @@ voice: en-US
 line: The decision we need today is whether we ship on Friday | Discuss has no end. A decision does.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Play, repeat in the gap, check decision, next line.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Five to ten lines, a fraction behind the voice. If decision blurs, drop to 0.75×.
 
 :::speak
 voice: en-US
 line: The decision we need today is whether we ship on Friday. | Today's decision is whether to ship on Friday.
-line: We have 15 minutes. The decision is the ship date. | Use this with a teammate or a manager.
-line: We need to decide: wait for this cab or take the metro. | Use this outside, with a driver, a shop, or a stranger.
-line: The decision is whether we order in or cook. | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Who decides, and by when? | Ask this back so the other person has a turn.
-line: Option A is to ship with the known refund bug. | The second line of the short turn. Add it only if they are still listening.
+line: We have 15 minutes. The decision is the ship date. | Use the fifteen-minutes version for a drifting team.
+line: We need to decide: wait for this cab or take the metro. | Outside, use the cab-or-metro version outside.
+line: The decision is whether we order in or cook. | At home, use the order-in-or-cook version at home.
+line: Let me think. | Buy a second, then land on decision.
+line: Who decides, and by when? | Ask this back so a team drifting in updates carries the next turn.
+line: Option A is to ship with the known refund bug. | Second move of the turn (fifteen minutes); add it only while they listen.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Checklist: decision clear, breath after today, ending kept. One note only.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "The decision we need today is whether we ship on Friday". Today's decision is whether to ship on Friday.
 - **2. How the line is built.** Open by naming the decision.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Whole turn: the ship-Friday decision, fifteen minutes, option A with the refund bug, and an owner question. Enough; do not read it.
 - **4. The mistake and the repair.** Do not keep "Let us just discuss and see what happens". Keep "The decision we need today is whether we ship on Friday".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep decision clear; same scene throughout.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Name today's decision: whether you ship on Friday.
 
 :::answer
-**Answer:** Model: The decision we need today is whether we ship on Friday. Do not change your city or your job in this first pass.
+**Answer:** Model: The decision we need today is whether we ship on Friday. Keep decision clear; same scene throughout.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The decision we need…" — decision clear.
+2. Normal pace, decision still clear.
 3. Keep this wording: The decision we need today is whether we ship on Friday
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from decision.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep decision clear; same scene throughout.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Set fifteen minutes and name the ship-date decision.
 
 :::answer
-**Answer:** Model: We have 15 minutes. The decision is the ship date. If an ending drops, say the line twice.
+**Answer:** Model: We have 15 minutes. The decision is the ship date. If decision drops, repeat this line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "We have 15 minutes.…" — decision clear.
+2. Normal pace, decision still clear.
 3. Keep this wording: We have 15 minutes. The decision is the ship date
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from decision.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If decision drops, repeat this line.
 :::
 
-3. Say the negative, so the no is clear.
+3. Restate the ship-Friday decision in one line.
 
 :::answer
-**Answer:** Model: The decision we need today is whether we ship on Friday. A head shake is not a sentence.
+**Answer:** Model: The decision we need today is whether we ship on Friday. Say the no aloud; a gesture will not carry decision.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The decision we need…" — decision clear.
+2. Normal pace, decision still clear.
 3. Keep this wording: The decision we need today is whether we ship on Friday
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from decision.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no aloud; a gesture will not carry decision.
 :::
 
-4. Turn it into a question.
+4. Ask who decides, and by when, then stop.
 
 :::answer
-**Answer:** Model: Who decides, and by when? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Who decides, and by when? Wait after asking a team drifting in updates; their turn next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Who decides, and by…" — when clear.
+2. Normal pace, when still clear.
 3. Keep this wording: Who decides, and by when?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from when.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Wait after asking a team drifting in updates; their turn next.
 :::
 
-5. Repair the wrong line.
+5. Repair the update drift into the ship-Friday decision.
 
 :::answer
 **Answer:** Model: The decision we need today is whether we ship on Friday. Discuss has no end. A decision does.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The decision we need…" — decision clear.
+2. Normal pace, decision still clear.
 3. Keep this wording: The decision we need today is whether we ship on Friday
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from decision.
 
 **Edges:** Discuss has no end. A decision does.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. State the decision, then option A with the known refund bug.
 
 :::answer
 **Answer:** Model: The decision we need today is whether we ship on Friday. Option A is to ship with the known refund bug. If the decision is already made, cancel the meeting and send the note.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The decision we need…" — decision clear.
+2. Normal pace, decision still clear.
 3. Keep this wording: The decision we need today is whether we ship on Friday. Option A is to ship with the known refund bug.
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from decision.
 
 **Edges:** If the decision is already made, cancel the meeting and send the note.
 :::
 
 ## Assignment
 
-Today, say "The decision we need today is whether we ship on Friday" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. If the decision is already made, cancel the meeting and send the note.
+Today, say "The decision we need today is whether we ship on Friday" to a team drifting in updates, then the turn's next move. One take; redo only decision if rushed. If the decision is already made, cancel the meeting and send the note.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+Freeze while opening a meeting that has run thirty minutes with no decision named — which line first?
 ---
 Keep this line ready: "The decision we need today is whether we ship on Friday". Today's decision is whether to ship on Friday. A meeting is for a decision or for alignment. An update can be an email. The agenda has a time, a decision, and who decides.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall? "Let me think." Then back to decision, same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order: decision first, options, who decides, and by when?
 ---
 Open by naming the decision. In the middle, two options, one fact each. Close with the decision, the owner, and the date. The notes are those three.
 
@@ -218,34 +220,34 @@ Let us just discuss leaves the meeting open. Twenty-five minutes disappear witho
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People guess past "Let us just discuss…". Why drop it?
 ---
 Discuss has no end. A decision does. The line to keep is: "The decision we need today is whether we ship on Friday".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing fails eventually: updates without a decision just book another meeting. The fix removes the guess.
 :::
 
 :::qa
-What is one version of this line at work?
+Version for a drifting team?
 ---
-Use this with a teammate or a manager. The line is: "We have 15 minutes. The decision is the ship date".
+Use the fifteen-minutes version for a drifting team. The line is: "We have 15 minutes. The decision is the ship date".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That decision line suffices; blocker only if needed.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Outside version: the cab-or-metro version outside?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "We need to decide: wait for this cab or take the metro". Use this at home, with family or the people you live with. Say: "The decision is whether we order in or cook".
+Outside, use the cab-or-metro version outside. Say: "We need to decide: wait for this cab or take the metro". At home, use the order-in-or-cook version at home. Say: "The decision is whether we order in or cook".
 
 You can also use the short turn: The decision we need today is whether we ship on Friday Option A is to ship with the known refund bug Option B is wait until Monday Priya decides by 4
 :::
 
 :::qa
-What do I say if I forget a word?
+Word vanishes while opening a meeting that has run thirty minutes with no decision named — then what?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Describe it by its job; keep decision in view.
 
-You can also ask: "Who decides, and by when?" Giving the other person a turn buys you a second.
+You can also ask: "Who decides, and by when?" Handing them the turn buys that second.
 :::
 

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Scrum roles film set jaise hain jahan producer chunta hai ki kaun sa scene sabse zaroori hai, crew use shoot karta hai, aur coordinator raaste ki rukaawatein hatata hai. Coordinator har shot ka director nahi hota.
+
 Bina roles ke sab log bolte hain aur koi order decide nahi karta. Team wait karti hai, kyunki do log do alag cheezein pehli kehte hain. Bina is split ke der ki wajah chhup jati hai. Interviewer poochta hai ki scrum master boss hai ya nahi, aur backlog kaun order karta hai. Asli job mein product owner refund status ko pehla rakhta hai, team us page ko banati hai, aur scrum master atka hua test account khulwata hai.
 
 ## Definition

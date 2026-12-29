@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Two weeks of work is about to start and three people on the team are imagining three different paths. Write the decision on one page first: the problem, two options, the decision, and what you will not do. The later fight ends before it starts.
+
 The first line in this chapter is: "Problem, two options, the decision, and what we will not do". The problem, two options, the decision, and what you will not do. A design doc earns its keep when the work is risky, crosses teams, or rollback is expensive; two weeks is only a rough trigger, and a small change with a hard-to-reverse migration still deserves one. A ticket is enough for a small bug. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "We should just build it, docs are waste" into "The problem is double charge. Option A is a lock. Option B is an idempotency key. We pick B". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

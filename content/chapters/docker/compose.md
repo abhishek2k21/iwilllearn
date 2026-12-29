@@ -18,6 +18,8 @@ Teen alag-alag `docker run` commands chalane se aksar alag network ya bhoola hua
 
 ## Definition
 
+Ek analogy se shuru karte hain: function ki ek list par hall, khana, aur music teeno likhe hote hain, isliye ek order se poora function khada ho jaata hai. Compose file wahi list hai, bas services ke liye. List mein naam pehle hona matlab khana ready hona nahi hai — `depends_on` bhi bilkul aisa hi hai.
+
 Compose ek YAML file hai jo kai containers ko ek single project ke roop mein chalati hai. English mein isko Compose kehte hain. Har service mein image ya build context ke saath uske ports, env, volumes, aur networks define hote hain. `docker compose up` is file ko padh kar network, volume, aur containers banata hai, aur `docker compose down` containers aur file wala network hata deta hai (purana `docker-compose` hyphen ke saath v1 tool tha, jabki aaj `docker compose` Docker CLI ka built-in plugin hai).
 
 Ek chhota example dekhein: `web` service mein `image: nginx:1.27` aur `ports` ke neeche `"127.0.0.1:8080:80"`. Yeh ek single host ka stack hai, kai machines ka scheduler nahi.

@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+You must comment on a teammate's code; a retry will double charge, but writing "this is wrong" will hurt him. Put it as a question: "This will double charge on retry. Can we store the key first?" The talk stays on the code, not the person.
+
 The first line in this chapter is: "This will double charge on retry. Can we store the key first?" This will double charge on retry. Can we store the key first? A question, not an attack. Review the code, not the person. A bug, a risk, and a question. Style only when it is on the team list. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "This is bad code. Did you even test it?" into "This will double charge on retry. Can we store the key first?" Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

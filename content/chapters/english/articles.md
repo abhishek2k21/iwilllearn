@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I raised a bug". Pehli baar kisi bug ki baat hai, isliye a. Dono ko pata ho to the. A aur an pehli baar ya koi ek cheez. The jab dono ko pata ho kaun si. Kuch nouns bina article ke: I work on payments. I work on the payments mat bolo jab tak koi khaas program na ho. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Standup mein aap kehte ho, "I raised bug," aur manager poochta hai, kaun sa bug? Pehli baar kisi bug ki baat ho to a lagta hai: "I raised a bug." Jab dono ko pata ho kaun sa, tab the aata hai.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I am a engineer" ki jagah "I am an engineer". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Is chapter ki pehli line yeh hai: "I raised a bug". Pehli baar kisi bug ki baat hai, isliye a. Dono ko pata ho to the. A aur an pehli baar ya koi ek cheez. The jab dono ko pata ho kaun si. Kuch nouns bina article ke: I work on payments. I work on the payments mat bolo jab tak koi khaas program na ho. Rule baad mein: pehle login ticket mein "a bug" zor se bolo, wajah baad mein samjho.
+
+Login ticket mein order yahi rakho — line, hisse, teen sunne wale, phir galat line ko sahi line mein badlo: "I am a engineer" ki jagah "I am an engineer". Record karo, jaldi wala "a bug" pakdo, saaf bolo, bas.
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I raised a bug". Pehli baar kisi bug ki baat hai, isliye a. Dono ko pata ho to the.
 
-A aur an pehli baar ya koi ek cheez. The jab dono ko pata ho kaun si. Kuch nouns bina article ke: I work on payments. I work on the payments mat bolo jab tak koi khaas program na ho. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+A aur an pehli baar ya koi ek cheez. The jab dono ko pata ho kaun si. Kuch nouns bina article ke: I work on payments. I work on the payments mat bolo jab tak koi khaas program na ho. Aaj login ticket mein ticket padhne wale ko sirf yeh line bolo aur ruk jao. Dimagh Hindi se translate kare to "a bug" se dobara shuru karo; grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Login ticket mein jo step chal raha hai, wahi bolo — aage kudoge to "a bug" bigdega.
 
-A: Pehli baar: I raised a bug. An: Vowel sound: I am an engineer. The: Dono ko pata hai: The shirt is too tight. Zero: Koi article nahi: I work on payments. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+A: Pehli baar: I raised a bug. An: Vowel sound: I am an engineer. The: Dono ko pata hai: The shirt is too tight. Zero: Koi article nahi: I work on payments. Sirf apne step se bolo. Kho jao to saans lo aur "a bug" se jodo.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ An vowel sound se pehle: an engineer, an hour, an SDET, kyunki S ka naam ess hai
 
 Pehli line I bought a shirt.
 
-Pehli line I bought a shirt. Doosri line The shirt is too tight, kyunki ab dono ko pata hai kaun si shirt. A ko the se badalna hi article ka asli kaam hai. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I raised a bug" pe wapas aao.
+Pehli line I bought a shirt. Doosri line The shirt is too tight, kyunki ab dono ko pata hai kaun si shirt. A ko the se badalna hi article ka asli kaam hai. Ek baar dheere, ek baar normal — dono baar "a bug" clear. Atko to "Let me think," phir line khatam karo.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Yeh turn char line ka hai, bina notes: login ticket chhota sa.
 
 Maine ek shirt kharidi, ab woh shirt tight hai, exchange chahiye, aur retail mein kaam karta hoon. A se the tak. English mein wahi turn: I bought a shirt. The shirt is too tight. I need an exchange. I work in retail, not on the retail team. Phir sawal: Do you mean a new ticket or the ticket from yesterday? A ya the, yeh sawal se clear karo.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Dekho "a bug" teen sunne walon mein kaise bachta hai: office, sadak, ghar.
 
-Office: "I opened a ticket. The ticket is about login." — Pehle a ticket, phir the ticket jab number clear ho. Street: "There is a metro gate on the left." — Ek metro gate, pehli baar, isliye a. Home: "Please pass the salt." — Table pe wahi salt, dono dekh rahe hain, the salt. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I opened a ticket. The ticket is about login." — Pehle a ticket, phir the ticket jab number clear ho. Street: "There is a metro gate on the left." — Ek metro gate, pehli baar, isliye a. Home: "Please pass the salt." — Table pe wahi salt, dono dekh rahe hain, the salt. Teen mein se ek aaj ke liye chuno. Ek asli kaan mein "a bug" teen rehearsal se behtar hai.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I opened a ticket. The ticket is about login." — Pehle a ticket, phir
 
 "I am a engineer" mat bolo. "I am an engineer" bolo.
 
-Engineer vowel sound se shuru hota hai, isliye an. A engineer sunne mein atakta hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Engineer vowel sound se shuru hota hai, isliye an. A engineer sunne mein atakta hai.  "I am a engineer" Hindi hai English shabdon mein; login ticket mein isse koi nahi samjhega kaun sa ticket.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Galat ek baar, sahi do baar. Ticket padhne wale ko sirf sahi wali sunni chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I raised a bug" bolo. MBA se pehle an, kyunki M ka sound em hai. User se pehle a.
+Login ticket mein kho jao to ek second lo aur "a bug" se khatam karo. MBA se pehle an, kyunki M ka sound em hai. User se pehle a.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+"I am a engineer" ek baar, "I am an engineer" do baar padho. Beech ka reason login ticket mein aapki hifazat hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: I am an engineer | Engineer vowel sound se shuru hota hai, isliye an. A engineer sunne mein atakta hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Pehle suno, phir pause mein ticket padhne wale ko wapas bolo. Agli line pe nazar nahi.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Aawaz ke saath bolo, baad mein nahi — yeh login ticket ki lines hain. 0.75× sirf wahan jahan "an engineer" tootta hai.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: I opened a ticket. The ticket is about login. | Pehle a ticket, phir the t
 line: There is a metro gate on the left. | Ek metro gate, pehli baar, isliye a.
 line: Please pass the salt. | Table pe wahi salt, dono dekh rahe hain, the salt.
 line: I am an engineer. | Engineer vowel sound se shuru hota hai, isliye an. A engineer sunne mein atakta hai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Login ticket mein aapka pause — phir "a bug" pe wapas.
 line: Do you mean a new ticket or the ticket from yesterday? | A ya the, yeh sawal se clear karo.
-line: The shirt is too tight. | Turn ki doosri line, detail ke liye.
+line: The shirt is too tight. | Detail wali line: tight shirt. Point land ho gaya ho to optional hai.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Pace steady, "an engineer" jaldi nahi, ending sunai de. Login ticket ki checklist bas itni hai.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "I raised a bug". Pehli baar kisi bug ki baat hai, isliye a. Dono ko pata ho to the.
 - **2. Line kaise banti hai.** A consonant sound se pehle: a bug, a user, a one-time password, kyunki one ka sound w jaisa hai.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Char line, bina notes, ticket padhne wale sun raha hai.
 - **4. Galti aur repair.** "I am a engineer" mat bolo. "I am an engineer" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Login ticket mein "a bug" exact rakho — gaya to koi nahi samjhega kaun sa ticket.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Login ticket mein ticket padhne wale ko apni line bolo, "a bug" clear rakh ke.
 
 :::answer
-**Jawab:** Model: I raised a bug. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I raised a bug. Abhi "a bug" ke aas-paas improvisation nahi.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "raised" land kare.
+2. Normal raftaar, ticket padhne wale ke saamne jaise.
 3. Yeh shabd clear rakho: I raised a bug
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "raised" aur khatam.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Shabd wahi rakho; login ticket mein badla hua "a bug" hi woh jagah hai jahan koi nahi samjhega kaun sa ticket.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Wahi move office mein — jaise ticket padhne wale sunega.
 
 :::answer
-**Jawab:** Model: I opened a ticket. The ticket is about login. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: I opened a ticket. The ticket is about login. "opened" ki hifazat karo — gire to repeat.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "opened" clear rakh ke.
+2. Ab login ticket wali raftaar pe.
 3. Yeh shabd clear rakho: I opened a ticket. The ticket is about login
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "opened" fisle to ruko, Let me think bolo, khatam karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Login ticket mein gira hua "opened" hi woh jagah hai jahan koi nahi samjhega kaun sa ticket; saaf dobara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Woh version do jo ticket padhne wale galat na samjhe.
 
 :::answer
-**Jawab:** Model: I am an engineer. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I am an engineer. Shabd, head shake nahi — "a bug" sunai dena chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "engineer" jaldi mat karo.
+2. Poori raftaar, "a bug" ab bhi clear.
 3. Yeh shabd clear rakho: I am an engineer
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "engineer" pe wapas.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Yahan sir hilana hi woh jagah hai jahan koi nahi samjhega kaun sa ticket. Line bolo.
 :::
 
-4. Sawal banao.
+4. Woh sawal poochho jo login ticket ko ticket padhne wale ke haath de de.
 
 :::answer
-**Jawab:** Model: Do you mean a new ticket or the ticket from yesterday? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Do you mean a new ticket or the ticket from yesterday? Ticket padhne wale se poochho, phir wait karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "yesterday" land kare.
+2. Normal raftaar, ticket padhne wale ke saamne jaise.
 3. Yeh shabd clear rakho: Do you mean a new ticket or the ticket from yesterday?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "yesterday" aur khatam.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Khud jawab dene se login ticket khatam hota hai; wait karne se zinda rehta hai.
 :::
 
-5. Galat line ko repair karo.
+5. Galat line abhi login ticket mein boli gayi. Sahi wali se jawab do.
 
 :::answer
 **Jawab:** Model: I am an engineer. Engineer vowel sound se shuru hota hai, isliye an. A engineer sunne mein atakta hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "engineer" clear rakh ke.
+2. Ab login ticket wali raftaar pe.
 3. Yeh shabd clear rakho: I am an engineer
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "engineer" fisle to ruko, Let me think bolo, khatam karo.
 
 **Edges:** Engineer vowel sound se shuru hota hai, isliye an. A engineer sunne mein atakta hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Line aur saboot — tight shirt pe khatam karo.
 
 :::answer
 **Jawab:** Model: I raised a bug. The shirt is too tight. MBA se pehle an, kyunki M ka sound em hai. User se pehle a.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "consonant" jaldi mat karo.
+2. Poori raftaar, "a bug" ab bhi clear.
 3. Yeh shabd clear rakho: I raised a bug. The shirt is too tight.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "consonant" pe wapas.
 
 **Edges:** MBA se pehle an, kyunki M ka sound em hai. User se pehle a.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I raised a bug" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. MBA se pehle an, kyunki M ka sound em hai. User se pehle a.
+Aaj ka kaam login ticket hi hai — ticket padhne wale ko line, phir tight shirt. Record karo, "a bug" check karo, ruk jao. MBA se pehle an, kyunki M ka sound em hai. User se pehle a.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main login ticket mein freeze ho jaata hoon. Kaun si line ready rakhun?
 ---
 Pehli line yeh rakho: "I raised a bug". Pehli baar kisi bug ki baat hai, isliye a. Dono ko pata ho to the. A aur an pehli baar ya koi ek cheez. The jab dono ko pata ho kaun si. Kuch nouns bina article ke: I work on payments. I work on the payments mat bolo jab tak koi khaas program na ho.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to ek second lo aur "a bug" pe laut aao. Ticket padhne wale abhi sun raha hai.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Yahan A pehle aata hai ya An ke baad?
 ---
 A consonant sound se pehle: a bug, a user, a one-time password, kyunki one ka sound w jaisa hai. An vowel sound se pehle: an engineer, an hour, an SDET, kyunki S ka naam ess hai. University pe a, kyunki sound y se shuru hota hai.
 
@@ -219,23 +221,23 @@ Pehli line I bought a shirt. Doosri line The shirt is too tight, kyunki ab dono 
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Kya "I am a engineer" sach mein itna bura hai? Woh samajh gaye the.
 ---
 Engineer vowel sound se shuru hota hai, isliye an. A engineer sunne mein atakta hai. Sahi line: "I am an engineer".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Is baar samajh gaye. Agli baar login ticket mein wahi slip woh jagah hai jahan koi nahi samjhega kaun sa ticket.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Office mein ticket padhne wale ko yeh kaisa sunega?
 ---
 Pehle a ticket, phir the ticket jab number clear ho. Line: "I opened a ticket. The ticket is about login".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Ticket padhne wale ko yahi line kaafi hai; tight shirt tabhi jodo jab woh maange.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+metro gate pe bina office shabdon ke kaise bolun?
 ---
 Ek metro gate, pehli baar, isliye a. Table pe wahi salt, dono dekh rahe hain, the salt.
 
@@ -243,10 +245,10 @@ Maine ek shirt kharidi, ab woh shirt tight hai, exchange chahiye, aur retail mei
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+"an engineer" pe blank — aage kaise badhun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Ek second lo, "an engineer" ko aasan shabd se badlo, aur Ticket padhne wale ko line khatam karke do.
 
-A ya the, yeh sawal se clear karo. Doosre insaan ko turn dene se aap ko ek second milta hai.
+A ya the, yeh sawal se clear karo. Jo turn aap dete ho, wahi login ticket mein sochne ka time hai.
 :::
 

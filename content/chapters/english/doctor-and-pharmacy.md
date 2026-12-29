@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I have had a fever since yesterday". Kal se bukhaar hai. Since yesterday, have had. Doctor ko symptom, kab se, aur allergy. Pharmacy ko prescription ya naam. Dawai ki dose dobara sun lo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Doctor ke saamne baithe ho, bukhaar kal se hai, par muh se sirf "fever hai" nikal raha hai. Doctor ko kab se hai, yahi sabse kaam ki baat hai. Bolo: "I have had a fever since yesterday." Time ke saath bimari ki line poori hoti hai.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I am having fever and weakness" ki jagah "I have a fever, and I feel weak". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Is chapter ki pehli line yeh hai: "I have had a fever since yesterday". Kal se bukhaar hai. Since yesterday, have had. Doctor ko symptom, kab se, aur allergy. Pharmacy ko prescription ya naam. Dawai ki dose dobara sun lo.
+
+Clinic visit ko is order mein karo: bolo, banao, teen jagah try karo, phir galat line ko sahi line mein badlo: "I am having fever and weakness" ki jagah "I have a fever, and I feel weak".
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I have had a fever since yesterday". Kal se bukhaar hai. Since yesterday, have had.
 
-Doctor ko symptom, kab se, aur allergy. Pharmacy ko prescription ya naam. Dawai ki dose dobara sun lo. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Doctor ko symptom, kab se, aur allergy. Pharmacy ko prescription ya naam. Dawai ki dose dobara sun lo. Yeh line aaj doctor ko ek baar bolo, bas. Ek fact hi kaam hai; translate karne lago to "since yesterday" pe wapas aao.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Pehle dekho clinic visit mein kahan khade ho. Har step ki apni line hai, "since yesterday" ek hi step ka hai.
 
-Symptom: Fever, throat, pain. Since: Since yesterday. Allergy: No known allergy. Dose: Din mein kitni baar. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Symptom: Fever, throat, pain. Since: Since yesterday. Allergy: No known allergy. Dose: Din mein kitni baar. Apne step ki line bolo; atak jao to "Let me think," phir "since yesterday" pe wapas.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ I am not allergic to any medicine I know of. How many times a day? I am having f
 
 I am having fever mat bolo.
 
-I am having fever mat bolo. I have a fever. Pain ke liye It hurts here, aur jagah dikhao. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I have had a fever since yesterday" pe wapas aao.
+I am having fever mat bolo. I have a fever. Pain ke liye It hurts here, aur jagah dikhao. Dheere bolo, phir jaise doctor sunega. "allergy" fisle to ruko aur wapas aao.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Clinic visit ko char line mein rakho aur doctor ko dekho, kagaz ko nahi.
 
 Kal se bukhaar, gala dukhta hai, allergy nahi pata, din mein kitni baar. English mein wahi turn: I have had a fever since yesterday. My throat hurts. I have no known allergy. How many times a day do I take this? Phir sawal: Should I come back if the fever stays? Bukhaar rahe to wapas aaun?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Clinic visit mein sunne wala upar ki parat badalta hai; andar ka fact wahi.
 
-Office: "I need to leave for a doctor's appointment at 4." — 4 baje doctor ke liye nikalna hai. Street: "Where is the nearest pharmacy?" — Sabse paas pharmacy kahan hai? Home: "The dose is one tablet after food, twice a day." — Khaane ke baad ek tablet, din mein do baar. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I need to leave for a doctor's appointment at 4." — 4 baje doctor ke liye nikalna hai. Street: "Where is the nearest pharmacy?" — Sabse paas pharmacy kahan hai? Home: "The dose is one tablet after food, twice a day." — Khaane ke baad ek tablet, din mein do baar. Aaj clinic visit wali jagah chuno; baaki do apni baari ka wait karein.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I need to leave for a doctor's appointment at 4." — 4 baje doctor ke 
 
 "I am having fever and weakness" mat bolo. "I have a fever, and I feel weak" bolo.
 
-Fever pe have. Weakness ko feel weak banao.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Fever pe have. Weakness ko feel weak banao.  Yeh slip shabd-dar-shabd translation hai. Repair ready rakho, warna bukhaar aadat jaisa lagta hai.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Ek galat pass slip sunne ke liye, do sahi pass taaki "since yesterday" chipak jaye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I have had a fever since yesterday" bolo. Internet se diagnosis mat sunao doctor ko. Symptom bolo.
+Repair ke beech atko to "Let me think," phir "since yesterday" pe land karo. Internet se diagnosis mat sunao doctor ko. Symptom bolo.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Galat line zor se ek baar, sahi do baar — taaki kal clinic visit mein muh "since yesterday" chune, slip nahi.
 
 ### 5.1 Slip aur fix
 
@@ -94,11 +96,11 @@ line: My head hurts. | Hurts.
 line: I feel weak. | Feel weak.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Ek line, ek gap, aapki aawaz — "since yesterday" saaf land kare.
 
 ## 6. Ek asli dialogue
 
-Yeh woh baat hai jo aap aaj kar sakte ho. Naam ordinary hain. Yeh kisi company ka private script nahi hai. Dono side padho, phir ek side dhak kar yaad se jawab do.
+Yeh clinic visit dialogue ki shakal mein hai. Dono side zor se padho, phir doctor wali side dhak kar yaad se jawab do.
 
 ### 6.1 Suno, phir bolo
 
@@ -127,7 +129,7 @@ line: Kabir: Thank you. I will come back if it stays past Friday. | Shukriya. Fr
 
 ## 7. Hindi se English ke traps
 
-Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah ek English shabd aa gaya. Sunne wala phir bhi atakta hai. Left column nahi, right column bolo.
+Neeche ki har left line Hindi ka shabd-dar-shabd translation hai. Clinic visit mein yahin bukhaar aadat jaisa lagta hai.
 
 ### 7.1 Left line mat bolo
 
@@ -167,11 +169,11 @@ line: Chemist: Yes. Come back if the fever stays. | Haan. Rahe to wapas aana.
 
 ### 8.2 Kal side badlo
 
-Phone ke voice memo pe record karo. Ek baar suno. Ek jaldi word aur ek missing pause mark karo. Dus baar dubara record mat karo. Ek saaf doosra take kaafi hai.
+Record karo, "since yesterday" ek baar suno, bigda ho tabhi dobara lo. Dus take wala chakkar nahi.
 
 ## 9. Ise teen tarah bolo
 
-Fact wahi rehta hai. Tone badalti hai. Casual dost ke liye hai. Neutral padosi ya colleague ke liye safe line hai. Polite stranger, doctor, bank, ya client ke liye hai.
+Clinic visit mein fact wahi; sunne wala badalta hai — dost, colleague, stranger — aur "since yesterday" teeno mein rehta hai.
 
 ### 9.1 Wahi fact, teen tone
 
@@ -179,36 +181,36 @@ Bukhaar hai.
 
 :::speak
 voice: en-US
-line: I have a fever. | Casual, dost ke saath.
-line: I have had a fever since yesterday. | Neutral, roz ki line.
-line: I would like to see someone about a fever I have had since yesterday. | Polite, jab respect chahiye.
+line: I have a fever. | Casual, dost ke saath: Bukhaar hai.
+line: I have had a fever since yesterday. | Neutral, doctor ke liye: Bukhaar hai.
+line: I would like to see someone about a fever I have had since yesterday. | Polite, respect ke saath: Bukhaar hai.
 :::
 
 Yahan dard hai.
 
 :::speak
 voice: en-US
-line: It hurts here. | Casual, dost ke saath.
-line: The pain is here, since morning. | Neutral, roz ki line.
-line: Could you look at this? It has hurt since morning. | Polite, jab respect chahiye.
+line: It hurts here. | Casual, dost ke saath: Yahan dard hai.
+line: The pain is here, since morning. | Neutral, doctor ke liye: Yahan dard hai.
+line: Could you look at this? It has hurt since morning. | Polite, respect ke saath: Yahan dard hai.
 :::
 
 Dose dobara batao.
 
 :::speak
 voice: en-US
-line: How many a day? | Casual, dost ke saath.
-line: How many times a day do I take this? | Neutral, roz ki line.
-line: Could you repeat the dose, slowly? | Polite, jab respect chahiye.
+line: How many a day? | Casual, dost ke saath: Dose dobara batao.
+line: How many times a day do I take this? | Neutral, doctor ke liye: Dose dobara batao.
+line: Could you repeat the dose, slowly? | Polite, respect ke saath: Dose dobara batao.
 :::
 
 ### 9.2 Bolne se pehle chuno
 
-Bolne se pehle dimagh mein sunne wale ka naam lo: dost, colleague, ya stranger. Phir teen mein se ek line chuno. Ek hi saans mein casual opener aur polite request mat milao.
+Dost, colleague, ya stranger — pehle tay karo, phir clinic visit wali matching line bolo.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Ek sitting, clinic visit ki paanch se dus lines, speaker ke peeche-peeche. 1× pe "since yesterday" saaf matlab khatam.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: One tablet after food. | Khaane ke baad ek.
 line: I will come back if it stays. | Rahe to wapas aaunga.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Sirf yeh check karo: "since yesterday" se pehle pause, usi pe stress, lamba umm nahi, aur dukhta gala saaf. Phone pe ek note, phir ruk jao.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "I have had a fever since yesterday". Kal se bukhaar hai. Since yesterday, have had.
 - **2. Line kaise banti hai.** I have had a sore throat since Monday.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Clinic visit ke liye char line; notes band.
 - **4. Galti aur repair.** "I am having fever and weakness" mat bolo. "I have a fever, and I feel weak" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** "since yesterday" hi clinic visit ko sambhalta hai; badla to bukhaar aadat jaisa lagta hai.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Aap clinic visit mein ho. Doctor ko line do, "since yesterday" ke saath.
 
 :::answer
-**Jawab:** Model: I have had a fever since yesterday. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I have had a fever since yesterday. "since yesterday" wahi rahega; is pass mein aur kuch mat badlo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "yesterday" clear rakh ke.
+2. Ab clinic visit wali raftaar pe.
 3. Yeh shabd clear rakho: I have had a fever since yesterday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "yesterday" fisle to ruko, Let me think bolo, khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Clinic visit ka pehla rule: "since yesterday" verbatim — abhi improvisation nahi.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Agla office version, "since yesterday" ab bhi kaam kar raha hai.
 
 :::answer
-**Jawab:** Model: I need to leave for a doctor's appointment at 4. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: I need to leave for a doctor's appointment at 4. "appointment" dab jaye to woh line dobara bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "appointment" jaldi mat karo.
+2. Poori raftaar, "since yesterday" ab bhi clear.
 3. Yeh shabd clear rakho: I need to leave for a doctor's appointment at 4
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "appointment" pe wapas.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Doctor ko "appointment" sunai dena chahiye — faded ho to line repeat karo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Pakka wala version bolo, jahan "since yesterday" kaam karta hai.
 
 :::answer
-**Jawab:** Model: I have a fever, and I feel weak. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I have a fever, and I feel weak. Doctor ko "since yesterday" bola hua chahiye, ishara nahi.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "fever" land kare.
+2. Normal raftaar, doctor ke saamne jaise.
 3. Yeh shabd clear rakho: I have a fever, and I feel weak
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "fever" aur khatam.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Clinic visit mein khamoshi haan lagti hai; shabdon mein "since yesterday" nahi.
 :::
 
-4. Sawal banao.
+4. Ab aapki baari: doctor se ek sawal, phir khamoshi.
 
 :::answer
-**Jawab:** Model: Should I come back if the fever stays? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Should I come back if the fever stays? Sawal bahar, muh band — ab unka jawab.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "fever" clear rakh ke.
+2. Ab clinic visit wali raftaar pe.
 3. Yeh shabd clear rakho: Should I come back if the fever stays?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "fever" fisle to ruko, Let me think bolo, khatam karo.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Agla doctor bole — poochhne ka point wahi jawab hai.
 :::
 
-5. Galat line ko repair karo.
+5. Slip ko zor se theek karo, jaise doctor ko sunna chahiye.
 
 :::answer
 **Jawab:** Model: I have a fever, and I feel weak. Fever pe have. Weakness ko feel weak banao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "Weakness" jaldi mat karo.
+2. Poori raftaar, "since yesterday" ab bhi clear.
 3. Yeh shabd clear rakho: I have a fever, and I feel weak
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "Weakness" pe wapas.
 
 **Edges:** Fever pe have. Weakness ko feel weak banao.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Line bolo, phir dukhta gala jodo.
 
 :::answer
 **Jawab:** Model: I have had a fever since yesterday. My throat hurts. Internet se diagnosis mat sunao doctor ko. Symptom bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "yesterday" land kare.
+2. Normal raftaar, doctor ke saamne jaise.
 3. Yeh shabd clear rakho: I have had a fever since yesterday. My throat hurts.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "yesterday" aur khatam.
 
 **Edges:** Internet se diagnosis mat sunao doctor ko. Symptom bolo.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I have had a fever since yesterday" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Internet se diagnosis mat sunao doctor ko. Symptom bolo.
+Aaj clinic visit mein doctor ko "I have had a fever since yesterday" bolo, phir dukhta gala jodo. Record karo, ek baar suno, sirf "since yesterday" dobara bolo. Internet se diagnosis mat sunao doctor ko. Symptom bolo.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Clinic visit mein beech mein blank ho jaata hoon. Kaun si line bachayegi?
 ---
 Pehli line yeh rakho: "I have had a fever since yesterday". Kal se bukhaar hai. Since yesterday, have had. Doctor ko symptom, kab se, aur allergy. Pharmacy ko prescription ya naam. Dawai ki dose dobara sun lo.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Beech line mein blank: ruko, saans lo, "since yesterday" pe land karo. Clinic visit dobara shuru mat karo.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Clinic visit ka order check: Symptom, phir Since?
 ---
 I have had a sore throat since Monday. I am not allergic to any medicine I know of. How many times a day?
 
@@ -335,23 +337,23 @@ I am having fever mat bolo. I have a fever. Pain ke liye It hurts here, aur jaga
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Sirf "I am having fever and weakness" kyun nahi? Log samajh jaate hain.
 ---
 Fever pe have. Weakness ko feel weak banao. Sahi line: "I have a fever, and I feel weak".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Doctor guess kar sakta hai — par guess hi woh jagah hai jahan bukhaar aadat jaisa lagta hai. Sahi line unki mehnat bachati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Normal workday pe doctor ko kya bolun?
 ---
 4 baje doctor ke liye nikalna hai. Line: "I need to leave for a doctor's appointment at 4".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Office mein us line ke baad ruk jao. Dukhta gala tab ke liye hai jab doctor aur chahe.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+pharmacy counter pe kya badalta hai?
 ---
 Sabse paas pharmacy kahan hai? Khaane ke baad ek tablet, din mein do baar.
 
@@ -359,10 +361,10 @@ Kal se bukhaar, gala dukhta hai, allergy nahi pata, din mein kitni baar.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Agar beech line mein "allergy" bhool jaun to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think" aur koi imaandar shabd, doctor ke wait karte hue khamoshi se behtar hai.
 
-Bukhaar rahe to wapas aaun? Doosre insaan ko turn dene se aap ko ek second milta hai.
+Bukhaar rahe to wapas aaun? Doctor se wapas poochhna hi woh ek second hai.
 :::
 

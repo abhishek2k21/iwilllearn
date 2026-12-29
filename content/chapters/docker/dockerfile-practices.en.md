@@ -18,6 +18,8 @@ Without a Dockerfile, an image lives only on one laptop and nobody else on the t
 
 ## Definition
 
+Start with an analogy: a good recipe card names the exact ingredient and lists every step in order, so anyone can make the same dish. A Dockerfile is that recipe card. Writing `latest` means "any flour will do" — the dish comes out different each time.
+
 A Dockerfile is a plain-text file that `docker build` reads to assemble an image, where each instruction adds a step. The English term is Dockerfile. `FROM` selects the base image, and a build cannot start without it because every other instruction runs on top of that base. `COPY` pulls files from the build context, `RUN` executes a build-time command to create a layer, `USER` sets the runtime user, and `ENTRYPOINT` or `CMD` defines the startup command.
 
 For example, `FROM eclipse-temurin:21-jre` picks a Java 21 runtime rather than the full compiler. The Dockerfile produces an image, and you create the running container separately with `docker run`.

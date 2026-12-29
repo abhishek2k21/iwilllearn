@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "The decision we need today is whether we ship on Friday". Aaj ka decision: Friday ko ship karna hai ya nahi. Meeting tab jab decision ya alignment chahiye. Update email se ho sakta hai. Agenda pe time, decision, aur kaun decide karega. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Meeting aadhe ghante se chal rahi hai aur abhi tak kisi ko nahi pata aaj tay kya karna hai. Shuru mein hi faisla saamne rakho: "The decision we need today is whether we ship on Friday." Phir har baat usi faisle se judti hai.
+
+Is chapter ki pehli line yeh hai: "The decision we need today is whether we ship on Friday". Aaj ka decision: Friday ko ship karna hai ya nahi. Meeting tab jab decision ya alignment chahiye. Update email se ho sakta hai. Agenda pe time, decision, aur kaun decide karega. Rule baad mein aata hai. Pehle muh se bolo; tees minute chali meeting kholna jisme decision bola hi nahi mein table dekhne ka time nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Let us just discuss and see what happens" ki jagah "The decision we need today is whether we ship on Friday". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "The decision we need today is whether we ship on Friday". Aaj ka decision: Friday ko ship karna hai ya nahi.
 
-Meeting tab jab decision ya alignment chahiye. Update email se ho sakta hai. Agenda pe time, decision, aur kaun decide karega. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Meeting tab jab decision ya alignment chahiye. Update email se ho sakta hai. Agenda pe time, decision, aur kaun decide karega. Aaj yeh ek baar bolo aur ruk jao — tees minute chali meeting kholna jisme decision bola hi nahi. Woh point le jayein, grammar label nahi. Translate shuru ho to decision se restart.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Flow: pehle decision, options, kaun decide karega, aur kab tak. Apna point pakdo, agla nahi.
 
-Decision: Aaj kya decide karna hai. Options: Do options, ek fact each. Owner: Kaun decide karega. Date: Kab tak. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Decision: Aaj kya decide karna hai. Options: Do options, ek fact each. Owner: Kaun decide karega. Date: Kab tak. Usi point wali line bolo, phir updates mein bhatakti team ko react karne do. Atko to decision pe wapas.
 
 ## 2. Line kaise banti hai
 
@@ -49,15 +51,15 @@ Let us just discuss se meeting khuli rehti hai. Decision ke bina 25 minute barba
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Poora turn: ship-Friday decision, pandrah minute, refund bug ke saath option A, aur owner sawal. Kaafi hai; padh ke mat bolo.
 
 Friday ship karna hai ya nahi. A refund bug ke saath. B Monday tak. Priya 4 baje tak decide karegi. English mein wahi turn: The decision we need today is whether we ship on Friday. Option A is to ship with the known refund bug. Option B is to wait until Monday. Priya decides by 4. Phir sawal: Who decides, and by when? Kaun decide karega, aur kab tak.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Saamne wale kaan ke hisaab se: updates mein bhatakti team, decide karta manager, aur Friday ka wait karta client.
 
-Office: "We have 15 minutes. The decision is the ship date." — 15 minute. Decision ship date hai. Street: "We need to decide: wait for this cab or take the metro." — Cab ka wait ya metro. Decide. Home: "The decision is whether we order in or cook." — Order karein ya khud banayein. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "We have 15 minutes. The decision is the ship date." — 15 minute. Decision ship date hai. Street: "We need to decide: wait for this cab or take the metro." — Cab ka wait ya metro. Decide. Home: "The decision is whether we order in or cook." — Order karein ya khud banayein. Aaj ek practice karo: bhatakti team ke liye pandrah-minute wali line.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "We have 15 minutes. The decision is the ship date." — 15 minute. Deci
 
 "Let us just discuss and see what happens" mat bolo. "The decision we need today is whether we ship on Friday" bolo.
 
-Discuss ka ant nahi hota. Decision ka ant hota hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Discuss ka ant nahi hota. Decision ka ant hota hai.  Word-for-word translate ki aadat hai; "The decision we need today…" apni awaaz mein suno.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Repair: slip ek baar, "The decision we need today…" do baar, decision pe zor.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "The decision we need today is whether we ship on Friday" bolo. Agar decision pehle ho chuka hai, meeting cancel karo aur note bhejo.
+Atko to Let me think bolo, phir decision se line poori karo. Khamoshi mat rakho. Phir "The decision we need today is whether we ship on Friday" bolo. Agar decision pehle ho chuka hai, meeting cancel karo aur note bhejo.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip suno, overwrite karo: fix do pass, beech mein reason.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: The decision we need today is whether we ship on Friday | Discuss ka ant nahi hota. Decision ka ant hota hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Chalao, gap mein repeat karo, decision check karo, agli line.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Paanch-dus line, awaaz se thoda peeche. Decision dhundla ho to 0.75×.
 
 :::speak
 voice: en-US
@@ -100,117 +102,117 @@ line: The decision we need today is whether we ship on Friday. | Aaj ka decision
 line: We have 15 minutes. The decision is the ship date. | 15 minute. Decision ship date hai.
 line: We need to decide: wait for this cab or take the metro. | Cab ka wait ya metro. Decide.
 line: The decision is whether we order in or cook. | Order karein ya khud banayein.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Ek second lo, phir decision pe land karo.
 line: Who decides, and by when? | Kaun decide karega, aur kab tak.
-line: Option A is to ship with the known refund bug. | Turn ki doosri line, detail ke liye.
+line: Option A is to ship with the known refund bug. | Turn ka doosra move (pandrah minute); sun rahe hon tabhi jodo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Checklist: decision saaf, saans today ke baad, ending rakho. Ek note hi.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "The decision we need today is whether we ship on Friday". Aaj ka decision: Friday ko ship karna hai ya nahi.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Poora turn: ship-Friday decision, pandrah minute, refund bug ke saath option A, aur owner sawal. Kaafi hai; padh ke mat bolo.
 - **4. Galti aur repair.** "Let us just discuss and see what happens" mat bolo. "The decision we need today is whether we ship on Friday" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** Decision saaf rakho; scene wahi rakho.
+- **5. Edge.** Decision gire to wahi line dubara bolo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Aaj ka decision batao: Friday ship karna hai ya nahi.
 
 :::answer
-**Jawab:** Model: The decision we need today is whether we ship on Friday. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: The decision we need today is whether we ship on Friday. Decision saaf rakho; scene wahi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The decision we need…" — decision saaf.
+2. Normal raftaar, decision phir bhi saaf.
 3. Yeh shabd clear rakho: The decision we need today is whether we ship on Friday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, decision se khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Decision saaf rakho; scene wahi rakho.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Pandrah minute rakho aur ship-date decision batao.
 
 :::answer
-**Jawab:** Model: We have 15 minutes. The decision is the ship date. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: We have 15 minutes. The decision is the ship date. Decision gire to wahi line dubara bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "We have 15 minutes.…" — decision saaf.
+2. Normal raftaar, decision phir bhi saaf.
 3. Yeh shabd clear rakho: We have 15 minutes. The decision is the ship date
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, decision se khatam karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Decision gire to wahi line dubara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Ship-Friday decision ek line mein dubara bolo.
 
 :::answer
-**Jawab:** Model: The decision we need today is whether we ship on Friday. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: The decision we need today is whether we ship on Friday. Naa zor se bolo; ishara decision nahi sambhalega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The decision we need…" — decision saaf.
+2. Normal raftaar, decision phir bhi saaf.
 3. Yeh shabd clear rakho: The decision we need today is whether we ship on Friday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, decision se khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa zor se bolo; ishara decision nahi sambhalega.
 :::
 
-4. Sawal banao.
+4. Poochho kaun decide karega aur kab tak, phir ruko.
 
 :::answer
-**Jawab:** Model: Who decides, and by when? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Who decides, and by when? Sawal ke baad ruko; agli line updates mein bhatakti team ki hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Who decides, and by…" — when saaf.
+2. Normal raftaar, when phir bhi saaf.
 3. Yeh shabd clear rakho: Who decides, and by when?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, when se khatam karo.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad ruko; agli line updates mein bhatakti team ki hai.
 :::
 
-5. Galat line ko repair karo.
+5. Update bhatkaav ko ship-Friday decision mein badlo.
 
 :::answer
 **Jawab:** Model: The decision we need today is whether we ship on Friday. Discuss ka ant nahi hota. Decision ka ant hota hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The decision we need…" — decision saaf.
+2. Normal raftaar, decision phir bhi saaf.
 3. Yeh shabd clear rakho: The decision we need today is whether we ship on Friday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, decision se khatam karo.
 
 **Edges:** Discuss ka ant nahi hota. Decision ka ant hota hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Decision bolo, phir refund bug ke saath option A.
 
 :::answer
 **Jawab:** Model: The decision we need today is whether we ship on Friday. Option A is to ship with the known refund bug. Agar decision pehle ho chuka hai, meeting cancel karo aur note bhejo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The decision we need…" — decision saaf.
+2. Normal raftaar, decision phir bhi saaf.
 3. Yeh shabd clear rakho: The decision we need today is whether we ship on Friday. Option A is to ship with the known refund bug.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, decision se khatam karo.
 
 **Edges:** Agar decision pehle ho chuka hai, meeting cancel karo aur note bhejo.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "The decision we need today is whether we ship on Friday" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Agar decision pehle ho chuka hai, meeting cancel karo aur note bhejo.
+Aaj office mein ek colleague ko "The decision we need today is whether we ship on Friday" bolo, phir turn ka agla move. Ek take; sirf decision dubara agar jaldi hua. Agar decision pehle ho chuka hai, meeting cancel karo aur note bhejo.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Tees minute chali meeting kholna jisme decision bola hi nahi mein freeze — pehli line kaun si?
 ---
 Pehli line yeh rakho: "The decision we need today is whether we ship on Friday". Aaj ka decision: Friday ko ship karna hai ya nahi. Meeting tab jab decision ya alignment chahiye. Update email se ho sakta hai. Agenda pe time, decision, aur kaun decide karega.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to "Let me think." Phir decision pe wapas, wahi line.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Order kya hai: pehle decision, options, kaun decide karega, aur kab tak?
 ---
 Open: decision bolo. Middle: do options, ek fact each. Close: decision, owner, date. Notes mein wahi teen.
 
@@ -218,23 +220,23 @@ Let us just discuss se meeting khuli rehti hai. Decision ke bina 25 minute barba
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log "Let us just discuss…" guess kar lete hain. Kyun chhodun?
 ---
 Discuss ka ant nahi hota. Decision ka ant hota hai. Sahi line: "The decision we need today is whether we ship on Friday".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess kabhi fail hota hai: bina decision updates ek aur meeting book kar dete hain. Fix guess khatam karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Bhatakti team ke liye pandrah-minute wali line kaisi sunegi?
 ---
 15 minute. Decision ship date hai. Line: "We have 15 minutes. The decision is the ship date".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Woh decision wali line kaafi hai; blocker tabhi jab chahiye ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Bahar bahar cab-ya-metro wali line kaise bolun, bina office shabdon ke?
 ---
 Cab ka wait ya metro. Decide. Order karein ya khud banayein.
 
@@ -242,10 +244,10 @@ Friday ship karna hai ya nahi. A refund bug ke saath. B Monday tak. Priya 4 baje
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Tees minute chali meeting kholna jisme decision bola hi nahi mein shabd bhool jaun to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Atko to Let me think bolo, phir decision se line poori karo. Khamoshi mat rakho. Cheez ko kaam se batao; decision nazar mein rakho.
 
-Kaun decide karega, aur kab tak. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Kaun decide karega, aur kab tak. Updates mein bhatakti team ko turn dene se woh second milta hai.
 :::
 

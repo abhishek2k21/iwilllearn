@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I sent the test results". The t in sent and the s in results stay audible. You do not need to erase your accent. An Indian accent is fine. The goal is that a teammate in another city catches the word the first time. Endings, clusters, and stress. Do not copy a film accent. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+On a call, a teammate in another city says, "Say that results word again." You had sent them, but the t in sent and the s in results got swallowed. Say the same line again: "I sent the test results." The accent stayed; only the word endings became clear.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will copy a film accent until the words disappear" into "I will keep my accent and say the endings clearly". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "I sent the test results". The t in sent and the s in results stay audible. You do not need to erase your accent. An Indian accent is fine. The goal is that a teammate in another city catches the word the first time. Endings, clusters, and stress. Do not copy a film accent. The rule follows the line: say "results" out loud in the other-city call before you study why it works.
+
+For the other-city call, keep this order — line first, pieces next, three listeners, then repair "I will copy a film accent until the words disappear" into "I will keep my accent and say the endings clearly". Record once, hunt for the rushed "results", say it clean, done.
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I sent the test results". The t in sent and the s in results stay audible. You do not need to erase your accent.
 
-An Indian accent is fine. The goal is that a teammate in another city catches the word the first time. Endings, clusters, and stress. Do not copy a film accent. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+An Indian accent is fine. The goal is that a teammate in another city catches the word the first time. Endings, clusters, and stress. Do not copy a film accent. Today, in the other-city call, say just that line to that teammate and stop. If Hindi word order creeps in, say it again — "results" first, grammar name never.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+In the other-city call, pick the flow step you are actually on — jump ahead and "results" sounds off.
 
-Ending: Say the end of sent, hold, and test. Cluster: Split and street start together. Stress: Force on one important word. Keep: Keep the accent, keep the ending clear. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I sent the test results" again.
+Ending: Say the end of sent, hold, and test. Cluster: Split and street start together. Stress: Force on one important word. Keep: Keep the accent, keep the ending clear. Speak from your step only. Lost? Buy a second, return to "results".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Do not insert a vowel inside split, screen, or street. Put stress on the importa
 
 If someone comments on your accent, stay on the topic.
 
-If someone comments on your accent, stay on the topic. I will repeat the last word. Do not start a debate. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I sent the test results".
+If someone comments on your accent, stay on the topic. I will repeat the last word. Do not start a debate. Slow once, talking speed once — "results" clear both times. Stall? "Let me think," then finish.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+This turn is four lines, no notes: the other-city call in miniature.
 
-Here is the turn: I sent the test results. Please hold the release. The screen split the total. I will repeat the last word. Then ask: Which word was unclear? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I sent the test results. Please hold the release. The screen split the total. I will repeat the last word. Then ask: Which word was unclear? That closes the other-city call. A fifth line only if that teammate asks for one.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Watch "results" survive three listeners: work, street, home.
 
-Office: "I sent the build at three." Street: "The west gate, not the mall." Home: "I walked home. The rent is due." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I sent the build at three." Street: "The west gate, not the mall." Home: "I walked home. The rent is due." This one is for that teammate at work. The outside version — the west gate. At home: the rent is due. Choose one of the three for today. "results" in one real ear beats three rehearsals.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I sent the build at three." Street: "The west gate, not the mall." Home
 
 Do not keep "I will copy a film accent until the words disappear". Keep "I will keep my accent and say the endings clearly".
 
-A film accent drops words. A clear ending does the job.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+A film accent drops words. A clear ending does the job.  "I will copy a film…" is Hindi wearing English words; in the other-city call it costs you, because sent and results blur into one sound.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong once, right twice. That teammate should only ever hear the right one.
 
-If you stall on the repair, say "Let me think." and then "I sent the test results". Do not give every vowel a full strong sound. The verb support is suh-PORT; the noun is SUP-port.
+Lost in the other-city call? Buy a second and finish with "results". Do not give every vowel a full strong sound. The verb support is suh-PORT; the noun is SUP-port.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Read "I will copy a film accent…" once, "I will keep my accent and…" twice. The reason between them is your guardrail in the other-city call.
 
 ### 5.1 The slip and the fix
 
@@ -88,130 +90,130 @@ voice: en-US
 line: I will keep my accent and say the endings clearly | A film accent drops words. A clear ending does the job.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Listen first, then say it back to that teammate in the pause. Eyes off the next line.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak with the voice, not after it. Slow to 0.75× only where "results" breaks in the other-city call.
 
 :::speak
 voice: en-US
 line: I sent the test results. | The t in sent and the s in results stay audible. You do not need to erase your accent.
-line: I sent the build at three. | Use this with a teammate or a manager.
-line: The west gate, not the mall. | Use this outside, with a driver, a shop, or a stranger.
-line: I walked home. The rent is due. | Use this at home, with family or the people you live with.
+line: I sent the build at three. | At work, for that teammate.
+line: The west gate, not the mall. | Outside, at the west gate.
+line: I walked home. The rent is due. | Home version — the rent is due.
 line: I will keep my accent and say the endings clearly. | A film accent drops words. A clear ending does the job.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Which word was unclear? | Ask this back so the other person has a turn.
-line: Please hold the release. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | Your pause in the other-city call — then back to "results".
+line: Which word was unclear? | Hand the other-city call back to that teammate with this.
+line: Please hold the release. | The detail line: the release hold. Optional if the point landed.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Pace steady, "results" unrushed, ending audible. That is the whole checklist for the other-city call.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "I sent the test results". The t in sent and the s in results stay audible. You do not need to erase your accent.
 - **2. How the line is built.** Say the last consonant in sent, hold, and test.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four lines, no notes, that teammate listening.
 - **4. The mistake and the repair.** Do not keep "I will copy a film accent until the words disappear". Keep "I will keep my accent and say the endings clearly".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep "results" exact in the other-city call — drop it and sent and results blur into one sound.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. In the other-city call, say your line to that teammate, with "results" clear.
 
 :::answer
-**Answer:** Model: I sent the test results. Do not change your city or your job in this first pass.
+**Answer:** Model: I sent the test results. Do not improvise around "results" yet.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "results" land.
+2. Normal pace, as if to that teammate.
 3. Keep this wording: I sent the test results
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "results" and finish.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep the wording; in the other-city call a swapped "results" is how sent and results blur into one sound.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Same move at work — say it as that teammate would hear it.
 
 :::answer
-**Answer:** Model: I sent the build at three. If an ending drops, say the line twice.
+**Answer:** Model: I sent the build at three. Guard "build" — repeat if it drops.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "build" clear.
+2. Talking speed now, as in the other-city call.
 3. Keep this wording: I sent the build at three
-4. If you stall, say Let me think, then finish the line.
+4. If "build" slips, pause, say Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** In the other-city call, a dropped "build" is how sent and results blur into one sound; say it again clean.
 :::
 
-3. Say the negative, so the no is clear.
+3. Give the version that teammate cannot misread.
 
 :::answer
-**Answer:** Model: I will keep my accent and say the endings clearly. A head shake is not a sentence.
+**Answer:** Model: I will keep my accent and say the endings clearly. Words, not a head shake — "results" must be heard.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "endings".
+2. Full pace, "results" still clear.
 3. Keep this wording: I will keep my accent and say the endings clearly
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "endings".
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Nodding here is how sent and results blur into one sound. Say the line.
 :::
 
-4. Turn it into a question.
+4. Ask the question that hands the other-city call back to that teammate.
 
 :::answer
-**Answer:** Model: Which word was unclear? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Which word was unclear? Ask that teammate, then wait.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "unclear" land.
+2. Normal pace, as if to that teammate.
 3. Keep this wording: Which word was unclear?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "unclear" and finish.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Answering it yourself ends the other-city call; waiting keeps it alive.
 :::
 
-5. Repair the wrong line.
+5. The wrong line was just spoken in the other-city call. Answer with the right one.
 
 :::answer
 **Answer:** Model: I will keep my accent and say the endings clearly. A film accent drops words. A clear ending does the job.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "endings" clear.
+2. Talking speed now, as in the other-city call.
 3. Keep this wording: I will keep my accent and say the endings clearly
-4. If you stall, say Let me think, then finish the line.
+4. If "endings" slips, pause, say Let me think, finish.
 
 **Edges:** A film accent drops words. A clear ending does the job.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Line plus proof — finish with the release hold.
 
 :::answer
 **Answer:** Model: I sent the test results. Please hold the release. Do not give every vowel a full strong sound. The verb support is suh-PORT; the noun is SUP-port.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "results".
+2. Full pace, "results" still clear.
 3. Keep this wording: I sent the test results. Please hold the release.
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "results".
 
 **Edges:** Do not give every vowel a full strong sound. The verb support is suh-PORT; the noun is SUP-port.
 :::
 
 ## Assignment
 
-Today, say "I sent the test results" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not give every vowel a full strong sound. The verb support is suh-PORT; the noun is SUP-port.
+Your assignment is the other-city call itself — the line to that teammate, then the release hold. Record, check "results", stop. Do not give every vowel a full strong sound. The verb support is suh-PORT; the noun is SUP-port.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze in the other-city call. Which line do I keep ready?
 ---
 Keep this line ready: "I sent the test results". The t in sent and the s in results stay audible. You do not need to erase your accent. An Indian accent is fine. The goal is that a teammate in another city catches the word the first time. Endings, clusters, and stress. Do not copy a film accent.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+If you stall, buy a second and return to "results". That teammate is still listening.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Does Ending come before Cluster here, or after?
 ---
 Say the last consonant in sent, hold, and test. Do not insert a vowel inside split, screen, or street. Put stress on the important word. Do not hit every word with the same force.
 
@@ -219,34 +221,34 @@ If someone comments on your accent, stay on the topic. I will repeat the last wo
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+Is "I will copy a film accent…" really so bad? They understood me.
 ---
 A film accent drops words. A clear ending does the job. The line to keep is: "I will keep my accent and say the endings clearly".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+They got it this time. Next time in the other-city call, the same slip is how sent and results blur into one sound.
 :::
 
 :::qa
-What is one version of this line at work?
+How does this sound at work, to that teammate?
 ---
-Use this with a teammate or a manager. The line is: "I sent the build at three".
+For that teammate, on a workday. The line is: "I sent the build at three".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That line to that teammate is enough; add the release hold only if they ask.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+How do I say it at the west gate, without office words?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "The west gate, not the mall". Use this at home, with family or the people you live with. Say: "I walked home. The rent is due".
+For the west gate, no office words. Say: "The west gate, not the mall". For home, where it is the rent is due. Say: "I walked home. The rent is due".
 
 You can also use the short turn: I sent the test results Please hold the release The screen split the total I will repeat the last word
 :::
 
 :::qa
-What do I say if I forget a word?
+Blank on "results" — how do I keep going?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Buy a second, swap "results" for a simpler word, and finish the line to that teammate.
 
-You can also ask: "Which word was unclear?" Giving the other person a turn buys you a second.
+You can also ask: "Which word was unclear?" The turn you hand over is thinking time in the other-city call.
 :::
 

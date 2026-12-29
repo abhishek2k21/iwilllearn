@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A collection is like a labelled file holding one job's papers in order, instead of loose sheets on separate desks. Create, read, and delete stay in that order because the file keeps them together.
+
 Three requests get lost in separate tabs when they do not share one name. Create, read, and delete are one card job, and delete can still run first if nobody writes the order. A collection is the name of that list, and a folder keeps that one job together. The order in the folder is the default run order, because a runner walks from top to bottom unless you reorder in the runner or a script picks the next request. Where you'll see this in a real job: a teammate imports one collection file, picks the environment, and runs the folder; the create step saves the new id so read and delete find the same card.
 
 ## Definition

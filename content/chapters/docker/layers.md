@@ -18,6 +18,8 @@ Agar `COPY` galat order mein ho to har chhote code edit par dependency download 
 
 ## Definition
 
+Ek analogy se shuru karte hain: transparent sheets ek ke upar ek rakhi hon to sabse upar wali badalna aasaan hai, neeche wali badlo to upar ki saari sheets dobara rakhni padti hain. Image layers bilkul aisi hi hain — isliye stable cheezein neeche aur badalne wala code upar rakha jaata hai.
+
 Docker image layers ka ek stack hoti hai, jahan har layer kisi instruction—aksar `RUN`, `COPY`, ya `ADD`—ka result hoti hai. English mein inhe image layers kehte hain. Neeche ki layers read-only hoti hain aur kai containers unhe share karte hain, jabki har container ke upar ek patli writable layer hoti hai. Jab koi process neeche ki file ko pehli baar modify karta hai, to copy-on-write us file ko container ki writable layer mein copy kar deta hai aur base file waise hi rehti hai—isliye do containers ek doosre ke writes nahi dekhte.
 
 Ek chhota example dekhein: pehle `COPY pom.xml`, phir dependency download karne ke liye `RUN`, aur aakhir mein `COPY src`. Jab source code badlega to sirf aakhri layer tutegi, aur pehle ki dependency layer `CACHED` rahegi.

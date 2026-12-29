@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Status aur body courier ki mohar aur parcel ke saaman jaise hain: mohar delivered keh sakti hai jabki dabbe mein galat cheez ho. Delivery ko sahi kehne se pehle aap dono check karte ho.
+
 Status 200 akela green dikhta hai, aur body ka state draft reh sakta hai. Server ne request accept kar li, par card abhi paid nahi hua. Sirf number assert karoge to galat state pass ban jaati hai. Name Meera aur fee 40 bhi usi response ke facts hain. Asli job mein 200 ke peeche galat state chhup jaati hai, isliye ticket pehle number likhta hai aur phir field. Interviewer poochta hai ki 200 poora pass kyun nahi hai.
 
 ## Definition

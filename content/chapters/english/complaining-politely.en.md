@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "The order is late. I would like a refund". The order is late. You want a refund. No shouting. A delivery, a shop, or the office. Fact, impact, ask. Do not attack the person. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The food arrived an hour late and you are angry, but shouting will not get a refund. Say the fact and the request separately: "The order is late. I would like a refund." Calm voice, firm point.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "This is worst service, you people are useless" into "The order is forty minutes late. I would like a refund". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "The order is late. I would like a refund". The order is late. You want a refund. No shouting. A delivery, a shop, or the office. Fact, impact, ask. Do not attack the person.
+
+Practise the missing 8 o'clock order in this order: the line, how it is built, the three listeners, then repair "This is worst service, you people are useless" into "The order is forty minutes late. I would like a refund".
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "The order is late. I would like a refund". The order is late. You want a refund. No shouting.
 
-A delivery, a shop, or the office. Fact, impact, ask. Do not attack the person. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+A delivery, a shop, or the office. Fact, impact, ask. Do not attack the person. Try it on the support agent today and stop there. They need "forty minutes" clear, not the name of the rule behind it.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Find your step in the missing 8 o'clock order before you speak; the wrong step makes "forty minutes" land oddly.
 
-Fact: Due at 8, now 8:40. Impact: The food is not here. Ask: I would like a refund. Today: What can happen today. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "The order is late. I would like a refund" again.
+Fact: Due at 8, now 8:40. Impact: The food is not here. Ask: I would like a refund. Today: What can happen today. One step, one line. Stall in the missing 8 o'clock order? "Let me think," then "forty minutes" again.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ It is 8:40. The food is not here. I would like a refund or a fresh order. Worst 
 
 Worst service ever does not pull an agent off a script.
 
-Worst service ever does not pull an agent off a script. A time and an order id do. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "The order is late. I would like a refund".
+Worst service ever does not pull an agent off a script. A time and an order id do. Two passes: careful, then natural. The second pass is the the missing 8 o'clock order version.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four lines carry the missing 8 o'clock order. Notes closed — the support agent is waiting.
 
-Here is the turn: The order was due at 8. It is 8:40. The food is not here. I would like a refund. Then ask: What can you do today? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: The order was due at 8. It is 8:40. The food is not here. I would like a refund. Then ask: What can you do today? Enough for the missing 8 o'clock order. Wait for their answer before adding anything.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Same fact in the missing 8 o'clock order, three listeners — the line bends, "forty minutes" does not.
 
-Office: "The build has been red since noon. I need a decision, not another status." Street: "This is not what I paid for. The bag is torn." Home: "The tap is still leaking. Please send someone tomorrow." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "The build has been red since noon. I need a decision, not another status." Street: "This is not what I paid for. The bag is torn." Home: "The tap is still leaking. Please send someone tomorrow." This one is for the support agent at work. The outside version — the torn bag at the counter. At home: the leaking tap. One listener today — start with the support agent. Stacking all three teaches none.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "The build has been red since noon. I need a decision, not another statu
 
 Do not keep "This is worst service, you people are useless". Keep "The order is forty minutes late. I would like a refund".
 
-Useless lands on them. Forty minutes lands on the fact.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Useless lands on them. Forty minutes lands on the fact.  It sounds translated because it is. In front of the support agent, that is how the refund waits behind a fight.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Say "This is worst service, you…" once, then the repair twice — the second repair is your the missing 8 o'clock order line.
 
-If you stall on the repair, say "Let me think." and then "The order is late. I would like a refund". Refund or a replacement. Pick one. Do not stall by asking for both.
+If the repair breaks, pause, breathe, restart from "forty minutes". Refund or a replacement. Pick one. Do not stall by asking for both.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Hear the slip once, then drill the repair twice. That order is what stops the slip returning in the missing 8 o'clock order.
 
 ### 5.1 The slip and the fix
 
@@ -94,11 +96,11 @@ line: Please refund the order. | The action.
 line: The rider has not arrived. | The role.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Press play and repeat "The order is forty minutes late.…" into the gap. Do not read ahead.
 
 ## 6. A real dialogue
 
-This is a conversation you can have today. Names are ordinary. Nothing here is a private script from a company. Read both parts, then cover one side and answer from memory.
+The full the missing 8 o'clock order exchange, both voices. Then hide one side and hold your own.
 
 ### 6.1 Listen, then speak
 
@@ -127,7 +129,7 @@ line: Agent: Done. The new one is on the way. | Closed.
 
 ## 7. Hindi-to-English traps
 
-A trap is a line that is grammatical in your head because each English word replaced a Hindi word. Listeners still stumble. Say the right column, not the left.
+Left column: what your head builds. Right column: what the support agent needs to hear.
 
 ### 7.1 Do not say the left line
 
@@ -167,11 +169,11 @@ line: Agent: It is in the app. | Where to look.
 
 ### 8.2 Swap tomorrow
 
-Record yourself on the phone voice memo. Play it once. Mark one rushed word and one missing pause. Do not re-record ten times. One clean second take is enough.
+Record both sides of the missing 8 o'clock order; mark where "forty minutes" rushed, fix that one take, stop.
 
 ## 9. Say it in three ways
 
-The fact stays the same. The tone changes. Casual is for a friend. Neutral is the line you can use with a neighbour or a colleague. Polite is for a stranger, a doctor, a bank, or a client.
+Three tones for the missing 8 o'clock order: short for a friend, plain for the support agent, careful for a stranger.
 
 ### 9.1 Same fact, three tones
 
@@ -179,36 +181,36 @@ Say the order is late.
 
 :::speak
 voice: en-US
-line: This is late. | Casual, with a friend.
-line: The order is forty minutes late. | Neutral, the everyday line.
-line: The order was due at 8 and it has not arrived. | Polite, when you need respect.
+line: This is late. | Casual — say the order is late, friend to friend.
+line: The order is forty minutes late. | Neutral — say the order is late, for the support agent.
+line: The order was due at 8 and it has not arrived. | Polite — say the order is late, with respect.
 :::
 
 Ask for a refund.
 
 :::speak
 voice: en-US
-line: I want a refund. | Casual, with a friend.
-line: I would like a refund. | Neutral, the everyday line.
-line: I would like a refund of the full amount. | Polite, when you need respect.
+line: I want a refund. | Casual — ask for a refund, friend to friend.
+line: I would like a refund. | Neutral — ask for a refund, for the support agent.
+line: I would like a refund of the full amount. | Polite — ask for a refund, with respect.
 :::
 
 Ask what they can do today.
 
 :::speak
 voice: en-US
-line: What can you do? | Casual, with a friend.
-line: What can you do today? | Neutral, the everyday line.
-line: What can you do about this today? | Polite, when you need respect.
+line: What can you do? | Casual — ask what they can do today, friend to friend.
+line: What can you do today? | Neutral — ask what they can do today, for the support agent.
+line: What can you do about this today? | Polite — ask what they can do today, with respect.
 :::
 
 ### 9.2 Pick before you speak
 
-Before you speak, name the listener in your head: friend, colleague, or stranger. Then pick one of the three lines. Do not mix a casual opener with a polite request in the same breath.
+Pick the tone for the support agent before the first word. Mixing tones mid-line is how the refund waits behind a fight.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadow the the missing 8 o'clock order lines a beat behind the voice, five to ten at a time. If "forty minutes" slips, drop to 0.75×, then back to 1×.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: Please cancel the late one. | An instruction.
 line: Thank you. Please share the new id. | A record.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+For the missing 8 o'clock order: "forty minutes" stressed, commas breathed, the 8:40 time not swallowed. Note one thing and stop.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "The order is late. I would like a refund". The order is late. You want a refund. No shouting.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The missing 8 o'clock order turn, in four lines, from memory.
 - **4. The mistake and the repair.** Do not keep "This is worst service, you people are useless". Keep "The order is forty minutes late. I would like a refund".
-- **4. Edge.** Do not change your city or your job in this first pass.
-- **5. Edge.** If an ending drops, say the line twice.
+- **4. Edge.** In the missing 8 o'clock order, guard "forty minutes": without it, the refund waits behind a fight.
+- **5. Edge.** Fact first, request second: say "forty minutes late" before "I would like a refund", not the other way round.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Open the missing 8 o'clock order with your line; land on "forty minutes".
 
 :::answer
-**Answer:** Model: The order is late. I would like a refund. Do not change your city or your job in this first pass.
+**Answer:** Model: The order is late. I would like a refund. Keep "forty minutes" exactly as written this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "refund".
+2. Full pace, "forty minutes" still clear.
 3. Keep this wording: The order is late. I would like a refund
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "refund".
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** In the missing 8 o'clock order, verbatim first — "forty minutes" is the part the support agent must hear.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Now the work version, the one the support agent hears on a normal day.
 
 :::answer
-**Answer:** Model: The build has been red since noon. I need a decision, not another status. If an ending drops, say the line twice.
+**Answer:** Model: The build has been red since noon. I need a decision, not another status. "decision" swallowed? Repeat the line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "decision" land.
+2. Normal pace, as if to the support agent.
 3. Keep this wording: The build has been red since noon. I need a decision, not another status
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "decision" and finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Check "decision" on playback; blurry means one more pass.
 :::
 
-3. Say the negative, so the no is clear.
+3. Now the clear version — no nod, just "forty minutes" in words.
 
 :::answer
-**Answer:** Model: The order is forty minutes late. I would like a refund. A head shake is not a sentence.
+**Answer:** Model: The order is forty minutes late. I would like a refund. Say it in words; a nod will not carry "forty minutes".
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "minutes" clear.
+2. Talking speed now, as in the missing 8 o'clock order.
 3. Keep this wording: The order is forty minutes late. I would like a refund
-4. If you stall, say Let me think, then finish the line.
+4. If "minutes" slips, pause, say Let me think, finish.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** A gesture cannot say "forty minutes" to the support agent. Use the sentence.
 :::
 
-4. Turn it into a question.
+4. End with the question the support agent has to answer.
 
 :::answer
-**Answer:** Model: What can you do today? Stop after the question. Do not answer it yourself.
+**Answer:** Model: What can you do today? Put it to the support agent and stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "today".
+2. Full pace, "forty minutes" still clear.
 3. Keep this wording: What can you do today?
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "today".
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** In the missing 8 o'clock order, the pause after the question is where the support agent answers. Do not fill it.
 :::
 
-5. Repair the wrong line.
+5. Repair it: someone in the missing 8 o'clock order just said the wrong version.
 
 :::answer
 **Answer:** Model: The order is forty minutes late. I would like a refund. Useless lands on them. Forty minutes lands on the fact.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "minutes" land — forty, not vague.
+2. Normal pace, as if to the support agent.
 3. Keep this wording: The order is forty minutes late. I would like a refund
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "minutes" and finish — forty, not vague.
 
 **Edges:** Useless lands on them. Forty minutes lands on the fact.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Two lines: the main one, then the 8:40 time.
 
 :::answer
 **Answer:** Model: The order is late. I would like a refund. It is 8:40. Refund or a replacement. Pick one. Do not stall by asking for both.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "replacement" clear.
+2. Talking speed now, as in the missing 8 o'clock order.
 3. Keep this wording: The order is late. I would like a refund. It is 8:40.
-4. If you stall, say Let me think, then finish the line.
+4. If "replacement" slips, pause, say Let me think, finish.
 
 **Edges:** Refund or a replacement. Pick one. Do not stall by asking for both.
 :::
 
 ## Assignment
 
-Today, say "The order is late. I would like a refund" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Refund or a replacement. Pick one. Do not stall by asking for both.
+Use it today: "The order is late. I would like a refund" to the support agent, plus the 8:40 time. One recording, one listen, fix "forty minutes" only. Refund or a replacement. Pick one. Do not stall by asking for both.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+What is my rescue line for the missing 8 o'clock order?
 ---
 Keep this line ready: "The order is late. I would like a refund". The order is late. You want a refund. No shouting. A delivery, a shop, or the office. Fact, impact, ask. Do not attack the person.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Freeze in the missing 8 o'clock order? "Let me think," then back to "forty minutes" — same line, no new story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+In the missing 8 o'clock order, what comes first — Fact or Impact?
 ---
 The order was due at 8. It is 8:40. The food is not here. I would like a refund or a fresh order.
 
@@ -335,34 +337,34 @@ Worst service ever does not pull an agent off a script. A time and an order id d
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"This is worst service, you people…" feels close enough in the missing 8 o'clock order. Why change?
 ---
 Useless lands on them. Forty minutes lands on the fact. The line to keep is: "The order is forty minutes late. I would like a refund".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Understood is not the same as clear: in the missing 8 o'clock order, the guess is where the refund waits behind a fight.
 :::
 
 :::qa
-What is one version of this line at work?
+Work version, please — the one for the support agent.
 ---
-Use this with a teammate or a manager. The line is: "The build has been red since noon. I need a decision, not another status".
+At work, for the support agent. The line is: "The build has been red since noon. I need a decision, not another status".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+One line for the support agent, then wait. Extra detail is how the refund waits behind a fight.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+And outside work, at the torn bag at the counter?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "This is not what I paid for. The bag is torn". Use this at home, with family or the people you live with. Say: "The tap is still leaking. Please send someone tomorrow".
+Outside, at the torn bag at the counter. Say: "This is not what I paid for. The bag is torn". Home version — the leaking tap. Say: "The tap is still leaking. Please send someone tomorrow".
 
 You can also use the short turn: The order was due at 8 It is 8:40 The food is not here I would like a refund
 :::
 
 :::qa
-What do I say if I forget a word?
+"refund" slips my mind in the missing 8 o'clock order. Then what?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Say "Let me think," then a plain word for "refund". The perfect noun is not coming to the missing 8 o'clock order.
 
-You can also ask: "What can you do today?" Giving the other person a turn buys you a second.
+You can also ask: "What can you do today?" Their answer gives you time to find "refund".
 :::
 

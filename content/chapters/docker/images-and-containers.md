@@ -18,6 +18,8 @@ Agar aap image aur container ko ek hi cheez samajh lenge, to kabhi template ko r
 
 ## Definition
 
+Ek analogy se shuru karte hain: saacha (mould) ek hota hai, usse bani murtiyaan kai hoti hain. Ek murti toot jaaye to saacha nahi tootta, aur saache ko chalaya nahi jaata. Image wahi saacha hai, container usse bani ek murti hai.
+
 Image ek read-only template hai jisme file layers aur startup config hoti hai—jaise kaun si command chalegi, kaun se env vars honge, aur app kis port par listen karega. English mein isko image kehte hain, aur yeh khud koi chalta hua process nahi hota. Iski pehchaan naam aur tag se hoti hai, jaise `nginx:1.27`, ya phir digest se, jo uske content ka hash hota hai.
 
 Container us image ka ek running ya stopped instance hota hai. Uske paas apni ek writable layer, apna main process, aur default mein apna network namespace hota hai. Ek chhota example dekhein: `docker run --name web -p 8080:80 nginx:1.27` ek naya container banata hai, jahan image template ki tarah unchanged rehti hai aur instance alag se start hota hai.

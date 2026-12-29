@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Elasticsearch is like a library that keeps a word-by-word index card for every book, so finding a line does not mean reading every shelf. The catalogue rules decide whether a name is filed whole or split into words.
+
 Elasticsearch stores JSON documents and indexes them for fast search. An index is a collection of documents—similar to a database table where each row is a JSON object, such as a single log line—as explained in [index basics](https://www.elastic.co/docs/manage-data/data-store/index-basics). Every example here is a static learning model rather than a live cluster.
 
 A mapping defines the data type of each field: in our sample, `cid`, `level`, and `service` are `keyword` fields for exact matching, `msg` is `text` for full-text word search, and `@timestamp` is a `date`. No document count, shard count, or cluster health color is measured here, and the Amazon card is simply a homepage reference.

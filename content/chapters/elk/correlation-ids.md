@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Correlation id ek hi hospital visit ki har counter slip pe lagi ek token number jaisi hoti hai. Aap kitne bhi counter ghumo, slips ko ek visit ki kahani mein wapas joda ja sakta hai.
+
 Correlation ID ek single request ka unique naam hota hai, jise API gateway request aate hi banata hai aur header ke zariye har downstream service tak bhejta hai. Jab har service apni har log line mein wahi ID print karti hai, to aap checkout, payment, aur notification ke sabhi logs ek saath dhoondh sakte ho. Yahan `ord-1042` sirf ek placeholder hai, PhonePe ka koi asli payment ID nahi, aur yeh page Elasticsearch start nahi karti.
 
 User ID ko kabhi correlation ID mat samajhna: ek user din mein kai requests bhejta hai, isliye agar aap sirf `user_id` log karoge to aaj ki failed request aur kal ki successful request aapas mein mix ho jayengi. Request ki `cid` hamesha alag JSON field mein rakho, aur logs mein kabhi secrets, passwords, ya customer body mat daalna.

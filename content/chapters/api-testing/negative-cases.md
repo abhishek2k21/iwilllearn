@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Negative case jaan-boojh kar taale mein galat chaabi ghumane jaisa hota hai, taaki saabit ho ki taala use mana karta hai. Agar galat chaabi se bhi darwaaza khul jaaye, to taala toota hai, suvidha nahi hai.
+
 Happy path fee 40 pe 201 dikhata hai. Kharab fee pe bhi 201 aa jaaye to aap use pass keh dete ho, kyunki number green hai. Negative case ulta expect karta hai. Missing fee 400 hai, empty fee 400 hai, aur negative fee bhi 400 hai. Asli job mein galat input ka 201 galat fee bana deta hai, isliye expected 4xx hota hai, success nahi hota. Interviewer poochta hai ki 201 negative row pe fail kyun hai.
 
 ## Definition

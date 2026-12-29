@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I will look into the bug after lunch". After lunch you will investigate the bug. Look into means investigate. A phrasal verb is a verb plus a small word, with a meaning of its own. Look into, call back, roll back, figure out, pick up, follow up. Keep each one inside a work line. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+A bug report has come in and you say, "I will see the bug after lunch"; your senior smiles slightly. Investigating takes look into: "I will look into the bug after lunch." Small words, exact meaning.
+
+The first line in this chapter is: "I will look into the bug after lunch". After lunch you will investigate the bug. Look into means investigate. A phrasal verb is a verb plus a small word, with a meaning of its own. Look into, call back, roll back, figure out, pick up, follow up. Keep each one inside a work line. The rule comes after the line. Say it with your mouth first. While promising to investigate a bug after lunch like a senior would, nobody waits for a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I look forward the meeting" into "I look forward to the meeting". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I will look into the bug after lunch". After lunch you will investigate the bug. Look into means investigate.
 
-A phrasal verb is a verb plus a small word, with a meaning of its own. Look into, call back, roll back, figure out, pick up, follow up. Keep each one inside a work line. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+A phrasal verb is a verb plus a small word, with a meaning of its own. Look into, call back, roll back, figure out, pick up, follow up. Keep each one inside a work line. Today, try it once while promising to investigate a bug after lunch like a senior would, then stop. Leave a senior hearing see the bug with the point, not a grammar label. Translating? Restart from look into.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Flow: verb plus small word, one meaning, kept inside a work line. Use your actual point's line for promising to investigate a bug after lunch like a senior would, not the next.
 
-Look into: Investigate. Look into the bug. Call back: A return call. Call you back. Roll back: The previous version. Roll back the release. Follow up: A later reminder. Follow up on Friday. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I will look into the bug after lunch" again.
+Look into: Investigate. Look into the bug. Call back: A return call. Call you back. Roll back: The previous version. Roll back the release. Follow up: A later reminder. Follow up on Friday. Say that point's line, then let a senior hearing see the bug react. If you stall, use "Let me think." and then say "I will look into the bug after lunch" again.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Look into the bug. Not I look forward the meeting. I look forward to the meeting
 
 Roll back the release means return to the previous version.
 
-Roll back the release means return to the previous version. Follow up means a later reminder. Pick up the call means answer the phone. Figure out means find the answer by thinking. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I will look into the bug after lunch".
+Roll back the release means return to the previous version. Follow up means a later reminder. Pick up the call means answer the phone. Figure out means find the answer by thinking. Say it slow once, then normal, look into clear both times. If you stall, say "Let me think." and then return to "I will look into the bug after lunch".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Whole turn: look into the bug, figure out the flaky test, look forward to the meeting, call back in ten. Enough; do not read it.
 
-Here is the turn: I will look into the bug after lunch. I will call you back in ten minutes. We may need to roll back the release. I will follow up on Friday. Then ask: Can you look into it today? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I will look into the bug after lunch. I will call you back in ten minutes. We may need to roll back the release. I will follow up on Friday. Then ask: Can you look into it today? That covers promising to investigate a bug after lunch like a senior would; add more only if asked.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Fit it to the ears present: a senior hearing see the bug, a teammate waiting on a callback, and a manager reading follow-up.
 
-Office: "I cannot figure out why the test is flaky." Street: "Please pick up. I am at the gate." Home: "I will figure out dinner after this call." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I cannot figure out why the test is flaky." Street: "Please pick up. I am at the gate." Home: "I will figure out dinner after this call." Use the figure-out-flaky version for a teammate. Outside, use the pick-up-at-the-gate version outside. At home, use the figure-out-dinner version at home. Practise one today: the figure-out-flaky version for a teammate.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I cannot figure out why the test is flaky." Street: "Please pick up. I 
 
 Do not keep "I look forward the meeting". Keep "I look forward to the meeting".
 
-Look forward takes to. If you drop to, the line sounds unfinished. Do not say "I will look the bug". Say "I will look into the bug". Into is required when you mean investigate. Do not say "Please call me back again again". Say "Please call me back". Back already means a return call. Again is extra. Do not say "We need to roll the release". Say "We need to roll back the release". Roll alone is a different meaning. Roll back is the previous version. The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Look forward takes to. If you drop to, the line sounds unfinished. Do not say "I will look the bug". Say "I will look into the bug". Into is required when you mean investigate. Do not say "Please call me back again again". Say "Please call me back". Back already means a return call. Again is extra. Do not say "We need to roll the release". Say "We need to roll back the release". Roll alone is a different meaning. Roll back is the previous version. Word-for-word translation causes it; hear "I look forward to the…" in your voice instead.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Repair: slip once, "I look forward to the…" twice, stress look into.
 
 If you stall on the repair, say "Let me think." and then "I will look into the bug after lunch". A phrasal verb is fine with a client when the meaning is plain. Do not stack three of them in one line.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Hear the slip, overwrite it: two fix passes, reason between, so it sticks.
 
 ### 5.1 The slip and the fix
 
@@ -97,130 +99,130 @@ line: Please call me back | Back already means a return call. Again is extra.
 line: We need to roll back the release | Roll alone is a different meaning. Roll back is the previous version.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Play, repeat in the gap, check look into, next line.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Five to ten lines, a fraction behind the voice. If look into blurs, drop to 0.75×.
 
 :::speak
 voice: en-US
 line: I will look into the bug after lunch. | After lunch you will investigate the bug. Look into means investigate.
-line: I cannot figure out why the test is flaky. | Use this with a teammate or a manager.
-line: Please pick up. I am at the gate. | Use this outside, with a driver, a shop, or a stranger.
-line: I will figure out dinner after this call. | Use this at home, with family or the people you live with.
+line: I cannot figure out why the test is flaky. | Use the figure-out-flaky version for a teammate.
+line: Please pick up. I am at the gate. | Outside, use the pick-up-at-the-gate version outside.
+line: I will figure out dinner after this call. | At home, use the figure-out-dinner version at home.
 line: I look forward to the meeting. | Look forward takes to. If you drop to, the line sounds unfinished.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Can you look into it today? | Ask this back so the other person has a turn.
-line: I will call you back in ten minutes. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | Buy a second, then land on look into.
+line: Can you look into it today? | Ask this back so a senior hearing see the bug carries the next turn.
+line: I will call you back in ten minutes. | Second move of the turn (figure out the flaky test); add it only while they listen.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Checklist: look into clear, breath after lunch, ending kept. One note only.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "I will look into the bug after lunch". After lunch you will investigate the bug. Look into means investigate.
 - **2. How the line is built.** Do not say look the bug when you mean investigate.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Whole turn: look into the bug, figure out the flaky test, look forward to the meeting, call back in ten. Enough; do not read it.
 - **4. The mistake and the repair.** Do not keep "I look forward the meeting". Keep "I look forward to the meeting".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep look into clear; same scene throughout.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Promise to look into the bug after lunch.
 
 :::answer
-**Answer:** Model: I will look into the bug after lunch. Do not change your city or your job in this first pass.
+**Answer:** Model: I will look into the bug after lunch. Keep look into clear; same scene throughout.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "I will look into…" — look into clear.
+2. Normal pace, look into still clear.
 3. Keep this wording: I will look into the bug after lunch
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from look into.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep look into clear; same scene throughout.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Say you cannot figure out why the test is flaky.
 
 :::answer
-**Answer:** Model: I cannot figure out why the test is flaky. If an ending drops, say the line twice.
+**Answer:** Model: I cannot figure out why the test is flaky. If look into drops, repeat this line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "I cannot figure out…" — flaky clear.
+2. Normal pace, flaky still clear.
 3. Keep this wording: I cannot figure out why the test is flaky
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from flaky.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If look into drops, repeat this line.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say you look forward to the meeting, particle included.
 
 :::answer
-**Answer:** Model: I look forward to the meeting. A head shake is not a sentence.
+**Answer:** Model: I look forward to the meeting. Say the no aloud; a gesture will not carry look into.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "I look forward to…" — meeting clear.
+2. Normal pace, meeting still clear.
 3. Keep this wording: I look forward to the meeting
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from meeting.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no aloud; a gesture will not carry look into.
 :::
 
-4. Turn it into a question.
+4. Ask whether they can look into it today.
 
 :::answer
-**Answer:** Model: Can you look into it today? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Can you look into it today? Wait after asking a senior hearing see the bug; their turn next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Can you look into…" — look into clear.
+2. Normal pace, look into still clear.
 3. Keep this wording: Can you look into it today?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from look into.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Wait after asking a senior hearing see the bug; their turn next.
 :::
 
-5. Repair the wrong line.
+5. Repair see-the-bug into the look-forward line.
 
 :::answer
 **Answer:** Model: I look forward to the meeting. Look forward takes to. If you drop to, the line sounds unfinished.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "I look forward to…" — meeting clear.
+2. Normal pace, meeting still clear.
 3. Keep this wording: I look forward to the meeting
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from meeting.
 
 **Edges:** Look forward takes to. If you drop to, the line sounds unfinished.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Promise the bug check, then a call back in ten minutes.
 
 :::answer
 **Answer:** Model: I will look into the bug after lunch. I will call you back in ten minutes. A phrasal verb is fine with a client when the meaning is plain. Do not stack three of them in one line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "I will look into…" — look into clear.
+2. Normal pace, look into still clear.
 3. Keep this wording: I will look into the bug after lunch. I will call you back in ten minutes.
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from look into.
 
 **Edges:** A phrasal verb is fine with a client when the meaning is plain. Do not stack three of them in one line.
 :::
 
 ## Assignment
 
-Today, say "I will look into the bug after lunch" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. A phrasal verb is fine with a client when the meaning is plain. Do not stack three of them in one line.
+Today, say "I will look into the bug after lunch" to a senior hearing see the bug, then the turn's next move. One take; redo only look into if rushed. A phrasal verb is fine with a client when the meaning is plain. Do not stack three of them in one line.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+Freeze while promising to investigate a bug after lunch like a senior would — which line first?
 ---
 Keep this line ready: "I will look into the bug after lunch". After lunch you will investigate the bug. Look into means investigate. A phrasal verb is a verb plus a small word, with a meaning of its own. Look into, call back, roll back, figure out, pick up, follow up. Keep each one inside a work line.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall? "Let me think." Then back to look into, same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order: verb plus small word, one meaning, kept inside a work line?
 ---
 Do not say look the bug when you mean investigate. Look into the bug. Not I look forward the meeting. I look forward to the meeting. To is required there.
 
@@ -228,34 +230,34 @@ Roll back the release means return to the previous version. Follow up means a la
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People guess past "I look forward the…". Why drop it?
 ---
 Look forward takes to. If you drop to, the line sounds unfinished. The line to keep is: "I look forward to the meeting".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing fails eventually: see sounds like looking; look into promises investigating. The fix removes the guess.
 :::
 
 :::qa
-What is one version of this line at work?
+Version for a teammate?
 ---
-Use this with a teammate or a manager. The line is: "I cannot figure out why the test is flaky".
+Use the figure-out-flaky version for a teammate. The line is: "I cannot figure out why the test is flaky".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That look into line suffices; blocker only if needed.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Outside version: the pick-up-at-the-gate version outside?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "Please pick up. I am at the gate". Use this at home, with family or the people you live with. Say: "I will figure out dinner after this call".
+Outside, use the pick-up-at-the-gate version outside. Say: "Please pick up. I am at the gate". At home, use the figure-out-dinner version at home. Say: "I will figure out dinner after this call".
 
 You can also use the short turn: I will look into the bug after lunch I will call you back in ten minutes We may need to roll back the release I will follow up on Friday
 :::
 
 :::qa
-What do I say if I forget a word?
+Word vanishes while promising to investigate a bug after lunch like a senior would — then what?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Describe it by its job; keep look into in view.
 
-You can also ask: "Can you look into it today?" Giving the other person a turn buys you a second.
+You can also ask: "Can you look into it today?" Handing them the turn buys that second.
 :::
 

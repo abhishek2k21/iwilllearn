@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Today I will show why checkout failed, what we changed, and what I need from you". Three parts: why checkout failed, what changed, and what you need from them. Do not read the slide. The slide holds a number. Your mouth holds the line. One number is enough. Finish on time. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The demo is about to start and everyone is quiet at the first slide, because nobody knows what today holds. Lay out the whole path in the first line: "Today I will show why checkout failed, what we changed, and what I need from you."
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will read every bullet on the slide" into "Checkout failed for an hour. We rolled back. I need a decision on the tax rule". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The line to carry for the decision opener is: "Today I will show why checkout failed, what we changed, and what I need from you". Three parts: why checkout failed, what changed, and what you need from them. Do not read the slide. The slide holds a number. Your mouth holds the line. One number is enough. Finish on time. Say 'need from you' before you explain the decision opener. The tax-rule manager will not wait for a chart.
+
+Practice order: 'need from you', the decision opener, three listeners, "I will read every bullet on the slide" repaired as "Checkout failed for an hour. We rolled back. I need a decision on the tax rule". One take; judge the decision ask.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "Today I will show why checkout failed, what we changed, and what I need from you". Three parts: why checkout failed, what changed, and what you need from them.
+Open with the decision opener: "Today I will show why checkout failed, what we changed, and what I need from you". Three parts: why checkout failed, what changed, and what you need from them.
 
-Do not read the slide. The slide holds a number. Your mouth holds the line. One number is enough. Finish on time. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Do not read the slide. The slide holds a number. Your mouth holds the line. One number is enough. Finish on time. Try it today on the tax-rule manager: the line, then silence. What must land is failure plus decision. If you start translating, restart at 'need from you' instead of explaining the decision opener.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Walk the flow until the decision opener is the point you are on. One point off and 'need from you' misleads the tax-rule manager.
 
-Promise: Why, what changed, what you need. Number: One number: one hour, forty minutes. Ask: A decision or help, then stop. Time: Finish at the time you named. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Today I will show why checkout failed, what we changed, and what I need from you" again.
+Promise: Why, what changed, what you need. Number: One number: one hour, forty minutes. Ask: A decision or help, then stop. Time: Finish at the time you named. One point, one line. If the decision ask slips, pause with "Let me think." and re-enter at "Today I will show why checkout failed, what we changed, and what I need from you".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ The body is problem, change, proof. The close is the ask, then a stop. Keep time
 
 If time runs short, keep the proof and cut the story.
 
-If time runs short, keep the proof and cut the story. A story without a number is thin. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Today I will show why checkout failed, what we changed, and what I need from you".
+If time runs short, keep the proof and cut the story. A story without a number is thin. One slow pass, one natural pass. If the decision opener wobbles, "Let me think." and back to "Today I will show why checkout failed, what we changed, and what I need from you".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+The turn is four lines: enough for failure plus decision, no notes.
 
-Here is the turn: Checkout failed for an hour. We rolled back the release. The bad tax rule is fixed. I need a decision before Friday. Then ask: What do you need from us before Friday? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Said to the tax-rule manager, it runs: Checkout failed for an hour. We rolled back the release. The bad tax rule is fixed. I need a decision before Friday. Then ask: What do you need from us before Friday? Stop there: The tax-rule manager now has failure plus decision. More detail waits for a question.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Failure plus decision does not change. The wording bends for the tax-rule manager, the gate-route traveller, then family sorting the trip.
 
-Office: "I will take eight minutes, then questions." Street: "The short version: left gate, five minutes, then the metro." Home: "Three things about the trip: train, hotel time, who pays." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I will take eight minutes, then questions." Street: "The short version: left gate, five minutes, then the metro." Home: "Three things about the trip: train, hotel time, who pays." That version is for the tax-rule manager. Outside work, that one fits the gate-route traveller. At home, save that one for family sorting the trip. Today, use only the line for the gate-route traveller. Stacking all three teaches none of them.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I will take eight minutes, then questions." Street: "The short version:
 
 Do not keep "I will read every bullet on the slide". Keep "Checkout failed for an hour. We rolled back. I need a decision on the tax rule".
 
-Reading bullets makes people look at the slide and stop listening to you.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Reading bullets makes people look at the slide and stop listening to you.  That slip is the old habit. Keep 'need from you' loaded so the decision ask survives.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+One slip pass, two right passes. End on the decision ask, clean.
 
-If you stall on the repair, say "Let me think." and then "Today I will show why checkout failed, what we changed, and what I need from you". If a stay comes up in a trip update, say the time, not a review of the place.
+If the repair stalls, "Let me think." covers the gap before "Today I will show why checkout failed, what we changed, and what I need from you". If a stay comes up in a trip update, say the time, not a review of the place.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+One loud slip, two right passes. The reason guards the decision ask when tired.
 
 ### 5.1 The slip and the fix
 
@@ -88,130 +90,130 @@ voice: en-US
 line: Checkout failed for an hour. We rolled back. I need a decision on the tax rule | Reading bullets makes people look at the slide and stop listening to you.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Speaker first, your voice after. Repeat 'need from you' before reading on.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Speak just behind the recording, line by line, through the decision opener. Do not wait for a whole paragraph. Slow to 0.75× when you freeze; finish at 1×.
 
 :::speak
 voice: en-US
 line: Today I will show why checkout failed, what we changed, and what I need from you. | Three parts: why checkout failed, what changed, and what you need from them.
-line: I will take eight minutes, then questions. | Use this with a teammate or a manager.
-line: The short version: left gate, five minutes, then the metro. | Use this outside, with a driver, a shop, or a stranger.
-line: Three things about the trip: train, hotel time, who pays. | Use this at home, with family or the people you live with.
+line: I will take eight minutes, then questions. | For the tax-rule manager.
+line: The short version: left gate, five minutes, then the metro. | For the gate-route traveller.
+line: Three things about the trip: train, hotel time, who pays. | For family sorting the trip.
 line: Checkout failed for an hour. We rolled back. I need a decision on the tax rule. | Reading bullets makes people look at the slide and stop listening to you.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: What do you need from us before Friday? | Ask this back so the other person has a turn.
-line: We rolled back the release. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | A pause before 'need from you', then finish it.
+line: What do you need from us before Friday? | Hand the turn to the gate-route traveller.
+line: We rolled back the release. | Extra detail on failure plus decision; add it if asked.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+For the decision opener, the checklist is short: steady pace, the decision ask landed, commas breathed at. Note one thing and stop.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "Today I will show why checkout failed, what we changed, and what I need from you". Three parts: why checkout failed, what changed, and what you need from them.
+- **1. Say the line first.** 'need from you', like this: "Today I will show why checkout failed, what we changed, and what I need from you". Three parts: why checkout failed, what changed, and what you need from them.
 - **2. How the line is built.** The opening makes three promises.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The turn is four lines: enough for failure plus decision, no notes.
 - **4. The mistake and the repair.** Do not keep "I will read every bullet on the slide". Keep "Checkout failed for an hour. We rolled back. I need a decision on the tax rule".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep 'need from you' unchanged this pass.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'need from you' to the tax-rule manager.
 
 :::answer
-**Answer:** Model: Today I will show why checkout failed, what we changed, and what I need from you. Do not change your city or your job in this first pass.
+**Answer:** Model: Today I will show why checkout failed, what we changed, and what I need from you. Keep 'need from you' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'need from you', slowly; watch the decision ask.
+2. Talking pace, for the tax-rule manager.
 3. Keep this wording: Today I will show why checkout failed, what we changed, and what I need from you
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'need from you'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'need from you' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the tax-rule manager.
 
 :::answer
-**Answer:** Model: I will take eight minutes, then questions. If an ending drops, say the line twice.
+**Answer:** Model: I will take eight minutes, then questions. Blurred the decision ask? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the tax-rule manager.
+2. Normal pace; the decision opener unchanged.
 3. Keep this wording: I will take eight minutes, then questions
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the decision opener? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred the decision ask? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean the decision opener line, once.
 
 :::answer
-**Answer:** Model: Checkout failed for an hour. We rolled back. I need a decision on the tax rule. Say it once, clearly, and stop.
+**Answer:** Model: Checkout failed for an hour. We rolled back. I need a decision on the tax rule. One clean pass at the decision opener, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land the decision ask.
+2. Normal pace; do not rush the decision ask.
 3. Keep this wording: Checkout failed for an hour. We rolled back. I need a decision on the tax rule
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the decision ask? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at the decision opener, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the gate-route traveller; hand over the turn.
 
 :::answer
-**Answer:** Model: What do you need from us before Friday? Stop after the question. Do not answer it yourself.
+**Answer:** Model: What do you need from us before Friday? After the question, let the gate-route traveller answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the gate-route traveller again at normal pace; leave the gap empty.
 3. Keep this wording: What do you need from us before Friday?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the decision opener? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the gate-route traveller answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "I will read every bullet on the slide" out loud.
 
 :::answer
 **Answer:** Model: Checkout failed for an hour. We rolled back. I need a decision on the tax rule. Reading bullets makes people look at the slide and stop listening to you.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: Checkout failed for an hour. We rolled back. I need a decision on the tax rule
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair the decision ask.
 
 **Edges:** Reading bullets makes people look at the slide and stop listening to you.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Failure plus decision, plus one detail.
 
 :::answer
 **Answer:** Model: Today I will show why checkout failed, what we changed, and what I need from you. We rolled back the release. If a stay comes up in a trip update, say the time, not a review of the place.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Failure plus decision, slowly, two lines.
+2. Both lines at talking pace: failure plus decision.
 3. Keep this wording: Today I will show why checkout failed, what we changed, and what I need from you. We rolled back the release.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land the decision ask.
 
 **Edges:** If a stay comes up in a trip update, say the time, not a review of the place.
 :::
 
 ## Assignment
 
-Today, say "Today I will show why checkout failed, what we changed, and what I need from you" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. If a stay comes up in a trip update, say the time, not a review of the place.
+Today's rep: "Today I will show why checkout failed, what we changed, and what I need from you" out loud to the tax-rule manager, one detail after it, one recording. Judge the decision ask and stop. If a stay comes up in a trip update, say the time, not a review of the place.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'need from you'. First line?
 ---
 Keep this line ready: "Today I will show why checkout failed, what we changed, and what I need from you". Three parts: why checkout failed, what changed, and what you need from them. Do not read the slide. The slide holds a number. Your mouth holds the line. One number is enough. Finish on time.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+A freeze is not a failure: "Let me think.", then 'need from you' again. The tax-rule manager would rather wait than hear a new story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does the decision opener sit?
 ---
 The opening makes three promises. The body is problem, change, proof. The close is the ask, then a stop. Keep time for questions.
 
@@ -219,34 +221,34 @@ If time runs short, keep the proof and cut the story. A story without a number i
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"I will read every bullet on the slide" feels close enough. Why change it?
 ---
 Reading bullets makes people look at the slide and stop listening to you. The line to keep is: "Checkout failed for an hour. We rolled back. I need a decision on the tax rule".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Being understood through the slip costs the gate-route traveller a guess every time. 'need from you' spends that effort once, on the decision ask.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use the decision opener with the tax-rule manager?
 ---
-Use this with a teammate or a manager. The line is: "I will take eight minutes, then questions".
+That version is for the tax-rule manager. The line is: "I will take eight minutes, then questions".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+Send the tax-rule manager that line and stop. Extra lines dilute the decision ask.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the gate-route traveller or family sorting the trip, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "The short version: left gate, five minutes, then the metro". Use this at home, with family or the people you live with. Say: "Three things about the trip: train, hotel time, who pays".
+Outside work, that one fits the gate-route traveller. Say: "The short version: left gate, five minutes, then the metro". At home, save that one for family sorting the trip. Say: "Three things about the trip: train, hotel time, who pays".
 
 You can also use the short turn: Checkout failed for an hour We rolled back the release The bad tax rule is fixed I need a decision before Friday
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'need from you'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." first; then a simple word that keeps failure plus decision moving. The exact noun can arrive later.
 
-You can also ask: "What do you need from us before Friday?" Giving the other person a turn buys you a second.
+You can also ask: "What do you need from us before Friday?" Handing the gate-route traveller that turn also buys you a second to find the decision ask.
 :::
 

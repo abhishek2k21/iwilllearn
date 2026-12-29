@@ -18,6 +18,8 @@ Ek single-stage JDK image compiler, source code, aur Maven cache ko production c
 
 ## Definition
 
+Ek analogy se shuru karte hain: khana kitchen mein banta hai, lekin dining table par sirf plate jaati hai — chulha aur bartan kitchen mein hi rehte hain. Multi-stage build bhi aisa hi hai: compiler build stage mein rehta hai, final image mein sirf jar jaata hai.
+
 Multi-stage Dockerfile mein ek se zyada `FROM` instructions hoti hain. English mein isko multi-stage build kehte hain. Pehla stage build karta hai aur usme JDK, Maven, aur source code ho sakte hain, jabki aakhri `FROM` ek nayi image shuru karta hai jisme aksar sirf JRE hota hai. `COPY --from=build` purane stage se sirf jar copy karta hai, isliye jo aap copy nahi karte woh final image mein nahi jaata (stage ka naam `AS build` se milta hai).
 
 Ek chhota example dekhein: pehle `FROM eclipse-temurin:21-jdk AS build`, phir `FROM eclipse-temurin:21-jre`, aur phir `COPY --from=build /src/target/app.jar app.jar`. Doosra `FROM` pehle ke upar layer nahi jodta, balki ek naya stack shuru karta hai.

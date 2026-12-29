@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Scrum events are like the fixed beats of a relay race: plan the leg, check in briefly, show the result, and review the handover. Each beat has one job, so none turns into a general meeting.
+
 Four meetings feel the same when none of them has a written job. Planning turns into status, the standup turns into a novel, and the retro turns into a list of complaints. An interviewer asks what to say in the standup and how many changes a retro should pick. Where you'll see this in a real job: planning makes refund status the sprint goal, the standup names a stuck test account, the review shows the page, and the retro writes one habit for the next sprint.
 
 ## Definition

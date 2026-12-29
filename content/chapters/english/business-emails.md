@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I am writing to confirm Friday's demo at 4". Friday 4 baje ka demo confirm kar raha hoon. Pehli line kaam hai. Subject mein kaam. Pehli line mein ask ya confirm. Ek context sentence. Deadline. Thank you. Dear Sir aur hope this finds you well ki zaroorat nahi. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Client ko Friday demo confirm karna hai, par email mein "please do the needful" likh kar aap ruk gaye. Reader ko kaam aur time chahiye, purani formal line nahi. Seedha likho: "I am writing to confirm Friday's demo at 4." Phir reply ki date do.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Dear Sir, I hope this email finds you well. As per our discussion, please do the needful" ki jagah "I am writing to confirm Friday's demo at 4. Please reply by Thursday noon". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Is chapter ki pehli line yeh hai: "I am writing to confirm Friday's demo at 4". Friday 4 baje ka demo confirm kar raha hoon. Pehli line kaam hai. Subject mein kaam. Pehli line mein ask ya confirm. Ek context sentence. Deadline. Thank you. Dear Sir aur hope this finds you well ki zaroorat nahi. "Thursday noon" ko Friday demo confirmation mein bolke dekho; rule uske baad aata hai.
+
+Friday demo confirmation ka order: pehle line, phir line kaise banti hai, phir teen jagah, phir galat line ko sahi line mein badlo: "Dear Sir, I hope this email finds you well. As per our discussion, please do the needful" ki jagah "I am writing to confirm Friday's demo at 4. Please reply by Thursday noon". Ek take kaafi hai — "Thursday noon" suno, sudharo, khatam.
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I am writing to confirm Friday's demo at 4". Friday 4 baje ka demo confirm kar raha hoon. Pehli line kaam hai.
 
-Subject mein kaam. Pehli line mein ask ya confirm. Ek context sentence. Deadline. Thank you. Dear Sir aur hope this finds you well ki zaroorat nahi. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Subject mein kaam. Pehli line mein ask ya confirm. Ek context sentence. Deadline. Thank you. Dear Sir aur hope this finds you well ki zaroorat nahi. Client pe aaj try karo aur wahin ruk jao. Unhe "Thursday noon" clear chahiye, rule ka naam nahi.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Bolne se pehle Friday demo confirmation mein apna step pehchano; galat step pe "Thursday noon" ajeeb lagega.
 
-Subject: Subject mein time ya kaam. First: Pehli line confirm ya ask. Context: Ek sentence context. When: Kab tak reply. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Subject: Subject mein time ya kaam. First: Pehli line confirm ya ask. Context: Ek sentence context. When: Kab tak reply. Ek step, ek line. Friday demo confirmation mein ruko to ek second lo, phir "Thursday noon" bolo.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ Body: I am writing to confirm Friday's demo at 4. We will cover the refund fix. 
 
 As per our discussion do the needful mat likho.
 
-As per our discussion do the needful mat likho. Jo chahiye woh bolo: Please confirm the time. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I am writing to confirm Friday's demo at 4" pe wapas aao.
+As per our discussion do the needful mat likho. Jo chahiye woh bolo: Please confirm the time. Do pass: pehle sambhal ke, phir natural. Doosra pass hi Friday demo confirmation wala hai.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line mein Friday demo confirmation poora hota hai. Notes band — client wait kar raha hai.
 
 Subject time batata hai, pehli line confirm, refund fix cover hoga, sawal Thursday noon tak. English mein wahi turn: Subject: Friday demo at 4. I am writing to confirm the demo. We will cover the refund fix. Please send questions by Thursday noon. Phir sawal: What do you need from me, and by when? Aapse kya chahiye, aur kab tak.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Friday demo confirmation mein fact wahi, sunne wale teen — line badlegi, "Thursday noon" nahi.
 
-Office: "Please reply by Thursday noon so I can lock the room." — Thursday noon tak reply, taaki room lock ho. Street: "I am writing to say the cab receipt is attached." — Cab receipt attach hai. Seedha. Home: "I am writing to confirm dinner at 8 at our place." — Dinner 8 baje, hamare yahan. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Please reply by Thursday noon so I can lock the room." — Thursday noon tak reply, taaki room lock ho. Street: "I am writing to say the cab receipt is attached." — Cab receipt attach hai. Seedha. Home: "I am writing to confirm dinner at 8 at our place." — Dinner 8 baje, hamare yahan. Aaj ek hi sunne wala — client se shuru karo. Teenon ek saath matlab koi nahi.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "Please reply by Thursday noon so I can lock the room." — Thursday noo
 
 "Dear Sir, I hope this email finds you well. As per our discussion, please do the needful" mat bolo. "I am writing to confirm Friday's demo at 4. Please reply by Thursday noon" bolo.
 
-Pehli line khali hai aur needful kaam ka naam nahi leta.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Pehli line khali hai aur needful kaam ka naam nahi leta.  Yeh translated isliye lagta hai kyunki hai hi. Client ke saamne yahin padhne wale ko kaam aur time nahi milta.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+"Dear Sir, I hope this…" ek baar, repair do baar — doosri repair hi Friday demo confirmation wali line hai.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I am writing to confirm Friday's demo at 4" bolo. Cc tabhi jab unhe action ya decision chahiye. Baaki ko mat daalo.
+Repair toote to ruko, saans lo, "Thursday noon" se dobara shuru karo. Cc tabhi jab unhe action ya decision chahiye. Baaki ko mat daalo.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip ek baar suno, repair do baar drill karo. Yahi order slip ko Friday demo confirmation mein wapas aane se rokta hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: I am writing to confirm Friday's demo at 4. Please reply by Thursday noon | Pehli line khali hai aur needful kaam ka naam nahi leta.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Speaker dabao aur gap mein "I am writing to confirm Friday's…" repeat karo. Aage mat padho.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Friday demo confirmation wali lines ko aawaz se ek beat peeche bolo, paanch se dus ek baar mein. "Thursday noon" fisle to 0.75×, phir 1×.
 
 :::speak
 voice: en-US
@@ -101,97 +103,97 @@ line: Please reply by Thursday noon so I can lock the room. | Thursday noon tak 
 line: I am writing to say the cab receipt is attached. | Cab receipt attach hai. Seedha.
 line: I am writing to confirm dinner at 8 at our place. | Dinner 8 baje, hamare yahan.
 line: I am writing to confirm Friday's demo at 4. Please reply by Thursday noon. | Pehli line khali hai aur needful kaam ka naam nahi leta.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Friday demo confirmation mein aapka pause — phir "Thursday noon" pe wapas.
 line: What do you need from me, and by when? | Aapse kya chahiye, aur kab tak.
-line: I am writing to confirm the demo. | Turn ki doosri line, detail ke liye.
+line: I am writing to confirm the demo. | Refund fix — tabhi jodo jab Client abhi saath ho.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Friday demo confirmation ke liye: "Thursday noon" pe zor, comma pe saans, refund fix dabi nahi. Ek cheez note karo aur ruk jao.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "I am writing to confirm Friday's demo at 4". Friday 4 baje ka demo confirm kar raha hoon. Pehli line kaam hai.
 - **2. Line kaise banti hai.** Subject: Friday demo at 4.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Friday demo confirmation wala turn, char line, yaad se.
 - **4. Galti aur repair.** "Dear Sir, I hope this email finds you well. As per our discussion, please do the needful" mat bolo. "I am writing to confirm Friday's demo at 4. Please reply by Thursday noon" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Friday demo confirmation mein "Thursday noon" ki hifazat karo: bina iske padhne wale ko kaam aur time nahi milta.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Friday demo confirmation apni line se kholo; "Thursday noon" pe land karo.
 
 :::answer
-**Jawab:** Model: I am writing to confirm Friday's demo at 4. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I am writing to confirm Friday's demo at 4. Is pass mein "Thursday noon" bilkul waisa hi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "writing" jaldi mat karo.
+2. Poori raftaar, "Thursday noon" ab bhi clear.
 3. Yeh shabd clear rakho: I am writing to confirm Friday's demo at 4
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "writing" pe wapas.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Friday demo confirmation mein pehle verbatim — "Thursday noon" hi woh hissa hai jo client ko sunna hai.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Ab office wala version, jo client roz sunta hai.
 
 :::answer
-**Jawab:** Model: Please reply by Thursday noon so I can lock the room. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: Please reply by Thursday noon so I can lock the room. "Thursday" nigal gaye? Line repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "Thursday" land kare.
+2. Normal raftaar, client ke saamne jaise.
 3. Yeh shabd clear rakho: Please reply by Thursday noon so I can lock the room
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "Thursday" aur khatam.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Playback pe "Thursday" check karo; dhundla matlab ek pass aur.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Ab clear version — sir hilana nahi, shabdon mein "Thursday noon".
 
 :::answer
-**Jawab:** Model: I am writing to confirm Friday's demo at 4. Please reply by Thursday noon. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I am writing to confirm Friday's demo at 4. Please reply by Thursday noon. Shabdon mein bolo; sir hilane se "Thursday noon" nahi pahunchega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "Thursday" clear rakh ke.
+2. Ab Friday demo confirmation wali raftaar pe.
 3. Yeh shabd clear rakho: I am writing to confirm Friday's demo at 4. Please reply by Thursday noon
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "Thursday" fisle to ruko, Let me think bolo, khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ishara client ko "Thursday noon" nahi bol sakta. Sentence bolo.
 :::
 
-4. Sawal banao.
+4. Us sawal pe khatam karo jiska jawab client ko dena hai.
 
 :::answer
-**Jawab:** Model: What do you need from me, and by when? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: What do you need from me, and by when? Client ke saamne rakho aur ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "What" jaldi mat karo.
+2. Poori raftaar, "Thursday noon" ab bhi clear.
 3. Yeh shabd clear rakho: What do you need from me, and by when?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "What" pe wapas.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Friday demo confirmation mein sawal ke baad ka pause hi woh jagah hai jahan client jawab deta hai. Use bharo mat.
 :::
 
-5. Galat line ko repair karo.
+5. Repair karo: Friday demo confirmation mein kisi ne abhi galat version bola.
 
 :::answer
 **Jawab:** Model: I am writing to confirm Friday's demo at 4. Please reply by Thursday noon. Pehli line khali hai aur needful kaam ka naam nahi leta.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "Thursday" land kare.
+2. Normal raftaar, client ke saamne jaise.
 3. Yeh shabd clear rakho: I am writing to confirm Friday's demo at 4. Please reply by Thursday noon
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "Thursday" aur khatam.
 
 **Edges:** Pehli line khali hai aur needful kaam ka naam nahi leta.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Do line: main wali, phir refund fix.
 
 :::answer
 **Jawab:** Model: I am writing to confirm Friday's demo at 4. I am writing to confirm the demo. Cc tabhi jab unhe action ya decision chahiye. Baaki ko mat daalo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "everyone" clear rakh ke.
+2. Ab Friday demo confirmation wali raftaar pe.
 3. Yeh shabd clear rakho: I am writing to confirm Friday's demo at 4. I am writing to confirm the demo.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "everyone" fisle to ruko, Let me think bolo, khatam karo.
 
 **Edges:** Cc tabhi jab unhe action ya decision chahiye. Baaki ko mat daalo.
 :::
@@ -203,15 +205,15 @@ Ek email likho jismein demo confirm ho. Subject, pehli line, ek context, deadlin
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Friday demo confirmation ke liye meri rescue line kya hai?
 ---
 Pehli line yeh rakho: "I am writing to confirm Friday's demo at 4". Friday 4 baje ka demo confirm kar raha hoon. Pehli line kaam hai. Subject mein kaam. Pehli line mein ask ya confirm. Ek context sentence. Deadline. Thank you. Dear Sir aur hope this finds you well ki zaroorat nahi.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Friday demo confirmation mein freeze ho to "Let me think," phir "Thursday noon" pe wapas — wahi line, nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Friday demo confirmation mein pehle kya aata hai — Subject ya First?
 ---
 Subject: Friday demo at 4. Body: I am writing to confirm Friday's demo at 4. We will cover the refund fix. Please send questions by Thursday noon. Thank you.
 
@@ -219,23 +221,23 @@ As per our discussion do the needful mat likho. Jo chahiye woh bolo: Please conf
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"Dear Sir, I hope this email…" Friday demo confirmation mein kaafi close lagta hai. Kyun badlun?
 ---
 Pehli line khali hai aur needful kaam ka naam nahi leta. Sahi line: "I am writing to confirm Friday's demo at 4. Please reply by Thursday noon".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Samajh aana aur clear hona alag hai: Friday demo confirmation mein guess hi woh jagah hai jahan padhne wale ko kaam aur time nahi milta.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Office version batao — client wala.
 ---
 Thursday noon tak reply, taaki room lock ho. Line: "Please reply by Thursday noon so I can lock the room".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Client ke liye ek line, phir wait. Zyada detail hi woh jagah hai jahan padhne wale ko kaam aur time nahi milta.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Aur office ke bahar, cab receipt wala mail pe?
 ---
 Cab receipt attach hai. Seedha. Dinner 8 baje, hamare yahan.
 
@@ -243,10 +245,10 @@ Subject time batata hai, pehli line confirm, refund fix cover hoga, sawal Thursd
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Friday demo confirmation mein "confirm" dimagh se nikal jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think" bolo, phir "confirm" ki jagah saada shabd. Perfect noun Friday demo confirmation mein nahi aayega.
 
-Aapse kya chahiye, aur kab tak. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Aapse kya chahiye, aur kab tak. Unka jawab aapko "confirm" dhoondhne ka time deta hai.
 :::
 

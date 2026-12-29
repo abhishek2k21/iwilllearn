@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Agile is like cooking one dish and letting people taste it this week, instead of unveiling a full banquet after a year. A wrong seasoning is cheap to fix in the first dish and costly in the banquet.
+
 A single release at the end of the year hides a tax bug, unclear words, and a missing button until the last week. A small slice this week shows those same mistakes while a fix is still cheap. Without a written plan the team cannot decide which piece ships this week. An interviewer asks why Agile keeps a release small, and how the plan is written. Where you'll see this in a real job: refund status reaches users this week, and the receipt stays in next week's slice.
 
 ## Definition

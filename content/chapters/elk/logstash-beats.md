@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Filebeat aur Logstash har desk se chitthiyaan ikatthi karne wale courier aur unpe mohar laga kar raasta dene wale sorting office jaise hain. Ikattha karna halka rehta hai; bhaari jaanch sorting office karta hai.
+
 Filebeat ek halka Beat agent hai jo log files se nayi lines tail karke aage ship karta hai, jabki Logstash beech mein ek pipeline ki tarah events ko filter ya enrich karta hai—jaise khali `cid` par `"missing"` likhna—aur phir unhe Elasticsearch tak bhejta hai. Zyada details ke liye [Filebeat](https://www.elastic.co/docs/reference/beats/filebeat) aur [Logstash](https://www.elastic.co/docs/reference/logstash) docs dekh sakte ho, aur dhyaan rahe ki yeh site koi live log cluster nahi chalati.
 
 Sample configs mein `localhost:9200` aur `/var/log/app/*.log` sirf local laptop ke examples hain, koi production cluster ya Flipkart ka log host nahi.

@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I am in Pune. The standup is at 10 on Monday". Sheher pe in, clock pe at, din pe on. Teen prepositions, teen jagah. In Pune, in July, in the morning. On Monday, on the table, on the team. At 10, at the gate, at night. Yeh teen yaad rakh lo to aadhi galti khatam. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Naye teammate ko apna sheher aur standup ka time batana hai, aur in, at, on mein atak gaye. Teeno ka apna kaam hai: "I am in Pune. The standup is at 10 on Monday." Sheher ke saath in, time ke saath at, din ke saath on.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "The meeting is in Monday" ki jagah "The meeting is on Monday". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+In/on/at ka chunav ke liye pehli line yeh hai: "I am in Pune. The standup is at 10 on Monday". Sheher pe in, clock pe at, din pe on. Teen prepositions, teen jagah. In Pune, in July, in the morning. On Monday, on the table, on the team. At 10, at the gate, at night. Yeh teen yaad rakh lo to aadhi galti khatam. In/on/at ka chunav ka naam baad mein. Pehle 'on Monday' bolo; file dhoondhta teammate ko fact chahiye, label nahi.
+
+Order: 'on Monday', in/on/at ka chunav, teen jagah ki line, phir "The meeting is in Monday" se "The meeting is on Monday". Ek take; sirf Monday se pehle 'on' suno.
 
 ## 1. Pehle line bolo
 
 ### 1.1 Muh ki line
 
-Pehle yeh bolo: "I am in Pune. The standup is at 10 on Monday". Sheher pe in, clock pe at, din pe on. Teen prepositions, teen jagah.
+In/on/at ka chunav aise bolo: "I am in Pune. The standup is at 10 on Monday". Sheher pe in, clock pe at, din pe on. Teen prepositions, teen jagah.
 
-In Pune, in July, in the morning. On Monday, on the table, on the team. At 10, at the gate, at night. Yeh teen yaad rakh lo to aadhi galti khatam. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+In Pune, in July, in the morning. On Monday, on the table, on the team. At 10, at the gate, at night. Yeh teen yaad rakh lo to aadhi galti khatam. Aaj file dhoondhta teammate ko sirf yeh line bolo aur ruk jao. Unke paas sheher, din, time jana chahiye. Hindi order ghus aaye to 'on Monday' dobara bolo; grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Bolne se pehle flow mein in/on/at ka chunav wala point dhoondho. Galat point pe 'on Monday' bigad jayega.
 
-In: In Pune, in July, in the morning. On: On Monday, on the table, on the team. At: At 10, at the gate, at night. For: Waiting for the cab. For yahan zaroori hai. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+In: In Pune, in July, in the morning. On: On Monday, on the table, on the team. At: At 10, at the gate, at night. For: Waiting for the cab. For yahan zaroori hai. Us point ki line bolo, bas. Atak jao to "Let me think." se 'on Monday' pe wapas aane ka rasta banta hai.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ Depend on the logs. Good at testing. Interested in the role. In ko on se mat bad
 
 Discuss about baad ke chapter ki galti hai.
 
-Discuss about baad ke chapter ki galti hai. Is chapter mein preposition wahi lagao jo English verb maangta hai. Waiting the cab mat bolo. Waiting for the cab bolo. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I am in Pune. The standup is at 10 on Monday" pe wapas aao.
+Discuss about baad ke chapter ki galti hai. Is chapter mein preposition wahi lagao jo English verb maangta hai. Waiting the cab mat bolo. Waiting for the cab bolo. Monday se pehle 'on' ke liye ek baar dheere, phir bolne wali raftaar pe. Atak jao to "Let me think." bolo aur "I am in Pune. The standup is at 10 on Monday" pe wapas aao.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line sheher, din, time le jaati hain. Bina notes bolo.
 
 Main Pune mein hoon, standup 10 baje hai, Monday ko hai, aur main gate pe cab ka wait kar raha hoon. English mein wahi turn: I am in Pune. The standup is at 10. It is on Monday. I am waiting for the cab at the gate. Phir sawal: Is the meeting on Monday or on Tuesday? Din poochte waqt on lagao.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Wahi sheher, din, time, teen sunne wale: file dhoondhta teammate, ghar poochhta driver, aur dinner tay karta parivaar.
 
-Office: "The file is on the shared drive." — File drive pe hai, on the drive. Street: "I live in Pune, near the metro." — Sheher in, metro ke paas near. Home: "Dinner is at 8, in the kitchen." — Time at, jagah in the kitchen. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "The file is on the shared drive." — File drive pe hai, on the drive. Street: "I live in Pune, near the metro." — Sheher in, metro ke paas near. Home: "Dinner is at 8, in the kitchen." — Time at, jagah in the kitchen. Aaj ek sunne wala chuno — maan lo file dhoondhta teammate — baaki do line kal ke liye chhodo.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "The file is on the shared drive." — File drive pe hai, on the drive. 
 
 "The meeting is in Monday" mat bolo. "The meeting is on Monday" bolo.
 
-Din pe on lagta hai. In months aur cities pe hai. Monday ek din hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Din pe on lagta hai. In months aur cities pe hai. Monday ek din hai.  Slip safe lagta hai. 'on Monday' file dhoondhta teammate ke liye ready rakho.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Slip ek baar, phir 'on Monday' do baar; doosra pass rukna chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I am in Pune. The standup is at 10 on Monday" bolo. I live at Pune mat bolo. Bade sheher pe in. At gate, station, ya exact point pe hai.
+Repair ke beech atak jao? "Let me think.", phir "I am in Pune. The standup is at 10 on Monday" — in/on/at ka chunav ki vyakhya dobara mat shuru karo. I live at Pune mat bolo. Bade sheher pe in. At gate, station, ya exact point pe hai.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip zor se ek baar, 'on Monday' do baar. Beech ka reason kal in/on/at ka chunav ko fisalne se rokta hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: The meeting is on Monday | Din pe on lagta hai. In months aur cities pe hai. Monday ek din hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Chalao, gap mein repeat karo. Agli line mat padho; nishana Monday se pehle 'on'.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+In lines ko shadow karo: awaaz se ek saans peeche bolo, 'on Monday' se shuru karke. Paanch se dus line ek sitting hai; Monday se pehle 'on' freeze kare to pehle 0.75×, phir 1×.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: The file is on the shared drive. | File drive pe hai, on the drive.
 line: I live in Pune, near the metro. | Sheher in, metro ke paas near.
 line: Dinner is at 8, in the kitchen. | Time at, jagah in the kitchen.
 line: The meeting is on Monday. | Din pe on lagta hai. In months aur cities pe hai. Monday ek din hai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | 'on Monday' se pehle ka pause, phir line poori karo.
 line: Is the meeting on Monday or on Tuesday? | Din poochte waqt on lagao.
-line: The standup is at 10. | Turn ki doosri line, detail ke liye.
+line: The standup is at 10. | Sheher, din, time ki extra detail; poochhe to bolo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Sirf yeh drill check karo: 'on Monday' se pehle pause, Monday se pehle 'on' saaf, lamba umm nahi. Phone pe ek note, phir ruk jao.
 
 ## Summary
 
-- **1. Pehle line bolo.** Pehle yeh bolo: "I am in Pune. The standup is at 10 on Monday". Sheher pe in, clock pe at, din pe on. Teen prepositions, teen jagah.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **1. Pehle line bolo.** 'on Monday' aise: "I am in Pune. The standup is at 10 on Monday". Sheher pe in, clock pe at, din pe on. Teen prepositions, teen jagah.
+- **3. Teen jagah, ek fact.** Char line sheher, din, time le jaati hain. Bina notes bolo.
 - **4. Galti aur repair.** "The meeting is in Monday" mat bolo. "The meeting is on Monday" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** 'on Monday' is pass mein mat badlo.
+- **5. Edge.** Monday se pehle 'on' dhundla? Ek baar dheere repeat karo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. 'on Monday' file dhoondhta teammate ko bolo.
 
 :::answer
-**Jawab:** Model: I am in Pune. The standup is at 10 on Monday. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I am in Pune. The standup is at 10 on Monday. 'on Monday' is pass mein mat badlo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. 'on Monday' dheere; Monday se pehle 'on' dekho.
+2. Bolne wali raftaar, file dhoondhta teammate ke liye.
 3. Yeh shabd clear rakho: I am in Pune. The standup is at 10 on Monday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko? Let me think, phir 'on Monday'.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** 'on Monday' is pass mein mat badlo.
 :::
 
-2. Office wali line bolo.
+2. File dhoondhta teammate ke liye kaam wali line.
 
 :::answer
-**Jawab:** Model: The file is on the shared drive. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: The file is on the shared drive. Monday se pehle 'on' dhundla? Ek baar dheere repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. File dhoondhta teammate ke liye pehle dheere.
+2. Normal raftaar; in/on/at ka chunav mat badlo.
 3. Yeh shabd clear rakho: The file is on the shared drive
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. In/on/at ka chunav atke? Let me think, poora karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Monday se pehle 'on' dhundla? Ek baar dheere repeat karo.
 :::
 
-3. Sahi line saaf bolo.
+3. In/on/at ka chunav ki saaf line, ek baar.
 
 :::answer
-**Jawab:** Model: The meeting is on Monday. Ek baar saaf bolo, phir ruko.
+**Jawab:** Model: The meeting is on Monday. In/on/at ka chunav ka ek saaf pass, phir ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere saaf pass; Monday se pehle 'on' land karo.
+2. Normal raftaar; Monday se pehle 'on' jaldi mat karo.
 3. Yeh shabd clear rakho: The meeting is on Monday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Monday se pehle 'on' pe atko? Let me think, saaf repeat.
 
-**Edges:** Ek baar saaf bolo, phir ruko.
+**Edges:** In/on/at ka chunav ka ek saaf pass, phir ruk jao.
 :::
 
-4. Sawal banao.
+4. Ghar poochhta driver se sawal; turn unhe do.
 
 :::answer
-**Jawab:** Model: Is the meeting on Monday or on Tuesday? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Is the meeting on Monday or on Tuesday? Sawal ke baad ghar poochhta driver ko jawab dene do.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sawal dheere poochho, phir ruko.
+2. Ghar poochhta driver se normal raftaar pe dobara poochho; gap khaali chhodo.
 3. Yeh shabd clear rakho: Is the meeting on Monday or on Tuesday?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. In/on/at ka chunav atke? Let me think, sawal poochh hi do.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad ghar poochhta driver ko jawab dene do.
 :::
 
-5. Galat line ko repair karo.
+5. "The meeting is in Monday" ko zor se repair karo.
 
 :::answer
 **Jawab:** Model: The meeting is on Monday. Din pe on lagta hai. In months aur cities pe hai. Monday ek din hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Slip ek baar dheere suno.
+2. Sahi line normal raftaar pe.
 3. Yeh shabd clear rakho: The meeting is on Monday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Slip wapas? Let me think, Monday se pehle 'on' repair karo.
 
 **Edges:** Din pe on lagta hai. In months aur cities pe hai. Monday ek din hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Sheher, din, time, aur ek detail.
 
 :::answer
 **Jawab:** Model: I am in Pune. The standup is at 10 on Monday. The standup is at 10. I live at Pune mat bolo. Bade sheher pe in. At gate, station, ya exact point pe hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Sheher, din, time dheere, do line mein.
+2. Dono line bolne wali raftaar pe: sheher, din, time.
 3. Yeh shabd clear rakho: I am in Pune. The standup is at 10 on Monday. The standup is at 10.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Lineon ke beech atko? Let me think, Monday se pehle 'on' land karo.
 
 **Edges:** I live at Pune mat bolo. Bade sheher pe in. At gate, station, ya exact point pe hai.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I am in Pune. The standup is at 10 on Monday" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. I live at Pune mat bolo. Bade sheher pe in. At gate, station, ya exact point pe hai.
+Aaj "I am in Pune. The standup is at 10 on Monday" wahan use karo jahan in/on/at ka chunav matter karta hai, phir turn ki ek detail jodo. Record karo aur sirf Monday se pehle 'on' suno. I live at Pune mat bolo. Bade sheher pe in. At gate, station, ya exact point pe hai.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main 'on Monday' se pehle freeze hota hoon. Pehli line?
 ---
 Pehli line yeh rakho: "I am in Pune. The standup is at 10 on Monday". Sheher pe in, clock pe at, din pe on. Teen prepositions, teen jagah. In Pune, in July, in the morning. On Monday, on the table, on the team. At 10, at the gate, at night. Yeh teen yaad rakh lo to aadhi galti khatam.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Ruk jao to "Let me think." bolo aur 'on Monday' se dobara ghuso. In/on/at ka chunav ki nayi vyakhya mat shuru karo.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+In/on/at ka chunav kahan baithta hai?
 ---
 Wait for the cab. Depend on the logs. Good at testing. Interested in the role. In ko on se mat badlo jab cheez surface pe ho: the laptop is on the table, not in the table.
 
@@ -219,23 +221,23 @@ Discuss about baad ke chapter ki galti hai. Is chapter mein preposition wahi lag
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"The meeting is in Monday" itna bura nahi lagta. Kyun badlun?
 ---
 Din pe on lagta hai. In months aur cities pe hai. Monday ek din hai. Sahi line: "The meeting is on Monday".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+File dhoondhta teammate aksar slip ke paar guess kar sakta hai, lekin guess woh kaam hai jo aap unhe de rahe ho. 'on Monday' sheher, din, time bina unki madad ke le jaata hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+In/on/at ka chunav ko file dhoondhta teammate ke saath kaise use karun?
 ---
 File drive pe hai, on the drive. Line: "The file is on the shared drive".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+File dhoondhta teammate ke liye yahi line sheher, din, time le jaati hai. Blocker ya sawal tabhi jodo jab asli ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Ghar poochhta driver ya dinner tay karta parivaar ke saath, kaam se door?
 ---
 Sheher in, metro ke paas near. Time at, jagah in the kitchen.
 
@@ -243,10 +245,10 @@ Main Pune mein hoon, standup 10 baje hai, Monday ko hai, aur main gate pe cab ka
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+'on Monday' ke baad shabd kho jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think." bolo, phir in/on/at ka chunav ke sabse paas wala simple shabd use karo. File dhoondhta teammate ke wait karte perfect noun ka wait mat karo.
 
-Din poochte waqt on lagao. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Din poochte waqt on lagao. Ghar poochhta driver ko woh turn dene se aap ko Monday se pehle 'on' dhoondhne ka ek second bhi milta hai.
 :::
 

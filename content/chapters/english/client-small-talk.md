@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "How is your week going?" Hafte kaise chal rahe hain. Phir kaam pe aao. 90 second. Client call ki shuruaat mein ek insaani line, phir agenda. Politics, salary, aur religion mat chhedo. Mazaak tabhi jab aap use explain kar sako. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Client call shuru hone mein do minute hain aur screen par khamoshi hai. Seedha kaam par kudne se baat thandi lagti hai. Ek halka sawal poochho: "How is your week going?" Jawab suno, phir kaam ki baat shuru karo.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "So, who did you vote for" ki jagah "How is your week going? Shall we start with the refund bug?" Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Is chapter ki pehli line yeh hai: "How is your week going?" Hafte kaise chal rahe hain. Phir kaam pe aao. 90 second. Client call ki shuruaat mein ek insaani line, phir agenda. Politics, salary, aur religion mat chhedo. Mazaak tabhi jab aap use explain kar sako. Rule baad mein: pehle client ke nabbe second mein "your week" zor se bolo, wajah baad mein samjho.
+
+Client ke nabbe second mein order yahi rakho — line, hisse, teen sunne wale, phir galat line ko sahi line mein badlo: "So, who did you vote for" ki jagah "How is your week going? Shall we start with the refund bug?" Record karo, jaldi wala "your week" pakdo, saaf bolo, bas.
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "How is your week going?" Hafte kaise chal rahe hain. Phir kaam pe aao. 90 second.
 
-Client call ki shuruaat mein ek insaani line, phir agenda. Politics, salary, aur religion mat chhedo. Mazaak tabhi jab aap use explain kar sako. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Client call ki shuruaat mein ek insaani line, phir agenda. Politics, salary, aur religion mat chhedo. Mazaak tabhi jab aap use explain kar sako. Aaj client ke nabbe second mein client ko sirf yeh line bolo aur ruk jao. Dimagh Hindi se translate kare to "your week" se dobara shuru karo; grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Client ke nabbe second mein jo step chal raha hai, wahi bolo — aage kudoge to "your week" bigdega.
 
-Hello: How is your week going? Hear: Unki ek line suno. Bridge: Shall we start with the bug? Stop: 90 second ke baad kaam. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Hello: How is your week going? Hear: Unki ek line suno. Bridge: Shall we start with the bug? Stop: 90 second ke baad kaam. Sirf apne step se bolo. Kho jao to saans lo aur "your week" se jodo.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ Ek unki line suno. Then: Shall we start with the refund bug? Bridge chhota rakho
 
 Agar woh kaam pe seedha aana chahein, small talk chhod do.
 
-Agar woh kaam pe seedha aana chahein, small talk chhod do. Sure, let us start with the bug. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "How is your week going?" pe wapas aao.
+Agar woh kaam pe seedha aana chahein, small talk chhod do. Sure, let us start with the bug. Ek baar dheere, ek baar normal — dono baar "your week" clear. Atko to "Let me think," phir line khatam karo.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Yeh turn char line ka hai, bina notes: client ke nabbe second chhota sa.
 
 Hafta kaisa gaya, trip smooth sun ke achha laga, refund bug se shuru karein, teen points phir sawal. English mein wahi turn: How is your week going? Glad to hear the trip was smooth. Shall we start with the refund bug? I have three points and then questions. Phir sawal: Shall we start with the first item? Pehle item se shuru karein?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Dekho "your week" teen sunne walon mein kaise bachta hai: office, sadak, ghar.
 
-Office: "Before we start, how was the release on your side?" — Shuru se pehle unki release kaisi rahi. Street: "Busy morning. Shall we walk and talk, or stand here?" — Subah busy. Chalte hue baat ya yahin. Home: "How was your day? Mine was long. Dinner is simple." — Din kaisa tha. Mera lamba tha. Dinner simple hai. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Before we start, how was the release on your side?" — Shuru se pehle unki release kaisi rahi. Street: "Busy morning. Shall we walk and talk, or stand here?" — Subah busy. Chalte hue baat ya yahin. Home: "How was your day? Mine was long. Dinner is simple." — Din kaisa tha. Mera lamba tha. Dinner simple hai. Teen mein se ek aaj ke liye chuno. Ek asli kaan mein "your week" teen rehearsal se behtar hai.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "Before we start, how was the release on your side?" — Shuru se pehle 
 
 "So, who did you vote for" mat bolo. "How is your week going? Shall we start with the refund bug?" bolo.
 
-Vote personal aur risky hai. Hafte ka sawal safe hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Vote personal aur risky hai. Hafte ka sawal safe hai.  "So, who did you vote…" Hindi hai English shabdon mein; client ke nabbe second mein isse baat-cheet meeting kha jaati hai.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Galat ek baar, sahi do baar. Client ko sirf sahi wali sunni chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "How is your week going?" bolo. Unke bachchon ya health ka detail mat poochho jab tak woh khud na layein.
+Client ke nabbe second mein kho jao to ek second lo aur "your week" se khatam karo. Unke bachchon ya health ka detail mat poochho jab tak woh khud na layein.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+"So, who did you vote for" ek baar, "How is your week going? Shall…" do baar padho. Beech ka reason client ke nabbe second mein aapki hifazat hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: How is your week going? Shall we start with the refund bug? | Vote personal aur risky hai. Hafte ka sawal safe hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Pehle suno, phir pause mein client ko wapas bolo. Agli line pe nazar nahi.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Aawaz ke saath bolo, baad mein nahi — yeh client ke nabbe second ki lines hain. 0.75× sirf wahan jahan "week" tootta hai.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: Before we start, how was the release on your side? | Shuru se pehle unki r
 line: Busy morning. Shall we walk and talk, or stand here? | Subah busy. Chalte hue baat ya yahin.
 line: How was your day? Mine was long. Dinner is simple. | Din kaisa tha. Mera lamba tha. Dinner simple hai.
 line: How is your week going? Shall we start with the refund bug? | Vote personal aur risky hai. Hafte ka sawal safe hai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Client ke nabbe second mein aapka pause — phir "your week" pe wapas.
 line: Shall we start with the first item? | Pehle item se shuru karein?
-line: Glad to hear the trip was smooth. | Turn ki doosri line, detail ke liye.
+line: Glad to hear the trip was smooth. | Detail wali line: smooth trip. Point land ho gaya ho to optional hai.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Pace steady, "week" jaldi nahi, ending sunai de. Client ke nabbe second ki checklist bas itni hai.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "How is your week going?" Hafte kaise chal rahe hain. Phir kaam pe aao. 90 second.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Char line, bina notes, client sun raha hai.
 - **4. Galti aur repair.** "So, who did you vote for" mat bolo. "How is your week going? Shall we start with the refund bug?" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** Client ke nabbe second mein "your week" exact rakho — gaya to baat-cheet meeting kha jaati hai.
+- **5. Edge.** Personal sawal — vote, salary, family plan — small talk nahi hai; kaam ki line par wapas aao.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Client ke nabbe second mein client ko apni line bolo, "your week" clear rakh ke.
 
 :::answer
-**Jawab:** Model: How is your week going? Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: How is your week going? Abhi "your week" ke aas-paas improvisation nahi.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "going" land kare.
+2. Normal raftaar, client ke saamne jaise.
 3. Yeh shabd clear rakho: How is your week going?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "going" aur khatam.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Shabd wahi rakho; client ke nabbe second mein badla hua "your week" hi woh jagah hai jahan baat-cheet meeting kha jaati hai.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Wahi move office mein — jaise client sunega.
 
 :::answer
-**Jawab:** Model: Before we start, how was the release on your side? Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: Before we start, how was the release on your side? "release" ki hifazat karo — gire to repeat.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "release" clear rakh ke — phir refund bug.
+2. Ab client ke nabbe second wali raftaar pe.
 3. Yeh shabd clear rakho: Before we start, how was the release on your side?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "release" fisle to ruko, Let me think bolo, khatam karo — phir refund bug.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Client ke nabbe second mein gira hua "release" hi woh jagah hai jahan baat-cheet meeting kha jaati hai; saaf dobara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Woh version do jo client galat na samjhe.
 
 :::answer
-**Jawab:** Model: How is your week going? Shall we start with the refund bug? Sirf head shake kaafi nahi hai.
+**Jawab:** Model: How is your week going? Shall we start with the refund bug? Shabd, head shake nahi — "your week" sunai dena chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "refund" jaldi mat karo.
+2. Poori raftaar, "your week" ab bhi clear.
 3. Yeh shabd clear rakho: How is your week going? Shall we start with the refund bug?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "refund" pe wapas.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Yahan sir hilana hi woh jagah hai jahan baat-cheet meeting kha jaati hai. Line bolo.
 :::
 
-4. Sawal banao.
+4. Woh sawal poochho jo client ke nabbe second ko client ke haath de de.
 
 :::answer
-**Jawab:** Model: Shall we start with the first item? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Shall we start with the first item? Client se poochho, phir wait karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "Shall" land kare.
+2. Normal raftaar, client ke saamne jaise.
 3. Yeh shabd clear rakho: Shall we start with the first item?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "Shall" aur khatam.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Khud jawab dene se client ke nabbe second khatam hota hai; wait karne se zinda rehta hai.
 :::
 
-5. Galat line ko repair karo.
+5. Galat line abhi client ke nabbe second mein boli gayi. Sahi wali se jawab do.
 
 :::answer
 **Jawab:** Model: How is your week going? Shall we start with the refund bug? Vote personal aur risky hai. Hafte ka sawal safe hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "personal" clear rakh ke.
+2. Ab client ke nabbe second wali raftaar pe.
 3. Yeh shabd clear rakho: How is your week going? Shall we start with the refund bug?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "personal" fisle to ruko, Let me think bolo, khatam karo.
 
 **Edges:** Vote personal aur risky hai. Hafte ka sawal safe hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Line aur saboot — smooth trip pe khatam karo.
 
 :::answer
 **Jawab:** Model: How is your week going? Glad to hear the trip was smooth. Unke bachchon ya health ka detail mat poochho jab tak woh khud na layein.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "children" jaldi mat karo.
+2. Poori raftaar, "your week" ab bhi clear.
 3. Yeh shabd clear rakho: How is your week going? Glad to hear the trip was smooth.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "children" pe wapas.
 
 **Edges:** Unke bachchon ya health ka detail mat poochho jab tak woh khud na layein.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "How is your week going?" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Unke bachchon ya health ka detail mat poochho jab tak woh khud na layein.
+Aaj ka kaam client ke nabbe second hi hai — client ko line, phir smooth trip. Record karo, "your week" check karo, ruk jao. Unke bachchon ya health ka detail mat poochho jab tak woh khud na layein.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main client ke nabbe second mein freeze ho jaata hoon. Kaun si line ready rakhun?
 ---
 Pehli line yeh rakho: "How is your week going?" Hafte kaise chal rahe hain. Phir kaam pe aao. 90 second. Client call ki shuruaat mein ek insaani line, phir agenda. Politics, salary, aur religion mat chhedo. Mazaak tabhi jab aap use explain kar sako.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to ek second lo aur "your week" pe laut aao. Client abhi sun raha hai.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Yahan Hello pehle aata hai ya Bridge ke baad?
 ---
 How is your week going? Ek unki line suno. Then: Shall we start with the refund bug? Bridge chhota rakho.
 
@@ -219,23 +221,23 @@ Agar woh kaam pe seedha aana chahein, small talk chhod do. Sure, let us start wi
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Kya "So, who did you vote for" sach mein itna bura hai? Woh samajh gaye the.
 ---
 Vote personal aur risky hai. Hafte ka sawal safe hai. Sahi line: "How is your week going? Shall we start with the refund bug?"
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Is baar samajh gaye. Agli baar client ke nabbe second mein wahi slip woh jagah hai jahan baat-cheet meeting kha jaati hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Office mein client ko yeh kaisa sunega?
 ---
 Shuru se pehle unki release kaisi rahi. Line: "Before we start, how was the release on your side?"
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Client ko yahi line kaafi hai; smooth trip tabhi jodo jab woh maange.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+corridor wali walk pe bina office shabdon ke kaise bolun?
 ---
 Subah busy. Chalte hue baat ya yahin. Din kaisa tha. Mera lamba tha. Dinner simple hai.
 
@@ -243,10 +245,10 @@ Hafta kaisa gaya, trip smooth sun ke achha laga, refund bug se shuru karein, tee
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+"week" pe blank — aage kaise badhun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Ek second lo, "week" ko aasan shabd se badlo, aur Client ko line khatam karke do.
 
-Pehle item se shuru karein? Doosre insaan ko turn dene se aap ko ek second milta hai.
+Pehle item se shuru karein? Jo turn aap dete ho, wahi client ke nabbe second mein sochne ka time hai.
 :::
 

@@ -18,6 +18,8 @@ Pointing users directly at a single instance IP means all traffic stops the mome
 
 ## Definition
 
+Start with an analogy: a bank's reception sends each customer to a free counter, and never to a closed one. A load balancer is that reception: the health check says which counter is open, and traffic goes only to healthy targets.
+
 A **load balancer** distributes incoming requests across multiple targets and automatically stops routing traffic to any target that fails health checks. Instead of connecting to a single instance's IP, users hit one DNS endpoint backed by a **target group** where your instances are registered.
 
 In the sample target group below, `Name` is the placeholder `demo-orders-tg`, `Protocol` is `HTTP` on `Port` `80`, and the health check expects HTTP `200` on `/health`. `HealthyThresholdCount` (`2`) and `UnhealthyThresholdCount` (`2`) are lesson defaults rather than fleet benchmarks, and account-specific values like the balancer ARN and subnet IDs are omitted.

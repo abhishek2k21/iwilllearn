@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The critical rendering path woh idea hai jiska naam pehle lena chahiye. Critical rendering path woh kaam hai jo browser pehli paint se pehle khatam kare: HTML se DOM, CSS se CSSOM, render tree, layout, phir paint. Amazon product page paint tab print karti hai jab dono hon, CSS ke bina blocked, aur DOM ke bina rejected. display-none render tree se bahar rehta hai. Image tree mein reh sakti hai aur box ki size na ho to layout kuda sakti hai. Colour change aksar sirf paint hai. Width change layout dubara chalata hai. Company paint time invent mat karo. Bolte waqt layout ko paint se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Critical rendering path parda uthne se pehle stage crew ke scenery aur lights lagaane jaisa hota hai: dono tayyar hue bina show shuru nahi ho sakta.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Badi stylesheet aur blocking script path pe hain, isliye product title rukta hai. Pehli paint ko woh files chahiye thi jo title nahi thi. Critical CSS chhota rakho aur jo script ruk sake use defer karo. Amazon ko product title reviews widget ke intezar ke bina paint karna chahiye. Main pehli paint tak ka path chhota karta hoon. Extra files rukti hain.
+Critical rendering path woh kaam hai jo browser pehli paint se pehle khatam kare: HTML se DOM, CSS se CSSOM, render tree, layout, phir paint. Amazon product page paint tab print karti hai jab dono hon, CSS ke bina blocked, aur DOM ke bina rejected. display-none render tree se bahar rehta hai. Image tree mein reh sakti hai aur box ki size na ho to layout kuda sakti hai. Colour change aksar sirf paint hai. Width change layout dubara chalata hai. Company paint time invent mat karo.
+
+Badi stylesheet aur blocking script path pe hain, isliye product title rukta hai. Pehli paint ko woh files chahiye thi jo title nahi thi. Critical CSS chhota rakho aur jo script ruk sake use defer karo. Amazon ko product title reviews widget ke intezar ke bina paint karna chahiye. Main pehli paint tak ka path chhota karta hoon. Extra files rukti hain.
 
 ## 1. Paint tak
 

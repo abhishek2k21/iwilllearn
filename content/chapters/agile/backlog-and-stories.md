@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Backlog restaurant ki un dishes ki waiting list jaisa hota hai jo logon ne asal mein maangi hain, is order mein ki kitchen pehle kya banaaye. Story bhooke insaan ka naam aur kaaran batati hai, sirf kaatne wala ingredient nahi.
+
 "Add column" likhne se tester ko pata nahi chalta ki page kab done hai. Shopper ka naam aur wajah gayab ho to team ek khubsurat column bana deti hai jo sawal ka jawab nahi deta. Interviewer story ka format aur acceptance check poochta hai. Asli job mein backlog ki top story yeh kehti hai ki shopper refund status chahta hai taaki use pata chale paise aa rahe hain, aur acceptance woh line hai jo aap order page pe chala kar dekh sako.
 
 ## Definition

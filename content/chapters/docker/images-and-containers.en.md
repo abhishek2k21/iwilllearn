@@ -18,6 +18,8 @@ If you mix up an image and a container, you end up restarting a template or dele
 
 ## Definition
 
+Start with an analogy: there is one mould, and many statues come out of it. A statue breaking does not break the mould, and nobody runs the mould itself. The image is the mould; a container is one statue made from it.
+
 An image is a read-only template that holds file layers and startup configuration: which command runs, which environment variables exist, and which port the app listens on. The English term is image, and it is not a running process on its own. You identify an image with a name and a tag, such as `nginx:1.27`, or with a digest, which is a cryptographic hash of its content.
 
 A container is a running or stopped instance of that image. It has its own writable layer, its own main process, and by default its own network namespace. For example, running `docker run --name web -p 8080:80 nginx:1.27` creates a single container: the image stays untouched as the template, while the instance starts separately.

@@ -18,6 +18,8 @@ Agar Dockerfile na ho to image sirf ek laptop par rehti hai, aur team ka koi doo
 
 ## Definition
 
+Ek analogy se shuru karte hain: achhi recipe card par ingredient ka exact naam aur har step order mein likha hota hai, taaki koi bhi wahi dish bana sake. Dockerfile wahi recipe card hai. `latest` likhna matlab "koi bhi atta chalega" — dish har baar alag banegi.
+
 Dockerfile ek plain-text file hai jisse `docker build` image banata hai, aur uski har instruction image mein ek step jodti hai. English mein isko Dockerfile kehte hain. `FROM` base image choose karti hai, aur bina `FROM` ke build start nahi ho sakti kyunki baaki saari instructions usi base ke upar chalti hain. `COPY` build context se files laata hai, `RUN` build time par command chala kar nayi layer banata hai, `USER` runtime user set karta hai, aur `ENTRYPOINT` ya `CMD` start command define karta hai.
 
 Ek chhota example dekhein: `FROM eclipse-temurin:21-jre` Java 21 ka runtime choose karta hai, compiler nahi. Dockerfile sirf image banati hai, jabki container baad mein `docker run` se banta hai.

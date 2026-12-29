@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Dashboard pilot ke panel pe pehle se lage instruments ki saved banawat jaisa hota hai: jin dials ki zaroorat hai woh museebat shuru hone se pehle apni jagah pe hain. Udaan ke beech panel dobara banana wahi galti hai jise yeh page rokta hai.
+
 Kibana dashboard panels—jaise tables, time charts, ya filters—ka ek saved page hota hai jo aapko har outage mein wahi query dobara likhne se bachata hai. Hamare sample mein sirf ek saved search ke columns dikhaye gaye hain, koi chart number ya IRCTC ka live dashboard nahi, aur yaad rakho ki correlation ID har log line par hona chahiye.
 
 Sample ke columns `@timestamp`, `level`, `service`, `cid`, aur `msg` hain—yeh field names hain, hit counts nahi. `@timestamp` ko descending sort karne se sabse nayi log lines upar dikhti hain, aur yahan koi top-10 error count invent nahi kiya gaya hai.

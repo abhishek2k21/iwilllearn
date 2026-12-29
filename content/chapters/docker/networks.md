@@ -18,6 +18,8 @@ Agar aap do containers ko `localhost` se jodenge, to har container doosre ke baj
 
 ## Definition
 
+Ek analogy se shuru karte hain: ek building ke flats ek doosre ko flat number se dhoondhte hain, lekin bahar wala sirf main gate se andar aata hai. Docker network wahi building hai: containers service name se milte hain, laptop sirf published port wale gate se.
+
 Docker network containers ko ek shared virtual bridge par rakhta hai aur unhe IP addresses deta hai. Jab aap `docker network create` se apna network banate hain, to English mein isko user-defined bridge kehte hain. Is network par har container ka `--name` uska DNS naam ban jaata hai, isliye `api` naam ka container usi network ke doosre container ko `http://api:8080` par mil jaata hai (yeh container ka andar wala port hai, host port nahi).
 
 Ek chhota example dekhein: `docker network create demo-net` chalayein aur dono `docker run` commands mein `--network demo-net` pass karein. Aapka laptop in internal names ko nahi jaanta; laptop containers tak `-p` ke zariye pahunchta hai.

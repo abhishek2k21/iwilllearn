@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+A correlation id is like one token number stamped on every counter slip of a single hospital visit. However many counters you visit, the slips can be gathered back into one visit's story.
+
 A correlation ID is a unique identifier assigned to a single request when it enters your system at the API gateway and passed forward in a header to every downstream service. When every service prints that same ID on every log line, you can pull together checkout, payment, and notification logs for that request in one search. Here, `ord-1042` is simply a placeholder rather than a real PhonePe payment ID, and this page does not start Elasticsearch.
 
 Never confuse a user ID with a correlation ID: one user makes many requests over time, so logging only `user_id` mixes today's failed request with yesterday's successful one. Keep the request's `cid` in its own JSON field, and never put secrets, passwords, or customer payloads in log lines.

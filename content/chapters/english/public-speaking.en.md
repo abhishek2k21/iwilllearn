@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Good morning. I will take twelve minutes, then questions". Good morning. Twelve minutes, then questions. Name the time, then keep it. Look at one person, not the whole room. Pause at the comma. The last line repeats the ask. Do not open with a nervous sorry. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+You are standing on stage, fifty people in front of you, and the first line itself gets stuck. State the time and the order first, and the fear drops: "Good morning. I will take twelve minutes, then questions."
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I am very nervous, sorry, I will try my best" into "Good morning. I will take twelve minutes, then questions". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Begin with the time promise, in one line: "Good morning. I will take twelve minutes, then questions". Good morning. Twelve minutes, then questions. Name the time, then keep it. Look at one person, not the whole room. Pause at the comma. The last line repeats the ask. Do not open with a nervous sorry. Do not study the time promise first. Say 'then questions', hear the pause before questions, then read the rule.
+
+Sequence: 'then questions', the time promise, three listeners, "I am very nervous, sorry, I will try my best" into "Good morning. I will take twelve minutes, then questions". One phone take, ears on the pause before questions.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "Good morning. I will take twelve minutes, then questions". Good morning. Twelve minutes, then questions. Name the time, then keep it.
+Open with the time promise: "Good morning. I will take twelve minutes, then questions". Good morning. Twelve minutes, then questions. Name the time, then keep it.
 
-Look at one person, not the whole room. Pause at the comma. The last line repeats the ask. Do not open with a nervous sorry. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Look at one person, not the whole room. Pause at the comma. The last line repeats the ask. Do not open with a nervous sorry. Use the line once today, with the twelve-minute audience. Leave them time plus question slot and nothing extra. If the sentence bends toward Hindi, return to 'then questions'.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Do not start at the top of the flow. Start where the time promise sits; that is what keeps 'then questions' clean.
 
-Time: Twelve minutes, then questions. One: Look at one person while you speak. Pause: Pause at the comma. Ask: The last line is the ask again. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Good morning. I will take twelve minutes, then questions" again.
+Time: Twelve minutes, then questions. One: Look at one person while you speak. Pause: Pause at the comma. Ask: The last line is the ask again. Let the point choose the line. Lost? "Let me think." first, "Good morning. I will take twelve minutes, then questions" second.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Body: one point, one example. Close with the ask, thank you, and a stop. Keep yo
 
 A glass of water is fine.
 
-A glass of water is fine. A paragraph of apology is not. I am very nervous sorry gives the listener your tension, not your work. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Good morning. I will take twelve minutes, then questions".
+A glass of water is fine. A paragraph of apology is not. I am very nervous sorry gives the listener your tension, not your work. First pass for accuracy on the pause before questions, second for pace. Lost midway: "Let me think.", then "Good morning. I will take twelve minutes, then questions".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four spoken lines, from memory, holding time plus question slot.
 
-Here is the turn: Good morning. I will take twelve minutes, then questions. The point is the refund fix. I need a decision before Friday. Then ask: What questions do you have? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Out loud, to the twelve-minute audience: Good morning. I will take twelve minutes, then questions. The point is the refund fix. I need a decision before Friday. Then ask: What questions do you have? End on the question. The twelve-minute audience can pull the next detail out of you.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Three rooms, one load of time plus question slot — the twelve-minute audience first, then the gate-direction stranger, then family before objections.
 
-Office: "I will pause for questions at the end, not in the middle." Street: "I will be brief. The gate is on the left, five minutes from here." Home: "I want ten minutes to explain the plan, then you can object." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I will pause for questions at the end, not in the middle." Street: "I will be brief. The gate is on the left, five minutes from here." Home: "I want ten minutes to explain the plan, then you can object." That version is for the twelve-minute audience. Outside work, that one fits the gate-direction stranger. At home, save that one for family before objections. One room today. The other two versions of the time promise wait their turn.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I will pause for questions at the end, not in the middle." Street: "I w
 
 Do not keep "I am very nervous, sorry, I will try my best". Keep "Good morning. I will take twelve minutes, then questions".
 
-The nervous line hands them your tension before the work. The time line gives them a structure.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+The nervous line hands them your tension before the work. The time line gives them a structure.  Habit, not carelessness. Answer with 'then questions' until the time promise is automatic.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong once, right twice; last sound in your ear: the pause before questions.
 
-If you stall on the repair, say "Let me think." and then "Good morning. I will take twelve minutes, then questions". Do not sweep the room. One person, one line, then the next person.
+Lost the repair? "Let me think.", breathe, and land "Good morning. I will take twelve minutes, then questions". Do not sweep the room. One person, one line, then the next person.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Name the slip once, replace it with 'then questions' twice. Tomorrow, the twelve-minute audience gets that version.
 
 ### 5.1 The slip and the fix
 
@@ -88,129 +90,129 @@ voice: en-US
 line: Good morning. I will take twelve minutes, then questions | The nervous line hands them your tension before the work. The time line gives them a structure.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+One play, one repeat of 'then questions', watching the pause before questions.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Ride half a second behind the voice for the time promise. If a line trips you, drop to 0.75×, recover the pause before questions, and climb back to 1×.
 
 :::speak
 voice: en-US
 line: Good morning. I will take twelve minutes, then questions. | Good morning. Twelve minutes, then questions. Name the time, then keep it.
-line: I will pause for questions at the end, not in the middle. | Use this with a teammate or a manager.
-line: I will be brief. The gate is on the left, five minutes from here. | Use this outside, with a driver, a shop, or a stranger.
-line: I want ten minutes to explain the plan, then you can object. | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: What questions do you have? | Ask this back so the other person has a turn.
-line: I will take twelve minutes, then questions. | The second line of the short turn. Add it only if they are still listening.
+line: I will pause for questions at the end, not in the middle. | For the twelve-minute audience.
+line: I will be brief. The gate is on the left, five minutes from here. | For the gate-direction stranger.
+line: I want ten minutes to explain the plan, then you can object. | For family before objections.
+line: Let me think. | A pause before 'then questions', then finish it.
+line: What questions do you have? | Hand the turn to the gate-direction stranger.
+line: I will take twelve minutes, then questions. | Extra detail on time plus question slot; add it if asked.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Listen back for the pause before questions, one rushed word, and one missing pause around 'then questions'. Write that down and end the drill.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "Good morning. I will take twelve minutes, then questions". Good morning. Twelve minutes, then questions. Name the time, then keep it.
+- **1. Say the line first.** 'then questions', like this: "Good morning. I will take twelve minutes, then questions". Good morning. Twelve minutes, then questions. Name the time, then keep it.
 - **2. How the line is built.** Open with a greeting, the time, and three points.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four spoken lines, from memory, holding time plus question slot.
 - **4. The mistake and the repair.** Do not keep "I am very nervous, sorry, I will try my best". Keep "Good morning. I will take twelve minutes, then questions".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep 'then questions' unchanged this pass.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'then questions' to the twelve-minute audience.
 
 :::answer
-**Answer:** Model: Good morning. I will take twelve minutes, then questions. Do not change your city or your job in this first pass.
+**Answer:** Model: Good morning. I will take twelve minutes, then questions. Keep 'then questions' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'then questions', slowly; watch the pause before questions.
+2. Talking pace, for the twelve-minute audience.
 3. Keep this wording: Good morning. I will take twelve minutes, then questions
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'then questions'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'then questions' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the twelve-minute audience.
 
 :::answer
-**Answer:** Model: I will pause for questions at the end, not in the middle. If an ending drops, say the line twice.
+**Answer:** Model: I will pause for questions at the end, not in the middle. Blurred the pause before questions? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the twelve-minute audience.
+2. Normal pace; the time promise unchanged.
 3. Keep this wording: I will pause for questions at the end, not in the middle
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the time promise? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred the pause before questions? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean the time promise line, once.
 
 :::answer
-**Answer:** Model: Good morning. I will take twelve minutes, then questions. Say it once, clearly, and stop.
+**Answer:** Model: Good morning. I will take twelve minutes, then questions. One clean pass at the time promise, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land the pause before questions.
+2. Normal pace; do not rush the pause before questions.
 3. Keep this wording: Good morning. I will take twelve minutes, then questions
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the pause before questions? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at the time promise, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the gate-direction stranger; hand over the turn.
 
 :::answer
-**Answer:** Model: What questions do you have? Stop after the question. Do not answer it yourself.
+**Answer:** Model: What questions do you have? After the question, let the gate-direction stranger answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the gate-direction stranger again at normal pace; leave the gap empty.
 3. Keep this wording: What questions do you have?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the time promise? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the gate-direction stranger answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "I am very nervous, sorry, I will try my best" out loud.
 
 :::answer
 **Answer:** Model: Good morning. I will take twelve minutes, then questions. The nervous line hands them your tension before the work. The time line gives them a structure.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: Good morning. I will take twelve minutes, then questions
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair the pause before questions.
 
 **Edges:** The nervous line hands them your tension before the work. The time line gives them a structure.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Time plus question slot, plus one detail.
 
 :::answer
 **Answer:** Model: Good morning. I will take twelve minutes, then questions. I will take twelve minutes, then questions. Do not sweep the room. One person, one line, then the next person.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Time plus question slot, slowly, two lines.
+2. Both lines at talking pace: time plus question slot.
 3. Keep this wording: Good morning. I will take twelve minutes, then questions. I will take twelve minutes, then questions.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land the pause before questions.
 
 **Edges:** Do not sweep the room. One person, one line, then the next person.
 :::
 
 ## Assignment
 
-Today, say "Good morning. I will take twelve minutes, then questions" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not sweep the room. One person, one line, then the next person.
+One assignment: "Good morning. I will take twelve minutes, then questions" plus one detail, recorded once. Your only homework in the playback is the pause before questions. Do not sweep the room. One person, one line, then the next person.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'then questions'. First line?
 ---
 Keep this line ready: "Good morning. I will take twelve minutes, then questions". Good morning. Twelve minutes, then questions. Name the time, then keep it. Look at one person, not the whole room. Pause at the comma. The last line repeats the ask. Do not open with a nervous sorry.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Say "Let me think.", find the pause before questions in your head, and finish the same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does the time promise sit?
 ---
 Open with a greeting, the time, and three points. Body: one point, one example. Close with the ask, thank you, and a stop. Keep your hands still at your sides if they shake. Do not hide them in a pocket and fidget.
 
@@ -218,34 +220,34 @@ A glass of water is fine. A paragraph of apology is not. I am very nervous sorry
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"I am very nervous, sorry, I will try my best" feels close enough. Why change it?
 ---
 The nervous line hands them your tension before the work. The time line gives them a structure. The line to keep is: "Good morning. I will take twelve minutes, then questions".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+A guessable line is a tax on family before objections. 'then questions' removes the tax and keeps time plus question slot intact.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use the time promise with the twelve-minute audience?
 ---
-Use this with a teammate or a manager. The line is: "I will pause for questions at the end, not in the middle".
+That version is for the twelve-minute audience. The line is: "I will pause for questions at the end, not in the middle".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+One line to the twelve-minute audience is a complete update here. Padding it buries the time promise.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the gate-direction stranger or family before objections, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I will be brief. The gate is on the left, five minutes from here". Use this at home, with family or the people you live with. Say: "I want ten minutes to explain the plan, then you can object".
+Outside work, that one fits the gate-direction stranger. Say: "I will be brief. The gate is on the left, five minutes from here". At home, save that one for family before objections. Say: "I want ten minutes to explain the plan, then you can object".
 
 You can also use the short turn: Good morning I will take twelve minutes, then questions The point is the refund fix I need a decision before Friday
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'then questions'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Pause on "Let me think.", pick the everyday word, and finish. Chasing the perfect noun loses the gate-direction stranger.
 
-You can also ask: "What questions do you have?" Giving the other person a turn buys you a second.
+You can also ask: "What questions do you have?" Handing the gate-direction stranger that turn also buys you a second to find the pause before questions.
 :::
 

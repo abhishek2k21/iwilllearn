@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "The build was deployed at noon". Build noon pe deploy hui. Kaun kiya, is line mein zaroori nahi. Passive tab jab result zaroori ho aur doer unknown ho ya kam important ho. Active tab jab kaun kiya woh baat ho: Priya fixed the bug. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Manager poochta hai build kab gaya, aur kisne bheja yeh baat hi zaroori nahi hai. Kaam ko aage rakho: "The build was deployed at noon." Jab karne wala zaroori na ho, passive wahi kaam karta hai.
+
+Is chapter ki pehli line yeh hai: "The build was deployed at noon". Build noon pe deploy hui. Kaun kiya, is line mein zaroori nahi. Passive tab jab result zaroori ho aur doer unknown ho ya kam important ho. Active tab jab kaun kiya woh baat ho: Priya fixed the bug. Rule baad mein aata hai. Pehle muh se bolo; manager ko batana build kab gaya, karne wala side mein mein table dekhne ka time nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "The bug was fix yesterday" ki jagah "The bug was fixed yesterday". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "The build was deployed at noon". Build noon pe deploy hui. Kaun kiya, is line mein zaroori nahi.
 
-Passive tab jab result zaroori ho aur doer unknown ho ya kam important ho. Active tab jab kaun kiya woh baat ho: Priya fixed the bug. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Passive tab jab result zaroori ho aur doer unknown ho ya kam important ho. Active tab jab kaun kiya woh baat ho: Priya fixed the bug. Aaj yeh ek baar bolo aur ruk jao — manager ko batana build kab gaya, karne wala side mein. Woh point le jayein, grammar label nahi. Translate shuru ho to deployed se restart.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Manager ko batana build kab gaya, karne wala side mein se pehle jagah chuno: pehle result, was plus participle, aakhir mein time, karne wala sirf jab matter kare. Galat jagah, ajeeb line.
 
-Result: Build deploy hui. Result pe dhyan. Be: Was noon wale past ke liye. Participle: Deployed, not deploy. By: By Priya tabhi jab naam chahiye. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Result: Build deploy hui. Result pe dhyan. Be: Was noon wale past ke liye. Participle: Deployed, not deploy. By: By Priya tabhi jab naam chahiye. Usi point wali line bolo, phir kab poochhta manager ko react karne do. Atko to deployed pe wapas.
 
 ## 2. Line kaise banti hai
 
@@ -49,15 +51,15 @@ By Priya tab lagao jab doer chahiye aur phir bhi passive rakhna ho. The bug was 
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line: build noon pe deployed, ticket bina note closed, bug kal fixed, bug checkout mein found. Notes bina bolo.
 
 Build noon pe deploy hui, bug checkout mein mila, user se do baar charge hua, refund nikal gaya. English mein wahi turn: The build was deployed at noon. The bug was found in checkout. The user was charged twice. A refund was issued. Phir sawal: When was it deployed? When was it deployed?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Teen sunne wale: kab poochhta manager, kaun poochhta teammate, aur ticket padhne wala. Shabd badlein, point nahi.
 
-Office: "The ticket was closed without a note." — Ticket bina note ke band hua. Street: "The road was closed for an hour." — Sadak ek ghante band thi. Home: "The rent was paid on the second." — Rent do tareekh ko diya gaya. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "The ticket was closed without a note." — Ticket bina note ke band hua. Street: "The road was closed for an hour." — Sadak ek ghante band thi. Home: "The rent was paid on the second." — Rent do tareekh ko diya gaya. Aaj ek practice karo: status update ke liye ticket-closed wali line.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "The ticket was closed without a note." — Ticket bina note ke band hua
 
 "The bug was fix yesterday" mat bolo. "The bug was fixed yesterday" bolo.
 
-Is passive line mein was ke baad past participle chahiye. Fix base hai, fixed participle hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Is passive line mein was ke baad past participle chahiye. Fix base hai, fixed participle hai.  Word-for-word translate ki aadat hai; "The bug was fixed yesterday…" apni awaaz mein suno.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+"The bug was fix…" ek baar, phir "The bug was fixed yesterday…" do baar; repair ruke.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "The build was deployed at noon" bolo. Har line passive mat banao. Kaun kiya clear ho to active seedha hai.
+Atko to Let me think bolo, phir deployed se line poori karo. Khamoshi mat rakho. Phir "The build was deployed at noon" bolo. Har line passive mat banao. Kaun kiya clear ho to active seedha hai.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip ek baar, fix do baar; reason "The bug was fix…" ko kal rokta hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: The bug was fixed yesterday | Is passive line mein was ke baad past participle chahiye. Fix base hai, fixed participle hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Chalao, gap mein repeat karo, deployed check karo, agli line.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Manager ko batana build kab gaya, karne wala side mein wali lines ek beat peeche shadow karo: paanch-dus, 0.75× atko to, phir 1×.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: The ticket was closed without a note. | Ticket bina note ke band hua.
 line: The road was closed for an hour. | Sadak ek ghante band thi.
 line: The rent was paid on the second. | Rent do tareekh ko diya gaya.
 line: The bug was fixed yesterday. | Is passive line mein was ke baad past participle chahiye. Fix base hai, fixed participle hai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Ek second lo, phir deployed pe land karo.
 line: When was it deployed?
-line: The bug was found in checkout. | Turn ki doosri line, detail ke liye.
+line: The bug was found in checkout. | Turn ka doosra move (ticket bina note closed); sun rahe hon tabhi jodo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Check: pause deployed ke baad, deployed pe zor, lamba umm nahi. Ek note, ruko.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "The build was deployed at noon". Build noon pe deploy hui. Kaun kiya, is line mein zaroori nahi.
 - **2. Line kaise banti hai.** Be plus past participle.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Char line: build noon pe deployed, ticket bina note closed, bug kal fixed, bug checkout mein found. Notes bina bolo.
 - **4. Galti aur repair.** "The bug was fix yesterday" mat bolo. "The bug was fixed yesterday" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Deployed saaf rakho; scene wahi rakho.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Build ko pehle rakho: noon pe deployed, karne wala side mein.
 
 :::answer
-**Jawab:** Model: The build was deployed at noon. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: The build was deployed at noon. Deployed saaf rakho; scene wahi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The build was deployed…" — deployed saaf.
+2. Normal raftaar, deployed phir bhi saaf.
 3. Yeh shabd clear rakho: The build was deployed at noon
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, deployed se khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Deployed saaf rakho; scene wahi rakho.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Batao ticket bina note closed hua.
 
 :::answer
-**Jawab:** Model: The ticket was closed without a note. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: The ticket was closed without a note. Deployed gire to wahi line dubara bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The ticket was closed…" — note saaf.
+2. Normal raftaar, note phir bhi saaf.
 3. Yeh shabd clear rakho: The ticket was closed without a note
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, note se khatam karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Deployed gire to wahi line dubara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Batao bug kal fixed hua, result pehle.
 
 :::answer
-**Jawab:** Model: The bug was fixed yesterday. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: The bug was fixed yesterday. Naa zor se bolo; ishara deployed nahi sambhalega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The bug was fixed…" — yesterday saaf.
+2. Normal raftaar, yesterday phir bhi saaf.
 3. Yeh shabd clear rakho: The bug was fixed yesterday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, yesterday se khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa zor se bolo; ishara deployed nahi sambhalega.
 :::
 
-4. Sawal banao.
+4. Poochho kab deployed hua, phir ruko.
 
 :::answer
-**Jawab:** Model: When was it deployed? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: When was it deployed? Sawal ke baad ruko; agli line kab poochhta manager ki hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "When was it deployed…" — deployed saaf.
+2. Normal raftaar, deployed phir bhi saaf.
 3. Yeh shabd clear rakho: When was it deployed?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, deployed se khatam karo.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad ruko; agli line kab poochhta manager ki hai.
 :::
 
-5. Galat line ko repair karo.
+5. Kaun-first aadat ko bug-fixed line mein badlo.
 
 :::answer
 **Jawab:** Model: The bug was fixed yesterday. Is passive line mein was ke baad past participle chahiye. Fix base hai, fixed participle hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The bug was fixed…" — yesterday saaf.
+2. Normal raftaar, yesterday phir bhi saaf.
 3. Yeh shabd clear rakho: The bug was fixed yesterday
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, yesterday se khatam karo.
 
 **Edges:** Is passive line mein was ke baad past participle chahiye. Fix base hai, fixed participle hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Noon deploy batao, phir checkout mein mila bug.
 
 :::answer
 **Jawab:** Model: The build was deployed at noon. The bug was found in checkout. Har line passive mat banao. Kaun kiya clear ho to active seedha hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "The build was deployed…" — deployed saaf.
+2. Normal raftaar, deployed phir bhi saaf.
 3. Yeh shabd clear rakho: The build was deployed at noon. The bug was found in checkout.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, deployed se khatam karo.
 
 **Edges:** Har line passive mat banao. Kaun kiya clear ho to active seedha hai.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "The build was deployed at noon" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Har line passive mat banao. Kaun kiya clear ho to active seedha hai.
+Aaj office mein ek colleague ko "The build was deployed at noon" bolo, phir turn ka agla move. Ek take; sirf deployed dubara agar jaldi hua. Har line passive mat banao. Kaun kiya clear ho to active seedha hai.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Manager ko batana build kab gaya, karne wala side mein mein freeze — pehli line kaun si?
 ---
 Pehli line yeh rakho: "The build was deployed at noon". Build noon pe deploy hui. Kaun kiya, is line mein zaroori nahi. Passive tab jab result zaroori ho aur doer unknown ho ya kam important ho. Active tab jab kaun kiya woh baat ho: Priya fixed the bug.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to "Let me think." Phir deployed pe wapas, wahi line.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Order kya hai: pehle result, was plus participle, aakhir mein time, karne wala sirf jab matter kare?
 ---
 Be plus past participle. Tense be pe baithta hai. It is fixed. It was fixed. It has been fixed. It will be fixed. Was fix mat bolo.
 
@@ -219,23 +221,23 @@ By Priya tab lagao jab doer chahiye aur phir bhi passive rakhna ho. The bug was 
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log "The bug was fix…" guess kar lete hain. Kyun chhodun?
 ---
 Is passive line mein was ke baad past participle chahiye. Fix base hai, fixed participle hai. Sahi line: "The bug was fixed yesterday".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess kabhi fail hota hai: har jagah passive us insaan ko chhupa deta hai jise act karna hai. Fix guess khatam karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Status update ke liye ticket-closed wali line kaisi sunegi?
 ---
 Ticket bina note ke band hua. Line: "The ticket was closed without a note".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Woh deployed wali line kaafi hai; blocker tabhi jab chahiye ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Bahar road-closed-ek-ghanta wali line kaise bolun, bina office shabdon ke?
 ---
 Sadak ek ghante band thi. Rent do tareekh ko diya gaya.
 
@@ -243,10 +245,10 @@ Build noon pe deploy hui, bug checkout mein mila, user se do baar charge hua, re
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Manager ko batana build kab gaya, karne wala side mein mein shabd bhool jaun to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Atko to Let me think bolo, phir deployed se line poori karo. Khamoshi mat rakho. Cheez ko kaam se batao; deployed nazar mein rakho.
 
-When was it deployed? Doosre insaan ko turn dene se aap ko ek second milta hai.
+When was it deployed? Kab poochhta manager ko turn dene se woh second milta hai.
 :::
 

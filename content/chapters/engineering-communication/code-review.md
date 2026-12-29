@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Saathi ke code par comment likhna hai, retry par double charge hoga, par "yeh galat hai" likhne se woh bura maan jaayega. Sawal ke roop mein rakho: "This will double charge on retry. Can we store the key first?" Code par baat hui, insaan par nahi.
+
 Is chapter ki pehli line yeh hai: "This will double charge on retry. Can we store the key first?" Retry pe double charge hoga. Kya key pehle store kar sakte hain? Sawal, attack nahi. Review code ka hai, insaan ka nahi. Bug, risk, aur sawal. Style tab jab team ki list mein ho. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "This is bad code. Did you even test it?" ki jagah "This will double charge on retry. Can we store the key first?" Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

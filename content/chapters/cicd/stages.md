@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Stages usi assembly line ke label lage kamron jaise hain: testing har visit pe ek kamre mein hoti hai, jabki shipping wala kamra sirf tayyar saaman ke liye khulta hai. Band kamra skip hota hai, fail nahi.
+
 Bina stage ke log mein sirf ek lamba step dikhta hai, aur feature branch bhi deploy chala deti hai. Isse test aur deploy ek hi phase mein mix ho jaate hain. Asli job mein Test har branch pe chalta hai, aur Deploy sirf main pe, kyunki `when` branch check karta hai. Interviewer skip aur failure ka farak poochta hai. Yeh chapter wahi order aur condition sikhata hai; Jenkins yahan start nahi hota.
 
 ## Definition

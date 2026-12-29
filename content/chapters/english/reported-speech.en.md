@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Priya said that the logs were empty". You are reporting Priya's words. Said that. Not said me. In a standup, bring someone else's point with said that or told me that. Use a direct quote when the exact words matter. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+Priya said in the morning that the logs were empty, and now you must tell your manager the same thing. Turn her words into your line: "Priya said that the logs were empty." Were comes because the words are now in the past.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "He said me that the build was red" into "He told me that the build was red". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Hold said/told plus shifted verb in one line: "Priya said that the logs were empty". You are reporting Priya's words. Said that. Not said me. In a standup, bring someone else's point with said that or told me that. Use a direct quote when the exact words matter. Said/told plus shifted verb is easier in the mouth than on a chart. Start with 'were empty' and let who said what land.
+
+Work through: main line, said/told plus shifted verb, three situations, "He said me that the build was red" to "He told me that the build was red". Record once; check 'told me', not 'said me'.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "Priya said that the logs were empty". You are reporting Priya's words. Said that. Not said me.
+Open with said/told plus shifted verb: "Priya said that the logs were empty". You are reporting Priya's words. Said that. Not said me.
 
-In a standup, bring someone else's point with said that or told me that. Use a direct quote when the exact words matter. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+In a standup, bring someone else's point with said that or told me that. Use a direct quote when the exact words matter. One real use today: say it to the Friday-demo team and stop. Who said what is the whole payload. A translated first draft means one more pass at 'were empty', not a grammar lecture.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Each point below guards one part of said/told plus shifted verb. Pick the point your sentence needs, or 'were empty' lands wrong.
 
-Said: She said that the logs were empty. Told: She told me that the build was red. Shift: I am blocked becomes she was blocked. Ask: I asked whether the tests had passed. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Priya said that the logs were empty" again.
+Said: She said that the logs were empty. Told: She told me that the build was red. Shift: I am blocked becomes she was blocked. Ask: I asked whether the tests had passed. Match point to line, nothing more. A stall is fine: "Let me think.", then "Priya said that the logs were empty" from the top.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ He said that the build was red. He told me that the build was red. He said me th
 
 Tomorrow in their mouth can become the next day in yours: She said she would deploy the next day.
 
-Tomorrow in their mouth can become the next day in yours: She said she would deploy the next day. If it is still true, the shift is optional: She said the sky is blue. At work, the shift is the safe choice. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Priya said that the logs were empty".
+Tomorrow in their mouth can become the next day in yours: She said she would deploy the next day. If it is still true, the shift is optional: She said the sky is blue. At work, the shift is the safe choice. Say it slowly enough to hear 'told me', not 'said me', then normally. A stall earns "Let me think." and a restart at "Priya said that the logs were empty".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep the turn to four lines and leave the notes shut; who said what is the load.
 
-Here is the turn: Priya said that the logs were empty. She told me the build was red. Ravi said he would deploy the next day. I asked whether the tests had passed. Then ask: What did she say about the logs? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+For who said what, the turn is: Priya said that the logs were empty. She told me the build was red. Ravi said he would deploy the next day. I asked whether the tests had passed. Then ask: What did she say about the logs? Who said what has landed; do not pad the turn for the Friday-demo team.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Watch said/told plus shifted verb change clothes: one line for the Friday-demo team, one for the bridge-closed passenger, one for family told dinner is ready.
 
-Office: "My manager said that the demo stays on Friday." Street: "The driver said that the bridge was closed." Home: "She said dinner was ready." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "My manager said that the demo stays on Friday." Street: "The driver said that the bridge was closed." Home: "She said dinner was ready." That version is for the Friday-demo team. Outside work, that one fits the bridge-closed passenger. At home, save that one for family told dinner is ready. Choose family told dinner is ready today, or one of the others, but only one; said/told plus shifted verb settles one room at a time.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "My manager said that the demo stays on Friday." Street: "The driver sai
 
 Do not keep "He said me that the build was red". Keep "He told me that the build was red".
 
-Say does not take a person. Tell does. Said to me also works. Said me does not.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Say does not take a person. Tell does. Said to me also works. Said me does not.  The old habit built the slip. 'were empty' protects who said what.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Hear the slip once. Then 'were empty' twice for the Friday-demo team, slower second time.
 
-If you stall on the repair, say "Let me think." and then "Priya said that the logs were empty". Whether reports a yes-no question: I asked whether the tests had passed. He asked me that why is a heavy, wrong shape.
+A pause is allowed: "Let me think.", then straight back to "Priya said that the logs were empty" for the Friday-demo team. Whether reports a yes-no question: I asked whether the tests had passed. He asked me that why is a heavy, wrong shape.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Hear the slip, then outnumber it with 'were empty' twice. That ratio sticks said/told plus shifted verb.
 
 ### 5.1 The slip and the fix
 
@@ -88,130 +90,130 @@ voice: en-US
 line: He told me that the build was red | Say does not take a person. Tell does. Said to me also works. Said me does not.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Listen once, fill the gap with 'told me', not 'said me'. Do not read ahead.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadowing here means chasing 'were empty' and its neighbours at 0.75×, then 1×. One sitting is these lines only, ears on 'told me', not 'said me'.
 
 :::speak
 voice: en-US
 line: Priya said that the logs were empty. | You are reporting Priya's words. Said that. Not said me.
-line: My manager said that the demo stays on Friday. | Use this with a teammate or a manager.
-line: The driver said that the bridge was closed. | Use this outside, with a driver, a shop, or a stranger.
-line: She said dinner was ready. | Use this at home, with family or the people you live with.
+line: My manager said that the demo stays on Friday. | For the Friday-demo team.
+line: The driver said that the bridge was closed. | For the bridge-closed passenger.
+line: She said dinner was ready. | For family told dinner is ready.
 line: He told me that the build was red. | Say does not take a person. Tell does. Said to me also works. Said me does not.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: What did she say about the logs? | Ask this back so the other person has a turn.
-line: She told me the build was red. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | A pause before 'were empty', then finish it.
+line: What did she say about the logs? | Hand the turn to the bridge-closed passenger.
+line: She told me the build was red. | Extra detail on who said what; add it if asked.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Judge the take on 'told me', not 'said me' and on whether who said what arrived. One note is enough; more notes become delay.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "Priya said that the logs were empty". You are reporting Priya's words. Said that. Not said me.
+- **1. Say the line first.** 'were empty', like this: "Priya said that the logs were empty". You are reporting Priya's words. Said that. Not said me.
 - **2. How the line is built.** Say does not take a person without to.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Keep the turn to four lines and leave the notes shut; who said what is the load.
 - **4. The mistake and the repair.** Do not keep "He said me that the build was red". Keep "He told me that the build was red".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep 'were empty' unchanged this pass.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'were empty' to the Friday-demo team.
 
 :::answer
-**Answer:** Model: Priya said that the logs were empty. Do not change your city or your job in this first pass.
+**Answer:** Model: Priya said that the logs were empty. Keep 'were empty' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'were empty', slowly; watch 'told me', not 'said me'.
+2. Talking pace, for the Friday-demo team.
 3. Keep this wording: Priya said that the logs were empty
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'were empty'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'were empty' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the Friday-demo team.
 
 :::answer
-**Answer:** Model: My manager said that the demo stays on Friday. If an ending drops, say the line twice.
+**Answer:** Model: My manager said that the demo stays on Friday. Blurred 'told me', not 'said me'? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the Friday-demo team.
+2. Normal pace; said/told plus shifted verb unchanged.
 3. Keep this wording: My manager said that the demo stays on Friday
-4. If you stall, say Let me think, then finish the line.
+4. Stall on said/told plus shifted verb? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred 'told me', not 'said me'? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean said/told plus shifted verb line, once.
 
 :::answer
-**Answer:** Model: He told me that the build was red. Say it once, clearly, and stop.
+**Answer:** Model: He told me that the build was red. One clean pass at said/told plus shifted verb, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land 'told me', not 'said me'.
+2. Normal pace; do not rush 'told me', not 'said me'.
 3. Keep this wording: He told me that the build was red
-4. If you stall, say Let me think, then finish the line.
+4. Stall on 'told me', not 'said me'? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at said/told plus shifted verb, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the bridge-closed passenger; hand over the turn.
 
 :::answer
-**Answer:** Model: What did she say about the logs? Stop after the question. Do not answer it yourself.
+**Answer:** Model: What did she say about the logs? After the question, let the bridge-closed passenger answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the bridge-closed passenger again at normal pace; leave the gap empty.
 3. Keep this wording: What did she say about the logs?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on said/told plus shifted verb? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the bridge-closed passenger answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "He said me that the build was red" out loud.
 
 :::answer
 **Answer:** Model: He told me that the build was red. Say does not take a person. Tell does. Said to me also works. Said me does not.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: He told me that the build was red
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair 'told me', not 'said me'.
 
 **Edges:** Say does not take a person. Tell does. Said to me also works. Said me does not.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Who said what, plus one detail.
 
 :::answer
 **Answer:** Model: Priya said that the logs were empty. She told me the build was red. Whether reports a yes-no question: I asked whether the tests had passed. He asked me that why is a heavy, wrong shape.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Who said what, slowly, two lines.
+2. Both lines at talking pace: who said what.
 3. Keep this wording: Priya said that the logs were empty. She told me the build was red.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land 'told me', not 'said me'.
 
 **Edges:** Whether reports a yes-no question: I asked whether the tests had passed. He asked me that why is a heavy, wrong shape.
 :::
 
 ## Assignment
 
-Today, say "Priya said that the logs were empty" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Whether reports a yes-no question: I asked whether the tests had passed. He asked me that why is a heavy, wrong shape.
+Say "Priya said that the logs were empty" today, add a detail, and record the pair. Play it once; fix 'told me', not 'said me' if it blurred. Whether reports a yes-no question: I asked whether the tests had passed. He asked me that why is a heavy, wrong shape.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'were empty'. First line?
 ---
 Keep this line ready: "Priya said that the logs were empty". You are reporting Priya's words. Said that. Not said me. In a standup, bring someone else's point with said that or told me that. Use a direct quote when the exact words matter.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stuck midway, buy a second with "Let me think." and return to 'were empty'. The line, not a fresh anecdote, is the rescue.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does said/told plus shifted verb sit?
 ---
 Say does not take a person without to. He said that the build was red. He told me that the build was red. He said me that is wrong. In careful speech the time shifts back: I am blocked becomes She said she was blocked.
 
@@ -219,34 +221,34 @@ Tomorrow in their mouth can become the next day in yours: She said she would dep
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"He said me that the build was red" feels close enough. Why change it?
 ---
 Say does not take a person. Tell does. Said to me also works. Said me does not. The line to keep is: "He told me that the build was red".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Yes, people decode the slip. They should not have to. 'were empty' makes said/told plus shifted verb clear on first hearing.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use said/told plus shifted verb with the Friday-demo team?
 ---
-Use this with a teammate or a manager. The line is: "My manager said that the demo stays on Friday".
+That version is for the Friday-demo team. The line is: "My manager said that the demo stays on Friday".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That is the whole message for the Friday-demo team; a follow-up earns its place only by adding who said what.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the bridge-closed passenger or family told dinner is ready, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "The driver said that the bridge was closed". Use this at home, with family or the people you live with. Say: "She said dinner was ready".
+Outside work, that one fits the bridge-closed passenger. Say: "The driver said that the bridge was closed". At home, save that one for family told dinner is ready. Say: "She said dinner was ready".
 
 You can also use the short turn: Priya said that the logs were empty She told me the build was red Ravi said he would deploy the next day I asked whether the tests had passed
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'were empty'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Buy the second with "Let me think." and downgrade the missing word. Said/told plus shifted verb survives a plain substitute.
 
-You can also ask: "What did she say about the logs?" Giving the other person a turn buys you a second.
+You can also ask: "What did she say about the logs?" Handing the bridge-closed passenger that turn also buys you a second to find 'told me', not 'said me'.
 :::
 

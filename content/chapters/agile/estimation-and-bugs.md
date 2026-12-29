@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Story points saaman ko jaane-pehchaane bag se tulna karke size aakne jaise hain, exact kilogram ka waada karne jaise nahi. Severity yeh hai ki leak kamre mein kitni baadh laata hai; priority yeh hai ki kya aap use aaj raat ke mehmaanon se pehle theek karoge.
+
 Hours exact lagte hain aur phir fisal jaate hain. Point sirf yeh kehta hai ki yeh story pichhli story se badi hai ya barabar. Ek bug har shopper ko rok sakta hai, aur doosra saal mein ek baar paise galat dikha sakta hai. Interviewer severity aur priority ka farak poochta hai. Asli job mein refund page "failed" kahe jab bank paise bhej chuka ho: harm high hai, aur priority medium reh sakti hai agar aaj ka bug har shopper ko rok raha ho.
 
 ## Definition

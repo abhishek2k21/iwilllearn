@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+HTTP is like a courier exchange: you send a labelled parcel with a request inside, and the reply parcel carries a status stamp plus the answer. Reading only the parcel without its stamp tells half the story.
+
 A tester sends a request and reads the answer. If you skip the status code, you write the bug report on the wrong side. Creating a card returns 201, reading it returns 200, a missing id returns 404, a blank name returns 400, and a broken server returns 500. Each number points at different work. Where you'll see this in a real job: the ticket starts with that number, because a missing id and a failed server are different fixes even when the body looks similar.
 
 ## Definition

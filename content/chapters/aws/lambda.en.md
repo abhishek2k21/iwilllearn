@@ -18,6 +18,8 @@ Running an EC2 instance around the clock for occasional background hooks wastes 
 
 ## Definition
 
+Start with an analogy: Lambda is not buying a car and parking it, it is calling a taxi — the call comes, the taxi arrives, and when the trip ends it leaves. The event is that call, and you pay for the trip, not for a parked car.
+
 **AWS Lambda** is an event-driven, serverless compute service that runs your code without requiring you to provision or patch servers. AWS manages the underlying runtime environment, and you supply the **handler**—the entry-point function invoked whenever an event arrives.
 
 In the sample configuration below, `FunctionName` is `demo-order-hook`, `Runtime` is `nodejs20.x`, and `Handler` is `index.handler` (meaning the `handler` export inside `index.js`). `Timeout` (`10` seconds) and `MemorySize` (`256` MB) are conservative lesson defaults, and the `Role` ARN is omitted because it depends on your AWS account ID.

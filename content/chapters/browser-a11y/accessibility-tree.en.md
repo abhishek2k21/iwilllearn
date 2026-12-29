@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The accessibility tree is the idea to name first. The accessibility tree is a simplified tree the browser builds from the DOM for assistive technology. Each node has a role, a name, and a state. A WhatsApp send control prints button:Send:enabled, nameless when the name is empty, and rejected for a div. A hidden node is absent. A visible node with no role is generic. The render tree is a different tree used for pixels. Prefer a native button so the role arrives with the element. An icon still needs a name. When you speak, keep the role separate from the name.
+The accessibility tree is like a name-and-role list read aloud at a door: who each control is, what it is called, and whether it is available.
 
-Retire this slip before it becomes a habit. Send is a div with a click and a paper-plane icon, and no name. The tree gets neither a button role nor a name. Use a button named Send, with state enabled or disabled. WhatsApp should reject a div that only looks like send. A control needs a role, a name, and a state. A div is not enough.
+The accessibility tree is a simplified tree the browser builds from the DOM for assistive technology. Each node has a role, a name, and a state. A WhatsApp send control prints button:Send:enabled, nameless when the name is empty, and rejected for a div. A hidden node is absent. A visible node with no role is generic. The render tree is a different tree used for pixels. Prefer a native button so the role arrives with the element. An icon still needs a name.
+
+Send is a div with a click and a paper-plane icon, and no name. The tree gets neither a button role nor a name. Use a button named Send, with state enabled or disabled. WhatsApp should reject a div that only looks like send. A control needs a role, a name, and a state. A div is not enough.
 
 ## 1. Three parts
 

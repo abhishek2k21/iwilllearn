@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Semantics woh idea hai jiska naam pehle lena chahiye. Semantics ka matlab element khud bataye ki woh kya hai. Button button hai. ARIA extra information hai accessibility tree ke liye jab native HTML kaafi na ho. Paytm pay control native:button, role wale div ke liye aria:button, aur khali div ke liye rejected print karta hai. Error assertive hai, shaant status polite hai, aur sajaawat off hai. Role keyboard behaviour nahi jodta. Ek main landmark aur asli heading outline use karo. Amount field se label jodo. Placeholder ko naam mat banao. Bolte waqt native HTML ko ARIA se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Semantics bartan pe wahi label lagaane jaisi hoti hai jo asal mein andar hai: button wale bartan pe button likhna chahiye, dhakkan jaisa bartav karke sticker udhaar nahi lena chahiye.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Pay ek div hai jisme role button hai aur keyboard nahi, aur har balance tick assertive hai. Role ne keys nahi jodi, aur assertive speech rukti nahi. Native button use karo. Errors assertive rakho aur ordinary updates polite. Paytm ko asli button se pay karna chahiye aur har balance change pe nahi chillana chahiye. Main pehle native controls use karta hoon. ARIA gap bharta hai, aur live regions tab tak shaant rehti hain jab tak error na ho.
+Semantics ka matlab element khud bataye ki woh kya hai. Button button hai. ARIA extra information hai accessibility tree ke liye jab native HTML kaafi na ho. Paytm pay control native:button, role wale div ke liye aria:button, aur khali div ke liye rejected print karta hai. Error assertive hai, shaant status polite hai, aur sajaawat off hai. Role keyboard behaviour nahi jodta. Ek main landmark aur asli heading outline use karo. Amount field se label jodo. Placeholder ko naam mat banao.
+
+Pay ek div hai jisme role button hai aur keyboard nahi, aur har balance tick assertive hai. Role ne keys nahi jodi, aur assertive speech rukti nahi. Native button use karo. Errors assertive rakho aur ordinary updates polite. Paytm ko asli button se pay karna chahiye aur har balance change pe nahi chillana chahiye. Main pehle native controls use karta hoon. ARIA gap bharta hai, aur live regions tab tak shaant rehti hain jab tak error na ho.
 
 ## 1. Pehle HTML
 

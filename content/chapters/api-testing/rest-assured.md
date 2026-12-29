@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+REST Assured teen line ki kahani jaisa padha jaata hai: scene set karo, action karo, result check karo. In teen hisso ko alag rakhne se failure usi hisse ki taraf ishara karta hai jo toota hai.
+
 Java test ko request aur uska check ek hi method mein chahiye. Setup, call, aur assert ko bina naam ke ek lambi line mein mila doge to fail ki jagah gayab ho jaati hai. Given base address rakhta hai, when path padhta hai, aur then status ke saath name check karta hai. Asli job mein tester yahi chain upar se neeche padhta hai, isliye 200 aur Meera then pe aate hain. Interviewer poochta hai ki number galat ho to blame setup pe jaata hai ya check pe.
 
 ## Definition

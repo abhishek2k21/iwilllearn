@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The critical rendering path is the idea to name first. The critical rendering path is the work the browser must finish before the first paint: HTML into a DOM, CSS into a CSSOM, a render tree, layout, then paint. An Amazon product page prints paint when both exist, blocked without CSS, and rejected without a DOM. display-none stays out of the render tree. An image can stay in and still jump layout if its box has no size. A colour change is often paint only. A width change runs layout again. Do not invent a company paint time. When you speak, keep layout separate from paint.
+The critical rendering path is like stage crew setting scenery and lights before the curtain rises: the show cannot start until both are ready.
 
-Retire this slip before it becomes a habit. A huge stylesheet and a blocking script sit on the path, so the product title waits. The first paint needed files that were not the title. Keep critical CSS small and defer scripts that can wait. Amazon should paint the product title without waiting on a reviews widget. I shorten the path to the first paint. Extra files wait.
+The critical rendering path is the work the browser must finish before the first paint: HTML into a DOM, CSS into a CSSOM, a render tree, layout, then paint. An Amazon product page prints paint when both exist, blocked without CSS, and rejected without a DOM. display-none stays out of the render tree. An image can stay in and still jump layout if its box has no size. A colour change is often paint only. A width change runs layout again. Do not invent a company paint time.
+
+A huge stylesheet and a blocking script sit on the path, so the product title waits. The first paint needed files that were not the title. Keep critical CSS small and defer scripts that can wait. Amazon should paint the product title without waiting on a reviews widget. I shorten the path to the first paint. Extra files wait.
 
 ## 1. Up to paint
 

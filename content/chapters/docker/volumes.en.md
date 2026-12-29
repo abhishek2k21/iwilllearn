@@ -18,6 +18,8 @@ If you leave a database inside a container's writable layer, `docker rm` wipes o
 
 ## Definition
 
+Start with an analogy: a hotel room is emptied at checkout, but the locker outside stays in your name. A container's writable layer is that room, and a volume is the locker that keeps the data even after `docker rm`.
+
 A volume is persistent storage that lives outside the container's lifecycle. The English term is volume. A container's writable layer disappears when `docker rm` removes the container, whereas a named volume is a disk area managed by Docker—you give it a name like `pgdata` and attach it to a container path like `/var/lib/postgresql/data`. The volume outlives the container, so a new container attached to the same volume sees all the previous data.
 
 For example, running `docker run -v pgdata:/var/lib/postgresql/data postgres:16` maps the named volume on the left to the container's data directory on the right; this is runtime storage, not an image layer.

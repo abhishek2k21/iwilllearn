@@ -18,6 +18,8 @@ Agar aap database ko container ki writable layer mein chhod denge, to `docker rm
 
 ## Definition
 
+Ek analogy se shuru karte hain: hotel room checkout karte hi khaali ho jaata hai, lekin bahar wala locker aapke naam par bana rehta hai. Container ki writable layer woh room hai, aur volume woh locker hai jo `docker rm` ke baad bhi data rakhta hai.
+
 Volume container ke lifecycle ke bahar ka persistent storage hai. English mein isko volume kehte hain. Container ki writable layer `docker rm` ke saath hi mit jaati hai, jabki named volume Docker ka manage kiya hua disk area hai—aap use ek naam dete hain jaise `pgdata`, aur container ke andar kisi path jaise `/var/lib/postgresql/data` se jod dete hain. Container delete hone par bhi volume bana rehta hai, aur usi volume se judne wala naya container purana saara data dekh sakta hai.
 
 Ek chhota example dekhein: `docker run -v pgdata:/var/lib/postgresql/data postgres:16`. Left side par volume ka naam hai aur right side par container ka data directory—yeh image layer nahi, balki runtime storage hai.

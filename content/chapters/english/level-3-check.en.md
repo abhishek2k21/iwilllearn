@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-C1 is the public name for advanced. It is not a score from a company. The first line in this chapter is: "What we need is a rollback, not a new feature". The need is a rollback. The emphasis lands once. At this level you should be able to change tone, move stress to change meaning, and paraphrase when a word does not come. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The meeting has two paths, a new feature or a rollback, and you must fix your point in one line. Say: "What we need is a rollback, not a new feature." The stress lands in one place, and the point is closed.
+
+C1 is the public name for advanced. It is not a score from a company. The first line in this chapter is: "What we need is a rollback, not a new feature". The need is a rollback. The emphasis lands once. At this level you should be able to change tone, move stress to change meaning, and paraphrase when a word does not come. The rule comes after the line. Say it with your mouth first. While fixing your rollback point when the meeting splits two ways, nobody waits for a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will copy a film accent and hope the words stay" into "I will keep my accent and make the stressed word clear". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "What we need is a rollback, not a new feature". The need is a rollback. The emphasis lands once.
 
-At this level you should be able to change tone, move stress to change meaning, and paraphrase when a word does not come. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+At this level you should be able to change tone, move stress to change meaning, and paraphrase when a word does not come. Today, try it once while fixing your rollback point when the meeting splits two ways, then stop. Leave a client hearing bad news with the point, not a grammar label. Translating? Restart from rollback.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Flow: emphasis first, tone change, stress shift, and a paraphrase when a word hides. Use your actual point's line for fixing your rollback point when the meeting splits two ways, not the next.
 
-Emphasis: What we need is a rollback. Tone: We have paused the release while we fix it. Stress: I sent the BUILD. Repeat: Could you repeat the last part? Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "What we need is a rollback, not a new feature" again.
+Emphasis: What we need is a rollback. Tone: We have paused the release while we fix it. Stress: I sent the BUILD. Repeat: Could you repeat the last part? Say that point's line, then let a client hearing bad news react. If you stall, use "Let me think." and then say "What we need is a rollback, not a new feature" again.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Six prompts: emphasis, one idiom, a client tone, the point of a paragraph, a req
 
 This check does not ask you to remove your accent.
 
-This check does not ask you to remove your accent. It asks for a clear ending and the right stress. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "What we need is a rollback, not a new feature".
+This check does not ask you to remove your accent. It asks for a clear ending and the right stress. Say it slow once, then normal, rollback clear both times. If you stall, say "Let me think." and then return to "What we need is a rollback, not a new feature".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Whole turn: the rollback emphasis, one idiom, a calm client line, and the paused-rollout point. Enough; do not read it.
 
-Here is the turn: What we need is a rollback. Let us get on the same page. We have paused the release while we fix checkout. Could you repeat the last part? Then ask: Which word did you want me to hear? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: What we need is a rollback. Let us get on the same page. We have paused the release while we fix checkout. Could you repeat the last part? Then ask: Which word did you want me to hear? That covers fixing your rollback point when the meeting splits two ways; add more only if asked.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Fit it to the ears present: a client hearing bad news, a team needing alignment, and a manager reading one point.
 
-Office: "I sent the BUILD, not the notes." Street: "The WEST gate, please." Home: "I will call AFTER dinner." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "I sent the BUILD, not the notes." Street: "The WEST gate, please." Home: "I will call AFTER dinner." Use the sent-the-BUILD stress version. Outside, use the WEST-gate version for a driver. At home, use the call-AFTER-dinner version at home. Practise one today: the sent-the-BUILD stress version.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "I sent the BUILD, not the notes." Street: "The WEST gate, please." Home
 
 Do not keep "I will copy a film accent and hope the words stay". Keep "I will keep my accent and make the stressed word clear".
 
-A film accent swallows words. Stress is what carries the meaning.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+A film accent swallows words. Stress is what carries the meaning.  Word-for-word translation causes it; hear "I will keep my accent…" in your voice instead.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Repair: slip once, "I will keep my accent…" twice, stress rollback.
 
 If you stall on the repair, say "Let me think." and then "What we need is a rollback, not a new feature". Do not put three idioms in one line. One is enough.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Hear the slip, overwrite it: two fix passes, reason between, so it sticks.
 
 ### 5.1 The slip and the fix
 
@@ -88,31 +90,31 @@ voice: en-US
 line: I will keep my accent and make the stressed word clear | A film accent swallows words. Stress is what carries the meaning.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Play, repeat in the gap, check rollback, next line.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Five to ten lines, a fraction behind the voice. If rollback blurs, drop to 0.75×.
 
 :::speak
 voice: en-US
 line: What we need is a rollback, not a new feature. | The need is a rollback. The emphasis lands once.
-line: I sent the BUILD, not the notes. | Use this with a teammate or a manager.
-line: The WEST gate, please. | Use this outside, with a driver, a shop, or a stranger.
-line: I will call AFTER dinner. | Use this at home, with family or the people you live with.
+line: I sent the BUILD, not the notes. | Use the sent-the-BUILD stress version.
+line: The WEST gate, please. | Outside, use the WEST-gate version for a driver.
+line: I will call AFTER dinner. | At home, use the call-AFTER-dinner version at home.
 line: I will keep my accent and make the stressed word clear. | A film accent swallows words. Stress is what carries the meaning.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Which word did you want me to hear? | Ask this back so the other person has a turn.
-line: Let us get on the same page. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | Buy a second, then land on rollback.
+line: Which word did you want me to hear? | Ask this back so a client hearing bad news carries the next turn.
+line: Let us get on the same page. | Second move of the turn (one idiom); add it only while they listen.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Checklist: rollback clear, breath before not a new feature, ending kept. One note only.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "What we need is a rollback, not a new feature". The need is a rollback. The emphasis lands once.
 - **2. How the line is built.** Six prompts: emphasis, one idiom, a client tone, the point of a paragraph, a request to repeat, and one tech word said clearly.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Whole turn: the rollback emphasis, one idiom, a calm client line, and the paused-rollout point. Enough; do not read it.
 - **4. The mistake and the repair.** Do not keep "I will copy a film accent and hope the words stay". Keep "I will keep my accent and make the stressed word clear".
 - **5. Edge.** Do not put three idioms in one line. One is enough.
 
@@ -124,11 +126,11 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** Model answer: What we need is a rollback. What we need is.
 
 1. What we need is.
-2. Say it once before you look at the model. If a fact is missing, do not collapse into silence.
+2. Answer cold first, model shut. If rollback or a fact slips, keep talking around the gap.
 3. Then compare with the model: What we need is a rollback.
-4. Mark one missing fact and say the full line again.
+4. Mark what was missing in "What we need is a…" and rerun the whole answer.
 
-**Edges:** Do not put three idioms in one line. One is enough.
+**Edges:** This prompt needs it: What we need is.
 :::
 
 2. Ask for alignment with one idiom, only one.
@@ -137,11 +139,11 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** Model answer: Let us get on the same page before the review. One idiom.
 
 1. One idiom.
-2. Say it once before you look at the model. If a fact is missing, do not collapse into silence.
+2. Answer cold first, model shut. If rollback or a fact slips, keep talking around the gap.
 3. Then compare with the model: Let us get on the same page before the review.
-4. Mark one missing fact and say the full line again.
+4. Mark what was missing in "Let us get on the…" and rerun the whole answer.
 
-**Edges:** Do not put three idioms in one line. One is enough.
+**Edges:** This prompt needs it: One idiom.
 :::
 
 3. Tell a client about a checkout problem, in a calm tone.
@@ -150,11 +152,11 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** Model answer: We found a problem in checkout, and we have paused the release while we fix it. Do not say busted.
 
 1. Do not say busted.
-2. Say it once before you look at the model. If a fact is missing, do not collapse into silence.
+2. Answer cold first, model shut. If rollback or a fact slips, keep talking around the gap.
 3. Then compare with the model: We found a problem in checkout, and we have paused the release while we fix it.
-4. Mark one missing fact and say the full line again.
+4. Mark what was missing in "We found a problem in…" and rerun the whole answer.
 
-**Edges:** Do not put three idioms in one line. One is enough.
+**Edges:** This prompt needs it: Do not say busted.
 :::
 
 4. Say the point of this note in one line: the rollout is paused until Friday because the refund test is red.
@@ -163,11 +165,11 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** Model answer: The point is that the rollout stays paused until Friday. The point, not the whole note.
 
 1. The point, not the whole note.
-2. Say it once before you look at the model. If a fact is missing, do not collapse into silence.
+2. Answer cold first, model shut. If rollback or a fact slips, keep talking around the gap.
 3. Then compare with the model: The point is that the rollout stays paused until Friday.
-4. Mark one missing fact and say the full line again.
+4. Mark what was missing in "The point is that the…" and rerun the whole answer.
 
-**Edges:** Do not put three idioms in one line. One is enough.
+**Edges:** This prompt needs it: The point, not the whole note.
 :::
 
 5. Ask for the last part again, slowly.
@@ -176,11 +178,11 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** Model answer: Could you repeat the last part, slowly? Do not stack sorry.
 
 1. Do not stack sorry.
-2. Say it once before you look at the model. If a fact is missing, do not collapse into silence.
+2. Answer cold first, model shut. If rollback or a fact slips, keep talking around the gap.
 3. Then compare with the model: Could you repeat the last part, slowly?
-4. Mark one missing fact and say the full line again.
+4. Mark what was missing in "Could you repeat the last…" and rerun the whole answer.
 
-**Edges:** Do not put three idioms in one line. One is enough.
+**Edges:** This prompt needs it: Do not stack sorry.
 :::
 
 6. Say cache and queue clearly.
@@ -189,29 +191,29 @@ Checklist for this drill: pace (not a race), a pause at the comma, stress on the
 **Answer:** Model answer: The cache is stale. The queue is long. Cache like cash. Queue like the letter Q.
 
 1. Cache like cash. Queue like the letter Q.
-2. Say it once before you look at the model. If a fact is missing, do not collapse into silence.
+2. Answer cold first, model shut. If rollback or a fact slips, keep talking around the gap.
 3. Then compare with the model: The cache is stale. The queue is long.
-4. Mark one missing fact and say the full line again.
+4. Mark what was missing in "The cache is stale. The…" and rerun the whole answer.
 
-**Edges:** Do not put three idioms in one line. One is enough.
+**Edges:** This prompt needs it: Cache like cash. Queue like the letter Q.
 :::
 
 ## Assignment
 
-Today, say "What we need is a rollback, not a new feature" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not put three idioms in one line. One is enough.
+Today, say "What we need is a rollback, not a new feature" to a client hearing bad news, then the turn's next move. One take; redo only rollback if rushed. Do not put three idioms in one line. One is enough.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+Freeze while fixing your rollback point when the meeting splits two ways — which line first?
 ---
 Keep this line ready: "What we need is a rollback, not a new feature". The need is a rollback. The emphasis lands once. At this level you should be able to change tone, move stress to change meaning, and paraphrase when a word does not come.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall? "Let me think." Then back to rollback, same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order: emphasis first, tone change, stress shift, and a paraphrase when a word hides?
 ---
 Six prompts: emphasis, one idiom, a client tone, the point of a paragraph, a request to repeat, and one tech word said clearly.
 
@@ -219,34 +221,34 @@ This check does not ask you to remove your accent. It asks for a clear ending an
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People guess past "I will copy a…". Why drop it?
 ---
 A film accent swallows words. Stress is what carries the meaning. The line to keep is: "I will keep my accent and make the stressed word clear".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing fails eventually: idiom pile-up hides the rollback decision. The fix removes the guess.
 :::
 
 :::qa
-What is one version of this line at work?
+Version for the sent-the-BUILD stress version?
 ---
-Use this with a teammate or a manager. The line is: "I sent the BUILD, not the notes".
+Use the sent-the-BUILD stress version. The line is: "I sent the BUILD, not the notes".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That rollback line suffices; blocker only if needed.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Outside version: the WEST-gate version for a driver?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "The WEST gate, please". Use this at home, with family or the people you live with. Say: "I will call AFTER dinner".
+Outside, use the WEST-gate version for a driver. Say: "The WEST gate, please". At home, use the call-AFTER-dinner version at home. Say: "I will call AFTER dinner".
 
 You can also use the short turn: What we need is a rollback Let us get on the same page We have paused the release while we fix checkout Could you repeat the last part?
 :::
 
 :::qa
-What do I say if I forget a word?
+Word vanishes while fixing your rollback point when the meeting splits two ways — then what?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Describe it by its job; keep rollback in view.
 
-You can also ask: "Which word did you want me to hear?" Giving the other person a turn buys you a second.
+You can also ask: "Which word did you want me to hear?" Handing them the turn buys that second.
 :::
 

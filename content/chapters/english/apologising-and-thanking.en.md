@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Sorry I am late. I will send the note by three". Sorry you are late. The note goes by three. Sorry plus the next step. Make the apology specific. Make the thanks specific. Thanks for reviewing the pull request. Do not stack sorry sorry. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+You reach the meeting ten minutes late, and everyone was waiting for you. A long excuse only wastes more time. One short line is enough: "Sorry I am late. I will send the note by three." You owned the mistake and named the next step.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Sorry sorry, very sorry for the inconvenience" into "Sorry I am late. I will send the note by three". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "Sorry I am late. I will send the note by three". Sorry you are late. The note goes by three. Sorry plus the next step. Make the apology specific. Make the thanks specific. Thanks for reviewing the pull request. Do not stack sorry sorry.
+
+Practise the late-joined meeting in this order: the line, how it is built, the three listeners, then repair "Sorry sorry, very sorry for the inconvenience" into "Sorry I am late. I will send the note by three".
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "Sorry I am late. I will send the note by three". Sorry you are late. The note goes by three. Sorry plus the next step.
 
-Make the apology specific. Make the thanks specific. Thanks for reviewing the pull request. Do not stack sorry sorry. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Make the apology specific. Make the thanks specific. Thanks for reviewing the pull request. Do not stack sorry sorry. Try it on those who started without you today and stop there. They need "by three" clear, not the name of the rule behind it.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Find your step in the late-joined meeting before you speak; the wrong step makes "by three" land oddly.
 
-Sorry: Sorry I am late. Reason: The cab did not move. Next: The note by three. Thanks: Thanks for starting without me. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Sorry I am late. I will send the note by three" again.
+Sorry: Sorry I am late. Reason: The cab did not move. Next: The note by three. Thanks: Thanks for starting without me. One step, one line. Stall in the late-joined meeting? "Let me think," then "by three" again.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ The cab was late. I have read the notes. I will send my update by noon. Sorry fo
 
 Sorry for the inconvenience is empty.
 
-Sorry for the inconvenience is empty. Say what happened and what you will do now. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Sorry I am late. I will send the note by three".
+Sorry for the inconvenience is empty. Say what happened and what you will do now. Two passes: careful, then natural. The second pass is the the late-joined meeting version.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four lines carry the late-joined meeting. Notes closed — those who started without you is waiting.
 
-Here is the turn: Sorry I am late. The cab did not move. I will send the note by three. Thanks for starting without me. Then ask: What do you need from me now? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: Sorry I am late. The cab did not move. I will send the note by three. Thanks for starting without me. Then ask: What do you need from me now? Enough for the late-joined meeting. Wait for their answer before adding anything.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Same fact in the late-joined meeting, three listeners — the line bends, "by three" does not.
 
-Office: "Thank you for catching that bug before the demo." Street: "Sorry, that was my mistake. Please go ahead." Home: "Thank you for cooking. I will wash up." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "Thank you for catching that bug before the demo." Street: "Sorry, that was my mistake. Please go ahead." Home: "Thank you for cooking. I will wash up." This one is for those who started without you at work. The outside version — a stranger you bumped into. At home: washing up after dinner. One listener today — start with those who started without you. Stacking all three teaches none.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "Thank you for catching that bug before the demo." Street: "Sorry, that 
 
 Do not keep "Sorry sorry, very sorry for the inconvenience". Keep "Sorry I am late. I will send the note by three".
 
-Three sorrys and inconvenience have no next step.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Three sorrys and inconvenience have no next step.  It sounds translated because it is. In front of those who started without you, that is how the note still has no time.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Say "Sorry sorry, very sorry for…" once, then the repair twice — the second repair is your the late-joined meeting line.
 
-If you stall on the repair, say "Let me think." and then "Sorry I am late. I will send the note by three". Do not make the apology long. One sorry, a short reason, one next step.
+If the repair breaks, pause, breathe, restart from "by three". Do not make the apology long. One sorry, a short reason, one next step.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Hear the slip once, then drill the repair twice. That order is what stops the slip returning in the late-joined meeting.
 
 ### 5.1 The slip and the fix
 
@@ -94,11 +96,11 @@ line: Thank you for the review. | Name it.
 line: Sorry I missed the standup. | One sorry.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+Press play and repeat "Sorry I am late. I will…" into the gap. Do not read ahead.
 
 ## 6. A real dialogue
 
-This is a conversation you can have today. Names are ordinary. Nothing here is a private script from a company. Read both parts, then cover one side and answer from memory.
+The full the late-joined meeting exchange, both voices. Then hide one side and hold your own.
 
 ### 6.1 Listen, then speak
 
@@ -127,7 +129,7 @@ line: Priya: Good. | Close.
 
 ## 7. Hindi-to-English traps
 
-A trap is a line that is grammatical in your head because each English word replaced a Hindi word. Listeners still stumble. Say the right column, not the left.
+Left column: what your head builds. Right column: what those who started without you needs to hear.
 
 ### 7.1 Do not say the left line
 
@@ -167,11 +169,11 @@ line: Priya: Good. | Close.
 
 ### 8.2 Swap tomorrow
 
-Record yourself on the phone voice memo. Play it once. Mark one rushed word and one missing pause. Do not re-record ten times. One clean second take is enough.
+Record both sides of the late-joined meeting; mark where "by three" rushed, fix that one take, stop.
 
 ## 9. Say it in three ways
 
-The fact stays the same. The tone changes. Casual is for a friend. Neutral is the line you can use with a neighbour or a colleague. Polite is for a stranger, a doctor, a bank, or a client.
+Three tones for the late-joined meeting: short for a friend, plain for those who started without you, careful for a stranger.
 
 ### 9.1 Same fact, three tones
 
@@ -179,36 +181,36 @@ Apologise for being late.
 
 :::speak
 voice: en-US
-line: Sorry, late. | Casual, with a friend.
-line: Sorry I am late. | Neutral, the everyday line.
-line: I am sorry I am late. I will send the note by three. | Polite, when you need respect.
+line: Sorry, late. | Casual — apologise for being late, friend to friend.
+line: Sorry I am late. | Neutral — apologise for being late, for those who started without you.
+line: I am sorry I am late. I will send the note by three. | Polite — apologise for being late, with respect.
 :::
 
 Thank them for a review.
 
 :::speak
 voice: en-US
-line: Thanks for the review. | Casual, with a friend.
-line: Thank you for reviewing the pull request. | Neutral, the everyday line.
-line: Thank you for reviewing the pull request before the demo. | Polite, when you need respect.
+line: Thanks for the review. | Casual — thank them for a review, friend to friend.
+line: Thank you for reviewing the pull request. | Neutral — thank them for a review, for those who started without you.
+line: Thank you for reviewing the pull request before the demo. | Polite — thank them for a review, with respect.
 :::
 
 Ask what they need now.
 
 :::speak
 voice: en-US
-line: What do you need? | Casual, with a friend.
-line: What do you need from me now? | Neutral, the everyday line.
-line: What would be most useful from me now? | Polite, when you need respect.
+line: What do you need? | Casual — ask what they need now, friend to friend.
+line: What do you need from me now? | Neutral — ask what they need now, for those who started without you.
+line: What would be most useful from me now? | Polite — ask what they need now, with respect.
 :::
 
 ### 9.2 Pick before you speak
 
-Before you speak, name the listener in your head: friend, colleague, or stranger. Then pick one of the three lines. Do not mix a casual opener with a polite request in the same breath.
+Pick the tone for those who started without you before the first word. Mixing tones mid-line is how the note still has no time.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadow the the late-joined meeting lines a beat behind the voice, five to ten at a time. If "by three" slips, drop to 0.75×, then back to 1×.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: What do you need from me now? | A question.
 line: I have it. Monday. | Confirm.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+For the late-joined meeting: "by three" stressed, commas breathed, the cab that did not move not swallowed. Note one thing and stop.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "Sorry I am late. I will send the note by three". Sorry you are late. The note goes by three. Sorry plus the next step.
 - **2. How the line is built.** Sorry I missed the standup.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** The the late-joined meeting turn, in four lines, from memory.
 - **4. The mistake and the repair.** Do not keep "Sorry sorry, very sorry for the inconvenience". Keep "Sorry I am late. I will send the note by three".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** In the late-joined meeting, guard "by three": without it, the note still has no time.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Open the late-joined meeting with your line; land on "by three".
 
 :::answer
-**Answer:** Model: Sorry I am late. I will send the note by three. Do not change your city or your job in this first pass.
+**Answer:** Model: Sorry I am late. I will send the note by three. Keep "by three" exactly as written this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "Sorry".
+2. Full pace, "by three" still clear.
 3. Keep this wording: Sorry I am late. I will send the note by three
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "Sorry".
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** In the late-joined meeting, verbatim first — "by three" is the part those who started without you must hear.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Now the work version, the one those who started without you hears on a normal day.
 
 :::answer
-**Answer:** Model: Thank you for catching that bug before the demo. If an ending drops, say the line twice.
+**Answer:** Model: Thank you for catching that bug before the demo. "catching" swallowed? Repeat the line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "catching" land.
+2. Normal pace, as if to those who started without you.
 3. Keep this wording: Thank you for catching that bug before the demo
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "catching" and finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Check "catching" on playback; blurry means one more pass.
 :::
 
-3. Say the negative, so the no is clear.
+3. Now the clear version — no nod, just "by three" in words.
 
 :::answer
-**Answer:** Model: Sorry I am late. I will send the note by three. A head shake is not a sentence.
+**Answer:** Model: Sorry I am late. I will send the note by three. Say it in words; a nod will not carry "by three".
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "Sorry" clear.
+2. Talking speed now, as in the late-joined meeting.
 3. Keep this wording: Sorry I am late. I will send the note by three
-4. If you stall, say Let me think, then finish the line.
+4. If "Sorry" slips, pause, say Let me think, finish.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** A gesture cannot say "by three" to those who started without you. Use the sentence.
 :::
 
-4. Turn it into a question.
+4. End with the question those who started without you has to answer.
 
 :::answer
-**Answer:** Model: What do you need from me now? Stop after the question. Do not answer it yourself.
+**Answer:** Model: What do you need from me now? Put it to those who started without you and stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "What".
+2. Full pace, "by three" still clear.
 3. Keep this wording: What do you need from me now?
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "What".
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** In the late-joined meeting, the pause after the question is where those who started without you answers. Do not fill it.
 :::
 
-5. Repair the wrong line.
+5. Repair it: someone in the late-joined meeting just said the wrong version.
 
 :::answer
 **Answer:** Model: Sorry I am late. I will send the note by three. Three sorrys and inconvenience have no next step.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "inconvenience" land.
+2. Normal pace, as if to those who started without you.
 3. Keep this wording: Sorry I am late. I will send the note by three
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "inconvenience" and finish.
 
 **Edges:** Three sorrys and inconvenience have no next step.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Two lines: the main one, then the cab that did not move.
 
 :::answer
 **Answer:** Model: Sorry I am late. I will send the note by three. The cab did not move. Do not make the apology long. One sorry, a short reason, one next step.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "apology" clear.
+2. Talking speed now, as in the late-joined meeting.
 3. Keep this wording: Sorry I am late. I will send the note by three. The cab did not move.
-4. If you stall, say Let me think, then finish the line.
+4. If "apology" slips, pause, say Let me think, finish.
 
 **Edges:** Do not make the apology long. One sorry, a short reason, one next step.
 :::
 
 ## Assignment
 
-Today, say "Sorry I am late. I will send the note by three" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not make the apology long. One sorry, a short reason, one next step.
+Use it today: "Sorry I am late. I will send the note by three" to those who started without you, plus the cab that did not move. One recording, one listen, fix "by three" only. Do not make the apology long. One sorry, a short reason, one next step.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+What is my rescue line for the late-joined meeting?
 ---
 Keep this line ready: "Sorry I am late. I will send the note by three". Sorry you are late. The note goes by three. Sorry plus the next step. Make the apology specific. Make the thanks specific. Thanks for reviewing the pull request. Do not stack sorry sorry.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Freeze in the late-joined meeting? "Let me think," then back to "by three" — same line, no new story.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+In the late-joined meeting, what comes first — Sorry or Reason?
 ---
 Sorry I missed the standup. The cab was late. I have read the notes. I will send my update by noon.
 
@@ -335,34 +337,34 @@ Sorry for the inconvenience is empty. Say what happened and what you will do now
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"Sorry sorry, very sorry for the…" feels close enough in the late-joined meeting. Why change?
 ---
 Three sorrys and inconvenience have no next step. The line to keep is: "Sorry I am late. I will send the note by three".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Understood is not the same as clear: in the late-joined meeting, the guess is where the note still has no time.
 :::
 
 :::qa
-What is one version of this line at work?
+Work version, please — the one for those who started without you.
 ---
-Use this with a teammate or a manager. The line is: "Thank you for catching that bug before the demo".
+At work, for those who started without you. The line is: "Thank you for catching that bug before the demo".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+One line for those who started without you, then wait. Extra detail is how the note still has no time.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+And outside work, at a stranger you bumped into?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "Sorry, that was my mistake. Please go ahead". Use this at home, with family or the people you live with. Say: "Thank you for cooking. I will wash up".
+Outside, at a stranger you bumped into. Say: "Sorry, that was my mistake. Please go ahead". Home version — washing up after dinner. Say: "Thank you for cooking. I will wash up".
 
 You can also use the short turn: Sorry I am late The cab did not move I will send the note by three Thanks for starting without me
 :::
 
 :::qa
-What do I say if I forget a word?
+"by three" slips my mind in the late-joined meeting. Then what?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Say "Let me think," then a plain word for "by three". The perfect noun is not coming to the late-joined meeting.
 
-You can also ask: "What do you need from me now?" Giving the other person a turn buys you a second.
+You can also ask: "What do you need from me now?" Their answer gives you time to find "by three".
 :::
 

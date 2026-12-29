@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Test data har cook ke apne ingredients laane jaisa hota hai, ek aadhe istemal hue bartan ko share karne jaisa nahi. Agar ek cook aaye hi na, to doosre cook ki dish uske saath nahi girti.
+
 Ek shared id pe pehla test card banata hai aur doosra test wahi id padh leta hai. Pehla test skip ho to doosre ke paas id 0 ya purana number reh jaata hai. Phir GET galat card maangta hai, aur naam Asha ki jagah Meera aa jaati hai. Yahan har row apna name aur fee laati hai, apna card banati hai, aur apne peeche saaf bhi karti hai. Asli job mein shared id suite ko flaky bana deti hai jab tests naye order mein ya parallel chalte hain. Interviewer poochta hai ki order badalne se result kyun nahi badalna chahiye.
 
 ## Definition

@@ -18,6 +18,8 @@ Agar do VPCs ke CIDR ranges overlap kar jayein to baad mein unhe connect (peer) 
 
 ## Definition
 
+Ek analogy se shuru karte hain: VPC AWS sheher ke andar aapki boundary wall wali colony hai. Gate ke paas wali gali public hai, andar wale ghar private hain. Subnet colony ka ek mohalla hai, aur security group har ghar ke darwaze ka taala hai.
+
 **VPC (Virtual Private Cloud)** AWS ke andar aapka logically isolated private network hai. Ek VPC ke andar aap chhote IP address ranges banate ho jinhe **subnets** kehte hain, aur inhe **CIDR** notation (jaise private block `10.0.0.0/16`) mein likha jaata hai.
 
 Neeche diye gaye sample request mein sirf `CidrBlock` (`10.0.0.0/16`) aur placeholder `Name` tag (`demo-vpc`) diya gaya hai. Account mein banne wali IDs (`vpc-...`, `subnet-...`, `sg-...`) is JSON mein shamil nahi hain.

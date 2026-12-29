@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A pipeline is like an assembly line where each station must pass the piece before the next station touches it. A failed check stops the line instead of letting a broken piece get packed.
+
 Without a pipeline, every laptop runs a different test command, and a failed test does not stop the package step. You cannot put one change through compile, test, and package in a fixed order. Where you'll see this in a real job: a pull request merges only when these checks are green. An interviewer often asks why a failed step stops the next step from running. This chapter teaches that order and that stop.
 
 ## Definition

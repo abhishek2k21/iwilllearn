@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Collection ek label lagi file jaisi hoti hai jisme ek kaam ke kagaz order mein rakhe hote hain, alag-alag desk pe bikhre panno ki tarah nahi. Create, read, aur delete usi order mein rehte hain kyunki file unhe saath rakhti hai.
+
 Teen requests alag tabs mein gum ho jaati hain jab unka ek shared naam na ho. Create, read, aur delete ek hi card job hain, phir bhi order likhe bina delete pehle chal sakta hai. Collection us list ka naam hai, aur folder us ek job ko saath rakhta hai. Folder ka order hi default run order hai, kyunki runner upar se neeche chalta hai, jab tak aap runner mein order na badlo ya script agli request na chune. Asli job mein saathi ek collection file import karta hai, environment chunta hai, aur folder chalata hai; create wala step nayi id save kar deta hai, isliye read aur delete ko wahi card milta hai.
 
 ## Definition

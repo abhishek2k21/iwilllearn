@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "The order is forty minutes late. I would like a refund". The order is forty minutes late. You want a refund. Fact, then the ask. Something broke, an apology, a complaint, tech, home. Two lines every time: what happened, what you need now. Do not say needful. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The order arrived forty minutes late and you must ask for a refund without spoiling the talk. Repair lines do exactly this job: "The order is forty minutes late. I would like a refund." Fact first, request after.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Please do the needful" into "Please reset the password and reply here". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "The order is forty minutes late. I would like a refund". The order is forty minutes late. You want a refund. Fact, then the ask. Something broke, an apology, a complaint, tech, home. Two lines every time: what happened, what you need now. Do not say needful.
+
+Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Please do the needful" into "Please reset the password and reply here".
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "The order is forty minutes late. I would like a refund". The order is forty minutes late. You want a refund. Fact, then the ask.
 
-Something broke, an apology, a complaint, tech, home. Two lines every time: what happened, what you need now. Do not say needful. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+Something broke, an apology, a complaint, tech, home. Two lines every time: what happened, what you need now. Do not say needful. Today, try it once while asking for a refund on a forty-minutes-late order without spoiling the talk, then stop. Leave a delivery support agent with the point, not a grammar label. Translating? Restart from forty minutes.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Flow: fact first, the ask second, calm tone throughout. Use your actual point's line for asking for a refund on a forty-minutes-late order without spoiling the talk, not the next.
 
-Fact: What happened, with a number. Ask: One ask. Sorry: Sorry, then the next step. Check: Whether it is actually fixed. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "The order is forty minutes late. I would like a refund" again.
+Fact: What happened, with a number. Ask: One ask. Sorry: Sorry, then the next step. Check: Whether it is actually fixed. Say that point's line, then let a delivery support agent react. If you stall, use "Let me think." and then say "The order is forty minutes late. I would like a refund" again.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Refund or a replacement, one of them. Hear the case number again. Never give an 
 
 An angry line does not move the work.
 
-An angry line does not move the work. A time and an id do. I am not angry. I need it fixed. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "The order is forty minutes late. I would like a refund".
+An angry line does not move the work. A time and an id do. I am not angry. I need it fixed. Say it slow once, then normal, forty minutes clear both times. If you stall, say "Let me think." and then return to "The order is forty minutes late. I would like a refund".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Whole turn: forty minutes late, refund ask, refund-case test failure, and password reset with a reply. Enough; do not read it.
 
-Here is the turn: The order is forty minutes late. I would like a refund. Sorry I am late. I will send the note by three. It is working now. Then ask: What can you do today? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: The order is forty minutes late. I would like a refund. Sorry I am late. I will send the note by three. It is working now. Then ask: What can you do today? That covers asking for a refund on a forty-minutes-late order without spoiling the talk; add more only if asked.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Fit it to the ears present: a delivery support agent, a teammate with failing refund tests, and a helpdesk reader.
 
-Office: "The tests failed on the refund case." Street: "The rider has not arrived." Home: "The tap is still leaking." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "The tests failed on the refund case." Street: "The rider has not arrived." Home: "The tap is still leaking." Use the refund-case-tests version for a teammate. Outside, use the rider-has-not-arrived version outside. At home, use the tap-still-leaking version at home. Practise one today: the refund-case-tests version for a teammate.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "The tests failed on the refund case." Street: "The rider has not arrive
 
 Do not keep "Please do the needful". Keep "Please reset the password and reply here".
 
-Needful does not name the action. Reset the password does.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Needful does not name the action. Reset the password does.  Word-for-word translation causes it; hear "Please reset the password and…" in your voice instead.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Repair: slip once, "Please reset the password and…" twice, stress forty minutes.
 
 If you stall on the repair, say "Let me think." and then "The order is forty minutes late. I would like a refund". Do not let a ticket close while the error is still there. Say it is not solved.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Five to ten lines, a fraction behind the voice. If forty minutes blurs, drop to 0.75×.
 
 :::speak
 voice: en-US
@@ -167,112 +169,112 @@ line: Stop there. That step failed. | Use this during a live debug.
 line: I will try again after a restart. | Use this as a next step you own.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Checklist: forty minutes clear, breath after late, ending kept. One note only.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "The order is forty minutes late. I would like a refund". The order is forty minutes late. You want a refund. Fact, then the ask.
 - **2. How the line is built.** Sorry plus the next step.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Whole turn: forty minutes late, refund ask, refund-case test failure, and password reset with a reply. Enough; do not read it.
 - **4. The mistake and the repair.** Do not keep "Please do the needful". Keep "Please reset the password and reply here".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep forty minutes clear; same scene throughout.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. State the forty-minute delay, then ask for a refund.
 
 :::answer
-**Answer:** Model: The order is forty minutes late. I would like a refund. Do not change your city or your job in this first pass.
+**Answer:** Model: The order is forty minutes late. I would like a refund. Keep forty minutes clear; same scene throughout.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The order is forty…" — forty minutes clear.
+2. Normal pace, forty minutes still clear.
 3. Keep this wording: The order is forty minutes late. I would like a refund
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from forty minutes.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep forty minutes clear; same scene throughout.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Report that the tests failed on the refund case.
 
 :::answer
-**Answer:** Model: The tests failed on the refund case. If an ending drops, say the line twice.
+**Answer:** Model: The tests failed on the refund case. If forty minutes drops, repeat this line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The tests failed on…" — case clear.
+2. Normal pace, case still clear.
 3. Keep this wording: The tests failed on the refund case
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from case.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If forty minutes drops, repeat this line.
 :::
 
-3. Say the negative, so the no is clear.
+3. Ask for a password reset and a reply here.
 
 :::answer
-**Answer:** Model: Please reset the password and reply here. A head shake is not a sentence.
+**Answer:** Model: Please reset the password and reply here. Say the no aloud; a gesture will not carry forty minutes.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Please reset the password…" — here clear.
+2. Normal pace, here still clear.
 3. Keep this wording: Please reset the password and reply here
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from here.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no aloud; a gesture will not carry forty minutes.
 :::
 
-4. Turn it into a question.
+4. Ask what they can do today, then wait.
 
 :::answer
-**Answer:** Model: What can you do today? Stop after the question. Do not answer it yourself.
+**Answer:** Model: What can you do today? Wait after asking a delivery support agent; their turn next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "What can you do…" — today clear.
+2. Normal pace, today still clear.
 3. Keep this wording: What can you do today?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from today.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Wait after asking a delivery support agent; their turn next.
 :::
 
-5. Repair the wrong line.
+5. Repair needful into reset-plus-reply wording.
 
 :::answer
 **Answer:** Model: Please reset the password and reply here. Needful does not name the action. Reset the password does.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Please reset the password…" — here clear.
+2. Normal pace, here still clear.
 3. Keep this wording: Please reset the password and reply here
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from here.
 
 **Edges:** Needful does not name the action. Reset the password does.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Give the late fact and refund ask, then repeat the ask.
 
 :::answer
 **Answer:** Model: The order is forty minutes late. I would like a refund. I would like a refund. Do not let a ticket close while the error is still there. Say it is not solved.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "The order is forty…" — forty minutes clear.
+2. Normal pace, forty minutes still clear.
 3. Keep this wording: The order is forty minutes late. I would like a refund. I would like a refund.
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from forty minutes.
 
 **Edges:** Do not let a ticket close while the error is still there. Say it is not solved.
 :::
 
 ## Assignment
 
-Today, say "The order is forty minutes late. I would like a refund" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not let a ticket close while the error is still there. Say it is not solved.
+Today, say "The order is forty minutes late. I would like a refund" to a delivery support agent, then the turn's next move. One take; redo only forty minutes if rushed. Do not let a ticket close while the error is still there. Say it is not solved.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+Freeze while asking for a refund on a forty-minutes-late order without spoiling the talk — which line first?
 ---
 Keep this line ready: "The order is forty minutes late. I would like a refund". The order is forty minutes late. You want a refund. Fact, then the ask. Something broke, an apology, a complaint, tech, home. Two lines every time: what happened, what you need now. Do not say needful.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall? "Let me think." Then back to forty minutes, same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order: fact first, the ask second, calm tone throughout?
 ---
 Sorry plus the next step. Refund or a replacement, one of them. Hear the case number again. Never give an OTP.
 
@@ -280,34 +282,34 @@ An angry line does not move the work. A time and an id do. I am not angry. I nee
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People guess past "Please do the needful…". Why drop it?
 ---
 Needful does not name the action. Reset the password does. The line to keep is: "Please reset the password and reply here".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing fails eventually: needful hides whether you want a refund or a replacement. The fix removes the guess.
 :::
 
 :::qa
-What is one version of this line at work?
+Version for a teammate?
 ---
-Use this with a teammate or a manager. The line is: "The tests failed on the refund case".
+Use the refund-case-tests version for a teammate. The line is: "The tests failed on the refund case".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That forty minutes line suffices; blocker only if needed.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Outside version: the rider-has-not-arrived version outside?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "The rider has not arrived". Use this at home, with family or the people you live with. Say: "The tap is still leaking".
+Outside, use the rider-has-not-arrived version outside. Say: "The rider has not arrived". At home, use the tap-still-leaking version at home. Say: "The tap is still leaking".
 
 You can also use the short turn: The order is forty minutes late I would like a refund Sorry I am late. I will send the note by three It is working now
 :::
 
 :::qa
-What do I say if I forget a word?
+Word vanishes while asking for a refund on a forty-minutes-late order without spoiling the talk — then what?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Describe it by its job; keep forty minutes in view.
 
-You can also ask: "What can you do today?" Giving the other person a turn buys you a second.
+You can also ask: "What can you do today?" Handing them the turn buys that second.
 :::
 

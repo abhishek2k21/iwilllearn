@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "We should pause the release because the refund test is red". Release roko kyunki refund test red hai. Claim, reason. Claim, reason, example, ask. Char lines. Feeling aakhri mein nahi, fact beech mein. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Team ko release rokne par manana hai aur sirf "ruk jao" likhne se koi nahi rukega. Wajah ke saath likho: "We should pause the release because the refund test is red." Padne wala wajah dekhega, tabhi manega.
+
+Is chapter ki pehli line yeh hai: "We should pause the release because the refund test is red". Release roko kyunki refund test red hai. Claim, reason. Claim, reason, example, ask. Char lines. Feeling aakhri mein nahi, fact beech mein. Rule baad mein aata hai. Pehle muh se bolo; red refund test ke saath team ko release rokne pe manana mein table dekhne ka time nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I feel like maybe we should kind of not ship, I guess" ki jagah "We should pause the release because the refund test is red. I am asking for one more day". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "We should pause the release because the refund test is red". Release roko kyunki refund test red hai. Claim, reason.
 
-Claim, reason, example, ask. Char lines. Feeling aakhri mein nahi, fact beech mein. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Claim, reason, example, ask. Char lines. Feeling aakhri mein nahi, fact beech mein. Aaj yeh ek baar bolo aur ruk jao — red refund test ke saath team ko release rokne pe manana. Woh point le jayein, grammar label nahi. Translate shuru ho to because se restart.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Order pehle: claim, reason, example, phir time ke saath ask. Apne point wali line hi fit hai.
 
-Claim: We should pause the release. Reason: Because the refund test is red. Example: Yesterday it failed on two banks. Ask: One more day. Decide by 4. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Claim: We should pause the release. Reason: Because the refund test is red. Example: Yesterday it failed on two banks. Ask: One more day. Decide by 4. Usi point wali line bolo, phir 4 baje tak decide karta team lead ko react karne do. Atko to because pe wapas.
 
 ## 2. Line kaise banti hai
 
@@ -49,15 +51,15 @@ I feel ke bina bhi line chalni chahiye. Feelings allowed hain, lekin reason unke
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Turn: pause claim, red-test reason, ek din aur ask, aur decide-by-4 — char move, notes nahi.
 
 Release roko, refund test red, kal do banks pe fail, ek din aur maang raha hoon. English mein wahi turn: We should pause the release. The refund test is red. It failed on two banks yesterday. I am asking for one more day. Phir sawal: Can you decide by 4? 4 baje tak decide kar sakte ho?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Sunne wala line badalta hai: 4 baje tak decide karta team lead, raat plan karta manager, aur shak karta teammate.
 
-Office: "Please decide by 4 so the team can plan the night." — 4 baje tak decide, taaki raat ka plan ban sake. Street: "We should take the metro because the cab has not moved for ten minutes." — Metro lo kyunki cab das minute se nahi hili. Home: "We should order in because we are out of milk and it is already 9." — Bahar se mango kyunki doodh khatam hai aur 9 baj chuke hain. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Please decide by 4 so the team can plan the night." — 4 baje tak decide, taaki raat ka plan ban sake. Street: "We should take the metro because the cab has not moved for ten minutes." — Metro lo kyunki cab das minute se nahi hili. Home: "We should order in because we are out of milk and it is already 9." — Bahar se mango kyunki doodh khatam hai aur 9 baj chuke hain. Aaj ek practice karo: team lead ke liye decide-by-4 wali line.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "Please decide by 4 so the team can plan the night." — 4 baje tak deci
 
 "I feel like maybe we should kind of not ship, I guess" mat bolo. "We should pause the release because the refund test is red. I am asking for one more day" bolo.
 
-Maybe aur I guess claim ko kamzor karte hain. Reason already hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Maybe aur I guess claim ko kamzor karte hain. Reason already hai.  Word-for-word translate ki aadat hai; "We should pause the release…" apni awaaz mein suno.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Galat ek pass, "We should pause the release…" do pass — doosra rakho.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "We should pause the release because the refund test is red" bolo. Do reasons mat do agar ek kaafi hai. Doosra reason pehle ko kamzor lagata hai.
+Atko to Let me think bolo, phir because se line poori karo. Khamoshi mat rakho. Phir "We should pause the release because the refund test is red" bolo. Do reasons mat do agar ek kaafi hai. Doosra reason pehle ko kamzor lagata hai.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Har jodi: galat ek baar, sahi do baar, because saaf. Reason glue hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: We should pause the release because the refund test is red. I am asking for one more day | Maybe aur I guess claim ko kamzor karte hain. Reason already hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Chalao, gap mein repeat karo, because check karo, agli line.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Recording ke just peeche bolo, line-line. Pehle 0.75× agar chahiye, phir 1×; because saaf.
 
 :::speak
 voice: en-US
@@ -101,97 +103,97 @@ line: Please decide by 4 so the team can plan the night. | 4 baje tak decide, ta
 line: We should take the metro because the cab has not moved for ten minutes. | Metro lo kyunki cab das minute se nahi hili.
 line: We should order in because we are out of milk and it is already 9. | Bahar se mango kyunki doodh khatam hai aur 9 baj chuke hain.
 line: We should pause the release because the refund test is red. I am asking for one more day. | Maybe aur I guess claim ko kamzor karte hain. Reason already hai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Ek second lo, phir because pe land karo.
 line: Can you decide by 4? | 4 baje tak decide kar sakte ho?
-line: The refund test is red. | Turn ki doosri line, detail ke liye.
+line: The refund test is red. | Turn ka doosra move (red-test reason); sun rahe hon tabhi jodo.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Pace, pause because se pehle, because pe zor suno. Ek note, bas.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "We should pause the release because the refund test is red". Release roko kyunki refund test red hai. Claim, reason.
 - **2. Line kaise banti hai.** We should pause the release because the refund test is red.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Turn: pause claim, red-test reason, ek din aur ask, aur decide-by-4 — char move, notes nahi.
 - **4. Galti aur repair.** "I feel like maybe we should kind of not ship, I guess" mat bolo. "We should pause the release because the refund test is red. I am asking for one more day" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Because saaf rakho; scene wahi rakho.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Pause claim karo aur red refund test reason do.
 
 :::answer
-**Jawab:** Model: We should pause the release because the refund test is red. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: We should pause the release because the refund test is red. Because saaf rakho; scene wahi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "We should pause the…" — because saaf.
+2. Normal raftaar, because phir bhi saaf.
 3. Yeh shabd clear rakho: We should pause the release because the refund test is red
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, because se khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Because saaf rakho; scene wahi rakho.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. 4 baje tak decision maango taaki team raat plan kare.
 
 :::answer
-**Jawab:** Model: Please decide by 4 so the team can plan the night. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: Please decide by 4 so the team can plan the night. Because gire to wahi line dubara bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Please decide by 4…" — night saaf.
+2. Normal raftaar, night phir bhi saaf.
 3. Yeh shabd clear rakho: Please decide by 4 so the team can plan the night
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, night se khatam karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Because gire to wahi line dubara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Pause claim do, phir ek din aur maango.
 
 :::answer
-**Jawab:** Model: We should pause the release because the refund test is red. I am asking for one more day. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: We should pause the release because the refund test is red. I am asking for one more day. Naa zor se bolo; ishara because nahi sambhalega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "We should pause the…" — because saaf.
+2. Normal raftaar, because phir bhi saaf.
 3. Yeh shabd clear rakho: We should pause the release because the refund test is red. I am asking for one more day
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, because se khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa zor se bolo; ishara because nahi sambhalega.
 :::
 
-4. Sawal banao.
+4. Poochho kya 4 baje tak decide kar sakte hain, phir ruko.
 
 :::answer
-**Jawab:** Model: Can you decide by 4? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Can you decide by 4? Sawal ke baad ruko; agli line 4 baje tak decide karta team lead ki hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Can you decide by…" — 4 saaf.
+2. Normal raftaar, 4 phir bhi saaf.
 3. Yeh shabd clear rakho: Can you decide by 4?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, 4 se khatam karo.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad ruko; agli line 4 baje tak decide karta team lead ki hai.
 :::
 
-5. Galat line ko repair karo.
+5. Please-stop ko claim aur red-test reason mein badlo.
 
 :::answer
 **Jawab:** Model: We should pause the release because the refund test is red. I am asking for one more day. Maybe aur I guess claim ko kamzor karte hain. Reason already hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "We should pause the…" — because saaf.
+2. Normal raftaar, because phir bhi saaf.
 3. Yeh shabd clear rakho: We should pause the release because the refund test is red. I am asking for one more day
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, because se khatam karo.
 
 **Edges:** Maybe aur I guess claim ko kamzor karte hain. Reason already hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Pause claim bolo, phir red-test fact dubara bolo.
 
 :::answer
 **Jawab:** Model: We should pause the release because the refund test is red. The refund test is red. Do reasons mat do agar ek kaafi hai. Doosra reason pehle ko kamzor lagata hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "We should pause the…" — because saaf.
+2. Normal raftaar, because phir bhi saaf.
 3. Yeh shabd clear rakho: We should pause the release because the refund test is red. The refund test is red.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, because se khatam karo.
 
 **Edges:** Do reasons mat do agar ek kaafi hai. Doosra reason pehle ko kamzor lagata hai.
 :::
@@ -203,15 +205,15 @@ Char line likho: claim, reason, example, ask. Phir unhe zor se padho. Jo line ma
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Red refund test ke saath team ko release rokne pe manana mein freeze — pehli line kaun si?
 ---
 Pehli line yeh rakho: "We should pause the release because the refund test is red". Release roko kyunki refund test red hai. Claim, reason. Claim, reason, example, ask. Char lines. Feeling aakhri mein nahi, fact beech mein.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to "Let me think." Phir because pe wapas, wahi line.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Order kya hai: claim, reason, example, phir time ke saath ask?
 ---
 We should pause the release because the refund test is red. Yesterday it failed on two banks. I am asking for one more day. Please decide by 4.
 
@@ -219,23 +221,23 @@ I feel ke bina bhi line chalni chahiye. Feelings allowed hain, lekin reason unke
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log "I feel like maybe…" guess kar lete hain. Kyun chhodun?
 ---
 Maybe aur I guess claim ko kamzor karte hain. Reason already hai. Sahi line: "We should pause the release because the refund test is red. I am asking for one more day".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess kabhi fail hota hai: red test bina feeling kisi ko nahi manati. Fix guess khatam karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Team lead ke liye decide-by-4 wali line kaisi sunegi?
 ---
 4 baje tak decide, taaki raat ka plan ban sake. Line: "Please decide by 4 so the team can plan the night".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Woh because wali line kaafi hai; blocker tabhi jab chahiye ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Bahar bahar metro-because-cab wali line kaise bolun, bina office shabdon ke?
 ---
 Metro lo kyunki cab das minute se nahi hili. Bahar se mango kyunki doodh khatam hai aur 9 baj chuke hain.
 
@@ -243,10 +245,10 @@ Release roko, refund test red, kal do banks pe fail, ek din aur maang raha hoon.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Red refund test ke saath team ko release rokne pe manana mein shabd bhool jaun to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Atko to Let me think bolo, phir because se line poori karo. Khamoshi mat rakho. Cheez ko kaam se batao; because nazar mein rakho.
 
-4 baje tak decide kar sakte ho? Doosre insaan ko turn dene se aap ko ek second milta hai.
+4 baje tak decide kar sakte ho? 4 baje tak decide karta team lead ko turn dene se woh second milta hai.
 :::
 

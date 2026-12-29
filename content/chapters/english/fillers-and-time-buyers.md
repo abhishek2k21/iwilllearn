@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Let me think. How do I put this?" Let me think. How do I put this? Do time-buyers. Umm nahi. Umm lamba ho to sunne wala sochta hai ki aap khatam ho gaye. Time-buyer line batati hai ki aap abhi bol rahe ho. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Interview mein sawal aaya aur dimagh khali ho gaya, khamoshi lambi hoti ja rahi hai. Chup rehne ke bajaye time khareedo: "Let me think. How do I put this?" Yeh do chhoti lines aapko sochne ki jagah deti hain.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Umm umm umm" ki jagah "Let me think. How do I put this?" Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Is chapter ki pehli line yeh hai: "Let me think. How do I put this?" Let me think. How do I put this? Do time-buyers. Umm nahi. Umm lamba ho to sunne wala sochta hai ki aap khatam ho gaye. Time-buyer line batati hai ki aap abhi bol rahe ho. Rule baad mein: pehle pause wala pal mein "Let me think" zor se bolo, wajah baad mein samjho.
+
+Pause wala pal mein order yahi rakho — line, hisse, teen sunne wale, phir galat line ko sahi line mein badlo: "Umm umm umm" ki jagah "Let me think. How do I put this?" Record karo, jaldi wala "Let me think" pakdo, saaf bolo, bas.
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "Let me think. How do I put this?" Let me think. How do I put this? Do time-buyers. Umm nahi.
 
-Umm lamba ho to sunne wala sochta hai ki aap khatam ho gaye. Time-buyer line batati hai ki aap abhi bol rahe ho. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Umm lamba ho to sunne wala sochta hai ki aap khatam ho gaye. Time-buyer line batati hai ki aap abhi bol rahe ho. Aaj pause wala pal mein listener ko sirf yeh line bolo aur ruk jao. Dimagh Hindi se translate kare to "Let me think" se dobara shuru karo; grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Pause wala pal mein jo step chal raha hai, wahi bolo — aage kudoge to "Let me think" bigdega.
 
-Think: Let me think. Put: How do I put this? Second: Just a second. Fact: Phir fact. Test is red. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Think: Let me think. Put: How do I put this? Second: Just a second. Fact: Phir fact. Test is red. Sirf apne step se bolo. Kho jao to saans lo aur "Let me think" se jodo.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ How do I put this? Just a second. The short version is. Inhe chunk ki tarah bolo
 
 Ek line kaafi hai.
 
-Ek line kaafi hai. Teen fillers ek saath mat lagao. Let me think, how do I put this, just a second ek hi freeze ko lamba bana dete hain. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Let me think. How do I put this?" pe wapas aao.
+Ek line kaafi hai. Teen fillers ek saath mat lagao. Let me think, how do I put this, just a second ek hi freeze ko lamba bana dete hain. Ek baar dheere, ek baar normal — dono baar "Let me think" clear. Atko to "Let me think," phir line khatam karo.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Yeh turn char line ka hai, bina notes: pause wala pal chhota sa.
 
 Sochta hoon, kaise kahun, chhota version test red hai, ek second number hai. English mein wahi turn: Let me think. How do I put this? The short version is the test is red. Just a second, I have the number. Phir sawal: Do you want the short version? Chhota version sunoge?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Dekho "Let me think" teen sunne walon mein kaise bachta hai: office, sadak, ghar.
 
-Office: "Just a second. The blocker is access to the logs." — Ek second. Blocker logs ka access hai. Street: "How do I put this? The gate on the left, the blue board." — Kaise kahun? Left gate, blue board. Home: "Let me think. Dinner at 8, not 7." — Sochta hoon. Dinner 8 baje, 7 nahi. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Just a second. The blocker is access to the logs." — Ek second. Blocker logs ka access hai. Street: "How do I put this? The gate on the left, the blue board." — Kaise kahun? Left gate, blue board. Home: "Let me think. Dinner at 8, not 7." — Sochta hoon. Dinner 8 baje, 7 nahi. Teen mein se ek aaj ke liye chuno. Ek asli kaan mein "Let me think" teen rehearsal se behtar hai.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "Just a second. The blocker is access to the logs." — Ek second. Block
 
 "Umm umm umm" mat bolo. "Let me think. How do I put this?" bolo.
 
-Umm khali awaaz hai. Let me think ek sentence hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Umm khali awaaz hai. Let me think ek sentence hai.  "Umm umm umm" Hindi hai English shabdon mein; pause wala pal mein isse fact aata hi nahi.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Galat ek baar, sahi do baar. Listener ko sirf sahi wali sunni chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Let me think. How do I put this?" bolo. Filler ke baad fact aana chahiye. Sirf filler bol ke mat ruko.
+Pause wala pal mein kho jao to ek second lo aur "Let me think" se khatam karo. Filler ke baad fact aana chahiye. Sirf filler bol ke mat ruko.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+"Umm umm umm" ek baar, "Let me think. How do I…" do baar padho. Beech ka reason pause wala pal mein aapki hifazat hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: Let me think. How do I put this? | Umm khali awaaz hai. Let me think ek sentence hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Pehle suno, phir pause mein listener ko wapas bolo. Agli line pe nazar nahi.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Aawaz ke saath bolo, baad mein nahi — yeh pause wala pal ki lines hain. 0.75× sirf wahan jahan "put this" tootta hai.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: Just a second. The blocker is access to the logs. | Ek second. Blocker log
 line: How do I put this? The gate on the left, the blue board. | Kaise kahun? Left gate, blue board.
 line: Let me think. Dinner at 8, not 7. | Sochta hoon. Dinner 8 baje, 7 nahi.
 line: Let me think. How do I put this? | Umm khali awaaz hai. Let me think ek sentence hai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Pause wala pal mein aapka pause — phir "Let me think" pe wapas.
 line: Do you want the short version? | Chhota version sunoge?
-line: How do I put this? | Turn ki doosri line, detail ke liye.
+line: How do I put this? | Detail wali line: jo number aap dhoondh rahe ho. Point land ho gaya ho to optional hai.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Pace steady, "put this" jaldi nahi, ending sunai de. Pause wala pal ki checklist bas itni hai.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "Let me think. How do I put this?" Let me think. How do I put this? Do time-buyers. Umm nahi.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Char line, bina notes, listener sun raha hai.
 - **4. Galti aur repair.** "Umm umm umm" mat bolo. "Let me think. How do I put this?" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** Pause wala pal mein "Let me think" exact rakho — gaya to fact aata hi nahi.
+- **5. Edge.** Ek time-buyer kaafi hai; "Let me think" ke baad fact bolo, doosra filler mat jodo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Pause wala pal mein listener ko apni line bolo, "Let me think" clear rakh ke.
 
 :::answer
-**Jawab:** Model: Let me think. How do I put this? Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: Let me think. How do I put this? Abhi "Let me think" ke aas-paas improvisation nahi.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "think" land kare.
+2. Normal raftaar, listener ke saamne jaise.
 3. Yeh shabd clear rakho: Let me think. How do I put this?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "think" aur khatam.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Shabd wahi rakho; pause wala pal mein badla hua "Let me think" hi woh jagah hai jahan fact aata hi nahi.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Wahi move office mein — jaise listener sunega.
 
 :::answer
-**Jawab:** Model: Just a second. The blocker is access to the logs. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: Just a second. The blocker is access to the logs. "blocker" ki hifazat karo — gire to repeat.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "blocker" clear rakh ke — filler ke baad.
+2. Ab pause wala pal wali raftaar pe.
 3. Yeh shabd clear rakho: Just a second. The blocker is access to the logs
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "blocker" fisle to ruko, Let me think bolo, khatam karo — filler ke baad.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Pause wala pal mein gira hua "blocker" hi woh jagah hai jahan fact aata hi nahi; saaf dobara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Woh version do jo listener galat na samjhe.
 
 :::answer
-**Jawab:** Model: Let me think. How do I put this? Sirf head shake kaafi nahi hai.
+**Jawab:** Model: Let me think. How do I put this? Shabd, head shake nahi — "Let me think" sunai dena chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "think" jaldi mat karo.
+2. Poori raftaar, "Let me think" ab bhi clear.
 3. Yeh shabd clear rakho: Let me think. How do I put this?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "think" pe wapas.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Yahan sir hilana hi woh jagah hai jahan fact aata hi nahi. Line bolo.
 :::
 
-4. Sawal banao.
+4. Woh sawal poochho jo pause wala pal ko listener ke haath de de.
 
 :::answer
-**Jawab:** Model: Do you want the short version? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Do you want the short version? Listener se poochho, phir wait karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "version" land kare.
+2. Normal raftaar, listener ke saamne jaise.
 3. Yeh shabd clear rakho: Do you want the short version?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "version" aur khatam.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Khud jawab dene se pause wala pal khatam hota hai; wait karne se zinda rehta hai.
 :::
 
-5. Galat line ko repair karo.
+5. Galat line abhi pause wala pal mein boli gayi. Sahi wali se jawab do.
 
 :::answer
 **Jawab:** Model: Let me think. How do I put this? Umm khali awaaz hai. Let me think ek sentence hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "sentence" clear rakh ke.
+2. Ab pause wala pal wali raftaar pe.
 3. Yeh shabd clear rakho: Let me think. How do I put this?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "sentence" fisle to ruko, Let me think bolo, khatam karo.
 
 **Edges:** Umm khali awaaz hai. Let me think ek sentence hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Line aur saboot — jo number aap dhoondh rahe ho pe khatam karo.
 
 :::answer
 **Jawab:** Model: Let me think. How do I put this? How do I put this? Filler ke baad fact aana chahiye. Sirf filler bol ke mat ruko.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "follow" jaldi mat karo.
+2. Poori raftaar, "Let me think" ab bhi clear.
 3. Yeh shabd clear rakho: Let me think. How do I put this? How do I put this?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "follow" pe wapas.
 
 **Edges:** Filler ke baad fact aana chahiye. Sirf filler bol ke mat ruko.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "Let me think. How do I put this?" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Filler ke baad fact aana chahiye. Sirf filler bol ke mat ruko.
+Aaj ka kaam pause wala pal hi hai — listener ko line, phir jo number aap dhoondh rahe ho. Record karo, "Let me think" check karo, ruk jao. Filler ke baad fact aana chahiye. Sirf filler bol ke mat ruko.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main pause wala pal mein freeze ho jaata hoon. Kaun si line ready rakhun?
 ---
 Pehli line yeh rakho: "Let me think. How do I put this?" Let me think. How do I put this? Do time-buyers. Umm nahi. Umm lamba ho to sunne wala sochta hai ki aap khatam ho gaye. Time-buyer line batati hai ki aap abhi bol rahe ho.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to ek second lo aur "Let me think" pe laut aao. Listener abhi sun raha hai.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Yahan Think pehle aata hai ya Put ke baad?
 ---
 Let me think. How do I put this? Just a second. The short version is. Inhe chunk ki tarah bolo, alag shabd ki tarah nahi.
 
@@ -219,23 +221,23 @@ Ek line kaafi hai. Teen fillers ek saath mat lagao. Let me think, how do I put t
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Kya "Umm umm umm" sach mein itna bura hai? Woh samajh gaye the.
 ---
 Umm khali awaaz hai. Let me think ek sentence hai. Sahi line: "Let me think. How do I put this?"
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Is baar samajh gaye. Agli baar pause wala pal mein wahi slip woh jagah hai jahan fact aata hi nahi.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Office mein listener ko yeh kaisa sunega?
 ---
 Ek second. Blocker logs ka access hai. Line: "Just a second. The blocker is access to the logs".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Listener ko yahi line kaafi hai; jo number aap dhoondh rahe ho tabhi jodo jab woh maange.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+blue board wala gate pe bina office shabdon ke kaise bolun?
 ---
 Kaise kahun? Left gate, blue board. Sochta hoon. Dinner 8 baje, 7 nahi.
 
@@ -243,10 +245,10 @@ Sochta hoon, kaise kahun, chhota version test red hai, ek second number hai.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+"put this" pe blank — aage kaise badhun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Ek second lo, "put this" ko aasan shabd se badlo, aur Listener ko line khatam karke do.
 
-Chhota version sunoge? Doosre insaan ko turn dene se aap ko ek second milta hai.
+Chhota version sunoge? Jo turn aap dete ho, wahi pause wala pal mein sochne ka time hai.
 :::
 

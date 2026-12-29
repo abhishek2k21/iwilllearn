@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "I made a mistake in the size chart". The error is in the size chart. The verb is make, not do. A collocation is a pair that lives together. Make a decision, meet a deadline, raise a bug, run a test, miss a train, pay attention. Do a mistake is common in Indian speech. English uses make. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+In the report you wrote, "I did a mistake in the size chart," and your senior underlined that line. Mistake goes with make, not do: "I made a mistake in the size chart." Some words are remembered in pairs, not alone.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I did a mistake" into "I made a mistake". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "I made a mistake in the size chart". The error is in the size chart. The verb is make, not do. A collocation is a pair that lives together. Make a decision, meet a deadline, raise a bug, run a test, miss a train, pay attention. Do a mistake is common in Indian speech. English uses make. Say it first, rule later — the chart checker will not wait while you check a chart for "made".
+
+Work the size-chart mistake in order: say it, build it, try three listeners, then repair "I did a mistake" into "I made a mistake". Record one take; check "made" once, redo only that, then stop.
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "I made a mistake in the size chart". The error is in the size chart. The verb is make, not do.
 
-A collocation is a pair that lives together. Make a decision, meet a deadline, raise a bug, run a test, miss a train, pay attention. Do a mistake is common in Indian speech. English uses make. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+A collocation is a pair that lives together. Make a decision, meet a deadline, raise a bug, run a test, miss a train, pay attention. Do a mistake is common in Indian speech. English uses make. Say it today to the chart checker, once, and stop. One fact is the whole job; if you start translating, restart from "made".
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Locate yourself in the size-chart mistake first. Each step has its own line, and "made" belongs to one of them.
 
-Make: Make a mistake, make a decision. Have: Have a meeting at four. Meet: Meet a deadline, or miss a deadline. Pay: Pay attention to the logs. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "I made a mistake in the size chart" again.
+Make: Make a mistake, make a decision. Have: Have a meeting at four. Meet: Meet a deadline, or miss a deadline. Pay: Pay attention to the logs. Say the step you are on; if you stall, "Let me think," then back to "made".
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Take a meeting is also heard. The line in this course is have a meeting, unless 
 
 Keep the office pairs: meet a deadline, miss a deadline, run a test, deploy a build, file a ticket, give an update.
 
-Keep the office pairs: meet a deadline, miss a deadline, run a test, deploy a build, file a ticket, give an update. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "I made a mistake in the size chart".
+Keep the office pairs: meet a deadline, miss a deadline, run a test, deploy a build, file a ticket, give an update. Say it slow, then as the chart checker would hear it. If "made" slips, pause and come back to it.
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Keep the the size-chart mistake turn to four lines and look at the chart checker, not paper.
 
-Here is the turn: I made a mistake in the size chart. We made a decision to hold the drop. I have a meeting at four. Please pay attention to the logs. Then ask: Did we make a decision, or are we still discussing it? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: I made a mistake in the size chart. We made a decision to hold the drop. I have a meeting at four. Please pay attention to the logs. Then ask: Did we make a decision, or are we still discussing it? Stop there — the chart checker has the fact and the question. More lines dilute "made".
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+The listener changes the wrapping in the size-chart mistake; the fact inside stays.
 
-Office: "We might miss the deadline if the tests stay red." Street: "I missed the bus by two minutes." Home: "I made dinner and made a note for the milk." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "We might miss the deadline if the tests stay red." Street: "I missed the bus by two minutes." Home: "I made dinner and made a note for the milk." This one is for the chart checker at work. The outside version — the missed bus. At home: dinner and the milk note. Pick the the size-chart mistake version today; the other two can wait their turn.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "We might miss the deadline if the tests stay red." Street: "I missed th
 
 Do not keep "I did a mistake". Keep "I made a mistake".
 
-Mistake pairs with make. Do has other pairs: do the work, do a favour. Do not say "We did a decision". Say "We made a decision". Decision pairs with make. Take a meeting is also correct, common in American business English. In this course, say "I will have a meeting at four". Give attention to is also correct. The most common pair is pay attention: "Please pay attention to the logs". The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Mistake pairs with make. Do has other pairs: do the work, do a favour. Do not say "We did a decision". Say "We made a decision". Decision pairs with make. Take a meeting is also correct, common in American business English. In this course, say "I will have a meeting at four". Give attention to is also correct. The most common pair is pay attention: "Please pay attention to the logs". That slip is word-for-word translation. Keep the repair ready, or the pair sounds invented.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+One wrong pass to hear the slip, two right passes so "made" sticks.
 
-If you stall on the repair, say "Let me think." and then "I made a mistake in the size chart". Do the work is right. Do a mistake is not. The verb comes from the pair, not from a general do.
+Stall mid-repair? "Let me think," then land on "made". Do the work is right. Do a mistake is not. The verb comes from the pair, not from a general do.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Wrong line aloud once, right line twice — so tomorrow in the size-chart mistake your mouth picks "made", not the slip.
 
 ### 5.1 The slip and the fix
 
@@ -97,130 +99,130 @@ line: I will have a meeting at four | In this course, have a meeting.
 line: Please pay attention to the logs | Attention pairs with pay.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+One line, one gap, your voice — with "made" landing clean.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+One sitting, five to ten the size-chart mistake lines, trailing the speaker. "made" clean at 1× is the finish.
 
 :::speak
 voice: en-US
 line: I made a mistake in the size chart. | The error is in the size chart. The verb is make, not do.
-line: We might miss the deadline if the tests stay red. | Use this with a teammate or a manager.
-line: I missed the bus by two minutes. | Use this outside, with a driver, a shop, or a stranger.
-line: I made dinner and made a note for the milk. | Use this at home, with family or the people you live with.
+line: We might miss the deadline if the tests stay red. | At work, for the chart checker.
+line: I missed the bus by two minutes. | Outside, at the missed bus.
+line: I made dinner and made a note for the milk. | Home version — dinner and the milk note.
 line: I made a mistake. | Mistake pairs with make. Do has other pairs: do the work, do a favour.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Did we make a decision, or are we still discussing it? | Ask this back so the other person has a turn.
-line: We made a decision to hold the drop. | The second line of the short turn. Add it only if they are still listening.
+line: Let me think. | Your pause in the size-chart mistake — then back to "made".
+line: Did we make a decision, or are we still discussing it? | Their turn now — ask and wait.
+line: We made a decision to hold the drop. | Follow with the decision to hold the drop when the chart checker wants more.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Check only this: a pause before "made", stress on it, no long umm, and the decision to hold the drop still clear. One phone note, then stop.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "I made a mistake in the size chart". The error is in the size chart. The verb is make, not do.
 - **2. How the line is built.** Have a meeting, or schedule a meeting.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four lines for the size-chart mistake; notes closed.
 - **4. The mistake and the repair.** Do not keep "I did a mistake". Keep "I made a mistake".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** "made" carries the size-chart mistake; swap it and the pair sounds invented.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. You are in the size-chart mistake. Give the chart checker the line, "made" and all.
 
 :::answer
-**Answer:** Model: I made a mistake in the size chart. Do not change your city or your job in this first pass.
+**Answer:** Model: I made a mistake in the size chart. "made" stays; change nothing else this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "mistake" clear.
+2. Talking speed now, as in the size-chart mistake.
 3. Keep this wording: I made a mistake in the size chart
-4. If you stall, say Let me think, then finish the line.
+4. If "mistake" slips, pause, say Let me think, finish.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** First pass rule for the size-chart mistake: "made" verbatim — no improvising yet.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Office version next, "made" still doing the work.
 
 :::answer
-**Answer:** Model: We might miss the deadline if the tests stay red. If an ending drops, say the line twice.
+**Answer:** Model: We might miss the deadline if the tests stay red. If "deadline" blurs, say that line again.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "deadline".
+2. Full pace, "made" still clear.
 3. Keep this wording: We might miss the deadline if the tests stay red
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "deadline".
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** The chart checker needs "deadline" audible — repeat the line if it faded.
 :::
 
-3. Say the negative, so the no is clear.
+3. Say the firm version, where "made" does the work.
 
 :::answer
-**Answer:** Model: I made a mistake. A head shake is not a sentence.
+**Answer:** Model: I made a mistake. The chart checker needs "made" spoken, not gestured.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "mistake" land.
+2. Normal pace, as if to the chart checker.
 3. Keep this wording: I made a mistake
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "mistake" and finish.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** In the size-chart mistake, silence reads as agreement; "made" in words does not.
 :::
 
-4. Turn it into a question.
+4. Your turn to ask the chart checker one question, then silence.
 
 :::answer
-**Answer:** Model: Did we make a decision, or are we still discussing it? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Did we make a decision, or are we still discussing it? Question out, mouth shut — their answer next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Once slowly, with "discussing" clear.
+2. Talking speed now, as in the size-chart mistake.
 3. Keep this wording: Did we make a decision, or are we still discussing it?
-4. If you stall, say Let me think, then finish the line.
+4. If "discussing" slips, pause, say Let me think, finish.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Let the chart checker speak next — that answer is the point of asking.
 :::
 
-5. Repair the wrong line.
+5. Fix the slip out loud, the way the chart checker should hear it.
 
 :::answer
 **Answer:** Model: I made a mistake. Mistake pairs with make. Do has other pairs: do the work, do a favour.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first; do not rush "mistake".
+2. Full pace, "made" still clear.
 3. Keep this wording: I made a mistake
-4. If you stall, say Let me think, then finish the line.
+4. Stuck mid-line: Let me think, back to "mistake".
 
 **Edges:** Mistake pairs with make. Do has other pairs: do the work, do a favour.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Say the line, then add the decision to hold the drop.
 
 :::answer
 **Answer:** Model: I made a mistake in the size chart. We made a decision to hold the drop. Do the work is right. Do a mistake is not. The verb comes from the pair, not from a general do.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow pass — make "decision" land.
+2. Normal pace, as if to the chart checker.
 3. Keep this wording: I made a mistake in the size chart. We made a decision to hold the drop.
-4. If you stall, say Let me think, then finish the line.
+4. Stall? "Let me think," then "decision" and finish.
 
 **Edges:** Do the work is right. Do a mistake is not. The verb comes from the pair, not from a general do.
 :::
 
 ## Assignment
 
-Today, say "I made a mistake in the size chart" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do the work is right. Do a mistake is not. The verb comes from the pair, not from a general do.
+Today, in the size-chart mistake, say "I made a mistake in the size chart" to the chart checker, then add the decision to hold the drop. Record it, listen once, redo only "made". Do the work is right. Do a mistake is not. The verb comes from the pair, not from a general do.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+In the size-chart mistake I go blank halfway. Which line saves me?
 ---
 Keep this line ready: "I made a mistake in the size chart". The error is in the size chart. The verb is make, not do. A collocation is a pair that lives together. Make a decision, meet a deadline, raise a bug, run a test, miss a train, pay attention. Do a mistake is common in Indian speech. English uses make.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Mid-line blank: pause, breathe, land on "made". Do not restart the size-chart mistake.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Order check for the size-chart mistake: Make, then Have?
 ---
 Have a meeting, or schedule a meeting. Take a meeting is also heard. The line in this course is have a meeting, unless your team already says take.
 
@@ -228,34 +230,34 @@ Keep the office pairs: meet a deadline, miss a deadline, run a test, deploy a bu
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+Why not just say "I did a mistake"? People get it.
 ---
 Mistake pairs with make. Do has other pairs: do the work, do a favour. The line to keep is: "I made a mistake".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+The chart checker may guess — but guessing is how the pair sounds invented. The right line spares them that work.
 :::
 
 :::qa
-What is one version of this line at work?
+What do I say to the chart checker on a normal workday?
 ---
-Use this with a teammate or a manager. The line is: "We might miss the deadline if the tests stay red".
+For the chart checker, on a workday. The line is: "We might miss the deadline if the tests stay red".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+At work, stop after that line. The decision to hold the drop is for when the chart checker wants more.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+What changes at the missed bus?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "I missed the bus by two minutes". Use this at home, with family or the people you live with. Say: "I made dinner and made a note for the milk".
+For the missed bus, no office words. Say: "I missed the bus by two minutes". For home, where it is dinner and the milk note. Say: "I made dinner and made a note for the milk".
 
 You can also use the short turn: I made a mistake in the size chart We made a decision to hold the drop I have a meeting at four Please pay attention to the logs
 :::
 
 :::qa
-What do I say if I forget a word?
+What if I forget "made" mid-line?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think" plus any honest word beats silence while the chart checker waits.
 
-You can also ask: "Did we make a decision, or are we still discussing it?" Giving the other person a turn buys you a second.
+You can also ask: "Did we make a decision, or are we still discussing it?" Asking the chart checker back buys you that second.
 :::
 

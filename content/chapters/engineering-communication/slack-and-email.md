@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Refund slow hai, manager Slack par haal pooch raha hai, aur team ghabrayi hui hai. Haal, kaam, agla update, teen lines mein do: "Refunds are slow, not down. I am watching the queue. Next update at 5."
+
 Is chapter ki pehli line yeh hai: "Refunds are slow, not down. I am watching the queue. Next update at 5". Refunds slow hain, down nahi. Queue dekh raha hoon. Update 5 baje. Chat chhota. Email jab decision ya record chahiye. Dono mein pehli line kaam. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Hey team just checking in, any update?" ki jagah "Refunds are slow, not down. Next update at 5. I need eyes on the queue". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

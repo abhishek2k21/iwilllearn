@@ -18,6 +18,8 @@ Agar aap `"Action": "*"` aur `"Resource": "*"` ek saath de do, to data delete ka
 
 ## Definition
 
+Ek analogy se shuru karte hain: office mein ID card batata hai ki aap kaun ho, aur permission list batati hai ki kaun se kamre khulenge. List mein kamra nahi hai to darwaza band rahega, aur `Deny` matlab us kamre par saaf mana hai. IAM bilkul yahi karta hai.
+
 **IAM (Identity and Access Management)** AWS ki woh service hai jo decide karti hai ki kaun (principal) kis resource par kaun si API action chala sakta hai. Explicit `Allow` call ko permit karta hai (jab tak koi explicit `Deny` na ho), aur jo action explicitly allowed nahi hai woh by default deny rehti hai.
 
 Neeche diye gaye chhote example mein sirf `s3:ListAllMyBuckets` ko `Resource: "*"` par allow kiya gaya hai. Yeh list call account-wide hoti hai, isliye `s3:GetObject` jaise object reads abhi bhi blocked hain. Account ID aur user ARN is sample JSON mein jaan-boojh kar nahi rakhe gaye hain.

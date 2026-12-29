@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "Sorry I am late. I will send the note by three". Sorry late hoon. Note teen baje tak bhej dunga. Sorry plus next step. Maafi specific ho. Thank you bhi specific. Thanks for reviewing the pull request. General sorry sorry mat bolo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Aap meeting mein das minute late pahunche, aur sab aapka wait kar rahe the. Lambi safai dene se aur time jaata hai. Chhoti si line kaafi hai: "Sorry I am late. I will send the note by three." Galti maani, aur agla kadam bhi bata diya.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Sorry sorry, very sorry for the inconvenience" ki jagah "Sorry I am late. I will send the note by three". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Is chapter ki pehli line yeh hai: "Sorry I am late. I will send the note by three". Sorry late hoon. Note teen baje tak bhej dunga. Sorry plus next step. Maafi specific ho. Thank you bhi specific. Thanks for reviewing the pull request. General sorry sorry mat bolo.
+
+Late wali meeting ka order: pehle line, phir line kaise banti hai, phir teen jagah, phir galat line ko sahi line mein badlo: "Sorry sorry, very sorry for the inconvenience" ki jagah "Sorry I am late. I will send the note by three".
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "Sorry I am late. I will send the note by three". Sorry late hoon. Note teen baje tak bhej dunga. Sorry plus next step.
 
-Maafi specific ho. Thank you bhi specific. Thanks for reviewing the pull request. General sorry sorry mat bolo. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Maafi specific ho. Thank you bhi specific. Thanks for reviewing the pull request. General sorry sorry mat bolo. Shuru kar chuke logon pe aaj try karo aur wahin ruk jao. Unhe "by three" clear chahiye, rule ka naam nahi.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Bolne se pehle late wali meeting mein apna step pehchano; galat step pe "by three" ajeeb lagega.
 
-Sorry: Sorry I am late. Reason: The cab did not move. Next: The note by three. Thanks: Thanks for starting without me. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Sorry: Sorry I am late. Reason: The cab did not move. Next: The note by three. Thanks: Thanks for starting without me. Ek step, ek line. Late wali meeting mein ruko to ek second lo, phir "by three" bolo.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ The cab was late. I have read the notes. I will send my update by noon. Sorry fo
 
 Sorry for the inconvenience khali hai.
 
-Sorry for the inconvenience khali hai. Jo hua aur ab kya karoge, woh bolo. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "Sorry I am late. I will send the note by three" pe wapas aao.
+Sorry for the inconvenience khali hai. Jo hua aur ab kya karoge, woh bolo. Do pass: pehle sambhal ke, phir natural. Doosra pass hi late wali meeting wala hai.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line mein late wali meeting poora hota hai. Notes band — shuru kar chuke logon wait kar raha hai.
 
 Late hoon, cab nahi hili, note teen baje, bina mujhe shuru karne ke liye shukriya. English mein wahi turn: Sorry I am late. The cab did not move. I will send the note by three. Thanks for starting without me. Phir sawal: What do you need from me now? Ab aapko mujhse kya chahiye?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Late wali meeting mein fact wahi, sunne wale teen — line badlegi, "by three" nahi.
 
-Office: "Thank you for catching that bug before the demo." — Demo se pehle bug pakda, shukriya. Street: "Sorry, that was my mistake. Please go ahead." — Meri galti. Aap aage jao. Home: "Thank you for cooking. I will wash up." — Khaana banane ke liye shukriya. Main bartan dhoyunga. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Thank you for catching that bug before the demo." — Demo se pehle bug pakda, shukriya. Street: "Sorry, that was my mistake. Please go ahead." — Meri galti. Aap aage jao. Home: "Thank you for cooking. I will wash up." — Khaana banane ke liye shukriya. Main bartan dhoyunga. Aaj ek hi sunne wala — shuru kar chuke logon se shuru karo. Teenon ek saath matlab koi nahi.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "Thank you for catching that bug before the demo." — Demo se pehle bug
 
 "Sorry sorry, very sorry for the inconvenience" mat bolo. "Sorry I am late. I will send the note by three" bolo.
 
-Teen sorry aur inconvenience mein next step nahi hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Teen sorry aur inconvenience mein next step nahi hai.  Yeh translated isliye lagta hai kyunki hai hi. Shuru kar chuke logon ke saamne yahin note ka time phir bhi clear nahi hota.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+"Sorry sorry, very sorry for…" ek baar, repair do baar — doosri repair hi late wali meeting wali line hai.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "Sorry I am late. I will send the note by three" bolo. Maafi lambi mat karo. Ek sorry, ek reason chhota, ek next step.
+Repair toote to ruko, saans lo, "by three" se dobara shuru karo. Maafi lambi mat karo. Ek sorry, ek reason chhota, ek next step.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip ek baar suno, repair do baar drill karo. Yahi order slip ko late wali meeting mein wapas aane se rokta hai.
 
 ### 5.1 Slip aur fix
 
@@ -94,11 +96,11 @@ line: Thank you for the review. | Name it.
 line: Sorry I missed the standup. | Ek sorry.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Speaker dabao aur gap mein "Sorry I am late. I will…" repeat karo. Aage mat padho.
 
 ## 6. Ek asli dialogue
 
-Yeh woh baat hai jo aap aaj kar sakte ho. Naam ordinary hain. Yeh kisi company ka private script nahi hai. Dono side padho, phir ek side dhak kar yaad se jawab do.
+Late wali meeting ki poori baat, dono aawazein. Phir ek side chhupao aur apna hissa sambhalo.
 
 ### 6.1 Suno, phir bolo
 
@@ -127,7 +129,7 @@ line: Priya: Good. | Achha.
 
 ## 7. Hindi se English ke traps
 
-Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah ek English shabd aa gaya. Sunne wala phir bhi atakta hai. Left column nahi, right column bolo.
+Left column: jo dimagh banata hai. Right column: jo shuru kar chuke logon ko sunna hai.
 
 ### 7.1 Left line mat bolo
 
@@ -167,11 +169,11 @@ line: Priya: Good. | Achha.
 
 ### 8.2 Kal side badlo
 
-Phone ke voice memo pe record karo. Ek baar suno. Ek jaldi word aur ek missing pause mark karo. Dus baar dubara record mat karo. Ek saaf doosra take kaafi hai.
+Late wali meeting ki dono side record karo; jahan "by three" jaldi hua use mark karo, ek take theek karo, ruk jao.
 
 ## 9. Ise teen tarah bolo
 
-Fact wahi rehta hai. Tone badalti hai. Casual dost ke liye hai. Neutral padosi ya colleague ke liye safe line hai. Polite stranger, doctor, bank, ya client ke liye hai.
+Late wali meeting ke teen tone: dost ke liye chhota, shuru kar chuke logon ke liye saada, stranger ke liye sambhala hua.
 
 ### 9.1 Wahi fact, teen tone
 
@@ -179,36 +181,36 @@ Late hoon, sorry.
 
 :::speak
 voice: en-US
-line: Sorry, late. | Casual, dost ke saath.
-line: Sorry I am late. | Neutral, roz ki line.
-line: I am sorry I am late. I will send the note by three. | Polite, jab respect chahiye.
+line: Sorry, late. | Casual, dost ke saath: Late hoon, sorry.
+line: Sorry I am late. | Neutral, shuru kar chuke logon ke liye: Late hoon, sorry.
+line: I am sorry I am late. I will send the note by three. | Polite, respect ke saath: Late hoon, sorry.
 :::
 
 Review ke liye shukriya.
 
 :::speak
 voice: en-US
-line: Thanks for the review. | Casual, dost ke saath.
-line: Thank you for reviewing the pull request. | Neutral, roz ki line.
-line: Thank you for reviewing the pull request before the demo. | Polite, jab respect chahiye.
+line: Thanks for the review. | Casual, dost ke saath: Review ke liye shukriya.
+line: Thank you for reviewing the pull request. | Neutral, shuru kar chuke logon ke liye: Review ke liye shukriya.
+line: Thank you for reviewing the pull request before the demo. | Polite, respect ke saath: Review ke liye shukriya.
 :::
 
 Ab kya chahiye?
 
 :::speak
 voice: en-US
-line: What do you need? | Casual, dost ke saath.
-line: What do you need from me now? | Neutral, roz ki line.
-line: What would be most useful from me now? | Polite, jab respect chahiye.
+line: What do you need? | Casual, dost ke saath: Ab kya chahiye?
+line: What do you need from me now? | Neutral, shuru kar chuke logon ke liye: Ab kya chahiye?
+line: What would be most useful from me now? | Polite, respect ke saath: Ab kya chahiye?
 :::
 
 ### 9.2 Bolne se pehle chuno
 
-Bolne se pehle dimagh mein sunne wale ka naam lo: dost, colleague, ya stranger. Phir teen mein se ek line chuno. Ek hi saans mein casual opener aur polite request mat milao.
+Shuru kar chuke logon ke liye tone pehle shabd se pehle chuno. Beech mein tone badalna hi woh jagah hai jahan note ka time phir bhi clear nahi hota.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Late wali meeting wali lines ko aawaz se ek beat peeche bolo, paanch se dus ek baar mein. "by three" fisle to 0.75×, phir 1×.
 
 :::speak
 voice: en-US
@@ -222,112 +224,112 @@ line: What do you need from me now? | Ab kya chahiye?
 line: I have it. Monday. | Monday. Note kiya.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Late wali meeting ke liye: "by three" pe zor, comma pe saans, na hilne wali cab dabi nahi. Ek cheez note karo aur ruk jao.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "Sorry I am late. I will send the note by three". Sorry late hoon. Note teen baje tak bhej dunga. Sorry plus next step.
 - **2. Line kaise banti hai.** Sorry I missed the standup.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Late wali meeting wala turn, char line, yaad se.
 - **4. Galti aur repair.** "Sorry sorry, very sorry for the inconvenience" mat bolo. "Sorry I am late. I will send the note by three" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Late wali meeting mein "by three" ki hifazat karo: bina iske note ka time phir bhi clear nahi hota.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Late wali meeting apni line se kholo; "by three" pe land karo.
 
 :::answer
-**Jawab:** Model: Sorry I am late. I will send the note by three. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: Sorry I am late. I will send the note by three. Is pass mein "by three" bilkul waisa hi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "Sorry" jaldi mat karo.
+2. Poori raftaar, "by three" ab bhi clear.
 3. Yeh shabd clear rakho: Sorry I am late. I will send the note by three
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "Sorry" pe wapas.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Late wali meeting mein pehle verbatim — "by three" hi woh hissa hai jo shuru kar chuke logon ko sunna hai.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Ab office wala version, jo shuru kar chuke logon roz sunta hai.
 
 :::answer
-**Jawab:** Model: Thank you for catching that bug before the demo. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: Thank you for catching that bug before the demo. "catching" nigal gaye? Line repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "catching" land kare.
+2. Normal raftaar, shuru kar chuke logon ke saamne jaise.
 3. Yeh shabd clear rakho: Thank you for catching that bug before the demo
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "catching" aur khatam.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Playback pe "catching" check karo; dhundla matlab ek pass aur.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Ab clear version — sir hilana nahi, shabdon mein "by three".
 
 :::answer
-**Jawab:** Model: Sorry I am late. I will send the note by three. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: Sorry I am late. I will send the note by three. Shabdon mein bolo; sir hilane se "by three" nahi pahunchega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "Sorry" clear rakh ke.
+2. Ab late wali meeting wali raftaar pe.
 3. Yeh shabd clear rakho: Sorry I am late. I will send the note by three
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "Sorry" fisle to ruko, Let me think bolo, khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ishara shuru kar chuke logon ko "by three" nahi bol sakta. Sentence bolo.
 :::
 
-4. Sawal banao.
+4. Us sawal pe khatam karo jiska jawab shuru kar chuke logon ko dena hai.
 
 :::answer
-**Jawab:** Model: What do you need from me now? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: What do you need from me now? Shuru kar chuke logon ke saamne rakho aur ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "What" jaldi mat karo.
+2. Poori raftaar, "by three" ab bhi clear.
 3. Yeh shabd clear rakho: What do you need from me now?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "What" pe wapas.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Late wali meeting mein sawal ke baad ka pause hi woh jagah hai jahan shuru kar chuke logon jawab deta hai. Use bharo mat.
 :::
 
-5. Galat line ko repair karo.
+5. Repair karo: late wali meeting mein kisi ne abhi galat version bola.
 
 :::answer
 **Jawab:** Model: Sorry I am late. I will send the note by three. Teen sorry aur inconvenience mein next step nahi hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "inconvenience" land kare.
+2. Normal raftaar, shuru kar chuke logon ke saamne jaise.
 3. Yeh shabd clear rakho: Sorry I am late. I will send the note by three
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "inconvenience" aur khatam.
 
 **Edges:** Teen sorry aur inconvenience mein next step nahi hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Do line: main wali, phir na hilne wali cab.
 
 :::answer
 **Jawab:** Model: Sorry I am late. I will send the note by three. The cab did not move. Maafi lambi mat karo. Ek sorry, ek reason chhota, ek next step.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "apology" clear rakh ke.
+2. Ab late wali meeting wali raftaar pe.
 3. Yeh shabd clear rakho: Sorry I am late. I will send the note by three. The cab did not move.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "apology" fisle to ruko, Let me think bolo, khatam karo.
 
 **Edges:** Maafi lambi mat karo. Ek sorry, ek reason chhota, ek next step.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "Sorry I am late. I will send the note by three" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Maafi lambi mat karo. Ek sorry, ek reason chhota, ek next step.
+Aaj istemal karo: shuru kar chuke logon ko "Sorry I am late. I will send the note by three", saath mein na hilne wali cab. Ek recording, ek baar sunna, sirf "by three" theek karna. Maafi lambi mat karo. Ek sorry, ek reason chhota, ek next step.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Late wali meeting ke liye meri rescue line kya hai?
 ---
 Pehli line yeh rakho: "Sorry I am late. I will send the note by three". Sorry late hoon. Note teen baje tak bhej dunga. Sorry plus next step. Maafi specific ho. Thank you bhi specific. Thanks for reviewing the pull request. General sorry sorry mat bolo.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Late wali meeting mein freeze ho to "Let me think," phir "by three" pe wapas — wahi line, nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Late wali meeting mein pehle kya aata hai — Sorry ya Reason?
 ---
 Sorry I missed the standup. The cab was late. I have read the notes. I will send my update by noon.
 
@@ -335,23 +337,23 @@ Sorry for the inconvenience khali hai. Jo hua aur ab kya karoge, woh bolo.
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"Sorry sorry, very sorry for the…" late wali meeting mein kaafi close lagta hai. Kyun badlun?
 ---
 Teen sorry aur inconvenience mein next step nahi hai. Sahi line: "Sorry I am late. I will send the note by three".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Samajh aana aur clear hona alag hai: late wali meeting mein guess hi woh jagah hai jahan note ka time phir bhi clear nahi hota.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Office version batao — shuru kar chuke logon wala.
 ---
 Demo se pehle bug pakda, shukriya. Line: "Thank you for catching that bug before the demo".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Shuru kar chuke logon ke liye ek line, phir wait. Zyada detail hi woh jagah hai jahan note ka time phir bhi clear nahi hota.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Aur office ke bahar, jis stranger se takraaye pe?
 ---
 Meri galti. Aap aage jao. Khaana banane ke liye shukriya. Main bartan dhoyunga.
 
@@ -359,10 +361,10 @@ Late hoon, cab nahi hili, note teen baje, bina mujhe shuru karne ke liye shukriy
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Late wali meeting mein "by three" dimagh se nikal jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think" bolo, phir "by three" ki jagah saada shabd. Perfect noun late wali meeting mein nahi aayega.
 
-Ab aapko mujhse kya chahiye? Doosre insaan ko turn dene se aap ko ek second milta hai.
+Ab aapko mujhse kya chahiye? Unka jawab aapko "by three" dhoondhne ka time deta hai.
 :::
 

@@ -13,23 +13,25 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "Sorry, let me say that again. I sent the build". Sorry, you will say it again. You sent the build. Not a long apology. A wrong tense or a wrong word. One sorry, the right line, move on. Do not explain the mistake. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+A wrong line slips out in the meeting and everyone is looking at you. Stop right there and say the line again: "Sorry, let me say that again. I sent the build." Recovering after a mistake is the real fluency.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Sorry sorry I am so bad, let me explain why I said that" into "Sorry, let me say that again. I sent the build". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+Begin with correction over apology, in one line: "Sorry, let me say that again. I sent the build". Sorry, you will say it again. You sent the build. Not a long apology. A wrong tense or a wrong word. One sorry, the right line, move on. Do not explain the mistake. Do not study correction over apology first. Say 'say that again', hear the corrected number, then read the rule.
+
+Sequence: 'say that again', correction over apology, three listeners, "Sorry sorry I am so bad, let me explain why I said that" into "Sorry, let me say that again. I sent the build". One phone take, ears on the corrected number.
 
 ## 1. Say the line first
 
 ### 1.1 The line in your mouth
 
-Say this first: "Sorry, let me say that again. I sent the build". Sorry, you will say it again. You sent the build. Not a long apology.
+Open with correction over apology: "Sorry, let me say that again. I sent the build". Sorry, you will say it again. You sent the build. Not a long apology.
 
-A wrong tense or a wrong word. One sorry, the right line, move on. Do not explain the mistake. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+A wrong tense or a wrong word. One sorry, the right line, move on. Do not explain the mistake. Use the line once today, with the eighteen-minute team. Leave them the right number/place and nothing extra. If the sentence bends toward Hindi, return to 'say that again'.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Do not start at the top of the flow. Start where correction over apology sits; that is what keeps 'say that again' clean.
 
-Sorry: One sorry. Again: The right line. Drop: Drop the old line. Next: The next point. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "Sorry, let me say that again. I sent the build" again.
+Sorry: One sorry. Again: The right line. Drop: Drop the old line. Next: The next point. Let the point choose the line. Lost? "Let me think." first, "Sorry, let me say that again. I sent the build" second.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ I sent the build yesterday. Then the next point. Do not give yourself a grammar 
 
 If the number is wrong, give the right number.
 
-If the number is wrong, give the right number. Not forty, eighteen. Sorry is optional when the fact is fixed at once. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "Sorry, let me say that again. I sent the build".
+If the number is wrong, give the right number. Not forty, eighteen. Sorry is optional when the fact is fixed at once. First pass for accuracy on the corrected number, second for pace. Lost midway: "Let me think.", then "Sorry, let me say that again. I sent the build".
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four spoken lines, from memory, holding the right number/place.
 
-Here is the turn: Sorry, let me say that again. I sent the build. Not the notes. The tests are next. Then ask: Is the corrected line clear? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Out loud, to the eighteen-minute team: Sorry, let me say that again. I sent the build. Not the notes. The tests are next. Then ask: Is the corrected line clear? End on the question. The eighteen-minute team can pull the next detail out of you.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Three rooms, one load of the right number/place — the eighteen-minute team first, then the left-gate driver, then family told 8.
 
-Office: "Let me correct that. The run took eighteen minutes, not forty." Street: "Sorry, the left gate, not the right." Home: "I meant 8, not 7." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "Let me correct that. The run took eighteen minutes, not forty." Street: "Sorry, the left gate, not the right." Home: "I meant 8, not 7." That version is for the eighteen-minute team. Outside work, that one fits the left-gate driver. At home, save that one for family told 8. One room today. The other two versions of correction over apology wait their turn.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "Let me correct that. The run took eighteen minutes, not forty." Street:
 
 Do not keep "Sorry sorry I am so bad, let me explain why I said that". Keep "Sorry, let me say that again. I sent the build".
 
-An explanation makes the mistake bigger. The right line makes it small.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+An explanation makes the mistake bigger. The right line makes it small.  Habit, not carelessness. Answer with 'say that again' until correction over apology is automatic.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Wrong once, right twice; last sound in your ear: the corrected number.
 
-If you stall on the repair, say "Let me think." and then "Sorry, let me say that again. I sent the build". Do not repair the same line more than twice. One repair, then move on.
+Lost the repair? "Let me think.", breathe, and land "Sorry, let me say that again. I sent the build". Do not repair the same line more than twice. One repair, then move on.
 
 ## 5. Mistakes to drop
 
-Read the wrong line out loud once, then the right line twice. The second time is the one you want in your mouth. The reason in the middle is there so you do not slide back to the old line tomorrow.
+Name the slip once, replace it with 'say that again' twice. Tomorrow, the eighteen-minute team gets that version.
 
 ### 5.1 The slip and the fix
 
@@ -88,129 +90,129 @@ voice: en-US
 line: Sorry, let me say that again. I sent the build | An explanation makes the mistake bigger. The right line makes it small.
 :::
 
-Press the speaker, wait, and repeat in the gap. Do not read ahead. One line, then your voice, then the next line.
+One play, one repeat of 'say that again', watching the corrected number.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Ride half a second behind the voice for correction over apology. If a line trips you, drop to 0.75×, recover the corrected number, and climb back to 1×.
 
 :::speak
 voice: en-US
 line: Sorry, let me say that again. I sent the build. | Sorry, you will say it again. You sent the build. Not a long apology.
-line: Let me correct that. The run took eighteen minutes, not forty. | Use this with a teammate or a manager.
-line: Sorry, the left gate, not the right. | Use this outside, with a driver, a shop, or a stranger.
-line: I meant 8, not 7. | Use this at home, with family or the people you live with.
-line: Let me think. | Use this when you need a second, then finish the main line.
-line: Is the corrected line clear? | Ask this back so the other person has a turn.
-line: I sent the build. | The second line of the short turn. Add it only if they are still listening.
+line: Let me correct that. The run took eighteen minutes, not forty. | For the eighteen-minute team.
+line: Sorry, the left gate, not the right. | For the left-gate driver.
+line: I meant 8, not 7. | For family told 8.
+line: Let me think. | A pause before 'say that again', then finish it.
+line: Is the corrected line clear? | Hand the turn to the left-gate driver.
+line: I sent the build. | Extra detail on the right number/place; add it if asked.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Listen back for the corrected number, one rushed word, and one missing pause around 'say that again'. Write that down and end the drill.
 
 ## Summary
 
-- **1. Say the line first.** Say this first: "Sorry, let me say that again. I sent the build". Sorry, you will say it again. You sent the build. Not a long apology.
+- **1. Say the line first.** 'say that again', like this: "Sorry, let me say that again. I sent the build". Sorry, you will say it again. You sent the build. Not a long apology.
 - **2. How the line is built.** Sorry, let me say that again.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four spoken lines, from memory, holding the right number/place.
 - **4. The mistake and the repair.** Do not keep "Sorry sorry I am so bad, let me explain why I said that". Keep "Sorry, let me say that again. I sent the build".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep 'say that again' unchanged this pass.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Say 'say that again' to the eighteen-minute team.
 
 :::answer
-**Answer:** Model: Sorry, let me say that again. I sent the build. Do not change your city or your job in this first pass.
+**Answer:** Model: Sorry, let me say that again. I sent the build. Keep 'say that again' unchanged this pass.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. 'say that again', slowly; watch the corrected number.
+2. Talking pace, for the eighteen-minute team.
 3. Keep this wording: Sorry, let me say that again. I sent the build
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, then 'say that again'.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep 'say that again' unchanged this pass.
 :::
 
-2. Say the office version of the line.
+2. Work version for the eighteen-minute team.
 
 :::answer
-**Answer:** Model: Let me correct that. The run took eighteen minutes, not forty. If an ending drops, say the line twice.
+**Answer:** Model: Let me correct that. The run took eighteen minutes, not forty. Blurred the corrected number? Repeat once, slower.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow first pass for the eighteen-minute team.
+2. Normal pace; correction over apology unchanged.
 3. Keep this wording: Let me correct that. The run took eighteen minutes, not forty
-4. If you stall, say Let me think, then finish the line.
+4. Stall on correction over apology? Let me think, finish.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** Blurred the corrected number? Repeat once, slower.
 :::
 
-3. Say the right line, clearly.
+3. Clean correction over apology line, once.
 
 :::answer
-**Answer:** Model: Sorry, let me say that again. I sent the build. Say it once, clearly, and stop.
+**Answer:** Model: Sorry, let me say that again. I sent the build. One clean pass at correction over apology, then stop.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow clean pass; land the corrected number.
+2. Normal pace; do not rush the corrected number.
 3. Keep this wording: Sorry, let me say that again. I sent the build
-4. If you stall, say Let me think, then finish the line.
+4. Stall on the corrected number? Let me think, repeat clean.
 
-**Edges:** Say it once, clearly, and stop.
+**Edges:** One clean pass at correction over apology, then stop.
 :::
 
-4. Turn it into a question.
+4. Question for the left-gate driver; hand over the turn.
 
 :::answer
-**Answer:** Model: Is the corrected line clear? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Is the corrected line clear? After the question, let the left-gate driver answer.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Ask the question slowly, then wait.
+2. Ask the left-gate driver again at normal pace; leave the gap empty.
 3. Keep this wording: Is the corrected line clear?
-4. If you stall, say Let me think, then finish the line.
+4. Stall on correction over apology? Let me think, ask anyway.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** After the question, let the left-gate driver answer.
 :::
 
-5. Repair the wrong line.
+5. Repair "Sorry sorry I am so bad, let me explain why I said that" out loud.
 
 :::answer
 **Answer:** Model: Sorry, let me say that again. I sent the build. An explanation makes the mistake bigger. The right line makes it small.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Hear the slip once, slowly.
+2. Right line at normal pace.
 3. Keep this wording: Sorry, let me say that again. I sent the build
-4. If you stall, say Let me think, then finish the line.
+4. Slip returns? Let me think, repair the corrected number.
 
 **Edges:** An explanation makes the mistake bigger. The right line makes it small.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. The right number/place, plus one detail.
 
 :::answer
 **Answer:** Model: Sorry, let me say that again. I sent the build. I sent the build. Do not repair the same line more than twice. One repair, then move on.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. The right number/place, slowly, two lines.
+2. Both lines at talking pace: the right number/place.
 3. Keep this wording: Sorry, let me say that again. I sent the build. I sent the build.
-4. If you stall, say Let me think, then finish the line.
+4. Stall between lines? Let me think, land the corrected number.
 
 **Edges:** Do not repair the same line more than twice. One repair, then move on.
 :::
 
 ## Assignment
 
-Today, say "Sorry, let me say that again. I sent the build" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Do not repair the same line more than twice. One repair, then move on.
+One assignment: "Sorry, let me say that again. I sent the build" plus one detail, recorded once. Your only homework in the playback is the corrected number. Do not repair the same line more than twice. One repair, then move on.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+I freeze before 'say that again'. First line?
 ---
 Keep this line ready: "Sorry, let me say that again. I sent the build". Sorry, you will say it again. You sent the build. Not a long apology. A wrong tense or a wrong word. One sorry, the right line, move on. Do not explain the mistake.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Say "Let me think.", find the corrected number in your head, and finish the same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+Where does correction over apology sit?
 ---
 Sorry, let me say that again. I sent the build yesterday. Then the next point. Do not give yourself a grammar lecture.
 
@@ -218,34 +220,34 @@ If the number is wrong, give the right number. Not forty, eighteen. Sorry is opt
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+"Sorry sorry I am so bad, let me explain why I said that" feels close enough. Why change it?
 ---
 An explanation makes the mistake bigger. The right line makes it small. The line to keep is: "Sorry, let me say that again. I sent the build".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+A guessable line is a tax on family told 8. 'say that again' removes the tax and keeps the right number/place intact.
 :::
 
 :::qa
-What is one version of this line at work?
+How do I use correction over apology with the eighteen-minute team?
 ---
-Use this with a teammate or a manager. The line is: "Let me correct that. The run took eighteen minutes, not forty".
+That version is for the eighteen-minute team. The line is: "Let me correct that. The run took eighteen minutes, not forty".
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+One line to the eighteen-minute team is a complete update here. Padding it buries correction over apology.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+With the left-gate driver or family told 8, away from work?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "Sorry, the left gate, not the right". Use this at home, with family or the people you live with. Say: "I meant 8, not 7".
+Outside work, that one fits the left-gate driver. Say: "Sorry, the left gate, not the right". At home, save that one for family told 8. Say: "I meant 8, not 7".
 
 You can also use the short turn: Sorry, let me say that again I sent the build Not the notes The tests are next
 :::
 
 :::qa
-What do I say if I forget a word?
+Word lost after 'say that again'?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+Pause on "Let me think.", pick the everyday word, and finish. Chasing the perfect noun loses the left-gate driver.
 
-You can also ask: "Is the corrected line clear?" Giving the other person a turn buys you a second.
+You can also ask: "Is the corrected line clear?" Handing the left-gate driver that turn also buys you a second to find the corrected number.
 :::
 

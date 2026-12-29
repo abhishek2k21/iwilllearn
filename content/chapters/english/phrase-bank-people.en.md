@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-The first line in this chapter is: "How is your week going?" Ask about the week. Pick one line from the bank. Do not read the whole list aloud. This bank is for people: hello, names, work, energy, a boundary, and goodbye. Look at the listener, then pick one line. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
+The same colleague meets you in the lift every day and every day you sink into your phone. When small people lines are ready, talking gets easy: "How is your week going?" One line, and the silence ends.
 
-Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will read all the lines in order every morning" into "I will pick one line for the person in front of me". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.
+The first line in this chapter is: "How is your week going?" Ask about the week. Pick one line from the bank. Do not read the whole list aloud. This bank is for people: hello, names, work, energy, a boundary, and goodbye. Look at the listener, then pick one line.
+
+Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I will read all the lines in order every morning" into "I will pick one line for the person in front of me".
 
 ## 1. Say the line first
 
@@ -23,13 +25,13 @@ Keep this practice order. Say the line. Then look at how it is built. Then say t
 
 Say this first: "How is your week going?" Ask about the week. Pick one line from the bank. Do not read the whole list aloud.
 
-This bank is for people: hello, names, work, energy, a boundary, and goodbye. Look at the listener, then pick one line. Today, in the office, say only that line to a colleague and stop. The listener should leave with one fact. If you start building the sentence from your first language, say the line again. They do not need the grammar name.
+This bank is for people: hello, names, work, energy, a boundary, and goodbye. Look at the listener, then pick one line. Today, try it once while choosing one people line for the colleague in the lift, then stop. Leave the lift colleague with the point, not a grammar label. Translating? Restart from week.
 
 ### 1.2 Walk the flow
 
-Before you speak, land on the point in this flow that matches your sentence. The wrong point makes the time word sound odd.
+Before choosing one people line for the colleague in the lift, find your spot: look at the listener, pick one line, say it, give the turn. Wrong spot, odd line.
 
-Who: First, who is listening. Pick: Pick one line. Swap: Swap the name. Say: Say it to someone today. Say the line that belongs to the matching point. If you stall, use "Let me think." and then say "How is your week going?" again.
+Who: First, who is listening. Pick: Pick one line. Swap: Swap the name. Say: Say it to someone today. Say that point's line, then let the lift colleague react. If you stall, use "Let me think." and then say "How is your week going?" again.
 
 ## 2. How the line is built
 
@@ -43,21 +45,21 @@ Do not leave Hi Priya in your mouth if Priya is not there. You can change the ti
 
 In one sitting, shadow ten lines.
 
-In one sitting, shadow ten lines. Tomorrow say one of them to a real person. Not eighty lines in one day. Say it once slowly and once at a normal pace. If you stall, say "Let me think." and then return to "How is your week going?"
+In one sitting, shadow ten lines. Tomorrow say one of them to a real person. Not eighty lines in one day. Say it slow once, then normal, week clear both times. If you stall, say "Let me think." and then return to "How is your week going?"
 
 ## 3. Three situations, one fact
 
 ### 3.1 A short turn
 
-A four-line turn is enough. Do not look at notes.
+Four lines: week question, a minute of their time, your tester intro, and a goodbye that fits. From memory, no notes.
 
-Here is the turn: How is your week going? I am a software tester. I am free after four. I have to get back. Then ask: Who is listening, and which one line fits? That is enough for a standup, a counter, or a dinner table. Do not add a fifth line unless someone asks for it.
+Here is the turn: How is your week going? I am a software tester. I am free after four. I have to get back. Then ask: Who is listening, and which one line fits? That covers choosing one people line for the colleague in the lift; add more only if asked.
 
 ### 3.2 Who is listening
 
-The fact can stay, while the line changes with the listener.
+Three listeners: the lift colleague, a busy manager, and a new face at tea. Wording bends, point does not.
 
-Office: "Do you have a minute?" Street: "Nice to meet you." Home: "I am usually home by eight." Use this with a teammate or a manager. Use this outside, with a driver, a shop, or a stranger. Use this at home, with family or the people you live with. Pick one situation today. Do not stack all three in the same breath.
+Office: "Do you have a minute?" Street: "Nice to meet you." Home: "I am usually home by eight." Use the do-you-have-a-minute version for a manager. Outside, use the nice-to-meet-you version outside. At home, use the home-by-eight version at home. Practise one today: the do-you-have-a-minute version for a manager.
 
 ## 4. The mistake and the repair
 
@@ -65,17 +67,17 @@ Office: "Do you have a minute?" Street: "Nice to meet you." Home: "I am usually 
 
 Do not keep "I will read all the lines in order every morning". Keep "I will pick one line for the person in front of me".
 
-Reading in order does not give your mouth the line you need right now.  The line comes from translating word for word, and the repair is to keep the right line in your mouth.
+Reading in order does not give your mouth the line you need right now.  Word-for-word translation causes it; hear "I will pick one line…" in your voice instead.
 
 ### 4.2 Repair it out loud
 
-Wrong line once, right line twice. The second pass is the one that should stay in your mouth.
+Hear "I will read all…" once, then "I will pick one line…" twice; the repair stays.
 
 If you stall on the repair, say "Let me think." and then "How is your week going?" Use a boundary line when the topic turns personal. Otherwise keep a friendly line.
 
 ## Speak it
 
-Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.
+Shadow the choosing one people line for the colleague in the lift lines a beat behind the voice: five to ten, 0.75× if frozen, then 1×, week audible.
 
 :::speak
 voice: en-US
@@ -166,112 +168,112 @@ line: I am practising speaking every day. | Use this if you want them to know yo
 line: I will keep this short. | Use this before a long topic when time is tight.
 :::
 
-Checklist for this drill: pace (not a race), a pause at the comma, stress on the important word, no long umm, and the sound you usually swap. One note on the phone is enough. Then stop.
+Check: pause after week, stress week, no long umm. One phone note, stop.
 
 ## Summary
 
 - **1. Say the line first.** Say this first: "How is your week going?" Ask about the week. Pick one line from the bank. Do not read the whole list aloud.
 - **2. How the line is built.** You can change the name.
-- **3. Three situations, one fact.** A four-line turn is enough. Do not look at notes.
+- **3. Three situations, one fact.** Four lines: week question, a minute of their time, your tester intro, and a goodbye that fits. From memory, no notes.
 - **4. The mistake and the repair.** Do not keep "I will read all the lines in order every morning". Keep "I will pick one line for the person in front of me".
-- **5. Edge.** Do not change your city or your job in this first pass.
+- **5. Edge.** Keep week clear; same scene throughout.
 
 ## Practice Questions
 
-1. Say the main line as yourself.
+1. Ask the lift colleague how the week is going.
 
 :::answer
-**Answer:** Model: How is your week going? Do not change your city or your job in this first pass.
+**Answer:** Model: How is your week going? Keep week clear; same scene throughout.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "How is your week…" — week clear.
+2. Normal pace, week still clear.
 3. Keep this wording: How is your week going?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from week.
 
-**Edges:** Do not change your city or your job in this first pass.
+**Edges:** Keep week clear; same scene throughout.
 :::
 
-2. Say the same kind of fact about someone else.
+2. Ask a busy person whether they have a minute.
 
 :::answer
-**Answer:** Model: Do you have a minute? If an ending drops, say the line twice.
+**Answer:** Model: Do you have a minute? If week drops, repeat this line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Do you have a…" — minute clear.
+2. Normal pace, minute still clear.
 3. Keep this wording: Do you have a minute?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from minute.
 
-**Edges:** If an ending drops, say the line twice.
+**Edges:** If week drops, repeat this line.
 :::
 
-3. Say the negative, so the no is clear.
+3. Promise yourself one line for the person in front of you.
 
 :::answer
-**Answer:** Model: I will pick one line for the person in front of me. A head shake is not a sentence.
+**Answer:** Model: I will pick one line for the person in front of me. Say the no aloud; a gesture will not carry week.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "I will pick one…" — me clear.
+2. Normal pace, me still clear.
 3. Keep this wording: I will pick one line for the person in front of me
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from me.
 
-**Edges:** A head shake is not a sentence.
+**Edges:** Say the no aloud; a gesture will not carry week.
 :::
 
-4. Turn it into a question.
+4. Ask who is listening and which one line fits.
 
 :::answer
-**Answer:** Model: Who is listening, and which one line fits? Stop after the question. Do not answer it yourself.
+**Answer:** Model: Who is listening, and which one line fits? Wait after asking the lift colleague; their turn next.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "Who is listening, and…" — fits clear.
+2. Normal pace, fits still clear.
 3. Keep this wording: Who is listening, and which one line fits?
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from fits.
 
-**Edges:** Stop after the question. Do not answer it yourself.
+**Edges:** Wait after asking the lift colleague; their turn next.
 :::
 
-5. Repair the wrong line.
+5. Repair the read-out bank into the one-line promise.
 
 :::answer
 **Answer:** Model: I will pick one line for the person in front of me. Reading in order does not give your mouth the line you need right now.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "I will pick one…" — me clear.
+2. Normal pace, me still clear.
 3. Keep this wording: I will pick one line for the person in front of me
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from me.
 
 **Edges:** Reading in order does not give your mouth the line you need right now.
 :::
 
-6. Say two lines: the fact, then one detail.
+6. Ask about the week, then give your tester intro.
 
 :::answer
 **Answer:** Model: How is your week going? I am a software tester. Use a boundary line when the topic turns personal. Otherwise keep a friendly line.
 
-1. Say the line once, slowly.
-2. Say the line once at a normal pace.
+1. Slow: "How is your week…" — week clear.
+2. Normal pace, week still clear.
 3. Keep this wording: How is your week going? I am a software tester.
-4. If you stall, say Let me think, then finish the line.
+4. Stall? Let me think, finish from week.
 
 **Edges:** Use a boundary line when the topic turns personal. Otherwise keep a friendly line.
 :::
 
 ## Assignment
 
-Today, say "How is your week going?" to a colleague in the office, then add one detail from the short turn. Record it. Listen once. Repeat the word you rushed. Use a boundary line when the topic turns personal. Otherwise keep a friendly line.
+Today, say "How is your week going?" to the lift colleague, then the turn's next move. One take; redo only week if rushed. Use a boundary line when the topic turns personal. Otherwise keep a friendly line.
 
 ## Q&A
 
 :::qa
-I freeze in the middle. Which line should I keep ready?
+Freeze while choosing one people line for the colleague in the lift — which line first?
 ---
 Keep this line ready: "How is your week going?" Ask about the week. Pick one line from the bank. Do not read the whole list aloud. This bank is for people: hello, names, work, energy, a boundary, and goodbye. Look at the listener, then pick one line.
 
-If you stop in the middle, say "Let me think." and come back to the same line. Do not start a new story.
+Stall? "Let me think." Then back to week, same line.
 :::
 
 :::qa
-In what order do the pieces of the line come?
+What order: look at the listener, pick one line, say it, give the turn?
 ---
 You can change the name. Do not leave Hi Priya in your mouth if Priya is not there. You can change the time. Keep the shape.
 
@@ -279,34 +281,34 @@ In one sitting, shadow ten lines. Tomorrow say one of them to a real person. Not
 :::
 
 :::qa
-The wrong line feels close enough. People still understand me. Why change it?
+People guess past "I will read all…". Why drop it?
 ---
 Reading in order does not give your mouth the line you need right now. The line to keep is: "I will pick one line for the person in front of me".
 
-A listener can often guess the meaning. You still should not depend on that guess every time. The right line makes you clear with less effort from them.
+Guessing fails eventually: a read-out list sounds like a script, not a person. The fix removes the guess.
 :::
 
 :::qa
-What is one version of this line at work?
+Version for a manager?
 ---
-Use this with a teammate or a manager. The line is: "Do you have a minute?"
+Use the do-you-have-a-minute version for a manager. The line is: "Do you have a minute?"
 
-In a standup or a short message, that one line is enough. Add a blocker or a question only if you have one.
+That week line suffices; blocker only if needed.
 :::
 
 :::qa
-How do I say this outside work, without office words?
+Outside version: the nice-to-meet-you version outside?
 ---
-Use this outside, with a driver, a shop, or a stranger. Say: "Nice to meet you". Use this at home, with family or the people you live with. Say: "I am usually home by eight".
+Outside, use the nice-to-meet-you version outside. Say: "Nice to meet you". At home, use the home-by-eight version at home. Say: "I am usually home by eight".
 
 You can also use the short turn: How is your week going? I am a software tester I am free after four I have to get back
 :::
 
 :::qa
-What do I say if I forget a word?
+Word vanishes while choosing one people line for the colleague in the lift — then what?
 ---
-Say "Let me think." Then use a plain word. Do not wait for the perfect noun.
+"Let me think." Describe it by its job; keep week in view.
 
-You can also ask: "Who is listening, and which one line fits?" Giving the other person a turn buys you a second.
+You can also ask: "Who is listening, and which one line fits?" Handing them the turn buys that second.
 :::
 

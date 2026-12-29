@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "How is your week going?" Hafta kaisa chal raha hai. Bank se ek line chuno, poori list mat padho. Yeh bank logon ke liye hai: hello, naam, kaam, thakaan, boundary, alvida. Sunne wale ko dekho, phir ek line. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Lift mein roz wahi colleague milta hai aur roz aap phone mein ghus jaate ho. Logon wali chhoti lines yaad hon to baat aasan hoti hai: "How is your week going?" Ek line, aur khamoshi khatam.
+
+Is chapter ki pehli line yeh hai: "How is your week going?" Hafta kaisa chal raha hai. Bank se ek line chuno, poori list mat padho. Yeh bank logon ke liye hai: hello, naam, kaam, thakaan, boundary, alvida. Sunne wale ko dekho, phir ek line. Rule baad mein aata hai. Pehle muh se bolo; lift wale colleague ke liye ek people line chunna mein table dekhne ka time nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I will read all the lines in order every morning" ki jagah "I will pick one line for the person in front of me". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "How is your week going?" Hafta kaisa chal raha hai. Bank se ek line chuno, poori list mat padho.
 
-Yeh bank logon ke liye hai: hello, naam, kaam, thakaan, boundary, alvida. Sunne wale ko dekho, phir ek line. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Yeh bank logon ke liye hai: hello, naam, kaam, thakaan, boundary, alvida. Sunne wale ko dekho, phir ek line. Aaj yeh ek baar bolo aur ruk jao — lift wale colleague ke liye ek people line chunna. Woh point le jayein, grammar label nahi. Translate shuru ho to week se restart.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Lift wale colleague ke liye ek people line chunna se pehle jagah chuno: sunne wale ko dekho, ek line chuno, bolo, turn do. Galat jagah, ajeeb line.
 
-Who: Pehle sunne wala. Pick: Ek line chuno. Swap: Naam badal do. Say: Aaj kisi ko bolo. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Who: Pehle sunne wala. Pick: Ek line chuno. Swap: Naam badal do. Say: Aaj kisi ko bolo. Usi point wali line bolo, phir lift wala colleague ko react karne do. Atko to week pe wapas.
 
 ## 2. Line kaise banti hai
 
@@ -49,15 +51,15 @@ Ek sitting mein das lines shadow karo. Kal unme se ek asli insaan ko bolo. Assi 
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line: week sawal, unke time ka ek minute, tester intro, aur fit baithta goodbye. Notes bina bolo.
 
 Hafta kaisa hai, tester hoon, char baje ke baad free hoon, wapas jaana hai. English mein wahi turn: How is your week going? I am a software tester. I am free after four. I have to get back. Phir sawal: Who is listening, and which one line fits? Kaun sun raha hai, aur kaun si ek line fit hai?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Teen sunne wale: lift wala colleague, busy manager, aur chai pe naya chehra. Shabd badlein, point nahi.
 
-Office: "Do you have a minute?" — Ek minute hai? Street: "Nice to meet you." — Milke achha laga. Home: "I am usually home by eight." — Aath baje tak ghar. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "Do you have a minute?" — Ek minute hai? Street: "Nice to meet you." — Milke achha laga. Home: "I am usually home by eight." — Aath baje tak ghar. Aaj ek practice karo: manager ke liye do-you-have-a-minute wali line.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "Do you have a minute?" — Ek minute hai? Street: "Nice to meet you." �
 
 "I will read all the lines in order every morning" mat bolo. "I will pick one line for the person in front of me" bolo.
 
-Order se padhne se muh ko woh line nahi milti jo abhi chahiye.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Order se padhne se muh ko woh line nahi milti jo abhi chahiye.  Word-for-word translate ki aadat hai; "I will pick one line…" apni awaaz mein suno.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+"I will read all…" ek baar, phir "I will pick one line…" do baar; repair ruke.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "How is your week going?" bolo. Boundary wali line tab bolo jab topic personal ho jaye. Warna friendly line rakho.
+Atko to Let me think bolo, phir week se line poori karo. Khamoshi mat rakho. Phir "How is your week going?" bolo. Boundary wali line tab bolo jab topic personal ho jaye. Warna friendly line rakho.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Lift wale colleague ke liye ek people line chunna wali lines ek beat peeche shadow karo: paanch-dus, 0.75× atko to, phir 1×.
 
 :::speak
 voice: en-US
@@ -166,112 +168,112 @@ line: I am practising speaking every day. | Roz bolne ki practice kar raha hoon.
 line: I will keep this short. | Main ise chhota rakhunga.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Check: pause week ke baad, week pe zor, lamba umm nahi. Ek note, ruko.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "How is your week going?" Hafta kaisa chal raha hai. Bank se ek line chuno, poori list mat padho.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Char line: week sawal, unke time ka ek minute, tester intro, aur fit baithta goodbye. Notes bina bolo.
 - **4. Galti aur repair.** "I will read all the lines in order every morning" mat bolo. "I will pick one line for the person in front of me" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** Week saaf rakho; scene wahi rakho.
+- **5. Edge.** Week gire to wahi line dubara bolo.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Lift wale colleague se week ka haal poochho.
 
 :::answer
-**Jawab:** Model: How is your week going? Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: How is your week going? Week saaf rakho; scene wahi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "How is your week…" — week saaf.
+2. Normal raftaar, week phir bhi saaf.
 3. Yeh shabd clear rakho: How is your week going?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, week se khatam karo.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Week saaf rakho; scene wahi rakho.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Busy insaan se poochho ek minute hai kya.
 
 :::answer
-**Jawab:** Model: Do you have a minute? Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: Do you have a minute? Week gire to wahi line dubara bolo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Do you have a…" — minute saaf.
+2. Normal raftaar, minute phir bhi saaf.
 3. Yeh shabd clear rakho: Do you have a minute?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, minute se khatam karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Week gire to wahi line dubara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Khud se waada karo saamne wale ke liye ek line.
 
 :::answer
-**Jawab:** Model: I will pick one line for the person in front of me. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I will pick one line for the person in front of me. Naa zor se bolo; ishara week nahi sambhalega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "I will pick one…" — me saaf.
+2. Normal raftaar, me phir bhi saaf.
 3. Yeh shabd clear rakho: I will pick one line for the person in front of me
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, me se khatam karo.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Naa zor se bolo; ishara week nahi sambhalega.
 :::
 
-4. Sawal banao.
+4. Poochho kaun sun raha hai aur kaun si ek line fit hai.
 
 :::answer
-**Jawab:** Model: Who is listening, and which one line fits? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Who is listening, and which one line fits? Sawal ke baad ruko; agli line lift wala colleague ki hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "Who is listening, and…" — fits saaf.
+2. Normal raftaar, fits phir bhi saaf.
 3. Yeh shabd clear rakho: Who is listening, and which one line fits?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, fits se khatam karo.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Sawal ke baad ruko; agli line lift wala colleague ki hai.
 :::
 
-5. Galat line ko repair karo.
+5. Padhe bank ko ek-line waade mein badlo.
 
 :::answer
 **Jawab:** Model: I will pick one line for the person in front of me. Order se padhne se muh ko woh line nahi milti jo abhi chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "I will pick one…" — me saaf.
+2. Normal raftaar, me phir bhi saaf.
 3. Yeh shabd clear rakho: I will pick one line for the person in front of me
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, me se khatam karo.
 
 **Edges:** Order se padhne se muh ko woh line nahi milti jo abhi chahiye.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Week poochho, phir tester intro do.
 
 :::answer
 **Jawab:** Model: How is your week going? I am a software tester. Boundary wali line tab bolo jab topic personal ho jaye. Warna friendly line rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere: "How is your week…" — week saaf.
+2. Normal raftaar, week phir bhi saaf.
 3. Yeh shabd clear rakho: How is your week going? I am a software tester.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to Let me think, week se khatam karo.
 
 **Edges:** Boundary wali line tab bolo jab topic personal ho jaye. Warna friendly line rakho.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "How is your week going?" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Boundary wali line tab bolo jab topic personal ho jaye. Warna friendly line rakho.
+Aaj office mein ek colleague ko "How is your week going?" bolo, phir turn ka agla move. Ek take; sirf week dubara agar jaldi hua. Boundary wali line tab bolo jab topic personal ho jaye. Warna friendly line rakho.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Lift wale colleague ke liye ek people line chunna mein freeze — pehli line kaun si?
 ---
 Pehli line yeh rakho: "How is your week going?" Hafta kaisa chal raha hai. Bank se ek line chuno, poori list mat padho. Yeh bank logon ke liye hai: hello, naam, kaam, thakaan, boundary, alvida. Sunne wale ko dekho, phir ek line.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to "Let me think." Phir week pe wapas, wahi line.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Order kya hai: sunne wale ko dekho, ek line chuno, bolo, turn do?
 ---
 Naam badal sakte ho. Hi Priya ko Hi Kabir mat chhod dena agar saamne Priya hai. Time badal sakte ho. Shape rakho.
 
@@ -279,23 +281,23 @@ Ek sitting mein das lines shadow karo. Kal unme se ek asli insaan ko bolo. Assi 
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Log "I will read all…" guess kar lete hain. Kyun chhodun?
 ---
 Order se padhne se muh ko woh line nahi milti jo abhi chahiye. Sahi line: "I will pick one line for the person in front of me".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Guess kabhi fail hota hai: padhi list script lagti hai, insaan nahi. Fix guess khatam karta hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Manager ke liye do-you-have-a-minute wali line kaisi sunegi?
 ---
 Ek minute hai? Line: "Do you have a minute?"
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Woh week wali line kaafi hai; blocker tabhi jab chahiye ho.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Bahar bahar nice-to-meet-you wali line kaise bolun, bina office shabdon ke?
 ---
 Milke achha laga. Aath baje tak ghar.
 
@@ -303,10 +305,10 @@ Hafta kaisa hai, tester hoon, char baje ke baad free hoon, wapas jaana hai.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Lift wale colleague ke liye ek people line chunna mein shabd bhool jaun to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Atko to Let me think bolo, phir week se line poori karo. Khamoshi mat rakho. Cheez ko kaam se batao; week nazar mein rakho.
 
-Kaun sun raha hai, aur kaun si ek line fit hai? Doosre insaan ko turn dene se aap ko ek second milta hai.
+Kaun sun raha hai, aur kaun si ek line fit hai? Lift wala colleague ko turn dene se woh second milta hai.
 :::
 

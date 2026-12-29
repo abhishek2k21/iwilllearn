@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Standup mein pandrah minute mein poori team ko bolna hai aur aapki baari aa gayi. Teen lines rakho: kal kya hua, aaj kya hai, blocker kya hai. "Yesterday I fixed the tax case. Today I am on refunds. Blocker: log access."
+
 Is chapter ki pehli line yeh hai: "Yesterday I fixed the tax case. Today I am on refunds. Blocker: log access". Kal tax case. Aaj refunds. Blocker: log access. Teen lines. Pandrah minute poori team ke liye. Aapki teen lines. Detail baad mein, jin logon ko chahiye unke saath. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Yesterday I did a lot of things and today also I will see" ki jagah "Yesterday I fixed the tax case. Today I am on refunds. No blocker". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

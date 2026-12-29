@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+GitHub Actions us workshop jaisa hota hai jo aapke apne toolbox ke andar lagi instruction sheet padhti hai. Jab bhi aap naya kaam laate ho, wahi sheet udhaar ki bench pe wahi checks chalati hai.
+
 Bina workflow ke har pull request pe alag command chalti hai, aur agar runner laptop se alag JDK utha le to jo test laptop pe green tha woh yahan red ho jaata hai. GitHub ki images mein kai JDK pehle se hote hain, risk missing JDK ka nahi, galat version ka hai—ya phir aap checkout step hi bhool jaate ho. Asli job mein `.github/workflows` ki file har push aur pull request pe wahi steps chalati hai. Interviewer aksar trigger, permissions, aur `uses` versus `run` ke baare mein poochta hai. Yeh chapter wahi YAML padhna sikhata hai; yeh site Actions start nahi karti hai.
 
 ## Definition

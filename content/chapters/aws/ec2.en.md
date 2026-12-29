@@ -18,6 +18,8 @@ Leaving an EC2 instance running continues to generate charges even when it sits 
 
 ## Definition
 
+Start with an analogy: EC2 is not buying a house, it is renting a hotel room — you pick the size, and the bill runs while you hold the room, even while you sleep. The AMI is the room's ready setup, in place before you arrive.
+
 **Amazon EC2 (Elastic Compute Cloud)** provides resizable virtual machines (instances) in the AWS cloud so you can run workloads without buying physical hardware. You choose an operating system image, select a compute and memory size, and launch the instance. An **AMI (Amazon Machine Image)** is the prepackaged disk template containing the OS and initial software used to boot that machine.
 
 In the sample request below, `ImageId` is set to `ami-placeholder` as a non-functional stand-in, `InstanceType` is `t3.micro` for lightweight testing, `MinCount` and `MaxCount` are both `1`, and the `Name` tag is `demo-web`. Account-specific values such as a security group ID, key pair, and AWS account ID are intentionally omitted.

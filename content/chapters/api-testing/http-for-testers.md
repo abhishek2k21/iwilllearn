@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+HTTP courier ke len-den jaisa hota hai: aap label laga parcel bhejte ho jiske andar request hoti hai, aur jawab wale parcel pe status ki mohar ke saath answer aata hai. Mohar padhe bina sirf parcel dekhna aadhi kahani hai.
+
 Tester request bhejta hai aur jawab padhta hai. Agar aap status code chhod doge to bug report galat side pe likh doge. Card create karne pe 201 aata hai, use padhne pe 200 aata hai, missing id pe 404 aata hai, blank naam pe 400 aata hai, aur server tootne pe 500 aata hai. Har number alag kaam ki taraf ishara karta hai. Asli job mein ticket usi number se shuru hota hai, kyunki missing id aur fail hua server alag fix hain, chahe body ek jaisi dikhe.
 
 ## Definition

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Jenkinsfile recipe ko usi cookbook mein rakhne jaisi hoti hai jo dish ke saath safar karti hai, ek cook ki yaad mein rakhne jaisi nahi. Koi bhi padh sakta hai ki bilkul kaun se steps chale, aur badlaav kisi bhi page ki tarah review hote hain.
+
 Agar job ka config sirf Jenkins UI mein ho, to pull request us command ko nahi dikhati, aur do hafte baad koi nahi bata paata ki kaun sa step chala. Aap review ke bina hi pipeline badal dete ho. Asli job mein jo chalta hai woh repo ki Jenkinsfile mein hota hai, aur usi change ke saath aage jaata hai. Interviewer aksar declarative block, stage, aur post always ke baare mein poochta hai. Yeh chapter aapko wahi file padhna sikhata hai, install karna nahi.
 
 ## Definition

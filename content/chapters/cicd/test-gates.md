@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Test gate parking lot ke exit barrier jaisa hota hai jo tabhi uthta hai jab ticket sach mein scan ho. Khaali ticket aur reject hua ticket dono barrier neeche rakhte hain, alag-alag kaaran se jinhe aap padh sakte ho.
+
 Sirf XML file bana kar command ko zero exit de doge, to pipeline aage badh jaati hai chahe assertion fail ho. Khali report bhi green dikh sakti hai jab aap empty result allow kar do. Asli job mein test command hi red gate hai, aur junit detail dikhata hai. Interviewer exit code, unstable, aur empty report ka farak poochta hai. Yeh chapter wahi do signals sikhata hai; yeh page koi test suite nahi chalata.
 
 ## Definition

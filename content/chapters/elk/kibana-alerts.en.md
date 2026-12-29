@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+A Kibana alert is like a watchman told to count errors at the gate every minute and ring only when the count stays high. One stray shout does not wake the whole building.
+
 A Kibana alert rule evaluates a saved KQL filter on a schedule and compares the matching count against a threshold. In our sample, the check interval is 1 minute (`1m`), the lookback window is 5 minutes (`5m`), and the threshold is `20`—all three are lesson choices rather than a measured spike, as explained in [alerting](https://www.elastic.co/docs/explore-analyze/alerting).
 
 The sample rule is named `checkout-error-lesson` and filters for `level: "ERROR" and service: "checkout"`. No live Uber alert is shown here, and this page never fires an alert or invents a fire count.

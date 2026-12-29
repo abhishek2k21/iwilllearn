@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Refunds are slow, your manager is asking for the status on Slack, and the team is nervous. Give the state, the work, and the next update in three lines: "Refunds are slow, not down. I am watching the queue. Next update at 5."
+
 The first line in this chapter is: "Refunds are slow, not down. I am watching the queue. Next update at 5". Refunds are slow, not down. You are watching the queue. Next update at 5. Chat is short. Email is for a decision or a record. In both, the first line is the work. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Hey team just checking in, any update?" into "Refunds are slow, not down. Next update at 5. I need eyes on the queue". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

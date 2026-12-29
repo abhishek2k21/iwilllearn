@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Test data is like each cook bringing their own ingredients instead of sharing one half-used bowl. If one cook never arrives, the next cook's dish does not collapse with them.
+
 On one shared id the first test creates a card and the second test reads that same id. If the first test is skipped, the second test is left with id 0 or an old number. The GET then asks for the wrong card, and Meera arrives where Asha was required. Each row here brings its own name and fee, creates its own card, and cleans up after itself. Where you'll see this in a real job, a shared id makes the suite flaky when tests run in a new order or in parallel. An interviewer asks why a change in order should not change the result.
 
 ## Definition

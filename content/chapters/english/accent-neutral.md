@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I sent the test results". Sent ka t aur results ka s clearly. Accent mitane ki zaroorat nahi. Indian accent theek hai. Goal yeh hai ki doosra sheher wala teammate pehli baar mein shabd pakde. Ending, consonant cluster, aur stress. Film accent copy mat karo. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Doosre sheher wala teammate call par kehta hai, "results wala shabd phir se bolo." Aapne bheja tha, par sent ka t aur results ka s awaaz mein dab gaya tha. Wahi line dobara bolo: "I sent the test results." Accent wahi raha, bas shabd ke aakhir saaf sunai diye.
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I will copy a film accent until the words disappear" ki jagah "I will keep my accent and say the endings clearly". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Is chapter ki pehli line yeh hai: "I sent the test results". Sent ka t aur results ka s clearly. Accent mitane ki zaroorat nahi. Indian accent theek hai. Goal yeh hai ki doosra sheher wala teammate pehli baar mein shabd pakde. Ending, consonant cluster, aur stress. Film accent copy mat karo. Rule baad mein: pehle doosre sheher ki call mein "results" zor se bolo, wajah baad mein samjho.
+
+Doosre sheher ki call mein order yahi rakho — line, hisse, teen sunne wale, phir galat line ko sahi line mein badlo: "I will copy a film accent until the words disappear" ki jagah "I will keep my accent and say the endings clearly". Record karo, jaldi wala "results" pakdo, saaf bolo, bas.
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I sent the test results". Sent ka t aur results ka s clearly. Accent mitane ki zaroorat nahi.
 
-Indian accent theek hai. Goal yeh hai ki doosra sheher wala teammate pehli baar mein shabd pakde. Ending, consonant cluster, aur stress. Film accent copy mat karo. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Indian accent theek hai. Goal yeh hai ki doosra sheher wala teammate pehli baar mein shabd pakde. Ending, consonant cluster, aur stress. Film accent copy mat karo. Aaj doosre sheher ki call mein usi teammate ko sirf yeh line bolo aur ruk jao. Dimagh Hindi se translate kare to "results" se dobara shuru karo; grammar ka naam unhe nahi chahiye.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Doosre sheher ki call mein jo step chal raha hai, wahi bolo — aage kudoge to "results" bigdega.
 
-Ending: Sent, hold, test ka ant bolo. Cluster: Split aur street ek saath shuru. Stress: Ek important shabd pe zor. Keep: Accent rakho, ending clear rakho. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Ending: Sent, hold, test ka ant bolo. Cluster: Split aur street ek saath shuru. Stress: Ek important shabd pe zor. Keep: Accent rakho, ending clear rakho. Sirf apne step se bolo. Kho jao to saans lo aur "results" se jodo.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ Split, screen, street mein beech ka vowel mat ghusao. Important shabd pe stress.
 
 Agar koi aap ka accent comment kare, topic pe raho.
 
-Agar koi aap ka accent comment kare, topic pe raho. I will repeat the last word. Debate shuru mat karo. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I sent the test results" pe wapas aao.
+Agar koi aap ka accent comment kare, topic pe raho. I will repeat the last word. Debate shuru mat karo. Ek baar dheere, ek baar normal — dono baar "results" clear. Atko to "Let me think," phir line khatam karo.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Yeh turn char line ka hai, bina notes: doosre sheher ki call chhota sa.
 
 Results bheje, release hold karo, screen ne total split kiya, aakhri shabd dobara bolunga. English mein wahi turn: I sent the test results. Please hold the release. The screen split the total. I will repeat the last word. Phir sawal: Which word was unclear? Kaun sa shabd unclear tha.
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Dekho "results" teen sunne walon mein kaise bachta hai: office, sadak, ghar.
 
-Office: "I sent the build at three." — Three ka th, sent ka t. Street: "The west gate, not the mall." — West, teeth ke bina. Gate ka t. Home: "I walked home. The rent is due." — Walk ka l chup. Due clear. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I sent the build at three." — Three ka th, sent ka t. Street: "The west gate, not the mall." — West, teeth ke bina. Gate ka t. Home: "I walked home. The rent is due." — Walk ka l chup. Due clear. Teen mein se ek aaj ke liye chuno. Ek asli kaan mein "results" teen rehearsal se behtar hai.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I sent the build at three." — Three ka th, sent ka t. Street: "The we
 
 "I will copy a film accent until the words disappear" mat bolo. "I will keep my accent and say the endings clearly" bolo.
 
-Film accent mein words girte hain. Clear ending se kaam chalta hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Film accent mein words girte hain. Clear ending se kaam chalta hai.  "I will copy a film…" Hindi hai English shabdon mein; doosre sheher ki call mein isse sent aur results dab jaate hain.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+Galat ek baar, sahi do baar. Usi teammate ko sirf sahi wali sunni chahiye.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I sent the test results" bolo. Har vowel ko full school sound mat do. Verb support suh-PORT hai; noun SUP-port hai.
+Doosre sheher ki call mein kho jao to ek second lo aur "results" se khatam karo. Har vowel ko full school sound mat do. Verb support suh-PORT hai; noun SUP-port hai.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+"I will copy a film accent…" ek baar, "I will keep my accent and…" do baar padho. Beech ka reason doosre sheher ki call mein aapki hifazat hai.
 
 ### 5.1 Slip aur fix
 
@@ -88,11 +90,11 @@ voice: en-US
 line: I will keep my accent and say the endings clearly | Film accent mein words girte hain. Clear ending se kaam chalta hai.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Pehle suno, phir pause mein usi teammate ko wapas bolo. Agli line pe nazar nahi.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Aawaz ke saath bolo, baad mein nahi — yeh doosre sheher ki call ki lines hain. 0.75× sirf wahan jahan "results" tootta hai.
 
 :::speak
 voice: en-US
@@ -101,117 +103,117 @@ line: I sent the build at three. | Three ka th, sent ka t.
 line: The west gate, not the mall. | West, teeth ke bina. Gate ka t.
 line: I walked home. The rent is due. | Walk ka l chup. Due clear.
 line: I will keep my accent and say the endings clearly. | Film accent mein words girte hain. Clear ending se kaam chalta hai.
-line: Let me think. | Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+line: Let me think. | Doosre sheher ki call mein aapka pause — phir "results" pe wapas.
 line: Which word was unclear? | Kaun sa shabd unclear tha.
-line: Please hold the release. | Turn ki doosri line, detail ke liye.
+line: Please hold the release. | Detail wali line: release hold wali baat. Point land ho gaya ho to optional hai.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Pace steady, "results" jaldi nahi, ending sunai de. Doosre sheher ki call ki checklist bas itni hai.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "I sent the test results". Sent ka t aur results ka s clearly. Accent mitane ki zaroorat nahi.
 - **2. Line kaise banti hai.** Sent, hold, test ka aakhri consonant bolo.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Char line, bina notes, usi teammate sun raha hai.
 - **4. Galti aur repair.** "I will copy a film accent until the words disappear" mat bolo. "I will keep my accent and say the endings clearly" bolo.
-- **5. Edge.** Apna naam ya sheher mat badlo is drill mein.
+- **5. Edge.** Doosre sheher ki call mein "results" exact rakho — gaya to sent aur results dab jaate hain.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Doosre sheher ki call mein usi teammate ko apni line bolo, "results" clear rakh ke.
 
 :::answer
-**Jawab:** Model: I sent the test results. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I sent the test results. Abhi "results" ke aas-paas improvisation nahi.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "results" land kare.
+2. Normal raftaar, usi teammate ke saamne jaise.
 3. Yeh shabd clear rakho: I sent the test results
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "results" aur khatam.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Shabd wahi rakho; doosre sheher ki call mein badla hua "results" hi woh jagah hai jahan sent aur results dab jaate hain.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Wahi move office mein — jaise usi teammate sunega.
 
 :::answer
-**Jawab:** Model: I sent the build at three. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: I sent the build at three. "build" ki hifazat karo — gire to repeat.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "build" clear rakh ke.
+2. Ab doosre sheher ki call wali raftaar pe.
 3. Yeh shabd clear rakho: I sent the build at three
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "build" fisle to ruko, Let me think bolo, khatam karo.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Doosre sheher ki call mein gira hua "build" hi woh jagah hai jahan sent aur results dab jaate hain; saaf dobara bolo.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Woh version do jo usi teammate galat na samjhe.
 
 :::answer
-**Jawab:** Model: I will keep my accent and say the endings clearly. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I will keep my accent and say the endings clearly. Shabd, head shake nahi — "results" sunai dena chahiye.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "endings" jaldi mat karo.
+2. Poori raftaar, "results" ab bhi clear.
 3. Yeh shabd clear rakho: I will keep my accent and say the endings clearly
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "endings" pe wapas.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Yahan sir hilana hi woh jagah hai jahan sent aur results dab jaate hain. Line bolo.
 :::
 
-4. Sawal banao.
+4. Woh sawal poochho jo doosre sheher ki call ko usi teammate ke haath de de.
 
 :::answer
-**Jawab:** Model: Which word was unclear? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Which word was unclear? Usi teammate se poochho, phir wait karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "unclear" land kare.
+2. Normal raftaar, usi teammate ke saamne jaise.
 3. Yeh shabd clear rakho: Which word was unclear?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "unclear" aur khatam.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Khud jawab dene se doosre sheher ki call khatam hota hai; wait karne se zinda rehta hai.
 :::
 
-5. Galat line ko repair karo.
+5. Galat line abhi doosre sheher ki call mein boli gayi. Sahi wali se jawab do.
 
 :::answer
 **Jawab:** Model: I will keep my accent and say the endings clearly. Film accent mein words girte hain. Clear ending se kaam chalta hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "endings" clear rakh ke.
+2. Ab doosre sheher ki call wali raftaar pe.
 3. Yeh shabd clear rakho: I will keep my accent and say the endings clearly
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "endings" fisle to ruko, Let me think bolo, khatam karo.
 
 **Edges:** Film accent mein words girte hain. Clear ending se kaam chalta hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Line aur saboot — release hold wali baat pe khatam karo.
 
 :::answer
 **Jawab:** Model: I sent the test results. Please hold the release. Har vowel ko full school sound mat do. Verb support suh-PORT hai; noun SUP-port hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "results" jaldi mat karo.
+2. Poori raftaar, "results" ab bhi clear.
 3. Yeh shabd clear rakho: I sent the test results. Please hold the release.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "results" pe wapas.
 
 **Edges:** Har vowel ko full school sound mat do. Verb support suh-PORT hai; noun SUP-port hai.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I sent the test results" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Har vowel ko full school sound mat do. Verb support suh-PORT hai; noun SUP-port hai.
+Aaj ka kaam doosre sheher ki call hi hai — usi teammate ko line, phir release hold wali baat. Record karo, "results" check karo, ruk jao. Har vowel ko full school sound mat do. Verb support suh-PORT hai; noun SUP-port hai.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Main doosre sheher ki call mein freeze ho jaata hoon. Kaun si line ready rakhun?
 ---
 Pehli line yeh rakho: "I sent the test results". Sent ka t aur results ka s clearly. Accent mitane ki zaroorat nahi. Indian accent theek hai. Goal yeh hai ki doosra sheher wala teammate pehli baar mein shabd pakde. Ending, consonant cluster, aur stress. Film accent copy mat karo.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Atko to ek second lo aur "results" pe laut aao. Usi teammate abhi sun raha hai.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Yahan Ending pehle aata hai ya Cluster ke baad?
 ---
 Sent, hold, test ka aakhri consonant bolo. Split, screen, street mein beech ka vowel mat ghusao. Important shabd pe stress. Baaki ko equal mat peeto.
 
@@ -219,23 +221,23 @@ Agar koi aap ka accent comment kare, topic pe raho. I will repeat the last word.
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+Kya "I will copy a film accent…" sach mein itna bura hai? Woh samajh gaye the.
 ---
 Film accent mein words girte hain. Clear ending se kaam chalta hai. Sahi line: "I will keep my accent and say the endings clearly".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Is baar samajh gaye. Agli baar doosre sheher ki call mein wahi slip woh jagah hai jahan sent aur results dab jaate hain.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Office mein usi teammate ko yeh kaisa sunega?
 ---
 Three ka th, sent ka t. Line: "I sent the build at three".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+Usi teammate ko yahi line kaafi hai; release hold wali baat tabhi jodo jab woh maange.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+west gate pe bina office shabdon ke kaise bolun?
 ---
 West, teeth ke bina. Gate ka t. Walk ka l chup. Due clear.
 
@@ -243,10 +245,10 @@ Results bheje, release hold karo, screen ne total split kiya, aakhri shabd dobar
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+"results" pe blank — aage kaise badhun?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+Ek second lo, "results" ko aasan shabd se badlo, aur Usi teammate ko line khatam karke do.
 
-Kaun sa shabd unclear tha. Doosre insaan ko turn dene se aap ko ek second milta hai.
+Kaun sa shabd unclear tha. Jo turn aap dete ho, wahi doosre sheher ki call mein sochne ka time hai.
 :::
 

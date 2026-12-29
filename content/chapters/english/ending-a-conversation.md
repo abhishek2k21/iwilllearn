@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Is chapter ki pehli line yeh hai: "I have to get back to a release. Let us talk at 4". Release pe wapas jaana hai. 4 baje baat karte hain. Band karo, door mat patko. Reason, next time, goodbye. I have to go abhi ke liye. Let us talk at 4 agla point. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
+Corridor mein baat lambi khinch gayi hai aur aapki release wali call paanch minute mein hai. Bina bole nikalna badtameezi lagta hai. Wajah aur naya time do: "I have to get back to a release. Let us talk at 4."
 
-Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Okay okay bye bye bye I go now" ki jagah "I have to get back to a release. Let us talk at 4". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.
+Is chapter ki pehli line yeh hai: "I have to get back to a release. Let us talk at 4". Release pe wapas jaana hai. 4 baje baat karte hain. Band karo, door mat patko. Reason, next time, goodbye. I have to go abhi ke liye. Let us talk at 4 agla point. "at 4" ko rukti hui baat mein bolke dekho; rule uske baad aata hai.
+
+Rukti hui baat ka order: pehle line, phir line kaise banti hai, phir teen jagah, phir galat line ko sahi line mein badlo: "Okay okay bye bye bye I go now" ki jagah "I have to get back to a release. Let us talk at 4". Ek take kaafi hai — "at 4" suno, sudharo, khatam.
 
 ## 1. Pehle line bolo
 
@@ -23,13 +25,13 @@ Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir t
 
 Pehle yeh bolo: "I have to get back to a release. Let us talk at 4". Release pe wapas jaana hai. 4 baje baat karte hain. Band karo, door mat patko.
 
-Reason, next time, goodbye. I have to go abhi ke liye. Let us talk at 4 agla point. Aaj office mein ek colleague ko sirf yeh line bolo aur ruk jao. Matlab itna hai ki sunne wala ek fact le jaye. Agar dimagh Hindi se translate kare, line dobara bolo. Grammar ka naam unhe nahi chahiye.
+Reason, next time, goodbye. I have to go abhi ke liye. Let us talk at 4 agla point. 4 baje wale colleague pe aaj try karo aur wahin ruk jao. Unhe "at 4" clear chahiye, rule ka naam nahi.
 
 ### 1.2 Flow dekho
 
-Bolne se pehle flow ke sahi point pe aao. Galat point pe time word ajeeb lagega.
+Bolne se pehle rukti hui baat mein apna step pehchano; galat step pe "at 4" ajeeb lagega.
 
-Useful: This was useful. Reason: I have to get back. Next: Let us talk at 4. Bye: Ek bye. Jo point match kare, wahi line bolo. Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho.
+Useful: This was useful. Reason: I have to get back. Next: Let us talk at 4. Bye: Ek bye. Ek step, ek line. Rukti hui baat mein ruko to ek second lo, phir "at 4" bolo.
 
 ## 2. Line kaise banti hai
 
@@ -43,21 +45,21 @@ I have to get back to the release. Let us talk at 4. Bye. Okay okay bye bye bye 
 
 Okay okay bye bye bye mat bolo.
 
-Okay okay bye bye bye mat bolo. Ek bye kaafi hai. Ek baar dheere bolo, ek baar normal. Agar atak jao to "Let me think." bolo, phir "I have to get back to a release. Let us talk at 4" pe wapas aao.
+Okay okay bye bye bye mat bolo. Ek bye kaafi hai. Do pass: pehle sambhal ke, phir natural. Doosra pass hi rukti hui baat wala hai.
 
 ## 3. Teen jagah, ek fact
 
 ### 3.1 Chhota turn
 
-Char line ka chhota turn kaafi hai. Notes mat dekho.
+Char line mein rukti hui baat poora hota hai. Notes band — 4 baje wale colleague wait kar raha hai.
 
 Kaam aaya, release pe wapas, 4 baje, bye. English mein wahi turn: This was useful. I have to get back to the release. Let us talk at 4. Bye. Phir sawal: Is 4 a good time to pick this up? 4 baje yeh baat uthayein?
 
 ### 3.2 Kaun sun raha hai
 
-Sunne wale ke hisaab se ek hi fact ki line badal sakti hai.
+Rukti hui baat mein fact wahi, sunne wale teen — line badlegi, "at 4" nahi.
 
-Office: "I have a hard stop at 3. Let us take the rest tomorrow." — 3 baje hard stop. Baaki kal. Street: "I need to catch this metro. Message me the rest." — Yeh metro pakadni hai. Baaki message kar dena. Home: "I am tired. Let us finish this in the morning." — Thak gaya hoon. Subah khatam karte hain. Aaj sirf ek jagah chuno. Teenon ek saath mat bolo.
+Office: "I have a hard stop at 3. Let us take the rest tomorrow." — 3 baje hard stop. Baaki kal. Street: "I need to catch this metro. Message me the rest." — Yeh metro pakadni hai. Baaki message kar dena. Home: "I am tired. Let us finish this in the morning." — Thak gaya hoon. Subah khatam karte hain. Aaj ek hi sunne wala — 4 baje wale colleague se shuru karo. Teenon ek saath matlab koi nahi.
 
 ## 4. Galti aur repair
 
@@ -65,17 +67,17 @@ Office: "I have a hard stop at 3. Let us take the rest tomorrow." — 3 baje har
 
 "Okay okay bye bye bye I go now" mat bolo. "I have to get back to a release. Let us talk at 4" bolo.
 
-Teen bye aur I go now jaldi aur adhura hai.  Yeh character ki galti nahi hai. Yeh translate karne ki aadat hai.
+Teen bye aur I go now jaldi aur adhura hai.  Yeh translated isliye lagta hai kyunki hai hi. 4 baje wale colleague ke saamne yahin kaam latka reh jaata hai.
 
 ### 4.2 Zor se repair
 
-Galat line ek baar, sahi line do baar. Doosri baar muh mein rukni chahiye.
+"Okay okay bye bye bye…" ek baar, repair do baar — doosri repair hi rukti hui baat wali line hai.
 
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir "I have to get back to a release. Let us talk at 4" bolo. Next time diye bina mat kaato agar kaam adhura ho.
+Repair toote to ruko, saans lo, "at 4" se dobara shuru karo. Next time diye bina mat kaato agar kaam adhura ho.
 
 ## 5. Galtiyan jo chhodni hain
 
-Galat line ek baar zor se padho, phir sahi line do baar. Doosri baar woh line hai jo muh mein rukni chahiye. Beech ka reason isliye hai taaki kal phir purani line pe na laut jao.
+Slip ek baar suno, repair do baar drill karo. Yahi order slip ko rukti hui baat mein wapas aane se rokta hai.
 
 ### 5.1 Slip aur fix
 
@@ -94,11 +96,11 @@ line: I have to go. | Plain.
 line: Let us talk at 4. | Time.
 :::
 
-Speaker dabao, ruko, aur gap mein repeat karo. Aage mat padho. Ek line, phir aawaz, phir agali line.
+Speaker dabao aur gap mein "I have to get back to…" repeat karo. Aage mat padho.
 
 ## 6. Ek asli dialogue
 
-Yeh woh baat hai jo aap aaj kar sakte ho. Naam ordinary hain. Yeh kisi company ka private script nahi hai. Dono side padho, phir ek side dhak kar yaad se jawab do.
+Rukti hui baat ki poori baat, dono aawazein. Phir ek side chhupao aur apna hissa sambhalo.
 
 ### 6.1 Suno, phir bolo
 
@@ -127,7 +129,7 @@ line: Priya: Bye. | Bye.
 
 ## 7. Hindi se English ke traps
 
-Trap woh line hai jo dimagh mein sahi lagti hai kyunki har Hindi shabd ki jagah ek English shabd aa gaya. Sunne wala phir bhi atakta hai. Left column nahi, right column bolo.
+Left column: jo dimagh banata hai. Right column: jo 4 baje wale colleague ko sunna hai.
 
 ### 7.1 Left line mat bolo
 
@@ -166,11 +168,11 @@ line: You: Bye. | Bye.
 
 ### 8.2 Kal side badlo
 
-Phone ke voice memo pe record karo. Ek baar suno. Ek jaldi word aur ek missing pause mark karo. Dus baar dubara record mat karo. Ek saaf doosra take kaafi hai.
+Rukti hui baat ki dono side record karo; jahan "at 4" jaldi hua use mark karo, ek take theek karo, ruk jao.
 
 ## 9. Ise teen tarah bolo
 
-Fact wahi rehta hai. Tone badalti hai. Casual dost ke liye hai. Neutral padosi ya colleague ke liye safe line hai. Polite stranger, doctor, bank, ya client ke liye hai.
+Rukti hui baat ke teen tone: dost ke liye chhota, 4 baje wale colleague ke liye saada, stranger ke liye sambhala hua.
 
 ### 9.1 Wahi fact, teen tone
 
@@ -178,35 +180,35 @@ Mujhe jaana hai.
 
 :::speak
 voice: en-US
-line: I have to go. | Casual, dost ke saath.
-line: I have to get back to the release. | Neutral, roz ki line.
-line: I need to get back to the release. Could we stop here? | Polite, jab respect chahiye.
+line: I have to go. | Casual, dost ke saath: Mujhe jaana hai.
+line: I have to get back to the release. | Neutral, 4 baje wale colleague ke liye: Mujhe jaana hai.
+line: I need to get back to the release. Could we stop here? | Polite, respect ke saath: Mujhe jaana hai.
 :::
 
 4 baje baat karte hain.
 
 :::speak
 voice: en-US
-line: Talk at 4? | Casual, dost ke saath.
-line: Let us talk at 4. | Neutral, roz ki line.
-line: Could we pick this up at 4? | Polite, jab respect chahiye.
+line: Talk at 4? | Casual, dost ke saath: 4 baje baat karte hain.
+line: Let us talk at 4. | Neutral, 4 baje wale colleague ke liye: 4 baje baat karte hain.
+line: Could we pick this up at 4? | Polite, respect ke saath: 4 baje baat karte hain.
 :::
 
 Bye.
 
 :::speak
 voice: en-US
-line: Bye. | Casual, dost ke saath.
-line: Bye. Talk at 4. | Polite, jab respect chahiye.
+line: Bye. | Casual, dost ke saath: Bye.
+line: Bye. Talk at 4. | Polite, respect ke saath: Bye.
 :::
 
 ### 9.2 Bolne se pehle chuno
 
-Bolne se pehle dimagh mein sunne wale ka naam lo: dost, colleague, ya stranger. Phir teen mein se ek line chuno. Ek hi saans mein casual opener aur polite request mat milao.
+4 baje wale colleague ke liye tone pehle shabd se pehle chuno. Beech mein tone badalna hi woh jagah hai jahan kaam latka reh jaata hai.
 
 ## Speak it
 
-Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.
+Rukti hui baat wali lines ko aawaz se ek beat peeche bolo, paanch se dus ek baar mein. "at 4" fisle to 0.75×, phir 1×.
 
 :::speak
 voice: en-US
@@ -220,112 +222,112 @@ line: Talk at 4. | 4 baje.
 line: Bye.
 :::
 
-Is drill ki checklist: pace race nahi, comma pe pause, important word pe stress, lamba umm nahi, aur woh sound jo aap aksar badal dete ho. Phone pe ek note kaafi hai. Phir ruk jao.
+Rukti hui baat ke liye: "at 4" pe zor, comma pe saans, release wali baat dabi nahi. Ek cheez note karo aur ruk jao.
 
 ## Summary
 
 - **1. Pehle line bolo.** Pehle yeh bolo: "I have to get back to a release. Let us talk at 4". Release pe wapas jaana hai. 4 baje baat karte hain. Band karo, door mat patko.
-- **3. Teen jagah, ek fact.** Char line ka chhota turn kaafi hai. Notes mat dekho.
+- **3. Teen jagah, ek fact.** Rukti hui baat wala turn, char line, yaad se.
 - **4. Galti aur repair.** "Okay okay bye bye bye I go now" mat bolo. "I have to get back to a release. Let us talk at 4" bolo.
-- **4. Edge.** Apna naam ya sheher mat badlo is drill mein.
-- **5. Edge.** Agar ending gir jaye to line do baar bolo.
+- **4. Edge.** Rukti hui baat mein "at 4" ki hifazat karo: bina iske kaam latka reh jaata hai.
+- **5. Edge.** Band karne se pehle agli baat pakki karo: "Let us talk at 4" mein time hamesha rakho.
 
 ## Practice Questions
 
-1. Apni line bolo, jaise aap khud bol rahe ho.
+1. Rukti hui baat apni line se kholo; "at 4" pe land karo.
 
 :::answer
-**Jawab:** Model: I have to get back to a release. Let us talk at 4. Apna naam ya sheher mat badlo is drill mein.
+**Jawab:** Model: I have to get back to a release. Let us talk at 4. Is pass mein "at 4" bilkul waisa hi rakho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "release" jaldi mat karo.
+2. Poori raftaar, "at 4" ab bhi clear.
 3. Yeh shabd clear rakho: I have to get back to a release. Let us talk at 4
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "release" pe wapas.
 
-**Edges:** Apna naam ya sheher mat badlo is drill mein.
+**Edges:** Rukti hui baat mein pehle verbatim — "at 4" hi woh hissa hai jo 4 baje wale colleague ko sunna hai.
 :::
 
-2. Wahi fact kisi aur ke baare mein bolo.
+2. Ab office wala version, jo 4 baje wale colleague roz sunta hai.
 
 :::answer
-**Jawab:** Model: I have a hard stop at 3. Let us take the rest tomorrow. Agar ending gir jaye to line do baar bolo.
+**Jawab:** Model: I have a hard stop at 3. Let us take the rest tomorrow. "tomorrow" nigal gaye? Line repeat karo.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "tomorrow" land kare.
+2. Normal raftaar, 4 baje wale colleague ke saamne jaise.
 3. Yeh shabd clear rakho: I have a hard stop at 3. Let us take the rest tomorrow
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "tomorrow" aur khatam.
 
-**Edges:** Agar ending gir jaye to line do baar bolo.
+**Edges:** Playback pe "tomorrow" check karo; dhundla matlab ek pass aur.
 :::
 
-3. Negative bolo, taaki naa bhi clear ho.
+3. Ab clear version — sir hilana nahi, shabdon mein "at 4".
 
 :::answer
-**Jawab:** Model: I have to get back to a release. Let us talk at 4. Sirf head shake kaafi nahi hai.
+**Jawab:** Model: I have to get back to a release. Let us talk at 4. Shabdon mein bolo; sir hilane se "at 4" nahi pahunchega.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "release" clear rakh ke — 4 baje wapas usi pe.
+2. Ab rukti hui baat wali raftaar pe.
 3. Yeh shabd clear rakho: I have to get back to a release. Let us talk at 4
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "release" fisle to ruko, Let me think bolo, khatam karo — 4 baje wapas usi pe.
 
-**Edges:** Sirf head shake kaafi nahi hai.
+**Edges:** Ishara 4 baje wale colleague ko "at 4" nahi bol sakta. Sentence bolo.
 :::
 
-4. Sawal banao.
+4. Us sawal pe khatam karo jiska jawab 4 baje wale colleague ko dena hai.
 
 :::answer
-**Jawab:** Model: Is 4 a good time to pick this up? Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Jawab:** Model: Is 4 a good time to pick this up? 4 baje wale colleague ke saamne rakho aur ruk jao.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Pehle dheere; "good" jaldi mat karo.
+2. Poori raftaar, "at 4" ab bhi clear.
 3. Yeh shabd clear rakho: Is 4 a good time to pick this up?
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Beech mein atke: Let me think, phir "good" pe wapas.
 
-**Edges:** Sawal ke baad ruk jao. Apna jawab mat laga do.
+**Edges:** Rukti hui baat mein sawal ke baad ka pause hi woh jagah hai jahan 4 baje wale colleague jawab deta hai. Use bharo mat.
 :::
 
-5. Galat line ko repair karo.
+5. Repair karo: rukti hui baat mein kisi ne abhi galat version bola.
 
 :::answer
 **Jawab:** Model: I have to get back to a release. Let us talk at 4. Teen bye aur I go now jaldi aur adhura hai.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Dheere wala pass — "unfinished" land kare.
+2. Normal raftaar, 4 baje wale colleague ke saamne jaise.
 3. Yeh shabd clear rakho: I have to get back to a release. Let us talk at 4
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. Atko to "Let me think," phir "unfinished" aur khatam.
 
 **Edges:** Teen bye aur I go now jaldi aur adhura hai.
 :::
 
-6. Do line bolo: fact, phir ek detail.
+6. Do line: main wali, phir release wali baat.
 
 :::answer
 **Jawab:** Model: I have to get back to a release. Let us talk at 4. I have to get back to the release. Next time diye bina mat kaato agar kaam adhura ho.
 
-1. Line ek baar dheere bolo.
-2. Line ek baar normal raftaar pe bolo.
+1. Ek baar dheere, "unfinished" clear rakh ke.
+2. Ab rukti hui baat wali raftaar pe.
 3. Yeh shabd clear rakho: I have to get back to a release. Let us talk at 4. I have to get back to the release.
-4. Agar atak jao to Let me think bolo, phir line khatam karo.
+4. "unfinished" fisle to ruko, Let me think bolo, khatam karo.
 
 **Edges:** Next time diye bina mat kaato agar kaam adhura ho.
 :::
 
 ## Assignment
 
-Aaj office mein ek colleague ko "I have to get back to a release. Let us talk at 4" bolo, phir ek detail add karo. Phone pe record karo. Ek baar suno. Jo shabd jaldi ho gaya, use dubara bolo. Next time diye bina mat kaato agar kaam adhura ho.
+Aaj istemal karo: 4 baje wale colleague ko "I have to get back to a release. Let us talk at 4", saath mein release wali baat. Ek recording, ek baar sunna, sirf "at 4" theek karna. Next time diye bina mat kaato agar kaam adhura ho.
 
 ## Q&A
 
 :::qa
-Main beech mein freeze ho jaata hoon. Pehli line kaun si rakhun?
+Rukti hui baat ke liye meri rescue line kya hai?
 ---
 Pehli line yeh rakho: "I have to get back to a release. Let us talk at 4". Release pe wapas jaana hai. 4 baje baat karte hain. Band karo, door mat patko. Reason, next time, goodbye. I have to go abhi ke liye. Let us talk at 4 agla point.
 
-Agar beech mein ruk jao to "Let me think." bolo aur usi line pe wapas aao. Nayi kahani mat shuru karo.
+Rukti hui baat mein freeze ho to "Let me think," phir "at 4" pe wapas — wahi line, nayi kahani nahi.
 :::
 
 :::qa
-Line ke hisse kis order mein aate hain?
+Rukti hui baat mein pehle kya aata hai — Useful ya Reason?
 ---
 This was useful. I have to get back to the release. Let us talk at 4. Bye.
 
@@ -333,23 +335,23 @@ Okay okay bye bye bye mat bolo. Ek bye kaafi hai.
 :::
 
 :::qa
-Galat line itni buri nahi lagti. Log samajh jaate hain. Phir bhi kyun badlun?
+"Okay okay bye bye bye I…" rukti hui baat mein kaafi close lagta hai. Kyun badlun?
 ---
 Teen bye aur I go now jaldi aur adhura hai. Sahi line: "I have to get back to a release. Let us talk at 4".
 
-Sunne wala meaning guess kar sakta hai, lekin aap ko har baar us guess pe depend nahi karna chahiye. Sahi line se aap kam mehnat mein clear hote ho.
+Samajh aana aur clear hona alag hai: rukti hui baat mein guess hi woh jagah hai jahan kaam latka reh jaata hai.
 :::
 
 :::qa
-Office mein is line ka ek version kya hai?
+Office version batao — 4 baje wale colleague wala.
 ---
 3 baje hard stop. Baaki kal. Line: "I have a hard stop at 3. Let us take the rest tomorrow".
 
-Standup ya message mein yahi ek line kaafi hai. Uske baad blocker ya sawal, agar ho to.
+4 baje wale colleague ke liye ek line, phir wait. Zyada detail hi woh jagah hai jahan kaam latka reh jaata hai.
 :::
 
 :::qa
-Ghar ya bahar is line ko kaise bolun, bina office ke shabd ke?
+Aur office ke bahar, pakadni wali metro pe?
 ---
 Yeh metro pakadni hai. Baaki message kar dena. Thak gaya hoon. Subah khatam karte hain.
 
@@ -357,10 +359,10 @@ Kaam aaya, release pe wapas, 4 baje, bye.
 :::
 
 :::qa
-Agar shabd bhool jaun to kya bolun?
+Rukti hui baat mein "get back" dimagh se nikal jaye to?
 ---
-Sochne ke liye Let me think bolo, phir line poori karo. Khamoshi mat rakho. Phir simple shabd se kaam chalao. Perfect noun ka wait mat karo.
+"Let me think" bolo, phir "get back" ki jagah saada shabd. Perfect noun rukti hui baat mein nahi aayega.
 
-4 baje yeh baat uthayein? Doosre insaan ko turn dene se aap ko ek second milta hai.
+4 baje yeh baat uthayein? Unka jawab aapko "get back" dhoondhne ka time deta hai.
 :::
 
