@@ -15,13 +15,19 @@ interview:
 
 Har Java program ek fixed jagah se start hota hai. Woh jagah galat likho to program start hi nahi hoga, chahe baaki code sahi ho. Is chapter me sirf wohi fixed structure hai, line by line. Yeh samajh liya to har aage wala program padhna easy ho jayega.
 
+### Pehle ye 3 baatein
+
+- **JDK 21 installed hona chahiye; nahi hai to pehle setup chapter padho, kyunki bina iske program nahi chalega.**
+- **Terminal, compile, run** — terminal woh window hai jahan command type karte hain; `javac Hello.java` code check karta hai (compile) aur `java Hello` program chalata hai (run).
+- **File aur class ka naam** — `public class Hello` hai to file ka naam bilkul `Hello.java` hoga.
+
 ## Definition
 
-Java program ek `class` ke andar likha jata hai. Class ke andar `main` naam ka ek method hota hai. Program run karne par Java sabse pehle `main` ke andar wali lines chalata hai, upar se neeche, ek-ek karke. `System.out.println(...)` screen par text print karta hai aur phir nayi line par chala jata hai. Har line ke end me semicolon `;` lagta hai. Curly braces `{ }` batate hain ki class aur method kahan start aur kahan end hote hain.
+Java program ek `class` ke andar likha jata hai. Class code ko ek naam ke andar group karti hai. Class ke andar `main` naam ka ek method hota hai; method lines ka ek group hai jiska ek naam hota hai. Program run karne par Java sabse pehle `main` ke andar wali lines chalata hai, upar se neeche, ek-ek karke. `System.out.println(...)` screen par text print karta hai aur phir nayi line par chala jata hai. Har line ke end me semicolon `;` lagta hai. Curly braces `{ }` batate hain ki class aur method kahan start aur kahan end hote hain.
 
 ## How it works
 
-Sabse chhota Java program yeh hai. Pehle code dekho, phir har line ka matlab padho.
+Sabse chhota Java program yeh hai. Ise `Hello.java` file mein likho, phir terminal mein `javac Hello.java` aur `java Hello` chalao. Pehle code dekho, phir har line ka matlab padho.
 
 ```java Hello.java run
 public class Hello {
@@ -41,7 +47,7 @@ Java
 Ab har line, ek-ek karke:
 
 - `public class Hello {` — ek class banayi jiska naam `Hello` hai. File ka naam bhi `Hello.java` hona chahiye, kyunki class `public` hai.
-- `public static void main(String[] args) {` — yeh `main` method ki pehli line hai. Program yahin se start hota hai. Abhi ke liye is poori line ko waise ka waisa likho, word by word ratne ki zaroorat nahi hai.
+- `public static void main(String[] args) {` — yeh `main` method ki pehli line hai. Program yahin se start hota hai. `String[] args` bahar se aane wale words ki jagah hai; abhi hum use nahi kar rahe. Is poori line ko waise ka waisa likho.
 - `System.out.println("Hello");` — screen par `Hello` print hota hai. Double quotes ke andar wala text waise ka waisa print hota hai.
 - `System.out.println("Java");` — dusri line par `Java` print hota hai, kyunki pehla `println` nayi line par le gaya tha.
 - Pehla `}` — `main` method khatam.
@@ -53,12 +59,12 @@ Teen cheezein dhyan se dekho. Ek, `main` me `m` chhota hai. Java me capital aur 
 
 | Code | Kya hota hai |
 | --- | --- |
-| `System.out.print("Hello");` | `Hello` print hota hai, cursor usi line par rehta hai |
-| `System.out.println("Hello");` | `Hello` print hota hai, cursor nayi line par chala jata hai |
+| `System.out.print("Hello");` | `Hello` print hota hai, agli cheez usi line par print hogi |
+| `System.out.println("Hello");` | `Hello` print hota hai, agli cheez nayi line par print hogi |
 
 ## Example
 
-Ab ek aur program. Isme teen lines print hongi.
+Ab ek aur poora program. Ise `MyInfo.java` file mein likho, phir `javac MyInfo.java` aur `java MyInfo` chalao. Isme teen lines print hongi.
 
 ```java MyInfo.java run
 public class MyInfo {
@@ -104,7 +110,7 @@ Bas itna hi hai. Class, uske andar `main`, aur `main` ke andar print wali lines.
 1. Khud try karo: ek program likho jo pehli line me tumhara naam aur dusri line me tumhara sheher print kare. Class ka naam `AboutMe` rakho.
 
 :::answer
-File ka naam `AboutMe.java` rakho aur yeh likho. Naam aur sheher apna daal do.
+File ka naam `AboutMe.java` rakho aur yeh likho. Naam aur sheher apna daal do. Phir `javac AboutMe.java` aur `java AboutMe` chalao.
 
 ```java
 public class AboutMe {

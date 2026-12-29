@@ -14,6 +14,12 @@ interview:
 
 JDK, JRE, and JVM — these three names will come again and again. The confusion is always about which one does what. In this chapter you will learn the work of each one separately.
 
+### First, these 3 things
+
+- **JDK 21 must be installed; if it is not, read the setup chapter first, because the commands will not run without it.**
+- **`javac` and `java`** — `javac` checks the code and makes a `.class` file, and `java` runs that file.
+- **The `.java` file and class** — code sits in a `.java` file, and if the code says `public class RunNote`, the file is named `RunNote.java`.
+
 ## Definition
 
 The meaning of each one in one line:
@@ -27,7 +33,7 @@ The meaning of each one in one line:
 Your code runs in four steps:
 
 1. You write code in the `Hello.java` file.
-2. You run `javac Hello.java`. The `javac` tool checks the code for mistakes.
+2. In the terminal (the window where you type commands), you run `javac Hello.java`. The `javac` tool checks the code for mistakes; this checking is called compiling.
 3. If there is no mistake, the `Hello.class` file is made. Inside this file is **bytecode**.
 4. You run `java Hello`. The JVM reads `Hello.class` and runs the program.
 
@@ -45,7 +51,7 @@ These days we do not install a separate JRE. Installing JDK 21 gives you everyth
 
 ## Example
 
-Look at this program:
+Write this full program in a file named `RunNote.java`:
 
 ```java RunNote.java run
 public class RunNote {
@@ -67,8 +73,8 @@ JVM program chala raha hai
 
 What each line means:
 
-- `public class RunNote {` — the name of the program is `RunNote`, so the file name will be `RunNote.java`.
-- `public static void main(String[] args) {` — the program starts from here.
+- `public class RunNote {` — a `class` holds code under one name; here the name is `RunNote`, so the file name is `RunNote.java`.
+- `public static void main(String[] args) {` — the program starts from here. `String[] args` is the place for words coming from outside; we are not using it yet.
 - The first `println` line prints `Code compile ho gaya`.
 - The second `println` line prints `JVM program chala raha hai`.
 
@@ -80,7 +86,7 @@ java RunNote
 ```
 
 
-Now one more program. It prints only one line:
+Now one more full program, in a file named `ClassFile.java`. It prints only one line:
 
 ```java ClassFile.java run
 public class ClassFile {
@@ -127,7 +133,7 @@ An error will come and the program will not run. The JVM runs the `.class` file,
 
 ## Practice
 
-1. On a server, `javac` is not installed, but running `java RunNote` still prints both lines. Which file must be in the folder?
+1. On another computer (a server), `javac` is not installed, but running `java RunNote` still prints both lines. Which file must be in the folder?
 
 :::answer
 The `RunNote.class` file must be in the folder. The JVM runs the bytecode inside the `.class` file. The `.java` file is not needed to run the program.

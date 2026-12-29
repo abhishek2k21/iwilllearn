@@ -15,13 +15,19 @@ interview:
 
 Every Java program starts at one fixed place. Write that place wrong and the program will not start, even if the rest of the code is correct. This chapter covers only that fixed structure, line by line. Once you know it, every later program is easy to read.
 
+### First, these 3 things
+
+- **JDK 21 must be installed; if it is not, read the setup chapter first, because the program will not run without it.**
+- **Terminal, compile, run** — the terminal is the window where you type commands; `javac Hello.java` checks the code (compile) and `java Hello` runs the program (run).
+- **File and class name** — if the code says `public class Hello`, the file name is exactly `Hello.java`.
+
 ## Definition
 
-A Java program is written inside a `class`. Inside the class there is a method named `main`. When you run the program, Java first runs the lines inside `main`, from top to bottom, one by one. `System.out.println(...)` prints text on the screen and then moves to a new line. Every line ends with a semicolon `;`. Curly braces `{ }` show where the class and the method start and end.
+A Java program is written inside a `class`. A class groups code under one name. Inside the class there is a method named `main`; a method is a group of lines with one name. When you run the program, Java first runs the lines inside `main`, from top to bottom, one by one. `System.out.println(...)` prints text on the screen and then moves to a new line. Every line ends with a semicolon `;`. Curly braces `{ }` show where the class and the method start and end.
 
 ## How it works
 
-This is the smallest Java program. Look at the code first, then read what each line means.
+This is the smallest Java program. Write it in a file named `Hello.java`, then run `javac Hello.java` and `java Hello` in the terminal. Look at the code first, then read what each line means.
 
 ```java Hello.java run
 public class Hello {
@@ -41,7 +47,7 @@ Java
 Now each line, one by one:
 
 - `public class Hello {` — this makes a class named `Hello`. The file must also be named `Hello.java`, because the class is `public`.
-- `public static void main(String[] args) {` — this is the first line of the `main` method. The program starts here. For now, write this whole line exactly as it is. You do not need to memorise it word by word.
+- `public static void main(String[] args) {` — this is the first line of the `main` method. The program starts here. `String[] args` is the place for words coming from outside; we are not using it yet. Write this whole line exactly as it is.
 - `System.out.println("Hello");` — `Hello` is printed on the screen. The text inside the double quotes is printed exactly as written.
 - `System.out.println("Java");` — `Java` is printed on the second line, because the first `println` moved to a new line.
 - The first `}` — the `main` method ends.
@@ -53,12 +59,12 @@ Notice three things. One, `main` has a small `m`. In Java, capital and small let
 
 | Code | What happens |
 | --- | --- |
-| `System.out.print("Hello");` | `Hello` is printed and the cursor stays on the same line |
-| `System.out.println("Hello");` | `Hello` is printed and the cursor moves to a new line |
+| `System.out.print("Hello");` | `Hello` is printed and the next thing prints on the same line |
+| `System.out.println("Hello");` | `Hello` is printed and the next thing prints on a new line |
 
 ## Example
 
-One more program. It prints three lines.
+One more full program. Write it in a file named `MyInfo.java`, then run `javac MyInfo.java` and `java MyInfo`. It prints three lines.
 
 ```java MyInfo.java run
 public class MyInfo {
@@ -104,7 +110,7 @@ That is all. A class, `main` inside it, and print lines inside `main`. Every Jav
 1. Try it yourself: write a program that prints your name on the first line and your city on the second line. Name the class `AboutMe`.
 
 :::answer
-Name the file `AboutMe.java` and write this. Put your own name and city.
+Name the file `AboutMe.java` and write this. Put your own name and city. Then run `javac AboutMe.java` and `java AboutMe`.
 
 ```java
 public class AboutMe {

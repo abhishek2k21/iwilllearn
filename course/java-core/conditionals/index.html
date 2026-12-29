@@ -121,8 +121,8 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 8 of 68</p>
       <p class="lede">Conditionals code ka path choose karte hain—if/else boolean expressions check karta hai, aur switch exact case labels par jump karta hai.</p>
       <ul class="meta">
-        <li>8 min read</li>
-        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho." aria-label="✓ CI me verified: Java ×4 run (JDK 21). Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.">✓ CI me verified: Java ×4 run (JDK 21)</a></li>
+        <li>4 min read</li>
+        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho." aria-label="✓ CI me verified: Java ×6 run (JDK 21). Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.">✓ CI me verified: Java ×6 run (JDK 21)</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=if">if</a> <a class="tag" href="../../../search/?tag=else">else</a> <a class="tag" href="../../../search/?tag=switch">switch</a></li>
       </ul>
@@ -147,124 +147,88 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-java-if-ke-andar-sirf-boolean-hi-kyun-maangta-hai">Java <code>if (...)</code> ke andar sirf <code>boolean</code> hi kyun maangta hai?</a></li><li><a href="#hi-else-if-mein-narrow-condition-pehle-rakhne-ka-rule"><code>else if</code> mein narrow condition pehle rakhne ka rule</a></li><li><a href="#hi-classic-switch-fall-through-vs-modern-arrow-switch-case-">Classic <code>switch</code> fall-through vs modern arrow <code>switch</code> (<code>case -&gt;</code>)</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Railway ka kaanta (switch) train ko ek hi patri par bhejta hai: signal dekh kar ya to seedha, ya doosri taraf. Train dono taraf ek saath nahi jaati. Conditional bhi waisa hi kaanta hai: condition sach ho to ek raasta chalta hai, warna doosra, aur baaki code chhootta hai.</p>
-<p>Socho aapne age-check likha jahan 18 ya usse bade log vote kar sakte hain, par galti se <code>age &gt;= 18</code> ki jagah <code>age &gt; 18</code> likh diya. Jo banda aaj hi 18 ka hua hai, system use gate se wapas bhej dega. Ya phir ek classic <code>switch</code> mein order status handle karte waqt ek <code>break</code> bhool gaye—aur ek hi order par &quot;payment received&quot; aur &quot;order cancelled&quot; dono notifications chali gayin.</p>
-<p>Branching bugs isliye khatarnak hote hain kyunki code bina error ke compile ho jaata hai. Ek baar aap yeh samajh jao ki Java <code>if</code> aur <code>switch</code> ko andar se kaise chalata hai, to yeh boundary aur fall-through bugs aapko turant dikhne lagenge.</p>
+<p>Program ko decide karna padta hai. Marks zyada hain to <code>Pass</code>, kam hain to <code>Fail</code>. Dono ek saath nahi chal sakte. Yeh decision <code>if</code> aur <code>else</code> se hota hai.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li>Variable naam hai jisme value store hoti hai; <code>int</code> matlab poora number, jaise <code>int age = 17;</code>.</li><li>Comparison matlab do values compare karna; jawab sirf <code>true</code> ya <code>false</code> hota hai.</li><li>Program <code>main</code> se start hota hai (class/<code>main</code> lines aise hi likho); <code>System.out.println(...)</code> print karta hai.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong>Conditional</strong> aapke program ko ek condition ke base par sahi code path choose karne deta hai.</p>
-<p>Java mein <strong><code>if / else if / else</code></strong> upar se neeche <code>boolean</code> expressions check karta hai aur sirf pehle <code>true</code> branch ko chalata hai. <strong><code>switch</code></strong> ek discrete value (jaise <code>int</code>, <code>String</code>, ya <code>enum</code>) ko <code>case</code> labels se match karta hai—ya to classic <code>case:</code> blocks se (jo <code>break</code> na hone par fall through karte hain) ya modern arrow <code>case -&gt;</code> arms se (jinmein fall-through kabhi nahi hota).</p>
+<p>Condition ek sawal hai jiska jawab <code>true</code> ya <code>false</code> hota hai, jaise <code>marks &gt;= 50</code>. Yeh <code>if</code> ke baad brackets me likhte hain. Jawab <code>true</code> hai to <code>if</code> ke <code>{ }</code> wala code chalta hai. Jawab <code>false</code> hai to woh skip hota hai aur <code>else</code> wala code chalta hai. <code>else if</code> se aur conditions check kar sakte hain. Sirf pehla <code>true</code> wala block chalta hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-java-if-ke-andar-sirf-boolean-hi-kyun-maangta-hai"><a href="#hi-java-if-ke-andar-sirf-boolean-hi-kyun-maangta-hai" tabindex="-1">Java <code>if (...)</code> ke andar sirf <code>boolean</code> hi kyun maangta hai?</a></h3>
-<p>Ek second ruko—agar aapne pehle C ya JavaScript padhi hai, to wahan <code>if (1)</code> ya <code>if (count)</code> chal jaata hai. Lekin Java mein <code>if (age)</code> ya <code>if (age = 18)</code> likhte hi compiler error de deta hai.</p>
-<p>Kyun? Kyunki <code>age = 18</code> ka result <code>int</code> (<code>18</code>) hota hai, jabki <code>if (...)</code> ko strictly <code>boolean</code> chahiye. Lekin asli bug trap dhyan mein rakhna: <strong>agar variable pehle se <code>boolean</code> hai, to <code>if (flag = true)</code> bina error compile ho jaata hai!</strong> Kyunki <code>flag = true</code> <code>flag</code> mein <code>true</code> assign karke khud <code>true</code> return karta hai, isliye branch har baar chal padti hai. Isliye <code>== true</code> likhne ke bajay seedha <code>if (flag)</code> ya <code>if (!flag)</code> likho.</p>
-<p>Hamesha <code>if</code> aur <code>else</code> ke saath <code>{ }</code> braces lagao, chahe andar ek hi line ho. Agar kal kisi ne bina braces ke neeche ek aur line indent karke add kar di, to woh line condition ke bahar bina roke chal padegi.</p>
-<h3 id="hi-else-if-mein-narrow-condition-pehle-rakhne-ka-rule"><a href="#hi-else-if-mein-narrow-condition-pehle-rakhne-ka-rule" tabindex="-1"><code>else if</code> mein narrow condition pehle rakhne ka rule</a></h3>
-<p>Chalo step by step trace karte hain ki <code>else if</code> chain kaise chalti hai. Java upar se neeche checks chalata hai aur <strong>jaise hi pehla match <code>true</code> hota hai, wahin ruk jaata hai</strong>—neeche ke branches dekhta bhi nahi.</p>
-<p>Yahan 90% log galti karte hain: woh <code>marks &gt;= 40</code> ko <code>marks &gt;= 75</code> se pehle rakh dete hain. Agar kisi ke <code>90</code> marks aaye, to pehla check <code>90 &gt;= 40</code> hi <code>true</code> ho jayega aur chain wahin khatam! <code>&gt;= 75</code> wala merit branch kabhi chalega hi nahi. Isliye hamesha narrow condition upar rakho.</p>
-<h3 id="hi-classic-switch-fall-through-vs-modern-arrow-switch-case-"><a href="#hi-classic-switch-fall-through-vs-modern-arrow-switch-case-" tabindex="-1">Classic <code>switch</code> fall-through vs modern arrow <code>switch</code> (<code>case -&gt;</code>)</a></h3>
-<p>Andar se classic <code>case:</code> <code>switch</code> ek jump table ki tarah kaam karta hai: Java value check karke seedha matching <code>case:</code> par jump karta hai aur wahan se <strong>neeche sequential chalna shuru kar deta hai</strong>. <code>break</code> chhodne par execution agle <code>case</code> mein <strong>fall through</strong> ho jaata hai. Dhyan rahe ki har ek <code>case</code> par <code>break</code> mandatory nahi hota: jaan-boojh kar group kiye gaye shared cases bina <code>break</code> ke ek hi block chala sakte hain, aur <code>switch</code> ka sabse aakhiri branch apne aap bahar nikal jaata hai (halanki classic <code>case:</code> mein <code>break</code> lagana reordering bugs se bachata hai).</p>
-<p>Modern Java (Java 14 se standard) mein <strong>arrow <code>switch</code></strong> (<code>case 1 -&gt; ...</code>) bhi milta hai: har <code>-&gt;</code> arm sirf apna statement ya <code>{ ... }</code> block chalata hai, <strong>kabhi fall through nahi karta</strong>, aur comma laga kar (<code>case 6, 7 -&gt; ...</code>) multiple labels bina <code>break</code> ke clean tareeke se group ho jaate hain.</p>
-<p><code>switch</code> mein <code>byte</code>, <code>short</code>, <code>char</code>, <code>int</code>, unki wrapper classes (<code>Byte</code>, <code>Short</code>, <code>Character</code>, <code>Integer</code>), <code>String</code>, <code>enum</code> types, aur (Java 21 se) pattern matching ke saath reference types use ho sakte hain.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>if / else if</code></th><th scope="col"><code>switch</code></th></tr></thead><tbody><tr><th scope="row">Kya check karta hai</th><td>Koi bhi <code>boolean</code> expression</td><td><code>byte</code>/<code>short</code>/<code>char</code>/<code>int</code> (+ wrappers), <code>String</code>, <code>enum</code>, ya Java 21 patterns</td></tr><tr><th scope="row">Syntax</th><td><code>if (age &gt;= 18) { } else if (age &gt;= 13) { }</code></td><td><code>switch (day) { case 2 -&gt; ...; }</code> ya <code>case 2: ... break;</code></td></tr><tr><th scope="row">Best for</th><td>Ranges aur combined logic (<code>&amp;&amp;</code>, <code>||</code>)</td><td>Exact status codes, day numbers, commands</td></tr><tr><th scope="row">Common pitfall</th><td>Broad condition narrow se pehle rakhna</td><td><code>break</code> bhoolne se fall-through hona</td></tr></tbody></table></div>
-<p>Practical code mein jab ranges (<code>marks &gt;= 75</code>) ya <code>&amp;&amp;</code>/<code>||</code> wali conditions hon tab <code>if / else if</code> use karo. Jab ek hi variable ko exact labels se match karna ho tab <code>switch</code> cleanest rehta hai.</p>
-<h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle <code>if / else</code> se age read karke branch karo (<code>stdin: 17</code>).</p>
-<figure class="code"><figcaption><span>VoteGate.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> VoteGate {
+<p>Age 18 ya zyada hai to vote de sakte ho, warna nahi.</p>
+<figure class="code"><figcaption><span>Vote.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Vote {
+        <span class="tok-c">// chhota program, output neeche hai</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// One test picks exactly one branch</span>
-        Scanner scanner = <span class="tok-k">new</span> Scanner(System.in);
-        <span class="tok-k">int</span> age = scanner.nextInt();
+        <span class="tok-k">int</span> age = <span class="tok-n">20</span>;
         <span class="tok-k">if</span> (age &gt;= <span class="tok-n">18</span>) {
-            System.out.println(<span class="tok-s">&quot;You can vote&quot;</span>);
+            System.out.println(<span class="tok-s">&quot;Vote de sakte ho&quot;</span>);
         } <span class="tok-k">else</span> {
-            System.out.println(<span class="tok-s">&quot;Not yet&quot;</span>);
+            System.out.println(<span class="tok-s">&quot;Vote nahi de sakte&quot;</span>);
         }
     }
 }</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Not yet</code></pre></figure>
-<p><code>17 &gt;= 18</code> <code>false</code> hai, isliye Java <code>if</code> block skip karke <code>else</code> chalati hai.</p>
-<p>Ab <code>switch</code> aur <code>break</code> se ek discrete <code>day</code> code route karo.</p>
-<figure class="code"><figcaption><span>MessMenu.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MessMenu {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// switch picks a block by the day number</span>
-        <span class="tok-k">int</span> day = <span class="tok-n">2</span>;
-        <span class="tok-k">switch</span> (day) {
-            <span class="tok-k">case</span> <span class="tok-n">1</span>:
-                System.out.println(<span class="tok-s">&quot;Monday: rajma&quot;</span>);
-                <span class="tok-k">break</span>;
-            <span class="tok-k">case</span> <span class="tok-n">2</span>:
-                System.out.println(<span class="tok-s">&quot;Tuesday: paneer&quot;</span>);
-                <span class="tok-k">break</span>;
-            <span class="tok-k">default</span>:
-                System.out.println(<span class="tok-s">&quot;Check the board&quot;</span>);
-                <span class="tok-k">break</span>;
-        }
-    }
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Vote de sakte ho</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>int age = 20;</code> — <code>age</code> me <code>20</code> store hua.</li><li><code>if (age &gt;= 18) {</code> — condition check hui: kya <code>20</code> , <code>18</code> ke barabar ya usse bada hai? Jawab <code>true</code> hai.</li><li><code>System.out.println(&quot;Vote de sakte ho&quot;);</code> — condition <code>true</code> thi, isliye yeh line chali.</li><li><code>} else {</code> — condition <code>false</code> hoti to yahan wala code chalta. <code>age</code> me <code>16</code> hota to <code>Vote nahi de sakte</code> print hota.</li></ul>
+<p>Comparison signs yaad karo:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Sign</th><th scope="col">Matlab</th><th scope="col">Example</th><th scope="col">Jawab</th></tr></thead><tbody><tr><th scope="row"><code>&gt;</code></th><td>Bada hai</td><td><code>20 &gt; 18</code></td><td><code>true</code></td></tr><tr><th scope="row"><code>&lt;</code></th><td>Chhota hai</td><td><code>20 &lt; 18</code></td><td><code>false</code></td></tr><tr><th scope="row"><code>&gt;=</code></th><td>Bada ya barabar</td><td><code>18 &gt;= 18</code></td><td><code>true</code></td></tr><tr><th scope="row"><code>&lt;=</code></th><td>Chhota ya barabar</td><td><code>17 &lt;= 18</code></td><td><code>true</code></td></tr><tr><th scope="row"><code>==</code></th><td>Barabar hai kya</td><td><code>age == 20</code></td><td><code>true</code></td></tr><tr><th scope="row"><code>!=</code></th><td>Barabar nahi hai</td><td><code>age != 20</code></td><td><code>false</code></td></tr></tbody></table></div>
+<p>Ek <code>=</code> value daalta hai (<code>age = 20;</code>). Do <code>==</code> compare karta hai (<code>age == 20</code>). Condition me <code>==</code> likhte hain.</p>
+<p>Do conditions ek saath bhi check kar sakte hain. <code>&amp;&amp;</code> matlab dono <code>true</code> hon tabhi jawab <code>true</code>. <code>||</code> matlab ek bhi <code>true</code> ho to jawab <code>true</code>.</p>
+<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">if</span> (age &gt;= <span class="tok-n">18</span> &amp;&amp; age &lt;= <span class="tok-n">60</span>) {
+    System.out.println(<span class="tok-s">&quot;Kaam kar sakte ho&quot;</span>);
 }</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Tuesday: paneer</code></pre></figure>
-<p><code>day</code> seedha <code>case 2</code> par jump karta hai, print karta hai, aur <code>break</code> par ruk jaata hai taaki <code>default</code> na chale.</p>
-<p>Ab modern arrow <code>switch</code> (<code>case -&gt;</code>) dekho jismein na <code>break</code> likhna padta hai aur na fall-through ka khatra rehta hai.</p>
-<figure class="code"><figcaption><span>ArrowMenu.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ArrowMenu {
+<p>Yahan dono baatein sahi honi chahiye. <code>age &lt; 5 || age &gt; 60</code> me ek baat sahi hona kaafi hai.</p>
+<h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
+<p>Ab <code>else if</code> se marks ke hisaab se grade print karo.</p>
+<figure class="code"><figcaption><span>Grade.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Grade {
+        <span class="tok-c">// chhota program, output neeche hai</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// Arrow switch runs only the matched arm with no fall-through</span>
-        <span class="tok-k">int</span> day = <span class="tok-n">6</span>;
-        <span class="tok-k">switch</span> (day) {
-            <span class="tok-k">case</span> <span class="tok-n">1</span> -&gt; System.out.println(<span class="tok-s">&quot;Monday: rajma&quot;</span>);
-            <span class="tok-k">case</span> <span class="tok-n">2</span> -&gt; System.out.println(<span class="tok-s">&quot;Tuesday: paneer&quot;</span>);
-            <span class="tok-k">case</span> <span class="tok-n">6</span>, <span class="tok-n">7</span> -&gt; System.out.println(<span class="tok-s">&quot;Weekend: special thali&quot;</span>);
-            <span class="tok-k">default</span> -&gt; System.out.println(<span class="tok-s">&quot;Regular menu&quot;</span>);
-        }
-    }
-}</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Weekend: special thali</code></pre></figure>
-<p><code>case 6, 7 -&gt;</code> Saturday aur Sunday ko ek hi line mein group karta hai aur bina <code>break</code> ke sirf wahi arm chala kar nikal jaata hai.</p>
-<p>Aakhir mein simple value selection ke liye nested <code>if</code> aur ternary operator <code>? :</code> dekho.</p>
-<figure class="code"><figcaption><span>NestedGate.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NestedGate {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// The inner test runs only when the outer one is true</span>
-        <span class="tok-k">int</span> marks = <span class="tok-n">74</span>;
-        <span class="tok-k">if</span> (marks &gt;= <span class="tok-n">40</span>) {
-            <span class="tok-k">if</span> (marks &gt;= <span class="tok-n">75</span>) {
-                System.out.println(<span class="tok-s">&quot;pass with merit&quot;</span>);
-            } <span class="tok-k">else</span> {
-                System.out.println(<span class="tok-s">&quot;pass&quot;</span>);
-            }
+        <span class="tok-k">int</span> marks = <span class="tok-n">72</span>;
+        <span class="tok-k">if</span> (marks &gt;= <span class="tok-n">90</span>) {
+            System.out.println(<span class="tok-s">&quot;Grade A&quot;</span>);
+        } <span class="tok-k">else</span> <span class="tok-k">if</span> (marks &gt;= <span class="tok-n">75</span>) {
+            System.out.println(<span class="tok-s">&quot;Grade B&quot;</span>);
+        } <span class="tok-k">else</span> <span class="tok-k">if</span> (marks &gt;= <span class="tok-n">50</span>) {
+            System.out.println(<span class="tok-s">&quot;Grade C&quot;</span>);
         } <span class="tok-k">else</span> {
-            System.out.println(<span class="tok-s">&quot;fail&quot;</span>);
+            System.out.println(<span class="tok-s">&quot;Fail&quot;</span>);
         }
-        String result = marks &gt;= <span class="tok-n">40</span> ? <span class="tok-s">&quot;pass&quot;</span> : <span class="tok-s">&quot;fail&quot;</span>;
-        System.out.println(result);
+        <span class="tok-k">if</span> (marks &gt;= <span class="tok-n">50</span> &amp;&amp; marks &lt; <span class="tok-n">90</span>) {
+            System.out.println(<span class="tok-s">&quot;Pass ho, aur mehnat karo&quot;</span>);
+        }
     }
 }</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>pass
-pass</code></pre></figure>
-<p>Yahan <code>74 &gt;= 40</code> <code>true</code> hai, isliye Java outer block mein jaata hai, <code>74 &gt;= 75</code> (<code>false</code>) check karta hai, aur inner <code>else</code> chalata hai.</p>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p><code>age</code> <code>18</code> hai aur check <code>if (age &gt; 18)</code> likha hai, aur <code>else</code> mein <code>&quot;Not yet&quot;</code> hai. Kya print hoga?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>&quot;Not yet&quot;</code> print hoga, kyunki <code>&gt;</code> mein <code>18</code> include nahi hota. <code>18</code> ko include karne ke liye <code>&gt;= 18</code> use karo.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Grade C
+Pass ho, aur mehnat karo</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>int marks = 72;</code> — <code>marks</code> me <code>72</code> gaya.</li><li><code>if (marks &gt;= 90)</code> — <code>72 &gt;= 90</code> galat hai. <code>Grade A</code> skip hua.</li><li><code>else if (marks &gt;= 75)</code> — <code>72 &gt;= 75</code> bhi galat hai. <code>Grade B</code> skip hua.</li><li><code>else if (marks &gt;= 50)</code> — <code>72 &gt;= 50</code> sahi hai. <code>Grade C</code> print hua, <code>else</code> wala <code>Fail</code> skip ho gaya.</li><li><code>if (marks &gt;= 50 &amp;&amp; marks &lt; 90)</code> — dono baatein sahi hain, isliye dusri line bhi print hui.</li></ul>
+<p>Badi condition pehle likho. <code>marks &gt;= 50</code> pehle hota to <code>95</code> marks par bhi <code>Grade C</code> print ho jata.</p>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li><code>if (...)</code> ke andar <code>==</code> ki jagah <code>=</code> lagana—<code>int</code> par <code>if (age = 18)</code> compile nahi hota, lekin <code>boolean</code> par <code>if (flag = true)</code> <strong>compile ho jaata hai</strong>, <code>flag</code> ko <code>true</code> bana deta hai, aur hamesha branch chala deta hai! Seedha <code>if (flag)</code> likho.</li><li><code>marks &gt;= 40</code> jaisi broad condition ko <code>marks &gt;= 75</code> se pehle rakhna, jisse merit branch dead code ban jaata hai.</li><li>Classic <code>case:</code> mein galti se non-final branch par <code>break</code> bhoolna jisse neeche fall-through ho jaata hai (jahan fall-through nahi chahiye wahan arrow <code>case -&gt;</code> prefer karo).</li><li>Single-line <code>if</code> mein <code>{ }</code> braces chhodna—baad mein ek aur line add hote hi bug aa jaata hai.</li></ul>
+<ul><li>Condition me ek <code>=</code> likhna. Compare ke liye <code>==</code> likho: <code>if (age == 18)</code>.</li><li><code>if</code> wali line ke end me semicolon lagana, jaise <code>if (age &gt;= 18);</code>. Semicolon mat lagao.</li><li><code>else if</code> ka order galat rakhna. Badi condition hamesha pehle likho.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Conditionals sirf matching branch chalate hain aur baaki sab skip kar dete hain.</li><li><code>if (...)</code> ko <code>boolean</code> expression chahiye—<code>if (count = 5)</code> compile nahi hota, par <code>boolean</code> par <code>if (flag = true)</code> compile hokar galti se <code>flag</code> badal deta hai.</li><li><code>if / else if</code> chains mein narrow conditions ko broad conditions se pehle rakho.</li><li>Classic <code>case:</code> bina <code>break</code> ke fall through karta hai (aakhiri branch ya jaan-boojh kar grouped cases ko chhod kar), jabki arrow <code>case -&gt;</code> mein fall-through nahi hota.</li><li><code>default</code> kisi bhi unmatched value ko handle karta hai.</li></ul>
+<ul><li>Condition ka jawab sirf <code>true</code> ya <code>false</code> hota hai.</li><li><code>if</code> ka code tab chalta hai jab condition <code>true</code> ho, warna <code>else</code> ka code chalta hai.</li><li><code>else if</code> se kai conditions ek-ek karke check hoti hain; sirf pehla <code>true</code> wala block chalta hai.</li><li>Compare karne ke liye <code>==</code> hai, value daalne ke liye <code>=</code> hai.</li><li><code>&amp;&amp;</code> me dono conditions <code>true</code> honi chahiye, <code>||</code> me ek <code>true</code> kaafi hai.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../loops/"><strong>Loops</strong></a> — Loops condition true rehne tak block repeat karte hain—for counter sambhalta hai, while event check karta hai, aur break/continue flow control karte hain.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>day = 1</code> par ek <code>switch</code> Monday aur Tuesday dono print kar raha hai. Kya missing hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>case 1</code> ke end mein <code>break;</code> statement missing hai. Bina <code>break</code> ke execution seedha <code>case 2</code> mein fall through ho jaata hai.</p></div></details>
+<ol><li>Khud try karo: <code>int number = -5;</code> rakho. <code>0</code> se bada hai to <code>Positive</code>, barabar hai to <code>Zero</code>, warna <code>Negative</code> print karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code"><figcaption><span>NumberCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NumberCheck {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        <span class="tok-k">int</span> number = -<span class="tok-n">5</span>;
+        <span class="tok-k">if</span> (number &gt; <span class="tok-n">0</span>) {
+            System.out.println(<span class="tok-s">&quot;Positive&quot;</span>);
+        } <span class="tok-k">else</span> <span class="tok-k">if</span> (number == <span class="tok-n">0</span>) {
+            System.out.println(<span class="tok-s">&quot;Zero&quot;</span>);
+        } <span class="tok-k">else</span> {
+            System.out.println(<span class="tok-s">&quot;Negative&quot;</span>);
+        }
+    }
+}</code></pre></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Negative</code></pre></figure>
+<p>Dono conditions galat hain, isliye <code>else</code> wala <code>Negative</code> print hua.</p></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>if aur switch kab use karein?</summary><div class="qa__a prose"><p>Ranges aur compound boolean conditions (<code>&amp;&amp;</code>, <code>||</code>) ke liye <code>if / else if</code> use karo. Ek variable ko discrete exact values (jaise status codes ya enums) se match karne ke liye <code>switch</code> use karo.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>switch fall-through kya hota hai?</summary><div class="qa__a prose"><p>Classic <code>switch</code> mein ek <code>case</code> match hone ke baad execution <code>break</code> ya <code>return</code> milne tak aage ke cases mein chalta rehta hai. <code>break</code> bhoolna duplicate-action bugs ki ek aam wajah hai.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Kya Java mein if ki condition int ho sakti hai?</summary><div class="qa__a prose"><p>Nahi. Java mein <code>if (...)</code> ke andar strictly <code>boolean</code> expression chahiye; <code>if (count)</code> compile nahi hota jab tak <code>if (count &gt; 0)</code> na likho.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Kya switch mein default likhna zaroori hai?</summary><div class="qa__a prose"><p>Classic <code>switch</code> statement mein <code>default</code> optional hota hai (halanki unexpected values ko cleanly handle karne ke liye end mein rakhna acchi practice hai). Lekin <code>switch</code> expressions (jo value return karte hain) aur pattern switches ka exhaustive hona zaroori hai—isliye unmein <code>default</code> lagana padta hai jab tak saare possible cases (jaise sabhi <code>enum</code> constants ya <code>sealed</code> subtypes) cover na hon.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Java ke <code>if</code> ko strict <code>boolean</code> chahiye—<code>if (x = 5)</code> compile nahi hota, par <code>boolean</code> par <code>if (flag = true)</code> chupchaap assign karke compile ho jaata hai.&quot;</li><li>&quot;Purane <code>switch</code> mein <code>break</code> bhoolne par agle cases mein fall-through ho jaata hai, jabki modern arrow <code>case -&gt;</code> mein fall-through nahi hota.&quot;</li><li>&quot;<code>if / else if</code> ladder mein hamesha strict condition upar aur broad condition neeche rakhni chahiye.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary><code>=</code> aur <code>==</code> me kya farak hai?</summary><div class="qa__a prose"><p>Ek <code>=</code> variable me value daalta hai, jaise <code>age = 20;</code>. Do <code>==</code> do values ko compare karta hai aur <code>true</code> ya <code>false</code> deta hai, jaise <code>age == 20</code>.</p></div></details>
+<details class="note qa" id="hi-q2"><summary><code>else if</code> chain me order kyun important hai?</summary><div class="qa__a prose"><p>Pehli <code>true</code> condition wala block chal kar ruk jata hai. Isliye <code>marks &gt;= 90</code> ko <code>marks &gt;= 50</code> se pehle likhte hain.</p></div></details>
+<details class="note qa" id="hi-q3"><summary><code>&amp;&amp;</code> aur <code>||</code> me kya farak hai?</summary><div class="qa__a prose"><p><code>&amp;&amp;</code> me dono conditions <code>true</code> hon tabhi jawab <code>true</code> hota hai. <code>||</code> me ek bhi condition <code>true</code> ho to jawab <code>true</code> hota hai.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../reading-input/"><span>Pichla</span><strong>Input Read Karna</strong></a><a class="pager__next" href="../loops/"><span>Agla</span><strong>Loops</strong></a></nav>
     </div>
@@ -272,8 +236,8 @@ pass</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 8 of 68</p>
       <p class="lede">Conditionals branch execution—if/else tests boolean expressions, while switch jumps to discrete case labels.</p>
       <ul class="meta">
-        <li>7 min read</li>
-        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: Java ×4 run (JDK 21). The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: Java ×4 run (JDK 21)</a></li>
+        <li>4 min read</li>
+        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: Java ×6 run (JDK 21). The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: Java ×6 run (JDK 21)</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=if">if</a> <a class="tag" href="../../../search/?tag=else">else</a> <a class="tag" href="../../../search/?tag=switch">switch</a></li>
       </ul>
@@ -298,124 +262,88 @@ pass</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-java-refuses-anything-except-boolean-inside-if">Why Java refuses anything except <code>boolean</code> inside <code>if (...)</code></a></li><li><a href="#en-ordering-else-if-chains-from-narrowest-to-broadest">Ordering <code>else if</code> chains from narrowest to broadest</a></li><li><a href="#en-classic-switch-fall-through-vs-modern-arrow-switch-case-">Classic <code>switch</code> fall-through vs modern arrow <code>switch</code> (<code>case -&gt;</code>)</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>A railway points lever sends a train down exactly one track: straight ahead or off to the side, depending on the signal. The train never takes both. A conditional is that lever: if the condition is true one path runs, otherwise another, and the rest is skipped.</p>
-<p>Imagine writing an age-check rule where anyone 18 or older can vote, and you accidentally type <code>age &gt; 18</code> instead of <code>age &gt;= 18</code>. Someone who is literally 18 gets turned away at the gate. Or picture a classic <code>switch</code> block on an order status where you forget one <code>break</code>—suddenly a single order fires both the &quot;payment received&quot; and &quot;order cancelled&quot; notifications.</p>
-<p>Branching bugs are sneaky because the code compiles cleanly and looks fine at a glance. Once you understand <em>why</em> Java enforces strict <code>boolean</code> checks and how execution actually flows through <code>if</code> and <code>switch</code>, those boundary and fall-through bugs become easy to spot before they ever ship.</p>
+<p>A program has to decide. If marks are high, print <code>Pass</code>. If marks are low, print <code>Fail</code>. Both cannot run together. This decision is made with <code>if</code> and <code>else</code>.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>A variable is a name that stores a value; <code>int</code> means a whole number, like <code>int age = 17;</code>.</li><li>A comparison means comparing two values; its answer is only <code>true</code> or <code>false</code>.</li><li>A program starts from <code>main</code> (write the class/<code>main</code> lines as they are); <code>System.out.println(...)</code> prints.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>A <strong>conditional</strong> lets your program choose one path of execution over another based on a condition.</p>
-<p>In Java, <strong><code>if / else if / else</code></strong> evaluates <code>boolean</code> expressions from top to bottom and runs only the first branch that evaluates to <code>true</code>. <strong><code>switch</code></strong> matches a single discrete value (like an <code>int</code>, <code>String</code>, or <code>enum</code>) against <code>case</code> labels—using either classic <code>case:</code> blocks (which fall through unless stopped by <code>break</code>) or modern arrow <code>case -&gt;</code> arms (which never fall through).</p>
+<p>A condition is a question whose answer is <code>true</code> or <code>false</code>, like <code>marks &gt;= 50</code>. You write it in brackets after <code>if</code>. If the answer is <code>true</code>, the code inside the <code>{ }</code> of <code>if</code> runs. If it is <code>false</code>, that code is skipped and the <code>else</code> code runs. <code>else if</code> lets you check more conditions. Only the first <code>true</code> block runs.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-why-java-refuses-anything-except-boolean-inside-if"><a href="#en-why-java-refuses-anything-except-boolean-inside-if" tabindex="-1">Why Java refuses anything except <code>boolean</code> inside <code>if (...)</code></a></h3>
-<p>Wait—if you have ever written C or JavaScript, you might be used to writing <code>if (1)</code> or <code>if (count)</code> and having non-zero numbers count as &quot;true.&quot; Try <code>if (age)</code> or <code>if (age = 18)</code> in Java and the compiler immediately rejects it.</p>
-<p>Why? Because <code>age = 18</code> evaluates to the <code>int</code> <code>18</code>, and <code>if (...)</code> strictly requires a <code>boolean</code>. Watch out for the one real trap, though: <strong>on a <code>boolean</code> variable, <code>if (flag = true)</code> <em>does</em> compile!</strong> Because <code>flag = true</code> assigns <code>true</code> and evaluates to <code>true</code>, Java silently overwrites <code>flag</code> and enters the branch every single time. Write <code>if (flag)</code> or <code>if (!flag)</code> directly instead of comparing with <code>== true</code>.</p>
-<p>Always wrap your <code>if</code> and <code>else</code> bodies in <code>{ }</code> braces, even for a single line. If someone adds a second indented line later without braces, Java runs that second line unconditionally outside the <code>if</code>.</p>
-<h3 id="en-ordering-else-if-chains-from-narrowest-to-broadest"><a href="#en-ordering-else-if-chains-from-narrowest-to-broadest" tabindex="-1">Ordering <code>else if</code> chains from narrowest to broadest</a></h3>
-<p>Let's trace what happens step by step in an <code>else if</code> chain. Java checks conditions strictly from top to bottom and <strong>stops at the very first <code>true</code> match</strong>—it never even looks at the branches below it.</p>
-<p>Because of that, you must put narrower, stricter conditions first. If you check <code>marks &gt;= 40</code> before <code>marks &gt;= 75</code>, a student scoring <code>90</code> matches <code>&gt;= 40</code> on the very first check and exits the chain. The <code>&gt;= 75</code> merit branch becomes dead code.</p>
-<h3 id="en-classic-switch-fall-through-vs-modern-arrow-switch-case-"><a href="#en-classic-switch-fall-through-vs-modern-arrow-switch-case-" tabindex="-1">Classic <code>switch</code> fall-through vs modern arrow <code>switch</code> (<code>case -&gt;</code>)</a></h3>
-<p>Under the hood, a classic <code>case:</code> <code>switch</code> behaves like a jump table: Java computes the value once, jumps directly to the matching <code>case:</code> label, and executes statements <strong>sequentially downward</strong>. Omitting <code>break</code> causes <strong>fall-through</strong> into the next <code>case</code>. Note that <code>break</code> is not required on <em>every</em> <code>case</code>: intentionally grouped cases omit <code>break</code> to share one block, and the final branch at the bottom exits the <code>switch</code> naturally (though keeping <code>break</code> on classic <code>case:</code> arms protects you if someone reorders cases later).</p>
-<p>Modern Java (standard since Java 14) also gives you <strong>arrow <code>switch</code></strong> (<code>case 1 -&gt; ...</code>): each <code>-&gt;</code> arm executes only its own statement or <code>{ ... }</code> block and <strong>never falls through</strong>, and you can group multiple labels cleanly with commas (<code>case 6, 7 -&gt; ...</code>) with zero <code>break</code> boilerplate.</p>
-<p><code>switch</code> accepts <code>byte</code>, <code>short</code>, <code>char</code>, <code>int</code>, their wrapper classes (<code>Byte</code>, <code>Short</code>, <code>Character</code>, <code>Integer</code>), <code>String</code>, <code>enum</code> types, and (since Java 21) reference types with pattern matching.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>if / else if</code></th><th scope="col"><code>switch</code></th></tr></thead><tbody><tr><th scope="row">What it tests</th><td>Any <code>boolean</code> expression</td><td><code>byte</code>/<code>short</code>/<code>char</code>/<code>int</code> (+ wrappers), <code>String</code>, <code>enum</code>, or Java 21 patterns</td></tr><tr><th scope="row">Syntax</th><td><code>if (age &gt;= 18) { } else if (age &gt;= 13) { }</code></td><td><code>switch (day) { case 2 -&gt; ...; }</code> or <code>case 2: ... break;</code></td></tr><tr><th scope="row">Best for</th><td>Ranges and combined logic (<code>&amp;&amp;</code>, <code>||</code>)</td><td>Exact status codes, day numbers, commands</td></tr><tr><th scope="row">Common pitfall</th><td>Broad condition before narrow one</td><td>Missing <code>break</code> causing fall-through</td></tr></tbody></table></div>
-<p>In practice, reach for <code>if / else if</code> whenever you are testing ranges (<code>marks &gt;= 75</code>) or combining conditions with <code>&amp;&amp;</code> and <code>||</code>. Use <code>switch</code> when you are routing one variable against a fixed list of exact labels.</p>
-<h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, read an age from input and branch with <code>if / else</code> (<code>stdin: 17</code>).</p>
-<figure class="code"><figcaption><span>VoteGate.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> java.util.Scanner;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> VoteGate {
+<p>If age is 18 or more, you can vote. Otherwise, you cannot.</p>
+<figure class="code"><figcaption><span>Vote.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Vote {
+        <span class="tok-c">// small program, output is below</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// One test picks exactly one branch</span>
-        Scanner scanner = <span class="tok-k">new</span> Scanner(System.in);
-        <span class="tok-k">int</span> age = scanner.nextInt();
+        <span class="tok-k">int</span> age = <span class="tok-n">20</span>;
         <span class="tok-k">if</span> (age &gt;= <span class="tok-n">18</span>) {
             System.out.println(<span class="tok-s">&quot;You can vote&quot;</span>);
         } <span class="tok-k">else</span> {
-            System.out.println(<span class="tok-s">&quot;Not yet&quot;</span>);
+            System.out.println(<span class="tok-s">&quot;You cannot vote&quot;</span>);
         }
     }
 }</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Not yet</code></pre></figure>
-<p><code>17 &gt;= 18</code> evaluates to <code>false</code>, so Java skips the <code>if</code> block and executes <code>else</code>.</p>
-<p>Next, route a discrete <code>day</code> number with <code>switch</code> and <code>break</code>.</p>
-<figure class="code"><figcaption><span>MessMenu.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MessMenu {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// switch picks a block by the day number</span>
-        <span class="tok-k">int</span> day = <span class="tok-n">2</span>;
-        <span class="tok-k">switch</span> (day) {
-            <span class="tok-k">case</span> <span class="tok-n">1</span>:
-                System.out.println(<span class="tok-s">&quot;Monday: rajma&quot;</span>);
-                <span class="tok-k">break</span>;
-            <span class="tok-k">case</span> <span class="tok-n">2</span>:
-                System.out.println(<span class="tok-s">&quot;Tuesday: paneer&quot;</span>);
-                <span class="tok-k">break</span>;
-            <span class="tok-k">default</span>:
-                System.out.println(<span class="tok-s">&quot;Check the board&quot;</span>);
-                <span class="tok-k">break</span>;
-        }
-    }
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>You can vote</code></pre></figure>
+<p>What each new line means:</p>
+<ul><li><code>int age = 20;</code> — the value <code>20</code> is stored in <code>age</code>.</li><li><code>if (age &gt;= 18) {</code> — the condition is checked: is <code>20</code> equal to <code>18</code> or bigger? The answer is <code>true</code>.</li><li><code>System.out.println(&quot;You can vote&quot;);</code> — the condition was <code>true</code>, so this line ran.</li><li><code>} else {</code> — if the condition had been <code>false</code>, the code here would run. If <code>age</code> held <code>16</code>, <code>You cannot vote</code> would print.</li></ul>
+<p>Learn the comparison signs:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Sign</th><th scope="col">Meaning</th><th scope="col">Example</th><th scope="col">Answer</th></tr></thead><tbody><tr><th scope="row"><code>&gt;</code></th><td>Is bigger</td><td><code>20 &gt; 18</code></td><td><code>true</code></td></tr><tr><th scope="row"><code>&lt;</code></th><td>Is smaller</td><td><code>20 &lt; 18</code></td><td><code>false</code></td></tr><tr><th scope="row"><code>&gt;=</code></th><td>Bigger or equal</td><td><code>18 &gt;= 18</code></td><td><code>true</code></td></tr><tr><th scope="row"><code>&lt;=</code></th><td>Smaller or equal</td><td><code>17 &lt;= 18</code></td><td><code>true</code></td></tr><tr><th scope="row"><code>==</code></th><td>Is it equal</td><td><code>age == 20</code></td><td><code>true</code></td></tr><tr><th scope="row"><code>!=</code></th><td>Is not equal</td><td><code>age != 20</code></td><td><code>false</code></td></tr></tbody></table></div>
+<p>One <code>=</code> puts a value in (<code>age = 20;</code>). Two <code>==</code> compares (<code>age == 20</code>). In a condition, write <code>==</code>.</p>
+<p>You can check two conditions together. <code>&amp;&amp;</code> means both must be <code>true</code>. <code>||</code> means even one <code>true</code> is enough.</p>
+<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">if</span> (age &gt;= <span class="tok-n">18</span> &amp;&amp; age &lt;= <span class="tok-n">60</span>) {
+    System.out.println(<span class="tok-s">&quot;You can work&quot;</span>);
 }</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Tuesday: paneer</code></pre></figure>
-<p><code>day</code> jumps straight to <code>case 2</code>, prints <code>&quot;Tuesday: paneer&quot;</code>, and hits <code>break</code> so <code>default</code> does not run.</p>
-<p>Next, write the same multi-label routing with modern arrow <code>switch</code> (<code>case -&gt;</code>), which needs no <code>break</code> and never falls through.</p>
-<figure class="code"><figcaption><span>ArrowMenu.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ArrowMenu {
+<p>Here <code>age</code> must be between 18 and 60, so both parts must be true. In <code>age &lt; 5 || age &gt; 60</code>, one true part is enough.</p>
+<h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
+<p>Now print a grade from marks with <code>else if</code>.</p>
+<figure class="code"><figcaption><span>Grade.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Grade {
+        <span class="tok-c">// small program, output is below</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// Arrow switch runs only the matched arm with no fall-through</span>
-        <span class="tok-k">int</span> day = <span class="tok-n">6</span>;
-        <span class="tok-k">switch</span> (day) {
-            <span class="tok-k">case</span> <span class="tok-n">1</span> -&gt; System.out.println(<span class="tok-s">&quot;Monday: rajma&quot;</span>);
-            <span class="tok-k">case</span> <span class="tok-n">2</span> -&gt; System.out.println(<span class="tok-s">&quot;Tuesday: paneer&quot;</span>);
-            <span class="tok-k">case</span> <span class="tok-n">6</span>, <span class="tok-n">7</span> -&gt; System.out.println(<span class="tok-s">&quot;Weekend: special thali&quot;</span>);
-            <span class="tok-k">default</span> -&gt; System.out.println(<span class="tok-s">&quot;Regular menu&quot;</span>);
-        }
-    }
-}</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Weekend: special thali</code></pre></figure>
-<p><code>case 6, 7 -&gt;</code> groups Saturday and Sunday on one line, runs only that arm, and exits automatically without <code>break</code>.</p>
-<p>Finally, see how a nested <code>if</code> compares with the ternary operator <code>? :</code> for picking a quick value.</p>
-<figure class="code"><figcaption><span>NestedGate.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NestedGate {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// The inner test runs only when the outer one is true</span>
-        <span class="tok-k">int</span> marks = <span class="tok-n">74</span>;
-        <span class="tok-k">if</span> (marks &gt;= <span class="tok-n">40</span>) {
-            <span class="tok-k">if</span> (marks &gt;= <span class="tok-n">75</span>) {
-                System.out.println(<span class="tok-s">&quot;pass with merit&quot;</span>);
-            } <span class="tok-k">else</span> {
-                System.out.println(<span class="tok-s">&quot;pass&quot;</span>);
-            }
+        <span class="tok-k">int</span> marks = <span class="tok-n">72</span>;
+        <span class="tok-k">if</span> (marks &gt;= <span class="tok-n">90</span>) {
+            System.out.println(<span class="tok-s">&quot;Grade A&quot;</span>);
+        } <span class="tok-k">else</span> <span class="tok-k">if</span> (marks &gt;= <span class="tok-n">75</span>) {
+            System.out.println(<span class="tok-s">&quot;Grade B&quot;</span>);
+        } <span class="tok-k">else</span> <span class="tok-k">if</span> (marks &gt;= <span class="tok-n">50</span>) {
+            System.out.println(<span class="tok-s">&quot;Grade C&quot;</span>);
         } <span class="tok-k">else</span> {
-            System.out.println(<span class="tok-s">&quot;fail&quot;</span>);
+            System.out.println(<span class="tok-s">&quot;Fail&quot;</span>);
         }
-        String result = marks &gt;= <span class="tok-n">40</span> ? <span class="tok-s">&quot;pass&quot;</span> : <span class="tok-s">&quot;fail&quot;</span>;
-        System.out.println(result);
+        <span class="tok-k">if</span> (marks &gt;= <span class="tok-n">50</span> &amp;&amp; marks &lt; <span class="tok-n">90</span>) {
+            System.out.println(<span class="tok-s">&quot;You passed, work harder&quot;</span>);
+        }
     }
 }</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>pass
-pass</code></pre></figure>
-<p>Here <code>74 &gt;= 40</code> is <code>true</code>, so Java enters the outer block, checks <code>74 &gt;= 75</code> (<code>false</code>), and runs the inner <code>else</code>.</p>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p><code>age</code> is <code>18</code> and the check is <code>if (age &gt; 18)</code> with <code>&quot;Not yet&quot;</code> in <code>else</code>. What prints?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>&quot;Not yet&quot;</code> prints, because <code>&gt;</code> excludes <code>18</code>. Use <code>&gt;= 18</code> to include <code>18</code>.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Grade C
+You passed, work harder</code></pre></figure>
+<p>What each line means:</p>
+<ul><li><code>int marks = 72;</code> — the value <code>72</code> is stored in <code>marks</code>.</li><li><code>if (marks &gt;= 90)</code> — <code>72 &gt;= 90</code> is false. <code>Grade A</code> is skipped.</li><li><code>else if (marks &gt;= 75)</code> — <code>72 &gt;= 75</code> is also false. <code>Grade B</code> is skipped.</li><li><code>else if (marks &gt;= 50)</code> — <code>72 &gt;= 50</code> is true. <code>Grade C</code> prints, and the <code>Fail</code> in <code>else</code> is skipped.</li><li><code>if (marks &gt;= 50 &amp;&amp; marks &lt; 90)</code> — both parts are true, so the second line also prints.</li></ul>
+<p>Write the bigger condition first. If <code>marks &gt;= 50</code> came first, even <code>95</code> marks would print <code>Grade C</code>.</p>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Typing <code>=</code> instead of <code>==</code> inside <code>if (...)</code>—<code>if (age = 18)</code> fails to compile on an <code>int</code>, whereas on a <code>boolean</code>, <code>if (flag = true)</code> <strong>compiles</strong>, overwrites <code>flag</code> with <code>true</code>, and always enters the branch! Write <code>if (flag)</code> directly.</li><li>Placing a broad condition like <code>marks &gt;= 40</code> before a narrower one like <code>marks &gt;= 75</code>, which makes the merit branch unreachable.</li><li>Accidentally omitting <code>break</code> on a non-final classic <code>case:</code> block and letting execution fall through into the next case (prefer arrow <code>case -&gt;</code> when fall-through isn't wanted).</li><li>Skipping <code>{ }</code> braces on single-line <code>if</code> blocks, which causes bugs as soon as someone adds a second line.</li></ul>
+<ul><li>Writing one <code>=</code> in a condition. To compare, write <code>==</code>: <code>if (age == 18)</code>.</li><li>Putting a semicolon at the end of the <code>if</code> line, like <code>if (age &gt;= 18);</code>. Do not add it.</li><li>Keeping the <code>else if</code> order wrong. Always write the bigger condition first.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Conditionals execute only the matching branch and skip all others.</li><li><code>if (...)</code> requires a <code>boolean</code> expression—<code>if (count = 5)</code> fails to compile, whereas <code>if (flag = true)</code> on a <code>boolean</code> compiles and mutates <code>flag</code> by mistake.</li><li>In <code>if / else if</code> chains, order narrower conditions before broader ones.</li><li>Classic <code>case:</code> blocks fall through without <code>break</code> (except on the final branch or intentionally grouped cases), while arrow <code>case -&gt;</code> arms never fall through.</li><li><code>default</code> handles any value not matched by an explicit <code>case</code>.</li></ul>
+<ul><li>The answer of a condition is only <code>true</code> or <code>false</code>.</li><li>The <code>if</code> code runs when the condition is <code>true</code>; otherwise the <code>else</code> code runs.</li><li>With <code>else if</code>, many conditions are checked one by one; only the first <code>true</code> block runs.</li><li><code>==</code> is for comparing, <code>=</code> is for putting a value in.</li><li>In <code>&amp;&amp;</code> both conditions must be <code>true</code>; in <code>||</code> one <code>true</code> is enough.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../loops/"><strong>Loops</strong></a> — Loops repeat a block while a condition holds—for manages a counter, while checks an event condition, and break/continue control flow.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>On <code>day = 1</code>, a <code>switch</code> prints both Monday and Tuesday. What is missing?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>A <code>break;</code> statement at the end of <code>case 1</code>. Without <code>break</code>, execution falls through into <code>case 2</code>.</p></div></details>
+<ol><li>Try it yourself: set <code>int number = -5;</code>. Bigger than <code>0</code> prints <code>Positive</code>, equal to <code>0</code> prints <code>Zero</code>, otherwise <code>Negative</code>.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code"><figcaption><span>NumberCheck.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NumberCheck {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// try-it-yourself program</span>
+        <span class="tok-k">int</span> number = -<span class="tok-n">5</span>;
+        <span class="tok-k">if</span> (number &gt; <span class="tok-n">0</span>) {
+            System.out.println(<span class="tok-s">&quot;Positive&quot;</span>);
+        } <span class="tok-k">else</span> <span class="tok-k">if</span> (number == <span class="tok-n">0</span>) {
+            System.out.println(<span class="tok-s">&quot;Zero&quot;</span>);
+        } <span class="tok-k">else</span> {
+            System.out.println(<span class="tok-s">&quot;Negative&quot;</span>);
+        }
+    }
+}</code></pre></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Negative</code></pre></figure>
+<p>Both conditions are false, so the <code>Negative</code> in <code>else</code> prints.</p></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>When should you use if vs switch?</summary><div class="qa__a prose"><p>Use <code>if / else if</code> for ranges and compound boolean conditions (<code>&amp;&amp;</code>, <code>||</code>). Use <code>switch</code> when branching on one variable against discrete exact values (like status codes or enums).</p></div></details>
-<details class="note qa" id="en-q2"><summary>What is switch fall-through?</summary><div class="qa__a prose"><p>In a classic <code>switch</code>, once a <code>case</code> matches, execution continues into the following cases until it hits <code>break</code> or <code>return</code>. Missing <code>break</code> is a common source of duplicate-action bugs.</p></div></details>
-<details class="note qa" id="en-q3"><summary>Can an if condition in Java be an int?</summary><div class="qa__a prose"><p>No. Java strictly requires a <code>boolean</code> expression in <code>if (...)</code>; <code>if (count)</code> fails to compile unless written as <code>if (count &gt; 0)</code>.</p></div></details>
-<details class="note qa" id="en-q4"><summary>Is default required in a switch?</summary><div class="qa__a prose"><p>In a classic <code>switch</code> statement, <code>default</code> is optional (though recommended at the end to handle unexpected values cleanly). However, <code>switch</code> expressions (which return a value) and pattern switches must be exhaustive—so they require <code>default</code> unless every possible case (such as all <code>enum</code> constants or <code>sealed</code> subtypes) is already covered.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;<code>if</code> conditions in Java require a strict <code>boolean</code> expression—<code>if (count = 5)</code> fails to compile, whereas <code>if (flag = true)</code> compiles and assigns by mistake.&quot;</li><li>&quot;Classic <code>switch</code> statements fall through subsequent cases unless terminated by <code>break</code> or <code>return</code>, while arrow <code>case -&gt;</code> prevents fall-through.&quot;</li><li>&quot;Put narrower conditions before broader ones in an <code>if / else if</code> ladder so upper branches are never shadowed.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>What is the difference between <code>=</code> and <code>==</code>?</summary><div class="qa__a prose"><p>One <code>=</code> puts a value into a variable, like <code>age = 20;</code>. Two <code>==</code> compares two values and gives <code>true</code> or <code>false</code>, like <code>age == 20</code>.</p></div></details>
+<details class="note qa" id="en-q2"><summary>Why is order important in an <code>else if</code> chain?</summary><div class="qa__a prose"><p>It stops after the first <code>true</code> block runs. So <code>marks &gt;= 90</code> is written before <code>marks &gt;= 50</code>.</p></div></details>
+<details class="note qa" id="en-q3"><summary>What is the difference between <code>&amp;&amp;</code> and <code>||</code>?</summary><div class="qa__a prose"><p>In <code>&amp;&amp;</code>, the answer is <code>true</code> only when both conditions are <code>true</code>. In <code>||</code>, the answer is <code>true</code> when even one condition is <code>true</code>.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../reading-input/"><span>Previous</span><strong>Reading Input</strong></a><a class="pager__next" href="../loops/"><span>Next</span><strong>Loops</strong></a></nav>
     </div>

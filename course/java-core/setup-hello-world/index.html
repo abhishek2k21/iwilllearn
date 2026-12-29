@@ -147,24 +147,26 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Java code chalane se pehle computer par Java lagana padta hai. Bina iske koi program nahi chalega. Is chapter mein hum JDK 21 install karenge, check karenge ki woh sahi laga hai, aur apna pehla program chalayenge. Yeh program chal gaya to samjho setup sahi hai.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li><strong>Java aur <code>.java</code> file</strong> — Java woh language hai jisme hum code likhte hain, aur code <code>.java</code> naam wali file mein hota hai.</li><li><strong>JDK 21</strong> — Java ka woh version hai jo is course mein use hoga, jisme code chalane ke tools hain.</li><li><strong>Terminal aur command</strong> — terminal woh window hai jahan hum type karke computer ko order dete hain; us order ko command kehte hain.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong>JDK ka matlab hai Java Development Kit.</strong> Yeh woh packet hai jisme Java code likhne aur chalane ke tools hote hain. Isme do main tools hain: <code>javac</code> tumhara code check karke <code>.class</code> file banata hai, aur <code>java</code> us file ko chalata hai. <strong>Hello World</strong> sabse chhota Java program hai jo sirf ek line print karta hai. Yeh chal jaye to matlab JDK sahi kaam kar raha hai.</p>
+<p><strong>JDK ka matlab hai Java Development Kit.</strong> Yeh woh packet hai jisme Java code likhne aur chalane ke tools hote hain. Isme do main tools hain: <code>javac</code> tumhara code check karke <code>.class</code> file banata hai — is check ko compile karna kehte hain, aur <code>java</code> us file ko chalata hai. <strong>Hello World</strong> sabse chhota Java program hai jo sirf ek line print karta hai. Yeh chal jaye to matlab JDK sahi kaam kar raha hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
 <p>Setup ke steps ek ek karke karo:</p>
-<ol><li><strong>Eclipse Temurin 21</strong> ya <strong>Oracle JDK 21</strong> download karo. Version 21 hi lena hai.</li><li>Use install karo.</li><li>Ek <strong>naya terminal</strong> kholo. Agar terminal pehle se khula hai to use band karke dobara kholo, kyunki purana terminal purani setting rakhta hai.</li><li>Yeh command chalao:</li></ol>
+<ol><li><strong>Eclipse Temurin 21</strong> ya <strong>Oracle JDK 21</strong> download karo. Version 21 hi lena hai.</li><li>Use install karo, matlab computer par laga do taaki woh use ho sake.</li><li>Ek <strong>naya terminal</strong> kholo. Agar terminal pehle se khula hai to use band karke dobara kholo, kyunki purana terminal purani setting rakhta hai.</li><li>Yeh command chalao:</li></ol>
 <figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>java -version</code></pre></figure>
 <p>Sample output aisa aayega. Tumhara chhota number thoda alag ho sakta hai, lekin 21 zaroor hona chahiye:</p>
 <figure class="code code--out"><figcaption><span>Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>openjdk version &quot;21.0.5&quot; 2024-10-15 LTS</code></pre></figure>
 <ol start="5"><li>Ab yeh command chalao:</li></ol>
 <figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>javac -version</code></pre></figure>
 <p>Output <code>javac 21.0.5</code> jaisa aayega.</p>
-<p>Agar <code>javac</code> par &quot;command not found&quot; aaye, to ya JDK sahi se install nahi hua hai, ya sirf runtime install hai. JDK 21 dobara install karo aur naya terminal khol kar phir check karo.</p>
+<p>Agar <code>javac</code> par &quot;command not found&quot; aaye, to ya JDK sahi se install nahi hua hai, ya sirf runtime install hai. Runtime matlab sirf program chalane wala hissa, jisme code check karne wala <code>javac</code> nahi hota. JDK 21 dobara install karo aur naya terminal khol kar phir check karo.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Command</th><th scope="col">Kaam</th></tr></thead><tbody><tr><th scope="row"><code>javac Hello.java</code></th><td>Code check karke <code>Hello.class</code> file banata hai</td></tr><tr><th scope="row"><code>java Hello</code></th><td><code>Hello.class</code> file ko chalata hai</td></tr><tr><th scope="row"><code>java -version</code></th><td>Install hua Java version dikhata hai</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Ek file banao jiska naam <code>Hello.java</code> ho. Usme yeh code likho:</p>
+<p>Code likhne wale app (text editor) mein ek file banao jiska naam <code>Hello.java</code> ho. Usme yeh poora code likho:</p>
 <figure class="code"><figcaption><span>Hello.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Hello {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// Yeh line screen par text dikhati hai</span>
@@ -174,8 +176,8 @@
 <p>Output:</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello</code></pre></figure>
 <p>Har line ka matlab:</p>
-<ul><li><code>public class Hello {</code> — program ka naam <code>Hello</code> hai. File ka naam bhi <code>Hello.java</code> hona chahiye, dono bilkul ek jaise.</li><li><code>public static void main(String[] args) {</code> — program yahan se shuru hota hai.</li><li><code>System.out.println(&quot;Hello&quot;);</code> — screen par <code>Hello</code> print hota hai.</li><li>Dono <code>}</code> upar khule hue hisso ko band karte hain.</li></ul>
-<p>Ab terminal mein woh folder kholo jahan file hai, aur yeh do commands chalao:</p>
+<ul><li><code>public class Hello {</code> — <code>class</code> code ko ek naam ke andar rakhti hai; yahan naam <code>Hello</code> hai, isliye file ka naam bhi bilkul <code>Hello.java</code> hoga.</li><li><code>public static void main(String[] args) {</code> — program yahan se shuru hota hai. <code>String[] args</code> bahar se aane wale words ki jagah hai; abhi hum use nahi kar rahe.</li><li><code>System.out.println(&quot;Hello&quot;);</code> — screen par <code>Hello</code> print hota hai.</li><li>Dono <code>}</code> upar khule hue hisso ko band karte hain.</li></ul>
+<p>Ab terminal mein woh folder (file rakhne wali jagah) kholo jahan file hai, aur yeh do commands chalao:</p>
 <figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>javac Hello.java
 java Hello</code></pre></figure>
 <p>Pehli command <code>Hello.class</code> file banati hai. Dusri command program chalati hai. Dhyaan do: <code>java</code> ke saath sirf <code>Hello</code> likhte hain, <code>Hello.class</code> nahi.</p>
@@ -240,24 +242,26 @@ Setup sahi hai</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Before you can run Java code, Java has to be installed on the computer. Without it, no program will run. In this chapter we will install JDK 21, check that it is installed correctly, and run our first program. If this program runs, the setup is correct.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li><strong>Java and the <code>.java</code> file</strong> — Java is the language we write code in, and the code sits in a file whose name ends in <code>.java</code>.</li><li><strong>JDK 21</strong> — the Java version this course uses, with the tools for running code.</li><li><strong>Terminal and command</strong> — the terminal is the window where we type orders for the computer; one such order is called a command.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p><strong>JDK means Java Development Kit.</strong> It is the package that has the tools for writing and running Java code. It has two main tools: <code>javac</code> checks your code and makes a <code>.class</code> file, and <code>java</code> runs that file. <strong>Hello World</strong> is the smallest Java program; it only prints one line. If it runs, the JDK is working correctly.</p>
+<p><strong>JDK means Java Development Kit.</strong> It is the package that has the tools for writing and running Java code. It has two main tools: <code>javac</code> checks your code and makes a <code>.class</code> file — this checking is called compiling, and <code>java</code> runs that file. <strong>Hello World</strong> is the smallest Java program; it only prints one line. If it runs, the JDK is working correctly.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
 <p>Do the setup steps one by one:</p>
-<ol><li>Download <strong>Eclipse Temurin 21</strong> or <strong>Oracle JDK 21</strong>. The version must be 21.</li><li>Install it.</li><li>Open a <strong>new terminal</strong>. If a terminal is already open, close it and open it again, because the old terminal keeps the old setting.</li><li>Run this command:</li></ol>
+<ol><li>Download <strong>Eclipse Temurin 21</strong> or <strong>Oracle JDK 21</strong>. The version must be 21.</li><li>Install it, which means put it on the computer so it can be used.</li><li>Open a <strong>new terminal</strong>. If a terminal is already open, close it and open it again, because the old terminal keeps the old setting.</li><li>Run this command:</li></ol>
 <figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>java -version</code></pre></figure>
 <p>The sample output looks like this. Your small number may be a little different, but 21 must be there:</p>
 <figure class="code code--out"><figcaption><span>Text</span><button type="button" data-copy>Copy</button></figcaption><pre><code>openjdk version &quot;21.0.5&quot; 2024-10-15 LTS</code></pre></figure>
 <ol start="5"><li>Now run this command:</li></ol>
 <figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>javac -version</code></pre></figure>
 <p>The output will look like <code>javac 21.0.5</code>.</p>
-<p>If <code>javac</code> says &quot;command not found&quot;, either the JDK is not installed correctly, or only the runtime is installed. Install JDK 21 again, open a new terminal, and check again.</p>
+<p>If <code>javac</code> says &quot;command not found&quot;, either the JDK is not installed correctly, or only the runtime is installed. The runtime is only the part that runs programs; it does not have <code>javac</code>, the tool that checks code. Install JDK 21 again, open a new terminal, and check again.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><code>javac Hello.java</code></th><td>Checks the code and makes the <code>Hello.class</code> file</td></tr><tr><th scope="row"><code>java Hello</code></th><td>Runs the <code>Hello.class</code> file</td></tr><tr><th scope="row"><code>java -version</code></th><td>Shows the installed Java version</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>Make a file named <code>Hello.java</code>. Write this code in it:</p>
+<p>In an app for writing code (a text editor), make a file named <code>Hello.java</code>. Write this full code in it:</p>
 <figure class="code"><figcaption><span>Hello.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Hello {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// This line shows text on the screen</span>
@@ -267,8 +271,8 @@ Setup sahi hai</code></pre></figure>
 <p>Output:</p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello</code></pre></figure>
 <p>What each line means:</p>
-<ul><li><code>public class Hello {</code> — the name of the program is <code>Hello</code>. The file name must also be <code>Hello.java</code>, exactly the same.</li><li><code>public static void main(String[] args) {</code> — the program starts from here.</li><li><code>System.out.println(&quot;Hello&quot;);</code> — <code>Hello</code> is printed on the screen.</li><li>The two <code>}</code> lines close the parts opened above.</li></ul>
-<p>Now open the folder that has the file in the terminal, and run these two commands:</p>
+<ul><li><code>public class Hello {</code> — a <code>class</code> holds code under one name; here the name is <code>Hello</code>, so the file name must be exactly <code>Hello.java</code>.</li><li><code>public static void main(String[] args) {</code> — the program starts from here. <code>String[] args</code> is the place for words coming from outside; we are not using it yet.</li><li><code>System.out.println(&quot;Hello&quot;);</code> — <code>Hello</code> is printed on the screen.</li><li>The two <code>}</code> lines close the parts opened above.</li></ul>
+<p>Now open the folder (the place that holds the file) that has the file in the terminal, and run these two commands:</p>
 <figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>javac Hello.java
 java Hello</code></pre></figure>
 <p>The first command makes the <code>Hello.class</code> file. The second command runs the program. Note: with <code>java</code> we write only <code>Hello</code>, not <code>Hello.class</code>.</p>

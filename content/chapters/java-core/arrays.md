@@ -13,201 +13,148 @@ interview:
 
 ## Why it matters
 
-Ande wali tray mein khaane fixed hote hain, har khaana apni jagah se milta hai, aur ek anda extra rakhne ke liye tray badi nahi hoti. Nayi tray leni padti hai. Array bhi waisi hi fixed-size line hai, bas khaanon ki jagah index se milne wale elements hote hain.
+Paanch subjects ke marks rakhne hain. Bina array ke paanch alag variable banane padenge: `marks1`, `marks2`, aur aise hi. Array me ek hi naam ke andar saari values aa jati hain. Phir loop laga kar sab ek-ek karke print kar sakte hain. Code chhota aur saaf rehta hai.
 
-Agar aapke paas 5 subjects ke marks hain, to `mark1`, `mark2`, `mark3`... alag variables mein rakh kar aap unpar loop nahi chala sakte—ab socho 500 records hon to kya hoga. Arrays iska solution hain, par shuruat mein do cheezein lagbhag sabko surprise karti hain: `marks[marks.length]` bina kisi error ke compile ho jaata hai aur phir runtime par `ArrayIndexOutOfBoundsException` se crash hota hai, aur `System.out.println(marks)` numbers ke bajaye `[I@4617c264` jaisa kuch print kar deta hai.
+### Pehle ye 3 baatein
 
-Ek baar aap memory mein array ka layout samajh lo aur yeh jaan lo ki index `0` se kyun shuru hota hai, to yeh dono baatein bilkul clear ho jayengi.
+- Variable ek naam hai jisme value store hoti hai, aur type batata hai value kis tarah ki hai; `int age = 17;` me type `int` hai.
+- `int` ka matlab hai poora number, bina decimal ke, jaise `17` ya `80`.
+- `for` loop matlab ek code ko baar-baar chalana; `for (int i = 0; i < 3; i++)` me `i` `0`, phir `1`, phir `2` hota hai.
 
 ## Definition
 
-**Array** ek fixed-size, indexed container hai jo ek hi type ki values ko ek variable name ke andar rakhta hai (primitive arrays ko JVM aam taur par contiguous rakhta hai, jabki object aur 2D arrays alag-alag allocated objects ke references store karte hain).
-
-Wait—index `1` ke bajaye `0` se kyun shuru hota hai? Kyunki andar se index ek *offset* (doori) hai array ke starting address se. Pehla element base address se `0` kadam door hota hai, isliye uska index `0` hai, aur aakhri valid slot hamesha `length - 1` par hota hai. Dhyan rakhna ki `length` ek **field** hai (parentheses nahi lagte), aur ek baar array ban gaya to uska size badal nahi sakta.
+Array ek hi naam ke andar kai values rakhta hai. Saari values ek hi type ki hoti hain, jaise saare `int`. Har value ka ek number hota hai, use index kehte hain. Index `0` se shuru hota hai, `1` se nahi. Array banate time jitni values daal di, size utna hi fix ho jata hai. Baad me nayi value jod nahi sakte. `length` batata hai ki array me kul kitni values hain.
 
 ## How it works
 
-### Array banana, defaults, aur `length` index kyun nahi hai
+Pehle ek chhota array banao aur uski values dekho.
 
-Array aap do tareekon se bana sakte ho:
-- Literal ke saath `int[] marks = { 72, 81, 69 };`, jo ek hi step mein memory banata aur values bhar deta hai.
-- `new int[3]` ke saath, jo 3 khaali slots banata hai aur Java ke defaults bhar deta hai (`0` numbers ke liye, `false` `boolean` ke liye, `null` `String` jaise objects ke liye).
+```java Marks.java run
+public class Marks {
+        // chhota program, output neeche hai
+    public static void main(String[] args) {
+        int[] marks = {80, 90, 70};
+        System.out.println(marks[0]);
+        System.out.println(marks[1]);
+        System.out.println(marks.length);
+    }
+}
+```
 
-Loop chalate waqt hamesha `for (int i = 0; i < marks.length; i++)` likho. Yahan 90% log `<=` lagane ki galti karte hain, jisse loop `marks[marks.length]` par pahunch kar crash ho jaata hai. Grid ya matrix ke liye `int[][] grid` arrays ka array hota hai (`grid[row][col]`).
+```output
+80
+90
+3
+```
 
-:::diagram
-title: Paanch marks, index zero se shuru
-caption: Pehla mark index 0 par hai aur aakhri index 4 par. length 5 hai aur yeh koi slot nahi hai jise aap mark ki tarah padh sako.
-lane: "[0] 72" | "[1] 81" | "[2] 69" | "[3] 90" | "[4] 77"
-:::
+Har nayi line ka matlab:
 
-### `System.out.println(marks)` `[I@...` kyun print karta hai
+- `int[] marks = {80, 90, 70};` — `marks` naam ka array bana. `int[]` ka matlab hai: `int` values ka array. `{ }` ke andar teen values hain: `80`, `90`, `70`.
+- `System.out.println(marks[0]);` — `marks[0]` matlab pehli value. Index `0` se shuru hota hai, isliye `80` print hua.
+- `System.out.println(marks[1]);` — `marks[1]` matlab dusri value, `90` print hua.
+- `System.out.println(marks.length);` — `marks.length` matlab kul kitni values hain. Teen values hain, isliye `3` print hua. Dhyan do, `length` ke baad brackets `()` nahi lagte.
 
-Java mein array variable ke paas numbers nahi hote—uske paas heap memory mein pade array object ka **reference** (address) hota hai. Isliye seedha `marks` print karne par Java uska internal type (`[I` matlab `int[]`) aur hash code print kar deta hai.
+Index aur value ka table yaad karo:
 
-Asli elements dekhne ke liye `Arrays.toString(marks)` (ya 2D array ke liye `Arrays.deepToString(grid)`) use karo. `java.util.Arrays` aapko `Arrays.sort(arr)` (in-place sort), `Arrays.binarySearch(arr, key)` (**sorted** array mein search—milne par index aur na milne par `-(insertionPoint) - 1` deta hai), `Arrays.fill(arr, val)`, aur `Arrays.copyOf(arr, newLen)` (naya resized copy, extra slots `0`/`null` ke saath) bhi deta hai.
+| Index | Value |
+| --- | --- |
+| `marks[0]` | `80` |
+| `marks[1]` | `90` |
+| `marks[2]` | `70` |
 
-| | `==` | `Arrays.equals(a, b)` |
-| --- | --- | --- |
-| Kya check karta hai | Memory mein same array object | Same length aur order mein matching elements |
-| Syntax | `marks == again` | `Arrays.equals(marks, again)` |
-| Common pitfall | Do identical arrays `false` dete hain | 2D arrays par `deepEquals` ki jagah `equals` lagana |
+Teen values hain, lekin last index `2` hai, `3` nahi. Kyunki ginti `0` se shuru hoti hai. Last index hamesha `length - 1` hota hai.
 
-Ab dekho hota kya hai: agar memory mein do alag arrays mein `{ 69, 72, 81 }` rakha hai, to dono ke addresses alag honge, isliye `marks == again` `false` dega. Contents compare karne ke liye `Arrays.equals` use karo, aur jab dynamically grow hone wali list chahiye ho tab `ArrayList` (aage ke chapter mein) lo.
+Value badalna bhi easy hai. `marks[1] = 95;` likhne se dusri value `90` se badal kar `95` ho jayegi. Size wahi rahega, sirf value badlegi.
 
 ## Example
 
-Pehle array index karo, `length` padho, aur loop mein sabhi elements sum karo.
+Ab loop laga kar saari values print karo. Yahi array ka sabse zyada use hai.
 
-```java SubjectMarks.java run
-public class SubjectMarks {
+```java PrintMarks.java run
+public class PrintMarks {
+        // chhota program, output neeche hai
     public static void main(String[] args) {
-        // Index 0 is the first subject; length is not a slot
-        int[] marks = { 72, 81, 69, 90, 77 };
-        System.out.println(marks[0]);
-        System.out.println(marks.length);
-        int total = 0;
+        int[] marks = {80, 90, 70, 60};
         for (int i = 0; i < marks.length; i++) {
-            total = total + marks[i];
+            System.out.println(marks[i]);
         }
-        System.out.println(total);
     }
 }
 ```
 
-**Expected output**
-
 ```output
-72
-5
-389
+80
+90
+70
+60
 ```
 
-`marks[0]` `72` hai, `marks.length` `5` hai, aur loop `0` se `4` tak sum karta hai.
+Har line ka matlab:
 
-Ab `java.util.Arrays` helpers (`toString`, `sort`, `binarySearch`, `fill`, `copyOf`, `copyOfRange`, `equals`) dekho.
+- `int[] marks = {80, 90, 70, 60};` — chaar values wala array bana. `marks.length` ki value `4` hai.
+- `for (int i = 0; i < marks.length; i++) {` — `i` `0` se shuru hoga. Condition hai `i < 4`. Har baar `i` 1 badhega.
+- `System.out.println(marks[i]);` — `i` jo bhi hai, us index wali value print hogi.
 
-```java ArrayTools.java run
-import java.util.Arrays;
+Step by step dekho. `i` `0` par `marks[0]` yani `80` print hua. `i` `1` par `marks[1]` yani `90` print hua. `i` `2` par `70` aur `i` `3` par `60` print hua. Phir `i` `4` ho gaya. Condition `4 < 4` `false` hai, loop ruk gaya.
 
-public class ArrayTools {
-    public static void main(String[] args) {
-        int[] marks = { 72, 81, 69 };
-        // toString shows the numbers; println on the array itself does not
-        System.out.println(Arrays.toString(marks));
-        Arrays.sort(marks);
-        System.out.println(Arrays.toString(marks));
-        System.out.println(Arrays.binarySearch(marks, 72));
-        int[] blank = new int[3];
-        Arrays.fill(blank, 7);
-        System.out.println(Arrays.toString(blank));
-        System.out.println(Arrays.toString(Arrays.copyOf(marks, 5)));
-        System.out.println(Arrays.toString(Arrays.copyOfRange(marks, 0, 2)));
-        int[] again = { 69, 72, 81 };
-        System.out.println(marks == again);
-        System.out.println(Arrays.equals(marks, again));
-    }
-}
-```
-
-**Expected output**
-
-```output
-[72, 81, 69]
-[69, 72, 81]
-1
-[7, 7, 7]
-[69, 72, 81, 0, 0]
-[69, 72]
-false
-true
-```
-
-`copyOfRange(marks, 0, 2)` index `2` se pehle ruk jaata hai; `==` `false` hai jabki `Arrays.equals` `true` hai.
-
-Aakhir mein 2D array access karo aur `Arrays.deepToString` se print karo.
-
-```java MarksGrid.java run
-import java.util.Arrays;
-
-public class MarksGrid {
-    public static void main(String[] args) {
-        // A 2D array is an array of arrays
-        int[][] grid = { { 1, 2 }, { 3, 4 } };
-        System.out.println(grid[1][0]);
-        System.out.println(Arrays.deepToString(grid));
-    }
-}
-```
-
-**Expected output**
-
-```output
-3
-[[1, 2], [3, 4]]
-```
-
-`grid[1][0]` row `1`, column `0` (`3`) padhta hai.
-
-### Khud try karo
-
-`{ 72, 81, 69, 90, 77 }` par `marks[marks.length - 1]` kya print karega, aur `marks[marks.length]` par kya hoga?
-
-:::answer
-`marks[marks.length - 1]` (`marks[4]`) `77` print karega. `marks[marks.length]` (`marks[5]`) runtime par `ArrayIndexOutOfBoundsException` throw karega.
-:::
+Ek warning. `marks[4]` likhne ki koshish mat karo. Index sirf `0` se `3` tak hai. `marks[4]` par program error dekar ruk jayega. Is error ka naam hai `ArrayIndexOutOfBoundsException`. Matlab simple hai: index range se bahar gaya. Isi liye loop me `i < marks.length` likhte hain, `i <= marks.length` nahi.
 
 ## Common mistakes
 
-- `marks[1]` ko pehla element samajhna, jisse `marks[0]` chhoot jaata hai.
-- Loop mein `i <= marks.length` likhna, jo end ke ek slot aage jaakar runtime par crash hota hai.
-- `marks.length()` likhna—array par `length` ek field hai, method nahi.
-- `==` se do arrays compare karna, jo contents ke bajaye memory reference check karta hai; iski jagah `Arrays.equals` use karo.
+- Index `1` se shuru samajhna. Pehli value `marks[0]` hai, `marks[1]` dusri value hai.
+- Loop me `i <= marks.length` likhna. Last baar `i` length ke barabar ho jayega aur index range se bahar chala jayega. Sahi hai `i < marks.length`.
+- `marks.length()` brackets ke saath likhna. Array me `length` ke baad brackets nahi lagte. Sahi hai `marks.length`.
 
 ## Summary
 
-- Array ek hi naam ke andar same-type values ki fixed-size row rakhta hai.
-- Indexing 0-based hoti hai, aur aakhri valid slot `length - 1` par hota hai.
-- `arr.length` (bina parentheses) slot count deta hai; naye arrays `0`, `false`, ya `null` se initialize hote hain.
-- `java.util.Arrays` (`toString`, `sort`, `binarySearch`, `copyOf`, `equals`) se arrays inspect, sort, copy, aur compare karo.
-- Arrays in-place grow nahi ho sakte; zyada space ke liye naya array (`Arrays.copyOf`) banao.
+- Array ek naam ke andar kai values rakhta hai, saari ek hi type ki.
+- `int[] marks = {80, 90, 70};` aise array banta hai.
+- Index `0` se shuru hota hai; pehli value `marks[0]` hai.
+- `marks.length` kul values ki ginti deta hai, bina brackets ke.
+- Loop me `i < marks.length` likhne se saari values surakshit print hoti hain.
 
 ## Practice
 
-1. Aap `String[] seats = new String[3];` declare karke `seats[0]` print karte ho. Kya print hoga, aur kyun?
+1. Khud try karo: `int[] prices = {10, 20, 30};` banao. `for` loop laga kar teeno prices ek-ek line me print karo. Condition me `prices.length` use karo.
 
 :::answer
-`null` print hoga kyunki naye object arrays ke har slot mein default `null` hota hai, `""` nahi.
+```java Prices.java run
+public class Prices {
+    public static void main(String[] args) {
+        // khud try wala program
+        int[] prices = {10, 20, 30};
+        for (int i = 0; i < prices.length; i++) {
+            System.out.println(prices[i]);
+        }
+    }
+}
+```
+
+```output
+10
+20
+30
+```
+
+`i` `0`, `1`, `2` hua aur teeno values print huin. `i` `3` hote hi condition `3 < 3` `false` ho gayi aur loop ruk gaya.
 :::
 
 ## Interview Q&A
 
 :::qa
-Agar arr[arr.length] access karein to kya hota hai?
+Array ka index `0` se kyun shuru hota hai?
 ---
-Aksar compile ho jaata hai kyunki compiler runtime bounds track nahi karta, lekin runtime par JVM `ArrayIndexOutOfBoundsException` throw karti hai kyunki valid indexes `0` se `arr.length - 1` tak hote hain.
+Java me array ka pehla index hamesha `0` hota hai. Isliye teen values wale array ke index `0`, `1`, `2` hote hain aur last index `length - 1` hota hai.
 :::
 
 :::qa
-== aur Arrays.equals() mein kya farak hai?
+`marks.length` kya deta hai?
 ---
-`==` check karta hai ki dono variables memory mein ek hi array object ko point kar rahe hain ya nahi, jabki `Arrays.equals(a, b)` check karta hai ki dono ki length aur order mein elements same hain ya nahi.
+Array me kul kitni values hain, woh ginti deta hai. Iske baad brackets `()` nahi lagte.
 :::
 
 :::qa
-Kya array ko in-place resize kar sakte hain?
+`ArrayIndexOutOfBoundsException` kab aata hai?
 ---
-Nahi. Array ki length banne par fix ho jaati hai. Resize karne ke liye naya array allocate karke copy karna padta hai (`Arrays.copyOf`), ya `ArrayList` use karna hota hai.
+Jab index range se bahar ho, jaise chaar values wale array me `marks[4]` padhne ki koshish. Loop me `i < marks.length` likhne se yeh error nahi aata.
 :::
-
-:::qa
-Naye allocate kiye gaye array mein default values kya hoti hain?
----
-Numeric arrays (`int[]`, `double[]`) `0` / `0.0`, `boolean[]` `false`, aur object arrays (`String[]`) `null` se initialize hote hain.
-:::
-
-### Interview me ye bolo:
-
-- "Java array fixed size ka indexed object hota hai jiske valid indexes `0` se `array.length - 1` tak hote hain."
-- "`new` se array banane par har slot mein type ki default value (`0`, `false`, ya `null`) apne aap bhar jaati hai."
-- "Array print karne ke liye `Arrays.toString` aur values compare karne ke liye `Arrays.equals` use karte hain kyunki `==` sirf reference check karta hai."

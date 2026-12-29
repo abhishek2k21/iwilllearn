@@ -15,6 +15,12 @@ interview:
 
 Values store karna kaafi nahi hai. Unse hisaab bhi karna padta hai: total, average, bacha hua paisa. Aur yeh bhi check karna padta hai ki ek number dusre se bada hai ya barabar. Yeh kaam operators karte hain. Is chapter me sirf roz wale operators hain.
 
+### Pehle ye 3 baatein
+
+- Variable ek naam hai jisme value store hoti hai, jaise `a` me `17` (`int a = 17;`).
+- Type batata hai value kaisi hogi: `int` poora number, `double` decimal, `boolean` sirf `true` (sahi) ya `false` (galat).
+- Program `main` se start hota hai (class/main lines aise hi likho); `System.out.println(...)` jawab screen par print karta hai.
+
 ## Definition
 
 Operator ek nishan hai jo values par kaam karke nayi value banata hai. `+` jodta hai, `-` ghatata hai, `*` guna karta hai, `/` bhaag deta hai aur `%` bhaag ke baad bacha hua hissa deta hai. Kuch operator do values ko compare karte hain aur jawab `true` ya `false` dete hain. `=` value daalta hai. `==` check karta hai ki do values barabar hain ya nahi. Yeh dono alag hain, aur yahi sabse zyada confuse karta hai.

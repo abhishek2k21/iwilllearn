@@ -13,212 +13,164 @@ interview:
 
 ## Why it matters
 
-A runner circles the ground until the lap count is complete; every lap follows the same path, only the count changes. A loop is that run: the same code repeats, and the moment the condition turns false, the running stops.
+The same work has to be done again and again. To print 1 to 5 without a loop, you need five `println` lines. A loop runs the same code again and again.
 
-Nobody wants to copy-paste the same 5 lines of code fifty times—and if the logic changes later, you would have to hunt down all fifty copies. Loops solve that, though they come with two classic headaches: forgetting to update a `while` condition so a background worker spins at 100% CPU forever, or writing `<` instead of `<=` and silently skipping the last invoice in a batch.
+### First, these 3 things
 
-Once you can trace each pass of a loop in your head, you can process collections, write retry logic, and catch off-by-one bugs before you even hit run.
+- A variable is a name that stores a value; after `int i = 1;`, `i = 2;` changes it.
+- A comparison means comparing two values; its answer is only `true` or `false`, like `i <= 5`.
+- `i++` means increase the value of `i` by 1; it is the same as writing `i = i + 1;`.
 
 ## Definition
 
-A **loop** repeats a block of code as long as a condition stays `true`, and exits the moment that condition becomes `false`.
-
-Java gives you a few flavors for different jobs: **`for`** puts initialization, condition, and update in one header (great when you know the count), **`while`** checks a condition before each pass, and **`do-while`** runs the body once before checking the condition.
+A loop runs one piece of code again and again. Each time, the condition is checked first. If it is `true`, the code runs, then the condition is checked again. When it becomes `false`, the loop stops. If you know how many times to run, use `for`. If you stop based on a condition, use `while`.
 
 ## How it works
 
-### Let's trace a `for` loop step by step
+First, print 1 to 5 with a `for` loop.
 
-Look at `for (int i = 1; i <= 3; i++)`. Beginners often think all three parts run together on every pass, so let's trace the exact order:
-
-1. **Initialization** (`int i = 1`) runs **only once** at the very start.
-2. **Condition** (`i <= 3`) is checked *before* entering the body. If it is `false` on the first check, the body never runs at all.
-3. **Body** executes.
-4. **Update** (`i++`) runs *after* the body finishes, and then Java jumps back to step 2.
-
-Why does `while` exist if `for` already does all this? Because sometimes you don't have a neat counter—you are waiting for a user to type `-1`, or reading lines until a file ends. In a `while` loop, you are responsible for updating whatever the condition checks inside the body; forget that update and you get an **infinite loop**.
-
-Inside any loop, `break` exits the innermost enclosing loop immediately, while `continue` skips the remaining lines of the current pass and jumps straight to the next iteration. When you place one loop inside another—a **nested loop**—the inner loop runs from start to finish on *every single pass* of the outer loop, so `R` outer rows times `C` inner columns executes the inner body `R * C` times.
-
-### Four loop styles at a glance
-
-| | `for` | `while` | `do-while` | Enhanced `for` |
-| --- | --- | --- | --- | --- |
-| Best for | Known iteration count or index | Stopping on an event/sentinel | Must run at least once | Every item, no index needed |
-| Syntax | `for (int i = 0; i < n; i++)` | `while (cups <= 3)` | `do { } while (cups <= 3);` | `for (int mark : marks)` |
-| Common pitfall | `<` vs `<=` off-by-one | Infinite loop if update missed | Missing `;` after `while (...)` | Cannot modify array by index `i` |
-
-Notice how `do-while` ends with a semicolon `;` after `while (...)`—that is a small syntax detail people often trip over.
-
-## Example
-
-First, use `for` for a fixed count (`1` through `3`).
-
-```java Overs.java run
-public class Overs {
+```java Count.java run
+public class Count {
+        // small program, output is below
     public static void main(String[] args) {
-        // The counter moves, the body repeats
-        for (int over = 1; over <= 3; over++) {
-            System.out.println("Over " + over);
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(i);
         }
     }
 }
 ```
-
-**Expected output**
-
-```output
-Over 1
-Over 2
-Over 3
-```
-
-Notice that changing `<=` to `<` would stop at `2` and drop `Over 3`.
-
-Next, read sentinel input with `while` until `-1` arrives (`stdin: 10`, `20`, `-1`).
-
-```java SentinelSum.java run stdin:10|20|-1
-import java.util.Scanner;
-
-public class SentinelSum {
-    public static void main(String[] args) {
-        // -1 is the signal to stop, not a mark to add
-        Scanner scanner = new Scanner(System.in);
-        int sum = 0;
-        int value = scanner.nextInt();
-        while (value != -1) {
-            sum = sum + value;
-            value = scanner.nextInt();
-        }
-        System.out.println(sum);
-    }
-}
-```
-
-**Expected output**
-
-```output
-30
-```
-
-`-1` acts as a stop signal—it ends the loop without getting added to `sum`.
-
-Finally, see `continue` (skips `3`) and `break` (exits at `5`).
-
-```java BreakDemo.java run
-public class BreakDemo {
-    public static void main(String[] args) {
-        // break leaves the loop; continue skips the rest of this pass
-        for (int n = 1; n <= 5; n++) {
-            if (n == 3) {
-                continue;
-            }
-            if (n == 5) {
-                break;
-            }
-            System.out.println(n);
-        }
-    }
-}
-```
-
-**Expected output**
 
 ```output
 1
 2
+3
 4
+5
 ```
 
-`continue` skips `System.out.println(n)` when `n` is `3`, and `break` exits the loop completely before `5` ever prints.
+The `for` line has three parts. They are separated by semicolons `;`:
 
-Next, use a nested `for` loop to print a compact `2 x 3` seat grid (`2` rows, `3` seats per row).
+| Part | Meaning | When it runs |
+| --- | --- | --- |
+| `int i = 1` | `i` starts from `1` | Only once, at the very start |
+| `i <= 5` | Condition: is `i` 5 or smaller | Every time, before the code runs |
+| `i++` | Increase `i` by 1 | Every time, after the code runs |
 
-```java SeatGrid.java run
-public class SeatGrid {
+`i` starts at `1`. `1 <= 5` is true, `1` prints, and `i++` makes `i` become `2`. In the same way `2`, `3`, `4`, `5` print. When `i` becomes `6`, `6 <= 5` is false and the loop stops.
+
+The same work with `while`. It has only the condition; the start comes before it, `i++` inside it.
+
+```java
+int i = 1;
+while (i <= 5) {
+    System.out.println(i);
+    i++;
+}
+```
+
+- `int i = 1;` — `i` starts before the loop.
+- `while (i <= 5) {` — if the condition is `true`, the code inside runs.
+- `System.out.println(i);` — the current value of `i` prints.
+- `i++;` — `i` increases by 1. This line is the most important.
+
+Warning: if you forget `i++`, `i` stays `1`, the condition stays `true`, and the loop never stops. This is an infinite loop. Stop the program and check `i++`.
+
+## Example
+
+Now find the sum of 1 to 5. Sum means total.
+
+```java Sum.java run
+public class Sum {
+        // small program, output is below
     public static void main(String[] args) {
-        // Outer loop picks the row; inner loop finishes all 3 seats
-        for (int row = 1; row <= 2; row++) {
-            for (int seat = 1; seat <= 3; seat++) {
-                if (seat > 1) {
-                    System.out.print(" ");
-                }
-                System.out.print("R" + row + "S" + seat);
-            }
-            System.out.println();
+        int sum = 0;
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(i);
+            sum = sum + i;
+        }
+        System.out.println("Sum: " + sum);
+    }
+}
+```
+
+```output
+1
+2
+3
+4
+5
+Sum: 15
+```
+
+What each line means:
+
+- `int sum = 0;` — `sum` is created before the loop. The total collects here.
+- `for (int i = 1; i <= 5; i++) {` — `i` runs from `1` to `5`, increasing by 1 each time.
+- `System.out.println(i);` — `i` prints: `1`, `2`, up to `5`.
+- `sum = sum + i;` — `i` is added to the old `sum` and put back into `sum`.
+- `System.out.println("Sum: " + sum);` — after the loop, the total prints.
+
+`sum` grows like this: `0`, then `1`, `3`, `6`, `10`, and finally `15`. So `Sum: 15` prints.
+
+## Common mistakes
+
+- Forgetting `i++` in a `while` loop. The condition stays `true` forever and the loop never stops. This is an infinite loop.
+- Using the wrong sign, like `i < 5` for 1 to 5. Only 1 to 4 prints. Correct is `i <= 5`.
+- Creating `sum` inside the loop. Every time, `sum` becomes `0` again. Create it before the loop.
+
+## Summary
+
+- A loop runs one piece of code again and again, as long as the condition is `true`.
+- In a `for` loop, the start, the condition, and `i++` are in one line.
+- In a `while` loop, there is only the condition; the start is written before it and `i++` inside it.
+- Forgetting `i++` makes an infinite loop, which never stops.
+- A variable that collects a total, like `sum`, is created before the loop.
+
+## Practice
+
+1. Try it yourself: print 5 to 1 in reverse with `while`. Start with `int i = 5;`, print each time, then write `i--;`. `i--` means decrease by 1.
+
+:::answer
+```java Countdown.java run
+public class Countdown {
+    public static void main(String[] args) {
+        // try-it-yourself program
+        int i = 5;
+        while (i >= 1) {
+            System.out.println(i);
+            i--;
         }
     }
 }
 ```
 
-**Expected output**
-
 ```output
-R1S1 R1S2 R1S3
-R2S1 R2S2 R2S3
+5
+4
+3
+2
+1
 ```
 
-For `row = 1`, the inner loop runs `seat = 1, 2, 3`, then `println()` moves to a new line and the inner loop runs all three seats again for `row = 2` (`2 * 3 = 6` inner prints).
-
-### Try it yourself
-
-Starting with `cups = 1`, if a `while (cups <= 3)` loop prints `cups` and never updates `cups`, what happens?
-
-:::answer
-It runs forever (an infinite loop) printing `1` until you kill the process, because `cups <= 3` never becomes `false`.
-:::
-
-## Common mistakes
-
-- Off-by-one errors with `<` vs `<=`—writing `over < 3` when you need `1, 2, 3` silently drops `3`.
-- Forgetting to update the loop variable inside a `while` body, which creates an infinite loop and pins CPU at 100%.
-- Updating a `for` loop counter inside the body *as well as* in the `for` header, causing elements to be skipped.
-- Declaring `int sum = 0;` inside the loop instead of before it, which resets your total back to `0` on every pass.
-
-## Summary
-
-- A loop repeats a block while its condition is `true` and exits when it turns `false`.
-- `for` runs initialization once, checks the condition before each pass, and runs the update after each pass.
-- `while` requires you to update the condition inside the body so the loop can terminate.
-- `do-while` runs the body once before checking the condition; enhanced `for` iterates items without an index.
-- `break` exits the loop immediately; `continue` skips to the next iteration.
-
-## Practice
-
-1. You want overs `1` through `5`, and wrote `for (int over = 1; over < 5; over++)`. Which over is missing, and how do you fix it?
-
-:::answer
-Over `5` is missing because the loop stops when `over` reaches `5`. Change `< 5` to `<= 5` (or `< 6`).
+`i` started at `5` and decreased by 1 after each print. When `i` became `0`, the condition `0 >= 1` became `false` and the loop stopped.
 :::
 
 ## Interview Q&A
 
 :::qa
-What are the three parts of a for loop?
+What is the difference between a `for` loop and a `while` loop?
 ---
-Initialization (runs once), condition (checked before every pass), and update (runs after every pass).
+In `for`, the start, condition, and `i++` are in one line. In `while`, there is only the condition.
 :::
 
 :::qa
-When do you use while vs for?
+Why does an infinite loop happen?
 ---
-Use `for` when you know the count or index range; use `while` when stopping depends on a runtime event or sentinel value.
+When the condition never becomes `false`, the loop never stops. The most common reason is forgetting `i++` in a `while` loop, because then the value of `i` never changes and the condition stays `true` forever.
 :::
 
 :::qa
-What is the difference between break and continue?
+What is the difference between `i < 5` and `i <= 5` when `i` starts at `1`?
 ---
-`break` exits the loop immediately, whereas `continue` skips the rest of the current iteration and jumps to the next condition/update check.
+With `i < 5`, the loop runs for 1, 2, 3, 4, a total of 4 times. With `i <= 5`, the loop runs from 1 to 5, a total of 5 times.
 :::
-
-:::qa
-Does the for update run if the condition is false initially?
----
-No. The condition is checked before the first pass; if it is `false`, neither the body nor the update executes.
-:::
-
-### Say this in the interview:
-
-- "Use a `for` loop when the iteration count or index bounds are clear, and a `while` loop when stopping depends on a changing condition."
-- "`break` exits the innermost enclosing loop immediately, whereas `continue` skips the rest of the current iteration and advances to the next."
-- "Nested loops multiply their work—an outer loop of `N` steps around an inner loop of `M` steps runs the inner body `N * M` times."

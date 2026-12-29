@@ -14,6 +14,12 @@ interview:
 
 JDK, JRE aur JVM — yeh teen naam baar baar aayenge. Confusion yahi hota hai ki kaun kya karta hai. Is chapter mein teeno ka kaam alag alag samjhoge.
 
+### Pehle ye 3 baatein
+
+- **JDK 21 installed hona chahiye; nahi hai to pehle setup chapter padho, kyunki bina iske commands nahi chalengi.**
+- **`javac` aur `java`** — `javac` code check karke `.class` file banata hai, aur `java` us file ko chalata hai.
+- **`.java` file aur class** — code `.java` file mein hota hai, aur `public class RunNote` hai to file ka naam `RunNote.java` hota hai.
+
 ## Definition
 
 Teeno ka matlab ek ek line mein:
@@ -27,7 +33,7 @@ Teeno ka matlab ek ek line mein:
 Tumhara code chaar steps mein chalta hai:
 
 1. Tum `Hello.java` file mein code likhte ho.
-2. Tum `javac Hello.java` chalate ho. `javac` code mein galti check karta hai.
+2. Tum terminal (command type karne wali window) mein `javac Hello.java` chalate ho. `javac` code mein galti check karta hai; is check ko compile karna kehte hain.
 3. Galti na ho to `Hello.class` file banti hai. Is file ke andar **bytecode** hota hai.
 4. Tum `java Hello` chalate ho. JVM `Hello.class` padhta hai aur program chalata hai.
 
@@ -45,7 +51,7 @@ Aaj kal alag se JRE install nahi karte. JDK 21 install karne se sab mil jata hai
 
 ## Example
 
-Yeh program dekho:
+`RunNote.java` naam ki file mein yeh poora program likho:
 
 ```java RunNote.java run
 public class RunNote {
@@ -67,8 +73,8 @@ JVM program chala raha hai
 
 Har line ka matlab:
 
-- `public class RunNote {` — program ka naam `RunNote` hai, file ka naam `RunNote.java` hoga.
-- `public static void main(String[] args) {` — program yahan se shuru hota hai.
+- `public class RunNote {` — `class` code ko ek naam ke andar rakhti hai; yahan naam `RunNote` hai, isliye file ka naam `RunNote.java` hoga.
+- `public static void main(String[] args) {` — program yahan se shuru hota hai. `String[] args` bahar se aane wale words ki jagah hai; abhi hum use nahi kar rahe.
 - Pehli `println` line `Code compile ho gaya` print karti hai.
 - Dusri `println` line `JVM program chala raha hai` print karti hai.
 
@@ -80,7 +86,7 @@ java RunNote
 ```
 
 
-Ab ek aur program. Yeh sirf ek line print karta hai:
+Ab ek aur poora program, `ClassFile.java` file mein. Yeh sirf ek line print karta hai:
 
 ```java ClassFile.java run
 public class ClassFile {
@@ -127,7 +133,7 @@ Error aayega aur program nahi chalega. JVM `.class` file chalata hai, aur woh fi
 
 ## Practice
 
-1. Ek server par `javac` install nahi hai, phir bhi `java RunNote` chalane par dono lines print ho jati hain. Folder mein kaun si file zaroor hogi?
+1. Ek dusre computer (server) par `javac` install nahi hai, phir bhi `java RunNote` chalane par dono lines print ho jati hain. Folder mein kaun si file zaroor hogi?
 
 :::answer
 Folder mein `RunNote.class` file zaroor hogi. JVM `.class` file ke andar ka bytecode chalata hai. Program chalane ke liye `.java` file ki zaroorat nahi hoti.

@@ -15,6 +15,12 @@ interview:
 
 A program must remember values: a name, an age, marks. Give each value a name, then use the value through that name and change it when needed. That is a variable. This chapter teaches only the five types you will use every day.
 
+### First, these 3 things
+
+- A program starts from `main` inside `public class Name { ... }`; write the `main` line as it is for now and put your code between its `{ }`.
+- `System.out.println(...)` prints what is inside the brackets on the screen, on a new line.
+- Every statement (one line that does one job) ends with a semicolon `;`.
+
 ## Definition
 
 A variable is a name that stores one value. When you create a variable, you write the type first, then the name, then the value after `=`. The type says what kind of value it will hold: a whole number, a decimal number, true or false, one letter, or text. Once the type is fixed, only a value of that type can go into the variable. The value can change later. The type cannot.

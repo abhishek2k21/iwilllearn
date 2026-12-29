@@ -13,11 +13,17 @@ interview:
 ---
 ## Why it matters
 
-Java is used a lot in backend development. Banks, payment companies, and e-commerce companies write their server programs in Java. This chapter covers only three things: what Java is, where Java is used, and which version we will use. Real code starts in the next chapter.
+Java is used a lot in the backend. The backend is the part of a website or app that works behind the scenes and handles data. Banks, payment companies, and e-commerce companies write their server programs in Java. This chapter covers only three things: what Java is, where Java is used, and which version we will use. Real code starts in the next chapter.
+
+### First, these 3 things
+
+- **Program** — a set of steps given to a computer, like "print this name".
+- **Code** — the text we write those steps in, kept in a file.
+- **Computer / server** — a server is a computer that works on requests from other computers, like giving bank data.
 
 ## Definition
 
-**Java is a programming language.** A programming language is a fixed set of rules that we use to tell a computer what to do. In Java, we write code in a `.java` file. Then a tool checks that code and makes another file, and that file runs on the computer. In Java, the type of everything is fixed in advance, like a number or text. If you write the wrong type, you get an error before the program runs.
+**Java is a programming language.** A programming language is a fixed set of rules that we use to tell a computer what to do. In Java, we write code in a `.java` file (a file that holds code). Then a Java tool checks that code and makes another file, and that file runs on the computer. In Java, the type of everything — its kind, like a number or text — is fixed in advance. If you write the wrong type, you get an error before the program runs.
 
 ## How it works
 
@@ -27,7 +33,7 @@ Java is mostly used in these places:
 - **Large company systems** — many big programs, old and new, are written in Java.
 - **Android apps** — a lot of Android code is written in Java.
 
-A new Java version comes every six months. Companies do not take every new version. They take an **LTS version**. LTS means a version that gets support for a long time. In this course we will use **JDK 21**. The JDK is the package that has the tools for writing and running Java code. In the next chapter we will install JDK 21.
+A new Java version comes every six months. Companies do not take every new version. They take an **LTS version**. LTS means a version that gets support for a long time. In this course we will use **JDK 21**. The JDK is the package that has the tools for writing and running Java code. In the next chapter we will install JDK 21, which means put it on the computer.
 
 Work on Java started in 1991 at Sun Microsystems, and its first name was Oak. Java came out in 1995, and today Oracle looks after it.
 
@@ -40,7 +46,7 @@ Work on Java started in 1991 at Sun Microsystems, and its first name was Oak. Ja
 
 ## Example
 
-This is the smallest Java program. Only look at it for now, do not memorise it. In the next chapter you will write this yourself.
+This is the smallest Java program, the full code of the `Hello.java` file. Running it needs JDK 21 installed; only look at it for now, and in the next chapter you will write it yourself.
 
 ```java Hello.java run
 public class Hello {
@@ -59,8 +65,8 @@ Hello
 
 What each line means:
 
-- `public class Hello {` — the name of the program is `Hello`.
-- `public static void main(String[] args) {` — the program starts from here.
+- `public class Hello {` — a `class` holds code under one name; here the name is `Hello`.
+- `public static void main(String[] args) {` — the program starts from here. `String[] args` is the place for words coming from outside; we are not using it yet.
 - `System.out.println("Hello");` — `Hello` is printed on the screen.
 - The two `}` lines close the parts opened above.
 

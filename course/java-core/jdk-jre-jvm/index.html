@@ -147,21 +147,23 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>JDK, JRE aur JVM — yeh teen naam baar baar aayenge. Confusion yahi hota hai ki kaun kya karta hai. Is chapter mein teeno ka kaam alag alag samjhoge.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li><strong>JDK 21 installed hona chahiye; nahi hai to pehle setup chapter padho, kyunki bina iske commands nahi chalengi.</strong></li><li><strong><code>javac</code> aur <code>java</code></strong> — <code>javac</code> code check karke <code>.class</code> file banata hai, aur <code>java</code> us file ko chalata hai.</li><li><strong><code>.java</code> file aur class</strong> — code <code>.java</code> file mein hota hai, aur <code>public class RunNote</code> hai to file ka naam <code>RunNote.java</code> hota hai.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
 <p>Teeno ka matlab ek ek line mein:</p>
 <ul><li><strong>JVM (Java Virtual Machine)</strong> woh program hai jo tumhara Java code asal mein chalata hai.</li><li><strong>JRE (Java Runtime Environment)</strong> mein JVM aur ready-made code ki library hoti hai. Yeh sirf program chalane ke liye hai.</li><li><strong>JDK (Java Development Kit)</strong> mein JRE ke saath code likhne ke tools bhi hote hain, jaise <code>javac</code>.</li></ul>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
 <p>Tumhara code chaar steps mein chalta hai:</p>
-<ol><li>Tum <code>Hello.java</code> file mein code likhte ho.</li><li>Tum <code>javac Hello.java</code> chalate ho. <code>javac</code> code mein galti check karta hai.</li><li>Galti na ho to <code>Hello.class</code> file banti hai. Is file ke andar <strong>bytecode</strong> hota hai.</li><li>Tum <code>java Hello</code> chalate ho. JVM <code>Hello.class</code> padhta hai aur program chalata hai.</li></ol>
+<ol><li>Tum <code>Hello.java</code> file mein code likhte ho.</li><li>Tum terminal (command type karne wali window) mein <code>javac Hello.java</code> chalate ho. <code>javac</code> code mein galti check karta hai; is check ko compile karna kehte hain.</li><li>Galti na ho to <code>Hello.class</code> file banti hai. Is file ke andar <strong>bytecode</strong> hota hai.</li><li>Tum <code>java Hello</code> chalate ho. JVM <code>Hello.class</code> padhta hai aur program chalata hai.</li></ol>
 <p>Bytecode computer ki apni language nahi hai. JVM use padh kar computer ko samjhata hai. Isi liye wahi <code>.class</code> file Windows aur Linux dono par chalti hai, bas dono par JVM hona chahiye.</p>
 <p>Java 21 se bani <code>.class</code> file purane Java 17 par nahi chalegi. Chalane wale computer ka Java utna hi ya naya hona chahiye.</p>
 <p>Aaj kal alag se JRE install nahi karte. JDK 21 install karne se sab mil jata hai: <code>javac</code> bhi aur JVM bhi.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Naam</th><th scope="col">Kaam</th><th scope="col">Kiske liye</th></tr></thead><tbody><tr><th scope="row">JDK</th><td>Code likhne aur chalane ke saare tools</td><td>Program banane wale ke liye</td></tr><tr><th scope="row">JRE</th><td>JVM aur ready-made library</td><td>Sirf program chalane ke liye</td></tr><tr><th scope="row">JVM</th><td>Bytecode ko asal mein chalata hai</td><td>Har chalte hue Java program ke andar</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Yeh program dekho:</p>
+<p><code>RunNote.java</code> naam ki file mein yeh poora program likho:</p>
 <figure class="code"><figcaption><span>RunNote.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RunNote {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// Dono lines JVM print karta hai</span>
@@ -173,11 +175,11 @@
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Code compile ho gaya
 JVM program chala raha hai</code></pre></figure>
 <p>Har line ka matlab:</p>
-<ul><li><code>public class RunNote {</code> — program ka naam <code>RunNote</code> hai, file ka naam <code>RunNote.java</code> hoga.</li><li><code>public static void main(String[] args) {</code> — program yahan se shuru hota hai.</li><li>Pehli <code>println</code> line <code>Code compile ho gaya</code> print karti hai.</li><li>Dusri <code>println</code> line <code>JVM program chala raha hai</code> print karti hai.</li></ul>
+<ul><li><code>public class RunNote {</code> — <code>class</code> code ko ek naam ke andar rakhti hai; yahan naam <code>RunNote</code> hai, isliye file ka naam <code>RunNote.java</code> hoga.</li><li><code>public static void main(String[] args) {</code> — program yahan se shuru hota hai. <code>String[] args</code> bahar se aane wale words ki jagah hai; abhi hum use nahi kar rahe.</li><li>Pehli <code>println</code> line <code>Code compile ho gaya</code> print karti hai.</li><li>Dusri <code>println</code> line <code>JVM program chala raha hai</code> print karti hai.</li></ul>
 <p>Chalane ke commands:</p>
 <figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>javac RunNote.java
 java RunNote</code></pre></figure>
-<p>Ab ek aur program. Yeh sirf ek line print karta hai:</p>
+<p>Ab ek aur poora program, <code>ClassFile.java</code> file mein. Yeh sirf ek line print karta hai:</p>
 <figure class="code"><figcaption><span>ClassFile.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ClassFile {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// Yeh line .class file se chalti hai</span>
@@ -197,7 +199,7 @@ java RunNote</code></pre></figure>
 <ul><li>JVM woh program hai jo Java bytecode ko asal mein chalata hai.</li><li>JRE mein JVM aur ready-made library hoti hai, sirf program chalane ke liye.</li><li>JDK mein JRE ke saath <code>javac</code> jaise code likhne ke tools bhi hote hain.</li><li><code>javac</code> <code>.java</code> file se <code>.class</code> file banata hai, aur <code>java</code> command JVM se use chalata hai.</li><li>Wahi <code>.class</code> file Windows aur Linux dono par chalti hai, bas dono par JVM hona chahiye.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../program-anatomy/"><strong>Program ka Structure</strong></a> — Har runnable Java program ek class ke andar main se shuru hota hai, aur System.out terminal pe lines likhta hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li>Ek server par <code>javac</code> install nahi hai, phir bhi <code>java RunNote</code> chalane par dono lines print ho jati hain. Folder mein kaun si file zaroor hogi?</li></ol>
+<ol><li>Ek dusre computer (server) par <code>javac</code> install nahi hai, phir bhi <code>java RunNote</code> chalane par dono lines print ho jati hain. Folder mein kaun si file zaroor hogi?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Folder mein <code>RunNote.class</code> file zaroor hogi. JVM <code>.class</code> file ke andar ka bytecode chalata hai. Program chalane ke liye <code>.java</code> file ki zaroorat nahi hoti.</p></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary>JDK, JRE aur JVM mein kya farak hai?</summary><div class="qa__a prose"><p>JVM bytecode chalata hai. JRE mein JVM aur ready-made library hoti hai, sirf program chalane ke liye. JDK mein JRE ke saath <code>javac</code> jaise tools bhi hote hain, code banane ke liye.</p></div></details>
@@ -236,21 +238,23 @@ java RunNote</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>JDK, JRE, and JVM — these three names will come again and again. The confusion is always about which one does what. In this chapter you will learn the work of each one separately.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li><strong>JDK 21 must be installed; if it is not, read the setup chapter first, because the commands will not run without it.</strong></li><li><strong><code>javac</code> and <code>java</code></strong> — <code>javac</code> checks the code and makes a <code>.class</code> file, and <code>java</code> runs that file.</li><li><strong>The <code>.java</code> file and class</strong> — code sits in a <code>.java</code> file, and if the code says <code>public class RunNote</code>, the file is named <code>RunNote.java</code>.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
 <p>The meaning of each one in one line:</p>
 <ul><li><strong>JVM (Java Virtual Machine)</strong> is the program that actually runs your Java code.</li><li><strong>JRE (Java Runtime Environment)</strong> has the JVM and a library of ready-made code. It is only for running programs.</li><li><strong>JDK (Java Development Kit)</strong> has the JRE and also the tools for writing code, like <code>javac</code>.</li></ul>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
 <p>Your code runs in four steps:</p>
-<ol><li>You write code in the <code>Hello.java</code> file.</li><li>You run <code>javac Hello.java</code>. The <code>javac</code> tool checks the code for mistakes.</li><li>If there is no mistake, the <code>Hello.class</code> file is made. Inside this file is <strong>bytecode</strong>.</li><li>You run <code>java Hello</code>. The JVM reads <code>Hello.class</code> and runs the program.</li></ol>
+<ol><li>You write code in the <code>Hello.java</code> file.</li><li>In the terminal (the window where you type commands), you run <code>javac Hello.java</code>. The <code>javac</code> tool checks the code for mistakes; this checking is called compiling.</li><li>If there is no mistake, the <code>Hello.class</code> file is made. Inside this file is <strong>bytecode</strong>.</li><li>You run <code>java Hello</code>. The JVM reads <code>Hello.class</code> and runs the program.</li></ol>
 <p>Bytecode is not the computer's own language. The JVM reads it and explains it to the computer. That is why the same <code>.class</code> file runs on Windows and Linux, if the JVM is present on both.</p>
 <p>A <code>.class</code> file made with Java 21 will not run on old Java 17. The Java on the computer that runs it must be the same or newer.</p>
 <p>These days we do not install a separate JRE. Installing JDK 21 gives you everything: <code>javac</code> and also the JVM.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Name</th><th scope="col">What it does</th><th scope="col">Who it is for</th></tr></thead><tbody><tr><th scope="row">JDK</th><td>All the tools to write and run code</td><td>For the person making the program</td></tr><tr><th scope="row">JRE</th><td>The JVM and the ready-made library</td><td>Only for running a program</td></tr><tr><th scope="row">JVM</th><td>Actually runs the bytecode</td><td>Inside every running Java program</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>Look at this program:</p>
+<p>Write this full program in a file named <code>RunNote.java</code>:</p>
 <figure class="code"><figcaption><span>RunNote.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RunNote {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// The JVM prints both lines</span>
@@ -262,11 +266,11 @@ java RunNote</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Code compile ho gaya
 JVM program chala raha hai</code></pre></figure>
 <p>What each line means:</p>
-<ul><li><code>public class RunNote {</code> — the name of the program is <code>RunNote</code>, so the file name will be <code>RunNote.java</code>.</li><li><code>public static void main(String[] args) {</code> — the program starts from here.</li><li>The first <code>println</code> line prints <code>Code compile ho gaya</code>.</li><li>The second <code>println</code> line prints <code>JVM program chala raha hai</code>.</li></ul>
+<ul><li><code>public class RunNote {</code> — a <code>class</code> holds code under one name; here the name is <code>RunNote</code>, so the file name is <code>RunNote.java</code>.</li><li><code>public static void main(String[] args) {</code> — the program starts from here. <code>String[] args</code> is the place for words coming from outside; we are not using it yet.</li><li>The first <code>println</code> line prints <code>Code compile ho gaya</code>.</li><li>The second <code>println</code> line prints <code>JVM program chala raha hai</code>.</li></ul>
 <p>The commands to run it:</p>
 <figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>javac RunNote.java
 java RunNote</code></pre></figure>
-<p>Now one more program. It prints only one line:</p>
+<p>Now one more full program, in a file named <code>ClassFile.java</code>. It prints only one line:</p>
 <figure class="code"><figcaption><span>ClassFile.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ClassFile {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
         <span class="tok-c">// This line runs from the .class file</span>
@@ -286,7 +290,7 @@ java RunNote</code></pre></figure>
 <ul><li>The JVM is the program that actually runs Java bytecode.</li><li>The JRE has the JVM and the ready-made library, only for running programs.</li><li>The JDK has the JRE and also tools like <code>javac</code> for writing code.</li><li>The <code>javac</code> tool makes a <code>.class</code> file from a <code>.java</code> file, and the <code>java</code> command runs it with the JVM.</li><li>The same <code>.class</code> file runs on Windows and Linux, if the JVM is present on both.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../program-anatomy/"><strong>The Shape of a Program</strong></a> — Every runnable Java program starts in main inside a class, and System.out writes lines to standard output.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>On a server, <code>javac</code> is not installed, but running <code>java RunNote</code> still prints both lines. Which file must be in the folder?</li></ol>
+<ol><li>On another computer (a server), <code>javac</code> is not installed, but running <code>java RunNote</code> still prints both lines. Which file must be in the folder?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>The <code>RunNote.class</code> file must be in the folder. The JVM runs the bytecode inside the <code>.class</code> file. The <code>.java</code> file is not needed to run the program.</p></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>What is the difference between JDK, JRE, and JVM?</summary><div class="qa__a prose"><p>The JVM runs bytecode. The JRE has the JVM and the ready-made library, only for running programs. The JDK has the JRE and also tools like <code>javac</code>, for making code.</p></div></details>

@@ -13,11 +13,17 @@ interview:
 ---
 ## Why it matters
 
-Java backend development mein bahut use hoti hai. Bank, payment aur e-commerce companies apne server programs Java mein likhti hain. Is chapter mein sirf teen baatein hain: Java kya hai, Java kahan use hoti hai, aur hum kaun sa version use karenge. Asli code agle chapter se shuru hoga.
+Java backend mein bahut use hoti hai. Backend matlab website ya app ka peeche wala hissa, jo data sambhalta hai. Bank, payment aur e-commerce companies apne server programs Java mein likhti hain. Is chapter mein sirf teen baatein hain: Java kya hai, Java kahan use hoti hai, aur hum kaun sa version use karenge. Asli code agle chapter se shuru hoga.
+
+### Pehle ye 3 baatein
+
+- **Program** — computer ko diye gaye steps ka set hai, jaise "yeh naam print karo".
+- **Code** — woh steps likhne ka text hai, jo hum ek file mein likhte hain.
+- **Computer / server** — server ek computer hai jo dusre computers ke kehne par kaam karta hai, jaise bank ka data dena.
 
 ## Definition
 
-**Java ek programming language hai.** Programming language woh fixed rules hain jinse hum computer ko kaam batate hain. Java mein hum code `.java` file mein likhte hain. Phir ek tool us code ko check karke dusri file banata hai, aur woh file computer par chalti hai. Java mein har cheez ka type pehle se fixed hota hai, jaise number ya text. Galat type likhne par program chalne se pehle hi error mil jata hai.
+**Java ek programming language hai.** Programming language woh fixed rules hain jinse hum computer ko kaam batate hain. Java mein hum code `.java` file (code rakhne wali file) mein likhte hain. Phir Java ka ek tool us code ko check karke dusri file banata hai, aur woh file computer par chalti hai. Java mein har cheez ka type, matlab uski kism (jaise number ya text), pehle se fixed hota hai. Galat type likhne par program chalne se pehle hi error mil jata hai.
 
 ## How it works
 
@@ -27,7 +33,7 @@ Java zyada tar in jagahon par use hoti hai:
 - **Badi companies ke systems** — purane aur naye dono tarah ke bade programs Java mein bane hain.
 - **Android apps** — bahut saara Android code Java mein likha hai.
 
-Java ka naya version har 6 mahine mein aata hai. Companies har naya version nahi leti. Woh **LTS version** leti hain. LTS ka matlab hai lambe samay tak support milne wala version. Is course mein hum **JDK 21** use karenge. JDK woh packet hai jisme Java code likhne aur chalane ke tools hote hain. Agle chapter mein hum JDK 21 install karenge.
+Java ka naya version har 6 mahine mein aata hai. Companies har naya version nahi leti. Woh **LTS version** leti hain. LTS ka matlab hai lambe samay tak support milne wala version. Is course mein hum **JDK 21** use karenge. JDK woh packet hai jisme Java code likhne aur chalane ke tools hote hain. Agle chapter mein hum JDK 21 install karenge, matlab computer par lagayenge.
 
 Java ka kaam 1991 mein Sun Microsystems mein shuru hua tha, pehle iska naam Oak tha. Java 1995 mein sabke saamne aayi, aur aaj Oracle ise sambhalta hai.
 
@@ -40,7 +46,7 @@ Java ka kaam 1991 mein Sun Microsystems mein shuru hua tha, pehle iska naam Oak 
 
 ## Example
 
-Yeh sabse chhota Java program hai. Abhi sirf dekho, yaad mat karo. Agle chapter mein tum yahi khud likhoge.
+Yeh sabse chhota Java program hai, `Hello.java` file ka poora code. Chalane ke liye JDK 21 install hona chahiye; abhi sirf dekho, agle chapter mein tum yahi khud likhoge.
 
 ```java Hello.java run
 public class Hello {
@@ -59,8 +65,8 @@ Hello
 
 Har line ka matlab:
 
-- `public class Hello {` — program ka naam `Hello` hai.
-- `public static void main(String[] args) {` — program yahan se shuru hota hai.
+- `public class Hello {` — `class` code ko ek naam ke andar rakhti hai; yahan naam `Hello` hai.
+- `public static void main(String[] args) {` — program yahan se shuru hota hai. `String[] args` bahar se aane wale words ki jagah hai; abhi hum use nahi kar rahe.
 - `System.out.println("Hello");` — screen par `Hello` print hota hai.
 - Dono `}` upar khule hue hisso ko band karte hain.
 

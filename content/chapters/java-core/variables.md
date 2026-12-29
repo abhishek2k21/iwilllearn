@@ -15,6 +15,12 @@ interview:
 
 Program ko values yaad rakhni padti hain: naam, age, marks. Har value ko ek naam de do, phir us naam se value use karo aur badal bhi sakte ho. Yahi variable hai. Yeh chapter sirf paanch type sikhata hai jo roz use hote hain.
 
+### Pehle ye 3 baatein
+
+- Program `public class Naam { ... }` ke andar `main` se start hota hai; `main` wali line abhi aise hi likho, code uske `{ }` ke beech rakho.
+- `System.out.println(...)` brackets ke andar wali cheez screen par print karta hai, nayi line par.
+- Har statement (ek kaam wali line) ke end me semicolon `;` lagta hai.
+
 ## Definition
 
 Variable ek naam hai jisme ek value store hoti hai. Variable banate time pehle type likhte hain, phir naam, phir `=` ke baad value. Type batata hai ki value kis tarah ki hogi: poora number, decimal number, sahi ya galat, ek akshar, ya text. Ek baar type fix ho gaya to us variable me sirf usi type ki value ja sakti hai. Value baad me badli ja sakti hai, type nahi.

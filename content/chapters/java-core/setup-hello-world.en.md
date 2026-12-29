@@ -14,16 +14,22 @@ interview:
 
 Before you can run Java code, Java has to be installed on the computer. Without it, no program will run. In this chapter we will install JDK 21, check that it is installed correctly, and run our first program. If this program runs, the setup is correct.
 
+### First, these 3 things
+
+- **Java and the `.java` file** — Java is the language we write code in, and the code sits in a file whose name ends in `.java`.
+- **JDK 21** — the Java version this course uses, with the tools for running code.
+- **Terminal and command** — the terminal is the window where we type orders for the computer; one such order is called a command.
+
 ## Definition
 
-**JDK means Java Development Kit.** It is the package that has the tools for writing and running Java code. It has two main tools: `javac` checks your code and makes a `.class` file, and `java` runs that file. **Hello World** is the smallest Java program; it only prints one line. If it runs, the JDK is working correctly.
+**JDK means Java Development Kit.** It is the package that has the tools for writing and running Java code. It has two main tools: `javac` checks your code and makes a `.class` file — this checking is called compiling, and `java` runs that file. **Hello World** is the smallest Java program; it only prints one line. If it runs, the JDK is working correctly.
 
 ## How it works
 
 Do the setup steps one by one:
 
 1. Download **Eclipse Temurin 21** or **Oracle JDK 21**. The version must be 21.
-2. Install it.
+2. Install it, which means put it on the computer so it can be used.
 3. Open a **new terminal**. If a terminal is already open, close it and open it again, because the old terminal keeps the old setting.
 4. Run this command:
 
@@ -45,7 +51,7 @@ javac -version
 
 The output will look like `javac 21.0.5`.
 
-If `javac` says "command not found", either the JDK is not installed correctly, or only the runtime is installed. Install JDK 21 again, open a new terminal, and check again.
+If `javac` says "command not found", either the JDK is not installed correctly, or only the runtime is installed. The runtime is only the part that runs programs; it does not have `javac`, the tool that checks code. Install JDK 21 again, open a new terminal, and check again.
 
 | Command | What it does |
 | --- | --- |
@@ -55,7 +61,7 @@ If `javac` says "command not found", either the JDK is not installed correctly, 
 
 ## Example
 
-Make a file named `Hello.java`. Write this code in it:
+In an app for writing code (a text editor), make a file named `Hello.java`. Write this full code in it:
 
 ```java Hello.java run
 public class Hello {
@@ -75,12 +81,12 @@ Hello
 
 What each line means:
 
-- `public class Hello {` — the name of the program is `Hello`. The file name must also be `Hello.java`, exactly the same.
-- `public static void main(String[] args) {` — the program starts from here.
+- `public class Hello {` — a `class` holds code under one name; here the name is `Hello`, so the file name must be exactly `Hello.java`.
+- `public static void main(String[] args) {` — the program starts from here. `String[] args` is the place for words coming from outside; we are not using it yet.
 - `System.out.println("Hello");` — `Hello` is printed on the screen.
 - The two `}` lines close the parts opened above.
 
-Now open the folder that has the file in the terminal, and run these two commands:
+Now open the folder (the place that holds the file) that has the file in the terminal, and run these two commands:
 
 ```bash
 javac Hello.java

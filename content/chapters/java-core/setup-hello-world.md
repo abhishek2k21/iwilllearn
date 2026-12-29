@@ -14,16 +14,22 @@ interview:
 
 Java code chalane se pehle computer par Java lagana padta hai. Bina iske koi program nahi chalega. Is chapter mein hum JDK 21 install karenge, check karenge ki woh sahi laga hai, aur apna pehla program chalayenge. Yeh program chal gaya to samjho setup sahi hai.
 
+### Pehle ye 3 baatein
+
+- **Java aur `.java` file** — Java woh language hai jisme hum code likhte hain, aur code `.java` naam wali file mein hota hai.
+- **JDK 21** — Java ka woh version hai jo is course mein use hoga, jisme code chalane ke tools hain.
+- **Terminal aur command** — terminal woh window hai jahan hum type karke computer ko order dete hain; us order ko command kehte hain.
+
 ## Definition
 
-**JDK ka matlab hai Java Development Kit.** Yeh woh packet hai jisme Java code likhne aur chalane ke tools hote hain. Isme do main tools hain: `javac` tumhara code check karke `.class` file banata hai, aur `java` us file ko chalata hai. **Hello World** sabse chhota Java program hai jo sirf ek line print karta hai. Yeh chal jaye to matlab JDK sahi kaam kar raha hai.
+**JDK ka matlab hai Java Development Kit.** Yeh woh packet hai jisme Java code likhne aur chalane ke tools hote hain. Isme do main tools hain: `javac` tumhara code check karke `.class` file banata hai — is check ko compile karna kehte hain, aur `java` us file ko chalata hai. **Hello World** sabse chhota Java program hai jo sirf ek line print karta hai. Yeh chal jaye to matlab JDK sahi kaam kar raha hai.
 
 ## How it works
 
 Setup ke steps ek ek karke karo:
 
 1. **Eclipse Temurin 21** ya **Oracle JDK 21** download karo. Version 21 hi lena hai.
-2. Use install karo.
+2. Use install karo, matlab computer par laga do taaki woh use ho sake.
 3. Ek **naya terminal** kholo. Agar terminal pehle se khula hai to use band karke dobara kholo, kyunki purana terminal purani setting rakhta hai.
 4. Yeh command chalao:
 
@@ -45,7 +51,7 @@ javac -version
 
 Output `javac 21.0.5` jaisa aayega.
 
-Agar `javac` par "command not found" aaye, to ya JDK sahi se install nahi hua hai, ya sirf runtime install hai. JDK 21 dobara install karo aur naya terminal khol kar phir check karo.
+Agar `javac` par "command not found" aaye, to ya JDK sahi se install nahi hua hai, ya sirf runtime install hai. Runtime matlab sirf program chalane wala hissa, jisme code check karne wala `javac` nahi hota. JDK 21 dobara install karo aur naya terminal khol kar phir check karo.
 
 | Command | Kaam |
 | --- | --- |
@@ -55,7 +61,7 @@ Agar `javac` par "command not found" aaye, to ya JDK sahi se install nahi hua ha
 
 ## Example
 
-Ek file banao jiska naam `Hello.java` ho. Usme yeh code likho:
+Code likhne wale app (text editor) mein ek file banao jiska naam `Hello.java` ho. Usme yeh poora code likho:
 
 ```java Hello.java run
 public class Hello {
@@ -75,12 +81,12 @@ Hello
 
 Har line ka matlab:
 
-- `public class Hello {` — program ka naam `Hello` hai. File ka naam bhi `Hello.java` hona chahiye, dono bilkul ek jaise.
-- `public static void main(String[] args) {` — program yahan se shuru hota hai.
+- `public class Hello {` — `class` code ko ek naam ke andar rakhti hai; yahan naam `Hello` hai, isliye file ka naam bhi bilkul `Hello.java` hoga.
+- `public static void main(String[] args) {` — program yahan se shuru hota hai. `String[] args` bahar se aane wale words ki jagah hai; abhi hum use nahi kar rahe.
 - `System.out.println("Hello");` — screen par `Hello` print hota hai.
 - Dono `}` upar khule hue hisso ko band karte hain.
 
-Ab terminal mein woh folder kholo jahan file hai, aur yeh do commands chalao:
+Ab terminal mein woh folder (file rakhne wali jagah) kholo jahan file hai, aur yeh do commands chalao:
 
 ```bash
 javac Hello.java

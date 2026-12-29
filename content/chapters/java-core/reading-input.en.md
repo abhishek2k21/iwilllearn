@@ -15,9 +15,15 @@ interview:
 
 Until now, every value was written in the code. A real program takes values from the user: type a name, type an age, and the program uses them. The simplest way to read keyboard input in Java is `Scanner`.
 
+### First, these 3 things
+
+- A variable is a name that stores a value; the type says what kind: `String` text, `int` whole number, `double` decimal.
+- The program starts from `main` (write the class/main lines as they are); `System.out.println(...)` prints on the screen.
+- The `import` line at the top tells Java which ready-made tool from outside will be used.
+
 ## Definition
 
-`Scanner` is a ready-made Java tool that reads input from the keyboard. You create one `Scanner` at the start of the program. Then `nextLine()` gives you a full line of text, `nextInt()` gives you a whole number, and `nextDouble()` gives you a decimal number. You store the value you get in a variable. After that, the variable is used in the rest of the program in the normal way.
+`Scanner` is a ready-made Java tool that reads input from the keyboard. Input means the value the user types on the keyboard. You create one `Scanner` at the start of the program. Then `nextLine()` gives you a full line of text, `nextInt()` gives you a whole number, and `nextDouble()` gives you a decimal number. You store the value you get in a variable. After that, the variable is used in the rest of the program in the normal way.
 
 ## How it works
 
@@ -47,7 +53,7 @@ What each new line means:
 - `String name = sc.nextLine();` — the program stops here and waits. What the user types is stored in `name`. The user typed `Meera`, so `name` holds `Meera`.
 - `System.out.println("Hello " + name);` — the text `Hello ` and the value of `name` join and print: `Hello Meera`. Notice the space after `Hello`. That is why the output has a space too.
 
-Learn the three reading methods:
+Learn the three reading methods. A method is a ready-made job that you call by writing its name, like `sc.nextLine()`:
 
 | Method | What it reads | Store it in |
 | --- | --- | --- |

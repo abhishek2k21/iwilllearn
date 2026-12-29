@@ -15,6 +15,12 @@ interview:
 
 Storing values is not enough. You also need to calculate with them: a total, an average, money left over. And you need to check whether one number is bigger than another, or equal to it. Operators do this work. This chapter covers only the operators you will use every day.
 
+### First, these 3 things
+
+- A variable is a name that stores a value, like `17` in `a` (`int a = 17;`).
+- The type says what kind of value it is: `int` whole number, `double` decimal, `boolean` only `true` (yes) or `false` (no).
+- The program starts from `main` (write the class/main lines as they are); `System.out.println(...)` prints the answer on the screen.
+
 ## Definition
 
 An operator is a symbol that works on values and makes a new value. `+` adds, `-` subtracts, `*` multiplies, `/` divides, and `%` gives what is left after division. Some operators compare two values and answer `true` or `false`. `=` puts a value in. `==` checks whether two values are equal. These two are different, and this is the most common confusion.

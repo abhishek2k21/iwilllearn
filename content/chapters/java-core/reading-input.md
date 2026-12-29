@@ -15,9 +15,15 @@ interview:
 
 Ab tak har value code me likhi thi. Real program user se value leta hai: naam type karo, age type karo, program use use kare. Java me keyboard se input lene ka sabse simple tareeka `Scanner` hai.
 
+### Pehle ye 3 baatein
+
+- Variable naam hai jisme value store hoti hai; type batata hai kaisi: `String` text, `int` poora number, `double` decimal.
+- Program `main` se start hota hai (class/main lines aise hi likho); `System.out.println(...)` screen par print karta hai.
+- Upar wali `import` line Java ko batati hai ki bahar ka kaun sa ready-made tool use hoga.
+
 ## Definition
 
-`Scanner` Java ka ek ready-made tool hai jo keyboard se input padhta hai. Program ke start me ek `Scanner` banate hain. Phir `nextLine()` se poori line ka text milta hai, `nextInt()` se poora number milta hai, aur `nextDouble()` se decimal number milta hai. Jo value mili, use ek variable me store kar lete hain. Phir woh variable baaki program me normal tareeke se use hota hai.
+`Scanner` Java ka ek ready-made tool hai jo keyboard se input padhta hai. Input matlab woh value jo user keyboard se type karta hai. Program ke start me ek `Scanner` banate hain. Phir `nextLine()` se poori line ka text milta hai, `nextInt()` se poora number milta hai, aur `nextDouble()` se decimal number milta hai. Jo value mili, use ek variable me store kar lete hain. Phir woh variable baaki program me normal tareeke se use hota hai.
 
 ## How it works
 
@@ -47,7 +53,7 @@ Har nayi line ka matlab:
 - `String name = sc.nextLine();` — program yahan ruk jata hai. User jo type karke Enter dabata hai, woh poori line `name` me store ho jati hai. User ne `Meera` type kiya, to `name` me `Meera` gaya.
 - `System.out.println("Hello " + name);` — `Hello ` text aur `name` ki value jud kar print hui: `Hello Meera`. Dhyan do, `Hello` ke baad ek space hai, isliye output me bhi space aaya.
 
-Teen padhne wale method yaad karo:
+Teen padhne wale method yaad karo. Method matlab ek ready-made kaam, jo uska naam likh kar bulate hain, jaise `sc.nextLine()`:
 
 | Method | Kya padhta hai | Kis variable me rakho |
 | --- | --- | --- |

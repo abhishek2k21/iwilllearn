@@ -13,225 +13,168 @@ interview:
 
 ## Why it matters
 
-A railway points lever sends a train down exactly one track: straight ahead or off to the side, depending on the signal. The train never takes both. A conditional is that lever: if the condition is true one path runs, otherwise another, and the rest is skipped.
+A program has to decide. If marks are high, print `Pass`. If marks are low, print `Fail`. Both cannot run together. This decision is made with `if` and `else`.
 
-Imagine writing an age-check rule where anyone 18 or older can vote, and you accidentally type `age > 18` instead of `age >= 18`. Someone who is literally 18 gets turned away at the gate. Or picture a classic `switch` block on an order status where you forget one `break`—suddenly a single order fires both the "payment received" and "order cancelled" notifications.
+### First, these 3 things
 
-Branching bugs are sneaky because the code compiles cleanly and looks fine at a glance. Once you understand *why* Java enforces strict `boolean` checks and how execution actually flows through `if` and `switch`, those boundary and fall-through bugs become easy to spot before they ever ship.
+- A variable is a name that stores a value; `int` means a whole number, like `int age = 17;`.
+- A comparison means comparing two values; its answer is only `true` or `false`.
+- A program starts from `main` (write the class/`main` lines as they are); `System.out.println(...)` prints.
 
 ## Definition
 
-A **conditional** lets your program choose one path of execution over another based on a condition.
-
-In Java, **`if / else if / else`** evaluates `boolean` expressions from top to bottom and runs only the first branch that evaluates to `true`. **`switch`** matches a single discrete value (like an `int`, `String`, or `enum`) against `case` labels—using either classic `case:` blocks (which fall through unless stopped by `break`) or modern arrow `case ->` arms (which never fall through).
+A condition is a question whose answer is `true` or `false`, like `marks >= 50`. You write it in brackets after `if`. If the answer is `true`, the code inside the `{ }` of `if` runs. If it is `false`, that code is skipped and the `else` code runs. `else if` lets you check more conditions. Only the first `true` block runs.
 
 ## How it works
 
-### Why Java refuses anything except `boolean` inside `if (...)`
+If age is 18 or more, you can vote. Otherwise, you cannot.
 
-Wait—if you have ever written C or JavaScript, you might be used to writing `if (1)` or `if (count)` and having non-zero numbers count as "true." Try `if (age)` or `if (age = 18)` in Java and the compiler immediately rejects it.
-
-Why? Because `age = 18` evaluates to the `int` `18`, and `if (...)` strictly requires a `boolean`. Watch out for the one real trap, though: **on a `boolean` variable, `if (flag = true)` *does* compile!** Because `flag = true` assigns `true` and evaluates to `true`, Java silently overwrites `flag` and enters the branch every single time. Write `if (flag)` or `if (!flag)` directly instead of comparing with `== true`.
-
-Always wrap your `if` and `else` bodies in `{ }` braces, even for a single line. If someone adds a second indented line later without braces, Java runs that second line unconditionally outside the `if`.
-
-### Ordering `else if` chains from narrowest to broadest
-
-Let's trace what happens step by step in an `else if` chain. Java checks conditions strictly from top to bottom and **stops at the very first `true` match**—it never even looks at the branches below it.
-
-Because of that, you must put narrower, stricter conditions first. If you check `marks >= 40` before `marks >= 75`, a student scoring `90` matches `>= 40` on the very first check and exits the chain. The `>= 75` merit branch becomes dead code.
-
-### Classic `switch` fall-through vs modern arrow `switch` (`case ->`)
-
-Under the hood, a classic `case:` `switch` behaves like a jump table: Java computes the value once, jumps directly to the matching `case:` label, and executes statements **sequentially downward**. Omitting `break` causes **fall-through** into the next `case`. Note that `break` is not required on *every* `case`: intentionally grouped cases omit `break` to share one block, and the final branch at the bottom exits the `switch` naturally (though keeping `break` on classic `case:` arms protects you if someone reorders cases later).
-
-Modern Java (standard since Java 14) also gives you **arrow `switch`** (`case 1 -> ...`): each `->` arm executes only its own statement or `{ ... }` block and **never falls through**, and you can group multiple labels cleanly with commas (`case 6, 7 -> ...`) with zero `break` boilerplate.
-
-`switch` accepts `byte`, `short`, `char`, `int`, their wrapper classes (`Byte`, `Short`, `Character`, `Integer`), `String`, `enum` types, and (since Java 21) reference types with pattern matching.
-
-| | `if / else if` | `switch` |
-| --- | --- | --- |
-| What it tests | Any `boolean` expression | `byte`/`short`/`char`/`int` (+ wrappers), `String`, `enum`, or Java 21 patterns |
-| Syntax | `if (age >= 18) { } else if (age >= 13) { }` | `switch (day) { case 2 -> ...; }` or `case 2: ... break;` |
-| Best for | Ranges and combined logic (`&&`, `\|\|`) | Exact status codes, day numbers, commands |
-| Common pitfall | Broad condition before narrow one | Missing `break` causing fall-through |
-
-In practice, reach for `if / else if` whenever you are testing ranges (`marks >= 75`) or combining conditions with `&&` and `||`. Use `switch` when you are routing one variable against a fixed list of exact labels.
-
-## Example
-
-First, read an age from input and branch with `if / else` (`stdin: 17`).
-
-```java VoteGate.java run stdin:17
-import java.util.Scanner;
-
-public class VoteGate {
+```java Vote.java run
+public class Vote {
+        // small program, output is below
     public static void main(String[] args) {
-        // One test picks exactly one branch
-        Scanner scanner = new Scanner(System.in);
-        int age = scanner.nextInt();
+        int age = 20;
         if (age >= 18) {
             System.out.println("You can vote");
         } else {
-            System.out.println("Not yet");
+            System.out.println("You cannot vote");
         }
     }
 }
 ```
 
-**Expected output**
-
 ```output
-Not yet
+You can vote
 ```
 
-`17 >= 18` evaluates to `false`, so Java skips the `if` block and executes `else`.
+What each new line means:
 
-Next, route a discrete `day` number with `switch` and `break`.
+- `int age = 20;` — the value `20` is stored in `age`.
+- `if (age >= 18) {` — the condition is checked: is `20` equal to `18` or bigger? The answer is `true`.
+- `System.out.println("You can vote");` — the condition was `true`, so this line ran.
+- `} else {` — if the condition had been `false`, the code here would run. If `age` held `16`, `You cannot vote` would print.
 
-```java MessMenu.java run
-public class MessMenu {
-    public static void main(String[] args) {
-        // switch picks a block by the day number
-        int day = 2;
-        switch (day) {
-            case 1:
-                System.out.println("Monday: rajma");
-                break;
-            case 2:
-                System.out.println("Tuesday: paneer");
-                break;
-            default:
-                System.out.println("Check the board");
-                break;
-        }
-    }
+Learn the comparison signs:
+
+| Sign | Meaning | Example | Answer |
+| --- | --- | --- | --- |
+| `>` | Is bigger | `20 > 18` | `true` |
+| `<` | Is smaller | `20 < 18` | `false` |
+| `>=` | Bigger or equal | `18 >= 18` | `true` |
+| `<=` | Smaller or equal | `17 <= 18` | `true` |
+| `==` | Is it equal | `age == 20` | `true` |
+| `!=` | Is not equal | `age != 20` | `false` |
+
+One `=` puts a value in (`age = 20;`). Two `==` compares (`age == 20`). In a condition, write `==`.
+
+You can check two conditions together. `&&` means both must be `true`. `||` means even one `true` is enough.
+
+```java
+if (age >= 18 && age <= 60) {
+    System.out.println("You can work");
 }
 ```
 
-**Expected output**
+Here `age` must be between 18 and 60, so both parts must be true. In `age < 5 || age > 60`, one true part is enough.
 
-```output
-Tuesday: paneer
-```
+## Example
 
-`day` jumps straight to `case 2`, prints `"Tuesday: paneer"`, and hits `break` so `default` does not run.
+Now print a grade from marks with `else if`.
 
-Next, write the same multi-label routing with modern arrow `switch` (`case ->`), which needs no `break` and never falls through.
-
-```java ArrowMenu.java run
-public class ArrowMenu {
+```java Grade.java run
+public class Grade {
+        // small program, output is below
     public static void main(String[] args) {
-        // Arrow switch runs only the matched arm with no fall-through
-        int day = 6;
-        switch (day) {
-            case 1 -> System.out.println("Monday: rajma");
-            case 2 -> System.out.println("Tuesday: paneer");
-            case 6, 7 -> System.out.println("Weekend: special thali");
-            default -> System.out.println("Regular menu");
-        }
-    }
-}
-```
-
-**Expected output**
-
-```output
-Weekend: special thali
-```
-
-`case 6, 7 ->` groups Saturday and Sunday on one line, runs only that arm, and exits automatically without `break`.
-
-Finally, see how a nested `if` compares with the ternary operator `? :` for picking a quick value.
-
-```java NestedGate.java run
-public class NestedGate {
-    public static void main(String[] args) {
-        // The inner test runs only when the outer one is true
-        int marks = 74;
-        if (marks >= 40) {
-            if (marks >= 75) {
-                System.out.println("pass with merit");
-            } else {
-                System.out.println("pass");
-            }
+        int marks = 72;
+        if (marks >= 90) {
+            System.out.println("Grade A");
+        } else if (marks >= 75) {
+            System.out.println("Grade B");
+        } else if (marks >= 50) {
+            System.out.println("Grade C");
         } else {
-            System.out.println("fail");
+            System.out.println("Fail");
         }
-        String result = marks >= 40 ? "pass" : "fail";
-        System.out.println(result);
+        if (marks >= 50 && marks < 90) {
+            System.out.println("You passed, work harder");
+        }
     }
 }
 ```
 
-**Expected output**
-
 ```output
-pass
-pass
+Grade C
+You passed, work harder
 ```
 
-Here `74 >= 40` is `true`, so Java enters the outer block, checks `74 >= 75` (`false`), and runs the inner `else`.
+What each line means:
 
-### Try it yourself
+- `int marks = 72;` — the value `72` is stored in `marks`.
+- `if (marks >= 90)` — `72 >= 90` is false. `Grade A` is skipped.
+- `else if (marks >= 75)` — `72 >= 75` is also false. `Grade B` is skipped.
+- `else if (marks >= 50)` — `72 >= 50` is true. `Grade C` prints, and the `Fail` in `else` is skipped.
+- `if (marks >= 50 && marks < 90)` — both parts are true, so the second line also prints.
 
-`age` is `18` and the check is `if (age > 18)` with `"Not yet"` in `else`. What prints?
-
-:::answer
-`"Not yet"` prints, because `>` excludes `18`. Use `>= 18` to include `18`.
-:::
+Write the bigger condition first. If `marks >= 50` came first, even `95` marks would print `Grade C`.
 
 ## Common mistakes
 
-- Typing `=` instead of `==` inside `if (...)`—`if (age = 18)` fails to compile on an `int`, whereas on a `boolean`, `if (flag = true)` **compiles**, overwrites `flag` with `true`, and always enters the branch! Write `if (flag)` directly.
-- Placing a broad condition like `marks >= 40` before a narrower one like `marks >= 75`, which makes the merit branch unreachable.
-- Accidentally omitting `break` on a non-final classic `case:` block and letting execution fall through into the next case (prefer arrow `case ->` when fall-through isn't wanted).
-- Skipping `{ }` braces on single-line `if` blocks, which causes bugs as soon as someone adds a second line.
+- Writing one `=` in a condition. To compare, write `==`: `if (age == 18)`.
+- Putting a semicolon at the end of the `if` line, like `if (age >= 18);`. Do not add it.
+- Keeping the `else if` order wrong. Always write the bigger condition first.
 
 ## Summary
 
-- Conditionals execute only the matching branch and skip all others.
-- `if (...)` requires a `boolean` expression—`if (count = 5)` fails to compile, whereas `if (flag = true)` on a `boolean` compiles and mutates `flag` by mistake.
-- In `if / else if` chains, order narrower conditions before broader ones.
-- Classic `case:` blocks fall through without `break` (except on the final branch or intentionally grouped cases), while arrow `case ->` arms never fall through.
-- `default` handles any value not matched by an explicit `case`.
+- The answer of a condition is only `true` or `false`.
+- The `if` code runs when the condition is `true`; otherwise the `else` code runs.
+- With `else if`, many conditions are checked one by one; only the first `true` block runs.
+- `==` is for comparing, `=` is for putting a value in.
+- In `&&` both conditions must be `true`; in `||` one `true` is enough.
 
 ## Practice
 
-1. On `day = 1`, a `switch` prints both Monday and Tuesday. What is missing?
+1. Try it yourself: set `int number = -5;`. Bigger than `0` prints `Positive`, equal to `0` prints `Zero`, otherwise `Negative`.
 
 :::answer
-A `break;` statement at the end of `case 1`. Without `break`, execution falls through into `case 2`.
+```java NumberCheck.java run
+public class NumberCheck {
+    public static void main(String[] args) {
+        // try-it-yourself program
+        int number = -5;
+        if (number > 0) {
+            System.out.println("Positive");
+        } else if (number == 0) {
+            System.out.println("Zero");
+        } else {
+            System.out.println("Negative");
+        }
+    }
+}
+```
+
+```output
+Negative
+```
+
+Both conditions are false, so the `Negative` in `else` prints.
 :::
 
 ## Interview Q&A
 
 :::qa
-When should you use if vs switch?
+What is the difference between `=` and `==`?
 ---
-Use `if / else if` for ranges and compound boolean conditions (`&&`, `||`). Use `switch` when branching on one variable against discrete exact values (like status codes or enums).
+One `=` puts a value into a variable, like `age = 20;`. Two `==` compares two values and gives `true` or `false`, like `age == 20`.
 :::
 
 :::qa
-What is switch fall-through?
+Why is order important in an `else if` chain?
 ---
-In a classic `switch`, once a `case` matches, execution continues into the following cases until it hits `break` or `return`. Missing `break` is a common source of duplicate-action bugs.
+It stops after the first `true` block runs. So `marks >= 90` is written before `marks >= 50`.
 :::
 
 :::qa
-Can an if condition in Java be an int?
+What is the difference between `&&` and `||`?
 ---
-No. Java strictly requires a `boolean` expression in `if (...)`; `if (count)` fails to compile unless written as `if (count > 0)`.
+In `&&`, the answer is `true` only when both conditions are `true`. In `||`, the answer is `true` when even one condition is `true`.
 :::
-
-:::qa
-Is default required in a switch?
----
-In a classic `switch` statement, `default` is optional (though recommended at the end to handle unexpected values cleanly). However, `switch` expressions (which return a value) and pattern switches must be exhaustive—so they require `default` unless every possible case (such as all `enum` constants or `sealed` subtypes) is already covered.
-:::
-
-### Say this in the interview:
-
-- "`if` conditions in Java require a strict `boolean` expression—`if (count = 5)` fails to compile, whereas `if (flag = true)` compiles and assigns by mistake."
-- "Classic `switch` statements fall through subsequent cases unless terminated by `break` or `return`, while arrow `case ->` prevents fall-through."
-- "Put narrower conditions before broader ones in an `if / else if` ladder so upper branches are never shadowed."
