@@ -88,7 +88,11 @@ public class RebalanceLabApplication {
             ConsumerFactory<String, String> consumerFactory, RebalanceCounter rebalanceCounter) {
         ConcurrentKafkaListenerContainerFactory<String, String> factory =
                 new ConcurrentKafkaListenerContainerFactory<>();
-        configurer.configure(factory, consumerFactory);
+        // Boot's configurer only accepts <Object, Object> factories; the
+        // unchecked cast is safe because both factories are String/String.
+        configurer.configure(
+                (ConcurrentKafkaListenerContainerFactory<Object, Object>) (ConcurrentKafkaListenerContainerFactory<?, ?>) factory,
+                (ConsumerFactory<Object, Object>) (ConsumerFactory<?, ?>) consumerFactory);
         factory.getContainerProperties().setConsumerRebalanceListener(rebalanceCounter);
         return factory;
     }

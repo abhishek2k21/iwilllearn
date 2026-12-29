@@ -267,6 +267,29 @@ export async function checkJava(jobs, springCp = "", jpaCp = "", testCp = "", se
   const actuatorJars = actuatorCp ? actuatorCp.split(path.delimiter).filter(Boolean) : [];
   const serviceJars = serviceCp ? serviceCp.split(path.delimiter).filter(Boolean) : [];
   const jpaClasses = path.join(ROOT, "projects/spring-library-jpa/target/classes");
+  // A chapter may define shared app types in one fence (e.g. LibraryTypes)
+  // and use them in later test fences. Those fences are not standalone:
+  // compile referenced companion fences from the same chapter+package
+  // alongside the job, exactly as a reader copying both files would.
+  const declaredTypes = (code, topLevelOnly = false) => {
+    const names = new Set();
+    const re = topLevelOnly
+      ? /^(?:public\s+)?(?:(?:final|abstract|sealed|non-sealed)\s+)*(?:class|interface|enum|record)\s+([A-Z]\w*)/gm
+      : /\b(?:class|interface|enum|record)\s+([A-Z]\w*)/g;
+    for (const m of stripForSignature(code).matchAll(re)) names.add(m[1]);
+    return names;
+  };
+  const companionsFor = (job) => {
+    const pkg = packageName(job.code);
+    const own = declaredTypes(job.code);
+    return jobs.filter((other) => {
+      if (other === job || other.where !== job.where || packageName(other.code) !== pkg) return false;
+      for (const name of declaredTypes(other.code, true)) {
+        if (!own.has(name) && new RegExp(`\\b${name}\\b`).test(job.code)) return true;
+      }
+      return false;
+    });
+  };
   try {
     const failures = await pool(jobs, 4, async (job) => {
       const dir = fs.mkdtempSync(path.join(tmp, "ex-"));
@@ -275,15 +298,22 @@ export async function checkJava(jobs, springCp = "", jpaCp = "", testCp = "", se
       fs.mkdirSync(folder, { recursive: true });
       const filePath = path.join(folder, job.filename);
       fs.writeFileSync(filePath, job.code.endsWith("\n") ? job.code : `${job.code}\n`);
+      const companions = companionsFor(job);
+      const companionPaths = companions.map((other) => {
+        const p = path.join(folder, other.filename);
+        fs.writeFileSync(p, other.code.endsWith("\n") ? other.code : `${other.code}\n`);
+        return p;
+      });
+      const allCode = [job.code, ...companions.map((o) => o.code)].join("\n");
       const h2 = path.join(ROOT, "tools", "h2-2.3.232.jar");
       const slf4j = [
         path.join(ROOT, "tools", "slf4j-api-2.0.16.jar"),
         path.join(ROOT, "tools", "slf4j-simple-2.0.16.jar"),
       ];
-      const needsJpa = needsJpaCode(job.code);
-      const needsTest = needsTestCode(job.code);
-      const needsSecurity = needsSecurityCode(job.code);
-      const needsActuator = needsActuatorCode(job.code);
+      const needsJpa = needsJpaCode(allCode);
+      const needsTest = needsTestCode(allCode);
+      const needsSecurity = needsSecurityCode(allCode);
+      const needsActuator = needsActuatorCode(allCode);
       const needsH2 = /jdbc:h2|org\.h2/.test(job.code);
       const needsSlf4j = /org\.slf4j/.test(job.code);
       if (needsH2 && !needsJpa && !fs.existsSync(h2)) {
@@ -292,7 +322,7 @@ export async function checkJava(jobs, springCp = "", jpaCp = "", testCp = "", se
       if (needsSlf4j && slf4j.some((jar) => !fs.existsSync(jar))) {
         return `${job.where} :: ${job.filename}\nmissing SLF4J jars in learn/tools`;
       }
-      const needsSpring = /org\.springframework/.test(job.code);
+      const needsSpring = /org\.springframework/.test(allCode);
       if (needsSecurity && needsActuator && !serviceJars.length) {
         return `${job.where} :: ${job.filename}\nmissing Spring service classpath from learn/projects/spring-library-jpa`;
       }
@@ -319,7 +349,7 @@ export async function checkJava(jobs, springCp = "", jpaCp = "", testCp = "", se
         ...(needsSecurity && !needsActuator ? securityJars : []),
         ...(needsActuator && !needsSecurity ? actuatorJars : []),
         ...(needsTest ? [jpaClasses, ...testJars] : []),
-        ...(needsJpa && !needsTest ? jpaJars : []),
+        ...(needsJpa ? jpaJars : []),
         ...(needsSpring && !needsJpa && !needsTest && !needsSecurity && !needsActuator ? springJars : []),
       ])];
       const extraJars = [
@@ -328,8 +358,8 @@ export async function checkJava(jobs, springCp = "", jpaCp = "", testCp = "", se
         ...(needsSlf4j && !needsSpring && !needsJpa && !needsSecurity && !needsActuator && !needsTest ? slf4j : []),
       ];
       const javacArgs = extraJars.length
-        ? ["--release", "21", "-cp", extraJars.join(path.delimiter), filePath]
-        : ["--release", "21", filePath];
+        ? ["--release", "21", "-cp", extraJars.join(path.delimiter), filePath, ...companionPaths]
+        : ["--release", "21", filePath, ...companionPaths];
       const compiled = await runCmd("javac", javacArgs, dir, 30000);
       if (compiled.code !== 0) {
         return `${job.where} :: ${job.filename}\n${compiled.stderr || compiled.stdout}`;
