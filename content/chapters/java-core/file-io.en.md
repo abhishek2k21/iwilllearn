@@ -58,6 +58,14 @@ Notice two crucial details here. First, `readLine()` reads up to the next `\n` (
 | Best suited for | Every file operation | Small configs or notes | Large logs or early-exit scans |
 | Common pitfall | Thinking `Path.of` opens the file | Using `readString` on huge files | Skipping try-with-resources or printing EOF `null` |
 
+:::check
+Q: What is the main advantage of opening file streams inside `try-with-resources` (`try (var r = ...)`)?
+- [ ] It compresses the file
+- [x] It automatically calls `close()` when the block exits, even if an exception is thrown
+- [ ] It makes the file read-only
+Why: `try-with-resources` guarantees `AutoCloseable` resources are closed, preventing file-handle leaks.
+:::
+
 ## Example
 
 First, `NoteFile` writes `"hello"` to `note.txt` and reads it back in one call.
@@ -119,6 +127,14 @@ After those two `readLine()` calls in `LineRead`, what would a third `readLine()
 
 :::answer
 It would return `null`, which is how `BufferedReader.readLine()` signals end-of-file (EOF).
+:::
+
+:::check
+Q: Which NIO.2 method reads all lines of a small text file directly into a `List<String>`?
+- [ ] `Files.delete(path)`
+- [x] `Files.readAllLines(path)`
+- [ ] `Files.exists(path)`
+Why: `Files.readAllLines(path)` reads a text file into a `List<String>` in a single call.
 :::
 
 ## Common mistakes

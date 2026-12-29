@@ -54,6 +54,14 @@ Production ke liye ek zaroori baat dhyan rakho: plain `for` loop mein agar pehle
 
 Jab listeners alag se add, remove, ya grow ho sakte hon—jaise domain events (`orderPlaced`, `paymentFailed`) par email, SMS, aur webhooks chalana—tab **Observer** lagao. Direct calls sirf tab rakho jab chhota, fixed flow ho jo kabhi nahi badlega.
 
+:::check
+Q: Observer pattern mein jab subject ka state badalta hai, toh kya hota hai?
+- [ ] Subject khud har subscriber ki internal class badalta hai
+- [x] Subject sabhi registered observers ko event/notification bhejta hai
+- [ ] Observers har millisecond polling karte hain
+Why: Observer push-based notification deta hai jisse subject aur subscribers loosely coupled rehte hain.
+:::
+
 ## Example
 
 Pehle `Desk` par `MailBox` aur phir `SmsBox` register karo aur `drop()` trigger karo.
@@ -244,6 +252,14 @@ Agar sirf `MailBox` `Desk` se join ho, to `drop()` kya print karega, aur agar ko
 
 :::answer
 Sirf `MailBox` join hone par `drop()` `mail` print karega. Agar list khaali ho, to loop zero baar chalta hai aur kuch print nahi hota.
+:::
+
+:::check
+Q: Agar ek observer ab events nahi sunna chahta lekin use `unsubscribe` nahi kiya gaya, toh kya risk hota hai?
+- [ ] Compile error
+- [x] Memory leak — subject ke listener list mein reference atka rehta hai aur GC use collect nahi kar pata
+- [ ] Thread crash ho jata hai
+Why: Subject ki list strong reference rakhti hai, isliye unused listeners ko detach karna zaroori hai.
 :::
 
 ## Common mistakes

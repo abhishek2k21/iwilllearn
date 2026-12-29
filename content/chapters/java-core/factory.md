@@ -57,6 +57,14 @@ In teen related terms ko alag rakhein:
 
 Jab multiple implementations hon ya aage chal kar badhne wali hon—jaise config se payment gateway ya notification sender chunna—tab **factory** lagao. Agar sirf ek simple class hai jiske koi variants nahi hain, to seedha `new` likho.
 
+:::check
+Q: Factory method pattern caller ko kis cheez se bachata hai?
+- [ ] Methods call karne se
+- [x] Har jagah concrete class ka naam (`new EmailNotifier()`, `new SmsNotifier()`) aur creation logic likhne se
+- [ ] `return` keyword se
+Why: Factory object creation ko ek jagah centralize karti hai aur common interface return karti hai.
+:::
+
 ## Example
 
 Pehle, `ThaliOrder` `new VegThali()` call kiye bina `ThaliFactory.make` se `"veg"` aur `"egg"` plates maangta hai.
@@ -163,6 +171,14 @@ veg
 
 :::answer
 `"vegg"` `"egg"` ke barabar nahi hai, isliye `make` `new VegThali()` par jaata hai aur `kind()` `"veg"` return karta hai. Production mein unknown keys par `IllegalArgumentException` throw karein.
+:::
+
+:::check
+Q: Agar factory `create("unknown")` par `IllegalArgumentException` throw kare, toh iska kya fayda hai?
+- [ ] `null` return ho jata hai
+- [x] Galat input turant fail-fast error deta hai bajaye baad mein `NullPointerException` dene ke
+- [ ] Default object silently ban jata hai
+Why: Unsupported type par fail-fast exception bug ko turant pakad leta hai.
 :::
 
 ## Common mistakes

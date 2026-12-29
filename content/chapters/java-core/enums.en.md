@@ -57,6 +57,14 @@ Enums also pair naturally with **`switch`**. Because the compiler knows the clos
 
 Use an `enum` for any closed set of domain values, and convert incoming `int` or `String` inputs into an `enum` right at your API boundary.
 
+:::check
+Q: Why can't an `enum` constructor be `public`?
+- [ ] Enums cannot have constructors
+- [x] Enum constants are a fixed set, so callers must not create new instances with `new`
+- [ ] Enums are always `static` methods
+Why: Enum instances are fixed at class load time, so constructors are implicitly `private`.
+:::
+
 ## Example
 
 First, `DayNote` prints an enum constant's name, its `ordinal()`, and a `valueOf()` lookup.
@@ -161,6 +169,14 @@ What does `Day.valueOf("TUE").ordinal()` return?
 
 :::answer
 It returns `1`. `Day.valueOf("TUE")` resolves to `Day.TUE`, which is at zero-based index `1` (`MON` is `0`).
+:::
+
+:::check
+Q: In `enum Day { MONDAY, TUESDAY }`, what does `Day.MONDAY.ordinal()` return?
+- [ ] `1`
+- [x] `0`
+- [ ] `"MONDAY"`
+Why: `ordinal()` returns the zero-based declaration position (`0` for the first constant).
 :::
 
 ## Common mistakes

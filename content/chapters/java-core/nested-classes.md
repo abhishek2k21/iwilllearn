@@ -75,6 +75,14 @@ ID-42
 
 Jab tak helper ko sach mein outer instance na chahiye ho, `static` nested prefer karo, aur lambi anonymous class ke bajay named class (ya single-method interface par lambda) use karo.
 
+:::check
+Q: Static nested class aur non-static inner class mein sabse bada farq kya hai?
+- [ ] Static nested class ko methods nahi milte
+- [x] Static nested class ko outer class ke instance ki zaroorat nahi hoti
+- [ ] Inner class `private` fields access nahi kar sakti
+Why: Non-static inner class outer object ka hidden reference rakhti hai, jabki `static` nested class independent hoti hai.
+:::
+
 ## Example
 
 Pehle, inner class `Counter` `Desk` ka `private int cups` seedhe padhta hai.
@@ -183,6 +191,14 @@ Ek `Desk` `3` cups ke saath banaya gaya hai, aur `desk.counter().value()` print 
 
 :::answer
 `3` print hoga. `cups` `Desk` par ek `private` instance field hai, jise `Counter` isliye padh sakta hai kyunki `Counter` us `Desk` instance se judi non-static inner class hai.
+:::
+
+:::check
+Q: `Outer.Inner obj = new Outer.Inner();` kab compile hota hai?
+- [ ] Jab `Inner` non-static ho
+- [x] Jab `Inner` `static` nested class ho
+- [ ] Kabhi nahi
+Why: `static` nested class bina `Outer` instance ke seedha `new Outer.Inner()` se ban sakti hai.
 :::
 
 ## Common mistakes

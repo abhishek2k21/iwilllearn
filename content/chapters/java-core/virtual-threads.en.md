@@ -67,6 +67,14 @@ Calling `count.addAndGet(1)` on an `AtomicInteger` safely increments without loc
 
 Use virtual threads whenever tasks spend most of their time waiting on network I/O, `Thread.sleep`, or `java.util.concurrent` locks like `ReentrantLock` (which unmount cleanly, unlike `synchronized` in Java 21 or certain file/native calls); keep fixed platform thread pools for pure CPU-heavy number crunching.
 
+:::check
+Q: Which workload benefits most from Java 21 virtual threads over platform threads?
+- [ ] CPU-bound number crunching
+- [x] High-concurrency I/O-bound tasks (HTTP, DB calls) that spend most of their time waiting
+- [ ] Single-threaded CLI tools
+Why: When a virtual thread blocks on I/O, the JVM unmounts it and frees the underlying carrier OS thread for other tasks.
+:::
+
 ## Example
 
 First, start a virtual thread, wait with `join()`, and print `done` from `main`.
@@ -128,6 +136,14 @@ If both the worker and `main` printed without `join()`, why would the output ord
 
 :::answer
 Without `join()`, `main` does not wait for the worker to finish, so the scheduler can run the worker's print either before or after `main`'s print.
+:::
+
+:::check
+Q: In JDK 21, why avoid holding a `synchronized` monitor across a long blocking I/O call on a virtual thread?
+- [ ] It causes a compile error
+- [x] It can pin the virtual thread to its carrier OS thread, reducing scalability (`ReentrantLock` avoids this)
+- [ ] It terminates the virtual thread
+Why: In JDK 21, blocking inside `synchronized` pins the carrier thread instead of unmounting the virtual thread.
 :::
 
 ## Common mistakes

@@ -67,6 +67,14 @@ Kyunki stream elements ko lazily ek-ek karke kheenchti hai, **short-circuit oper
 
 Ek chhota sa point `Collectors.groupingBy(...)` ke baare mein: yeh default mein `HashMap` banata hai, jisme keys ka koi fixed order nahi hota. Agar aapko fixed order mein output chahiye, to nikali hui lists ya keys ko baad mein sort kar lo.
 
+:::check
+Q: Agar stream pipeline mein `filter(...)` aur `map(...)` likhein lekin end mein `toList()` ya `forEach(...)` jaisa terminal operation na lagayein, toh kya hoga?
+- [ ] Sabhi elements process ho jayenge
+- [x] Kuch bhi execute nahi hoga kyunki intermediate operations lazy hote hain
+- [ ] Compile error aayega
+Why: Streams lazy hote hain; jab tak terminal operation call na ho, pipeline start hi nahi hoti.
+:::
+
 ## Example
 
 Pehle 3 se lambe naamon ko filter karein, `reduce` se unki lengths sum karein, verify karein ki `names.size()` nahi badla, aur length ke hisaab se group karein.
@@ -194,6 +202,14 @@ Unhi teen naamon aur `name.length() > 3` ke saath lengths ka sum kya hoga, aur k
 
 :::answer
 `10`, aur haan, `"Ram"` ab bhi `names` mein hai kyunki stream operations khud apne source collection ko mutate nahi kartin (haan, `forEach` ya `map` ke andar likha lambda external ya source state badal *sakta* hai, jo ek anti-pattern hai aur usse bachna chahiye).
+:::
+
+:::check
+Q: Ek `Stream<String>` ko ek baar `toList()` se consume karne ke baad kya usi stream par dobara `count()` call kar sakte hain?
+- [ ] Haan, jitni baar chahe
+- [x] Nahi, runtime par `IllegalStateException` aayegi
+- [ ] `0` return hoga
+Why: Ek `Stream` sirf ek baar consume ho sakta hai; dobara chalane ke liye source collection se naya stream banana padta hai.
 :::
 
 ## Common mistakes

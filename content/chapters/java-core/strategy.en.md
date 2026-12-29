@@ -53,6 +53,14 @@ Notice two crucial things here. First, always declare the variable using the int
 
 Use **Strategy** when rules vary or keep growing over time—like payment gateways, tax calculators, or retry policies. If you genuinely have one simple rule that will never change, a plain `if` is totally fine; do not create four files just to feel architectural.
 
+:::check
+Q: When should you use the Strategy pattern?
+- [ ] When there is only one fixed algorithm
+- [x] When you need interchangeable algorithms (like pricing or payment rules) selected at runtime
+- [ ] When a class has no methods
+Why: Strategy isolates each algorithm behind a common interface so you can swap behavior without giant `if-else` chains.
+:::
+
 ## Example
 
 First, apply two different `Discount` implementations (`FlatDiscount` and `NoDiscount`) to `100`.
@@ -139,6 +147,14 @@ If you assign `NoDiscount` first and `FlatDiscount` second, what are the two pri
 
 :::answer
 `100` then `85`. The `rule.apply(100)` call stays identical; only the `Discount` reference changes.
+:::
+
+:::check
+Q: When adding a new `UpiDiscount` strategy, do you need to modify the `Checkout` class?
+- [ ] Yes, to add another `if-else` branch
+- [x] No, you just pass the new `DiscountStrategy` implementation (Open-Closed Principle)
+- [ ] Yes, every existing strategy breaks
+Why: `Checkout` depends only on the strategy interface, so new strategies plug in without editing `Checkout`.
 :::
 
 ## Common mistakes

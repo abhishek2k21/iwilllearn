@@ -66,6 +66,14 @@ Keep custom `@FunctionalInterface` types (like a domain-specific `DiscountRule`)
 
 Beyond the four core shapes, `java.util.function` also provides two-argument and same-type variants (`BiFunction<T, U, R>`, `UnaryOperator<T>`) and **primitive specializations** such as `IntPredicate`, `IntFunction<R>`, and `ToIntFunction<T>`. Primitive variants take or return raw `int`, `long`, or `double` directly so tight loops and streams don't waste allocations boxing primitives into `Integer`.
 
+:::check
+Q: How does `Predicate<String>` differ from `Function<String, Integer>`?
+- [ ] Both return `void`
+- [x] `Predicate` returns `boolean` (a test), whereas `Function` transforms an input into a result type
+- [ ] `Predicate` takes zero arguments
+Why: `Predicate<T>` defines `boolean test(T)`, while `Function<T, R>` defines `R apply(T)`.
+:::
+
 ## Example
 
 First, use all four core functional interfaces together in one program.
@@ -162,6 +170,14 @@ num=4
 
 :::answer
 `true`. `40 >= 40` is `true`, and `Predicate` invokes `test(...)`.
+:::
+
+:::check
+Q: What does the `@FunctionalInterface` annotation do?
+- [ ] Doubles runtime speed
+- [x] Makes the compiler fail if a second abstract method is accidentally added
+- [ ] It is required for lambdas to work
+Why: `@FunctionalInterface` is a compile-time safeguard ensuring the interface keeps exactly one abstract method.
 :::
 
 ## Common mistakes

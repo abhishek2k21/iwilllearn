@@ -46,6 +46,14 @@ Here is the subtle part: when `find(note, "Mess")` hits `"Mess"` on the second l
 | Lifecycle | Outlives the program run | Lives only in RAM | Stops at first match or EOF |
 | Common pitfall | Hardcoding a machine-specific path | Forgetting `'\n'` between titles | Using `==` instead of `.equals()` |
 
+:::check
+Q: In the Reading Log project, why pass `StandardOpenOption.CREATE` and `StandardOpenOption.APPEND` when writing entries?
+- [ ] To delete older entries
+- [x] To create the file if missing and add new lines at the end without overwriting existing logs
+- [ ] To encrypt the file
+Why: Without `APPEND`, writing overwrites the file from the beginning and erases previous entries.
+:::
+
 ## Example
 
 Save two titles and print the recovered first title and count, then run one hit (`"Mess"`) and one miss (`"Lab"`).
@@ -152,6 +160,14 @@ The file holds `"Java\nMess\n"`. What does `find(note, "Mess")` return, and what
 
 :::answer
 `"yes"`, then `"no"`. `equals` matches `"Mess"` on the second line and returns immediately. `"Lab"` matches no line, so the loop ends on `null` and the method returns `"no"`. A missing title is not an exception, and the reader closes in both cases because try-with-resources runs `close()` on the way out.
+:::
+
+:::check
+Q: Why format dates with `DateTimeFormatter` in the Reading Log?
+- [ ] To convert dates into `int`
+- [x] To keep every log entry in a consistent, readable date format
+- [ ] To speed up `Scanner`
+Why: A consistent date format makes stored log lines reliable to parse and filter later.
 :::
 
 ## Common mistakes

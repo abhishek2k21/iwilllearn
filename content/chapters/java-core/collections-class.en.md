@@ -56,6 +56,14 @@ When you want to hand a list to another part of your program without letting cal
 
 Match the utility class to the container you already hold: use `Collections` for a `List`, and `Arrays` for an array. Copying a `List` into an array just to sort it only wastes memory and time.
 
+:::check
+Q: What must be true about `list` before calling `Collections.binarySearch(list, key)`?
+- [ ] It must be a `LinkedList`
+- [x] It must be sorted in ascending order
+- [ ] It must contain only `String` elements
+Why: Binary search relies on sorted order; an unsorted list yields undefined results.
+:::
+
 ## Example
 
 First, sort, `binarySearch`, `reverse`, `frequency`, `min`, and `max` on a list of names.
@@ -164,6 +172,14 @@ Given the sorted list `[Aman, Meera, Rahul]`, you call `Collections.binarySearch
 
 :::answer
 No. `"Zara"` is absent, so `binarySearch` returns a negative number (`-(insertionPoint) - 1`). Only treat non-negative return values as valid indexes.
+:::
+
+:::check
+Q: What happens when you call `readOnly.add("x")` on a list returned by `Collections.unmodifiableList(list)`?
+- [ ] `"x"` is added
+- [x] `UnsupportedOperationException` is thrown
+- [ ] It returns `false`
+Why: Unmodifiable wrappers block mutating operations at runtime by throwing `UnsupportedOperationException`.
 :::
 
 ## Common mistakes

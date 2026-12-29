@@ -51,6 +51,14 @@ Aakhri line par ek aur dhyan dene wali baat: jab `"""` apni alag line par hota h
 
 Source code mein static multi-line templates ke liye text blocks rakho. Jab runtime values daalni hon, to `.formatted(...)` ya SQL prepared statements use karo—kabhi bhi raw user input ko `+` se SQL text block mein mat jodo.
 
+:::check
+Q: Text block `"""` likhne ke baad pehli line par kya hona zaroori hai?
+- [ ] Turant text start ho sakta hai same line par
+- [x] Opening `"""` ke baad newline aani chahiye
+- [ ] Semicolon `;` lagana zaroori hai
+Why: Java text block syntax mein opening `"""` ke baad line break mandatory hai, warna compile error aata hai.
+:::
+
 ## Example
 
 Pehle clean alignment ke saath do-line ki SQL query likhein aur `System.out.print` se print karein.
@@ -101,6 +109,14 @@ Do content lines, `select name` aur `from card`, closing `"""` ke saath align ha
 
 :::answer
 `select name` aur phir `from card`, bina kisi leading space ke kyunki shared incidental indentation compile time par hatt jaati hai.
+:::
+
+:::check
+Q: Text block mein common leading indentation (left spaces) ka kya hota hai?
+- [ ] Saare spaces string mein save ho jaate hain
+- [x] Compiler closing `"""` ke hisaab se incidental indentation khud strip kar deta hai
+- [ ] Runtime par trim hota hai
+Why: Closing `"""` ki position batati hai ki kitni common left padding compiler ko hatani hai.
 :::
 
 ## Common mistakes

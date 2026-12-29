@@ -88,6 +88,14 @@ Map<String, Integer> lru = new LinkedHashMap<>(16, 0.75f, true) {
 
 If you need keys sorted or want range queries, `TreeMap` keeps them ordered at O(log n) cost. And whenever multiple threads read and write the same map, use `ConcurrentHashMap` instead of legacy `Hashtable`.
 
+:::check
+Q: What does `Map<String, Integer> m = new HashMap<>(); m.put("a", 1); m.put("a", 2); System.out.println(m.get("a"));` print?
+- [ ] `1`
+- [x] `2`
+- [ ] Compile error
+Why: Keys in a `Map` are unique, so calling `put` with an existing key overwrites its previous value.
+:::
+
 ## Example
 
 First, update an order status in a `HashMap` and safely read a missing key.
@@ -210,6 +218,14 @@ If you call `statusMap.put("ORD-103", null)` and then check `statusMap.get("ORD-
 
 :::answer
 Use `statusMap.containsKey("ORD-103")`. It returns `true` when `"ORD-103"` is stored with a `null` value, and `false` when the key is absent—whereas `get("ORD-103")` returns `null` in both cases.
+:::
+
+:::check
+Q: If key `"x"` is missing from `map`, what does `map.getOrDefault("x", 0)` return?
+- [ ] `null`
+- [x] `0`
+- [ ] `NullPointerException`
+Why: `getOrDefault` returns the provided default value (`0`) when the key is absent instead of `null`.
 :::
 
 ## Common mistakes

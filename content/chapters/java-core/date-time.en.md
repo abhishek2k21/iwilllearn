@@ -57,6 +57,14 @@ Watch out for one notorious pattern bug when writing format strings:
 
 When time zones matter (such as scheduling a meeting across continents or logging server events), pair these with `ZonedDateTime` (wall-clock time plus a `ZoneId` like `Asia/Kolkata`) or `Instant` (an exact UTC timestamp on the machine timeline), and reach for `Duration` instead of `Period` when you need exact seconds or nanoseconds.
 
+:::check
+Q: What does `LocalDate d = LocalDate.of(2026, 1, 10); d.plusDays(5); System.out.println(d);` print?
+- [ ] `2026-01-15`
+- [x] `2026-01-10`
+- [ ] Compile error
+Why: `java.time` types are immutable, so `plusDays(5)` returns a new `LocalDate` without changing `d`.
+:::
+
 ## Example
 
 First, `TermDay` creates a fixed `LocalDate`, checks `getDayOfWeek()`, formats a `LocalTime`, and measures a `Period`.
@@ -152,6 +160,14 @@ For `Period.between(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 3, 1))`, what d
 
 :::answer
 `2`. Jan 1 to Mar 1 is 2 calendar months and 0 days, so `getMonths()` returns `2`.
+:::
+
+:::check
+Q: In `LocalDate.of(2026, 1, 10)`, which month does `1` represent?
+- [ ] February
+- [x] January
+- [ ] Invalid month error
+Why: Unlike legacy `java.util.Date`, `java.time` uses 1-based months (`1` = January).
 :::
 
 ## Common mistakes

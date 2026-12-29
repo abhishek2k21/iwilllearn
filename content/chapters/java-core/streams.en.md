@@ -67,6 +67,14 @@ Because stream pipelines pull elements lazily one at a time, **short-circuit ope
 
 One subtle detail with `Collectors.groupingBy(...)`: it builds a `HashMap` by default, which makes no guarantees about key order. If you need deterministic output order, sort the extracted lists or keys afterward.
 
+:::check
+Q: If you chain `filter(...)` and `map(...)` on a `Stream` without a terminal operation like `toList()`, what happens?
+- [ ] All elements are processed immediately
+- [x] Nothing executes because intermediate operations are lazy
+- [ ] A compile error occurs
+Why: Stream pipelines are lazy and only run when a terminal operation triggers execution.
+:::
+
 ## Example
 
 First, filter names longer than 3 characters, sum their lengths with `reduce`, verify `names.size()` is unchanged, and group by length.
@@ -194,6 +202,14 @@ With the same three names and `name.length() > 3`, what is the sum of lengths, a
 
 :::answer
 `10`, and yes, `"Ram"` is still in `names` because stream operations themselves do not mutate their source collection (a lambda inside `forEach` or `map` *could* mutate external or source state, which is an anti-pattern to avoid).
+:::
+
+:::check
+Q: After calling `toList()` on a `Stream<String>`, can you call `count()` on the same `Stream` instance?
+- [ ] Yes, any number of times
+- [x] No, it throws `IllegalStateException`
+- [ ] It returns `0`
+Why: A `Stream` can only be consumed once; reuse requires creating a fresh stream from the source.
 :::
 
 ## Common mistakes

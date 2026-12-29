@@ -45,6 +45,14 @@ Calling `a.start()` and `b.start()` only schedules the threads—`main` would ra
 
 Notice how each tool matches the job: `record` holds the immutable value, `Files` handles one-shot small I/O, and a `synchronized` method protects one shared `int` (whereas a `ConcurrentHashMap` would be overkill for a single integer).
 
+:::check
+Q: In the Service Notes project, why model `Note` as a `record` and `NoteFilter` as a `sealed interface`?
+- [ ] It eliminates disk usage
+- [x] `Note` stays immutable and `switch` over filters is compiler-checked for exhaustiveness
+- [ ] It speeds up network calls
+Why: Records give concise immutable data, and sealed hierarchies let the compiler verify every filter branch is handled.
+:::
+
 ## Example
 
 ### How the pieces form one service flow
@@ -167,6 +175,14 @@ Two threads call `synchronized record` on one desk, then both join. What is `tot
 
 :::answer
 `2`. Each `record` call increases the field by one under the desk's lock, preventing lost updates, and `join` ensures `main` waits until both threads finish before printing.
+:::
+
+:::check
+Q: Why return `Optional<Note>` from a note lookup method in Service Notes?
+- [ ] So lookup always throws an exception
+- [x] To make "not found" explicit in the return type and avoid `null` checks being forgotten
+- [ ] To return multiple notes
+Why: `Optional` forces callers to handle absence cleanly instead of risking a `NullPointerException`.
 :::
 
 ## Common mistakes

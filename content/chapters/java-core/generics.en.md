@@ -78,6 +78,14 @@ When a method genuinely needs to accept flexible generic collections, use **wild
 
 Always supply the type argument (`Box<String>`, `List<Order>`) and leave raw types in the past.
 
+:::check
+Q: When you write `list.add(42);` on a `List<String> list`, when does the error happen?
+- [ ] At runtime with `ClassCastException`
+- [x] At compile time
+- [ ] No error happens
+Why: Generics enforce type safety at compile time, catching mismatched types before the program runs.
+:::
+
 ## Example
 
 First, `Box<String>` holds a `String` safely with no cast on `get()`.
@@ -192,6 +200,14 @@ What does `smaller(10, 10)` return using the same method?
 
 :::answer
 It returns `10` (as an `Integer`, no cast needed) because `10.compareTo(10)` is `0` and `<= 0` returns `a`.
+:::
+
+:::check
+Q: Why can't you assign a `List<Integer>` directly to a `List<Number>` variable?
+- [ ] `Integer` does not extend `Number`
+- [x] Java generics are invariant; use `List<? extends Number>` for read-only covariance
+- [ ] `List` is a final class
+Why: If it were allowed, someone could add a `Double` through the `List<Number>` reference and break type safety.
 :::
 
 ## Common mistakes

@@ -49,6 +49,14 @@ Finally, build a `HashMap<String, Integer>` for `fee` with `Aman -> 40`, `Meera 
 
 Each structure handles its own job cleanly: `swipes` answers "how many entries happened?", `seen` answers "have we billed this person yet?", and `fee` answers "how much do they owe?".
 
+:::check
+Q: In the Gate Register project, which collection is best for mapping each visitor ID or name to their visit count?
+- [ ] `ArrayList`
+- [x] `HashMap`
+- [ ] A fixed `int[]` array
+Why: A `Map` gives `O(1)` lookup and update by key without scanning the entire register.
+:::
+
 ## Example
 
 First, run the complete gate register on four swipes and trace both sizes, the sorted receipt lines, and the final total.
@@ -135,6 +143,14 @@ The fees stay 40, 50, and 40, and the unique sorted names are Aman, Meera, Rahul
 
 :::answer
 140. Aman 40 plus Meera 60 plus Rahul 40. The second Rahul still does not add a fourth line. The log size stays 4 and the unique list size stays 3. Only the map value changed. get returns the latest put for that key.
+:::
+
+:::check
+Q: What is the cleanest way to increment a visitor's count (starting at `1` if unseen) in a `Map<String, Integer>`?
+- [ ] Loop through all entries every time
+- [x] `counts.put(name, counts.getOrDefault(name, 0) + 1)`
+- [ ] `counts.remove(name)`
+Why: `getOrDefault(name, 0) + 1` safely handles the first visit without a separate `containsKey` check.
 :::
 
 ## Common mistakes

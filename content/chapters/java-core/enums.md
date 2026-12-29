@@ -57,6 +57,14 @@ Enums **`switch`** ke saath bhi kamaal ki jodi banate hain. Kyunki compiler ko s
 
 Kisi bhi closed domain list ke liye `enum` use karo, aur bahar se aane wale `int` ya `String` inputs ko API boundary par hi `enum` mein badal lo.
 
+:::check
+Q: `enum` ke constructor ko `public` kyun nahi banaya ja sakta?
+- [ ] `enum` mein constructor nahi hota
+- [x] `enum` constants fixed hote hain, isliye bahar se `new` karke naya constant nahi banaya ja sakta
+- [ ] Compiler `enum` ko `static` bana deta hai
+Why: `enum` ke saare instances class load par fix hote hain, isliye uska constructor hamesha `private` hota hai.
+:::
+
 ## Example
 
 Pehle, `DayNote` enum constant ka naam, `ordinal()`, aur `valueOf()` lookup print karta hai.
@@ -161,6 +169,14 @@ CLOSED: Archive ticket
 
 :::answer
 Yeh `1` return karega. `Day.valueOf("TUE")` `Day.TUE` deta hai, jo zero-based index `1` par hai (`MON` `0` par hai).
+:::
+
+:::check
+Q: `Day.MONDAY.ordinal()` kya return karta hai agar `MONDAY` `enum Day { MONDAY, TUESDAY }` mein pehla constant hai?
+- [ ] `1`
+- [x] `0`
+- [ ] `"MONDAY"`
+Why: `ordinal()` zero-based index (`0`, `1`, ...) return karta hai jismein constants declare hue hain.
 :::
 
 ## Common mistakes

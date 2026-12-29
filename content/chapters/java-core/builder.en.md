@@ -54,6 +54,14 @@ Three neat consequences follow from this design. First, if you forget `.build()`
 
 Reach for a **builder** whenever a class has multiple fields of the same type (especially `String` or `int`) or lots of optional parameters—like HTTP requests or config objects. If a class only needs 2 or 3 required fields with distinct types, a plain **constructor** is cleaner and less code.
 
+:::check
+Q: What problem does the Builder pattern solve?
+- [ ] Creating single-method interfaces
+- [x] Replacing unreadable constructors that have many optional parameters
+- [ ] Making a class `abstract`
+Why: A builder lets callers set optional fields by name (`.timeout(500).retries(3).build()`) cleanly and safely.
+:::
+
 ## Example
 
 First, chain `size("medium")` and `cheese("cheese")` and finalize with `build()`.
@@ -201,6 +209,14 @@ If you forget `build()`, what type do you hold, and what happens when `build()` 
 
 :::answer
 Without `build()`, the expression has type `LabelBuilder` instead of `String` (compile error if passed as a `String`). If `size` was never set (or was blank), `build()` throws `IllegalArgumentException("size is required")` instead of returning `"null cheese"`.
+:::
+
+:::check
+Q: Why validate required fields inside `.build()`?
+- [ ] To make the built object mutable
+- [x] To catch missing or invalid combinations before the immutable object is constructed
+- [ ] To halve memory usage
+Why: `.build()` acts as one final gate that enforces invariants before returning the completed object.
 :::
 
 ## Common mistakes

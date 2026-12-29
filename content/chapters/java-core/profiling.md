@@ -49,6 +49,14 @@ Agar memory regions ka jaldi haal dekhna ho, to `jcmd <pid> GC.heap_info` used a
 
 Jab CPU ya latency spike kare tab **flame graph** (`asprof` ya JFR) nikaalein; jab GC ke baad bhi heap lagataar badhti rahe tab **heap dump** (`GC.heap_dump`) lein.
 
+:::check
+Q: Code optimize karne se pehle profiler (jaise JFR ya VisualVM) kyun chalana chahiye?
+- [ ] Code ko encrypt karne ke liye
+- [x] Taaki andaza lagane ki jagah real CPU/memory data se asli bottleneck pakda ja sake
+- [ ] JVM version upgrade karne ke liye
+Why: Guesswork se galat jagah micro-optimization hota hai; profiling batati hai ki time aur memory actually kahan kharch ho rahe hain.
+:::
+
 ## Example
 
 Pehle ek runnable deterministic CPU workload dekhein (`Card.load` `Fee.add` ko 200,000 baar call karta hai). Default mein (`seconds = 0`) yeh kuch milliseconds mein khatam ho jaata hai; local machine par `jps` chalakar `jcmd` ya `asprof` attach karne ke liye CLI argument mein `15` ya `30` pass karein (`java CpuHotspotDemo 20`), jo `System.nanoTime()` loop chala kar CPU ko busy rakhega.
@@ -142,6 +150,14 @@ jcmd <pid> GC.heap_dump filename=lesson.hprof
 
 :::answer
 `GC.heap_info` sirf heap region sizes ki summary deta hai; asli object instances aur GC root reference chains `GC.heap_dump` mein likhi jaati hain. Flame graph par horizontal width sample count (kitni baar frame stack par tha) dikhati hai, chronological time nahi.
+:::
+
+:::check
+Q: Micro-benchmarks ke liye simple `System.nanoTime()` loop ki jagah JMH kyun use karte hain?
+- [ ] JMH code ko interpret karta hai
+- [x] JMH JIT warmup aur dead-code elimination ko handle karke accurate measurement deta hai
+- [ ] `nanoTime()` seconds mein time deta hai
+Why: Naive timing loops ko JIT optimize ya delete kar sakta hai; JMH JVM benchmarking traps ko avoid karta hai.
 :::
 
 ## Common mistakes

@@ -50,6 +50,14 @@ Wait—why does Java have `yield` instead of reusing `return`? Because `return` 
 
 Here's a huge win with `enum`s: when you list every constant in an `enum` switch, deliberately **leave out `default`**. Why? Because if a teammate adds a new constant like `WED` to `enum Day` six months from now, `javac` will immediately fail the build at every exhaustive `switch (day)` that omits `default` until you explicitly decide what `WED` should return.
 
+:::check
+Q: Why don't arrow cases (`case 1 -> "One";`) in a `switch` expression need `break;`?
+- [ ] `->` exits the whole method
+- [x] Arrow cases never fall through to the next branch
+- [ ] `break` is only for loops
+Why: The `->` syntax executes only the matching branch, eliminating accidental fall-through.
+:::
+
 ## Example
 
 First, map `marks` to a letter grade using an arrow switch expression and `yield`.
@@ -107,6 +115,14 @@ dal
 
 :::answer
 It selects `8` (integer division truncates `86 / 10` to `8`) and prints `B`, without falling through to `default`.
+:::
+
+:::check
+Q: When using `switch` as an expression that returns a value, what does the compiler require?
+- [ ] Nothing; unmatched values return `null`
+- [x] All possible input values must be covered (exhaustive, usually with `default`)
+- [ ] Unmatched values return `0`
+Why: An expression must always produce a value, so the compiler enforces exhaustiveness.
 :::
 
 ## Common mistakes

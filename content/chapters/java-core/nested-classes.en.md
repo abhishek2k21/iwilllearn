@@ -75,6 +75,14 @@ ID-42
 
 Default to `static` nested unless the helper genuinely needs an outer instance, and reach for a named class (or a lambda for single-method interfaces) instead of a sprawling anonymous class.
 
+:::check
+Q: What is the key difference between a `static` nested class and a non-static inner class?
+- [ ] Static nested classes cannot have methods
+- [x] A static nested class does not hold an implicit reference to an outer instance
+- [ ] Inner classes cannot access `private` outer fields
+Why: A non-static inner class requires an enclosing `Outer` object, while a `static` nested class does not.
+:::
+
 ## Example
 
 First, inner class `Counter` reads `Desk`'s `private int cups` directly.
@@ -183,6 +191,14 @@ A `Desk` is created with `3` cups, and `desk.counter().value()` is printed. What
 
 :::answer
 It prints `3`. `cups` is a `private` instance field on `Desk`, which `Counter` can read because `Counter` is a non-static inner class linked to that `Desk` instance.
+:::
+
+:::check
+Q: When does `Outer.Inner obj = new Outer.Inner();` compile?
+- [ ] When `Inner` is non-static
+- [x] When `Inner` is a `static` nested class
+- [ ] Never in Java
+Why: Only a `static` nested class can be instantiated without an `Outer` instance.
 :::
 
 ## Common mistakes

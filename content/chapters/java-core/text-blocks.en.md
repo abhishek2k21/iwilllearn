@@ -51,6 +51,14 @@ Also watch the last line: when `"""` sits on its own line, there is a real `\n` 
 
 Keep text blocks for static multi-line templates in source code. When you need runtime values inside them, pass them through `.formatted(...)` or SQL prepared-statement parameters—never glue raw user input into a SQL text block with `+`.
 
+:::check
+Q: What must immediately follow the opening `"""` of a Java text block?
+- [ ] The first character of text on the same line
+- [x] A newline (line terminator)
+- [ ] A semicolon `;`
+Why: Text block syntax requires a line break after the opening `"""` delimiter.
+:::
+
 ## Example
 
 First, write a two-line SQL query with clean alignment and print it with `System.out.print`.
@@ -101,6 +109,14 @@ Two content lines, `select name` and `from card`, align with the closing `"""`. 
 
 :::answer
 `select name` followed by `from card`, with no leading spaces because the shared incidental indentation is stripped at compile time.
+:::
+
+:::check
+Q: How does Java handle common leading indentation inside a text block?
+- [ ] All leading spaces are preserved literally
+- [x] The compiler strips incidental indentation based on the closing `"""` position
+- [ ] It strips all spaces at runtime
+Why: Shifting the closing `"""` controls how much shared left indentation the compiler removes.
 :::
 
 ## Common mistakes

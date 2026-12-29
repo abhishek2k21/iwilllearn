@@ -58,6 +58,14 @@ cards.sort(Comparator.comparingInt(Card::marks).reversed()); // descending order
 
 Ek single natural order—jaise `Card` ko `id` se sort karna—`Comparable` mein rakho, aur baaki har alag ya screen-specific sort order `Comparator` mein likho.
 
+:::check
+Q: Agar ek hi `Student` class ko kabhi marks se aur kabhi naam se sort karna ho, toh kya use karna chahiye?
+- [ ] Sirf `Comparable`
+- [x] Alag-alag `Comparator` implementations
+- [ ] `==` operator
+Why: `Comparable` class ko ek natural order deta hai, jabki `Comparator` multiple alag sorting rules banane deta hai.
+:::
+
 ## Example
 
 Pehle `Comparable<Card>` implement karo taaki `Collections.sort` cards ko `id` se order kare.
@@ -176,6 +184,14 @@ class ByMarks implements Comparator<Card> {
 
 :::answer
 `"L18"`. `String.compareTo` `"L18"` ko `"L20"` se pehle rakhta hai aur `marks` ko ignore karta hai.
+:::
+
+:::check
+Q: `compare(a, b)` mein agar `a` ko `b` se pehle rakhna ho, toh method kya return karta hai?
+- [ ] Positive number
+- [x] Negative number
+- [ ] `0`
+Why: Negative return ka matlab `a < b`, `0` ka matlab barabar, aur positive ka matlab `a > b`.
 :::
 
 ## Common mistakes

@@ -53,6 +53,14 @@ Yahan do baatein pakki yaad rakho. Pehli, variable ka type hamesha interface (`D
 
 Jab rules waqt ke saath badalte ya badhte rahein—jaise payment gateways, tax rules, ya retry policies—tab **Strategy** lagao. Agar sirf ek chhota fixed rule hai jo kabhi nahi badlega, to seedha `if` likho; bina wajah 4 classes mat banao.
 
+:::check
+Q: Strategy pattern kab use karna chahiye?
+- [ ] Jab sirf ek hi fixed algorithm ho
+- [x] Jab ek hi kaam karne ke kai interchangeable algorithms (jaise discount ya payment rules) runtime par switch karne hon
+- [ ] Jab class mein koi method na ho
+Why: Strategy har algorithm ko alag class/lambda mein rakhkar `if-else` ke bade chains ko hatata hai.
+:::
+
 ## Example
 
 Pehle `100` par do alag `Discount` implementations (`FlatDiscount` aur `NoDiscount`) lagao.
@@ -139,6 +147,14 @@ Agar aap pehle `NoDiscount` aur phir `FlatDiscount` assign karo, to dono printed
 
 :::answer
 Pehle `100` phir `85`. `rule.apply(100)` call wahi rehti hai; sirf `Discount` reference badalta hai.
+:::
+
+:::check
+Q: Agar nayi `UpiDiscount` strategy add karni ho, toh existing `Checkout` class ko edit karna padega kya?
+- [ ] Haan, naya `if-else` add karna padega
+- [x] Nahi, bas nayi `DiscountStrategy` pass karni hogi (Open-Closed Principle)
+- [ ] Poora package recompile nahi ho sakta
+Why: `Checkout` interface par depend karta hai, isliye nayi strategy bina `Checkout` ko chhed-chhad kiye plug ho jati hai.
 :::
 
 ## Common mistakes

@@ -54,6 +54,14 @@ Ab yahan ek catch hai: agar koi `"Z"` pooch le jo kabhi order hi nahi hua, to `b
 
 Receipt ke liye sorted list use karo, aur single-ID lookup ke liye map.
 
+:::check
+Q: Order Book mein BUY aur SELL orders ko best price ke hisaab se turant top par rakhne ke liye kaunsa collection fit baithta hai?
+- [ ] `HashSet`
+- [x] `PriorityQueue` (custom `Comparator` ke saath)
+- [ ] `Stack`
+Why: `PriorityQueue` heap ke zariye highest-priority order ko `O(log n)` insert aur `O(1)` peek deta hai.
+:::
+
 ## Example
 
 ### Sab mila kar order book kaise banta hai
@@ -151,6 +159,14 @@ Teen amounts `25`, `40`, aur `15` hain, aur koi ID repeat nahi hui. Agar aap `Co
 
 :::answer
 Phir bhi `80`. Jod order par depend nahi karta, bas printed lines badal kar `B 40`, `A 25`, `C 15` ho jayengi. Duplicate ID hone par total badh jaata, isliye real counters par unique IDs ke liye `add` se pehle `HashSet` check karte hain.
+:::
+
+:::check
+Q: Order Book mein `Order` class par `Comparable` ya `Comparator` kyun lagate hain?
+- [ ] Orders ko file mein save karne ke liye
+- [x] Price aur time priority ke hisaab se orders sort/match karne ke liye
+- [ ] Orders ko duplicate karne ke liye
+Why: Matching engine ko hamesha sabse acha price (aur tie par pehla timestamp) top par chahiye hota hai.
 :::
 
 ## Common mistakes

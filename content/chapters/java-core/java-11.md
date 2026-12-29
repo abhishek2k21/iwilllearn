@@ -50,6 +50,14 @@ Java 11 (September 2018 LTS release) ne `String` par teen kaam ke helper methods
 
 `trim()` aur `strip()` ka farak samjho: `trim()` Java 1.0 se hai aur sirf `<= U+0020` wale characters (ASCII space aur control chars) hatata hai, isliye `U+2003` jaisa Unicode space bach jaata hai. `strip()` `Character.isWhitespace` use karta hai, jo `U+2003` jaise Unicode space separators ko pehchanta hai par non-breaking spaces `U+00A0`, `U+2007`, aur `U+202F` ko jaan-boojh kar bahar rakhta hai—isliye `strip()` bhi in teeno ko chhod deta hai. Wahin `lines()` ek lazy `Stream<String>` return karta hai aur single trailing newline ko aakhri line ka end maanta hai, nayi empty line nahi—isliye `"a\n".lines().count()` `1` hota hai, jabki `"a\nb".lines().count()` `2` hota hai.
 
+:::check
+Q: Java 11 mein `"   ".isBlank()` aur `"   ".isEmpty()` kya return karte hain?
+- [ ] Dono `false`
+- [x] `isBlank()` `true` deta hai, jabki `isEmpty()` `false` deta hai
+- [ ] Dono `true`
+Why: `isEmpty()` sirf `length() == 0` check karta hai, jabki `isBlank()` whitespace-only strings ko bhi blank maanta hai.
+:::
+
 ## Example
 
 Pehle do-space string par `isBlank()` aur `isEmpty()` compare karo.
@@ -127,6 +135,14 @@ hello java 11
 ```
 
 `4` dikhata hai ki dono `U+00A0` characters `strip()` ke baad bhi bache, kyunki `Character.isWhitespace('\u00A0')` `false` hai.
+
+:::check
+Q: Java 11 mein standard library ke andar HTTP requests bhejne ke liye kaunsa built-in client aaya?
+- [ ] `ApacheHttpClient`
+- [x] `java.net.http.HttpClient`
+- [ ] `SpringWebClient`
+Why: `java.net.http.HttpClient` HTTP/2 aur async `CompletableFuture` support ke saath JDK 11 mein standard bana.
+:::
 
 ## Common mistakes
 

@@ -67,6 +67,14 @@ Chhote inline behavior ke liye lambda use karo, reusable ya complex domain logic
 
 Example section ka `LambdaThisDemo` program teeno cheezein ek saath dikhata hai.
 
+:::check
+Q: Lambda expression `(a, b) -> a + b` ko Java kis tarah ke interface ke saath use karne deta hai?
+- [ ] Koi bhi normal class
+- [x] Functional interface (jismein sirf 1 abstract method ho)
+- [ ] Jis interface mein 2 abstract methods hon
+Why: Lambda ek hi method ka inline implementation hota hai, isliye target interface mein exactly ek abstract method hona chahiye.
+:::
+
 ## Example
 
 Pehle do single-method interfaces (`Greeting` aur `Charge`) ko lambdas se implement karein, jisme effectively final local variable `fee` capture hota hai.
@@ -164,6 +172,14 @@ public class LambdaThisDemo {
 ```output
 HI Meera
 ```
+
+:::check
+Q: Lambda ke andar bahar ka local variable `int count = 0;` use karne par `count++` kyun compile nahi hota?
+- [ ] Lambdas `int` support nahi karte
+- [x] Lambda ke andar use hone wale local variables `final` ya effectively `final` hone chahiye
+- [ ] `++` operator lambda mein banned hai
+Why: Local variables stack par hote hain, isliye lambda unki effectively-final value capture karta hai, reassign karne nahi deta.
+:::
 
 ## Common mistakes
 

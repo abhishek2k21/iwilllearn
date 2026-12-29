@@ -67,6 +67,14 @@ Aur `null` par kya hoga? Purane `instanceof` ki tarah `null instanceof String na
 
 Java 16+ ke kisi bhi project mein hamesha pattern `instanceof` hi use karo taaki compiler check aur variable type ka match khud enforce kare.
 
+:::check
+Q: `if (obj instanceof String s)` likhne ke baad `s` variable kahan use ho sakta hai?
+- [ ] Poori method mein kahin bhi
+- [x] Us scope mein jahan compiler ko pakka pata ho ki `obj` `String` hai (jaise `if` body ya `&&` ke baad)
+- [ ] Sirf `else` block mein
+Why: Pattern matching for `instanceof` flow-scoping follow karta hai, isliye `s` sirf tabhi in-scope hota hai jab match true ho.
+:::
+
 ## Example
 
 Pehle dekhein ki ek `Object` reference se ek hi step mein `String` kaise bind hota hai.
@@ -121,6 +129,14 @@ Agar `value` `null` ho, to kya `value instanceof String name` `NullPointerExcept
 
 :::answer
 Yeh bina `NullPointerException` diye `false` return karta hai aur kuch bind nahi hota. `else` ke andar `name` scope ke bahar hota hai kyunki compiler wahan `value` ke `String` hone ki guarantee nahi de sakta.
+:::
+
+:::check
+Q: `if (obj instanceof String s || s.length() > 3)` kyun compile nahi hota?
+- [ ] `||` strings par kaam nahi karta
+- [x] Agar left side `false` ho tab bhi `||` right side chalata hai, aur tab `s` bind nahi hua hota
+- [ ] `length()` static method hai
+Why: `&&` mein `s` tabhi check hota hai jab `instanceof` `true` ho; `||` mein `s` undefined ho sakta hai.
 :::
 
 ## Common mistakes

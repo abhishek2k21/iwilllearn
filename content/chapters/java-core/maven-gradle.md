@@ -52,6 +52,14 @@ Asli projects Git mein **wrapper scripts** bhi commit karte hain—Maven ke liye
 
 Jo teams strict conventions aur kam setup chahti hain woh **Maven** leti hain; bade multi-module repos ya custom build logic ke liye **Gradle** apni incremental speed ke kaaran pasand kiya jaata hai.
 
+:::check
+Q: Team ke sabhi developers ke machine par bina alag se Maven/Gradle install kiye exact same build tool version chalane ke liye kya use karte hain?
+- [ ] Global `mvn` binary
+- [x] Wrapper (`./mvnw` ya `./gradlew`)
+- [ ] `javac` directly
+Why: Wrapper scripts repo ke andar pinned version download karke chalati hain, jisse "works on my machine" build bugs nahi aate.
+:::
+
 ## Example
 
 Pehle `pom.xml` `com.example:desk:1.0` declare karta hai, Java 21 target karta hai, `junit-jupiter` `5.11.4` ko `test` scope deta hai, aur Surefire `3.5.2` pin karta hai.
@@ -136,6 +144,14 @@ Agar Maven mein `<scope>test</scope>` hata dein to `junit-jupiter` par kya asar 
 
 :::answer
 `<scope>test</scope>` hatane par `junit-jupiter` main compile aur runtime classpath par aa jaata hai (woh plain Maven JAR ke andar pack **nahi** hota kyunki `maven-jar-plugin` sirf aapki apni compiled classes aur `src/main/resources` files pack karta hai—dependencies sirf `maven-shade-plugin` ya Spring Boot `repackage` se fat/uber JAR mein bundle hoti hain). `useJUnitPlatform()` ke bina Gradle ka `test` task JUnit 5 `@Test` methods ko ignore kar deta hai.
+:::
+
+:::check
+Q: Maven mein `pom.xml` ke andar `<scope>test</scope>` lagane ka kya matlab hota hai?
+- [ ] Dependency production JAR mein include hoti hai
+- [x] Dependency sirf test compile/run ke liye available rehti hai, production artifact mein pack nahi hoti
+- [ ] Dependency disable ho jati hai
+Why: `test` scope JUnit ya Mockito jaisi test libraries ko final production bundle se bahar rakhta hai.
 :::
 
 ## Common mistakes

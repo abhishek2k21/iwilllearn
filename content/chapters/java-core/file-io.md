@@ -58,6 +58,14 @@ Yahan do baatein dhyan rakhna. Pehli, `readLine()` agli `\n` tak padhta hai, new
 | Kab use karo | Har file operation | Chhoti configs ya notes | Bade logs ya early-exit scans |
 | Common pitfall | Maanna ki `Path.of` file kholta hai | Badi files par `readString` chalana | Try-with-resources bhoolna ya EOF `null` print karna |
 
+:::check
+Q: File streams aur readers ko `try-with-resources` (`try (var r = ...)`) mein likhne ka sabse bada fayda kya hai?
+- [ ] File size chhota ho jata hai
+- [x] Block khatam hote hi resource automatically `close()` ho jata hai, chahe exception aaye ya na aaye
+- [ ] File read-only ban jati hai
+Why: `try-with-resources` `AutoCloseable` resources ko har haal mein close karke file-handle leaks rokta hai.
+:::
+
 ## Example
 
 Pehle, `NoteFile` `note.txt` mein `"hello"` likh kar ek call mein wapas padhta hai.
@@ -119,6 +127,14 @@ Rahul
 
 :::answer
 Yeh `null` return karegi, jo `BufferedReader.readLine()` ka end-of-file (EOF) signal hai.
+:::
+
+:::check
+Q: Chhoti text file ki saari lines ek saath `List<String>` mein padhne ka sabse seedha NIO.2 method kaunsa hai?
+- [ ] `Files.delete(path)`
+- [x] `Files.readAllLines(path)`
+- [ ] `Files.exists(path)`
+Why: `Files.readAllLines(path)` UTF-8 mein poori file ko line-by-line `List<String>` ke roop mein padh deta hai.
 :::
 
 ## Common mistakes

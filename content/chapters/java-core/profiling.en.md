@@ -49,6 +49,14 @@ For **memory leaks or `OutOfMemoryError`**, take a **heap dump** with `jcmd <pid
 
 Reach for a **flame graph** (`asprof` or JFR) when CPU or request latency spikes; reach for a **heap dump** (`GC.heap_dump`) when heap usage keeps climbing after GC.
 
+:::check
+Q: Why should you run a profiler (like JFR or VisualVM) before optimizing code?
+- [ ] To encrypt bytecode
+- [x] To measure actual CPU and allocation hotspots instead of guessing
+- [ ] To upgrade the JDK version
+Why: Profiling shows where time and memory are truly spent so you don't optimize code that doesn't matter.
+:::
+
 ## Example
 
 First, here is a runnable deterministic CPU workload (`Card.load` calling `Fee.add` 200,000 times). By default (`seconds = 0`), it finishes in a few milliseconds; locally, pass `15` or `30` as a CLI argument (`java CpuHotspotDemo 20`) to run a `System.nanoTime()` loop long enough to run `jps` and attach `jcmd` or `asprof`.
@@ -142,6 +150,14 @@ Why doesn't `GC.heap_info` list retained objects by name, and why isn't flame-gr
 
 :::answer
 `GC.heap_info` only summarizes heap region sizes; actual object instances and GC root reference chains are written to `GC.heap_dump`. On a flame graph, horizontal width represents sample count (how often that frame was on the stack), not chronological time.
+:::
+
+:::check
+Q: Why use JMH instead of a plain `System.nanoTime()` loop for Java micro-benchmarks?
+- [ ] JMH disables the compiler
+- [x] JMH accounts for JIT warmup and dead-code elimination that skew naive loops
+- [ ] `nanoTime()` only has second precision
+Why: Without JMH, the JIT compiler can fold away or un-warm code, producing misleading timings.
 :::
 
 ## Common mistakes

@@ -67,6 +67,14 @@ And what about `null`? Just like classic `instanceof`, `null instanceof String n
 
 In any Java 16+ codebase, reach for pattern `instanceof` by default so the compiler enforces that the check and the variable type always agree.
 
+:::check
+Q: After `if (obj instanceof String s)`, where is the pattern variable `s` in scope?
+- [ ] Everywhere in the method
+- [x] Wherever the compiler knows the pattern matched (such as inside the `if` body or after `&&`)
+- [ ] Only inside the `else` block
+Why: Pattern variables use flow scoping, so `s` is only in scope when the `instanceof` test is guaranteed to have succeeded.
+:::
+
 ## Example
 
 First, bind a `String` from an `Object` reference in one step.
@@ -121,6 +129,14 @@ If `value` is `null`, does `value instanceof String name` throw `NullPointerExce
 
 :::answer
 It evaluates to `false` without throwing `NullPointerException`, and binds nothing. Inside `else`, `name` is out of scope because the compiler cannot guarantee `value` is a `String` there.
+:::
+
+:::check
+Q: Why does `if (obj instanceof String s || s.length() > 3)` fail to compile?
+- [ ] `||` is invalid on strings
+- [x] The right side of `||` runs when `instanceof` is `false`, so `s` is not assigned there
+- [ ] `length()` is a static method
+Why: Unlike `&&`, `||` evaluates its right operand when the left operand is `false`, leaving `s` unassigned.
 :::
 
 ## Common mistakes

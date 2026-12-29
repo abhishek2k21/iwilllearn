@@ -64,6 +64,14 @@ Agar aap `if (opt.isPresent())` likh kar andar `opt.get()` call karte ho, to aap
 
 `Optional` ko sirf **method return type** ke roop mein rakho (jaise repository `findById(...)` ya `stream.findFirst()`). Class fields ya method parameters mein `Optional` mat lagao—warna koi caller `Optional` ki jagah hi `null` pass kar dega, aur absence ke do-do matlab ban jayenge.
 
+:::check
+Q: `Optional.of(null)` chalane par kya hota hai?
+- [ ] Empty `Optional` milta hai
+- [x] Turant `NullPointerException` throw hoti hai
+- [ ] `Optional<Object>` null wrap kar leta hai
+Why: `Optional.of()` non-null value ke liye hai; agar value `null` ho sakti hai toh `Optional.ofNullable()` use karein.
+:::
+
 ## Example
 
 Pehle `orElse` aur `orElseGet` ke saath ek present `Optional` aur ek empty `Optional` unwrap karein.
@@ -159,6 +167,14 @@ Jab `"  aman@gmail.com  "` `@college.edu` wale `filter` mein fail hua, to chain 
 
 :::answer
 `Optional.empty().orElse("guest")` `"guest"` print karega, jabki `Optional.of("Meera").orElse("guest")` `"Meera"` print karega.
+:::
+
+:::check
+Q: `orElse(expensiveCall())` aur `orElseGet(() -> expensiveCall())` mein kya farq hai jab `Optional` mein value pehle se maujood ho?
+- [ ] Dono `expensiveCall()` ko skip karte hain
+- [x] `orElse` `expensiveCall()` ko phir bhi chala deta hai, jabki `orElseGet` use nahi chalata
+- [ ] `orElseGet` hamesha chalta hai
+Why: `orElse` ka argument eagerly evaluate hota hai, jabki `orElseGet` ka `Supplier` sirf tab chalta hai jab `Optional` empty ho.
 :::
 
 ## Common mistakes

@@ -88,6 +88,14 @@ Map<String, Integer> lru = new LinkedHashMap<>(16, 0.75f, true) {
 
 Agar keys sorted rakhni hon ya range queries karni hon to `TreeMap` O(log n) mein sorted rakhta hai. Aur jab multiple threads ek saath map par read-write karein, to purane `Hashtable` ke bajaye `ConcurrentHashMap` lagao.
 
+:::check
+Q: `Map<String, Integer> m = new HashMap<>(); m.put("a", 1); m.put("a", 2); System.out.println(m.get("a"));` kya print karega?
+- [ ] `1`
+- [x] `2`
+- [ ] Compile error
+Why: `Map` mein har key unique hoti hai, isliye same key par dobara `put` karne se purani value overwrite ho jati hai.
+:::
+
 ## Example
 
 Pehle `HashMap` mein order status update karna aur missing key ko safely read karna dekho.
@@ -210,6 +218,14 @@ Agar aap `statusMap.put("ORD-103", null)` karo aur phir `statusMap.get("ORD-103"
 
 :::answer
 `statusMap.containsKey("ORD-103")` use karo. Jab `"ORD-103"` `null` value ke saath store hota hai tab yeh `true` deta hai, aur key na hone par `false`—jabki `get("ORD-103")` dono cases mein `null` deta hai.
+:::
+
+:::check
+Q: Agar `map` mein key `"x"` maujood na ho, toh `map.getOrDefault("x", 0)` kya return karega?
+- [ ] `null`
+- [x] `0`
+- [ ] `NullPointerException`
+Why: `getOrDefault` key na milne par `null` ki jagah diya gaya fallback (`0`) return karta hai.
 :::
 
 ## Common mistakes

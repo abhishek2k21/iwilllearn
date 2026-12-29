@@ -52,6 +52,14 @@ Think of **Maven (`pom.xml`)** as a straight assembly line whose default lifecyc
 
 Teams that value strict conventions and minimal configuration usually reach for **Maven**; teams with large multi-module repos or custom build steps often prefer **Gradle** for its incremental speed.
 
+:::check
+Q: How do teams ensure every developer and CI runner uses the exact same Maven or Gradle version?
+- [ ] Relying on a globally installed `mvn`
+- [x] Running the project wrapper (`./mvnw` or `./gradlew`)
+- [ ] Calling `javac` directly
+Why: The wrapper pins the build tool version inside the repo so builds stay reproducible everywhere.
+:::
+
 ## Example
 
 First, `pom.xml` declares `com.example:desk:1.0`, targets Java 21, scopes `junit-jupiter` `5.11.4` to `test`, and pins Surefire `3.5.2`.
@@ -136,6 +144,14 @@ If you remove `<scope>test</scope>` in Maven, what happens to `junit-jupiter`, a
 
 :::answer
 Without `<scope>test</scope>`, `junit-jupiter` moves onto the main compile and runtime classpath (it is **not** packed into a plain Maven JAR because `maven-jar-plugin` packs only your own compiled classes and `src/main/resources` files—dependencies are only bundled into a fat/uber JAR if you use `maven-shade-plugin` or Spring Boot `repackage`). Without `useJUnitPlatform()`, Gradle's `test` task falls back to legacy runner defaults and ignores JUnit 5 `@Test` methods.
+:::
+
+:::check
+Q: What does `<scope>test</scope>` do for a dependency in Maven's `pom.xml`?
+- [ ] Bundles it into the production JAR
+- [x] Makes it available only for compiling and running tests, excluding it from production packaging
+- [ ] Disables the dependency completely
+Why: `test` scope keeps test frameworks like JUnit and Mockito out of your runtime artifact.
 :::
 
 ## Common mistakes

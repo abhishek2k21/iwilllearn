@@ -56,6 +56,14 @@ Agar aap apni list kisi doosre code ko dena chahte ho par yeh nahi chahte ki woh
 
 Jo container aapke paas pehle se hai, usi ki utility class chuno: `List` ke liye `Collections`, aur array ke liye `Arrays`. Sirf sort karne ke liye `List` ko array mein copy karna memory aur time dono ki barbaadi hai.
 
+:::check
+Q: `Collections.binarySearch(list, key)` chalane se pehle `list` par kya hona zaroori hai?
+- [ ] List ka `LinkedList` hona
+- [x] List ka sorted hona
+- [ ] List mein sirf strings hona
+Why: Binary search sorted order par depend karta hai; unsorted list par galat index ya negative number mil sakta hai.
+:::
+
 ## Example
 
 Pehle names ki list par sort, `binarySearch`, `reverse`, `frequency`, `min`, aur `max` chalakar dekho.
@@ -164,6 +172,14 @@ Sorted list `[Aman, Meera, Rahul]` par aap `Collections.binarySearch(names, "Zar
 
 :::answer
 Nahi. `"Zara"` list mein nahi hai, isliye `binarySearch` negative number (`-(insertionPoint) - 1`) return karta hai. Sirf non-negative return values ko hi valid index maanein.
+:::
+
+:::check
+Q: `List<String> readOnly = Collections.unmodifiableList(list);` par `readOnly.add("x")` call karne par kya hoga?
+- [ ] `"x"` add ho jayega
+- [x] `UnsupportedOperationException` throw hogi
+- [ ] `false` return hoga
+Why: `unmodifiableList` view ke zariye list ko modify karne par runtime par `UnsupportedOperationException` aati hai.
 :::
 
 ## Common mistakes

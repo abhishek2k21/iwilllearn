@@ -51,6 +51,14 @@ What if you need validation—say, making sure `marks` isn't negative—or a **d
 
 If your class is purely "these fields, held together, never changing," reach for `record`. When you need mutable fields, inheritance from a base class, or a framework that insists on a no-arg constructor with setters, stick with a regular `class`.
 
+:::check
+Q: Does `record Point(int x, int y) {}` generate setter methods for `x` and `y`?
+- [ ] Yes, `setX()` and `setY()`
+- [x] No, records are shallowly immutable and only generate `x()` and `y()` accessors
+- [ ] Only for `public` records
+Why: Records store `final` components and generate accessors, `equals`, `hashCode`, and `toString`, with no setters.
+:::
+
 ## Example
 
 First, inspect `name()`, `toString()`, and value-based `equals` on two identical `Card` records.
@@ -136,6 +144,14 @@ Given two separate `new Card("Meera", 86)` instances, what does `equals` return,
 
 :::answer
 `equals` returns `true` and `toString` produces `Card[name=Meera, marks=86]`.
+:::
+
+:::check
+Q: For `record Point(int x, int y) {}`, what does `new Point(1, 2).equals(new Point(1, 2))` return?
+- [ ] `false`
+- [x] `true`
+- [ ] Compile error
+Why: Records automatically generate value-based `equals()` and `hashCode()` comparing all components.
 :::
 
 ## Common mistakes

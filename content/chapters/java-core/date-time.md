@@ -57,6 +57,14 @@ Format pattern likhte waqt ek mashhoor production bug se bacho:
 
 Jab time zone zaroori ho (jaise alag-alag deshon ke beech meeting schedule karna ya server audit logs), tab `ZonedDateTime` (wall-clock time + `ZoneId` jaise `Asia/Kolkata`) ya `Instant` (exact UTC timestamp) use karo, aur exact seconds ya nanoseconds ke liye `Period` ke bajaye `Duration` lo.
 
+:::check
+Q: `LocalDate d = LocalDate.of(2026, 1, 10); d.plusDays(5); System.out.println(d);` kya print karega?
+- [ ] `2026-01-15`
+- [x] `2026-01-10`
+- [ ] Compile error
+Why: `java.time` classes immutable hoti hain, isliye `plusDays(5)` naya `LocalDate` return karta hai aur `d` ko nahi badalta.
+:::
+
 ## Example
 
 Pehle, `TermDay` ek fixed `LocalDate` banata hai, `getDayOfWeek()` check karta hai, `LocalTime` format karta hai, aur `Period` naapta hai.
@@ -152,6 +160,14 @@ public class DateFormatTrap {
 
 :::answer
 `2`. Jan 1 se Mar 1 tak 2 calendar months aur 0 days hain, isliye `getMonths()` `2` return karta hai.
+:::
+
+:::check
+Q: `LocalDate.of(2026, 1, 10)` mein month `1` ka matlab kaunsa mahina hai?
+- [ ] February
+- [x] January
+- [ ] Invalid month error
+Why: Purane `java.util.Date` ke ulat, `java.time` mein months 1-based (`1` = January, `12` = December) hote hain.
 :::
 
 ## Common mistakes

@@ -51,6 +51,14 @@ Notice the difference between **bound** and **unbound** instance references—th
 
 Use `::` whenever the lambda forwards its arguments straight into one method without touching them. The moment you need a null check, an offset like `+ 1`, or a second statement (`s -> s == null ? 0 : s.length()`), write a regular lambda instead of forcing a helper method just to use `::`.
 
+:::check
+Q: What is the method reference equivalent of `s -> System.out.println(s)`?
+- [ ] `System.out::print`
+- [x] `System.out::println`
+- [ ] `println::System.out`
+Why: When a lambda simply forwards its argument to an existing method, `instance::methodName` replaces it cleanly.
+:::
+
 ## Example
 
 First, use `String::length` (unbound instance) and `System.out::println` (bound instance).
@@ -110,6 +118,14 @@ interface Add {
 
 :::answer
 `4`. `"Aman"` is passed as the receiver to `"Aman".length()`.
+:::
+
+:::check
+Q: Which functional interface matches the constructor reference `ArrayList::new`?
+- [ ] `Consumer<ArrayList>`
+- [x] `Supplier<ArrayList>`
+- [ ] `Predicate<ArrayList>`
+Why: A no-arg constructor takes no input and produces a new object, matching `Supplier.get()`.
 :::
 
 ## Common mistakes

@@ -66,6 +66,14 @@ In teen keywords mein sirf shuru ke paanch akshar common hain—kaam bilkul alag
 | Kab use karo | Constants, non-reassignable variables (heap object ab bhi mutate ho sakta hai) | Guaranteed cleanup (ya `try-with-resources`) | Naye code mein kabhi nahi |
 | Common pitfall | `final` se heap object ko immutable maan lena | `finally` se return karna (exceptions dab jaati hain) | Files ya sockets band karne ke liye use karna |
 
+:::check
+Q: `Student s = new Student();` chalane par local variable `s` aur `new Student()` object kahan store hote hain?
+- [ ] Dono Stack par
+- [x] `s` reference Stack par aur `Student` object Heap par
+- [ ] Dono Heap par
+Why: Har thread ke Stack frame mein local variables/references rehte hain, jabki `new` se bane objects Heap mein allocate hote hain.
+:::
+
 ## Example
 
 Pehle stack local `int` aur heap-allocated `Box` object ko compare karein.
@@ -126,6 +134,14 @@ finally
 
 :::answer
 `40` print hota hai, aur `pass = 0` compile nahi hota kyunki `final` sirf ek assignment allow karta hai.
+:::
+
+:::check
+Q: Garbage Collector (GC) kis tarah ke objects ko Heap se clean karta hai?
+- [ ] Sabhi `static` fields ko
+- [x] Jin objects tak kisi bhi live reference (GC root) se rasta nahi bachta (unreachable objects)
+- [ ] Har method ke end par sabhi objects ko
+Why: GC unreachability check karta hai; jab kisi object ka koi live reference nahi bachta, tab woh collect hone ke layak hota hai.
 :::
 
 ## Common mistakes

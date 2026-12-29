@@ -52,6 +52,14 @@ Here's the catch with collections: normally, `ArrayList<String> list = new Array
 
 Think of the reader six months from now. If the right-hand side is `new ArrayList<String>()` or `"Meera"`, the type is sitting right there in plain sight—`var` removes clutter. If the right-hand side is `var x = process(input);`, `var` hides the return type and forces anyone reading the code to jump into `process()` just to know what `x` is.
 
+:::check
+Q: After `var x = 10;`, can you later assign `x = "hello";`?
+- [ ] Yes, `var` is dynamically typed
+- [x] No, `var` uses compile-time type inference, so `x` is statically `int`
+- [ ] Only outside loops
+Why: Java stays statically typed; the compiler infers `int` from `10` and rejects assigning a `String`.
+:::
+
 ## Example
 
 First, infer a `String` and a primitive `int` with `var`.
@@ -102,6 +110,14 @@ Meera
 
 :::answer
 `86` is printed, and `marks = "Meera"` will not compile because `marks` is locked as primitive `int`.
+:::
+
+:::check
+Q: Where is `var` allowed in Java?
+- [ ] Class fields and method parameters
+- [x] Local variables with an initializer (including `for` and `try-with-resources`)
+- [ ] Method return types
+Why: `var` is restricted to local variable declarations that have an initializer to infer the type from.
 :::
 
 ## Common mistakes

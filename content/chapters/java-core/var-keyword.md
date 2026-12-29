@@ -52,6 +52,14 @@ Yahan 90% log ek galti karte hain: aam taur par `ArrayList<String> list = new Ar
 
 Cheh mahine baad khud ka code padhne ki socho. Agar right-hand side `new ArrayList<String>()` ya `"Meera"` hai, to type saamne hi dikh raha hai—wahan `var` clutter hatata hai. Par agar right-hand side `var x = process(input);` hai, to padhne wale ko `process()` ke andar jaakar dekhna padega ki `x` aakhir hai kya—aisi jagah explicit type likhna hi behtar hai.
 
+:::check
+Q: `var x = 10;` likhne par `x` ka type runtime par badla ja sakta hai kya (jaise `x = "hello";`)?
+- [ ] Haan, `var` JavaScript ki tarah dynamic type hai
+- [x] Nahi, `var` compile-time type inference hai; `x` `int` ban chuka hai aur `x = "hello"` compile error dega
+- [ ] Sirf loop ke bahar badal sakte hain
+Why: Java statically typed hi rehta hai; compiler initializer (`10`) se `x` ka type `int` fix kar deta hai.
+:::
+
 ## Example
 
 Pehle `var` se ek `String` aur ek primitive `int` infer karein.
@@ -102,6 +110,14 @@ Meera
 
 :::answer
 `86` print hoga, aur `marks = "Meera"` compile nahi hoga kyunki `marks` primitive `int` ke roop mein lock ho chuka hai.
+:::
+
+:::check
+Q: `var` keyword kahan use kiya ja sakta hai?
+- [ ] Class ke instance fields aur method parameters mein
+- [x] Initializer ke saath local variables (aur `for`/`try` variables) mein
+- [ ] Return type ki jagah
+Why: `var` sirf local variables ke liye allowed hai jahan turant initializer value maujood ho.
 :::
 
 ## Common mistakes

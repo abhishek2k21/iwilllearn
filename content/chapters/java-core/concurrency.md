@@ -79,6 +79,14 @@ Locking ke liye simple blocks mein `synchronized` kaafi hai, par jab `tryLock()`
 | Kab use karo | Simple critical sections | Jab `tryLock()`, fairness, ya timeouts chahiye | Single shared counter / sequence | Threads ke beech shared key-value state |
 | Common pitfall | Ulte lock order se deadlock | `finally` mein `unlock()` bhoolna | Check aur update do alag calls mein todna | Fixed iteration order ki ummeed |
 
+:::check
+Q: `ExecutorService` ke saath kaam khatam hone par `shutdown()` (ya `try-with-resources`) call karna kyun zaroori hai?
+- [ ] Memory clear karne ke liye GC ko force karne ke liye
+- [x] Taaki worker threads band hon aur JVM exit ho sake
+- [ ] Tasks ko double speed par chalane ke liye
+Why: Active non-daemon worker threads JVM ko zinda rakhte hain, isliye bina `shutdown()` ke program hang reh sakta hai.
+:::
+
 ## Example
 
 Yeh chhah programs single-thread pool, fixed lock ordering, `AtomicInteger`, ek standalone `volatile` stop flag, `ConcurrentHashMap`, aur `ReentrantLock` dikhate hain.
@@ -260,6 +268,14 @@ Jab `SameOrder` mein dono threads pehle `first` aur phir `second` lock karti hai
 
 :::answer
 `2`. Fixed lock ordering deadlock rokti hai, isliye ek thread `first` par wait karti hai jab tak doosri finish na kare, aur `join()` print se pehle dono increments poori hone deta hai.
+:::
+
+:::check
+Q: `ConcurrentHashMap` aur `HashMap` mein concurrency ke hisaab se kya farq hai?
+- [ ] `HashMap` multi-thread writes ke liye safe hai
+- [x] `ConcurrentHashMap` thread-safe hai aur poora map lock kiye bina concurrent access deta hai
+- [ ] `ConcurrentHashMap` `null` keys allow karta hai
+Why: Bina synchronization ke concurrent `HashMap` writes data corrupt kar sakti hain; `ConcurrentHashMap` bucket-level locking/CAS use karta hai.
 :::
 
 ## Common mistakes

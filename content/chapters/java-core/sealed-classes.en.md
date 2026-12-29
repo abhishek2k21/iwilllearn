@@ -48,6 +48,14 @@ Because the compiler knows `Student` and `Staff` are the only two types that can
 
 In each arm, `case Student student -> student.name()` does two things in one step: it checks `pass instanceof Student` at runtime and binds `student` with type `Student` inside that arm. Seal domain models that have a fixed set of variants (like payment states or pass types), and leave open interfaces for plugins or callbacks.
 
+:::check
+Q: In `sealed interface Payment permits Card, Upi {}`, what happens if an unlisted class tries to implement `Payment`?
+- [ ] A runtime warning
+- [x] A compile error
+- [ ] It works normally
+Why: A `sealed` type restricts inheritance strictly to the classes listed in `permits`.
+:::
+
 ## Example
 
 First, switch exhaustively on `Pass` to extract each subtype's label with pattern matching.
@@ -115,6 +123,14 @@ What do `label(new Student("Meera"))` and `label(new Staff("gate"))` print?
 
 :::answer
 `Meera`, then `gate`. Each pattern arm binds its typed variable (`student` or `staff`) and returns its field without a cast or `default` branch.
+:::
+
+:::check
+Q: Which modifier must every direct permitted subclass of a `sealed` type declare?
+- [ ] `public`
+- [x] One of `final`, `sealed`, or `non-sealed`
+- [ ] `static`
+Why: Every permitted subtype must explicitly state whether inheritance stops (`final`), stays controlled (`sealed`), or opens (`non-sealed`).
 :::
 
 ## Common mistakes

@@ -51,6 +51,14 @@ Ek aur zaroori baat: card ko `HashSet` ya `HashMap` mein daalne ke baad uski `id
 
 Identity check ke liye `==` rakho, logical equality ke liye `equals`, aur har `equals` override ke saath wahi fields (ya unhi ka ek subset) use karke `hashCode` bhi likho. `Object` par ek `getClass()` method bhi hota hai jo exact runtime type batata hai, par `equals` mein `instanceof` zyada common hai kyunki woh subclasses ko allow karta hai jab tak aapko unhe rokne ki khaas wajah na ho.
 
+:::check
+Q: Agar aap `equals()` override karte ho lekin `hashCode()` override nahi karte, toh kis collection mein bug aayega?
+- [ ] `ArrayList`
+- [x] `HashMap` aur `HashSet`
+- [ ] `StringBuilder`
+Why: Hash-based collections pehle `hashCode()` bucket check karte hain; equal objects ka hashCode alag hone par lookup fail ho jata hai.
+:::
+
 ## Example
 
 Pehle `Card` par `toString` override karo aur dekho `println` use apne aap kaise use karta hai.
@@ -210,6 +218,14 @@ class FixedCard {
 
 :::answer
 L18. println toString call karta hai. Woh fields ko khud se print nahi karta. Agar toString id return kare, line id hai. Jab aap method likh do, default toString use nahi hota.
+:::
+
+:::check
+Q: Agar kisi class mein `toString()` override na karein aur `System.out.println(obj);` chalayein, toh kya print hota hai?
+- [ ] Sabhi fields ka JSON
+- [x] `ClassName@hexHashCode`
+- [ ] Empty string
+Why: `Object.toString()` default mein class ka naam aur hex hashCode print karta hai.
 :::
 
 ## Common mistakes

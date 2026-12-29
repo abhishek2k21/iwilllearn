@@ -67,6 +67,14 @@ Virtual threads lightweight zaroor hain, par woh ab bhi wahi heap memory share k
 
 Jab tasks zyada time network I/O, `Thread.sleep`, ya `ReentrantLock` jaise `java.util.concurrent` locks par wait karti hon (jo cleanly unmount hote hain, jabki Java 21 mein `synchronized` ya kuch file/native calls carrier thread ko pin kar sakte hain) to virtual threads chunein; pure CPU-heavy calculations ke liye platform thread pools hi sahi hain.
 
+:::check
+Q: Java 21 ke virtual threads platform (OS) threads ke muqable kis workload mein sabse zyada fayda dete hain?
+- [ ] Heavy CPU-bound math loops
+- [x] High-concurrency I/O-bound tasks (DB calls, HTTP calls) jahan threads zyada time wait karte hain
+- [ ] Single-threaded CLI scripts
+Why: Virtual threads block hone par carrier OS thread ko free kar dete hain, isliye hazaron I/O requests saste mein chal sakti hain.
+:::
+
 ## Example
 
 Pehle ek virtual thread start karein, `join()` se wait karein, aur `main` se `done` print karein.
@@ -128,6 +136,14 @@ Agar worker aur `main` dono bina `join()` ke print karein, to output order fixed
 
 :::answer
 Bina `join()` ke `main` worker ke khatam hone ka wait nahi karta, isliye scheduler worker ka print `main` se pehle ya baad mein kabhi bhi chala sakta hai.
+:::
+
+:::check
+Q: Virtual threads ke saath `Thread.sleep` ya blocking I/O karte waqt `synchronized` ke andar lambe network calls rakhne se kya dikkat aa sakti hai (JDK 21 mein)?
+- [ ] Compile error
+- [x] Carrier thread pin ho sakta hai, jisse concurrency ghat jati hai (`ReentrantLock` behtar hota hai)
+- [ ] Virtual thread delete ho jata hai
+Why: JDK 21 mein `synchronized` block ke andar blocking hone par virtual thread carrier OS thread ko pin kar sakta hai.
 :::
 
 ## Common mistakes

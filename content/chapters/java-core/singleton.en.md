@@ -81,6 +81,14 @@ Marking `instance` `volatile` forbids that instruction reordering and establishe
 
 In testable code, pass objects through constructor parameters (dependency injection) so each test can spin up a fresh, isolated instance. Only reach for a singleton when the domain truly demands one global instance and its state is immutable or cleanly reset.
 
+:::check
+Q: What is the cleanest reflection-safe and serialization-safe way to implement a Singleton in Java?
+- [ ] A `public` constructor with a `static` field
+- [x] A single-element `enum` (`enum AppConfig { INSTANCE; }`)
+- [ ] Unsynchronized `if (instance == null)`
+Why: The JVM guarantees a single enum instance and protects it against reflection and deserialization duplicates.
+:::
+
 ## Example
 
 First, see how mutating `Desk.get()` in one line immediately shows up on the next `Desk.get()` call because both point to `ONE`.
@@ -241,6 +249,14 @@ If there were two separate `new Desk()` instances and the first set `label` to `
 
 :::answer
 A second `Desk` instance would have its own `label` field and return `""`. Calling `new Desk()` outside `Desk` fails to compile because the constructor is `private`.
+:::
+
+:::check
+Q: Why is `volatile` required on `private static volatile Singleton instance;` in double-checked locking?
+- [ ] To double memory allocation
+- [x] To prevent instruction reordering from exposing a partially constructed instance to another thread
+- [ ] To remove the need for `synchronized`
+Why: `volatile` establishes a happens-before relationship so initialization completes before the reference becomes visible.
 :::
 
 ## Common mistakes

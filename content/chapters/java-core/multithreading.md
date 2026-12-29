@@ -121,6 +121,14 @@ Lekin dhyan rahe: `volatile` **`count++` ko atomic nahi banata**. `count++` ab b
 | Kab use karo | Side effects, logging, workers | Asynchronously result nikaalna | Compound updates (`count++`) | Threads ke beech status flags |
 | Common pitfall | `start()` ki jagah `run()` call karna | Sochna ki `call()` khud thread banayega | Alag instances par lock lagana | Maanna ki `volatile` se `count++` atomic hoga |
 
+:::check
+Q: Naya thread start karne ke liye `t.start()` aur `t.run()` mein kya farq hai?
+- [ ] Dono naya OS/platform thread banate hain
+- [x] `t.start()` naya thread banakar `run()` chalata hai, jabki `t.run()` sirf current thread par normal method call hai
+- [ ] `t.run()` `t.start()` se tez hota hai
+Why: `t.run()` ko seedha call karne se koi concurrency nahi milti; naya thread sirf `t.start()` se banta hai.
+:::
+
 ## Example
 
 Pehle `worker.run()` (`main` par chalta hai) aur `worker.start()` + `join()` (`Thread-0` par chalta hai) ka farak dekho.
@@ -249,6 +257,14 @@ Agar aap `worker.run()` aur phir `worker.start()` ke saath `join()` call karo, t
 
 :::answer
 `worker.run()` `main` print karta hai (caller thread par chalta hai), aur `worker.start()` ke baad `join()` naye thread se `Thread-0` print karta hai.
+:::
+
+:::check
+Q: Jab do threads ek hi shared `count++` par bina `synchronized` ya `AtomicInteger` ke likhte hain, toh kya problem hoti hai?
+- [ ] Compile error
+- [x] Race condition — kuch increments kho sakte hain
+- [ ] Thread automatically pause ho jata hai
+Why: `count++` read-modify-write teen steps hain; bina synchronization ke dono threads ek doosre ka update overwrite kar sakte hain.
 :::
 
 ## Common mistakes

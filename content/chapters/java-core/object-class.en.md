@@ -51,6 +51,14 @@ Also, never mutate `id` after putting a card into a `HashSet` or `HashMap`—the
 
 Keep `==` for identity checks, `equals` for logical equality, and pair every `equals` override with a matching `hashCode` using the same fields (or a subset of them). You will also see `getClass()` on `Object` for checking exact runtime types; in `equals`, `instanceof` is usually preferred because it allows subclasses to participate in equality unless you specifically want to forbid them.
 
+:::check
+Q: If you override `equals()` in a class without overriding `hashCode()`, which collections break?
+- [ ] `ArrayList`
+- [x] `HashMap` and `HashSet`
+- [ ] `StringBuilder`
+Why: Hash-based collections locate buckets using `hashCode()`; unequal hash codes for equal objects break lookups.
+:::
+
 ## Example
 
 First, override `toString` on `Card` and see how `println` uses it automatically.
@@ -210,6 +218,14 @@ class FixedCard {
 
 :::answer
 L18. println calls toString. It does not print the fields by itself. When toString returns the id, the line is the id. Once you write the method, the default toString is not used.
+:::
+
+:::check
+Q: If a class does not override `toString()`, what does `System.out.println(obj)` print?
+- [ ] JSON of all fields
+- [x] `ClassName@hexHashCode`
+- [ ] An empty string
+Why: `Object.toString()` defaults to the class name followed by `@` and the unsigned hex hash code.
 :::
 
 ## Common mistakes

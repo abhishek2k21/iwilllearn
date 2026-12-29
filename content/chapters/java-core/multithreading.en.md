@@ -121,6 +121,14 @@ However, `volatile` **does not make `count++` atomic**. Because `count++` is sti
 | Typical use | Background work, logging | Computing a result asynchronously | Compound updates (`count++`) | Status flags read across threads |
 | Common pitfall | Calling `run()` instead of `start()` | Expecting `call()` to spawn a thread | Synchronizing on different instances | Assuming `volatile` makes `count++` atomic |
 
+:::check
+Q: What is the difference between calling `t.start()` and `t.run()` on a `Thread`?
+- [ ] Both launch a new thread
+- [x] `t.start()` spawns a new thread and invokes `run()`, while `t.run()` runs synchronously on the current thread
+- [ ] `t.run()` is faster than `t.start()`
+Why: Calling `run()` directly is just an ordinary method call with no new thread created.
+:::
+
 ## Example
 
 First, compare `worker.run()` (runs on `main`) against `worker.start()` + `join()` (runs on `Thread-0`).
@@ -249,6 +257,14 @@ If you call `worker.run()` and then `worker.start()` followed by `join()`, which
 
 :::answer
 `worker.run()` prints `main` (it runs on the caller thread), and `worker.start()` followed by `join()` prints `Thread-0` from the new thread.
+:::
+
+:::check
+Q: What happens when two threads execute `count++` on a shared `int` without `synchronized` or `AtomicInteger`?
+- [ ] A compile error
+- [x] A race condition that can lose updates
+- [ ] The JVM pauses one thread automatically
+Why: `count++` is a non-atomic read-modify-write sequence, so concurrent threads can overwrite each other's updates.
 :::
 
 ## Common mistakes

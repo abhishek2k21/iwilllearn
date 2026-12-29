@@ -61,6 +61,14 @@ Iska fayda bhi hai aur ek catch bhi. `names.reversed()` par loop chalane se bina
 
 Java 21+ par hamesha `getFirst()`, `getLast()`, aur `reversed()` use karein; `get(size() - 1)` sirf tabhi likhna padega jab project Java 11 ya 17 par chal raha ho.
 
+:::check
+Q: Java 21 mein `list.getFirst()` aur `list.getLast()` kis interface se aate hain?
+- [ ] `Set`
+- [x] `SequencedCollection`
+- [ ] `Map`
+Why: Java 21 ne ordered collections ko uniform `getFirst()`, `getLast()`, aur `reversed()` methods dene ke liye `SequencedCollection` add kiya.
+:::
+
 ## Example
 
 Pehle ek `List` par pehla element, aakhri element, aur reversed view ka pehla element padho.
@@ -123,6 +131,14 @@ Khaali `ArrayList` par `getFirst()` kaun si exception throw karta hai, aur `get(
 
 :::answer
 `getFirst()` `NoSuchElementException` throw karta hai (koi element nahi hai), jabki `get(0)` `IndexOutOfBoundsException` deta hai (galat index).
+:::
+
+:::check
+Q: `list.reversed()` par agar aap view mein element add/modify karein, toh kya hota hai?
+- [ ] Original `list` untouched rehti hai
+- [x] `reversed()` ek live view hai, isliye changes original `list` mein bhi dikhte hain
+- [ ] Hamesha `UnsupportedOperationException` aati hai
+Why: `reversed()` copy nahi banata balki reverse-order view deta hai jo original collection se backed hota hai.
 :::
 
 ## Common mistakes

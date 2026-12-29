@@ -48,6 +48,14 @@ Kyunki compiler ko pakka pata hai ki `Pass` ko sirf `Student` aur `Staff` hi imp
 
 Har arm mein `case Student student -> student.name()` ek hi saath do kaam karta hai: runtime par `pass instanceof Student` check karta hai aur `student` ko `Student` type ke saath us arm mein bind kar deta hai. Jin domain models mein fixed variants hon (jaise payment states ya pass types) unhe seal karo, aur plugins ya callbacks ke liye open interfaces rakho.
 
+:::check
+Q: `sealed interface Payment permits Card, Upi {}` mein `permits` list ke bahar koi teesri class `Payment` implement kare toh kya hoga?
+- [ ] Runtime par warning aayegi
+- [x] Compile error aayega
+- [ ] Automatically allow ho jayegi
+Why: `sealed` type sirf `permits` mein likhi classes ko hi inherit/implement karne deta hai.
+:::
+
 ## Example
 
 Pehle pattern matching se har subtype ka label nikalne ke liye `Pass` par exhaustively switch karein.
@@ -115,6 +123,14 @@ record Staff(String desk) implements Pass {}
 
 :::answer
 `Meera`, phir `gate`. Har pattern arm apna typed variable (`student` ya `staff`) bind karta hai aur bina cast ya `default` branch ke apni field return karta hai.
+:::
+
+:::check
+Q: Har permitted subclass ko apni declaration mein kaunsa modifier dena zaroori hota hai?
+- [ ] `public`
+- [x] `final`, `sealed`, ya `non-sealed` mein se koi ek
+- [ ] `static`
+Why: Subclass ko batana padta hai ki hierarchy yahin band (`final`), aage restricted (`sealed`), ya khuli (`non-sealed`) hai.
 :::
 
 ## Common mistakes

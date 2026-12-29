@@ -64,6 +64,14 @@ If you check `if (opt.isPresent())` and then call `opt.get()`, you have just wri
 
 Keep `Optional` strictly as a **method return type** (such as repository `findById(...)` or `stream.findFirst()`). Do not use it for class fields or method parameters—if a caller can pass `null` for an `Optional` parameter itself, you end up with two ways to represent "missing" plus extra wrapper overhead.
 
+:::check
+Q: What happens when you call `Optional.of(null)`?
+- [ ] It returns `Optional.empty()`
+- [x] It immediately throws `NullPointerException`
+- [ ] It wraps `null` safely
+Why: `Optional.of()` rejects `null`; use `Optional.ofNullable()` when the value may be `null`.
+:::
+
 ## Example
 
 First, unwrap a present `Optional` and an empty `Optional` with `orElse` and `orElseGet`.
@@ -159,6 +167,14 @@ Compare `Optional.empty().orElse("guest")` and `Optional.of("Meera").orElse("gue
 
 :::answer
 `Optional.empty().orElse("guest")` prints `"guest"`, while `Optional.of("Meera").orElse("guest")` prints `"Meera"`.
+:::
+
+:::check
+Q: When an `Optional` already holds a value, how do `orElse(expensiveCall())` and `orElseGet(() -> expensiveCall())` differ?
+- [ ] Both skip `expensiveCall()`
+- [x] `orElse` still evaluates `expensiveCall()`, whereas `orElseGet` skips it
+- [ ] `orElseGet` always evaluates it
+Why: Arguments to `orElse` are evaluated eagerly before the call, while `orElseGet` invokes the `Supplier` lazily only if empty.
 :::
 
 ## Common mistakes

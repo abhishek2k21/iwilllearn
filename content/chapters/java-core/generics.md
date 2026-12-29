@@ -78,6 +78,14 @@ Jab kisi method ko flexible generic lists leni hon, tab **wildcards** aur **PECS
 
 Hamesha type argument do (`Box<String>`, `List<Order>`) aur raw types se door raho.
 
+:::check
+Q: `List<String> list = new ArrayList<>();` mein `list.add(42);` likhne par error kab aata hai?
+- [ ] Runtime par `ClassCastException`
+- [x] Compile time par hi error aa jata hai
+- [ ] Koi error nahi aata
+Why: Generics compile time par type safety check karte hain, isliye galat type add karne par code compile hi nahi hota.
+:::
+
 ## Example
 
 Pehle, `Box<String>` bina cast ke safely `String` store aur return karta hai.
@@ -192,6 +200,14 @@ Isi method se `smaller(10, 10)` kya return karega?
 
 :::answer
 Yeh `10` return karega (`Integer` ke roop mein, bina cast ke) kyunki `10.compareTo(10)` `0` hai aur `<= 0` `a` return karta hai.
+:::
+
+:::check
+Q: `List<Integer>` ko `List<Number>` variable mein assign kyun nahi kar sakte?
+- [ ] `Integer` `Number` ko extend nahi karta
+- [x] Java generics invariant hote hain; read-only upper bound ke liye `List<? extends Number>` use karte hain
+- [ ] `List` ek class hai, interface nahi
+Why: Agar assign karne diya jata toh `List<Number>` mein `Double` add karke `List<Integer>` ko corrupt kiya ja sakta tha.
 :::
 
 ## Common mistakes

@@ -61,6 +61,14 @@ Think about what that gives you—and what to watch out for. Iterating `names.re
 
 On Java 21+, use `getFirst()`, `getLast()`, and `reversed()` by default; you only fall back to `get(size() - 1)` if your project still targets Java 11 or 17.
 
+:::check
+Q: In Java 21, which interface provides `getFirst()`, `getLast()`, and `reversed()` across ordered collections?
+- [ ] `Set`
+- [x] `SequencedCollection`
+- [ ] `Map`
+Why: Java 21 introduced `SequencedCollection` to standardize first/last access and reverse views.
+:::
+
 ## Example
 
 First, read the first element, last element, and first element of the reversed view on a `List`.
@@ -123,6 +131,14 @@ Which exception does `getFirst()` throw on an empty `ArrayList`, and which does 
 
 :::answer
 `getFirst()` throws `NoSuchElementException` (no element exists), whereas `get(0)` throws `IndexOutOfBoundsException` (invalid index).
+:::
+
+:::check
+Q: Does `list.reversed()` create an independent copy of `list`?
+- [ ] Yes, edits never affect `list`
+- [x] No, it returns a reverse-ordered view backed by the original `list`
+- [ ] It always throws `UnsupportedOperationException`
+Why: `reversed()` returns a live view, so mutations through it are reflected in the underlying collection.
 :::
 
 ## Common mistakes

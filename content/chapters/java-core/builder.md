@@ -54,6 +54,14 @@ Is design ke teen bade fayde hain. Pehla, agar aap end mein `.build()` lagana bh
 
 Jab class mein ek hi type ki kai fields hon (khaaskar `String` ya `int`) ya bahut saare optional parameters hon—jaise HTTP requests ya config objects—tab **builder** lagao. Agar sirf 2–3 distinct-type arguments hain, to normal **constructor** zyada clean aur chhota rehta hai.
 
+:::check
+Q: Builder pattern kis problem ko solve karta hai?
+- [ ] Single-method interface banana
+- [x] Bahut saare optional parameters wale constructor ("telescoping constructor") ko readable aur safe banana
+- [ ] Class ko `abstract` banana
+Why: Builder har field ko naam wale fluent method (`.timeout(500).retries(3).build()`) se set karne deta hai.
+:::
+
 ## Example
 
 Pehle `size("medium")` aur `cheese("cheese")` chain karo aur `build()` se finalize karo.
@@ -201,6 +209,14 @@ Agar aap `build()` bhool jao, to aapke paas kis type ki value hogi, aur agar `si
 
 :::answer
 `build()` ke bina expression ka type `String` ke bajay `LabelBuilder` hoga (jahan `String` chahiye wahan compile error). Agar `size` set na ho (ya blank ho), to `build()` `"null cheese"` dene ke bajay `IllegalArgumentException("size is required")` throw karta hai.
+:::
+
+:::check
+Q: Builder ke `.build()` method mein validation lagane ka kya fayda hai?
+- [ ] Object mutable ban jata hai
+- [x] Invalid combinations (jaise missing required field) object banne se pehle hi catch ho jaati hain
+- [ ] Memory half ho jati hai
+Why: `.build()` ek single checkpoint deta hai jahan saare invariants check karke immutable object return hota hai.
 :::
 
 ## Common mistakes

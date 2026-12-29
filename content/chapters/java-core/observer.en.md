@@ -54,6 +54,14 @@ Watch out for one subtle production detail: in a plain `for` loop, if the first 
 
 Use **Observer** whenever listeners can be added, removed, or swapped independently—like domain events (`orderPlaced`, `paymentFailed`) triggering email, SMS, and webhooks. Only use direct calls for a tiny, fixed flow that will never grow new listeners.
 
+:::check
+Q: In the Observer pattern, what happens when the subject's state changes?
+- [ ] The subject directly mutates subscriber internals
+- [x] The subject notifies all registered observers
+- [ ] Observers poll the subject in a busy loop
+Why: Observer pushes notifications to registered listeners while keeping the subject decoupled from their concrete types.
+:::
+
 ## Example
 
 First, register `MailBox` then `SmsBox` on `Desk` and trigger `drop()`.
@@ -244,6 +252,14 @@ If only `MailBox` is joined to `Desk`, what does `drop()` print, and what happen
 
 :::answer
 With only `MailBox` joined, `drop()` prints `mail`. If the list is empty, the loop runs zero times and prints nothing.
+:::
+
+:::check
+Q: What risk arises if an observer is no longer needed but never unsubscribes from a long-lived subject?
+- [ ] A compile error
+- [x] A memory leak because the subject's listener list still holds a strong reference to it
+- [ ] A syntax error
+Why: Long-lived subjects keep strong references to registered observers until they are explicitly removed.
 :::
 
 ## Common mistakes

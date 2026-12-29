@@ -51,6 +51,14 @@ Ab socho agar aapko validation lagani ho—jaise `marks` negative na ho—ya `Li
 
 Agar aapki class ka kaam sirf "yeh fields ek saath rakhna aur unhe change na hone dena" hai, to seedha `record` lo. Jab mutable state chahiye ho, kisi parent class ko extend karna ho, ya koi framework no-arg constructor aur setters maang raha ho, tab regular `class` use karo.
 
+:::check
+Q: `record Point(int x, int y) {}` mein `x` aur `y` fields ke liye setter methods bante hain kya?
+- [ ] Haan, `setX()` aur `setY()` dono bante hain
+- [x] Nahi, record shallowly immutable hota hai; sirf `x()` aur `y()` accessors bante hain
+- [ ] Sirf `public` records mein setter bante hain
+Why: Record data carriers immutable hote hain (`final` fields), isliye compiler `equals`, `hashCode`, `toString`, aur `x()`/`y()` deta hai, setters nahi.
+:::
+
 ## Example
 
 Pehle do identical `Card` records par `name()`, `toString()`, aur value-based `equals` dekhein.
@@ -136,6 +144,14 @@ Do alag `new Card("Meera", 86)` instances ke liye `equals` kya return karega, au
 
 :::answer
 `equals` `true` return karega aur `toString` `Card[name=Meera, marks=86]` banayega.
+:::
+
+:::check
+Q: `new Point(1, 2).equals(new Point(1, 2))` kya return karega jab `Point` ek `record` ho?
+- [ ] `false`
+- [x] `true`
+- [ ] Compile error
+Why: Java `record` automatically sabhi components ko compare karne wala `equals()` aur `hashCode()` generate karta hai.
 :::
 
 ## Common mistakes

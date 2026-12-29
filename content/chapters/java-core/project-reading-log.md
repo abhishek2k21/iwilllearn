@@ -46,6 +46,14 @@ Ab dekho yahan ek smart baat: jab `find(note, "Mess")` ko doosri line par `"Mess
 | Lifecycle | Program band hone ke baad bhi rahe | Sirf RAM mein rehti hai | Pehli match ya EOF par ruke |
 | Common pitfall | Machine-specific path hardcode karna | Titles ke beech `'\n'` bhoolna | `.equals()` ki jagah `==` lagana |
 
+:::check
+Q: Reading Log project mein har log entry ko CSV/text file mein append karte waqt `StandardOpenOption.APPEND` aur `CREATE` kyun dete hain?
+- [ ] Purani entries delete karne ke liye
+- [x] Agar file nahi hai toh ban jaye, aur agar hai toh purana data mite bina naya data neeche jude
+- [ ] File ko encrypt karne ke liye
+Why: Bina `APPEND` ke `Files.writeString` purani file ko overwrite kar deta hai, jisse pichle logs kho jaate hain.
+:::
+
 ## Example
 
 Do titles save karke pehla title aur count print karo, phir ek hit (`"Mess"`) aur ek miss (`"Lab"`) chalao.
@@ -152,6 +160,14 @@ File mein `"Java\nMess\n"` rakha hai. `find(note, "Mess")` kya return karega, au
 
 :::answer
 `"yes"`, phir `"no"`. `equals` doosri line par `"Mess"` se match hokar turant return karta hai. `"Lab"` kisi line se match nahi hota, isliye loop `null` par khatam hota hai aur method `"no"` return karta hai. Missing title exception nahi hai, aur dono cases mein try-with-resources reader ko close kar deta hai.
+:::
+
+:::check
+Q: Reading Log mein `LocalDate` ya timestamp ko `DateTimeFormatter` se format kyun karte hain?
+- [ ] Date ko `int` mein badalne ke liye
+- [x] Har log entry ko consistent aur readable date format mein save karne ke liye
+- [ ] `Scanner` ko tez karne ke liye
+Why: Consistent date format hone se logs ko baad mein parse aur filter karna aasaan rehta hai.
 :::
 
 ## Common mistakes

@@ -66,6 +66,14 @@ These three keywords only share their first five letters—their jobs have nothi
 | When to use | Constants, non-reassignable variables (heap object can still mutate) | Guaranteed cleanup (or `try-with-resources`) | Never in new code |
 | Common pitfall | Assuming `final` makes a heap object immutable | Returning from `finally` (swallows exceptions) | Using it to close files or sockets |
 
+:::check
+Q: When `Student s = new Student();` runs inside a method, where are `s` and the `Student` object stored?
+- [ ] Both on the Stack
+- [x] Reference `s` on the Stack, and the `Student` object on the Heap
+- [ ] Both on the Heap
+Why: Local variables live in the thread's stack frame, while objects allocated with `new` live on the shared heap.
+:::
+
 ## Example
 
 First, compare a stack local `int` against a heap-allocated `Box` object.
@@ -126,6 +134,14 @@ With `final int pass = 40`, what is printed, and what happens if the next line t
 
 :::answer
 `40` is printed, and `pass = 0` fails to compile because `final` permits only one assignment.
+:::
+
+:::check
+Q: Which objects are eligible for Garbage Collection on the Heap?
+- [ ] All `static` fields
+- [x] Objects that are no longer reachable from any live GC root
+- [ ] Every object when a method returns
+Why: The GC reclaims objects that have no remaining reachable reference chain from active roots.
 :::
 
 ## Common mistakes

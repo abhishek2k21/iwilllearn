@@ -57,6 +57,14 @@ Keep these three related terms distinct:
 
 Use a **factory** when multiple implementations exist or you expect new ones over time—like picking a payment gateway or notification sender from a config string. If there is only one simple class with no variants, just call `new` directly.
 
+:::check
+Q: What does the Factory pattern hide from callers?
+- [ ] Calling interface methods
+- [x] Concrete class names (`new EmailNotifier()`, `new SmsNotifier()`) and creation branching logic
+- [ ] The `return` keyword
+Why: A factory centralizes object creation and returns the common interface type.
+:::
+
 ## Example
 
 First, `ThaliOrder` asks `ThaliFactory.make` for `"veg"` and `"egg"` plates without ever calling `new VegThali()`.
@@ -163,6 +171,14 @@ Which class does `ThaliFactory.make("vegg")` instantiate, and what does `kind()`
 
 :::answer
 `"vegg"` does not equal `"egg"`, so `make` falls through to `new VegThali()` and `kind()` returns `"veg"`. In production, throw `IllegalArgumentException` on unknown keys.
+:::
+
+:::check
+Q: Why should a factory throw `IllegalArgumentException` on an unknown type instead of returning `null`?
+- [ ] Returning `null` is faster
+- [x] It fails fast with a clear error instead of causing a delayed `NullPointerException`
+- [ ] It creates a default instance
+Why: Failing immediately on bad input prevents silent `null` propagation.
 :::
 
 ## Common mistakes

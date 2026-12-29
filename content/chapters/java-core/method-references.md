@@ -51,6 +51,14 @@ Yahan **bound** aur **unbound** instance reference ka farak samajhna zaroori hai
 
 Jab lambda apne arguments ko bina chhed-chhad kiye seedha ek method ko pass kar de, tab `::` use karo. Jaise hi null check, `+ 1` jaisa math, ya doosra step aaye (`s -> s == null ? 0 : s.length()`), turant normal lambda likho.
 
+:::check
+Q: `s -> System.out.println(s)` ka method reference form kya hoga?
+- [ ] `System.out::print`
+- [x] `System.out::println`
+- [ ] `println::System.out`
+Why: Jab lambda sirf ek existing method ko same arguments pass kar raha ho, toh `object::methodName` use kar sakte hain.
+:::
+
 ## Example
 
 Pehle `String::length` (unbound instance) aur `System.out::println` (bound instance) use karein.
@@ -110,6 +118,14 @@ interface Add {
 
 :::answer
 `4`. `"Aman"` ko receiver ke roop mein `"Aman".length()` mein pass kiya jata hai.
+:::
+
+:::check
+Q: Constructor reference `ArrayList::new` kis functional interface ke saath fit baithta hai?
+- [ ] `Consumer<ArrayList>`
+- [x] `Supplier<ArrayList>`
+- [ ] `Predicate<ArrayList>`
+Why: Zero-arg constructor bina input ke naya object deta hai, jo `Supplier.get()` se match hota hai.
 :::
 
 ## Common mistakes

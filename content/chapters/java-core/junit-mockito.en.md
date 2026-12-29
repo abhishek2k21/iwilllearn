@@ -54,6 +54,14 @@ Once your test doubles are ready, choose the right tool:
 
 Use plain JUnit assertions whenever you are testing pure calculations or validation rules; bring in Mockito mocks only when the code under test talks to external collaborators you want to isolate.
 
+:::check
+Q: What is the main purpose of `Mockito.mock(PaymentRepo.class)` in a unit test?
+- [ ] Starting a real database
+- [x] Replacing an external dependency with a controlled stub/mock to test the target class in isolation
+- [ ] Deploying code to production
+Why: Mocking isolates business logic from slow or flaky external systems like databases and APIs.
+:::
+
 ## Example
 
 First, `FeeMathTest` verifies a calculation with `assertEquals` and an error rule with `assertThrows`.
@@ -176,6 +184,14 @@ What does `assertEquals(2 + 2, 4)` flip in the failure message, and why is `when
 
 :::answer
 Putting `2 + 2` first flips the failure message so the actual value is reported as "expected". Meanwhile, `send` returns `void`, so `when()` cannot stub a return value—use `verify(mailer).send("Meera")` instead.
+:::
+
+:::check
+Q: What is the argument order in JUnit 5's `assertEquals`?
+- [ ] `(actual, expected)`
+- [x] `(expected, actual)`
+- [ ] Order does not matter
+Why: Passing `(expected, actual)` ensures failure messages accurately report `expected: <X> but was: <Y>`.
 :::
 
 ## Common mistakes

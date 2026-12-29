@@ -79,6 +79,14 @@ For locking, `synchronized` handles simple critical sections well, while `Reentr
 | Best suited for | Simple critical sections | Need `tryLock()`, fairness, or timeouts | Single shared counter / sequence | Shared key-value state across threads |
 | Common pitfall | Opposite lock orders causing deadlock | Forgetting `unlock()` in `finally` | Splitting check + update across two calls | Expecting fixed iteration order |
 
+:::check
+Q: Why must you call `shutdown()` (or use `try-with-resources`) on an `ExecutorService` when done?
+- [ ] To force garbage collection
+- [x] So worker threads terminate and allow the JVM to exit
+- [ ] To double task execution speed
+Why: Non-daemon pool threads keep the JVM alive until the executor is shut down.
+:::
+
 ## Example
 
 These six programs demonstrate a single-thread pool, consistent lock ordering, `AtomicInteger`, a standalone `volatile` stop flag, `ConcurrentHashMap`, and `ReentrantLock`.
@@ -260,6 +268,14 @@ When both threads in `SameOrder` lock `first` and then `second`, what is `count(
 
 :::answer
 `2`. Consistent lock ordering prevents deadlocks, so one thread waits on `first` until the other finishes, and `join()` ensures both increments complete before printing.
+:::
+
+:::check
+Q: How does `ConcurrentHashMap` differ from `HashMap` under concurrent access?
+- [ ] `HashMap` is safe for concurrent writes
+- [x] `ConcurrentHashMap` is thread-safe without locking the whole map on every operation
+- [ ] `ConcurrentHashMap` allows `null` keys
+Why: Concurrent writes to a plain `HashMap` can corrupt state, whereas `ConcurrentHashMap` coordinates threads safely.
 :::
 
 ## Common mistakes

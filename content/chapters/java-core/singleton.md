@@ -81,6 +81,14 @@ Yahan `private static volatile ConfigDesk instance;` mein **`volatile` lagana ma
 
 Testable code mein objects ko constructor parameters (dependency injection) se pass karo taaki har test apna fresh, isolated instance bana sake. Singleton tabhi chuno jab domain mein sach mein ek global instance chahiye ho aur uski state immutable ho ya tests ke beech reset hoti ho.
 
+:::check
+Q: Java mein Singleton banane ka sabse clean aur serialization/reflection-safe tarika kaunsa maana jata hai?
+- [ ] `public` constructor ke saath static field
+- [x] Single-element `enum` (`enum AppConfig { INSTANCE; }`)
+- [ ] Bina synchronization ke lazy `if (instance == null)`
+Why: `enum` JVM level par guaranteed single instance deta hai aur reflection ya serialization attacks se bachta hai.
+:::
+
 ## Example
 
 Pehle dekho, ek line mein `Desk.get()` ko mutate karne par agli `Desk.get()` call mein woh badlav turant dikhta hai kyunki dono `ONE` par point karti hain.
@@ -241,6 +249,14 @@ Agar do alag `new Desk()` instances hote aur pehla `label` ko `"desk"` set karta
 
 :::answer
 Doosre `Desk` instance ka apna `label` field hota aur woh `""` return karta. `Desk` ke bahar `new Desk()` compile nahi hota kyunki constructor `private` hai.
+:::
+
+:::check
+Q: Double-checked locking Singleton mein `private static volatile Singleton instance;` par `volatile` kyun lagate hain?
+- [ ] Memory double karne ke liye
+- [x] Taaki partially constructed object kisi doosre thread ko na dikhe (instruction reordering rokne ke liye)
+- [ ] `synchronized` ki zaroorat khatam karne ke liye
+Why: `volatile` happens-before guarantee deta hai taaki naya object poora initialize hone ke baad hi publish ho.
 :::
 
 ## Common mistakes

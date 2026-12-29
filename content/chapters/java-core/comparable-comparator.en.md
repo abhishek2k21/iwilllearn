@@ -58,6 +58,14 @@ Use `.thenComparing(...)` to chain tie-breakers (first by `marks`, then by `id`)
 
 Put the single natural order—like sorting `Card` by `id`—inside `Comparable`, and put every alternate or view-specific order in a `Comparator`.
 
+:::check
+Q: If you need to sort `Student` objects sometimes by marks and sometimes by name, which should you use?
+- [ ] Only `Comparable`
+- [x] Separate `Comparator` implementations
+- [ ] The `==` operator
+Why: `Comparable` defines one natural order inside the class, while `Comparator` lets you define multiple external sort orders.
+:::
+
 ## Example
 
 First, implement `Comparable<Card>` so `Collections.sort` orders cards by `id`.
@@ -176,6 +184,14 @@ class ByMarks implements Comparator<Card> {
 
 :::answer
 `"L18"`. `String.compareTo` puts `"L18"` before `"L20"`, ignoring `marks`.
+:::
+
+:::check
+Q: In `compare(a, b)`, what return value puts `a` before `b`?
+- [ ] A positive integer
+- [x] A negative integer
+- [ ] `0`
+Why: Negative means `a` comes before `b`, `0` means equal in order, and positive means `a` comes after `b`.
 :::
 
 ## Common mistakes

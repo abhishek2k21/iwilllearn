@@ -50,6 +50,14 @@ Java 11 (the September 2018 LTS release) added three practical `String` methods:
 
 Notice the difference between `trim()` and `strip()`: `trim()` is from Java 1.0 and only strips characters with code point `<= U+0020` (ASCII space and control characters), so Unicode whitespace like `U+2003` slips right through. `strip()` uses `Character.isWhitespace`, which recognizes Unicode space separators like `U+2003` but deliberately excludes the non-breaking spaces `U+00A0`, `U+2007`, and `U+202F`—so `strip()` leaves those three behind too. Meanwhile, `lines()` returns a lazy `Stream<String>` and treats a single trailing newline as the end of the last line rather than starting an empty line—so `"a\n".lines().count()` is `1`, whereas `"a\nb".lines().count()` is `2`.
 
+:::check
+Q: In Java 11, what do `"   ".isBlank()` and `"   ".isEmpty()` return?
+- [ ] Both return `false`
+- [x] `isBlank()` returns `true`, while `isEmpty()` returns `false`
+- [ ] Both return `true`
+Why: `isEmpty()` checks `length() == 0`, whereas `isBlank()` ignores whitespace characters.
+:::
+
 ## Example
 
 First, compare `isBlank()` and `isEmpty()` on a two-space string.
@@ -127,6 +135,14 @@ hello java 11
 ```
 
 The `4` shows that both `U+00A0` characters survived `strip()`, because `Character.isWhitespace('\u00A0')` is `false`.
+
+:::check
+Q: Which built-in HTTP client became standard in JDK 11 under `java.net.http`?
+- [ ] `ApacheHttpClient`
+- [x] `HttpClient`
+- [ ] `WebClient`
+Why: `java.net.http.HttpClient` added standard HTTP/2 and async support to the JDK in Java 11.
+:::
 
 ## Common mistakes
 

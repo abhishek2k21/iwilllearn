@@ -45,6 +45,14 @@ Doosre program mein do worker threads ek hi `Desk` object par ek-ek `Note` recor
 
 Har tool apni jagah bilkul fit baithta hai: `record` immutable data rakhta hai, `Files` ek-line ki I/O sambhalta hai, aur `synchronized` method ek shared `int` ko bachata hai (ek akela integer ke liye `ConcurrentHashMap` lagana faltu complexity hoti).
 
+:::check
+Q: Service Notes project mein `Note` ko `record` aur `NoteFilter` ko `sealed interface` banane ka kya fayda hai?
+- [ ] Disk size zero ho jata hai
+- [x] Note immutable rehta hai aur `switch` mein har filter case compile time par check ho jata hai
+- [ ] Network calls tez ho jati hain
+Why: `record` immutable data deta hai aur `sealed` hierarchy `switch` exhaustiveness ki guarantee deti hai.
+:::
+
 ## Example
 
 ### Sab mila kar ek service flow kaise banta hai
@@ -167,6 +175,14 @@ Do threads ek desk pe `synchronized record` call karti hain, phir dono join hoti
 
 :::answer
 `2`. Har `record` call desk ke lock ke andar field ko ek se badhata hai taaki koi update miss na ho, aur `join` ensure karta hai ki `main` dono threads ke khatam hone ke baad hi print kare.
+:::
+
+:::check
+Q: Service Notes mein notes search karte waqt `Optional<Note>` return karne ka kya matlab hai?
+- [ ] Search hamesha exception throw karega
+- [x] Caller ko explicit roop se "note mila ya nahi mila" handle karna padta hai, `null` crash se bachkar
+- [ ] Ek se zyada notes return hote hain
+Why: `Optional` missing result ko type system mein dikhata hai taaki caller `NullPointerException` se bache.
 :::
 
 ## Common mistakes

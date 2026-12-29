@@ -50,6 +50,14 @@ Ab ek zaroori sawaal: Java ne `return` reuse karne ke bajaye `yield` kyun banaya
 
 `enum` ke saath ek zabardast trick hai: jab aap `enum` ke saare constants list kar rahe ho, to jaan-boojhkar **`default` mat likho**. Kyun? Kyunki agar cheh mahine baad koi teammate `enum Day` mein `WED` jodta hai, to `javac` har us exhaustive `switch (day)` par (jahan `default` nahi hai) compile error dega jahan `WED` handle nahi hua—bug production mein jaane se pehle hi pakda jayega.
 
+:::check
+Q: Arrow `switch` expression (`case 1 -> "One";`) mein `break;` likhne ki zaroorat kyun nahi hoti?
+- [ ] `->` automatically `return` kar deta hai
+- [x] Arrow case sirf apna ek branch chalata hai aur agle case mein fall-through nahi karta
+- [ ] `break` arrow switch mein syntax error deta hai
+Why: `case ... ->` syntax mein fall-through by design band hota hai, isliye accidental fall-through bugs khatam ho jaate hain.
+:::
+
 ## Example
 
 Pehle arrow switch expression aur `yield` use karke `marks` ko letter grade mein map karein.
@@ -107,6 +115,14 @@ dal
 
 :::answer
 Yeh `8` select karega (integer division `86 / 10` ko `8` par truncate karta hai) aur `B` print karega, bina `default` mein fall through kiye.
+:::
+
+:::check
+Q: Jab `switch` ko value return karne wale expression ke roop mein use karte hain, toh agar koi case match na ho toh kya zaroori hai?
+- [ ] Kuch nahi, `null` return ho jata hai
+- [x] Sabhi possible values cover honi chahiye (exhaustiveness, aksar `default` ke saath)
+- [ ] Runtime par `0` milta hai
+Why: Expression ko har haal mein ek value deni hoti hai, isliye compiler exhaustiveness check karta hai.
 :::
 
 ## Common mistakes

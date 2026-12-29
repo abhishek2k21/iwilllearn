@@ -54,6 +54,14 @@ Test doubles taiyaar hone ke baad sahi tool chunein:
 
 Pure calculations aur validation rules ke liye sirf JUnit assertions kaafi hain; jab test ki jaane wali class bahar ke collaborators (email, DB, HTTP) se baat kare tab Mockito mocks lagayein.
 
+:::check
+Q: Unit test mein `Mockito.mock(PaymentRepo.class)` use karne ka main purpose kya hai?
+- [ ] Asli database start karna
+- [x] Real dependency ko fake/controlled object se replace karke sirf target service ka logic isolate karke test karna
+- [ ] Code ko production mein deploy karna
+Why: Mocking external I/O (DB, HTTP) ko hata kar unit tests ko fast aur deterministic banati hai.
+:::
+
 ## Example
 
 Pehle `FeeMathTest` `assertEquals` se calculation aur `assertThrows` se error rule verify karta hai.
@@ -176,6 +184,14 @@ Test suite chalane par upar dikhaye gaye chaaron `@Test` methods (`FeeMathTest` 
 
 :::answer
 `2 + 2` pehle rakhne se failure message ulta ho jaata hai aur actual value "expected" ki tarah dikhti hai. `send` `void` return karta hai, isliye `when()` us par return value stub nahi kar sakta—uski jagah `verify(mailer).send("Meera")` use karein.
+:::
+
+:::check
+Q: JUnit 5 mein `assertEquals(expected, actual)` mein arguments ka sahi order kya hai?
+- [ ] `(actual, expected)`
+- [x] `(expected, actual)`
+- [ ] Order se koi farq nahi padta
+Why: Pehle expected aur baad mein actual dene par fail hone wale test ka error message sahi dikhta hai (`expected: <X> but was: <Y>`).
 :::
 
 ## Common mistakes

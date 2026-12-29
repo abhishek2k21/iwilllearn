@@ -54,6 +54,14 @@ Here is the catch: what if someone asks for `"Z"`, which was never ordered? `boo
 
 Print the receipt from the sorted list, and answer single-ID lookups from the map.
 
+:::check
+Q: In an Order Book, which collection keeps the best-priced BUY or SELL order at the top?
+- [ ] `HashSet`
+- [x] `PriorityQueue` (with a `Comparator`)
+- [ ] `Stack`
+Why: `PriorityQueue` maintains heap order for `O(1)` peek of the best order and `O(log n)` insertion.
+:::
+
 ## Example
 
 ### How both programs fit together
@@ -151,6 +159,14 @@ The three amounts are `25`, `40`, and `15`, and no ID repeats. What is the total
 
 :::answer
 Still `80`. Addition does not depend on order, so only the printed lines change (`B 40`, `A 25`, `C 15` instead of `A 25`, `B 40`, `C 15`). A duplicate ID would inflate the total, which is why real order desks check a `HashSet` before `add` if IDs must be unique.
+:::
+
+:::check
+Q: Why does the Order Book define a `Comparator` (or `Comparable`) on `Order`?
+- [ ] To serialize orders to disk
+- [x] To rank orders by price and timestamp priority for matching
+- [ ] To duplicate orders automatically
+Why: The matching engine must always pick the best price first and break ties by arrival time.
 :::
 
 ## Common mistakes

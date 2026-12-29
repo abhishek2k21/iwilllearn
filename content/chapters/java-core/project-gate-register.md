@@ -49,6 +49,14 @@ Aakhir mein `HashMap<String, Integer>` `fee` banao aur `Aman -> 40`, `Meera -> 5
 
 Teeno containers apna-apna kaam saaf tareeke se sambhalte hain: `swipes` batata hai "kul kitni baar card laga", `seen` batata hai "kya yeh insaan pehle aa chuka hai", aur `fee` batata hai "iski fees kitni hai".
 
+:::check
+Q: Gate Register mein visitor ke har entry time ke saath unique ID ya count track karne ke liye kaunsa collection sabse sahi hai?
+- [ ] `ArrayList`
+- [x] `HashMap` (ID/name ko count ya entry record se map karne ke liye)
+- [ ] `int[]` fixed array
+Why: `Map` key ke zariye turant `O(1)` lookup aur update deta hai bina poori list scan kiye.
+:::
+
 ## Example
 
 Pehle chaar swipes par poora gate register chalao aur dono sizes, sorted receipt lines, aur final total dekho.
@@ -135,6 +143,14 @@ Fees 40, 50, aur 40 rehti hain, aur unique sorted naam Aman, Meera, Rahul hain. 
 
 :::answer
 140. Aman 40 aur Meera 60 aur Rahul 40. Doosra Rahul phir bhi chauthi line nahi jodta. Log ka size 4 rehta hai aur unique list ka size 3. Sirf map ki value badli. get us key ki aakhri put value return karta hai.
+:::
+
+:::check
+Q: Gate Register mein agar ek visitor pehli baar aaye toh count `1`, warna `purana + 1` karne ka sabse chhota tarika kya hai?
+- [ ] Har baar loop chalakar check karna
+- [x] `counts.put(name, counts.getOrDefault(name, 0) + 1)`
+- [ ] `counts.remove(name)`
+Why: `getOrDefault(name, 0) + 1` missing key par `0` se start karke seedha increment kar deta hai.
 :::
 
 ## Common mistakes

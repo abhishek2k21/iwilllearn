@@ -66,6 +66,14 @@ Custom `@FunctionalInterface` (jaise koi domain-specific `DiscountRule`) sirf ta
 
 Chaar core shapes ke alawa `java.util.function` mein do-argument aur same-type variants (`BiFunction<T, U, R>`, `UnaryOperator<T>`) aur **primitive specializations** jaise `IntPredicate`, `IntFunction<R>`, aur `ToIntFunction<T>` bhi milte hain. Primitive variants seedha `int`, `long`, ya `double` lete/dete hain taaki tight loops mein `Integer` boxing ka overhead na ho.
 
+:::check
+Q: `Predicate<String>` aur `Function<String, Integer>` mein kya farq hai?
+- [ ] Dono `void` return karte hain
+- [x] `Predicate` `boolean` return karta hai (test), jabki `Function` ek type se doosre type mein transform karta hai
+- [ ] `Predicate` bina argument ke chalta hai
+Why: `Predicate<T>` `test(T)` se `boolean` deta hai aur `Function<T, R>` `apply(T)` se `R` return karta hai.
+:::
+
 ## Example
 
 Pehle chaaron core functional interfaces ko ek hi program mein saath use karein.
@@ -162,6 +170,14 @@ num=4
 
 :::answer
 `true`. `40 >= 40` `true` hota hai, aur `Predicate` `test(...)` invoke karta hai.
+:::
+
+:::check
+Q: `@FunctionalInterface` annotation lagane ka kya fayda hai?
+- [ ] Runtime speed double ho jati hai
+- [x] Agar galti se doosra abstract method add ho jaye, toh compiler turant error de deta hai
+- [ ] Bina uske lambda chal hi nahi sakta
+Why: `@FunctionalInterface` compiler guard hai jo single-abstract-method contract ko tootne se rokta hai.
 :::
 
 ## Common mistakes

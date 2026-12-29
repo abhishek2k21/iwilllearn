@@ -67,6 +67,14 @@ Use a lambda for short inline behavior, a named method for reusable or complex d
 
 The `LambdaThisDemo` program in the Example section shows all three together.
 
+:::check
+Q: What kind of target type does a lambda expression like `(a, b) -> a + b` require?
+- [ ] Any concrete class
+- [x] A functional interface (with exactly one abstract method)
+- [ ] Any interface with two abstract methods
+Why: A lambda provides the body for one method, so the target interface must have a single abstract method.
+:::
+
 ## Example
 
 First, implement two single-method interfaces (`Greeting` and `Charge`) with lambdas, including capturing an effectively final local variable `fee`.
@@ -164,6 +172,14 @@ public class LambdaThisDemo {
 ```output
 HI Meera
 ```
+
+:::check
+Q: Why does modifying a local variable `int count = 0; () -> count++` inside a lambda fail to compile?
+- [ ] Lambdas cannot use `int`
+- [x] Local variables captured by a lambda must be `final` or effectively `final`
+- [ ] `++` is forbidden in Java 21
+Why: Lambdas capture local variable values, so captured locals cannot be reassigned.
+:::
 
 ## Common mistakes
 
