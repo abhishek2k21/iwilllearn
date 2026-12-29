@@ -792,33 +792,6 @@ a.is-done .tick::before { content: "✓ "; color: var(--accent); font-weight: 70
   font-size: 0.8rem;
 }
 
-/* Zero-Lie verified badge: text + check mark carry the meaning, not color alone. */
-.verified-badge {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  padding: 0.25rem 0.75rem;
-  color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 650;
-  text-decoration: none;
-}
-
-a.verified-badge:hover,
-a.verified-badge:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.verified-badge--concept {
-  border-color: var(--line-strong);
-  border-style: dashed;
-  color: var(--muted);
-  font-weight: 500;
-}
-
 .toc {
   margin: 1.3rem 0 1.6rem;
   padding: 0.9rem 1rem 1rem;

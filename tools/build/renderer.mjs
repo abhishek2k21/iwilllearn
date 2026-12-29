@@ -1251,7 +1251,7 @@ export function renderHome(sections, posts, stats = {}) {
     : "";
   const statsRow = `<ul class="hero-stats" aria-label="Platform stats">
       <li><strong>${esc(totalChapters)}</strong><span>${bi("chapters", "chapters")}</span></li>
-      <li><strong>${esc(totalCodeFiles)}</strong><span>${bi("CI-verified code files", "CI-verified code files")}</span></li>
+      <li><strong>${esc(totalCodeFiles)}</strong><span>${bi("run-checked code files", "run-checked code files")}</span></li>
       <li><strong>${esc(totalCourses)}</strong><span>${bi("courses", "courses")}</span></li>
     </ul>`;
   const diffCards = `<section class="diff-section" aria-label="Platform differentiators">
@@ -1261,7 +1261,7 @@ export function renderHome(sections, posts, stats = {}) {
           <span>${bi("Chapters seedha api/ ke real code se jude hain.", "Chapters embed live files from api/ with drift checks.")}</span>
         </a>
         <a class="diff-card" href="course/spring/h2-and-postgres/">
-          <strong>Zero-Lie CI Badge</strong>
+          <strong>Run-checked code</strong>
           <span>${bi("Har runnable code aur SQL CI me test hota hai.", "Every runnable Java & SQL snippet is verified in CI.")}</span>
         </a>
         <a class="diff-card" href="course/system-design/caching/">
@@ -1280,7 +1280,7 @@ export function renderHome(sections, posts, stats = {}) {
     </section>`;
   const main = `<section class="hero">
       <p class="kicker">iwilllearn</p>
-      <h1><span class="lang-hi">Backend engineering, Hinglish me — har code CI-verified.</span><span class="lang-en">Backend engineering in Hinglish &amp; English — every code snippet CI-verified.</span></h1>
+      <h1><span class="lang-hi">Backend engineering, Hinglish me — har code run karke check hua.</span><span class="lang-en">Backend engineering in Hinglish &amp; English — every code snippet run-checked.</span></h1>
       <p class="lede"><span class="lang-hi">Java Core, DSA, SQL, Spring Boot, System Design, aur SDE Projects khule hain. SDET aur DevOps paths bhi khule hain. Jo card Coming soon kahe, use Ready mat samajhna.</span><span class="lang-en">Java Core, DSA, SQL, Spring Boot, System Design, and SDE Projects are open, alongside SDET and DevOps tracks. A card that says Coming soon is not Ready.</span></p>
       ${statsRow}
       <div class="actions">
@@ -1534,45 +1534,6 @@ export function renderSection(section, depth = 2) {
   });
 }
 
-const CI_WORKFLOW_URL = "https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml";
-
-/**
- * "Zero-Lie" badge: claims only what the full CI build actually checks for
- * this chapter (counts recorded by code-verifier.recordVerified). A failed
- * check fails the build, so a rendered badge means the last full build's
- * checks passed. Concept-only / code:none chapters get an honest muted
- * chip instead of a verified claim.
- */
-export function verifiedBadge(chapter, lang) {
-  const v = chapter.verified || {};
-  const parts = [];
-  if (v.java) parts.push(`Java ×${v.java} run (JDK 21)`);
-  if (v.javaCompiled) parts.push(lang === "en" ? `Java ×${v.javaCompiled} compile-check (JDK 21)` : `Java ×${v.javaCompiled} compile-check (JDK 21)`);
-  if (v.sql) parts.push(`SQL ×${v.sql} run`);
-  if (v.js) parts.push(`JS ×${v.js} run`);
-  if (v.ts) parts.push(`TS ×${v.ts} run`);
-  if (v.yaml) parts.push(`YAML ×${v.yaml} syntax`);
-  if (v.json) parts.push(`JSON ×${v.json} syntax`);
-  if (v.groovy) parts.push(`Groovy ×${v.groovy} syntax`);
-  if (v.docker) parts.push(`Dockerfile ×${v.docker} syntax`);
-  if (!parts.length) {
-    const label = v.concept
-      ? (lang === "en" ? "Concept model — code is not executed" : "Concept model — code run nahi hota")
-      : (lang === "en" ? "Concept chapter — no runnable code" : "Concept chapter — runnable code nahi hai");
-    return `<li><span class="verified-badge verified-badge--concept">${esc(label)}</span></li>`;
-  }
-  const conceptNote = v.concept
-    ? (lang === "en" ? ` · concept-model ×${v.concept} (not run)` : ` · concept-model ×${v.concept} (run nahi)`)
-    : "";
-  const label = lang === "en"
-    ? `✓ CI-verified: ${parts.join(" · ")}${conceptNote}`
-    : `✓ CI me verified: ${parts.join(" · ")}${conceptNote}`;
-  const title = lang === "en"
-    ? "The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs."
-    : "Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.";
-  return `<li><a class="verified-badge" href="${CI_WORKFLOW_URL}" target="_blank" rel="noopener" title="${esc(title)}" aria-label="${esc(`${label}. ${title}`)}">${esc(label)}</a></li>`;
-}
-
 
 /**
  * Interview Mode: optional front-matter block (prompt/junior/senior).
@@ -1638,7 +1599,6 @@ export function chapterView(section, chapter, index, lang) {
       <p class="lede">${esc(description)}</p>
       <ul class="meta">
         <li>${readingTime(words)} min read</li>
-        ${verifiedBadge(chapter, lang)}
         ${interviewToggle(chapter, lang)}
         <li>${tagsHtml(chapter.tags, 3)}</li>
       </ul>
