@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">API Testing with Postman &amp; REST Assured</a> · Chapter 9 of 10</p>
       <p class="lede">Test data woh row hai jo JUnit ka `@CsvSource` har call ko deta hai. Har row 201 se apna card banati hai, use wapas padhti hai, aur delete karti hai, isliye koi test doosre test ka id nahi padhta.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=test-data">test-data</a> <a class="tag" href="../../../search/?tag=csvsource">csvsource</a></li>
@@ -149,6 +149,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-row-method-ke-argument-mein-aati-hai">Row method ke argument mein aati hai</a></li><li><a href="#hi-doosra-test-pehle-test-ka-id-kyun-nahi-padhta">Doosra test pehle test ka id kyun nahi padhta</a></li><li><a href="#hi-static-id-wala-shape-mat-chalao">Static id wala shape mat chalao</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Test data har cook ke apne ingredients laane jaisa hota hai, ek aadhe istemal hue bartan ko share karne jaisa nahi. Agar ek cook aaye hi na, to doosre cook ki dish uske saath nahi girti.</p>
 <p>Ek shared id pe pehla test card banata hai aur doosra test wahi id padh leta hai. Pehla test skip ho to doosre ke paas id 0 ya purana number reh jaata hai. Phir GET galat card maangta hai, aur naam Asha ki jagah Meera aa jaati hai. Yahan har row apna name aur fee laati hai, apna card banati hai, aur apne peeche saaf bhi karti hai. Asli job mein shared id suite ko flaky bana deti hai jab tests naye order mein ya parallel chalte hain. Interviewer poochta hai ki order badalne se result kyun nahi badalna chahiye.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
 <p>Test data woh row hai jise check compare karta hai. English mein ise test data kehte hain. Har case apni row lata hai. Shared id agle case ko pehle case pe tika deta hai.</p>
@@ -248,7 +249,7 @@ row Asha, 50:  POST /cards -&gt; 201, GET /cards/18 -&gt; 200, DELETE /cards/18 
       <p class="kicker"><a href="../">API Testing with Postman &amp; REST Assured</a> · Chapter 9 of 10</p>
       <p class="lede">Test data is the row JUnit `@CsvSource` gives each call. Each row creates its own card with a 201, reads it back, and deletes it, so no test reads another test's id.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=test-data">test-data</a> <a class="tag" href="../../../search/?tag=csvsource">csvsource</a></li>
@@ -276,6 +277,7 @@ row Asha, 50:  POST /cards -&gt; 201, GET /cards/18 -&gt; 200, DELETE /cards/18 
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-the-row-arrives-as-method-arguments">The row arrives as method arguments</a></li><li><a href="#en-why-the-second-test-must-not-read-the-first-tests-id">Why the second test must not read the first test's id</a></li><li><a href="#en-do-not-run-the-static-id-shape">Do not run the static-id shape</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Test data is like each cook bringing their own ingredients instead of sharing one half-used bowl. If one cook never arrives, the next cook's dish does not collapse with them.</p>
 <p>On one shared id the first test creates a card and the second test reads that same id. If the first test is skipped, the second test is left with id 0 or an old number. The GET then asks for the wrong card, and Meera arrives where Asha was required. Each row here brings its own name and fee, creates its own card, and cleans up after itself. Where you'll see this in a real job, a shared id makes the suite flaky when tests run in a new order or in parallel. An interviewer asks why a change in order should not change the result.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
 <p>Test data is the row the check compares. The English term is test data. Each case brings its own row. A shared id makes the next case depend on the first case.</p>

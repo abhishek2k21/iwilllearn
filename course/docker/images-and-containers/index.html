@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Docker</a> · Chapter 1 of 8</p>
       <p class="lede">Image read-only template hai. Container us image ka running ya stopped instance hai, apni writable layer ke saath.</p>
       <ul class="meta">
-        <li>10 min read</li>
+        <li>11 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=docker">docker</a> <a class="tag" href="../../../search/?tag=image">image</a> <a class="tag" href="../../../search/?tag=container">container</a></li>
@@ -151,6 +151,7 @@
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aap image aur container ko ek hi cheez samajh lenge, to kabhi template ko restart karne ki koshish karenge aur kabhi chalta hua process delete kar denge. Interviews mein aksar pucha jaata hai ki container aur VM mein kya farq hai, aur <code>-p</code> mein host port kaun sa hota hai. Asli job mein aap <code>docker pull</code>, <code>docker run</code>, aur <code>docker ps</code> chala kar public images ko apni machine par run karte ho. Yaad rakhiye ki stopped container disk par tab tak pada rehta hai jab tak aap <code>docker rm</code> na chalayein. Is chapter mein hum in dono objects aur unke roz ke commands ko detail mein samjhenge.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
+<p>Ek analogy se shuru karte hain: saacha (mould) ek hota hai, usse bani murtiyaan kai hoti hain. Ek murti toot jaaye to saacha nahi tootta, aur saache ko chalaya nahi jaata. Image wahi saacha hai, container usse bani ek murti hai.</p>
 <p>Image ek read-only template hai jisme file layers aur startup config hoti hai—jaise kaun si command chalegi, kaun se env vars honge, aur app kis port par listen karega. English mein isko image kehte hain, aur yeh khud koi chalta hua process nahi hota. Iski pehchaan naam aur tag se hoti hai, jaise <code>nginx:1.27</code>, ya phir digest se, jo uske content ka hash hota hai.</p>
 <p>Container us image ka ek running ya stopped instance hota hai. Uske paas apni ek writable layer, apna main process, aur default mein apna network namespace hota hai. Ek chhota example dekhein: <code>docker run --name web -p 8080:80 nginx:1.27</code> ek naya container banata hai, jahan image template ki tarah unchanged rehti hai aur instance alag se start hota hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
@@ -238,6 +239,7 @@ web     nginx:1.27   Up 8 seconds</code></pre></figure>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If you mix up an image and a container, you end up restarting a template or deleting a process you still need. In interviews, you will often be asked how a container differs from a virtual machine and which side of <code>-p</code> maps to the host. Where you'll see this in a real job is using <code>docker pull</code>, <code>docker run</code>, and <code>docker ps</code> to bring a public image onto a machine and run it. Remember that a stopped container stays on disk until you remove it with <code>docker rm</code>. This chapter covers both concepts and the everyday commands to manage them.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
+<p>Start with an analogy: there is one mould, and many statues come out of it. A statue breaking does not break the mould, and nobody runs the mould itself. The image is the mould; a container is one statue made from it.</p>
 <p>An image is a read-only template that holds file layers and startup configuration: which command runs, which environment variables exist, and which port the app listens on. The English term is image, and it is not a running process on its own. You identify an image with a name and a tag, such as <code>nginx:1.27</code>, or with a digest, which is a cryptographic hash of its content.</p>
 <p>A container is a running or stopped instance of that image. It has its own writable layer, its own main process, and by default its own network namespace. For example, running <code>docker run --name web -p 8080:80 nginx:1.27</code> creates a single container: the image stays untouched as the template, while the instance starts separately.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>

@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">CI/CD with Jenkins &amp; GitHub Actions</a> · Chapter 1 of 8</p>
       <p class="lede">Pipeline ek fixed order hai. Fail hua step agla step rok deta hai, aur delivery deployment se alag hai.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>10 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho." aria-label="✓ CI me verified: YAML ×1 syntax. Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.">✓ CI me verified: YAML ×1 syntax</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=pipeline">pipeline</a> <a class="tag" href="../../../search/?tag=ci">ci</a> <a class="tag" href="../../../search/?tag=cd">cd</a></li>
@@ -149,6 +149,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-order-fixed-kyun-rehta-hai">Order fixed kyun rehta hai</a></li><li><a href="#hi-fail-par-line-rukti-hai">Fail par line rukti hai</a></li><li><a href="#hi-ci-chhote-merge-se-kaam-karti-hai">CI chhote merge se kaam karti hai</a></li><li><a href="#hi-delivery-aur-deployment-alag-hain">Delivery aur deployment alag hain</a></li><li><a href="#hi-secret-file-mein-nahi-likhte">Secret file mein nahi likhte</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Pipeline us assembly line jaisi hoti hai jahan har station ko piece pass karna padta hai tabhi agla station use chhoota hai. Fail hua check line rok deta hai, toote piece ko pack hone nahi deta.</p>
 <p>Bina pipeline ke har laptop pe alag test command chalti hai, aur fail hua test package step ko nahi rokta. Aap ek change ko compile, test, aur package ke fixed order se nahi guzaar paate. Asli job mein pull request tabhi merge hoti hai jab yahi checks green hon. Interviewer poochta hai ki ek step fail hone par agla step kyun ruk jaata hai. Yeh chapter wahi order aur rukne ka rule sikhata hai.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
 <p>Pipeline ek automatic path hai jo ek code change ko build, test, aur package ke fixed order se le jaata hai. Agla step tabhi start hota hai jab pichla step pass ho. Artifact woh saved file hoti hai, jaise ek jar, jise baad wala step dubara compile kiye bina use karta hai.</p>
@@ -212,7 +213,7 @@ test step</code></pre></figure>
       <p class="kicker"><a href="../">CI/CD with Jenkins &amp; GitHub Actions</a> · Chapter 1 of 8</p>
       <p class="lede">A pipeline is a fixed order. By default a failed step stops the next one, and delivery is not deployment.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>10 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: YAML ×1 syntax. The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: YAML ×1 syntax</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=pipeline">pipeline</a> <a class="tag" href="../../../search/?tag=ci">ci</a> <a class="tag" href="../../../search/?tag=cd">cd</a></li>
@@ -240,6 +241,7 @@ test step</code></pre></figure>
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-the-order-stays-fixed">Why the order stays fixed</a></li><li><a href="#en-a-failure-stops-the-line">A failure stops the line</a></li><li><a href="#en-ci-works-through-small-merges">CI works through small merges</a></li><li><a href="#en-delivery-and-deployment-differ">Delivery and deployment differ</a></li><li><a href="#en-a-secret-stays-out-of-the-file">A secret stays out of the file</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>A pipeline is like an assembly line where each station must pass the piece before the next station touches it. A failed check stops the line instead of letting a broken piece get packed.</p>
 <p>Without a pipeline, every laptop runs a different test command, and a failed test does not stop the package step. You cannot put one change through compile, test, and package in a fixed order. Where you'll see this in a real job: a pull request merges only when these checks are green. An interviewer often asks why a failed step stops the next step from running. This chapter teaches that order and that stop.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
 <p>A pipeline is an automatic path that takes one code change through build, test, and package in a fixed order. The next step starts only when the previous step passes. An artifact is the saved file, such as a jar, that a later step uses without compiling again.</p>

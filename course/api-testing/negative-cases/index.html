@@ -149,6 +149,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-jaan-kar-kharab-expected-bhi-reject">Jaan kar kharab, expected bhi reject</a></li><li><a href="#hi-missing-empty-aur-negative-alag-rows-hain">Missing, empty, aur negative alag rows hain</a></li><li><a href="#hi-201-negative-fee-ko-pass-nahi-banata">201 negative fee ko pass nahi banata</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Negative case jaan-boojh kar taale mein galat chaabi ghumane jaisa hota hai, taaki saabit ho ki taala use mana karta hai. Agar galat chaabi se bhi darwaaza khul jaaye, to taala toota hai, suvidha nahi hai.</p>
 <p>Happy path fee 40 pe 201 dikhata hai. Kharab fee pe bhi 201 aa jaaye to aap use pass keh dete ho, kyunki number green hai. Negative case ulta expect karta hai. Missing fee 400 hai, empty fee 400 hai, aur negative fee bhi 400 hai. Asli job mein galat input ka 201 galat fee bana deta hai, isliye expected 4xx hota hai, success nahi hota. Interviewer poochta hai ki 201 negative row pe fail kyun hai.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
 <p>Negative case woh request hai jo jaan kar kharab bheji jaati hai. English mein ise negative case kehte hain. Expected status 4xx hai, 201 nahi hota. Server ko reject karna chahiye. Missing field, empty field, aur negative number alag rows hain. Teeno pe status 400 ho sakta hai, aur wajah alag hoti hai.</p>
@@ -274,7 +275,7 @@ Expected status code &lt;400&gt; but was &lt;201&gt;.</code></pre></figure>
       <p class="kicker"><a href="../">API Testing with Postman &amp; REST Assured</a> · Chapter 8 of 10</p>
       <p class="lede">A negative case sends a bad body on purpose and expects 400. A 201 on a negative fee fails the assertion.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>10 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=negative">negative</a> <a class="tag" href="../../../search/?tag=validation">validation</a></li>
@@ -302,6 +303,7 @@ Expected status code &lt;400&gt; but was &lt;201&gt;.</code></pre></figure>
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-bad-on-purpose-and-the-expected-result-is-a-reject">Bad on purpose, and the expected result is a reject</a></li><li><a href="#en-missing-empty-and-negative-are-separate-rows">Missing, empty, and negative are separate rows</a></li><li><a href="#en-201-does-not-turn-a-negative-fee-into-a-pass">201 does not turn a negative fee into a pass</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>A negative case is like deliberately trying a wrong key in a lock to prove the lock refuses it. If the wrong key also opens the door, the lock is broken, not convenient.</p>
 <p>The happy path shows 201 for a fee of 40. If a bad fee also comes back as 201, you can call it a pass, because the number is green. A negative case expects the opposite. A missing fee is 400, an empty fee is 400, and a negative fee is 400 too. Where you'll see this in a real job, a 201 on bad input creates the wrong fee, so the expected status is 4xx, not success. An interviewer asks why 201 is a fail on the negative row.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
 <p>A negative case is a request sent bad on purpose. The English term is negative case. The expected status is 4xx, not 201. The server should reject it. A missing field, an empty field, and a negative number are separate rows. All three can return status 400, and the reasons differ.</p>
