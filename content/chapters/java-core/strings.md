@@ -222,6 +222,21 @@ Why: `==` memory references compare karta hai, jabki `.equals()` characters ka a
 `a == b` `false` print karega kyunki `new String("upi")` pool se bahar ek alag heap object banata hai, jabki `a.equals(b)` `true` print karega kyunki dono ke characters `"upi"` hain.
 :::
 
+:::fix
+Task: `String` immutability bug theek karo taaki `JAVA` uppercase mein print ho.
+Hint: `s.toUpperCase()` ki returned value ko wapas `s = s.toUpperCase();` mein save karo.
+Why: `String` immutable hota hai; `toUpperCase()` naya `String` lautaata hai aur purane `s` ko nahi badalta.
+Expected: JAVA
+Code:
+public class FixStringUpper {
+  public static void main(String[] args) {
+    String s = "java";
+    s.toUpperCase();
+    System.out.println(s);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

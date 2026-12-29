@@ -318,6 +318,22 @@ Paid: 25</code></pre></figure>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>25</code>, <code>bus</code>, aur <code>fare 25</code>. <code>fare()</code> aur <code>label()</code> <code>BusTicket</code> ke <code>public</code> methods chalate hain; <code>slip()</code> <code>Payable</code> ka <code>default</code> method chalata hai jo <code>fare()</code> call karta hai.</p></div></details>
 <ol start="2"><li><code>interface Fare</code> <code>int BUS = 25;</code> declare karta hai. <code>Fare.BUS</code> kya print karega, aur <code>Fare.BUS = 30;</code> chalane par kya hoga?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>Fare.BUS</code> <code>25</code> print karega, aur <code>Fare.BUS = 30;</code> compile nahi hoga kyunki interface fields implicitly <code>public static final</code> hote hain.</p></div></details>
+<aside class="fix" data-fix data-expected="500" data-why="Interface methods implicitly `public` hote hain, isliye implementing class mein unhe package-private nahi rakh sakte."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Interface method <code>pay()</code> ko implement karte waqt missing <code>public</code> modifier lagao taaki <code>500</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>500</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>UpiPayment</code> ke andar <code>int pay()</code> ko <code>public int pay()</code> banao.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixInterfaceVis {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    Payable p = <span class="tok-k">new</span> UpiPayment();
+    System.out.println(p.pay());
+  }
+}
+
+<span class="tok-k">interface</span> Payable {
+  <span class="tok-k">int</span> pay();
+}
+
+<span class="tok-k">class</span> UpiPayment <span class="tok-k">implements</span> Payable {
+  <span class="tok-k">int</span> pay() {
+    <span class="tok-k">return</span> <span class="tok-n">500</span>;
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary><code>abstract class</code> ke bajay <code>interface</code> kab use karein?</summary><div class="qa__a prose"><p>Alag-alag classes mein shared capability define karne ke liye <code>interface</code> use karo (khaas kar jab classes ko multiple capabilities chahiye hon). <code>abstract class</code> tab lo jab subclasses ko common instance fields, state, aur constructors (<code>super(...)</code>) share karne hon.</p></div></details>
 <details class="note qa" id="hi-q2"><summary>Implemented interface methods ko <code>public</code> mark karna zaroori kyun hai?</summary><div class="qa__a prose"><p>Abstract interface methods implicitly <code>public</code> hote hain (sirf Java 9+ ke <code>private</code> helper methods nahi). Implementing class mein <code>public</code> chhodne se package-private visibility milti hai, jo access kam karti hai aur compile error deti hai.</p></div></details>
@@ -529,6 +545,22 @@ Paid: 25</code></pre></figure>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>25</code>, <code>bus</code>, and <code>fare 25</code>. <code>fare()</code> and <code>label()</code> run <code>BusTicket</code>'s <code>public</code> methods; <code>slip()</code> runs <code>Payable</code>'s <code>default</code> method calling <code>fare()</code>.</p></div></details>
 <ol start="2"><li><code>interface Fare</code> declares <code>int BUS = 25;</code>. What does <code>Fare.BUS</code> print, and what happens if code runs <code>Fare.BUS = 30;</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>Fare.BUS</code> prints <code>25</code>, and <code>Fare.BUS = 30;</code> fails to compile because interface fields are implicitly <code>public static final</code>.</p></div></details>
+<aside class="fix" data-fix data-expected="500" data-why="Interface methods are implicitly `public`, so implementing methods cannot reduce visibility to package-private."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Add the missing <code>public</code> modifier on <code>UpiPayment.pay()</code> so the program compiles and prints <code>500</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>500</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Change <code>int pay()</code> in <code>UpiPayment</code> to <code>public int pay()</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixInterfaceVis {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    Payable p = <span class="tok-k">new</span> UpiPayment();
+    System.out.println(p.pay());
+  }
+}
+
+<span class="tok-k">interface</span> Payable {
+  <span class="tok-k">int</span> pay();
+}
+
+<span class="tok-k">class</span> UpiPayment <span class="tok-k">implements</span> Payable {
+  <span class="tok-k">int</span> pay() {
+    <span class="tok-k">return</span> <span class="tok-n">500</span>;
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>When should you use an <code>interface</code> vs an <code>abstract class</code>?</summary><div class="qa__a prose"><p>Use an <code>interface</code> to define a capability shared across unrelated classes (especially when classes need multiple capabilities). Use an <code>abstract class</code> when subclasses share common instance fields, state, and constructors (<code>super(...)</code>).</p></div></details>
 <details class="note qa" id="en-q2"><summary>Why must implemented interface methods be marked <code>public</code>?</summary><div class="qa__a prose"><p>Abstract interface methods are implicitly <code>public</code> (only Java 9+ <code>private</code> helper methods are not). Omitting <code>public</code> in the implementing class gives package-private visibility, which narrows access and causes a compile error.</p></div></details>

@@ -242,6 +242,33 @@ Why: The parent part of the object must be initialized first, which `super(...)`
 Make `StaffCard extends MessCard` (**is-a**) and keep `String desk` as a field on `StaffCard` (**has-a**).
 :::
 
+:::fix
+Task: Add the missing `super(name)` call in `Manager` so the program compiles and prints `Ravi`.
+Hint: Put `super(name);` inside `Manager(String name)`.
+Why: Because `Employee` has no zero-argument constructor, `Manager` must explicitly chain to `super(name)`.
+Expected: Ravi
+Code:
+public class FixSuper {
+  public static void main(String[] args) {
+    Manager m = new Manager("Ravi");
+    System.out.println(m.name);
+  }
+}
+
+class Employee {
+  String name;
+
+  Employee(String name) {
+    this.name = name;
+  }
+}
+
+class Manager extends Employee {
+  Manager(String name) {
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

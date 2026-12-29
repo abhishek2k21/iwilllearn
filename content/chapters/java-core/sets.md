@@ -268,6 +268,24 @@ Why: `HashSet` order nahi rakhta aur `LinkedHashSet` insertion order rakhta hai,
 `1` `Good` ke liye (dono `equals` aur `hashCode` match karte hain) aur `Card` ke liye aam taur par `2` (`Object` ka identity-based `hashCode()` unhe aam taur par alag buckets mein daalta hai, halanki identity hashes collide ho sakte hain).
 :::
 
+:::fix
+Task: Unmodifiable `Set.of(...)` par `add` karne ka bug theek karo taaki `"api"` add hokar size `3` print ho.
+Hint: `Set.of("java", "sql")` ko mutable `new HashSet<>(Set.of("java", "sql"))` mein wrap karo (aur `java.util.HashSet` import karo).
+Why: `Set.of(...)` immutable set deta hai jismein `add()` karne par `UnsupportedOperationException` aati hai.
+Expected: 3
+Code:
+import java.util.HashSet;
+import java.util.Set;
+
+public class FixSetAdd {
+  public static void main(String[] args) {
+    Set<String> tags = Set.of("java", "sql");
+    tags.add("api");
+    System.out.println(tags.size());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -247,6 +247,36 @@ Why: Concrete subclass ko parent ke sabhi `abstract` methods ka body dena mandat
 `north`. `new Gate("north")` compile nahi hota kyunki `abstract` class kabhi seedhe instantiate nahi ho sakti, bhale hi uske saare methods ki body likhi ho.
 :::
 
+:::fix
+Task: Abstract class `Shape` ko seedha `new Shape()` karne ki galti theek karke `new Square(4)` banao taaki `16` print ho.
+Hint: `Shape s = new Shape();` ko `Shape s = new Square(4);` se badlo.
+Why: Abstract class ka direct object nahi ban sakta; hamesha uski concrete subclass instantiate karni hoti hai.
+Expected: 16
+Code:
+public class FixAbstract {
+  public static void main(String[] args) {
+    Shape s = new Shape();
+    System.out.println(s.area());
+  }
+}
+
+abstract class Shape {
+  abstract int area();
+}
+
+class Square extends Shape {
+  int side;
+
+  Square(int side) {
+    this.side = side;
+  }
+
+  int area() {
+    return side * side;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

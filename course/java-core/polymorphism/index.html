@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 21 of 68</p>
       <p class="lede">Parent variable child object ko point kar sakta hai, aur overridden method runtime par child ka chalta hai. Fields variable type ko follow karte hain, object ko nahi.</p>
       <ul class="meta">
-        <li>10 min read</li>
+        <li>11 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=polymorphism">polymorphism</a> <a class="tag" href="../../../search/?tag=overriding">overriding</a> <a class="tag" href="../../../search/?tag=overloading">overloading</a></li>
       </ul>
@@ -344,6 +344,24 @@ staff</code></pre></figure>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>plain.gate()</code> <code>student</code> aur <code>staff.gate()</code> <code>staff</code> print karega. Dono ka type <code>Pass</code> hai, par runtime dispatch asli object ka method chunta hai.</p></div></details>
 <ol start="2"><li><code>StaffPass</code> <code>gate()</code> ko override kiye bina <code>String gate(int desk)</code> jodta hai. Agar <code>StaffPass staff = new StaffPass();</code> aur <code>Pass card = staff;</code> ho, to <code>card.gate()</code> aur <code>staff.gate(2)</code> kya print karenge?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>card.gate()</code> <code>student</code> (<code>Pass</code> se inherited) aur <code>staff.gate(2)</code> <code>desk 2</code> (<code>StaffPass</code> ka overloaded method) print karega.</p></div></details>
+<aside class="fix" data-fix data-expected="Bark" data-why="Method ka naam alag hone par override nahi hota aur runtime par parent `Animal` ka `speak()` chal jata hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>Dog</code> mein method override ka typo theek karo taaki <code>Animal a = new Dog();</code> par <code>Bark</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>Bark</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>Dog</code> mein <code>speaks()</code> ka naam badal kar parent ke exact <code>speak()</code> jaisa karo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixOverride {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    Animal a = <span class="tok-k">new</span> Dog();
+    System.out.println(a.speak());
+  }
+}
+
+<span class="tok-k">class</span> Animal {
+  String speak() {
+    <span class="tok-k">return</span> <span class="tok-s">&quot;Silent&quot;</span>;
+  }
+}
+
+<span class="tok-k">class</span> Dog <span class="tok-k">extends</span> Animal {
+  String speaks() {
+    <span class="tok-k">return</span> <span class="tok-s">&quot;Bark&quot;</span>;
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary>Java runtime par kaise tay karta hai ki kaun sa overridden method chalega?</summary><div class="qa__a prose"><p>Compile time par compiler check karta hai ki method variable ke declared type (<code>Pass</code>) par hai ya nahi. Runtime par JVM memory mein maujood asli object (<code>StaffPass</code>) par dynamic dispatch karke child ka overridden method chalata hai.</p></div></details>
 <details class="note qa" id="hi-q2"><summary>Method overloading aur method overriding mein kya farak hai?</summary><div class="qa__a prose"><p>Overloading mein ek hi method name ke saath alag parameter lists hoti hain aur yeh compile time par resolve hota hai. Overriding mein subclass parent method ko bilkul wahi signature ke saath redefine karti hai aur yeh runtime par object ke hisaab se resolve hota hai.</p></div></details>
@@ -359,7 +377,7 @@ staff</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 21 of 68</p>
       <p class="lede">A parent variable can hold a child object, and calling an overridden method runs the child's implementation at runtime. Fields follow the variable type, not the object.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>10 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=polymorphism">polymorphism</a> <a class="tag" href="../../../search/?tag=overriding">overriding</a> <a class="tag" href="../../../search/?tag=overloading">overloading</a></li>
       </ul>
@@ -582,6 +600,24 @@ staff</code></pre></figure>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>plain.gate()</code> prints <code>student</code> and <code>staff.gate()</code> prints <code>staff</code>. Both are typed as <code>Pass</code>, but runtime dispatch picks the method on the actual object.</p></div></details>
 <ol start="2"><li><code>StaffPass</code> adds <code>String gate(int desk)</code> without overriding <code>gate()</code>. If <code>StaffPass staff = new StaffPass();</code> and <code>Pass card = staff;</code>, what do <code>card.gate()</code> and <code>staff.gate(2)</code> print?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>card.gate()</code> prints <code>student</code> (inherited from <code>Pass</code>), and <code>staff.gate(2)</code> prints <code>desk 2</code> (the overloaded method on <code>StaffPass</code>).</p></div></details>
+<aside class="fix" data-fix data-expected="Bark" data-why="A misspelled method name creates a separate method instead of overriding `Animal.speak()`."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the method name typo in <code>Dog</code> so <code>Animal a = new Dog();</code> overrides <code>speak()</code> and prints <code>Bark</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>Bark</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Rename <code>speaks()</code> in <code>Dog</code> to <code>speak()</code> so it matches <code>Animal.speak()</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixOverride {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    Animal a = <span class="tok-k">new</span> Dog();
+    System.out.println(a.speak());
+  }
+}
+
+<span class="tok-k">class</span> Animal {
+  String speak() {
+    <span class="tok-k">return</span> <span class="tok-s">&quot;Silent&quot;</span>;
+  }
+}
+
+<span class="tok-k">class</span> Dog <span class="tok-k">extends</span> Animal {
+  String speaks() {
+    <span class="tok-k">return</span> <span class="tok-s">&quot;Bark&quot;</span>;
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>How does Java decide which overridden method runs at runtime?</summary><div class="qa__a prose"><p>At compile time, the compiler checks that the method exists on the variable's declared type (<code>Pass</code>). At runtime, the JVM uses dynamic dispatch on the actual object in memory (<code>StaffPass</code>) and executes the child's overridden method.</p></div></details>
 <details class="note qa" id="en-q2"><summary>What is the difference between method overloading and method overriding?</summary><div class="qa__a prose"><p>Overloading uses the same method name with different parameter lists and is resolved at compile time. Overriding redefines a parent method with the exact same signature in a subclass and is resolved at runtime based on the object.</p></div></details>

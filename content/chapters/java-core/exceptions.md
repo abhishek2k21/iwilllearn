@@ -241,6 +241,26 @@ Why: Chahe `try` mein `return` ho ya exception throw ho, `finally` block cleanup
 `RuntimeException` unchecked hai, isliye compiler `throws` nahi maangta. `SlotCheck` `BadSlot` catch karke `past end` print karta hai.
 :::
 
+:::fix
+Task: `catch` blocks ka order theek karo taaki unreachable catch compile error hate aur `divide by zero` print ho.
+Hint: Specific `catch (ArithmeticException e)` ko parent `catch (Exception e)` se pehle rakho.
+Why: Parent `Exception` pehle likhne par saari exceptions wahin pakdi jati hain aur neeche wala subclass `catch` unreachable ban jata hai.
+Expected: divide by zero
+Code:
+public class FixCatchOrder {
+  public static void main(String[] args) {
+    try {
+      int x = 10 / 0;
+      System.out.println(x);
+    } catch (Exception e) {
+      System.out.println("general error");
+    } catch (ArithmeticException e) {
+      System.out.println("divide by zero");
+    }
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

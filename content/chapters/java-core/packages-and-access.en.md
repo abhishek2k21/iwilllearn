@@ -233,6 +233,24 @@ Why: `protected` grants same-package access plus inheritance access for subclass
 It returns `70`. A non-subclass in another package cannot read `marks`; `protected` only allows the same package and subclasses in other packages.
 :::
 
+:::fix
+Task: Fix the access modifier on `Vault.code` so same-package class `FixPkgAccess` can read it and print `42`.
+Hint: Remove `private` from `private int code = 42;` so it becomes package-private.
+Why: `private` members are hidden even from classes in the same package, whereas package-private members are visible within the package.
+Expected: 42
+Code:
+public class FixPkgAccess {
+  public static void main(String[] args) {
+    Vault v = new Vault();
+    System.out.println(v.code);
+  }
+}
+
+class Vault {
+  private int code = 42;
+}
+:::
+
 ## Interview Q&A
 
 :::qa

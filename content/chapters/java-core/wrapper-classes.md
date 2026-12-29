@@ -183,6 +183,21 @@ Default JVM settings par `true`, `false`, aur `true`. `127` guaranteed cache mei
 `marks` unbox karte waqt `NullPointerException` throw hoga. Pehle `if (marks != null)` check karo, ya agar absence valid nahi hai to primitive `int` use karo.
 :::
 
+:::fix
+Task: Wrapper `Integer` comparison bug theek karo taaki `200` aur `200` compare hone par `true` print ho.
+Hint: `a == b` ki jagah `a.equals(b)` use karo.
+Why: `Integer` cache sirf `-128` se `127` tak hoti hai; `200` par `==` references compare karke `false` deta hai.
+Expected: true
+Code:
+public class FixWrapperEq {
+  public static void main(String[] args) {
+    Integer a = 200;
+    Integer b = 200;
+    System.out.println(a == b);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

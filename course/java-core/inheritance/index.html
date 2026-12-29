@@ -289,6 +289,25 @@ south</code></pre></figure>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>label()</code> <code>Rahul</code> print karega. <code>new Junior()</code> compile nahi hoga kyunki constructors inherit nahi hote aur <code>Junior</code> mein zero-argument constructor nahi hai.</p></div></details>
 <ol start="2"><li>Kya <code>StaffCard</code> ko <code>MessCard</code> extend karna chahiye, ya <code>MessCard</code> ko <code>String desk</code> rakhna chahiye? <code>StaffCard</code> ko <code>label()</code> dena hai aur <code>desk</code> bhi store karna hai.</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>StaffCard extends MessCard</code> (<strong>is-a</strong>) banao aur <code>String desk</code> ko <code>StaffCard</code> par field (<strong>has-a</strong>) ke roop mein rakho.</p></div></details>
+<aside class="fix" data-fix data-expected="Ravi" data-why="Jab parent `Employee` mein no-arg constructor na ho, tab subclass ko `super(...)` explicitly call karna padta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Subclass <code>Manager</code> ke constructor mein missing <code>super(name)</code> call jodo taaki <code>Ravi</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>Ravi</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>Manager(String name)</code> ki pehli line mein <code>super(name);</code> likho.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixSuper {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    Manager m = <span class="tok-k">new</span> Manager(<span class="tok-s">&quot;Ravi&quot;</span>);
+    System.out.println(m.name);
+  }
+}
+
+<span class="tok-k">class</span> Employee {
+  String name;
+
+  Employee(String name) {
+    <span class="tok-k">this</span>.name = name;
+  }
+}
+
+<span class="tok-k">class</span> Manager <span class="tok-k">extends</span> Employee {
+  Manager(String name) {
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary><code>extends</code> kya inherit karta hai aur kya nahi?</summary><div class="qa__a prose"><p>Subclass parent ke <code>public</code> aur <code>protected</code> methods aur fields inherit karti hai (aur same package mein ho to package-private members bhi; doosre package ki subclass mein package-private members inherit <strong>nahi</strong> hote). Yeh constructors inherit <strong>nahi</strong> karti (parent mein accessible no-arg constructor ho to implicit <code>super()</code>, warna explicit <code>super(args)</code> se chain karti hai) aur parent ke <code>private</code> members ko seedhe access nahi kar sakti.</p></div></details>
 <details class="note qa" id="hi-q2"><summary><code>super(...)</code> child constructor ka pehla statement kyun hona chahiye?</summary><div class="qa__a prose"><p>Parent class ko apni state initialize karni hoti hai usse pehle ki child constructor koi logic chalaye ya child fields set kare. <code>super(...)</code> se pehle kuch bhi likhne par compile error aata hai.</p></div></details>
@@ -471,6 +490,25 @@ south</code></pre></figure>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>label()</code> prints <code>Rahul</code>. <code>new Junior()</code> fails to compile because constructors are not inherited and <code>Junior</code> has no zero-argument constructor.</p></div></details>
 <ol start="2"><li>Should <code>StaffCard</code> extend <code>MessCard</code>, or should <code>MessCard</code> hold a <code>String desk</code>? <code>StaffCard</code> must answer <code>label()</code> like any <code>MessCard</code> and also store a <code>desk</code>.</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Make <code>StaffCard extends MessCard</code> (<strong>is-a</strong>) and keep <code>String desk</code> as a field on <code>StaffCard</code> (<strong>has-a</strong>).</p></div></details>
+<aside class="fix" data-fix data-expected="Ravi" data-why="Because `Employee` has no zero-argument constructor, `Manager` must explicitly chain to `super(name)`."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Add the missing <code>super(name)</code> call in <code>Manager</code> so the program compiles and prints <code>Ravi</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>Ravi</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Put <code>super(name);</code> inside <code>Manager(String name)</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixSuper {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    Manager m = <span class="tok-k">new</span> Manager(<span class="tok-s">&quot;Ravi&quot;</span>);
+    System.out.println(m.name);
+  }
+}
+
+<span class="tok-k">class</span> Employee {
+  String name;
+
+  Employee(String name) {
+    <span class="tok-k">this</span>.name = name;
+  }
+}
+
+<span class="tok-k">class</span> Manager <span class="tok-k">extends</span> Employee {
+  Manager(String name) {
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>What does <code>extends</code> inherit, and what does it not inherit?</summary><div class="qa__a prose"><p>A subclass inherits <code>public</code> and <code>protected</code> methods and fields from its parent (and package-private members only when in the same package; package-private members are <strong>not</strong> inherited by a subclass in another package). It does <strong>not</strong> inherit constructors (it chains via <code>super(...)</code>—implicitly if the parent has an accessible no-arg constructor, or explicitly otherwise) and cannot directly access the parent's <code>private</code> members.</p></div></details>
 <details class="note qa" id="en-q2"><summary>Why must <code>super(...)</code> be the first statement in a child constructor?</summary><div class="qa__a prose"><p>The parent class must initialize its own state before the child constructor runs any logic or sets child fields. Putting any statement before <code>super(...)</code> fails to compile.</p></div></details>

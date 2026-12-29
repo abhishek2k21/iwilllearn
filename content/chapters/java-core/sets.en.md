@@ -268,6 +268,24 @@ Why: `HashSet` has no ordering guarantee and `LinkedHashSet` keeps insertion ord
 `1` for `Good` (both `equals` and `hashCode` match) and usually `2` for `Card` (`Object`'s identity-based `hashCode()` typically puts them in different buckets, though identity hashes can collide).
 :::
 
+:::fix
+Task: Fix the unmodifiable `Set.of(...)` bug so `"api"` can be added and size `3` prints.
+Hint: Wrap `Set.of("java", "sql")` in `new HashSet<>(Set.of("java", "sql"))`.
+Why: `Set.of(...)` returns an unmodifiable set that throws `UnsupportedOperationException` on `add()`.
+Expected: 3
+Code:
+import java.util.HashSet;
+import java.util.Set;
+
+public class FixSetAdd {
+  public static void main(String[] args) {
+    Set<String> tags = Set.of("java", "sql");
+    tags.add("api");
+    System.out.println(tags.size());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

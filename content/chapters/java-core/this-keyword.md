@@ -219,6 +219,28 @@ Yeh `Meera 86` print karega. `this.name` aur `this.marks` object ke fields ko ta
 Code compile nahi hoga. Java mein `this(...)` constructor ka sabse pehla statement hona zaroori hai taaki delegated constructor pehle fields initialize kar sake.
 :::
 
+:::fix
+Task: Field shadowing bug theek karo taaki `null` ki jagah `Meera` print ho.
+Hint: Constructor mein `name = name;` ki jagah `this.name = name;` likho.
+Why: Bina `this.` ke parameter `name` khud ko hi assign kar leta hai aur instance field `null` reh jati hai.
+Expected: Meera
+Code:
+public class FixThis {
+  public static void main(String[] args) {
+    Member m = new Member("Meera");
+    System.out.println(m.name);
+  }
+}
+
+class Member {
+  String name;
+
+  Member(String name) {
+    name = name;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -201,6 +201,25 @@ Why: `null` reference kisi object ko point nahi karta, isliye us par field ya me
 `new Student()` ke saath `b.marks` `0` (`int` ka default) print karega kyunki `b` ek bilkul naya object hai. `Student b = a;` par dono ek hi object ko point karte hain, isliye `b.marks` `70` print karega.
 :::
 
+:::fix
+Task: `NullPointerException` theek karo taaki `Book` object ban kar `120` print ho.
+Hint: `Book b = null;` ki jagah `new Book()` se asli object banao.
+Why: `null` reference kisi object ko point nahi karta, isliye `b.pages` likhne par runtime crash hota hai.
+Expected: 120
+Code:
+public class FixNullBook {
+  public static void main(String[] args) {
+    Book b = null;
+    b.pages = 120;
+    System.out.println(b.pages);
+  }
+}
+
+class Book {
+  int pages;
+}
+:::
+
 ## Interview Q&A
 
 :::qa

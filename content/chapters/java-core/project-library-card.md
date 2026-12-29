@@ -409,6 +409,39 @@ Aakhri `borrow` `false` return karega. Shelf ki length `3` hai aur Java, SQL, au
 `a == c` `false` print karega kyunki dono variables heap par do alag objects ko point karte hain. `a.sameId(c)` `true` print karega kyunki `equals` `"L18"` ke characters compare karta hai, bhale hi ek id pooled literal na ho.
 :::
 
+:::fix
+Task: `LibraryCard` mein limit check ka off-by-one bug theek karo taaki max limit `3` par 4 calls ke baad bhi `3` hi print ho.
+Hint: `if (issued > 3)` ko `if (issued >= 3)` karo taaki `3` books hone par agli book block ho jaye.
+Why: `issued > 3` tabhi rukta hai jab count `4` ho chuka ho, jisse limit toot kar `4` books issue ho jati hain.
+Expected: 3
+Code:
+public class FixCardLimit {
+  public static void main(String[] args) {
+    LibraryCard card = new LibraryCard();
+    card.issue();
+    card.issue();
+    card.issue();
+    card.issue();
+    System.out.println(card.getIssued());
+  }
+}
+
+class LibraryCard {
+  private int issued = 0;
+
+  public void issue() {
+    if (issued > 3) {
+      return;
+    }
+    issued++;
+  }
+
+  public int getIssued() {
+    return issued;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

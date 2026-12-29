@@ -183,6 +183,21 @@ Why: Java caches `Integer` instances only for `-128` to `127`; `200` creates two
 It throws `NullPointerException` while unboxing `marks`. Check `if (marks != null)` first, or use a primitive `int` if absence isn't valid.
 :::
 
+:::fix
+Task: Fix the `Integer` comparison bug so comparing `200` and `200` prints `true`.
+Hint: Replace `a == b` with `a.equals(b)`.
+Why: `Integer` caches only `-128` to `127`, so `==` compares two distinct object references for `200` and prints `false`.
+Expected: true
+Code:
+public class FixWrapperEq {
+  public static void main(String[] args) {
+    Integer a = 200;
+    Integer b = 200;
+    System.out.println(a == b);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

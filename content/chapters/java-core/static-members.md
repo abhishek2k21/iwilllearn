@@ -240,6 +240,29 @@ Why: `static` context kisi specific instance se juda nahi hota, isliye instance 
 Compile nahi hoga kyunki `static` method ke paas `this` nahi hota. Object ko explicitly pass karo: `static String shout(Visitor card) { return card.name; }`.
 :::
 
+:::fix
+Task: `count` field ko class-level shared banao taaki 2 `Ticket` banne ke baad `2` print ho.
+Hint: `int count = 0;` ke aage `static` lagao.
+Why: Bina `static` ke har `Ticket` object apna alag `count` `0` se start karta hai aur `1` par ruk jata hai.
+Expected: 2
+Code:
+public class FixStaticCount {
+  public static void main(String[] args) {
+    new Ticket();
+    Ticket t2 = new Ticket();
+    System.out.println(t2.count);
+  }
+}
+
+class Ticket {
+  int count = 0;
+
+  Ticket() {
+    count++;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

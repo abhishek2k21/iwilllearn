@@ -331,6 +331,32 @@ Why: Overloading same class mein different parameters par compile-time binding h
 `card.gate()` `student` (`Pass` se inherited) aur `staff.gate(2)` `desk 2` (`StaffPass` ka overloaded method) print karega.
 :::
 
+:::fix
+Task: `Dog` mein method override ka typo theek karo taaki `Animal a = new Dog();` par `Bark` print ho.
+Hint: `Dog` mein `speaks()` ka naam badal kar parent ke exact `speak()` jaisa karo.
+Why: Method ka naam alag hone par override nahi hota aur runtime par parent `Animal` ka `speak()` chal jata hai.
+Expected: Bark
+Code:
+public class FixOverride {
+  public static void main(String[] args) {
+    Animal a = new Dog();
+    System.out.println(a.speak());
+  }
+}
+
+class Animal {
+  String speak() {
+    return "Silent";
+  }
+}
+
+class Dog extends Animal {
+  String speaks() {
+    return "Bark";
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

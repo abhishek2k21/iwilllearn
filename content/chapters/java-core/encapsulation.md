@@ -276,6 +276,32 @@ Why: Guard check galat input par `return` kar deta hai, isliye field ki purani v
 `Meera 86`. `140` `0`–`100` ke bahar hai, isliye `setMarks(140)` `false` return karta hai aur `marks` nahi badalte.
 :::
 
+:::fix
+Task: `private` field access compile error theek karo taaki `Account` ka balance `500` print ho.
+Hint: `acc.balance` direct padhne ki jagah public getter `acc.getBalance()` call karo.
+Why: `private` field class ke bahar direct visible nahi hoti; use public getter method se padhte hain.
+Expected: 500
+Code:
+public class FixEncap {
+  public static void main(String[] args) {
+    Account acc = new Account(500);
+    System.out.println(acc.balance);
+  }
+}
+
+class Account {
+  private int balance;
+
+  Account(int balance) {
+    this.balance = balance;
+  }
+
+  public int getBalance() {
+    return balance;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

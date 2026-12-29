@@ -285,6 +285,33 @@ Why: Caller abstraction (`PaymentGateway`) par depend karta hai, kisi ek concret
 `cash` phir `receipt`. `Machine` par depend karne se naye subtypes bina `use` edit kiye kaam karte hain.
 :::
 
+:::fix
+Task: Caller ko `Atm` ki hidden `notes` field ki jagah public contract `withdraw(200)` call karne do taaki `cash 200` print ho.
+Hint: `atm.notes` wali line ko `System.out.println(atm.withdraw(200));` se replace karo.
+Why: Abstraction mein caller internal `private` storage nahi chhedta, sirf public method contract use karta hai.
+Expected: cash 200
+Code:
+public class FixAtmCall {
+  public static void main(String[] args) {
+    Atm atm = new Atm(5);
+    System.out.println(atm.notes);
+  }
+}
+
+class Atm {
+  private int notes;
+
+  Atm(int notes) {
+    this.notes = notes;
+  }
+
+  public String withdraw(int rupees) {
+    notes -= rupees / 100;
+    return "cash " + rupees;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

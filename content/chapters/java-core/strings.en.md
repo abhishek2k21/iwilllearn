@@ -222,6 +222,21 @@ Why: `==` compares object references in memory, whereas `.equals()` compares the
 `a == b` prints `false` because `new String("upi")` forces a separate heap object outside the String pool, while `a.equals(b)` prints `true` because both hold the characters `"upi"`.
 :::
 
+:::fix
+Task: Fix the `String` immutability bug so this program prints `JAVA`.
+Hint: Assign the result back with `s = s.toUpperCase();`.
+Why: `String` is immutable; `toUpperCase()` returns a new `String` and leaves the original unchanged.
+Expected: JAVA
+Code:
+public class FixStringUpper {
+  public static void main(String[] args) {
+    String s = "java";
+    s.toUpperCase();
+    System.out.println(s);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

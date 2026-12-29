@@ -292,6 +292,28 @@ Rahul 40</code></pre></figure>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>Meera 25</code> aur <code>Rahul 40</code>. <code>line()</code> <code>fare()</code> call karta hai jo har subclass ke pricing rule par dispatch hota hai; <code>fare()</code> ko <code>abstract</code> rakhne se har concrete ticket ko apna fare dena padta hai.</p></div></details>
 <ol start="2"><li><code>Gate</code> <code>abstract</code> hai jismein constructor aur concrete <code>label()</code> hai, aur koi <code>abstract</code> method nahi hai. <code>new NorthGate(&quot;north&quot;).label()</code> kya print karega, aur <code>new Gate(&quot;north&quot;)</code> invalid kyun hai?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>north</code>. <code>new Gate(&quot;north&quot;)</code> compile nahi hota kyunki <code>abstract</code> class kabhi seedhe instantiate nahi ho sakti, bhale hi uske saare methods ki body likhi ho.</p></div></details>
+<aside class="fix" data-fix data-expected="16" data-why="Abstract class ka direct object nahi ban sakta; hamesha uski concrete subclass instantiate karni hoti hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Abstract class <code>Shape</code> ko seedha <code>new Shape()</code> karne ki galti theek karke <code>new Square(4)</code> banao taaki <code>16</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>16</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>Shape s = new Shape();</code> ko <code>Shape s = new Square(4);</code> se badlo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixAbstract {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    Shape s = <span class="tok-k">new</span> Shape();
+    System.out.println(s.area());
+  }
+}
+
+<span class="tok-k">abstract</span> <span class="tok-k">class</span> Shape {
+  <span class="tok-k">abstract</span> <span class="tok-k">int</span> area();
+}
+
+<span class="tok-k">class</span> Square <span class="tok-k">extends</span> Shape {
+  <span class="tok-k">int</span> side;
+
+  Square(<span class="tok-k">int</span> side) {
+    <span class="tok-k">this</span>.side = side;
+  }
+
+  <span class="tok-k">int</span> area() {
+    <span class="tok-k">return</span> side * side;
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary>Concrete parent method mein <code>0</code> return karne ke bajay <code>fare()</code> ko <code>abstract</code> kyun rakhein?</summary><div class="qa__a prose"><p>Concrete <code>return 0;</code> tab silently <code>0</code> charge karta rahega jab koi subclass override karna bhool jaaye. <code>fare()</code> ko <code>abstract</code> karne se bhoola hua override compile-time error ban jaata hai.</p></div></details>
 <details class="note qa" id="hi-q2"><summary>Agar <code>abstract</code> class par <code>new</code> nahi kar sakte to usmein constructor kyun hota hai?</summary><div class="qa__a prose"><p>Subclasses <code>super(...)</code> ke zariye us constructor ko call karti hain taaki abstract parent par declared shared fields initialize ho sakein.</p></div></details>
@@ -476,6 +498,28 @@ Rahul 40</code></pre></figure>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>Meera 25</code> and <code>Rahul 40</code>. <code>line()</code> calls <code>fare()</code>, which dispatches to each subclass's pricing rule; marking <code>fare()</code> <code>abstract</code> guarantees every concrete ticket supplies one.</p></div></details>
 <ol start="2"><li><code>Gate</code> is <code>abstract</code> with a constructor and a concrete <code>label()</code> method, and no <code>abstract</code> methods. What does <code>new NorthGate(&quot;north&quot;).label()</code> print, and why is <code>new Gate(&quot;north&quot;)</code> invalid?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>north</code>. <code>new Gate(&quot;north&quot;)</code> fails to compile because an <code>abstract</code> class can never be instantiated directly, even if all its methods have bodies.</p></div></details>
+<aside class="fix" data-fix data-expected="16" data-why="An `abstract` class cannot be instantiated directly; you must instantiate a concrete subclass."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Replace the invalid <code>new Shape()</code> instantiation with <code>new Square(4)</code> so the program prints <code>16</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>16</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Change <code>Shape s = new Shape();</code> to <code>Shape s = new Square(4);</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixAbstract {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    Shape s = <span class="tok-k">new</span> Shape();
+    System.out.println(s.area());
+  }
+}
+
+<span class="tok-k">abstract</span> <span class="tok-k">class</span> Shape {
+  <span class="tok-k">abstract</span> <span class="tok-k">int</span> area();
+}
+
+<span class="tok-k">class</span> Square <span class="tok-k">extends</span> Shape {
+  <span class="tok-k">int</span> side;
+
+  Square(<span class="tok-k">int</span> side) {
+    <span class="tok-k">this</span>.side = side;
+  }
+
+  <span class="tok-k">int</span> area() {
+    <span class="tok-k">return</span> side * side;
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>Why mark <code>fare()</code> <code>abstract</code> instead of returning <code>0</code> in a concrete parent method?</summary><div class="qa__a prose"><p>A concrete <code>return 0;</code> silently charges <code>0</code> if a subclass forgets to override it. Marking <code>fare()</code> <code>abstract</code> turns a forgotten override into a compile-time error.</p></div></details>
 <details class="note qa" id="en-q2"><summary>Can an <code>abstract</code> class have a constructor if you can't call <code>new</code> on it?</summary><div class="qa__a prose"><p>Yes. Subclasses invoke that constructor via <code>super(...)</code> to initialize shared fields declared on the abstract parent.</p></div></details>

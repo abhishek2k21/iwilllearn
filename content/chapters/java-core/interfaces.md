@@ -285,6 +285,30 @@ Why: Interface instance state hold nahi karta, isliye uski har field automatical
 `Fare.BUS` `25` print karega, aur `Fare.BUS = 30;` compile nahi hoga kyunki interface fields implicitly `public static final` hote hain.
 :::
 
+:::fix
+Task: Interface method `pay()` ko implement karte waqt missing `public` modifier lagao taaki `500` print ho.
+Hint: `UpiPayment` ke andar `int pay()` ko `public int pay()` banao.
+Why: Interface methods implicitly `public` hote hain, isliye implementing class mein unhe package-private nahi rakh sakte.
+Expected: 500
+Code:
+public class FixInterfaceVis {
+  public static void main(String[] args) {
+    Payable p = new UpiPayment();
+    System.out.println(p.pay());
+  }
+}
+
+interface Payable {
+  int pay();
+}
+
+class UpiPayment implements Payable {
+  int pay() {
+    return 500;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

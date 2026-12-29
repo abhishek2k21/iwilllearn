@@ -275,6 +275,21 @@ main: 50</code></pre></figure>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>&quot;Rahul&quot;</code> print hoga kyunki <code>Desk.current</code> mein sirf ek slot hai, jo <code>&quot;Meera&quot;</code> ko overwrite kar deta hai. <code>name</code> ko alag-alag <code>Visitor</code> objects par instance field banao.</p></div></details>
 <ol start="2"><li><code>static String shout()</code> <code>return name;</code> karne ki koshish karta hai jahan <code>name</code> instance field hai. Yeh fail kyun hota hai, aur ise <code>static</code> rakhte hue kaise fix karein?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Compile nahi hoga kyunki <code>static</code> method ke paas <code>this</code> nahi hota. Object ko explicitly pass karo: <code>static String shout(Visitor card) { return card.name; }</code>.</p></div></details>
+<aside class="fix" data-fix data-expected="2" data-why="Bina `static` ke har `Ticket` object apna alag `count` `0` se start karta hai aur `1` par ruk jata hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>count</code> field ko class-level shared banao taaki 2 <code>Ticket</code> banne ke baad <code>2</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>2</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>int count = 0;</code> ke aage <code>static</code> lagao.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixStaticCount {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    <span class="tok-k">new</span> Ticket();
+    Ticket t2 = <span class="tok-k">new</span> Ticket();
+    System.out.println(t2.count);
+  }
+}
+
+<span class="tok-k">class</span> Ticket {
+  <span class="tok-k">int</span> count = <span class="tok-n">0</span>;
+
+  Ticket() {
+    count++;
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary>Field aur method par <code>static</code> ka kya farak hai?</summary><div class="qa__a prose"><p>Field par <code>static</code> class par ek shared slot banata hai jo sabhi instances share karte hain. Method par <code>static</code> ka matlab hai method class ka hai aur bina instance ke chalta hai, isliye usmein <code>this</code> nahi hota.</p></div></details>
 <details class="note qa" id="hi-q2"><summary><code>static</code> method instance fields ko seedhe access kyun nahi kar sakta?</summary><div class="qa__a prose"><p>Kyunki <code>static</code> method ke paas <code>this</code> pointer nahi hota jo bataye kis object ka field padhna hai. Aapko object reference parameter mein pass karna hoga (jaise <code>card.name</code>) ya method ko non-static banana hoga.</p></div></details>
@@ -444,6 +459,21 @@ main: 50</code></pre></figure>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>&quot;Rahul&quot;</code> prints because <code>Desk.current</code> has only one slot, overwriting <code>&quot;Meera&quot;</code>. Store <code>name</code> as an instance field on separate <code>Visitor</code> objects instead.</p></div></details>
 <ol start="2"><li><code>static String shout()</code> tries to <code>return name;</code> where <code>name</code> is an instance field. Why does it fail, and how do you keep it <code>static</code>?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>It fails to compile because <code>static</code> methods have no <code>this</code>. Pass the object explicitly: <code>static String shout(Visitor card) { return card.name; }</code>.</p></div></details>
+<aside class="fix" data-fix data-expected="2" data-why="Without `static`, each `Ticket` object gets its own separate `count` field that only reaches `1`."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Make <code>count</code> shared across all <code>Ticket</code> instances so creating 2 tickets prints <code>2</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>2</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Declare <code>static int count = 0;</code> inside <code>Ticket</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixStaticCount {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    <span class="tok-k">new</span> Ticket();
+    Ticket t2 = <span class="tok-k">new</span> Ticket();
+    System.out.println(t2.count);
+  }
+}
+
+<span class="tok-k">class</span> Ticket {
+  <span class="tok-k">int</span> count = <span class="tok-n">0</span>;
+
+  Ticket() {
+    count++;
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>What does <code>static</code> mean on a field vs a method?</summary><div class="qa__a prose"><p>On a field, <code>static</code> creates one shared slot on the class across all instances. On a method, <code>static</code> means the method belongs to the class and runs without an instance, so it has no <code>this</code> reference.</p></div></details>
 <details class="note qa" id="en-q2"><summary>Why can't a <code>static</code> method access instance fields directly?</summary><div class="qa__a prose"><p>Because a <code>static</code> method has no <code>this</code> pointer to identify which object's field to read. You must pass an object reference as a parameter (e.g., <code>card.name</code>) or make the method non-static.</p></div></details>

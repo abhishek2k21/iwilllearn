@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 11 of 68</p>
       <p class="lede">Paanch marks padho, phir total, average, highest, lowest, grade, aur har subject ka pass ya fail print karo.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>8 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=arrays">arrays</a> <a class="tag" href="../../../search/?tag=loops">loops</a> <a class="tag" href="../../../search/?tag=input">input</a></li>
       </ul>
@@ -254,6 +254,17 @@ pass</code></pre></figure>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Total <code>150</code> hoga aur <code>(double) 150 / 5</code> <code>30.0</code> dega. Kyunki <code>30.0 &lt; 40</code>, grade <code>F</code> hoga. Per-subject loop mein <code>10</code>, <code>20</code>, <code>30</code> par <code>fail</code> aur <code>40</code>, <code>50</code> par <code>pass</code> print hoga.</p></div></details>
 <ol start="2"><li>Maan lo aapko chhatha subject jodna hai. Code mein kya badalna hoga, aur kis galti se bachna chahiye?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>new int[5]</code> ko <code>new int[6]</code> karo aur chhe numbers input do. Kyunki saare loops <code>marks.length</code> use karte hain, woh apne aap <code>6</code> ke hisaab se chalenge. Length 5 ke array mein kabhi <code>marks[5] = ...</code> mat likhna—woh slot exist hi nahi karta aur program crash ho jayega.</p></div></details>
+<aside class="fix" data-fix data-expected="82.5" data-why="`sum` aur `marks.length` dono `int` hain, isliye bina `(double)` cast ke `.5` kat jata hai aur `82.0` aata hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Marks average mein integer division bug theek karo taaki exact average <code>82.5</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>82.5</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden>Divide karne se pehle <code>sum</code> ko <code>(double)</code> mein cast karo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixMarksAvg {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    <span class="tok-k">int</span>[] marks = {<span class="tok-n">80</span>, <span class="tok-n">75</span>, <span class="tok-n">90</span>, <span class="tok-n">85</span>};
+    <span class="tok-k">int</span> sum = <span class="tok-n">0</span>;
+    <span class="tok-k">for</span> (<span class="tok-k">int</span> m : marks) {
+      sum += m;
+    }
+    <span class="tok-k">double</span> avg = sum / marks.length;
+    System.out.println(avg);
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary>Divide karne se pehle total ko double mein cast kyun karte hain?</summary><div class="qa__a prose"><p><code>total</code> aur <code>marks.length</code> dono <code>int</code> hain, isliye <code>total / marks.length</code> integer division karke <code>371 / 5</code> ko <code>74</code> bana deta hai. <code>(double) total</code> lagane se numerator pehle <code>double</code> banta hai aur division <code>74.2</code> deta hai. Divide ke baad cast karne ka koi fayda nahi kyunki fraction pehle hi kat chuki hoti hai.</p></div></details>
 <details class="note qa" id="hi-q2"><summary>highest aur lowest ko 0 ke bajaye marks[0] se kyun shuru karte hain?</summary><div class="qa__a prose"><p><code>marks[0]</code> array ka ek asli element hai. Agar aap <code>lowest = 0</code> rakho aur saare marks <code>55</code> se <code>91</code> ke beech hon, to <code>lowest</code> galat <code>0</code> hi reh jayega kyunki koi mark <code>0</code> se chhota nahi hai. <code>marks[0]</code> se shuru karne par aisi galti nahi hoti.</p></div></details>
@@ -402,6 +413,17 @@ pass</code></pre></figure>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>The total is <code>150</code>, and <code>(double) 150 / 5</code> gives <code>30.0</code>. Since <code>30.0 &lt; 40</code>, the grade is <code>F</code>. In the per-subject loop, <code>10</code>, <code>20</code>, and <code>30</code> print <code>fail</code>, while <code>40</code> and <code>50</code> print <code>pass</code>.</p></div></details>
 <ol start="2"><li>Suppose you want to add a sixth subject. What must change in the code, and what trap should you avoid?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Change <code>new int[5]</code> to <code>new int[6]</code> and provide six input numbers. Because all three loops use <code>marks.length</code>, they automatically adapt to <code>6</code>. Never try to write <code>marks[5] = ...</code> on a length-5 array—that slot does not exist and will throw <code>ArrayIndexOutOfBoundsException</code>.</p></div></details>
+<aside class="fix" data-fix data-expected="82.5" data-why="Dividing two `int` values truncates `.5` before assigning to `double`, producing `82.0` instead of `82.5`."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the integer division bug in the average calculation so it prints <code>82.5</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>82.5</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Cast <code>sum</code> to <code>(double)</code> before dividing by <code>marks.length</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixMarksAvg {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    <span class="tok-k">int</span>[] marks = {<span class="tok-n">80</span>, <span class="tok-n">75</span>, <span class="tok-n">90</span>, <span class="tok-n">85</span>};
+    <span class="tok-k">int</span> sum = <span class="tok-n">0</span>;
+    <span class="tok-k">for</span> (<span class="tok-k">int</span> m : marks) {
+      sum += m;
+    }
+    <span class="tok-k">double</span> avg = sum / marks.length;
+    System.out.println(avg);
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>Why must you cast total to double before dividing?</summary><div class="qa__a prose"><p>Both <code>total</code> and <code>marks.length</code> are <code>int</code>, so <code>total / marks.length</code> performs integer division and truncates <code>371 / 5</code> to <code>74</code>. Casting <code>(double) total</code> promotes the numerator first, forcing floating-point division to yield <code>74.2</code>. Casting after division is too late because the fraction is already discarded.</p></div></details>
 <details class="note qa" id="en-q2"><summary>Why do highest and lowest start at marks[0] instead of 0?</summary><div class="qa__a prose"><p><code>marks[0]</code> is a guaranteed real value from the dataset. If you start <code>lowest</code> at <code>0</code> and all marks are between <code>55</code> and <code>91</code>, <code>lowest</code> wrongly stays <code>0</code> because no mark is less than <code>0</code>. Starting at <code>marks[0]</code> avoids inventing numbers outside the array.</p></div></details>

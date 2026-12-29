@@ -331,6 +331,32 @@ Why: Overloading uses static binding on parameter signatures, while overriding u
 `card.gate()` prints `student` (inherited from `Pass`), and `staff.gate(2)` prints `desk 2` (the overloaded method on `StaffPass`).
 :::
 
+:::fix
+Task: Fix the method name typo in `Dog` so `Animal a = new Dog();` overrides `speak()` and prints `Bark`.
+Hint: Rename `speaks()` in `Dog` to `speak()` so it matches `Animal.speak()`.
+Why: A misspelled method name creates a separate method instead of overriding `Animal.speak()`.
+Expected: Bark
+Code:
+public class FixOverride {
+  public static void main(String[] args) {
+    Animal a = new Dog();
+    System.out.println(a.speak());
+  }
+}
+
+class Animal {
+  String speak() {
+    return "Silent";
+  }
+}
+
+class Dog extends Animal {
+  String speaks() {
+    return "Bark";
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

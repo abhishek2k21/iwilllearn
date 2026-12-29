@@ -241,6 +241,26 @@ Why: `finally` always runs for cleanup whether the `try` block returns normally 
 `RuntimeException` is unchecked, so the compiler doesn't require `throws`. `SlotCheck` catches `BadSlot` and prints `past end`.
 :::
 
+:::fix
+Task: Fix the order of the `catch` blocks so the code compiles and prints `divide by zero`.
+Hint: Place the specific `catch (ArithmeticException e)` block before `catch (Exception e)`.
+Why: Catching the parent `Exception` first makes any subsequent subclass `catch` block unreachable and fails compilation.
+Expected: divide by zero
+Code:
+public class FixCatchOrder {
+  public static void main(String[] args) {
+    try {
+      int x = 10 / 0;
+      System.out.println(x);
+    } catch (Exception e) {
+      System.out.println("general error");
+    } catch (ArithmeticException e) {
+      System.out.println("divide by zero");
+    }
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -223,6 +223,21 @@ Why: `append("cd")` produces `"abcd"`, and `reverse()` reverses the same `String
 `length()` becomes `7` and `capacity()` stays `16`, because `7` still fits inside `16`. In OpenJDK, the buffer only resizes (to `34` for small overflows, or `>= newLength` for large appends) once `length()` exceeds `16`.
 :::
 
+:::fix
+Task: Fix the `StringBuilder` constructor call so it prints `50 marks`.
+Hint: `new StringBuilder(50)` creates an empty buffer with capacity `50`; pass `"50"` as a `String` instead.
+Why: Passing an `int` to `new StringBuilder(int)` sets the initial capacity, not the starting text.
+Expected: 50 marks
+Code:
+public class FixBuilderInit {
+  public static void main(String[] args) {
+    StringBuilder sb = new StringBuilder(50);
+    sb.append(" marks");
+    System.out.println(sb);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

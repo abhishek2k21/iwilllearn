@@ -219,6 +219,23 @@ Why: Java pass-by-value hai, isliye `bump` ko `a` ki copy milti hai aur `a` unch
 `main` `40` print karega, kyunki `bump` ne sirf apni local copy badli. `marks` ko update karne ke liye `bump` ka return type `int` karo (`return marks + 5;`) aur `main` mein assign karo: `marks = bump(marks);`.
 :::
 
+:::fix
+Task: `add` method mein missing `return` theek karo taaki `12` print ho.
+Hint: Non-void method `static int add(...)` ko `return total;` karna zaroori hai.
+Why: Jab return type `int` ho, tab bina `return` statement ke method compile nahi hota.
+Expected: 12
+Code:
+public class FixReturn {
+  static int add(int a, int b) {
+    int total = a + b;
+  }
+
+  public static void main(String[] args) {
+    System.out.println(add(5, 7));
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

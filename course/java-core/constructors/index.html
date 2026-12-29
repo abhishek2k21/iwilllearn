@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 16 of 68</p>
       <p class="lede">Constructor new par automatic chalta hai fields initialize karne ke liye—iska naam class jaisa hota hai, koi return type nahi hota, aur likhne par empty default hat jaata hai.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>8 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=constructor">constructor</a> <a class="tag" href="../../../search/?tag=new">new</a> <a class="tag" href="../../../search/?tag=overloading">overloading</a></li>
       </ul>
@@ -269,6 +269,20 @@ Meera 3</code></pre></figure>
 <p class="next-pointer">Agla chapter: <a href="../this-keyword/"><strong>this</strong></a> — this us current object ko point karta hai jis par method ya constructor chal raha hai. this() constructor ki pehli line honi chahiye.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
 <ol><li>Ek class mein <code>Student(String studentName)</code> (<code>year = 1</code>) aur <code>Student(String studentName, int studentYear)</code> hain. <code>new Student(&quot;Meera&quot;)</code> <code>year</code> ko kya set karega?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Woh compile time par one-argument constructor <code>Student(String)</code> match karke <code>year</code> ko <code>1</code> set karega.</p></div></details>
+<aside class="fix" data-fix data-expected="Aman" data-why="Constructor ke aage `void` likhne se compiler use normal method maan leta hai, constructor nahi."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>User</code> constructor par galti se laga <code>void</code> hatao taaki <code>new User(&quot;Aman&quot;)</code> chale aur <code>Aman</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>Aman</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden>Constructor ka koi return type nahi hota; <code>void User(String n)</code> se <code>void</code> hata do.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixCtor {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    User u = <span class="tok-k">new</span> User(<span class="tok-s">&quot;Aman&quot;</span>);
+    System.out.println(u.name);
+  }
+}
+
+<span class="tok-k">class</span> User {
+  String name;
+
+  <span class="tok-k">void</span> User(String n) {
+    name = n;
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary>Constructor aur method mein kya farak hai?</summary><div class="qa__a prose"><p>Constructor ka naam exact class name hota hai, koi return type nahi hota (<code>void</code> bhi nahi), aur woh <code>new</code> par fields initialize karne ke liye automatic chalta hai. Method ka return type hota hai aur use baad mein explicitly call karte hain.</p></div></details>
 <details class="note qa" id="hi-q2"><summary>Default constructor kab gayab hota hai?</summary><div class="qa__a prose"><p>Compiler zero-arg constructor, jiska access modifier class jaisa hota hai, sirf tab banata hai jab aapne koi constructor na likha ho. Koi bhi constructor likhne par woh hat jaata hai, isliye <code>new ClassName()</code> fail hota hai jab tak aap khud zero-arg constructor na likho.</p></div></details>
@@ -431,6 +445,20 @@ Meera 3</code></pre></figure>
 <p class="next-pointer">Next chapter: <a href="../this-keyword/"><strong>The this Keyword</strong></a> — this refers to the current object executing a method or constructor. this() delegates to another constructor and must be the first statement.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
 <ol><li>A class defines <code>Student(String studentName)</code> (<code>year = 1</code>) and <code>Student(String studentName, int studentYear)</code>. What does <code>new Student(&quot;Meera&quot;)</code> set <code>year</code> to?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>It sets <code>year</code> to <code>1</code> by matching the one-argument constructor <code>Student(String)</code> at compile time.</p></div></details>
+<aside class="fix" data-fix data-expected="Aman" data-why="Writing `void` turns `User(String n)` into a regular method instead of a constructor."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Remove the stray <code>void</code> return type on the <code>User</code> constructor so <code>new User(&quot;Aman&quot;)</code> prints <code>Aman</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>Aman</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Constructors never have a return type; change <code>void User(String n)</code> to <code>User(String n)</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixCtor {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    User u = <span class="tok-k">new</span> User(<span class="tok-s">&quot;Aman&quot;</span>);
+    System.out.println(u.name);
+  }
+}
+
+<span class="tok-k">class</span> User {
+  String name;
+
+  <span class="tok-k">void</span> User(String n) {
+    name = n;
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>How is a constructor different from a method?</summary><div class="qa__a prose"><p>A constructor has the exact class name, has no return type (not even <code>void</code>), and runs automatically on <code>new</code> to initialize fields. A method has a return type and is called explicitly later.</p></div></details>
 <details class="note qa" id="en-q2"><summary>When does the default constructor disappear?</summary><div class="qa__a prose"><p>The compiler generates a zero-arg default constructor, with the same access modifier as the class, only when you write no constructors at all. Defining any constructor removes it, so <code>new ClassName()</code> fails unless you write a zero-arg constructor yourself.</p></div></details>

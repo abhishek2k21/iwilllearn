@@ -312,6 +312,24 @@ Why: `List.of(...)` creates an unmodifiable list that rejects structural edits a
 Removing `"A"` throws `ConcurrentModificationException` on the next step. Removing `"B"` (the second-to-last element) does not throw on OpenJDK: the loop ends early and silently skips `"C"`, because fail-fast detection is best-effort. Fix both by using `Iterator<String> it = names.iterator()` and calling `it.remove()` right after `it.next()`, or `names.removeIf(...)`.
 :::
 
+:::fix
+Task: Fix the `remove` overload bug on `List<Integer>` so value `20` is removed and `[10, 30]` prints.
+Hint: `nums.remove(20)` treats `20` as an index; use `nums.remove(Integer.valueOf(20))` to remove by value.
+Why: `remove(int)` deletes at an index (throwing `IndexOutOfBoundsException`), while `remove(Object)` removes the matching `Integer`.
+Expected: [10, 30]
+Code:
+import java.util.ArrayList;
+import java.util.List;
+
+public class FixListRemove {
+  public static void main(String[] args) {
+    List<Integer> nums = new ArrayList<>(List.of(10, 20, 30));
+    nums.remove(20);
+    System.out.println(nums);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

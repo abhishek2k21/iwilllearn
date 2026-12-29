@@ -312,6 +312,24 @@ Why: `List.of(...)` unmodifiable list return karta hai, jismein `add`, `remove`,
 `"A"` hatane par agle step mein `ConcurrentModificationException` aata hai. `"B"` (second-last element) hatane par OpenJDK par exception nahi aata: loop jaldi khatam hota hai aur `"C"` chupchap skip ho jaata hai, kyunki fail-fast check best-effort hai. Dono ka fix: `Iterator<String> it = names.iterator()` lein aur `it.next()` ke turant baad `it.remove()` call karein, ya `names.removeIf(...)` use karein.
 :::
 
+:::fix
+Task: `List<Integer>` se value `20` remove karne wala overload bug theek karo taaki `[10, 30]` print ho.
+Hint: `nums.remove(20)` index `20` dhundhta hai; value remove karne ke liye `nums.remove(Integer.valueOf(20))` likho.
+Why: `List.remove(int)` index delete karta hai, jabki `List.remove(Object)` matching element delete karta hai.
+Expected: [10, 30]
+Code:
+import java.util.ArrayList;
+import java.util.List;
+
+public class FixListRemove {
+  public static void main(String[] args) {
+    List<Integer> nums = new ArrayList<>(List.of(10, 20, 30));
+    nums.remove(20);
+    System.out.println(nums);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

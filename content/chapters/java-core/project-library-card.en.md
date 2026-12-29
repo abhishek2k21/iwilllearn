@@ -409,6 +409,39 @@ The last `borrow` returns `false`. The shelf length is `3`, and Java, SQL, and D
 `a == c` prints `false` because the two variables point to two distinct objects on the heap. `a.sameId(c)` prints `true` because `equals` compares the characters `"L18"`, even when one id is not the pooled literal.
 :::
 
+:::fix
+Task: Fix the off-by-one guard in `LibraryCard.issue()` so 4 borrow attempts never exceed the max limit of `3`.
+Hint: Change `if (issued > 3)` to `if (issued >= 3)`.
+Why: Checking `issued > 3` allows a 4th book to be issued when `issued` is already `3`.
+Expected: 3
+Code:
+public class FixCardLimit {
+  public static void main(String[] args) {
+    LibraryCard card = new LibraryCard();
+    card.issue();
+    card.issue();
+    card.issue();
+    card.issue();
+    System.out.println(card.getIssued());
+  }
+}
+
+class LibraryCard {
+  private int issued = 0;
+
+  public void issue() {
+    if (issued > 3) {
+      return;
+    }
+    issued++;
+  }
+
+  public int getIssued() {
+    return issued;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

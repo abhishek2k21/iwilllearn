@@ -221,6 +221,28 @@ Why: Adding `void` turns it into an ordinary method instead of a constructor.
 It sets `year` to `1` by matching the one-argument constructor `Student(String)` at compile time.
 :::
 
+:::fix
+Task: Remove the stray `void` return type on the `User` constructor so `new User("Aman")` prints `Aman`.
+Hint: Constructors never have a return type; change `void User(String n)` to `User(String n)`.
+Why: Writing `void` turns `User(String n)` into a regular method instead of a constructor.
+Expected: Aman
+Code:
+public class FixCtor {
+  public static void main(String[] args) {
+    User u = new User("Aman");
+    System.out.println(u.name);
+  }
+}
+
+class User {
+  String name;
+
+  void User(String n) {
+    name = n;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

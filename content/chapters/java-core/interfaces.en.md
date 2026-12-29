@@ -285,6 +285,30 @@ Why: Interfaces do not hold per-object instance state, so every interface field 
 `Fare.BUS` prints `25`, and `Fare.BUS = 30;` fails to compile because interface fields are implicitly `public static final`.
 :::
 
+:::fix
+Task: Add the missing `public` modifier on `UpiPayment.pay()` so the program compiles and prints `500`.
+Hint: Change `int pay()` in `UpiPayment` to `public int pay()`.
+Why: Interface methods are implicitly `public`, so implementing methods cannot reduce visibility to package-private.
+Expected: 500
+Code:
+public class FixInterfaceVis {
+  public static void main(String[] args) {
+    Payable p = new UpiPayment();
+    System.out.println(p.pay());
+  }
+}
+
+interface Payable {
+  int pay();
+}
+
+class UpiPayment implements Payable {
+  int pay() {
+    return 500;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

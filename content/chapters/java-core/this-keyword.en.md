@@ -219,6 +219,28 @@ It prints `Meera 86`. `this.name` and `this.marks` target the object's fields wh
 It fails to compile. Java requires `this(...)` to be the very first statement in a constructor so the delegated constructor initializes the object before anything else runs.
 :::
 
+:::fix
+Task: Fix the field shadowing bug in `Member` so `Meera` prints instead of `null`.
+Hint: Change `name = name;` to `this.name = name;`.
+Why: Without `this.`, the parameter assigns to itself and leaves the object's `name` field `null`.
+Expected: Meera
+Code:
+public class FixThis {
+  public static void main(String[] args) {
+    Member m = new Member("Meera");
+    System.out.println(m.name);
+  }
+}
+
+class Member {
+  String name;
+
+  Member(String name) {
+    name = name;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

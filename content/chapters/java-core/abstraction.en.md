@@ -285,6 +285,33 @@ Why: Callers program to the abstraction, not the concrete implementation class.
 `cash` then `receipt`. Depending on `Machine` lets new subtypes work automatically without editing `use`.
 :::
 
+:::fix
+Task: Use the `Atm` public method `withdraw(200)` instead of accessing its hidden `notes` field so `cash 200` prints.
+Hint: Replace `System.out.println(atm.notes);` with `System.out.println(atm.withdraw(200));`.
+Why: Abstraction hides internal `private` representation (`notes`) behind a clear operation (`withdraw`).
+Expected: cash 200
+Code:
+public class FixAtmCall {
+  public static void main(String[] args) {
+    Atm atm = new Atm(5);
+    System.out.println(atm.notes);
+  }
+}
+
+class Atm {
+  private int notes;
+
+  Atm(int notes) {
+    this.notes = notes;
+  }
+
+  public String withdraw(int rupees) {
+    notes -= rupees / 100;
+    return "cash " + rupees;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

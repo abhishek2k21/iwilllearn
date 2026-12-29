@@ -201,6 +201,25 @@ Why: A `null` reference points to no object, so reading a field or calling a met
 With `new Student()`, `b.marks` prints `0` (the default for `int`) because `b` is a brand-new object. With `Student b = a;`, both variables point to the same object, so `b.marks` prints `70`.
 :::
 
+:::fix
+Task: Fix the `NullPointerException` by creating a real `Book` object so `120` prints.
+Hint: Replace `Book b = null;` with `Book b = new Book();`.
+Why: Accessing `b.pages` when `b` is `null` throws `NullPointerException` because no object exists yet.
+Expected: 120
+Code:
+public class FixNullBook {
+  public static void main(String[] args) {
+    Book b = null;
+    b.pages = 120;
+    System.out.println(b.pages);
+  }
+}
+
+class Book {
+  int pages;
+}
+:::
+
 ## Interview Q&A
 
 :::qa

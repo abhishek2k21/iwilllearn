@@ -242,6 +242,33 @@ Why: Subclass object banate waqt pehle parent part initialize hota hai, jiske li
 `StaffCard extends MessCard` (**is-a**) banao aur `String desk` ko `StaffCard` par field (**has-a**) ke roop mein rakho.
 :::
 
+:::fix
+Task: Subclass `Manager` ke constructor mein missing `super(name)` call jodo taaki `Ravi` print ho.
+Hint: `Manager(String name)` ki pehli line mein `super(name);` likho.
+Why: Jab parent `Employee` mein no-arg constructor na ho, tab subclass ko `super(...)` explicitly call karna padta hai.
+Expected: Ravi
+Code:
+public class FixSuper {
+  public static void main(String[] args) {
+    Manager m = new Manager("Ravi");
+    System.out.println(m.name);
+  }
+}
+
+class Employee {
+  String name;
+
+  Employee(String name) {
+    this.name = name;
+  }
+}
+
+class Manager extends Employee {
+  Manager(String name) {
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

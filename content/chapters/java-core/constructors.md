@@ -221,6 +221,28 @@ Why: Agar aap constructor par `void` likh doge, toh Java use normal method maann
 Woh compile time par one-argument constructor `Student(String)` match karke `year` ko `1` set karega.
 :::
 
+:::fix
+Task: `User` constructor par galti se laga `void` hatao taaki `new User("Aman")` chale aur `Aman` print ho.
+Hint: Constructor ka koi return type nahi hota; `void User(String n)` se `void` hata do.
+Why: Constructor ke aage `void` likhne se compiler use normal method maan leta hai, constructor nahi.
+Expected: Aman
+Code:
+public class FixCtor {
+  public static void main(String[] args) {
+    User u = new User("Aman");
+    System.out.println(u.name);
+  }
+}
+
+class User {
+  String name;
+
+  void User(String n) {
+    name = n;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

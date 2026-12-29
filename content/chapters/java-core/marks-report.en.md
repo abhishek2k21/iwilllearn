@@ -192,6 +192,25 @@ The total is `150`, and `(double) 150 / 5` gives `30.0`. Since `30.0 < 40`, the 
 Change `new int[5]` to `new int[6]` and provide six input numbers. Because all three loops use `marks.length`, they automatically adapt to `6`. Never try to write `marks[5] = ...` on a length-5 array—that slot does not exist and will throw `ArrayIndexOutOfBoundsException`.
 :::
 
+:::fix
+Task: Fix the integer division bug in the average calculation so it prints `82.5`.
+Hint: Cast `sum` to `(double)` before dividing by `marks.length`.
+Why: Dividing two `int` values truncates `.5` before assigning to `double`, producing `82.0` instead of `82.5`.
+Expected: 82.5
+Code:
+public class FixMarksAvg {
+  public static void main(String[] args) {
+    int[] marks = {80, 75, 90, 85};
+    int sum = 0;
+    for (int m : marks) {
+      sum += m;
+    }
+    double avg = sum / marks.length;
+    System.out.println(avg);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -324,6 +324,25 @@ Rejected: Unknown direction: null</code></pre></figure>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>cash 200</code> phir <code>no</code>. <code>withdraw(200)</code> 2 note use karta hai (3 bachte hain), isliye <code>withdraw(900)</code> (jise 9 chahiye) <code>Atm</code> ke andar reject ho jaata hai.</p></div></details>
 <ol start="2"><li><code>use(Machine machine)</code> <code>machine.press()</code> print karta hai. Pehle <code>Atm</code> phir <code>Counter</code> pass karne par kya print hoga, aur <code>use</code> ko class names kyun check nahi karne chahiye?</li></ol>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>cash</code> phir <code>receipt</code>. <code>Machine</code> par depend karne se naye subtypes bina <code>use</code> edit kiye kaam karte hain.</p></div></details>
+<aside class="fix" data-fix data-expected="cash 200" data-why="Abstraction mein caller internal `private` storage nahi chhedta, sirf public method contract use karta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Caller ko <code>Atm</code> ki hidden <code>notes</code> field ki jagah public contract <code>withdraw(200)</code> call karne do taaki <code>cash 200</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>cash 200</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>atm.notes</code> wali line ko <code>System.out.println(atm.withdraw(200));</code> se replace karo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixAtmCall {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    Atm atm = <span class="tok-k">new</span> Atm(<span class="tok-n">5</span>);
+    System.out.println(atm.notes);
+  }
+}
+
+<span class="tok-k">class</span> Atm {
+  <span class="tok-k">private</span> <span class="tok-k">int</span> notes;
+
+  Atm(<span class="tok-k">int</span> notes) {
+    <span class="tok-k">this</span>.notes = notes;
+  }
+
+  <span class="tok-k">public</span> String withdraw(<span class="tok-k">int</span> rupees) {
+    notes -= rupees / <span class="tok-n">100</span>;
+    <span class="tok-k">return</span> <span class="tok-s">&quot;cash &quot;</span> + rupees;
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="hi-q1"><summary>OOP mein abstraction kya hai?</summary><div class="qa__a prose"><p>Abstraction ka matlab hai caller ko clean high-level action dikhana (<em>kya</em> kaam hota hai) aur andaruni implementation steps (<em>kaise</em> hota hai) chhupana, taaki internal changes callers ko na todein.</p></div></details>
 <details class="note qa" id="hi-q2"><summary>Abstraction encapsulation se kaise alag hai?</summary><div class="qa__a prose"><p>Encapsulation data chhupata hai aur invariants enforce karta hai (<code>private</code> fields + validation methods). Abstraction internal workflow complexity ko simple interface ya action method ke peeche chhupata hai.</p></div></details>
@@ -338,7 +357,7 @@ Rejected: Unknown direction: null</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 22 of 68</p>
       <p class="lede">Abstraction exposes what an object can do while hiding how it does it internally. Encapsulation protects data; abstraction hides implementation steps.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>7 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=abstraction">abstraction</a> <a class="tag" href="../../../search/?tag=encapsulation">encapsulation</a> <a class="tag" href="../../../search/?tag=oop">oop</a></li>
       </ul>
@@ -541,6 +560,25 @@ Rejected: Unknown direction: null</code></pre></figure>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>cash 200</code> then <code>no</code>. <code>withdraw(200)</code> uses 2 notes (leaving 3), so <code>withdraw(900)</code> (needing 9) is rejected inside <code>Atm</code>.</p></div></details>
 <ol start="2"><li><code>use(Machine machine)</code> prints <code>machine.press()</code>. If you pass an <code>Atm</code> then a <code>Counter</code>, what prints, and why shouldn't <code>use</code> check class names?</li></ol>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>cash</code> then <code>receipt</code>. Depending on <code>Machine</code> lets new subtypes work automatically without editing <code>use</code>.</p></div></details>
+<aside class="fix" data-fix data-expected="cash 200" data-why="Abstraction hides internal `private` representation (`notes`) behind a clear operation (`withdraw`)."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Use the <code>Atm</code> public method <code>withdraw(200)</code> instead of accessing its hidden <code>notes</code> field so <code>cash 200</code> prints.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>cash 200</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Replace <code>System.out.println(atm.notes);</code> with <code>System.out.println(atm.withdraw(200));</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixAtmCall {
+  <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+    Atm atm = <span class="tok-k">new</span> Atm(<span class="tok-n">5</span>);
+    System.out.println(atm.notes);
+  }
+}
+
+<span class="tok-k">class</span> Atm {
+  <span class="tok-k">private</span> <span class="tok-k">int</span> notes;
+
+  Atm(<span class="tok-k">int</span> notes) {
+    <span class="tok-k">this</span>.notes = notes;
+  }
+
+  <span class="tok-k">public</span> String withdraw(<span class="tok-k">int</span> rupees) {
+    notes -= rupees / <span class="tok-n">100</span>;
+    <span class="tok-k">return</span> <span class="tok-s">&quot;cash &quot;</span> + rupees;
+  }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
 <details class="note qa" id="en-q1"><summary>What is abstraction in OOP?</summary><div class="qa__a prose"><p>Abstraction means exposing a clean high-level action (<em>what</em> an operation does) while hiding the internal implementation steps (<em>how</em> it does it), so internal changes don't break callers.</p></div></details>
 <details class="note qa" id="en-q2"><summary>How is abstraction different from encapsulation?</summary><div class="qa__a prose"><p>Encapsulation hides data and enforces invariants (<code>private</code> fields + validation methods). Abstraction hides internal workflow complexity behind a simple interface or action method.</p></div></details>

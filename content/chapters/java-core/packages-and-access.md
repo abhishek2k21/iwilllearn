@@ -233,6 +233,24 @@ Why: `protected` same package ke saath-saath bahar ke packages mein inherit karn
 `70` return hoga. Doosre package ki non-subclass `marks` nahi padh sakti; `protected` sirf same package aur doosre packages ki subclasses ko allow karta hai.
 :::
 
+:::fix
+Task: Same package mein `Vault` ke `code` field ko accessible banao taaki `42` print ho.
+Hint: `private int code = 42;` se `private` hata kar package-private `int code = 42;` karo.
+Why: `private` member sirf apni hi class ke andar dikhta hai, jabki package-private same package ki doosri classes ko bhi dikhta hai.
+Expected: 42
+Code:
+public class FixPkgAccess {
+  public static void main(String[] args) {
+    Vault v = new Vault();
+    System.out.println(v.code);
+  }
+}
+
+class Vault {
+  private int code = 42;
+}
+:::
+
 ## Interview Q&A
 
 :::qa

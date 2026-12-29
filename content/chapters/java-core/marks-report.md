@@ -192,6 +192,25 @@ Total `150` hoga aur `(double) 150 / 5` `30.0` dega. Kyunki `30.0 < 40`, grade `
 `new int[5]` ko `new int[6]` karo aur chhe numbers input do. Kyunki saare loops `marks.length` use karte hain, woh apne aap `6` ke hisaab se chalenge. Length 5 ke array mein kabhi `marks[5] = ...` mat likhna—woh slot exist hi nahi karta aur program crash ho jayega.
 :::
 
+:::fix
+Task: Marks average mein integer division bug theek karo taaki exact average `82.5` print ho.
+Hint: Divide karne se pehle `sum` ko `(double)` mein cast karo.
+Why: `sum` aur `marks.length` dono `int` hain, isliye bina `(double)` cast ke `.5` kat jata hai aur `82.0` aata hai.
+Expected: 82.5
+Code:
+public class FixMarksAvg {
+  public static void main(String[] args) {
+    int[] marks = {80, 75, 90, 85};
+    int sum = 0;
+    for (int m : marks) {
+      sum += m;
+    }
+    double avg = sum / marks.length;
+    System.out.println(avg);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -240,6 +240,29 @@ Why: Without an object reference, a `static` method has no `this` to look up ins
 It fails to compile because `static` methods have no `this`. Pass the object explicitly: `static String shout(Visitor card) { return card.name; }`.
 :::
 
+:::fix
+Task: Make `count` shared across all `Ticket` instances so creating 2 tickets prints `2`.
+Hint: Declare `static int count = 0;` inside `Ticket`.
+Why: Without `static`, each `Ticket` object gets its own separate `count` field that only reaches `1`.
+Expected: 2
+Code:
+public class FixStaticCount {
+  public static void main(String[] args) {
+    new Ticket();
+    Ticket t2 = new Ticket();
+    System.out.println(t2.count);
+  }
+}
+
+class Ticket {
+  int count = 0;
+
+  Ticket() {
+    count++;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

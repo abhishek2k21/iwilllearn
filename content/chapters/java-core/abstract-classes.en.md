@@ -245,6 +245,36 @@ Why: Every concrete subclass must implement all inherited abstract methods.
 `north`. `new Gate("north")` fails to compile because an `abstract` class can never be instantiated directly, even if all its methods have bodies.
 :::
 
+:::fix
+Task: Replace the invalid `new Shape()` instantiation with `new Square(4)` so the program prints `16`.
+Hint: Change `Shape s = new Shape();` to `Shape s = new Square(4);`.
+Why: An `abstract` class cannot be instantiated directly; you must instantiate a concrete subclass.
+Expected: 16
+Code:
+public class FixAbstract {
+  public static void main(String[] args) {
+    Shape s = new Shape();
+    System.out.println(s.area());
+  }
+}
+
+abstract class Shape {
+  abstract int area();
+}
+
+class Square extends Shape {
+  int side;
+
+  Square(int side) {
+    this.side = side;
+  }
+
+  int area() {
+    return side * side;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

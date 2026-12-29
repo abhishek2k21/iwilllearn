@@ -219,6 +219,23 @@ Why: Java passes primitive arguments by value, so `bump` modifies its own copy `
 `main` prints `40`, because `bump` only updated its local parameter copy. To update `marks`, change `bump` to return `int` (`return marks + 5;`) and assign the result in `main`: `marks = bump(marks);`.
 :::
 
+:::fix
+Task: Add the missing `return` statement in `add` so the program prints `12`.
+Hint: A `static int` method must return an `int` value, such as `return total;`.
+Why: Every execution path in a non-`void` method must return a value of the declared return type.
+Expected: 12
+Code:
+public class FixReturn {
+  static int add(int a, int b) {
+    int total = a + b;
+  }
+
+  public static void main(String[] args) {
+    System.out.println(add(5, 7));
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

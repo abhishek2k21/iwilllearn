@@ -276,6 +276,32 @@ Why: The guard clause returns early on invalid input, leaving the existing field
 `Meera 86`. `140` is outside `0`–`100`, so `setMarks(140)` returns `false` and leaves `marks` unchanged.
 :::
 
+:::fix
+Task: Fix the `private` field access error so the program prints the account balance `500`.
+Hint: Call `acc.getBalance()` instead of reading `acc.balance` directly.
+Why: A `private` field cannot be accessed outside its class; callers must use its public getter.
+Expected: 500
+Code:
+public class FixEncap {
+  public static void main(String[] args) {
+    Account acc = new Account(500);
+    System.out.println(acc.balance);
+  }
+}
+
+class Account {
+  private int balance;
+
+  Account(int balance) {
+    this.balance = balance;
+  }
+
+  public int getBalance() {
+    return balance;
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa
