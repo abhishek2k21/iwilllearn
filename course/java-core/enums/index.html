@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 38 of 68</p>
       <p class="lede">Enum named constants ka ek fixed set define karta hai, jahan har constant ek singleton instance hota hai jo fields aur methods rakh sakta hai.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>8 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho." aria-label="✓ CI me verified: Java ×3 run (JDK 21). Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.">✓ CI me verified: Java ×3 run (JDK 21)</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=enum">enum</a> <a class="tag" href="../../../search/?tag=constants">constants</a></li>
@@ -149,6 +149,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-safe-kyun-hai-aur-ordinal-ek-trap-kyun-hai"><code>==</code> safe kyun hai aur <code>ordinal()</code> ek trap kyun hai</a></li><li><a href="#hi-fields-private-constructors-aur-inheritance-ke-rules">Fields, private constructors, aur inheritance ke rules</a></li><li><a href="#hi-values-se-loop-aur-switch-ke-saath-branching"><code>values()</code> se loop aur <code>switch</code> ke saath branching</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Traffic light mein sirf teen rang hote hain: laal, peeli, hari. Chaarva rang koi bana hi nahi sakta, isliye galti ki gunjaish hi nahi. Enum bhi waisa hi hai: values ki ek fixed list, jiske bahar ki koi value program mein aa hi nahi sakti.</p>
 <p>Agar aap day ya meal type ko <code>String</code> mein rakhte ho, to <code>&quot;Lunch&quot;</code> ya <code>&quot;lnch&quot;</code> jaisi typo bina kisi warning ke compile ho jaati hai aur baad mein production mein check miss kar deti hai. <code>int</code> codes (<code>1</code>, <code>2</code>) typos to rok dete hain, par logs mein bina matlab ke numbers chhodte hain aur koi bhi galti se <code>99</code> pass kar sakta hai.</p>
 <p><code>enum</code> dono problems ek saath khatam karta hai—yeh valid values ko compile time par lock kar deta hai, aur Java mein har constant ek asli object hota hai jo apna data aur methods rakh sakta hai.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
@@ -265,7 +266,7 @@ CLOSED: Archive ticket</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 38 of 68</p>
       <p class="lede">An enum defines a fixed set of named constants, where each constant is a singleton instance that can hold fields and methods.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>7 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: Java ×3 run (JDK 21). The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: Java ×3 run (JDK 21)</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=enum">enum</a> <a class="tag" href="../../../search/?tag=constants">constants</a></li>
@@ -293,6 +294,7 @@ CLOSED: Archive ticket</code></pre></figure>
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-is-safe-and-why-ordinal-is-a-trap">Why <code>==</code> is safe and why <code>ordinal()</code> is a trap</a></li><li><a href="#en-attaching-fields-private-constructors-and-inheritance-rules">Attaching fields, private constructors, and inheritance rules</a></li><li><a href="#en-iterating-with-values-and-branching-with-switch">Iterating with <code>values()</code> and branching with <code>switch</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>A traffic light has exactly three colours: red, yellow, and green. Nobody can invent a fourth, so that mistake is impossible. An enum is the same idea: a fixed list of values, and nothing outside that list can ever enter the program.</p>
 <p>If you store a day or a meal type in a <code>String</code>, a typo like <code>&quot;Lunch&quot;</code> or <code>&quot;lnch&quot;</code> compiles without a single warning and only fails later when a check misses it. Switching to <code>int</code> codes (<code>1</code>, <code>2</code>) avoids typos, but leaves magic numbers in your logs and still lets someone pass <code>99</code>.</p>
 <p>An <code>enum</code> solves both problems by locking the valid values down at compile time—and in Java, each constant is a real object that can carry its own data and methods.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>

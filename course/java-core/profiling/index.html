@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 68 of 68</p>
       <p class="lede">Live JVM processes se CPU flame graphs aur heap dumps lene ke liye jps, jcmd, JFR, aur async-profiler (asprof) use karein.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=profiler">profiler</a> <a class="tag" href="../../../search/?tag=jfr">jfr</a> <a class="tag" href="../../../search/?tag=jcmd">jcmd</a></li>
@@ -149,6 +149,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-asli-pid-nikaalna-aur-threadprint-padhna">Asli <code>&lt;pid&gt;</code> nikaalna aur <code>Thread.print</code> padhna</a></li><li><a href="#hi-cpu-flame-graphs-vs-heap-dumps-ko-trace-karein">CPU flame graphs vs heap dumps ko trace karein</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Sheher mein jaam kahan lagta hai, yeh andaze se nahi, camera aur ginati se pata chalta hai; warna galat chauraha chauda kar doge. Profiling bhi wahi camera hai: woh naap kar batata hai ki samay aur memory asal mein kis method mein kharch ho rahe hain.</p>
 <p>Jab production mein Java service slow ho jaaye, to andaza lagana ki kaun sa method slow hoga lagbhag hamesha time barbaad karta hai. Aap ek <code>for</code> loop optimize karne mein lag jaoge aur asli bottleneck JSON serialization, lock contention, ya kisi chhipe hue allocation loop mein baitha hoga. Andaze ke bajay profilers aapko live JVM se jod kar saboot dikhate hain ki CPU kahan jal raha hai aur heap memory kaun bhar raha hai.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
 <p><strong>Profiler</strong> chalte hue JVM ko inspect karke dikhata hai ki CPU time ya heap memory sach mein kahan jaa rahi hai.</p>
@@ -270,6 +271,7 @@ asprof -d 30 -f flame.html &lt;pid&gt;</code></pre></figure>
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-finding-the-real-pid-and-reading-threadprint">Finding the real <code>&lt;pid&gt;</code> and reading <code>Thread.print</code></a></li><li><a href="#en-tracing-cpu-flame-graphs-vs-heap-dumps">Tracing CPU flame graphs vs heap dumps</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Where a city actually jams is found by cameras and counts, not by guessing; otherwise you widen the wrong crossing. Profiling is that camera: it measures and shows which methods are really consuming the time and memory.</p>
 <p>When a Java service turns slow in production, guessing which method is the culprit almost always sends you in the wrong direction. You might rewrite a <code>for</code> loop while the real bottleneck is JSON serialization, lock contention, or a hidden allocation storm. Instead of guessing, profilers let you attach to a live JVM and see—with hard evidence—which call stacks are burning CPU and which objects are filling up the heap.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
 <p>A <strong>profiler</strong> inspects a running JVM to measure where CPU time or heap memory is actually going.</p>
