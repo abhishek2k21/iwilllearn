@@ -149,6 +149,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Subah kapde pehenne ka order yaad karo: moje pehle pehnoge tabhi joote pehen sakte ho, aur baniyan ke upar hi shirt aayegi. Kuch cheezein kisi bhi order mein chalti hain, par kuch ka pehle-baad pakka hota hai. Galat order chuno to beech mein atak jaoge. Topological sort wahi order hai: jo pehle hona zaroori hai, use hamesha pehle rakho.</p>
 <p>Course schedule mein pehle wala course baad wale se pehle aana chahiye, isliye <code>0</code> se <code>1</code> ki edge ka matlab hai ki <code>0</code> pehle aata hai. Is lesson mein chaar nodes aur edges <code>0-&gt;1</code>, <code>0-&gt;2</code>, <code>1-&gt;3</code>, aur <code>2-&gt;3</code> hain: Kahn ka order <code>0 1 2 3</code> hai, aur doosri line <code>4</code> hai, jiska matlab saare nodes place hue.</p>
 <p><code>3</code> tabhi aa sakta hai jab <code>1</code> aur <code>2</code> dono queue se nikal chuke hon. Kyunki <code>1</code> aur <code>2</code> sirf <code>0</code> par depend karte hain aur ek-doosre par nahi, unka aapas ka order edge list se tay hota hai.</p>
 <p>Asli kaam mein build steps bhi isi tarah chalti hain: jo step kisi par depend nahi karti, woh sabse pehle chalti hai.</p>
@@ -260,7 +261,7 @@ true</code></pre></figure>
       <p class="kicker"><a href="../">DSA in Java</a> · Chapter 19 of 28</p>
       <p class="lede">Edges 0 to 1, 0 to 2, 1 to 3, and 2 to 3. Kahn's order is 0 1 2 3.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>7 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: Java ×2 run (JDK 21). The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: Java ×2 run (JDK 21)</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=graph">graph</a> <a class="tag" href="../../../search/?tag=topo">topo</a> <a class="tag" href="../../../search/?tag=kahn">kahn</a></li>
@@ -288,6 +289,7 @@ true</code></pre></figure>
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Think of getting dressed in the morning: socks go on before shoes can, and the shirt comes over the vest. Some things can happen in any order, but for others the before-and-after is fixed. Choose wrongly and you get stuck midway. Topological sort is exactly that ordering: whatever must happen first is always placed first.</p>
 <p>In a course schedule, an earlier course must come before a later one, so an edge from <code>0</code> to <code>1</code> means <code>0</code> comes first. This lesson uses four nodes with edges <code>0-&gt;1</code>, <code>0-&gt;2</code>, <code>1-&gt;3</code>, and <code>2-&gt;3</code>: Kahn's algorithm produces <code>0 1 2 3</code>, and the second output line is <code>4</code>, meaning every node was placed.</p>
 <p>Node <code>3</code> can enter only after both <code>1</code> and <code>2</code> have left the queue. Since <code>1</code> and <code>2</code> depend only on <code>0</code> and not on each other, their relative order comes directly from the edge list.</p>
 <p>Where you'll see this in a real job: a build step with no remaining dependencies runs first.</p>
