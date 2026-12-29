@@ -59,6 +59,14 @@ If `javac` says "command not found", either the JDK is not installed correctly, 
 | `java Hello` | Runs the `Hello.class` file |
 | `java -version` | Shows the installed Java version |
 
+:::check
+Q: If the file is named `Hello.java`, what must the `public class` name be?
+- [ ] `Main`
+- [x] `Hello`
+- [ ] Any name works
+Why: In Java, the `public class` name must match the `.java` filename exactly.
+:::
+
 ## Example
 
 In an app for writing code (a text editor), make a file named `Hello.java`. Write this full code in it:
@@ -127,6 +135,14 @@ In `Hello.java`, change `"Hello"` to `"Namaste"` and save the file. Then run `ja
 
 :::answer
 `Hello` will still print. The `java` command runs the old `Hello.class` file; it does not read your new file. Run `javac Hello.java` first, then `java Hello`, and then `Namaste` will print.
+:::
+
+:::check
+Q: After running `javac Hello.java`, which command runs the compiled program?
+- [ ] `java Hello.class`
+- [x] `java Hello`
+- [ ] `javac Hello`
+Why: The `java` launcher takes the class name (`Hello`), not the `.class` file extension.
 :::
 
 ## Common mistakes

@@ -118,6 +118,20 @@ interview:
   senior: "Cache-aside in Redis, delete-on-write with a short TTL as backstop..."
 ```
 
+## Instant check (`:::check`)
+
+Place 1–2 short `:::check` blocks mid-chapter right after a concept or example is taught, in both `.md` and `.en.md`. Clicking an option immediately shows `Sahi jawab!` / `Correct!` or `Galat.` / `Wrong.` plus the `Why:` explanation:
+
+```
+:::check
+Q: `System.out.println(10 / 4);` kya print karega?
+- [ ] `2.5`
+- [x] `2`
+- [ ] `3`
+Why: Dono operands `int` hain, isliye integer division decimal ko kaat deta hai.
+:::
+```
+
 `prompt` is the 90-second English senior prompt (40-400 characters), `junior` is the weak phrasing a fresher gives (20-400), `senior` is the strong phrasing with trade-offs and numbers (40-600). Prompt and phrasing stay in English in both files; the panel intro is Hinglish in the `.md` file. The build fails on a missing field, an unknown field, or a length outside the bounds, and when only one language file has the block. On the page, the Interview Mode toggle hides hints, answers, quiz and say-lines, shows the prompt with a 90-second timer, and reveals junior-vs-senior phrasing on demand. Write the senior line the way the chapter teaches: mechanism, trade-off, number, failure guard — not a definition.
 
 ## Language, claims, pictures

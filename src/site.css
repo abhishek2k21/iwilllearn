@@ -1157,6 +1157,93 @@ a.is-done .tick::before { content: "✓ "; color: var(--accent); font-weight: 70
   overflow-wrap: anywhere;
 }
 
+.check {
+  margin: 1.25rem 0;
+  padding: 0.95rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-raise);
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.check__kicker {
+  margin: 0 0 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.check__q {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.check__opts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.check__opt {
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: left;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.check__opt:hover {
+  border-color: var(--accent);
+}
+
+.check__opt.is-right {
+  border-color: #16a34a;
+  background: color-mix(in srgb, #16a34a 14%, var(--bg));
+}
+
+.check__opt.is-wrong {
+  border-color: #dc2626;
+  background: color-mix(in srgb, #dc2626 12%, var(--bg));
+}
+
+.check__fb {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.check__fb.is-right {
+  background: color-mix(in srgb, #16a34a 12%, var(--bg));
+  border-left: 3px solid #16a34a;
+}
+
+.check__fb.is-wrong {
+  background: color-mix(in srgb, #dc2626 10%, var(--bg));
+  border-left: 3px solid #dc2626;
+}
+
+.check__verdict {
+  margin-right: 0.25rem;
+}
+
 .tok-k { color: var(--tok-k); }
 .tok-s { color: var(--tok-s); }
 .tok-c { color: var(--tok-c); font-style: italic; }

@@ -44,6 +44,14 @@ Java ka kaam 1991 mein Sun Microsystems mein shuru hua tha, pehle iska naam Oak 
 | Java sabse zyada kahan use hoti hai? | Backend server programs mein |
 | Wahi program Windows aur Linux par chalega? | Haan, dono par Java install ho to |
 
+:::check
+Q: Java source code ko `javac` compile karke kis format mein badalta hai?
+- [ ] Seedha Windows `.exe` file
+- [x] Platform-independent bytecode (`.class`)
+- [ ] HTML webpage
+Why: `javac` `.java` file ko `.class` bytecode mein badalta hai jo har OS par JVM ke andar chal sakta hai.
+:::
+
 ## Example
 
 Yeh sabse chhota Java program hai, `Hello.java` file ka poora code. Chalane ke liye JDK 21 install hona chahiye; abhi sirf dekho, agle chapter mein tum yahi khud likhoge.
@@ -76,6 +84,14 @@ Har line ka matlab:
 
 :::answer
 Sirf tumhara naam print hoga. Baaki saari lines waisi hi rahengi, kyunki print hone wala text sirf `println` wali line mein hai.
+:::
+
+:::check
+Q: Agar ek laptop par `.class` file ban gayi, toh doosre OS par chalane ke liye kya chahiye?
+- [ ] Dobara `.java` code likhna hoga
+- [x] Sirf us OS ka JVM chahiye
+- [ ] Internet connection zaroori hai
+Why: Bytecode same rehta hai, bas target OS par installed JVM use machine instructions mein chalata hai.
 :::
 
 ## Common mistakes

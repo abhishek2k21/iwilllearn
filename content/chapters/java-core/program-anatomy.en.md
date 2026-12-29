@@ -62,6 +62,14 @@ Notice three things. One, `main` has a small `m`. In Java, capital and small let
 | `System.out.print("Hello");` | `Hello` is printed and the next thing prints on the same line |
 | `System.out.println("Hello");` | `Hello` is printed and the next thing prints on a new line |
 
+:::check
+Q: Where does a Java program start executing?
+- [ ] At the first line of the file
+- [x] Inside `public static void main(String[] args)`
+- [ ] At the `import` statement
+Why: When launching a program, the JVM looks for `main` and begins execution there.
+:::
+
 ## Example
 
 One more full program. Write it in a file named `MyInfo.java`, then run `javac MyInfo.java` and `java MyInfo`. It prints three lines.
@@ -90,6 +98,14 @@ Course: Java
 - The last two `}` close `main` first, then the class.
 
 That is all. A class, `main` inside it, and print lines inside `main`. Every Java program has this shape.
+
+:::check
+Q: What does `System.out.print("A"); System.out.println("B"); System.out.print("C");` print?
+- [ ] `A`, then `B` on a new line, then `C`
+- [x] `AB` on one line, then `C` on the next line
+- [ ] All three on separate lines
+Why: `print` stays on the same line so `A` and `B` join, while `println` moves the cursor to the next line before `C`.
+:::
 
 ## Common mistakes
 

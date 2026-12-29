@@ -77,6 +77,14 @@ if (age >= 18 && age <= 60) {
 
 Yahan dono baatein sahi honi chahiye. `age < 5 || age > 60` me ek baat sahi hona kaafi hai.
 
+:::check
+Q: `int x = 15; if (x > 20) System.out.println("A"); else if (x > 10) System.out.println("B"); else System.out.println("C");` kya print karega?
+- [ ] `A`
+- [x] `B`
+- [ ] `C`
+Why: Pehli condition (`15 > 20`) false hai, par doosri (`15 > 10`) true hai, isliye `B` print hota hai aur `else` skip ho jata hai.
+:::
+
 ## Example
 
 Ab `else if` se marks ke hisaab se grade print karo.
@@ -116,6 +124,14 @@ Har line ka matlab:
 - `if (marks >= 50 && marks < 90)` — dono baatein sahi hain, isliye dusri line bhi print hui.
 
 Badi condition pehle likho. `marks >= 50` pehle hota to `95` marks par bhi `Grade C` print ho jata.
+
+:::check
+Q: `switch` case mein `break;` bhool jaane par kya hota hai?
+- [ ] Compile error aata hai
+- [x] Agle matching/non-matching cases bhi neeche tak execute ho jaate hain (fall-through)
+- [ ] Program crash ho jata hai
+Why: Bina `break;` ke execution agle `case` mein seedha girta rehta hai jab tak `break` ya `switch` ka end na aa jaye.
+:::
 
 ## Common mistakes
 

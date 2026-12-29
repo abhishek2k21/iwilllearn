@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
+  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
   
 </head>
 <body>
@@ -161,6 +161,7 @@
 <p>Value badalna easy hai. Naam likho, <code>=</code> likho, nayi value likho. Type dobara mat likho.</p>
 <figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code>age = <span class="tok-n">18</span>;</code></pre></figure>
 <p>Is line ke baad <code>age</code> me <code>17</code> nahi, <code>18</code> hai. Purani value gayab ho gayi.</p>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>long views = 3_000_000_000L;</code> mein aakhir mein <code>L</code> lagana kyun zaroori hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>long</code> variable ka naam <code>L</code> se khatam hota hai</button><button type="button" class="check__opt" data-check-opt data-correct="1">Bina <code>L</code> ke Java number ko <code>int</code> maanta hai, jo 2.14 billion se upar overflow ho jata hai</button><button type="button" class="check__opt" data-check-opt><code>L</code> lagane se code fast chalta hai</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Integer literals default mein <code>int</code> hote hain, isliye <code>int</code> range se bada number likhne ke liye <code>L</code> suffix zaroori hai.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Ab poora program. Paancho type ek saath, phir ek value badal kar print ki hai.</p>
 <figure class="code code--runnable"><figcaption><span>Variables.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Variables {
@@ -191,6 +192,7 @@ A
 <p>Har line ka matlab:</p>
 <ul><li><code>String name = &quot;Rahul&quot;;</code> — <code>name</code> naam ka variable bana, usme text <code>Rahul</code> daala.</li><li><code>int age = 17;</code> — <code>age</code> me poora number <code>17</code> daala.</li><li><code>double marks = 87.5;</code> — <code>marks</code> me decimal number <code>87.5</code> daala.</li><li><code>boolean passed = true;</code> — <code>passed</code> me <code>true</code> daala.</li><li><code>char grade = 'A';</code> — <code>grade</code> me ek akshar <code>A</code> daala.</li><li><code>System.out.println(name);</code> — yahan quotes nahi hain, isliye <code>name</code> ke andar wali value <code>Rahul</code> print hui. Quotes hote to word <code>name</code> print hota.</li><li>Baaki chaar <code>println</code> lines bhi apne variable ki value print karti hain, usi order me.</li><li><code>age = 18;</code> — <code>age</code> ki value <code>17</code> se badal kar <code>18</code> ho gayi. Type dobara nahi likha.</li><li><code>System.out.println(age);</code> — ab <code>18</code> print hua, kyunki value badal chuki hai.</li></ul>
 <p>Ek baat pakki kar lo: print karte time variable ka naam bina quotes ke likhte hain. Quotes laga diye to Java use text samjhega aur naam hi print kar dega.</p>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>int x = 5; x = x + 3; System.out.println(x);</code> kya print karega?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>5</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>8</code></button><button type="button" class="check__opt" data-check-opt>Compile error</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>x</code> mein pehle <code>5</code> tha, phir <code>x + 3</code> (<code>8</code>) wapas <code>x</code> mein store ho gaya.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Galat type ki value daalna, jaise <code>int age = &quot;17&quot;;</code>. Quotes wala <code>17</code> text hai, number nahi. Sahi hai <code>int age = 17;</code>.</li><li>Value badalte time type dobara likhna, jaise dobara <code>int age = 18;</code>. Isse error aata hai. Sahi hai sirf <code>age = 18;</code>.</li><li><code>char</code> me double quotes ya <code>String</code> me single quotes lagana. <code>char grade = 'A';</code> aur <code>String name = &quot;Rahul&quot;;</code> sahi hai.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -224,7 +226,7 @@ A
       <p class="kicker"><a href="../">Java Core</a> · Chapter 5 of 68</p>
       <p class="lede">A variable is a named memory slot with a declared type that controls what values it can store and how it behaves.</p>
       <ul class="meta">
-        <li>4 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=variables">variables</a> <a class="tag" href="../../../search/?tag=types">types</a> <a class="tag" href="../../../search/?tag=int">int</a> <a class="tag" href="../../../search/?tag=string">string</a></li>
       </ul>
@@ -264,6 +266,7 @@ A
 <p>Changing a value is easy. Write the name, write <code>=</code>, write the new value. Do not write the type again.</p>
 <figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code>age = <span class="tok-n">18</span>;</code></pre></figure>
 <p>After this line, <code>age</code> holds <code>18</code>, not <code>17</code>. The old value is gone.</p>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Why is the trailing <code>L</code> required in <code>long views = 3_000_000_000L;</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Every <code>long</code> variable must end with <code>L</code></button><button type="button" class="check__opt" data-check-opt data-correct="1">Without <code>L</code>, Java treats the literal as <code>int</code>, which is out of range above 2.14 billion</button><button type="button" class="check__opt" data-check-opt><code>L</code> makes execution faster</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Integer literals default to <code>int</code>, so values beyond <code>int</code> range need the <code>L</code> suffix to be parsed as <code>long</code>.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Now a full program. All five types together, then one value changed and printed.</p>
 <figure class="code code--runnable"><figcaption><span>Variables.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Variables {
@@ -294,6 +297,7 @@ A
 <p>What each line means:</p>
 <ul><li><code>String name = &quot;Rahul&quot;;</code> — a variable named <code>name</code> is created and the text <code>Rahul</code> is put in it.</li><li><code>int age = 17;</code> — the whole number <code>17</code> is put in <code>age</code>.</li><li><code>double marks = 87.5;</code> — the decimal number <code>87.5</code> is put in <code>marks</code>.</li><li><code>boolean passed = true;</code> — <code>true</code> is put in <code>passed</code>.</li><li><code>char grade = 'A';</code> — one letter, <code>A</code>, is put in <code>grade</code>.</li><li><code>System.out.println(name);</code> — there are no quotes here, so the value inside <code>name</code>, which is <code>Rahul</code>, is printed. With quotes, the word <code>name</code> would print.</li><li>The other four <code>println</code> lines also print the value of their variable, in the same order.</li><li><code>age = 18;</code> — the value of <code>age</code> changes from <code>17</code> to <code>18</code>. The type is not written again.</li><li><code>System.out.println(age);</code> — now <code>18</code> prints, because the value has changed.</li></ul>
 <p>Fix this one point: when printing, write the variable name without quotes. With quotes, Java treats it as text and prints the name itself.</p>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What does <code>int x = 5; x = x + 3; System.out.println(x);</code> print?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>5</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>8</code></button><button type="button" class="check__opt" data-check-opt>Compile error</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>x</code> starts at <code>5</code>, and <code>x = x + 3</code> overwrites it with <code>8</code>.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Putting a value of the wrong type, like <code>int age = &quot;17&quot;;</code>. The <code>17</code> in quotes is text, not a number. The correct line is <code>int age = 17;</code>.</li><li>Writing the type again when changing a value, like <code>int age = 18;</code> a second time. This gives an error. The correct line is only <code>age = 18;</code>.</li><li>Using double quotes for <code>char</code> or single quotes for <code>String</code>. The correct forms are <code>char grade = 'A';</code> and <code>String name = &quot;Rahul&quot;;</code>.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
@@ -347,6 +351,6 @@ A
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=82d064d6" defer></script>
+  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
 </body>
 </html>

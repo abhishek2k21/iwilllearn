@@ -590,6 +590,32 @@
     });
   });
 
+  document.querySelectorAll("[data-check-opt]").forEach(function (button) {
+    var box = button.closest("[data-check]");
+    if (!box) return;
+    button.addEventListener("click", function () {
+      var english = root.getAttribute("data-lang") === "en";
+      var isCorrect = button.getAttribute("data-correct") === "1";
+      box.querySelectorAll("[data-check-opt]").forEach(function (opt) {
+        opt.classList.remove("is-selected", "is-right", "is-wrong");
+        opt.setAttribute("aria-pressed", "false");
+      });
+      button.classList.add("is-selected", isCorrect ? "is-right" : "is-wrong");
+      button.setAttribute("aria-pressed", "true");
+      var fb = box.querySelector("[data-check-fb]");
+      var verdict = box.querySelector("[data-check-verdict]");
+      if (verdict) {
+        verdict.textContent = isCorrect
+          ? (english ? "Correct!" : "Sahi jawab!")
+          : (english ? "Wrong." : "Galat.");
+      }
+      if (fb) {
+        fb.className = "check__fb " + (isCorrect ? "is-right" : "is-wrong");
+        fb.hidden = false;
+      }
+    });
+  });
+
   var speakRate = 1;
 
   function speakSupported() {

@@ -330,6 +330,14 @@ export function renderCodeRef(block) {
   return `<figure class="code code--ref"><figcaption>${title}<button type="button" data-copy>Copy</button></figcaption><pre><code>${highlighted}</code></pre></figure>`;
 }
 
+export function renderCheck(block, lang = "hi") {
+  const kicker = lang === "en" ? "Quick check" : "Turant check";
+  const opts = block.options
+    .map((opt) => `<button type="button" class="check__opt" data-check-opt${opt.correct ? ' data-correct="1"' : ""}>${renderInline(opt.text)}</button>`)
+    .join("");
+  return `<aside class="check" data-check><p class="check__kicker">${kicker}</p><p class="check__q">${renderInline(block.question)}</p><div class="check__opts">${opts}</div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">${renderInline(block.why)}</span></p></aside>`;
+}
+
 export function renderCompany(block) {
   const url = /^https:\/\/[^\s]+$/.test(block.url || "")
     ? `<p class="company__link"><a href="${esc(block.url)}">${esc(block.url)}</a></p>`
@@ -573,6 +581,7 @@ export function renderBlocks(blocks, options = {}) {
         return `<details class="note qa" id="${lang}-${id}"><summary>${renderInline(block.question)}</summary><div class="qa__a prose">${answer}</div></details>`;
       }
       if (block.type === "company") return renderCompany(block);
+      if (block.type === "check") return renderCheck(block, lang);
       if (block.type === "speak") return renderSpeak(block);
       if (block.type === "diagram") return renderDiagram(block);
       if (block.type === "steps") return "";
@@ -593,6 +602,7 @@ export function plainText(blocks, options = {}) {
     if (block.type === "heading" || block.type === "p" || block.type === "quote") parts.push(block.text);
     else if (block.type === "ul" || block.type === "ol") parts.push(block.items.join(" "));
     else if (block.type === "qa") parts.push(`${block.question} ${block.answer}`);
+    else if (block.type === "check") parts.push(`${block.question} ${block.options.map((o) => o.text).join(" ")} ${block.why}`);
     else if (block.type === "answer") parts.push(block.text);
     else if (block.type === "steps") parts.push([block.title, block.subtitle, ...block.steps.map((step) => `${step.title} ${step.line}`)].join(" "));
     else if (block.type === "diagram") {

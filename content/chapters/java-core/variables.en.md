@@ -49,6 +49,14 @@ age = 18;
 
 After this line, `age` holds `18`, not `17`. The old value is gone.
 
+:::check
+Q: Why is the trailing `L` required in `long views = 3_000_000_000L;`?
+- [ ] Every `long` variable must end with `L`
+- [x] Without `L`, Java treats the literal as `int`, which is out of range above 2.14 billion
+- [ ] `L` makes execution faster
+Why: Integer literals default to `int`, so values beyond `int` range need the `L` suffix to be parsed as `long`.
+:::
+
 ## Example
 
 Now a full program. All five types together, then one value changed and printed.
@@ -97,6 +105,14 @@ What each line means:
 - `System.out.println(age);` — now `18` prints, because the value has changed.
 
 Fix this one point: when printing, write the variable name without quotes. With quotes, Java treats it as text and prints the name itself.
+
+:::check
+Q: What does `int x = 5; x = x + 3; System.out.println(x);` print?
+- [ ] `5`
+- [x] `8`
+- [ ] Compile error
+Why: `x` starts at `5`, and `x = x + 3` overwrites it with `8`.
+:::
 
 ## Common mistakes
 

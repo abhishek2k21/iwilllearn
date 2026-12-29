@@ -54,6 +54,14 @@ Ab compare wale operator. Inka jawab hamesha `true` ya `false` hota hai:
 
 Aakhri cheez: increment. `count++` ka matlab hai `count` ki value ek badha do. Yeh `count = count + 1;` ka chhota roop hai.
 
+:::check
+Q: `System.out.println(10 / 4);` kya print karega?
+- [ ] `2.5`
+- [x] `2`
+- [ ] `3`
+Why: Dono operands `int` hain, isliye integer division mein decimal hissa kat jata hai.
+:::
+
 ## Example
 
 Ab poora program. Har line ka jawab output me dekho.
@@ -106,6 +114,14 @@ Har line ka matlab:
 - `System.out.println(a == b);` — `17` aur `5` barabar nahi hain, isliye `false` print hua.
 - `int count = 10;` phir `count++;` — `count` ek badh kar `11` ho gaya.
 - `System.out.println(count);` — `11` print hua.
+
+:::check
+Q: `int i = 5; System.out.println(i++);` kya print karega?
+- [x] `5`
+- [ ] `6`
+- [ ] `4`
+Why: Post-increment (`i++`) pehle purani value (`5`) use karta hai aur baad mein `i` ko `6` banata hai.
+:::
 
 ## Common mistakes
 

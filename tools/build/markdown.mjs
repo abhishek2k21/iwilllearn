@@ -67,6 +67,7 @@ export function isBlockStart(line) {
     line.trim() === ":::diagram" ||
     line.trim() === ":::speak" ||
     line.trim() === ":::answer" ||
+    line.trim() === ":::check" ||
     line.trim().startsWith(":::code-ref ") ||
     /^#{1,4}\s+/.test(line) ||
     /^---+$/.test(line.trim()) ||
@@ -185,6 +186,34 @@ export function parseBlocks(markdown) {
       if (i >= lines.length) throw new Error("a :::answer block is not closed with :::");
       i += 1;
       blocks.push({ type: "answer", text: buf.join("\n").trim() });
+      continue;
+    }
+
+    if (line.trim() === ":::check") {
+      const buf = [];
+      i += 1;
+      while (i < lines.length && lines[i].trim() !== ":::") {
+        buf.push(lines[i]);
+        i += 1;
+      }
+      if (i >= lines.length) throw new Error("a :::check block is not closed with :::");
+      i += 1;
+      let question = "";
+      let why = "";
+      const options = [];
+      for (const row of buf) {
+        const qMatch = row.match(/^Q:\s*(.+)$/);
+        const optMatch = row.match(/^-\s*\[([ xX])\]\s*(.+)$/);
+        const whyMatch = row.match(/^Why:\s*(.+)$/);
+        if (qMatch) question = qMatch[1].trim();
+        else if (optMatch) options.push({ correct: optMatch[1].toLowerCase() === "x", text: optMatch[2].trim() });
+        else if (whyMatch) why = whyMatch[1].trim();
+      }
+      if (!question) throw new Error("a :::check block needs a Q: line");
+      if (options.length < 2) throw new Error("a :::check block needs at least 2 options");
+      if (!options.some((o) => o.correct)) throw new Error("a :::check block needs a [x] correct option");
+      if (!why) throw new Error("a :::check block needs a Why: line");
+      blocks.push({ type: "check", question, options, why });
       continue;
     }
 

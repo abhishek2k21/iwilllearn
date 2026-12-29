@@ -59,6 +59,14 @@ Agar `javac` par "command not found" aaye, to ya JDK sahi se install nahi hua ha
 | `java Hello` | `Hello.class` file ko chalata hai |
 | `java -version` | Install hua Java version dikhata hai |
 
+:::check
+Q: Agar file ka naam `Hello.java` hai, toh `public class` ka naam kya hona chahiye?
+- [ ] `Main`
+- [x] `Hello`
+- [ ] Koi bhi naam chalega
+Why: Java mein `public class` ka naam aur `.java` file ka naam bilkul same hona chahiye.
+:::
+
 ## Example
 
 Code likhne wale app (text editor) mein ek file banao jiska naam `Hello.java` ho. Usme yeh poora code likho:
@@ -127,6 +135,14 @@ Har `println` apni line print karke nayi line par chala jata hai. Isliye dono li
 
 :::answer
 Ab bhi `Hello` print hoga. `java` purani `Hello.class` file chalata hai, tumhari nayi file nahi padhta. Pehle `javac Hello.java` chalao, phir `java Hello` chalao, tab `Namaste` print hoga.
+:::
+
+:::check
+Q: `javac Hello.java` chalane ke baad program run karne ki sahi command kya hai?
+- [ ] `java Hello.class`
+- [x] `java Hello`
+- [ ] `javac Hello`
+Why: `java` command ko sirf class ka naam (`Hello`) chahiye hota hai, `.class` extension nahi.
 :::
 
 ## Common mistakes

@@ -49,6 +49,14 @@ age = 18;
 
 Is line ke baad `age` me `17` nahi, `18` hai. Purani value gayab ho gayi.
 
+:::check
+Q: `long views = 3_000_000_000L;` mein aakhir mein `L` lagana kyun zaroori hai?
+- [ ] `long` variable ka naam `L` se khatam hota hai
+- [x] Bina `L` ke Java number ko `int` maanta hai, jo 2.14 billion se upar overflow ho jata hai
+- [ ] `L` lagane se code fast chalta hai
+Why: Integer literals default mein `int` hote hain, isliye `int` range se bada number likhne ke liye `L` suffix zaroori hai.
+:::
+
 ## Example
 
 Ab poora program. Paancho type ek saath, phir ek value badal kar print ki hai.
@@ -97,6 +105,14 @@ Har line ka matlab:
 - `System.out.println(age);` — ab `18` print hua, kyunki value badal chuki hai.
 
 Ek baat pakki kar lo: print karte time variable ka naam bina quotes ke likhte hain. Quotes laga diye to Java use text samjhega aur naam hi print kar dega.
+
+:::check
+Q: `int x = 5; x = x + 3; System.out.println(x);` kya print karega?
+- [ ] `5`
+- [x] `8`
+- [ ] Compile error
+Why: `x` mein pehle `5` tha, phir `x + 3` (`8`) wapas `x` mein store ho gaya.
+:::
 
 ## Common mistakes
 

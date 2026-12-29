@@ -72,6 +72,14 @@ User `17` type karke Enter dabata hai. `nextInt()` sirf `17` uthata hai. Enter w
 
 Fix ek line ka hai. `nextInt()` ke turant baad ek extra `sc.nextLine();` likh do. Yeh line bache hue Enter ko kha jati hai. Uske baad wala `nextLine()` asli naam padhta hai.
 
+:::check
+Q: `sc.nextInt();` ke baad extra `sc.nextLine();` kyun likhte hain?
+- [ ] `Scanner` ko close karne ke liye
+- [x] `nextInt()` ke baad buffer mein bacha hua Enter (`\n`) clear karne ke liye
+- [ ] Agla number double format mein padhne ke liye
+Why: `nextInt()` sirf number padhta hai aur Enter (`\n`) chhod deta hai, jise agla `nextLine()` khaali string samajh kar padh leta hai.
+:::
+
 ## Example
 
 Ab sahi program. Pehle age, phir naam, phir marks. User `17`, `Rahul`, `87.5` type karega, har baar Enter dabakar.
@@ -113,6 +121,14 @@ Har line ka matlab:
 - Teeno `println` lines teeno values print karti hain, label ke saath.
 
 Rule yaad rakho: `nextInt()` ya `nextDouble()` ke baad `nextLine()` padhna hai to beech me ek extra `sc.nextLine();` zaroor likho. Sirf `nextLine()` hi padh rahe ho to extra line ki zaroorat nahi hai.
+
+:::check
+Q: Agar user input mein `"Meera Sharma"` type kare aur aap `sc.next()` chalayein, toh kya milega?
+- [ ] `"Meera Sharma"`
+- [x] `"Meera"`
+- [ ] Compile error
+Why: `next()` pehle whitespace (space) par ruk jata hai; poori line padhne ke liye `nextLine()` use karte hain.
+:::
 
 ## Common mistakes
 

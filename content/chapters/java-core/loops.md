@@ -75,6 +75,14 @@ while (i <= 5) {
 
 Warning: `i++` bhool gaye to `i` hamesha `1` rahega, condition hamesha `true` rahegi, aur loop kabhi nahi rukega. Ise infinite loop kehte hain. Aisa ho to program band karke `i++` check karo.
 
+:::check
+Q: `for (int i = 0; i < 3; i++) { System.out.print(i); }` kya print karega?
+- [ ] `123`
+- [x] `012`
+- [ ] `0123`
+Why: `i` `0` se shuru hota hai aur `i < 3` tak chalta hai (`0`, `1`, `2`), `3` par condition false ho jati hai.
+:::
+
 ## Example
 
 Ab loop se 1 se 5 ka sum nikalo. Sum matlab total.
@@ -111,6 +119,14 @@ Har line ka matlab:
 - `System.out.println("Sum: " + sum);` — loop ke baad total print hua.
 
 `sum` aise badha: `0`, phir `1`, `3`, `6`, `10`, aur last me `15`. Isliye `Sum: 15` print hua.
+
+:::check
+Q: Agar condition shuru se hi `false` ho, toh `while` aur `do-while` mein kya farq hai?
+- [ ] Dono zero baar chalte hain
+- [x] `while` zero baar chalta hai, par `do-while` kam se kam 1 baar zaroor chalta hai
+- [ ] Dono 1 baar chalte hain
+Why: `do-while` pehle loop body chalata hai aur aakhir mein condition check karta hai.
+:::
 
 ## Common mistakes
 

@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
+  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
   
 </head>
 <body>
@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 10 of 68</p>
       <p class="lede">Array ek naam ke andar same-type values ki fixed-size, 0-indexed row store karta hai, aur java.util.Arrays helper methods deta hai.</p>
       <ul class="meta">
-        <li>4 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=arrays">arrays</a> <a class="tag" href="../../../search/?tag=index">index</a> <a class="tag" href="../../../search/?tag=length">length</a></li>
       </ul>
@@ -173,6 +173,7 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">Index</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row"><code>marks[0]</code></th><td><code>80</code></td></tr><tr><th scope="row"><code>marks[1]</code></th><td><code>90</code></td></tr><tr><th scope="row"><code>marks[2]</code></th><td><code>70</code></td></tr></tbody></table></div>
 <p>Teen values hain, lekin last index <code>2</code> hai, <code>3</code> nahi. Kyunki ginti <code>0</code> se shuru hoti hai. Last index hamesha <code>length - 1</code> hota hai.</p>
 <p>Value badalna bhi easy hai. <code>marks[1] = 95;</code> likhne se dusri value <code>90</code> se badal kar <code>95</code> ho jayegi. Size wahi rahega, sirf value badlegi.</p>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>int[] a = new int[4];</code> mein <code>a</code> ka aakhiri valid index kya hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>4</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>3</code></button><button type="button" class="check__opt" data-check-opt><code>5</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Array indexing <code>0</code> se shuru hoti hai, isliye length <code>4</code> ke array ke valid indices <code>0, 1, 2, 3</code> hote hain.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Ab loop laga kar saari values print karo. Yahi array ka sabse zyada use hai.</p>
 <figure class="code code--runnable"><figcaption><span>PrintMarks.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PrintMarks {
@@ -192,6 +193,7 @@
 <ul><li><code>int[] marks = {80, 90, 70, 60};</code> — chaar values wala array bana. <code>marks.length</code> ki value <code>4</code> hai.</li><li><code>for (int i = 0; i &lt; marks.length; i++) {</code> — <code>i</code> <code>0</code> se shuru hoga. Condition hai <code>i &lt; 4</code>. Har baar <code>i</code> 1 badhega.</li><li><code>System.out.println(marks[i]);</code> — <code>i</code> jo bhi hai, us index wali value print hogi.</li></ul>
 <p>Step by step dekho. <code>i</code> <code>0</code> par <code>marks[0]</code> yani <code>80</code> print hua. <code>i</code> <code>1</code> par <code>marks[1]</code> yani <code>90</code> print hua. <code>i</code> <code>2</code> par <code>70</code> aur <code>i</code> <code>3</code> par <code>60</code> print hua. Phir <code>i</code> <code>4</code> ho gaya. Condition <code>4 &lt; 4</code> <code>false</code> hai, loop ruk gaya.</p>
 <p>Ek warning. <code>marks[4]</code> likhne ki koshish mat karo. Index sirf <code>0</code> se <code>3</code> tak hai. <code>marks[4]</code> par program error dekar ruk jayega. Is error ka naam hai <code>ArrayIndexOutOfBoundsException</code>. Matlab simple hai: index range se bahar gaya. Isi liye loop me <code>i &lt; marks.length</code> likhte hain, <code>i &lt;= marks.length</code> nahi.</p>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>int[] a = {1, 2}; int[] b = {1, 2}; System.out.println(a == b);</code> kya print karega?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>true</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>false</code></button><button type="button" class="check__opt" data-check-opt><code>[1, 2]</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>==</code> dono arrays ke memory references compare karta hai, contents nahi; contents ke liye <code>Arrays.equals(a, b)</code> use karte hain.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Index <code>1</code> se shuru samajhna. Pehli value <code>marks[0]</code> hai, <code>marks[1]</code> dusri value hai.</li><li>Loop me <code>i &lt;= marks.length</code> likhna. Last baar <code>i</code> length ke barabar ho jayega aur index range se bahar chala jayega. Sahi hai <code>i &lt; marks.length</code>.</li><li><code>marks.length()</code> brackets ke saath likhna. Array me <code>length</code> ke baad brackets nahi lagte. Sahi hai <code>marks.length</code>.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -275,6 +277,7 @@
 <div class="table-wrap"><table><thead><tr><th scope="col">Index</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row"><code>marks[0]</code></th><td><code>80</code></td></tr><tr><th scope="row"><code>marks[1]</code></th><td><code>90</code></td></tr><tr><th scope="row"><code>marks[2]</code></th><td><code>70</code></td></tr></tbody></table></div>
 <p>There are three values, but the last index is <code>2</code>, not <code>3</code>. This is because counting starts from <code>0</code>. The last index is always <code>length - 1</code>.</p>
 <p>Changing a value is also easy. Writing <code>marks[1] = 95;</code> changes the second value from <code>90</code> to <code>95</code>. The size stays the same. Only the value changes.</p>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">For <code>int[] a = new int[4];</code>, what is the last valid index of <code>a</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>4</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>3</code></button><button type="button" class="check__opt" data-check-opt><code>5</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Array indices start at <code>0</code>, so an array of length <code>4</code> has valid indices <code>0, 1, 2, 3</code>.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Now print all values with a loop.</p>
 <figure class="code code--runnable"><figcaption><span>PrintMarks.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PrintMarks {
@@ -294,6 +297,7 @@
 <ul><li><code>int[] marks = {80, 90, 70, 60};</code> — an array of four values is created. The value of <code>marks.length</code> is <code>4</code>.</li><li><code>for (int i = 0; i &lt; marks.length; i++) {</code> — <code>i</code> starts from <code>0</code>. The condition is <code>i &lt; 4</code>. Each time, <code>i</code> increases by 1.</li><li><code>System.out.println(marks[i]);</code> — whatever <code>i</code> is, the value at that index prints.</li></ul>
 <p>Watch it step by step. At <code>i</code> <code>0</code>, <code>marks[0]</code>, that is <code>80</code>, prints. At <code>i</code> <code>1</code>, <code>marks[1]</code>, that is <code>90</code>, prints. At <code>i</code> <code>2</code>, <code>70</code> prints, and at <code>i</code> <code>3</code>, <code>60</code> prints. Then <code>i</code> becomes <code>4</code>. The condition <code>4 &lt; 4</code> is <code>false</code>, and the loop stops.</p>
 <p>One warning. Do not try to write <code>marks[4]</code>. The index is only from <code>0</code> to <code>3</code>. At <code>marks[4]</code>, the program stops with an error. The name of this error is <code>ArrayIndexOutOfBoundsException</code>. Its meaning is simple: the index went outside the range. That is why in the loop we write <code>i &lt; marks.length</code>, not <code>i &lt;= marks.length</code>.</p>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What does <code>int[] a = {1, 2}; int[] b = {1, 2}; System.out.println(a == b);</code> print?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>true</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>false</code></button><button type="button" class="check__opt" data-check-opt><code>[1, 2]</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>==</code> compares object references in memory, not array contents; use <code>Arrays.equals(a, b)</code> to compare elements.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Thinking the index starts from <code>1</code>. The first value is <code>marks[0]</code>. <code>marks[1]</code> is the second value.</li><li>Writing <code>i &lt;= marks.length</code> in the loop. In the last round, <code>i</code> becomes equal to the length and the index goes outside the range. The correct condition is <code>i &lt; marks.length</code>.</li><li>Writing <code>marks.length()</code> with brackets. In an array, there are no brackets after <code>length</code>. The correct form is <code>marks.length</code>.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
@@ -345,6 +349,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=82d064d6" defer></script>
+  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
 </body>
 </html>

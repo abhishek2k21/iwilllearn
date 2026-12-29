@@ -62,6 +62,14 @@ Teen cheezein dhyan se dekho. Ek, `main` me `m` chhota hai. Java me capital aur 
 | `System.out.print("Hello");` | `Hello` print hota hai, agli cheez usi line par print hogi |
 | `System.out.println("Hello");` | `Hello` print hota hai, agli cheez nayi line par print hogi |
 
+:::check
+Q: Java program execution kahan se shuru hota hai?
+- [ ] Class ki pehli line se
+- [x] `public static void main(String[] args)` method se
+- [ ] `import` line se
+Why: JVM program chalate waqt sabse pehle `main` method dhundh kar wahin se execution shuru karta hai.
+:::
+
 ## Example
 
 Ab ek aur poora program. Ise `MyInfo.java` file mein likho, phir `javac MyInfo.java` aur `java MyInfo` chalao. Isme teen lines print hongi.
@@ -90,6 +98,14 @@ Course: Java
 - Aakhri do `}` pehle `main` ko, phir class ko band karte hain.
 
 Bas itna hi hai. Class, uske andar `main`, aur `main` ke andar print wali lines. Har Java program isi shape me hoga.
+
+:::check
+Q: `System.out.print("A"); System.out.println("B"); System.out.print("C");` kya print karega?
+- [ ] `A` phir nayi line par `B` phir `C`
+- [x] Ek line par `AB`, phir nayi line par `C`
+- [ ] Teeno alag-alag lines par
+Why: `print` nayi line nahi deta isliye `A` aur `B` saath aate hain, jabki `println` ke baad cursor agli line par chala jata hai.
+:::
 
 ## Common mistakes
 

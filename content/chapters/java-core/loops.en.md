@@ -75,6 +75,14 @@ while (i <= 5) {
 
 Warning: if you forget `i++`, `i` stays `1`, the condition stays `true`, and the loop never stops. This is an infinite loop. Stop the program and check `i++`.
 
+:::check
+Q: What does `for (int i = 0; i < 3; i++) { System.out.print(i); }` print?
+- [ ] `123`
+- [x] `012`
+- [ ] `0123`
+Why: `i` starts at `0` and stops when `i < 3` becomes false at `3`, so it prints `0`, `1`, `2`.
+:::
+
 ## Example
 
 Now find the sum of 1 to 5. Sum means total.
@@ -111,6 +119,14 @@ What each line means:
 - `System.out.println("Sum: " + sum);` — after the loop, the total prints.
 
 `sum` grows like this: `0`, then `1`, `3`, `6`, `10`, and finally `15`. So `Sum: 15` prints.
+
+:::check
+Q: When the condition is `false` from the start, how do `while` and `do-while` differ?
+- [ ] Both run zero times
+- [x] `while` runs zero times, while `do-while` runs at least once
+- [ ] Both run once
+Why: `do-while` executes the loop body first and checks the condition at the end.
+:::
 
 ## Common mistakes
 

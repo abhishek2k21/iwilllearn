@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
+  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
   
 </head>
 <body>
@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 3 of 68</p>
       <p class="lede">javac .java source ko portable bytecode mein compile karta hai, aur JVM us bytecode ko ek Java runtime (JDK ya runtime image) ke andar chalati hai.</p>
       <ul class="meta">
-        <li>4 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=jdk">jdk</a> <a class="tag" href="../../../search/?tag=jre">jre</a> <a class="tag" href="../../../search/?tag=jvm">jvm</a> <a class="tag" href="../../../search/?tag=bytecode">bytecode</a></li>
       </ul>
@@ -161,6 +161,7 @@
 <p>Java 21 se bani <code>.class</code> file purane Java 17 par nahi chalegi. Chalane wale computer ka Java utna hi ya naya hona chahiye.</p>
 <p>Aaj kal alag se JRE install nahi karte. JDK 21 install karne se sab mil jata hai: <code>javac</code> bhi aur JVM bhi.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Naam</th><th scope="col">Kaam</th><th scope="col">Kiske liye</th></tr></thead><tbody><tr><th scope="row">JDK</th><td>Code likhne aur chalane ke saare tools</td><td>Program banane wale ke liye</td></tr><tr><th scope="row">JRE</th><td>JVM aur ready-made library</td><td>Sirf program chalane ke liye</td></tr><tr><th scope="row">JVM</th><td>Bytecode ko asal mein chalata hai</td><td>Har chalte hue Java program ke andar</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Agar aapko sirf bana hua Java program chalana hai (code compile nahi karna), toh kya kaafi hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt data-correct="1">JRE (ya sirf JVM + libraries)</button><button type="button" class="check__opt" data-check-opt>Sirf <code>javac</code></button><button type="button" class="check__opt" data-check-opt>Sirf text editor</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Program run karne ke liye JRE kaafi hai; JDK tab chahiye jab aap code compile aur develop karte ho.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p><code>RunNote.java</code> naam ki file mein yeh poora program likho:</p>
 <figure class="code code--runnable"><figcaption><span>RunNote.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RunNote {
@@ -192,6 +193,7 @@ java RunNote</code></pre></figure>
 <h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
 <p><code>javac ClassFile.java</code> chalane ke baad <code>ClassFile.class</code> file delete kar do. Phir <code>java ClassFile</code> chalao. Kya hoga?</p>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Error aayega aur program nahi chalega. JVM <code>.class</code> file chalata hai, aur woh file ab hai hi nahi. <code>javac ClassFile.java</code> dobara chalao, <code>.class</code> file phir ban jayegi.</p></div></details>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">JDK, JRE aur JVM ko bahar se andar ke order mein kaise rakhte hain?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>JVM &gt; JRE &gt; JDK</button><button type="button" class="check__opt" data-check-opt data-correct="1">JDK &gt; JRE &gt; JVM</button><button type="button" class="check__opt" data-check-opt>JRE &gt; JDK &gt; JVM</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">JDK ke andar JRE (tools + compiler ke saath) hota hai, aur JRE ke andar JVM aur core libraries hoti hain.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li><code>javac</code> ko JVM samajhna. <code>javac</code> sirf <code>.class</code> file banata hai, program JVM chalata hai.</li><li><code>java RunNote.class</code> likhna. <code>java</code> ke saath sirf class ka naam likhte hain: <code>java RunNote</code>.</li><li>Sirf <code>.java</code> file dusre computer par bhej kar chalane ki koshish karna. Wahan chalane ke liye <code>.class</code> file chahiye.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -211,7 +213,7 @@ java RunNote</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 3 of 68</p>
       <p class="lede">javac compiles .java source into portable bytecode, and the JVM executes that bytecode inside a Java runtime (a JDK or a runtime image).</p>
       <ul class="meta">
-        <li>4 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=jdk">jdk</a> <a class="tag" href="../../../search/?tag=jre">jre</a> <a class="tag" href="../../../search/?tag=jvm">jvm</a> <a class="tag" href="../../../search/?tag=bytecode">bytecode</a></li>
       </ul>
@@ -251,6 +253,7 @@ java RunNote</code></pre></figure>
 <p>A <code>.class</code> file made with Java 21 will not run on old Java 17. The Java on the computer that runs it must be the same or newer.</p>
 <p>These days we do not install a separate JRE. Installing JDK 21 gives you everything: <code>javac</code> and also the JVM.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Name</th><th scope="col">What it does</th><th scope="col">Who it is for</th></tr></thead><tbody><tr><th scope="row">JDK</th><td>All the tools to write and run code</td><td>For the person making the program</td></tr><tr><th scope="row">JRE</th><td>The JVM and the ready-made library</td><td>Only for running a program</td></tr><tr><th scope="row">JVM</th><td>Actually runs the bytecode</td><td>Inside every running Java program</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">If you only need to run an existing Java program (not compile code), what is enough?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt data-correct="1">JRE (JVM + core libraries)</button><button type="button" class="check__opt" data-check-opt>Only <code>javac</code></button><button type="button" class="check__opt" data-check-opt>Only a text editor</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Running compiled Java needs the JRE; the JDK is required when you also compile and develop code.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Write this full program in a file named <code>RunNote.java</code>:</p>
 <figure class="code code--runnable"><figcaption><span>RunNote.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> RunNote {
@@ -282,6 +285,7 @@ java RunNote</code></pre></figure>
 <h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
 <p>After running <code>javac ClassFile.java</code>, delete the <code>ClassFile.class</code> file. Then run <code>java ClassFile</code>. What will happen?</p>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>An error will come and the program will not run. The JVM runs the <code>.class</code> file, and that file is not there now. Run <code>javac ClassFile.java</code> again and the <code>.class</code> file will be made again.</p></div></details>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What is the correct outer-to-inner nesting order of JDK, JRE, and JVM?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>JVM &gt; JRE &gt; JDK</button><button type="button" class="check__opt" data-check-opt data-correct="1">JDK &gt; JRE &gt; JVM</button><button type="button" class="check__opt" data-check-opt>JRE &gt; JDK &gt; JVM</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">The JDK wraps the JRE plus development tools like <code>javac</code>, and the JRE contains the JVM and core libraries.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Thinking <code>javac</code> is the JVM. The <code>javac</code> tool only makes the <code>.class</code> file; the JVM runs the program.</li><li>Writing <code>java RunNote.class</code>. With <code>java</code> we write only the class name: <code>java RunNote</code>.</li><li>Sending only the <code>.java</code> file to another computer and trying to run it there. To run it there, the <code>.class</code> file is needed.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
@@ -321,6 +325,6 @@ java RunNote</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=82d064d6" defer></script>
+  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
 </body>
 </html>

@@ -49,6 +49,14 @@ These days we do not install a separate JRE. Installing JDK 21 gives you everyth
 | JRE | The JVM and the ready-made library | Only for running a program |
 | JVM | Actually runs the bytecode | Inside every running Java program |
 
+:::check
+Q: If you only need to run an existing Java program (not compile code), what is enough?
+- [x] JRE (JVM + core libraries)
+- [ ] Only `javac`
+- [ ] Only a text editor
+Why: Running compiled Java needs the JRE; the JDK is required when you also compile and develop code.
+:::
+
 ## Example
 
 Write this full program in a file named `RunNote.java`:
@@ -115,6 +123,14 @@ After running `javac ClassFile.java`, delete the `ClassFile.class` file. Then ru
 
 :::answer
 An error will come and the program will not run. The JVM runs the `.class` file, and that file is not there now. Run `javac ClassFile.java` again and the `.class` file will be made again.
+:::
+
+:::check
+Q: What is the correct outer-to-inner nesting order of JDK, JRE, and JVM?
+- [ ] JVM > JRE > JDK
+- [x] JDK > JRE > JVM
+- [ ] JRE > JDK > JVM
+Why: The JDK wraps the JRE plus development tools like `javac`, and the JRE contains the JVM and core libraries.
 :::
 
 ## Common mistakes

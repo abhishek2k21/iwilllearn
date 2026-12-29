@@ -72,6 +72,14 @@ The user types `17` and presses Enter. `nextInt()` takes only the `17`. The Ente
 
 The fix is one line. Right after `nextInt()`, write one extra `sc.nextLine();`. This line eats the leftover Enter. The `nextLine()` after it reads the real name.
 
+:::check
+Q: Why do we write an extra `sc.nextLine();` right after `sc.nextInt();`?
+- [ ] To close the `Scanner`
+- [x] To consume the leftover newline (`\n`) sitting in the input buffer
+- [ ] To read the next number as a `double`
+Why: `nextInt()` reads only the digits and leaves the Enter key (`\n`), which the next `nextLine()` would otherwise read as an empty string.
+:::
+
 ## Example
 
 Now the correct program. First the age, then the name, then the marks. The user types `17`, `Rahul`, `87.5`, pressing Enter each time.
@@ -113,6 +121,14 @@ What each line means:
 - The three `println` lines print the three values with labels.
 
 Remember the rule: if you read with `nextLine()` after `nextInt()` or `nextDouble()`, write one extra `sc.nextLine();` in between. If you read only with `nextLine()`, no extra line is needed.
+
+:::check
+Q: If the user types `"Meera Sharma"` and your code calls `sc.next()`, what does it return?
+- [ ] `"Meera Sharma"`
+- [x] `"Meera"`
+- [ ] Compile error
+Why: `next()` stops at the first whitespace; use `nextLine()` to read the entire line.
+:::
 
 ## Common mistakes
 

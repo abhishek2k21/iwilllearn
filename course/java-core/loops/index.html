@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
+  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
   
 </head>
 <body>
@@ -179,6 +179,7 @@
 }</code></pre></figure>
 <ul><li><code>int i = 1;</code> — <code>i</code> ki shuruaat loop se pehle hui.</li><li><code>while (i &lt;= 5) {</code> — condition <code>true</code> hai to andar ka code chalega.</li><li><code>System.out.println(i);</code> — <code>i</code> ki abhi wali value print hui.</li><li><code>i++;</code> — <code>i</code> 1 badh gaya. Yeh line sabse zaroori hai.</li></ul>
 <p>Warning: <code>i++</code> bhool gaye to <code>i</code> hamesha <code>1</code> rahega, condition hamesha <code>true</code> rahegi, aur loop kabhi nahi rukega. Ise infinite loop kehte hain. Aisa ho to program band karke <code>i++</code> check karo.</p>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>for (int i = 0; i &lt; 3; i++) { System.out.print(i); }</code> kya print karega?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>123</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>012</code></button><button type="button" class="check__opt" data-check-opt><code>0123</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>i</code> <code>0</code> se shuru hota hai aur <code>i &lt; 3</code> tak chalta hai (<code>0</code>, <code>1</code>, <code>2</code>), <code>3</code> par condition false ho jati hai.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Ab loop se 1 se 5 ka sum nikalo. Sum matlab total.</p>
 <figure class="code code--runnable"><figcaption><span>Sum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Sum {
@@ -201,6 +202,7 @@ Sum: 15</code></pre></figure>
 <p>Har line ka matlab:</p>
 <ul><li><code>int sum = 0;</code> — <code>sum</code> loop se pehle banaya. Total yahi jama hoga.</li><li><code>for (int i = 1; i &lt;= 5; i++) {</code> — <code>i</code> <code>1</code> se <code>5</code> tak chalega, har baar 1 badhega.</li><li><code>System.out.println(i);</code> — <code>i</code> print hua: <code>1</code>, <code>2</code>, aise hi <code>5</code> tak.</li><li><code>sum = sum + i;</code> — purane <code>sum</code> me <code>i</code> jod kar naya total <code>sum</code> me daal diya.</li><li><code>System.out.println(&quot;Sum: &quot; + sum);</code> — loop ke baad total print hua.</li></ul>
 <p><code>sum</code> aise badha: <code>0</code>, phir <code>1</code>, <code>3</code>, <code>6</code>, <code>10</code>, aur last me <code>15</code>. Isliye <code>Sum: 15</code> print hua.</p>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Agar condition shuru se hi <code>false</code> ho, toh <code>while</code> aur <code>do-while</code> mein kya farq hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Dono zero baar chalte hain</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>while</code> zero baar chalta hai, par <code>do-while</code> kam se kam 1 baar zaroor chalta hai</button><button type="button" class="check__opt" data-check-opt>Dono 1 baar chalte hain</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>do-while</code> pehle loop body chalata hai aur aakhir mein condition check karta hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li><code>while</code> loop me <code>i++</code> bhool jana. Condition hamesha <code>true</code> rahegi aur loop kabhi nahi rukega. Yeh infinite loop hai.</li><li>Galat sign lagana, jaise 1 se 5 ke liye <code>i &lt; 5</code>. Sirf 1 se 4 print hoga. Sahi hai <code>i &lt;= 5</code>.</li><li><code>sum</code> loop ke andar banana. Har baar <code>sum</code> dobara <code>0</code> ho jayega. <code>sum</code> loop se pehle banao.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -293,6 +295,7 @@ Sum: 15</code></pre></figure>
 }</code></pre></figure>
 <ul><li><code>int i = 1;</code> — <code>i</code> starts before the loop.</li><li><code>while (i &lt;= 5) {</code> — if the condition is <code>true</code>, the code inside runs.</li><li><code>System.out.println(i);</code> — the current value of <code>i</code> prints.</li><li><code>i++;</code> — <code>i</code> increases by 1. This line is the most important.</li></ul>
 <p>Warning: if you forget <code>i++</code>, <code>i</code> stays <code>1</code>, the condition stays <code>true</code>, and the loop never stops. This is an infinite loop. Stop the program and check <code>i++</code>.</p>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What does <code>for (int i = 0; i &lt; 3; i++) { System.out.print(i); }</code> print?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>123</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>012</code></button><button type="button" class="check__opt" data-check-opt><code>0123</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>i</code> starts at <code>0</code> and stops when <code>i &lt; 3</code> becomes false at <code>3</code>, so it prints <code>0</code>, <code>1</code>, <code>2</code>.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Now find the sum of 1 to 5. Sum means total.</p>
 <figure class="code code--runnable"><figcaption><span>Sum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Sum {
@@ -315,6 +318,7 @@ Sum: 15</code></pre></figure>
 <p>What each line means:</p>
 <ul><li><code>int sum = 0;</code> — <code>sum</code> is created before the loop. The total collects here.</li><li><code>for (int i = 1; i &lt;= 5; i++) {</code> — <code>i</code> runs from <code>1</code> to <code>5</code>, increasing by 1 each time.</li><li><code>System.out.println(i);</code> — <code>i</code> prints: <code>1</code>, <code>2</code>, up to <code>5</code>.</li><li><code>sum = sum + i;</code> — <code>i</code> is added to the old <code>sum</code> and put back into <code>sum</code>.</li><li><code>System.out.println(&quot;Sum: &quot; + sum);</code> — after the loop, the total prints.</li></ul>
 <p><code>sum</code> grows like this: <code>0</code>, then <code>1</code>, <code>3</code>, <code>6</code>, <code>10</code>, and finally <code>15</code>. So <code>Sum: 15</code> prints.</p>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">When the condition is <code>false</code> from the start, how do <code>while</code> and <code>do-while</code> differ?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Both run zero times</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>while</code> runs zero times, while <code>do-while</code> runs at least once</button><button type="button" class="check__opt" data-check-opt>Both run once</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>do-while</code> executes the loop body first and checks the condition at the end.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Forgetting <code>i++</code> in a <code>while</code> loop. The condition stays <code>true</code> forever and the loop never stops. This is an infinite loop.</li><li>Using the wrong sign, like <code>i &lt; 5</code> for 1 to 5. Only 1 to 4 prints. Correct is <code>i &lt;= 5</code>.</li><li>Creating <code>sum</code> inside the loop. Every time, <code>sum</code> becomes <code>0</code> again. Create it before the loop.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
@@ -369,6 +373,6 @@ Sum: 15</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=82d064d6" defer></script>
+  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
 </body>
 </html>

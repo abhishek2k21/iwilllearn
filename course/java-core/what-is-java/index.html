@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
+  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
   
 </head>
 <body>
@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 1 of 68</p>
       <p class="lede">Java ek strict, bytecode-compiled programming language hai jo reliable backend services banane ke liye use hoti hai.</p>
       <ul class="meta">
-        <li>4 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=java">java</a> <a class="tag" href="../../../search/?tag=history">history</a> <a class="tag" href="../../../search/?tag=programming">programming</a> <a class="tag" href="../../../search/?tag=gosling">gosling</a></li>
       </ul>
@@ -159,6 +159,7 @@
 <p>Java ka naya version har 6 mahine mein aata hai. Companies har naya version nahi leti. Woh <strong>LTS version</strong> leti hain. LTS ka matlab hai lambe samay tak support milne wala version. Is course mein hum <strong>JDK 21</strong> use karenge. JDK woh packet hai jisme Java code likhne aur chalane ke tools hote hain. Agle chapter mein hum JDK 21 install karenge, matlab computer par lagayenge.</p>
 <p>Java ka kaam 1991 mein Sun Microsystems mein shuru hua tha, pehle iska naam Oak tha. Java 1995 mein sabke saamne aayi, aur aaj Oracle ise sambhalta hai.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Sawal</th><th scope="col">Jawab</th></tr></thead><tbody><tr><th scope="row">Code kis file mein likhte hain?</th><td><code>.java</code> file mein</td></tr><tr><th scope="row">Hum kaun sa version use karenge?</th><td>JDK 21</td></tr><tr><th scope="row">Java sabse zyada kahan use hoti hai?</th><td>Backend server programs mein</td></tr><tr><th scope="row">Wahi program Windows aur Linux par chalega?</th><td>Haan, dono par Java install ho to</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Java source code ko <code>javac</code> compile karke kis format mein badalta hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Seedha Windows <code>.exe</code> file</button><button type="button" class="check__opt" data-check-opt data-correct="1">Platform-independent bytecode (<code>.class</code>)</button><button type="button" class="check__opt" data-check-opt>HTML webpage</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>javac</code> <code>.java</code> file ko <code>.class</code> bytecode mein badalta hai jo har OS par JVM ke andar chal sakta hai.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Yeh sabse chhota Java program hai, <code>Hello.java</code> file ka poora code. Chalane ke liye JDK 21 install hona chahiye; abhi sirf dekho, agle chapter mein tum yahi khud likhoge.</p>
 <figure class="code code--runnable"><figcaption><span>Hello.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Hello {
@@ -174,6 +175,7 @@
 <h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
 <p><code>&quot;Hello&quot;</code> ki jagah apna naam likh do. Output mein kya aayega?</p>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Sirf tumhara naam print hoga. Baaki saari lines waisi hi rahengi, kyunki print hone wala text sirf <code>println</code> wali line mein hai.</p></div></details>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Agar ek laptop par <code>.class</code> file ban gayi, toh doosre OS par chalane ke liye kya chahiye?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Dobara <code>.java</code> code likhna hoga</button><button type="button" class="check__opt" data-check-opt data-correct="1">Sirf us OS ka JVM chahiye</button><button type="button" class="check__opt" data-check-opt>Internet connection zaroori hai</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Bytecode same rehta hai, bas target OS par installed JVM use machine instructions mein chalata hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Java aur JavaScript ko ek samajhna. Dono alag language hain, sirf naam milta-julta hai.</li><li>Sochna ki Java program bina kuch install kiye har computer par chal jayega. Har computer par Java install hona chahiye.</li><li>Purana version install karna. Is course ke liye JDK 21 install karo, Java 8 nahi.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -193,7 +195,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 1 of 68</p>
       <p class="lede">James Gosling's Java is a strict, compiled-to-bytecode programming language built for reliable backend services that run across platforms.</p>
       <ul class="meta">
-        <li>4 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=java">java</a> <a class="tag" href="../../../search/?tag=history">history</a> <a class="tag" href="../../../search/?tag=programming">programming</a> <a class="tag" href="../../../search/?tag=gosling">gosling</a></li>
       </ul>
@@ -231,6 +233,7 @@
 <p>A new Java version comes every six months. Companies do not take every new version. They take an <strong>LTS version</strong>. LTS means a version that gets support for a long time. In this course we will use <strong>JDK 21</strong>. The JDK is the package that has the tools for writing and running Java code. In the next chapter we will install JDK 21, which means put it on the computer.</p>
 <p>Work on Java started in 1991 at Sun Microsystems, and its first name was Oak. Java came out in 1995, and today Oracle looks after it.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead><tbody><tr><th scope="row">In which file do we write code?</th><td>In a <code>.java</code> file</td></tr><tr><th scope="row">Which version will we use?</th><td>JDK 21</td></tr><tr><th scope="row">Where is Java used the most?</th><td>In backend server programs</td></tr><tr><th scope="row">Will the same program run on Windows and Linux?</th><td>Yes, if Java is installed on both</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What does <code>javac</code> convert Java source code into?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>A Windows-only <code>.exe</code> file</button><button type="button" class="check__opt" data-check-opt data-correct="1">Platform-independent bytecode (<code>.class</code>)</button><button type="button" class="check__opt" data-check-opt>An HTML webpage</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>javac</code> compiles <code>.java</code> source into <code>.class</code> bytecode that runs inside a JVM on any OS.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>This is the smallest Java program, the full code of the <code>Hello.java</code> file. Running it needs JDK 21 installed; only look at it for now, and in the next chapter you will write it yourself.</p>
 <figure class="code code--runnable"><figcaption><span>Hello.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Hello {
@@ -246,6 +249,7 @@
 <h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
 <p>Write your own name in place of <code>&quot;Hello&quot;</code>. What will the output be?</p>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Only your name will print. All the other lines stay the same, because the text that prints is only in the <code>println</code> line.</p></div></details>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Once a <code>.class</code> file is compiled on one OS, what is needed to run it on another OS?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Rewrite the <code>.java</code> source file</button><button type="button" class="check__opt" data-check-opt data-correct="1">Only a JVM for that target OS</button><button type="button" class="check__opt" data-check-opt>An active internet connection</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Bytecode stays identical; the target OS just needs its own JVM to execute it.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Thinking Java and JavaScript are the same. They are two different languages; only the names look similar.</li><li>Thinking a Java program will run on every computer with nothing installed. Java must be installed on the computer.</li><li>Installing an old version. For this course, install JDK 21, not Java 8.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
@@ -285,6 +289,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=82d064d6" defer></script>
+  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
 </body>
 </html>

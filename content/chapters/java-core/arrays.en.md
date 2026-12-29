@@ -66,6 +66,14 @@ There are three values, but the last index is `2`, not `3`. This is because coun
 
 Changing a value is also easy. Writing `marks[1] = 95;` changes the second value from `90` to `95`. The size stays the same. Only the value changes.
 
+:::check
+Q: For `int[] a = new int[4];`, what is the last valid index of `a`?
+- [ ] `4`
+- [x] `3`
+- [ ] `5`
+Why: Array indices start at `0`, so an array of length `4` has valid indices `0, 1, 2, 3`.
+:::
+
 ## Example
 
 Now print all values with a loop.
@@ -98,6 +106,14 @@ What each line means:
 Watch it step by step. At `i` `0`, `marks[0]`, that is `80`, prints. At `i` `1`, `marks[1]`, that is `90`, prints. At `i` `2`, `70` prints, and at `i` `3`, `60` prints. Then `i` becomes `4`. The condition `4 < 4` is `false`, and the loop stops.
 
 One warning. Do not try to write `marks[4]`. The index is only from `0` to `3`. At `marks[4]`, the program stops with an error. The name of this error is `ArrayIndexOutOfBoundsException`. Its meaning is simple: the index went outside the range. That is why in the loop we write `i < marks.length`, not `i <= marks.length`.
+
+:::check
+Q: What does `int[] a = {1, 2}; int[] b = {1, 2}; System.out.println(a == b);` print?
+- [ ] `true`
+- [x] `false`
+- [ ] `[1, 2]`
+Why: `==` compares object references in memory, not array contents; use `Arrays.equals(a, b)` to compare elements.
+:::
 
 ## Common mistakes
 

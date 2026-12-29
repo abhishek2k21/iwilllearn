@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
+  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
   
 </head>
 <body>
@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 2 of 68</p>
       <p class="lede">JDK 21 install karo, PATH set karo, aur terminal se apna pehla Java program compile aur run karo.</p>
       <ul class="meta">
-        <li>4 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=jdk">jdk</a> <a class="tag" href="../../../search/?tag=hello-world">hello-world</a> <a class="tag" href="../../../search/?tag=setup">setup</a></li>
       </ul>
@@ -164,6 +164,7 @@
 <p>Output <code>javac 21.0.5</code> jaisa aayega.</p>
 <p>Agar <code>javac</code> par &quot;command not found&quot; aaye, to ya JDK sahi se install nahi hua hai, ya sirf runtime install hai. Runtime matlab sirf program chalane wala hissa, jisme code check karne wala <code>javac</code> nahi hota. JDK 21 dobara install karo aur naya terminal khol kar phir check karo.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Command</th><th scope="col">Kaam</th></tr></thead><tbody><tr><th scope="row"><code>javac Hello.java</code></th><td>Code check karke <code>Hello.class</code> file banata hai</td></tr><tr><th scope="row"><code>java Hello</code></th><td><code>Hello.class</code> file ko chalata hai</td></tr><tr><th scope="row"><code>java -version</code></th><td>Install hua Java version dikhata hai</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Agar file ka naam <code>Hello.java</code> hai, toh <code>public class</code> ka naam kya hona chahiye?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>Main</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>Hello</code></button><button type="button" class="check__opt" data-check-opt>Koi bhi naam chalega</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Java mein <code>public class</code> ka naam aur <code>.java</code> file ka naam bilkul same hona chahiye.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Code likhne wale app (text editor) mein ek file banao jiska naam <code>Hello.java</code> ho. Usme yeh poora code likho:</p>
 <figure class="code code--runnable"><figcaption><span>Hello.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Hello {
@@ -196,6 +197,7 @@ Setup sahi hai</code></pre></figure>
 <h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
 <p><code>Hello.java</code> mein <code>&quot;Hello&quot;</code> badal kar <code>&quot;Namaste&quot;</code> kar do aur file save karo. Phir bina <code>javac</code> chalaye seedha <code>java Hello</code> chalao. Kya print hoga?</p>
 <details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Ab bhi <code>Hello</code> print hoga. <code>java</code> purani <code>Hello.class</code> file chalata hai, tumhari nayi file nahi padhta. Pehle <code>javac Hello.java</code> chalao, phir <code>java Hello</code> chalao, tab <code>Namaste</code> print hoga.</p></div></details>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>javac Hello.java</code> chalane ke baad program run karne ki sahi command kya hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>java Hello.class</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>java Hello</code></button><button type="button" class="check__opt" data-check-opt><code>javac Hello</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>java</code> command ko sirf class ka naam (<code>Hello</code>) chahiye hota hai, <code>.class</code> extension nahi.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>File ka naam galat rakhna. <code>public class Hello</code> hai to file <code>Hello.java</code> hi hogi, <code>hello.java</code> nahi chalegi.</li><li><code>java Hello.class</code> likhna. <code>java</code> ke saath sirf class ka naam likhte hain: <code>java Hello</code>.</li><li>Code badal kar <code>javac</code> na chalana. Phir purani <code>.class</code> file chalti hai aur purana output aata hai.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -215,7 +217,7 @@ Setup sahi hai</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 2 of 68</p>
       <p class="lede">Install JDK 21, configure PATH, and compile and run your first Java program from the terminal.</p>
       <ul class="meta">
-        <li>4 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=jdk">jdk</a> <a class="tag" href="../../../search/?tag=hello-world">hello-world</a> <a class="tag" href="../../../search/?tag=setup">setup</a></li>
       </ul>
@@ -258,6 +260,7 @@ Setup sahi hai</code></pre></figure>
 <p>The output will look like <code>javac 21.0.5</code>.</p>
 <p>If <code>javac</code> says &quot;command not found&quot;, either the JDK is not installed correctly, or only the runtime is installed. The runtime is only the part that runs programs; it does not have <code>javac</code>, the tool that checks code. Install JDK 21 again, open a new terminal, and check again.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><code>javac Hello.java</code></th><td>Checks the code and makes the <code>Hello.class</code> file</td></tr><tr><th scope="row"><code>java Hello</code></th><td>Runs the <code>Hello.class</code> file</td></tr><tr><th scope="row"><code>java -version</code></th><td>Shows the installed Java version</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">If the file is named <code>Hello.java</code>, what must the <code>public class</code> name be?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>Main</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>Hello</code></button><button type="button" class="check__opt" data-check-opt>Any name works</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">In Java, the <code>public class</code> name must match the <code>.java</code> filename exactly.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>In an app for writing code (a text editor), make a file named <code>Hello.java</code>. Write this full code in it:</p>
 <figure class="code code--runnable"><figcaption><span>Hello.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Hello {
@@ -290,6 +293,7 @@ Setup sahi hai</code></pre></figure>
 <h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
 <p>In <code>Hello.java</code>, change <code>&quot;Hello&quot;</code> to <code>&quot;Namaste&quot;</code> and save the file. Then run <code>java Hello</code> directly, without running <code>javac</code>. What will print?</p>
 <details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>Hello</code> will still print. The <code>java</code> command runs the old <code>Hello.class</code> file; it does not read your new file. Run <code>javac Hello.java</code> first, then <code>java Hello</code>, and then <code>Namaste</code> will print.</p></div></details>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">After running <code>javac Hello.java</code>, which command runs the compiled program?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>java Hello.class</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>java Hello</code></button><button type="button" class="check__opt" data-check-opt><code>javac Hello</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">The <code>java</code> launcher takes the class name (<code>Hello</code>), not the <code>.class</code> file extension.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Giving the file the wrong name. If the code says <code>public class Hello</code>, the file must be <code>Hello.java</code>; <code>hello.java</code> will not work.</li><li>Writing <code>java Hello.class</code>. With <code>java</code> we write only the class name: <code>java Hello</code>.</li><li>Changing the code and not running <code>javac</code>. Then the old <code>.class</code> file runs and the old output comes.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
@@ -329,6 +333,6 @@ Setup sahi hai</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=82d064d6" defer></script>
+  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
 </body>
 </html>

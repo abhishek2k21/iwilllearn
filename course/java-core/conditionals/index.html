@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
+  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
   
 </head>
 <body>
@@ -177,6 +177,7 @@
     System.out.println(<span class="tok-s">&quot;Kaam kar sakte ho&quot;</span>);
 }</code></pre></figure>
 <p>Yahan dono baatein sahi honi chahiye. <code>age &lt; 5 || age &gt; 60</code> me ek baat sahi hona kaafi hai.</p>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>int x = 15; if (x &gt; 20) System.out.println(&quot;A&quot;); else if (x &gt; 10) System.out.println(&quot;B&quot;); else System.out.println(&quot;C&quot;);</code> kya print karega?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>A</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>B</code></button><button type="button" class="check__opt" data-check-opt><code>C</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Pehli condition (<code>15 &gt; 20</code>) false hai, par doosri (<code>15 &gt; 10</code>) true hai, isliye <code>B</code> print hota hai aur <code>else</code> skip ho jata hai.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Ab <code>else if</code> se marks ke hisaab se grade print karo.</p>
 <figure class="code code--runnable"><figcaption><span>Grade.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Grade {
@@ -202,6 +203,7 @@ Pass ho, aur mehnat karo</code></pre></figure>
 <p>Har line ka matlab:</p>
 <ul><li><code>int marks = 72;</code> — <code>marks</code> me <code>72</code> gaya.</li><li><code>if (marks &gt;= 90)</code> — <code>72 &gt;= 90</code> galat hai. <code>Grade A</code> skip hua.</li><li><code>else if (marks &gt;= 75)</code> — <code>72 &gt;= 75</code> bhi galat hai. <code>Grade B</code> skip hua.</li><li><code>else if (marks &gt;= 50)</code> — <code>72 &gt;= 50</code> sahi hai. <code>Grade C</code> print hua, <code>else</code> wala <code>Fail</code> skip ho gaya.</li><li><code>if (marks &gt;= 50 &amp;&amp; marks &lt; 90)</code> — dono baatein sahi hain, isliye dusri line bhi print hui.</li></ul>
 <p>Badi condition pehle likho. <code>marks &gt;= 50</code> pehle hota to <code>95</code> marks par bhi <code>Grade C</code> print ho jata.</p>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>switch</code> case mein <code>break;</code> bhool jaane par kya hota hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Compile error aata hai</button><button type="button" class="check__opt" data-check-opt data-correct="1">Agle matching/non-matching cases bhi neeche tak execute ho jaate hain (fall-through)</button><button type="button" class="check__opt" data-check-opt>Program crash ho jata hai</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Bina <code>break;</code> ke execution agle <code>case</code> mein seedha girta rehta hai jab tak <code>break</code> ya <code>switch</code> ka end na aa jaye.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Condition me ek <code>=</code> likhna. Compare ke liye <code>==</code> likho: <code>if (age == 18)</code>.</li><li><code>if</code> wali line ke end me semicolon lagana, jaise <code>if (age &gt;= 18);</code>. Semicolon mat lagao.</li><li><code>else if</code> ka order galat rakhna. Badi condition hamesha pehle likho.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -291,6 +293,7 @@ Pass ho, aur mehnat karo</code></pre></figure>
     System.out.println(<span class="tok-s">&quot;You can work&quot;</span>);
 }</code></pre></figure>
 <p>Here <code>age</code> must be between 18 and 60, so both parts must be true. In <code>age &lt; 5 || age &gt; 60</code>, one true part is enough.</p>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What does <code>int x = 15; if (x &gt; 20) System.out.println(&quot;A&quot;); else if (x &gt; 10) System.out.println(&quot;B&quot;); else System.out.println(&quot;C&quot;);</code> print?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>A</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>B</code></button><button type="button" class="check__opt" data-check-opt><code>C</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>15 &gt; 20</code> is false, <code>15 &gt; 10</code> is true, so <code>B</code> prints and the <code>else</code> branch is skipped.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>Now print a grade from marks with <code>else if</code>.</p>
 <figure class="code code--runnable"><figcaption><span>Grade.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Grade {
@@ -316,6 +319,7 @@ You passed, work harder</code></pre></figure>
 <p>What each line means:</p>
 <ul><li><code>int marks = 72;</code> — the value <code>72</code> is stored in <code>marks</code>.</li><li><code>if (marks &gt;= 90)</code> — <code>72 &gt;= 90</code> is false. <code>Grade A</code> is skipped.</li><li><code>else if (marks &gt;= 75)</code> — <code>72 &gt;= 75</code> is also false. <code>Grade B</code> is skipped.</li><li><code>else if (marks &gt;= 50)</code> — <code>72 &gt;= 50</code> is true. <code>Grade C</code> prints, and the <code>Fail</code> in <code>else</code> is skipped.</li><li><code>if (marks &gt;= 50 &amp;&amp; marks &lt; 90)</code> — both parts are true, so the second line also prints.</li></ul>
 <p>Write the bigger condition first. If <code>marks &gt;= 50</code> came first, even <code>95</code> marks would print <code>Grade C</code>.</p>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What happens if you forget <code>break;</code> in a classic <code>switch</code> case?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>A compile error</button><button type="button" class="check__opt" data-check-opt data-correct="1">Execution falls through into the cases below it</button><button type="button" class="check__opt" data-check-opt>A runtime crash</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Without <code>break;</code>, control continues straight into subsequent <code>case</code> blocks until a <code>break</code> or the end of <code>switch</code>.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Writing one <code>=</code> in a condition. To compare, write <code>==</code>: <code>if (age == 18)</code>.</li><li>Putting a semicolon at the end of the <code>if</code> line, like <code>if (age &gt;= 18);</code>. Do not add it.</li><li>Keeping the <code>else if</code> order wrong. Always write the bigger condition first.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
@@ -369,6 +373,6 @@ You passed, work harder</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=82d064d6" defer></script>
+  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
 </body>
 </html>

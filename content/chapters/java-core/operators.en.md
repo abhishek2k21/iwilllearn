@@ -54,6 +54,14 @@ Fix the difference between `=` and `==`. `a = 5;` means put `5` into `a`. `a == 
 
 Last thing: increment. `count++` means increase the value of `count` by one. It is the short form of `count = count + 1;`.
 
+:::check
+Q: What will `System.out.println(10 / 4);` print?
+- [ ] `2.5`
+- [x] `2`
+- [ ] `3`
+Why: Both operands are `int`, so integer division truncates the decimal part.
+:::
+
 ## Example
 
 Now a full program. Match each line with the output.
@@ -106,6 +114,14 @@ What each line means:
 - `System.out.println(a == b);` — `17` and `5` are not equal, so `false` prints.
 - `int count = 10;` then `count++;` — `count` increases by one and becomes `11`.
 - `System.out.println(count);` — `11` prints.
+
+:::check
+Q: What will `int i = 5; System.out.println(i++);` print?
+- [x] `5`
+- [ ] `6`
+- [ ] `4`
+Why: Post-increment (`i++`) returns the current value (`5`) first, then increments `i` to `6`.
+:::
 
 ## Common mistakes
 

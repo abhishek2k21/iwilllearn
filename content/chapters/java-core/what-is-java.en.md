@@ -44,6 +44,14 @@ Work on Java started in 1991 at Sun Microsystems, and its first name was Oak. Ja
 | Where is Java used the most? | In backend server programs |
 | Will the same program run on Windows and Linux? | Yes, if Java is installed on both |
 
+:::check
+Q: What does `javac` convert Java source code into?
+- [ ] A Windows-only `.exe` file
+- [x] Platform-independent bytecode (`.class`)
+- [ ] An HTML webpage
+Why: `javac` compiles `.java` source into `.class` bytecode that runs inside a JVM on any OS.
+:::
+
 ## Example
 
 This is the smallest Java program, the full code of the `Hello.java` file. Running it needs JDK 21 installed; only look at it for now, and in the next chapter you will write it yourself.
@@ -76,6 +84,14 @@ Write your own name in place of `"Hello"`. What will the output be?
 
 :::answer
 Only your name will print. All the other lines stay the same, because the text that prints is only in the `println` line.
+:::
+
+:::check
+Q: Once a `.class` file is compiled on one OS, what is needed to run it on another OS?
+- [ ] Rewrite the `.java` source file
+- [x] Only a JVM for that target OS
+- [ ] An active internet connection
+Why: Bytecode stays identical; the target OS just needs its own JVM to execute it.
 :::
 
 ## Common mistakes

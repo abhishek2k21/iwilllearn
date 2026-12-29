@@ -62,7 +62,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=5a2113bd">
+  <link rel="stylesheet" href="../../../assets/site.css?v=09e16fe5">
   
 </head>
 <body>
@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 4 of 68</p>
       <p class="lede">Har runnable Java program ek class ke andar main se shuru hota hai, aur System.out terminal pe lines likhta hai.</p>
       <ul class="meta">
-        <li>4 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=class">class</a> <a class="tag" href="../../../search/?tag=main">main</a> <a class="tag" href="../../../search/?tag=println">println</a></li>
       </ul>
@@ -169,6 +169,7 @@ Java</code></pre></figure>
 <p>Teen cheezein dhyan se dekho. Ek, <code>main</code> me <code>m</code> chhota hai. Java me capital aur small letter alag hain, isliye <code>Main</code> likha to program start nahi hoga. Do, har print wali line ke end me <code>;</code> hai. Semicolon ka matlab hai: yeh line yahan khatam. Teen, jitne <code>{</code> khule hain, utne hi <code>}</code> band hue hain. Ek brace miss hua to error aayega.</p>
 <p><code>print</code> aur <code>println</code> me sirf ek farak hai:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Code</th><th scope="col">Kya hota hai</th></tr></thead><tbody><tr><th scope="row"><code>System.out.print(&quot;Hello&quot;);</code></th><td><code>Hello</code> print hota hai, agli cheez usi line par print hogi</td></tr><tr><th scope="row"><code>System.out.println(&quot;Hello&quot;);</code></th><td><code>Hello</code> print hota hai, agli cheez nayi line par print hogi</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Java program execution kahan se shuru hota hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Class ki pehli line se</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>public static void main(String[] args)</code> method se</button><button type="button" class="check__opt" data-check-opt><code>import</code> line se</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">JVM program chalate waqt sabse pehle <code>main</code> method dhundh kar wahin se execution shuru karta hai.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
 <p>Ab ek aur poora program. Ise <code>MyInfo.java</code> file mein likho, phir <code>javac MyInfo.java</code> aur <code>java MyInfo</code> chalao. Isme teen lines print hongi.</p>
 <figure class="code code--runnable"><figcaption><span>MyInfo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MyInfo {
@@ -184,6 +185,7 @@ City: Patna
 Course: Java</code></pre></figure>
 <ul><li><code>public class MyInfo {</code> — class ka naam <code>MyInfo</code> hai, isliye file ka naam <code>MyInfo.java</code> hai.</li><li><code>public static void main(String[] args) {</code> — program yahan se start hota hai.</li><li>Teeno <code>println</code> lines ek ke baad ek chalti hain, isliye output bhi usi order me aata hai.</li><li>Quotes ke andar <code>Name: Rahul</code> likha hai, isliye screen par exactly wahi dikhta hai, colon aur space ke saath.</li><li>Aakhri do <code>}</code> pehle <code>main</code> ko, phir class ko band karte hain.</li></ul>
 <p>Bas itna hi hai. Class, uske andar <code>main</code>, aur <code>main</code> ke andar print wali lines. Har Java program isi shape me hoga.</p>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>System.out.print(&quot;A&quot;); System.out.println(&quot;B&quot;); System.out.print(&quot;C&quot;);</code> kya print karega?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>A</code> phir nayi line par <code>B</code> phir <code>C</code></button><button type="button" class="check__opt" data-check-opt data-correct="1">Ek line par <code>AB</code>, phir nayi line par <code>C</code></button><button type="button" class="check__opt" data-check-opt>Teeno alag-alag lines par</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>print</code> nayi line nahi deta isliye <code>A</code> aur <code>B</code> saath aate hain, jabki <code>println</code> ke baad cursor agli line par chala jata hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li><code>Main</code> capital <code>M</code> se likhna. Sahi hai <code>main</code>, chhote <code>m</code> ke saath.</li><li>Line ke end me <code>;</code> bhool jana. Har print wali line ke end me semicolon lagao.</li><li>Class ka naam aur file ka naam alag rakhna. <code>public class Hello</code> hai to file <code>Hello.java</code> hi hogi.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -210,7 +212,7 @@ Course: Java</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 4 of 68</p>
       <p class="lede">Every runnable Java program starts in main inside a class, and System.out writes lines to standard output.</p>
       <ul class="meta">
-        <li>4 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=class">class</a> <a class="tag" href="../../../search/?tag=main">main</a> <a class="tag" href="../../../search/?tag=println">println</a></li>
       </ul>
@@ -258,6 +260,7 @@ Java</code></pre></figure>
 <p>Notice three things. One, <code>main</code> has a small <code>m</code>. In Java, capital and small letters are different, so writing <code>Main</code> stops the program from starting. Two, every print line ends with <code>;</code>. The semicolon means: this line ends here. Three, every <code>{</code> that opens has a matching <code>}</code> that closes. Miss one brace and you get an error.</p>
 <p><code>print</code> and <code>println</code> differ in only one way:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Code</th><th scope="col">What happens</th></tr></thead><tbody><tr><th scope="row"><code>System.out.print(&quot;Hello&quot;);</code></th><td><code>Hello</code> is printed and the next thing prints on the same line</td></tr><tr><th scope="row"><code>System.out.println(&quot;Hello&quot;);</code></th><td><code>Hello</code> is printed and the next thing prints on a new line</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Where does a Java program start executing?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>At the first line of the file</button><button type="button" class="check__opt" data-check-opt data-correct="1">Inside <code>public static void main(String[] args)</code></button><button type="button" class="check__opt" data-check-opt>At the <code>import</code> statement</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">When launching a program, the JVM looks for <code>main</code> and begins execution there.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
 <p>One more full program. Write it in a file named <code>MyInfo.java</code>, then run <code>javac MyInfo.java</code> and <code>java MyInfo</code>. It prints three lines.</p>
 <figure class="code code--runnable"><figcaption><span>MyInfo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MyInfo {
@@ -273,6 +276,7 @@ City: Patna
 Course: Java</code></pre></figure>
 <ul><li><code>public class MyInfo {</code> — the class is named <code>MyInfo</code>, so the file is named <code>MyInfo.java</code>.</li><li><code>public static void main(String[] args) {</code> — the program starts here.</li><li>The three <code>println</code> lines run one after another, so the output comes in the same order.</li><li>The quotes contain <code>Name: Rahul</code>, so exactly that appears on the screen, with the colon and the space.</li><li>The last two <code>}</code> close <code>main</code> first, then the class.</li></ul>
 <p>That is all. A class, <code>main</code> inside it, and print lines inside <code>main</code>. Every Java program has this shape.</p>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What does <code>System.out.print(&quot;A&quot;); System.out.println(&quot;B&quot;); System.out.print(&quot;C&quot;);</code> print?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>A</code>, then <code>B</code> on a new line, then <code>C</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>AB</code> on one line, then <code>C</code> on the next line</button><button type="button" class="check__opt" data-check-opt>All three on separate lines</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>print</code> stays on the same line so <code>A</code> and <code>B</code> join, while <code>println</code> moves the cursor to the next line before <code>C</code>.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Writing <code>Main</code> with a capital <code>M</code>. The correct name is <code>main</code>, with a small <code>m</code>.</li><li>Forgetting the <code>;</code> at the end of a line. Put a semicolon at the end of every print line.</li><li>Keeping the class name and file name different. If it is <code>public class Hello</code>, the file must be <code>Hello.java</code>.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
@@ -319,6 +323,6 @@ Course: Java</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=82d064d6" defer></script>
+  <script src="../../../assets/site.js?v=1a8738ba" defer></script>
 </body>
 </html>

@@ -49,6 +49,14 @@ Aaj kal alag se JRE install nahi karte. JDK 21 install karne se sab mil jata hai
 | JRE | JVM aur ready-made library | Sirf program chalane ke liye |
 | JVM | Bytecode ko asal mein chalata hai | Har chalte hue Java program ke andar |
 
+:::check
+Q: Agar aapko sirf bana hua Java program chalana hai (code compile nahi karna), toh kya kaafi hai?
+- [x] JRE (ya sirf JVM + libraries)
+- [ ] Sirf `javac`
+- [ ] Sirf text editor
+Why: Program run karne ke liye JRE kaafi hai; JDK tab chahiye jab aap code compile aur develop karte ho.
+:::
+
 ## Example
 
 `RunNote.java` naam ki file mein yeh poora program likho:
@@ -115,6 +123,14 @@ Commands wahi hain: pehle `javac ClassFile.java`, phir `java ClassFile`.
 
 :::answer
 Error aayega aur program nahi chalega. JVM `.class` file chalata hai, aur woh file ab hai hi nahi. `javac ClassFile.java` dobara chalao, `.class` file phir ban jayegi.
+:::
+
+:::check
+Q: JDK, JRE aur JVM ko bahar se andar ke order mein kaise rakhte hain?
+- [ ] JVM > JRE > JDK
+- [x] JDK > JRE > JVM
+- [ ] JRE > JDK > JVM
+Why: JDK ke andar JRE (tools + compiler ke saath) hota hai, aur JRE ke andar JVM aur core libraries hoti hain.
 :::
 
 ## Common mistakes

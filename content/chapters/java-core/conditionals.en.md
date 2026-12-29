@@ -77,6 +77,14 @@ if (age >= 18 && age <= 60) {
 
 Here `age` must be between 18 and 60, so both parts must be true. In `age < 5 || age > 60`, one true part is enough.
 
+:::check
+Q: What does `int x = 15; if (x > 20) System.out.println("A"); else if (x > 10) System.out.println("B"); else System.out.println("C");` print?
+- [ ] `A`
+- [x] `B`
+- [ ] `C`
+Why: `15 > 20` is false, `15 > 10` is true, so `B` prints and the `else` branch is skipped.
+:::
+
 ## Example
 
 Now print a grade from marks with `else if`.
@@ -116,6 +124,14 @@ What each line means:
 - `if (marks >= 50 && marks < 90)` — both parts are true, so the second line also prints.
 
 Write the bigger condition first. If `marks >= 50` came first, even `95` marks would print `Grade C`.
+
+:::check
+Q: What happens if you forget `break;` in a classic `switch` case?
+- [ ] A compile error
+- [x] Execution falls through into the cases below it
+- [ ] A runtime crash
+Why: Without `break;`, control continues straight into subsequent `case` blocks until a `break` or the end of `switch`.
+:::
 
 ## Common mistakes
 

@@ -66,6 +66,14 @@ Teen values hain, lekin last index `2` hai, `3` nahi. Kyunki ginti `0` se shuru 
 
 Value badalna bhi easy hai. `marks[1] = 95;` likhne se dusri value `90` se badal kar `95` ho jayegi. Size wahi rahega, sirf value badlegi.
 
+:::check
+Q: `int[] a = new int[4];` mein `a` ka aakhiri valid index kya hai?
+- [ ] `4`
+- [x] `3`
+- [ ] `5`
+Why: Array indexing `0` se shuru hoti hai, isliye length `4` ke array ke valid indices `0, 1, 2, 3` hote hain.
+:::
+
 ## Example
 
 Ab loop laga kar saari values print karo. Yahi array ka sabse zyada use hai.
@@ -98,6 +106,14 @@ Har line ka matlab:
 Step by step dekho. `i` `0` par `marks[0]` yani `80` print hua. `i` `1` par `marks[1]` yani `90` print hua. `i` `2` par `70` aur `i` `3` par `60` print hua. Phir `i` `4` ho gaya. Condition `4 < 4` `false` hai, loop ruk gaya.
 
 Ek warning. `marks[4]` likhne ki koshish mat karo. Index sirf `0` se `3` tak hai. `marks[4]` par program error dekar ruk jayega. Is error ka naam hai `ArrayIndexOutOfBoundsException`. Matlab simple hai: index range se bahar gaya. Isi liye loop me `i < marks.length` likhte hain, `i <= marks.length` nahi.
+
+:::check
+Q: `int[] a = {1, 2}; int[] b = {1, 2}; System.out.println(a == b);` kya print karega?
+- [ ] `true`
+- [x] `false`
+- [ ] `[1, 2]`
+Why: `==` dono arrays ke memory references compare karta hai, contents nahi; contents ke liye `Arrays.equals(a, b)` use karte hain.
+:::
 
 ## Common mistakes
 
