@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">SDE Projects</a> · Chapter 6 of 10</p>
       <p class="lede">Board batata hai do stops ke beech kitne hop hain, aur agli shuttle kab chhutegi.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=shuttle-board">shuttle-board</a></li>
@@ -149,6 +149,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-features">Features</a></li><li><a href="#hi-chapters">Chapters</a></li><li><a href="#hi-architecture">Architecture</a></li><li><a href="#hi-data-and-api">Data and API</a></li><li><a href="#hi-milestones">Milestones</a></li><li><a href="#hi-hints">Hints</a></li><li><a href="#hi-testing-and-deployment">Testing and deployment</a></li><li><a href="#hi-resume">Resume</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-pitfalls">Pitfalls</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Gate par khada student pooch raha hai, lab tak kaise pahunchoon aur agli shuttle kab hai. Board ko do jawab dene hain: raaste mein kitne hop hain, aur gaadi kab chhutegi. Stops ki list dono mein se ek bhi nahi deti.</p>
 <p>Campus shuttle ka sawal stops ki list nahi hai. Sawal yeh hai ki gate se lab kitne hop hain, aur agli gaadi kis time chhutegi.</p>
 <p>Stop graph ka node hai. Do stops ke beech ki line edge hai. Yahan har edge ek hop hai. Weight nahi hai. Weight tab hota hai jab ek line doosri se lambi ya mehengi ho. Yahan aap sirf gaadi badalne ki ginti chahte ho.</p>
 <p>Hop ginne ka tarika BFS hai. BFS ka matlab hai breadth-first search. Pehle paas wale stops, phir unke aage wale. Jo stop pehle milta hai, wahi sabse kam hop ka raasta hai, kyunki har edge ek jaisa hai.</p>
@@ -243,6 +244,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-features">Features</a></li><li><a href="#en-chapters">Chapters</a></li><li><a href="#en-architecture">Architecture</a></li><li><a href="#en-data-and-api">Data and API</a></li><li><a href="#en-milestones">Milestones</a></li><li><a href="#en-hints">Hints</a></li><li><a href="#en-testing-and-deployment">Testing and deployment</a></li><li><a href="#en-resume">Resume</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-pitfalls">Pitfalls</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>A student standing at the gate asks how to reach the lab and when the next shuttle leaves. The board must give two answers: how many hops the route has, and when the vehicle departs. A list of stops gives neither.</p>
 <p>The campus shuttle question is not a list of stops. The question is how many hops sit between the gate and the lab, and at what time the next bus leaves.</p>
 <p>A stop is a node in a graph. The line between two stops is an edge. Here each edge is one hop. There is no weight. A weight exists when one line is longer or costlier than another. Here you only want the count of buses you change.</p>
 <p>The way to count hops is BFS. BFS means breadth-first search. Near stops come first, then the stops beyond them. The first time you reach a stop, that path has the fewest hops, because every edge is the same.</p>

@@ -149,6 +149,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-features">Features</a></li><li><a href="#hi-chapters">Chapters</a></li><li><a href="#hi-architecture">Architecture</a></li><li><a href="#hi-data-and-api">Data and API</a></li><li><a href="#hi-milestones">Milestones</a></li><li><a href="#hi-hints">Hints</a></li><li><a href="#hi-testing-and-deployment">Testing and deployment</a></li><li><a href="#hi-resume">Resume</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-pitfalls">Pitfalls</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Counter par order liya gaya, par kitchen ko pata hi nahi chala, aur customer khada wait kar raha hai. Order ki ek parchi counter se kitchen tak jaani chahiye, aur usi parchi par haal badalna chahiye. Wahi parchi is project ki ticket hai.</p>
 <p>Kitchen ka screen menu ki list nahi hai. Menu woh hai jo canteen bechti hai. Yeh project ticket hai jo counter se kitchen tak jaata hai.</p>
 <p>Naya ticket state <code>new</code> mein hota hai. Phir <code>cooking</code>, phir <code>ready</code>. Sirf yahi rasta allowed hai. <code>new</code> se seedha <code>ready</code> nahi. <code>ready</code> se wapas <code>cooking</code> nahi. Is allowed raste ko state machine kehte hain. State machine ka matlab hai state sirf likhe hue steps pe badalti hai.</p>
 <p>Cooking sirf <code>new</code> se hota hai. Ready sirf <code>cooking</code> se hota hai. Ready dobara dabane se state <code>ready</code> hi rehti hai aur doosri transition row nahi banti. Is doosri call ko no-op kehte hain. No-op ka matlab hai koi naya asar nahi.</p>
@@ -213,7 +214,7 @@
       <p class="kicker"><a href="../">SDE Projects</a> · Chapter 9 of 10</p>
       <p class="lede">The counter creates a ticket, the kitchen changes its state, and one ready click does not cook the ticket twice.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>9 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=kitchen-tickets">kitchen-tickets</a></li>
@@ -241,6 +242,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-features">Features</a></li><li><a href="#en-chapters">Chapters</a></li><li><a href="#en-architecture">Architecture</a></li><li><a href="#en-data-and-api">Data and API</a></li><li><a href="#en-milestones">Milestones</a></li><li><a href="#en-hints">Hints</a></li><li><a href="#en-testing-and-deployment">Testing and deployment</a></li><li><a href="#en-resume">Resume</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-pitfalls">Pitfalls</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>An order is taken at the counter, but the kitchen never hears of it, and the customer stands waiting. One slip should travel from counter to kitchen, and its state should change on that same slip. That slip is this project's ticket.</p>
 <p>The kitchen screen is not the menu list. The menu is what the canteen sells. This project is the ticket that travels from the counter to the kitchen.</p>
 <p>A new ticket is in state <code>new</code>. Then <code>cooking</code>, then <code>ready</code>. Only this path is allowed. <code>new</code> does not jump to <code>ready</code>. <code>ready</code> does not go back to <code>cooking</code>. That allowed path is a state machine. A state machine means the state changes only along the steps you wrote down.</p>
 <p>Cooking happens only from <code>new</code>. Ready happens only from <code>cooking</code>. Pressing ready again leaves the state on <code>ready</code> and does not write a second transition row. That second call is a no-op. A no-op means no new effect.</p>

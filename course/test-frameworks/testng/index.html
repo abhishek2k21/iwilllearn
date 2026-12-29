@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Test Frameworks: JUnit 5 &amp; TestNG</a> · Chapter 5 of 6</p>
       <p class="lede">TestNG method pe @Test(priority = 1, groups = \&quot;smoke\&quot;) lagta hai. Priority order number hai. Group JUnit ke @Tag jaisa selection hai.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=testng">testng</a> <a class="tag" href="../../../search/?tag=priority">priority</a> <a class="tag" href="../../../search/?tag=groups">groups</a></li>
@@ -149,6 +149,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-priority-ek-order-number-hai">Priority ek order number hai</a></li><li><a href="#hi-group-ek-naam-hai-jise-chun-sakte-ho">Group ek naam hai jise chun sakte ho</a></li><li><a href="#hi-junit-tag-order-nahi-lagata">JUnit tag order nahi lagata</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>TestNG groups counter pe label lagi trays jaise hain: smoke tray mein sirf woh kuch cheezein hain jo aap har visit pe uthate ho, jabki slow tray poori jaanch ke liye rukti hai. Priority bas tray se uthane ka order hai.</p>
 <p>Agar smoke suite mein sirf do methods chalane hon aur phir bhi poori slow suite chal jaaye, to har push pe faltu time kharch hota hai; aur bina order number ke aap method ke naam se order guess karte ho jo rename karte hi badal jaata hai. Interviews mein TestNG ke <code>priority</code> aur <code>groups</code> ke saath JUnit ke <code>@Tag</code> ka comparison poochha jaata hai, kyunki asli job mein smoke group chhota aur tez rehta hai jabki slow tests alag chalte hain.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
 <p>TestNG ek Java testing framework hai jo aapko <code>@Test</code> ke saath hi execution order (<code>priority</code>) aur selection label (<code>groups</code>) likhne deta hai. Chhota example: <code>homeStatus</code> pe <code>@Test(priority = 1, groups = &quot;smoke&quot;)</code> aur <code>cardStatus</code> pe <code>@Test(priority = 2, groups = &quot;smoke&quot;)</code> dono ko <code>&quot;smoke&quot;</code> group mein rakhta hai aur <code>homeStatus</code> ko pehle chalata hai. JUnit 5 mein yahi group selection <code>@Tag(&quot;smoke&quot;)</code> se hota hai, par bina kisi priority number ke.</p>
@@ -236,7 +237,7 @@ cardStatus priority 2 smoke: pass</code></pre></figure>
       <p class="kicker"><a href="../">Test Frameworks: JUnit 5 &amp; TestNG</a> · Chapter 5 of 6</p>
       <p class="lede">A TestNG method carries @Test(priority = 1, groups = \&quot;smoke\&quot;). Priority is an order number. A group is a selection, like JUnit @Tag.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=testng">testng</a> <a class="tag" href="../../../search/?tag=priority">priority</a> <a class="tag" href="../../../search/?tag=groups">groups</a></li>
@@ -264,6 +265,7 @@ cardStatus priority 2 smoke: pass</code></pre></figure>
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-priority-is-an-order-number">Priority is an order number</a></li><li><a href="#en-a-group-is-a-name-you-can-select">A group is a name you can select</a></li><li><a href="#en-a-junit-tag-does-not-set-an-order">A JUnit tag does not set an order</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>TestNG groups are like labelled trays at a counter: the smoke tray holds only the few items you grab on every visit, while the slow tray waits for a fuller check. Priority is simply the order you pick from the tray.</p>
 <p>If you only need two smoke tests to run on every push, running the entire slow suite wastes time on every commit; without explicit ordering, you also end up guessing execution order from method names that break the moment someone renames a method. Interviewers ask what TestNG's <code>priority</code> and <code>groups</code> do and how JUnit's <code>@Tag</code> compares, because on a real team the smoke group stays fast while slower suites run separately.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
 <p>TestNG is a Java testing framework that lets you attach an execution order (<code>priority</code>) and selection labels (<code>groups</code>) directly to <code>@Test</code>. For example, <code>@Test(priority = 1, groups = &quot;smoke&quot;)</code> on <code>homeStatus</code> and <code>@Test(priority = 2, groups = &quot;smoke&quot;)</code> on <code>cardStatus</code> place both in the <code>&quot;smoke&quot;</code> group and run <code>homeStatus</code> first. In JUnit 5, <code>@Tag(&quot;smoke&quot;)</code> provides the same group selection without an order number.</p>

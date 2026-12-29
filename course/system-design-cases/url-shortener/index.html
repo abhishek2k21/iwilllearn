@@ -150,6 +150,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-requirements">Requirements</a></li><li><a href="#hi-estimates">Estimates</a></li><li><a href="#hi-high-level-design">High-level design</a></li><li><a href="#hi-deep-dive">Deep dive</a></li><li><a href="#hi-trade-offs">Trade-offs</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Dost ko ek lamba sa link bhejna hai jo SMS mein teen lines mein toot raha hai. Wahi link chhota ho jaaye to bhejna bhi aasan aur kholna bhi. Chhota code asli link tak le jaaye, yahi is design ka kaam hai.</p>
 <p>Chat messages, SMS, ya QR codes mein lambe links share karna aukha lagta hai. Product simple hai: ek lambe URL ko chhote short code mein badlo, aur jab koi visitor us code ko khole toh use original destination par redirect kar do.</p>
 <p>Asli engineering challenge read-write asymmetry hai. Is system mein redirects link creations se 100 guna zyada hoti hain, isliye agar har redirect seedha database hit karega toh database connections bhar jaayengi jabki link creation abhi bhi normal dikhega. Aapko shuru se hi cache key, expiration handling, aur shard key sahi design karni hogi.</p>
 <h2 id="hi-requirements"><a href="#hi-requirements" tabindex="-1">Requirements</a></h2>
@@ -196,7 +197,7 @@
       <p class="kicker"><a href="../">System Design Case Studies</a> · Chapter 1 of 12</p>
       <p class="lede">Create a short code, redirect with 302, and keep the mapping in a cache and a sharded store.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>7 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=url-shortener">url-shortener</a> <a class="tag" href="../../../search/?tag=redirect">redirect</a> <a class="tag" href="../../../search/?tag=cache">cache</a></li>
@@ -224,6 +225,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-requirements">Requirements</a></li><li><a href="#en-estimates">Estimates</a></li><li><a href="#en-high-level-design">High-level design</a></li><li><a href="#en-deep-dive">Deep dive</a></li><li><a href="#en-trade-offs">Trade-offs</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>You have to send a friend a long link that breaks across three lines in an SMS. If that link becomes short, sending and opening both get easy. The short code must lead back to the real link; that is this design's job.</p>
 <p>Long links are awkward to share in chat messages, SMS, or QR codes. The product itself is simple: turn a long URL into a compact short code, and redirect visitors who open that code back to the original destination.</p>
 <p>The real engineering challenge is read-write asymmetry. In this system, redirects outnumber link creations by 100 to 1, so a design that queries the primary database on every redirect will saturate database connections while link creation still looks idle. You have to get the cache key, expiration handling, and shard key right from the start.</p>
 <h2 id="en-requirements"><a href="#en-requirements" tabindex="-1">Requirements</a></h2>
