@@ -48,6 +48,14 @@ By default, `new StringBuilder()` allocates `16` slots. If you pass an initial s
 
 Use `String` for fixed text. Default to `StringBuilder` whenever you build text in loops or multiple steps. Save `StringBuffer` for rare cases where two threads share one buffer. Also remember: `StringBuilder` does **not** override `Object.equals()`, so `sb1.equals(sb2)` checks object identity (`==`) rather than text content—convert with `.toString().equals(...)` first.
 
+:::check
+Q: Why use `StringBuilder` instead of `String +` when joining text 10,000 times inside a loop?
+- [ ] `StringBuilder` is automatically thread-safe
+- [x] `StringBuilder` mutates one buffer instead of allocating a new `String` on every iteration
+- [ ] `String +` does not compile inside loops
+Why: `String +` allocates a new object each iteration (`O(n^2)`), while `StringBuilder.append()` runs in `O(n)` time.
+:::
+
 ## Example
 
 First, compare `+` against `StringBuilder` when joining an array of names.
@@ -181,6 +189,14 @@ A `StringBuilder` holds `"idli"`. You call `append(" vada")` and then print `toS
 
 :::answer
 Both lines print `idli vada`. Calling `toString()` reads the current `length()` characters into a new `String` without clearing or modifying the `StringBuilder`.
+:::
+
+:::check
+Q: What does `StringBuilder sb = new StringBuilder("ab"); sb.append("cd").reverse(); System.out.println(sb);` print?
+- [ ] `abcd`
+- [x] `dcba`
+- [ ] `ba`
+Why: `append("cd")` produces `"abcd"`, and `reverse()` reverses the same `StringBuilder` in place to `"dcba"`.
 :::
 
 ## Common mistakes

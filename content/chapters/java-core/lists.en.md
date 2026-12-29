@@ -64,6 +64,14 @@ while (it.hasNext()) {
 
 Watch out for `Arrays.asList(array)` too: it does **not** copy the array into a growable `ArrayList`. It wraps the original array in a fixed-size `List` view—`set` mutates the underlying array, while `add` or `remove` throws `UnsupportedOperationException`. Wrap it in `new ArrayList<>(Arrays.asList(array))` whenever you need to resize it. (If you pass a lambda to `removeIf` or `sort`, lambdas are covered in detail in ch40—just recognize the name for now.)
 
+:::check
+Q: What is the time complexity of `list.get(index)` on `ArrayList` vs `LinkedList`?
+- [ ] `O(1)` for both
+- [x] `O(1)` for `ArrayList`, `O(n)` for `LinkedList`
+- [ ] `O(1)` for `LinkedList`, `O(n)` for `ArrayList`
+Why: `ArrayList` jumps directly to the backing array slot, whereas `LinkedList` must walk nodes from an end.
+:::
+
 ## Example
 
 First, see how `ArrayList` handles `add`, `set`, `contains`, `indexOf`, and `remove`.
@@ -264,6 +272,14 @@ visit B
 ```
 
 - The second loop never visited `"C"` and threw nothing: after the removal, `size()` dropped to `2`, so `hasNext()` returned `false` one step early.
+
+:::check
+Q: What happens when you run `List<Integer> nums = List.of(1, 2, 3); nums.add(4);`?
+- [ ] `nums` becomes `[1, 2, 3, 4]`
+- [x] It throws `UnsupportedOperationException`
+- [ ] `4` is silently ignored
+Why: `List.of(...)` creates an unmodifiable list that rejects structural edits at runtime.
+:::
 
 ## Common mistakes
 

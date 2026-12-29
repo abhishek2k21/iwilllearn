@@ -57,6 +57,14 @@ Jab getter `int` return karta hai, to Java value ki copy bhejta hai—caller apn
 | State guarantee | Koi nahi—galat value tik jaati hai | Har write par invariants pakke rehte hain |
 | Common pitfall | Checks sirf `main` mein lagana | Bina check wala blind setter (`marks = incoming`) likhna |
 
+:::check
+Q: Encapsulation mein fields ko `private` karke `public` getter/setter kyun dete hain?
+- [ ] Code ko lamba dikhane ke liye
+- [x] Setter mein validation lagakar galat values (jaise negative balance) ko rokne ke liye
+- [ ] `private` fields fast compile hoti hain
+Why: `private` fields direct ched-chad rokti hain aur setter ke zariye class apne rules enforce kar sakti hai.
+:::
+
 ## Example
 
 Pehle, `Wallet` `private` se direct writes rokta hai aur negative `add()` calls ignore karta hai.
@@ -228,6 +236,14 @@ Kyunki constructor negatives clamp karta hai, `add()` negatives reject karke `Ma
 
 :::answer
 `setMarks(-1)` `false` return karega, aur `line()` ab bhi `Meera 86` print karega. `-1 < 0` hone ke kaaran guard `marks` overwrite kiye bina return kar jaata hai.
+:::
+
+:::check
+Q: Agar ek setter `setAge(int age)` mein `if (age < 0) return;` likha ho aur `setAge(-5)` call ho, toh `age` kya rahega?
+- [ ] `-5`
+- [x] Purani valid value unchanged rahegi
+- [ ] `0` ban jayega
+Why: Guard check galat input par `return` kar deta hai, isliye field ki purani valid state safe rehti hai.
 :::
 
 ## Common mistakes

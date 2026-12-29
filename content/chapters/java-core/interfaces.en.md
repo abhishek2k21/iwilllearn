@@ -96,6 +96,14 @@ Interfaces have no constructors and cannot store per-object instance fields. If 
 
 Reach for an `abstract class` when subclasses share common instance fields and constructor setup (`super(...)`); reach for an `interface` when you want to declare a capability that unrelated classes can all implement.
 
+:::check
+Q: How many interfaces can a single Java class implement using `implements`?
+- [ ] Only 1 interface
+- [x] Multiple interfaces (comma-separated)
+- [ ] At most 2 interfaces
+Why: While Java restricts classes to single inheritance (`extends`), a class can implement any number of interfaces.
+:::
+
 ## Example
 
 First, `BusTicket` implements two interfaces (`Payable` and `Named`) and inherits `Payable`'s `default` `slip()` method.
@@ -236,6 +244,14 @@ Given `Payable card = new BusTicket();` (where `BusTicket` does not implement `N
 
 :::answer
 `card.slip()` compiles and prints `fare 25` because `slip()` is a `default` method on `Payable`. `card.label()` does not compile because `label()` is not declared on `Payable`.
+:::
+
+:::check
+Q: A field declared inside an interface (such as `int MAX = 10;`) is implicitly what?
+- [ ] `private` and mutable
+- [x] `public static final` (a constant)
+- [ ] A `protected` instance field
+Why: Interfaces do not hold per-object instance state, so every interface field is implicitly `public static final`.
 :::
 
 ## Common mistakes

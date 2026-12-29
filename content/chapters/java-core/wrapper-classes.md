@@ -54,6 +54,14 @@ Dono `"86"` jaisi `String` parse karte hain aur `"8a"` par `NumberFormatExceptio
 
 Math ya loop counters ke liye hamesha primitive `int` aur `parseInt` rakho—na heap allocation hogi, na `NullPointerException` ka darr. `Integer` aur `valueOf` sirf tab lo jab sach mein `null` ya generic collection chahiye ho, aur wrappers ko hamesha `.equals()` se compare karo.
 
+:::check
+Q: `ArrayList<int>` kyun compile nahi hota aur uski jagah `ArrayList<Integer>` kyun likhte hain?
+- [ ] `int` keyword deprecated ho gaya hai
+- [x] Java generics sirf reference types (objects) lete hain, primitives nahi
+- [ ] `Integer` hamesha `int` se kam memory leta hai
+Why: Generics type-erasure ke kaaran primitives support nahi karte, isliye `int` ka wrapper `Integer` use hota hai.
+:::
+
 ## Example
 
 Pehle, `127` guaranteed `Integer` cache hit karta hai (`==` `true` hai), jabki `128` default JVM settings par alag objects banata hai (`==` `false` hai, par spec isko guarantee nahi karta).
@@ -135,6 +143,14 @@ Diya hai `Integer a = 100; Integer b = 100; Integer c = 200; Integer d = 200;`. 
 
 :::answer
 `a == b` `true` print karega (`100` cached hai), `c == d` default JVM settings par `false` print karega (`200` guaranteed cache ke bahar hai, isliye aam taur par alag objects bante hain; bada `-XX:AutoBoxCacheMax` ise `true` bana sakta hai), aur `c.equals(d)` `true` print karega (numeric values match karti hain).
+:::
+
+:::check
+Q: `Integer a = 200; Integer b = 200; System.out.println(a == b);` kya print karega?
+- [ ] `true`
+- [x] `false`
+- [ ] Compile error
+Why: `Integer` cache sirf `-128` se `127` tak hoti hai, isliye `200` ke liye do alag objects bante hain aur `==` `false` deta hai; `.equals()` use karein.
 :::
 
 ## Common mistakes

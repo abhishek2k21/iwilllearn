@@ -81,6 +81,14 @@ Kyunki fields runtime vtable se nahi guzarte, `javac` compile time par hi `card.
 
 Agar `Pass` aur `StaffPass` dono `static String type()` declare karte hain, to child ka version parent ke version ko **hide** karta hai, override nahi. Static methods class ke hote hain, object ke nahi, isliye unpar dynamic dispatch nahi hota. Call compile time par **reference type** se resolve hoti hai: `Pass card = new StaffPass(); card.type()` `Pass.type()` chalata hai. Confusion se bachne ke liye static methods hamesha class name se call karo (`StaffPass.type()`).
 
+:::check
+Q: `Parent p = new Child(); p.speak();` mein agar `Child` ne `speak()` override kiya hai, toh kiska `speak()` chalega?
+- [ ] `Parent` ka `speak()`
+- [x] `Child` ka `speak()`
+- [ ] Compile error aayega
+Why: Runtime polymorphism (dynamic dispatch) actual object (`Child`) ke type par method choose karta hai, reference (`Parent`) par nahi.
+:::
+
 ## Example
 
 Pehle runtime dispatch dekhte hain: do `Pass` variables heap mein alag objects ko point kar rahe hain, aur `gate()` apne aap sahi body chunta hai.
@@ -282,6 +290,14 @@ Maan lo `Pass card = new StaffPass();` hai, jahan `StaffPass` `gate()` ko overri
 
 :::answer
 `card.gate()` `staff` print karega (methods runtime object ko follow karte hain), aur `card.kind` `student` print karega (fields compile-time variable type `Pass` ko follow karte hain).
+:::
+
+:::check
+Q: Method overloading aur overriding mein kya farq hai?
+- [ ] Overloading runtime par hota hai, overriding compile time par
+- [x] Overloading compile time par parameter list dekh kar resolve hota hai, overriding runtime par object type dekh kar
+- [ ] Dono mein return type alag hona zaroori hai
+Why: Overloading same class mein different parameters par compile-time binding hai; overriding subclass mein runtime dispatch hai.
 :::
 
 ## Common mistakes

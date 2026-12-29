@@ -96,6 +96,14 @@ Interfaces mein constructors nahi hote aur woh per-object instance fields nahi r
 
 Jab subclasses ko common instance fields aur constructor setup (`super(...)`) share karna ho, tab `abstract class` lo; aur jab alag-alag classes mein koi shared capability dikhani ho, tab `interface` use karo.
 
+:::check
+Q: Ek Java class `implements` keyword ke saath ek saath kitne interfaces implement kar sakti hai?
+- [ ] Sirf 1 interface
+- [x] Ek se zyada (multiple interfaces, comma se alag karke)
+- [ ] Sirf 2 interfaces
+Why: Java classes single `extends` allow karti hain, lekin multiple `implements` ke zariye kai contracts follow kar sakti hain.
+:::
+
 ## Example
 
 Pehle dekho `BusTicket` do interfaces (`Payable` aur `Named`) implement karta hai aur `Payable` ka `default` `slip()` method inherit karta hai.
@@ -236,6 +244,14 @@ Paid: 25
 
 :::answer
 `card.slip()` compile hoga aur `fare 25` print karega kyunki `slip()` `Payable` par `default` method hai. `card.label()` compile nahi hoga kyunki `label()` `Payable` par declared nahi hai.
+:::
+
+:::check
+Q: Interface ke andar declare ki gayi field (jaise `int MAX = 10;`) by default kis tarah ki hoti hai?
+- [ ] `private` aur mutable
+- [x] `public static final` (constant)
+- [ ] `protected` instance variable
+Why: Interface instance state hold nahi karta, isliye uski har field automatically `public static final` constant hoti hai.
 :::
 
 ## Common mistakes

@@ -48,6 +48,14 @@ Encapsulation is the lock on the vault (`private int notes` so nobody can set `n
 
 Look at `use(Machine machine)` calling `machine.press()`. Notice that `use` never mentions `Atm` or `Counter` by name. Polymorphism is the runtime mechanism that dispatches `press()` to the right subclass, while **abstraction** is the design decision to make `use` depend only on the general `Machine` contract. Java later formalizes this exact idea with `abstract` classes and `interface`s.
 
+:::check
+Q: What is the main goal of abstraction?
+- [ ] Making every field `public`
+- [x] Exposing what an operation does (contract) while hiding how it works internally
+- [ ] Running Java without a `main` method
+Why: Abstraction decouples callers from internal details so implementations can change without breaking callers.
+:::
+
 ## Example
 
 First, see how `Atm` hides the note-counting math inside `withdraw(int rupees)`.
@@ -237,6 +245,14 @@ An `Atm` starts with `5` notes and you call `withdraw(100)` once. What prints, a
 
 :::answer
 It prints `cash 100`. The caller does not know how many notes remain because `notes` is `private` and `withdraw` only returns the action outcome.
+:::
+
+:::check
+Q: If callers depend on a `PaymentGateway` contract and you swap `RazorpayGateway` for `StripeGateway`, what changes at call sites?
+- [ ] Every call site must be rewritten
+- [x] Only the object creation site; existing `pay()` calls stay the same
+- [ ] It causes a compile error
+Why: Callers program to the abstraction, not the concrete implementation class.
 :::
 
 ## Common mistakes

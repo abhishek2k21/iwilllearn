@@ -57,6 +57,14 @@ A few everyday methods trip people up when they assume they work like arrays or 
 - `substring(start, end)` includes `start` and stops right before `end` (`end` is exclusive).
 - `compareTo()` returns an `int` (`0` if equal, negative if smaller alphabetically, positive if larger)—never treat it as a `boolean`.
 
+:::check
+Q: What does `String s = "java"; s.toUpperCase(); System.out.println(s);` print?
+- [ ] `JAVA`
+- [x] `java`
+- [ ] Compile error
+Why: `String` is immutable, so `toUpperCase()` returns a new `String` without changing `s`.
+:::
+
 ## Example
 
 First, trace pooled literals, `new String`, `intern()`, and runtime concatenation in memory.
@@ -181,6 +189,14 @@ Suppose you write `String id = "  UPI  ".trim().toLowerCase();`. What is `id`, a
 
 :::answer
 `id` becomes `"upi"`, because `trim()` removes the spaces and returns `"UPI"`, and `toLowerCase()` returns `"upi"`. `"upi".equals(id)` returns `true`—and placing `"upi"` first keeps it safe from `NullPointerException` even if `id` were `null`.
+:::
+
+:::check
+Q: How should you compare the text content of two `String` objects?
+- [ ] `a == b`
+- [x] `a.equals(b)`
+- [ ] `a = b`
+Why: `==` compares object references in memory, whereas `.equals()` compares the actual characters.
 :::
 
 ## Common mistakes

@@ -68,6 +68,14 @@ public class AverageCast {
 74.2
 ```
 
+:::check
+Q: To get the exact average of 5 integer marks, how should you divide `sum`?
+- [ ] `sum / marks.length`
+- [x] `(double) sum / marks.length`
+- [ ] `marks.length / sum`
+Why: Casting `sum` to `double` preserves the decimal part instead of truncating it with integer division.
+:::
+
 ## Example
 
 Trace what `MarksReport` prints for the input `78 64 91 55 83` before looking at the output.
@@ -145,6 +153,14 @@ What would a mark of `39` print in the last loop, and what would `average` print
 
 :::answer
 A mark of `39` is less than `40`, so it already prints `fail`. If you delete `(double)`, `total / marks.length` becomes integer division: `371 / 5` prints `74` instead of `74.2`, though the grade would still happen to be `C`.
+:::
+
+:::check
+Q: When finding the maximum value in an array, what should `max` be initialized to?
+- [ ] Always `0`
+- [x] `marks[0]` (the first element)
+- [ ] `marks.length`
+Why: Starting at `marks[0]` works correctly even if all values in the array are negative.
 :::
 
 ## Common mistakes

@@ -56,6 +56,14 @@ Isi liye Java ka contract kehta hai: agar `a.equals(b)` `true` hai, to `a.hashCo
 
 Tez membership checks ke liye default `HashSet` rakho, jab aane ka order bachana ho tab `LinkedHashSet` lo, aur jab elements sorted chahiye ya range queries karni hon tab `TreeSet` use karo (dhyan rahe `TreeSet` ko `Comparable` ya `Comparator`—chapter 35 mein detail aayegi—chahiye; natural ordering par woh `null` reject karta hai, par `Comparator.nullsFirst(...)` jaisa `null`-allowing `Comparator` ek `null` accept karta hai).
 
+:::check
+Q: `Set<String> s = new HashSet<>(); s.add("a"); s.add("b"); s.add("a"); System.out.println(s.size());` kya print karega?
+- [ ] `3`
+- [x] `2`
+- [ ] Compile error
+Why: `Set` duplicate elements store nahi karta, isliye doosra `s.add("a")` `false` return karke ignore ho jata hai.
+:::
+
 ## Example
 
 Pehle dekhein `HashSet` duplicate IDs ko kaise ignore karta hai.
@@ -220,6 +228,14 @@ Ek `LinkedHashSet` mein `"Aman"`, phir `"Meera"`, aur phir `"Aman"` add hota hai
 
 :::answer
 `[Aman, Meera]`. `"Aman"` pehli jagah par rehta hai; duplicate `"Aman"` ignore ho jata hai aur end par nahi khisakta.
+:::
+
+:::check
+Q: Agar aapko unique elements sorted order mein chahiye hon, toh kaunsa `Set` implementation chunna chahiye?
+- [ ] `HashSet`
+- [x] `TreeSet`
+- [ ] `LinkedHashSet`
+Why: `HashSet` order nahi rakhta aur `LinkedHashSet` insertion order rakhta hai, jabki `TreeSet` elements ko sorted order mein rakhta hai.
 :::
 
 ## Common mistakes

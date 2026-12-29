@@ -56,6 +56,14 @@ That is why Java's contract states: if `a.equals(b)` is `true`, then `a.hashCode
 
 Use `HashSet` by default for fast membership checks, `LinkedHashSet` when you need to preserve arrival order, and `TreeSet` when elements must stay sorted or you need range queries (note that `TreeSet` requires `Comparable` or a `Comparator`—covered in chapter 35; it rejects `null` under natural ordering, though a `null`-allowing `Comparator` like `Comparator.nullsFirst(...)` accepts one `null`).
 
+:::check
+Q: What does `Set<String> s = new HashSet<>(); s.add("a"); s.add("b"); s.add("a"); System.out.println(s.size());` print?
+- [ ] `3`
+- [x] `2`
+- [ ] Compile error
+Why: A `Set` rejects duplicates, so the second `s.add("a")` returns `false` and the size stays `2`.
+:::
+
 ## Example
 
 First, see how `HashSet` ignores duplicate IDs.
@@ -220,6 +228,14 @@ A `LinkedHashSet` adds `"Aman"`, then `"Meera"`, then `"Aman"`. What does it pri
 
 :::answer
 `[Aman, Meera]`. `"Aman"` stays first; the duplicate `"Aman"` is ignored and does not move to the end.
+:::
+
+:::check
+Q: Which `Set` implementation keeps unique elements in sorted order?
+- [ ] `HashSet`
+- [x] `TreeSet`
+- [ ] `LinkedHashSet`
+Why: `HashSet` has no ordering guarantee and `LinkedHashSet` keeps insertion order, while `TreeSet` keeps elements sorted.
 :::
 
 ## Common mistakes

@@ -57,6 +57,14 @@ If a getter returns `int`, Java copies the number by value—changing the caller
 | State guarantee | None—any invalid value sticks | Invariants hold on every write |
 | Common pitfall | Putting checks only in `main` | Writing a blind setter (`marks = incoming`) |
 
+:::check
+Q: Why does encapsulation make fields `private` and expose `public` getters/setters?
+- [ ] To make the file longer
+- [x] To validate changes in setters and block invalid state (like negative balance)
+- [ ] Because `private` fields compile faster
+Why: Making fields `private` prevents direct outside mutation so setters can enforce invariants.
+:::
+
 ## Example
 
 First, `Wallet` blocks direct writes with `private` and ignores negative `add()` calls.
@@ -228,6 +236,14 @@ After `setMarks(86)` returns `true`, you call `setMarks(-1)` and then `line()`. 
 
 :::answer
 `setMarks(-1)` returns `false`, and `line()` still prints `Meera 86`. Because `-1 < 0`, the guard returns early without overwriting `marks`.
+:::
+
+:::check
+Q: If `setAge(int age)` starts with `if (age < 0) return;` and you call `setAge(-5)`, what happens to `age`?
+- [ ] It becomes `-5`
+- [x] It stays at its previous valid value
+- [ ] It resets to `0`
+Why: The guard clause returns early on invalid input, leaving the existing field untouched.
 :::
 
 ## Common mistakes

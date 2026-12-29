@@ -66,6 +66,14 @@ public class Clerk extends campus.Wallet {
 
 Real code mein fields ko `private` rakho, bahar dene wali APIs ko `public` class par `public` banao, same-package helpers ko package-private chhodo, aur `protected` ko rare subclass hooks ke liye bacha kar rakho.
 
+:::check
+Q: Agar ek member par koi access modifier nahi likha (default / package-private), toh use kaun access kar sakta hai?
+- [ ] Poori duniya ki sabhi classes
+- [x] Sirf usi package ke andar ki classes
+- [ ] Sirf subclasses (chahe alag package mein hon)
+Why: Package-private (no modifier) visibility sirf same package ke andar ki classes tak seemit hoti hai.
+:::
+
 ## Example
 
 Pehle, `campus` ki classes `private`, package-private (`balance`), `protected` (`marks`), aur `public` (`label()`) dikhati hain.
@@ -186,6 +194,14 @@ public class DeskApp {
 
 :::answer
 Compile nahi hoga kyunki package-private (`balance`) sirf `campus` mein visible hai. `balance` ko `public` karne ke bajay `Wallet` ko `public` class banao aur ek `public` getter method expose karo.
+:::
+
+:::check
+Q: `protected` aur package-private mein kya extra access milta hai?
+- [ ] `protected` sabhi packages mein har class ko dikhta hai
+- [x] `protected` same package ke alawa doosre package ki subclasses ko bhi dikhta hai
+- [ ] `protected` sirf usi class mein dikhta hai
+Why: `protected` same package ke saath-saath bahar ke packages mein inherit karne wali subclasses ko bhi access deta hai.
 :::
 
 ## Common mistakes

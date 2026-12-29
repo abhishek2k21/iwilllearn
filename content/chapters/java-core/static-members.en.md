@@ -62,6 +62,14 @@ Instance methods (`void enter()`) can freely read and update `static` fields (`i
 | Good fit for | Shared counters, `static final` constants | Per-object data (`name`, `balance`, `orderId`) |
 | Common pitfall | Storing per-user data that gets overwritten | Reading `a.inside` and assuming `a` owns it |
 
+:::check
+Q: If `Counter` has `static int count = 0;` and you create 3 `Counter` objects, how many copies of `count` exist?
+- [ ] 3 copies (one per object)
+- [x] Only 1 copy (shared at the class level)
+- [ ] 0 copies
+Why: A `static` field belongs to the class itself, so all instances share that single variable.
+:::
+
 ## Example
 
 First, two visitors share one `static` counter (`inside`) while keeping separate `name` fields.
@@ -193,6 +201,14 @@ Two `Visitor` objects (`Meera` and `Rahul`) each call `enter()` once, starting w
 
 :::answer
 `Visitor.inside` prints `2` because both `enter()` calls increment the same shared `static` slot. Meera's `name` stays `"Meera"` and Rahul's `name` stays `"Rahul"` because `name` is an instance field.
+:::
+
+:::check
+Q: Why can't a `static` method access an instance field like `this.name` directly?
+- [ ] `static` methods are always `private`
+- [x] A `static` method runs on the class without any `this` instance
+- [ ] Instance fields are deleted at runtime
+Why: Without an object reference, a `static` method has no `this` to look up instance fields on.
 :::
 
 ## Common mistakes

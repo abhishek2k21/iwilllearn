@@ -48,6 +48,14 @@ Encapsulation tijori par tala hai (`private int notes` taaki koi bahar se `notes
 
 `use(Machine machine)` ko dekho jo `machine.press()` call karta hai. Notice karo ki `use` kahin `Atm` ya `Counter` ka naam bhi nahi leta. Runtime par sahi subclass chalana **polymorphism** hai, jabki `use` ko sirf general `Machine` contract par depend rakhna **abstraction** hai. Aage Java isi idea ko `abstract` classes aur `interface`s se aur pakka banata hai.
 
+:::check
+Q: Abstraction ka main fayda kya hai?
+- [ ] Sabhi fields ko `public` banana
+- [x] Caller ko sirf "kya karna hai" (contract) dikhana aur andar ki details chhupana
+- [ ] Program ko bina `main` method ke chalana
+Why: Abstraction caller ko implementation details se decouple karta hai taaki andar ka code badalne par caller na toote.
+:::
+
 ## Example
 
 Pehle dekho ki `Atm` note-counting ka math `withdraw(int rupees)` ke andar kaise chhupata hai.
@@ -237,6 +245,14 @@ Ek `Atm` `5` notes se shuru hota hai aur aap ek baar `withdraw(100)` call karte 
 
 :::answer
 `cash 100` print hoga. Caller ko bache hue notes nahi pata chalte kyunki `notes` `private` hai aur `withdraw` sirf action ka outcome return karta hai.
+:::
+
+:::check
+Q: Agar `PaymentGateway` interface ya abstract contract ho aur aap `RazorpayGateway` se `StripeGateway` par switch karein, toh caller code mein kya badalna padega?
+- [ ] Har call site rewrite karni hogi
+- [x] Sirf object create karne wali jagah; baaki `pay()` calls unchanged rahengi
+- [ ] Compiler error aayega
+Why: Caller abstraction (`PaymentGateway`) par depend karta hai, kisi ek concrete implementation par nahi.
 :::
 
 ## Common mistakes

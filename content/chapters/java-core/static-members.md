@@ -62,6 +62,14 @@ Instance methods (`void enter()`) aaram se `static` fields (`inside = inside + 1
 | Kiske liye sahi | Shared counters, `static final` constants | Per-object data (`name`, `balance`, `orderId`) |
 | Common pitfall | Per-user data rakhna jo overwrite ho jaaye | `a.inside` dekh kar maanna ki `a` uska malik hai |
 
+:::check
+Q: Agar `Counter` class mein `static int count = 0;` hai aur aap 3 `Counter` objects banate ho, toh `count` ki kitni copies banengi?
+- [ ] 3 copies (har object ke liye ek)
+- [x] Sirf 1 copy (class ke paas shared)
+- [ ] 0 copies
+Why: `static` field class se judi hoti hai aur sabhi objects ke beech ek hi copy share hoti hai.
+:::
+
 ## Example
 
 Pehle, do visitors ek `static` counter (`inside`) share karte hain jabki unke `name` fields alag rehte hain.
@@ -193,6 +201,14 @@ Do `Visitor` objects (`Meera` aur `Rahul`) ek-ek baar `enter()` call karte hain,
 
 :::answer
 `Visitor.inside` `2` print karega kyunki dono `enter()` calls usi ek shared `static` slot ko badhate hain. Meera ka `name` `"Meera"` aur Rahul ka `name` `"Rahul"` rahega kyunki `name` instance field hai.
+:::
+
+:::check
+Q: `static` method ke andar se seedha non-static instance field (jaise `this.name`) kyun access nahi kar sakte?
+- [ ] `static` methods private hote hain
+- [x] `static` method bina kisi object ke class par chalta hai, isliye uske paas `this` nahi hota
+- [ ] Non-static fields compile nahi hote
+Why: `static` context kisi specific instance se juda nahi hota, isliye instance field access karne ke liye object reference chahiye.
 :::
 
 ## Common mistakes

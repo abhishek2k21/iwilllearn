@@ -55,6 +55,14 @@ Finally, `sameId(LibraryCard other)` uses `id.equals(other.id)` instead of `==`.
 | Performance or memory | Allocates a new object on `+` in a loop | Edits in one buffer | Same edits, plus lock overhead |
 | Common pitfall | `slip = slip + title` on every book | Forgetting `toString()` at the end | Paying lock cost on single-threaded code |
 
+:::check
+Q: In the Library Card project, keeping `issuedCount` `private` and changing it only via `issueBook()` and `returnBook()` enforces which principle?
+- [ ] Inheritance
+- [x] Encapsulation — preventing outside code from setting invalid counts
+- [ ] Polymorphism
+Why: Hiding the field ensures every update passes through methods that check borrow limits.
+:::
+
 ## Example
 
 ### How all the pieces connect into one build
@@ -361,6 +369,14 @@ Suppose Meera's card (`id = "L18"`) currently holds only `"Java"`. What does `sl
 
 :::answer
 `slip()` returns `Meera L18 | Java`. Calling `sameId` against another card whose id is `"L18"` returns `true`, even if that card is a separate object with a slightly different name, whereas `==` between the two cards returns `false`.
+:::
+
+:::check
+Q: If a card's max limit is `3` books and `3` are already issued, what should a 4th `issueBook()` call do?
+- [ ] Increment `issuedCount` to `4`
+- [x] Reject the issue and keep `issuedCount` at `3`
+- [ ] Reset `issuedCount` to `0`
+Why: The method must guard the invariant so the borrowed count never exceeds the card limit.
 :::
 
 ## Common mistakes

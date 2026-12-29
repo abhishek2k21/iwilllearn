@@ -55,6 +55,14 @@ Bahut log sirf kisi doosri class ka ek helper method udhaar lene ke liye `extend
 | Kab sahi hai | Jab child parent ki jagah use ho sake | Jab object bas koi value ya helper rakhta ho |
 | Common pitfall | Sirf ek helper method ke liye extend karna | Parent mein no-arg constructor na hone par `super(...)` bhoolna |
 
+:::check
+Q: Java mein ek class `extends` keyword ke saath ek saath kitni classes ko inherit kar sakti hai?
+- [ ] Jitni chahe utni classes
+- [x] Sirf ek class (single class inheritance)
+- [ ] Do classes
+Why: Diamond ambiguity se bachne ke liye Java classes mein sirf single inheritance (`extends` one class) allow karta hai.
+:::
+
 ## Example
 
 Pehle, `StaffCard` `MessCard` se `label()` inherit karta hai aur apna `desk` field wa `full()` method jodta hai.
@@ -194,6 +202,14 @@ Agar `StaffCard` mein sirf `StaffCard(String name, String desk)` ho, to `new Sta
 
 :::answer
 `new StaffCard("Meera")` compile nahi hoga kyunki `StaffCard` mein one-argument constructor nahi hai. `StaffCard(String name) { super(name); this.desk = "gate"; }` (ya `this(name, "gate");`) add karo, jismein `super(name)` ya `this(...)` line 1 par rahe.
+:::
+
+:::check
+Q: Subclass ke constructor ke andar `super(...)` kis kaam aata hai?
+- [ ] Subclass ko delete karne ke liye
+- [x] Parent class ke constructor ko call karke parent fields initialize karne ke liye
+- [ ] Method ko `static` banane ke liye
+Why: Subclass object banate waqt pehle parent part initialize hota hai, jiske liye `super(...)` parent constructor chalata hai.
 :::
 
 ## Common mistakes

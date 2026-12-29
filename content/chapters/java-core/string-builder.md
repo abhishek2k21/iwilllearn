@@ -48,6 +48,14 @@ Default `new StringBuilder()` `16` slots ke saath banta hai. Agar aap initial te
 
 Simple rule yeh hai: jab text fixed ho to `String` rakho, loops ya multiple steps mein text jodna ho to default `StringBuilder` chuno, aur `StringBuffer` sirf tab use karo jab multiple threads ek saath ek hi buffer ko mutate kar rahe hon. Yeh bhi yaad rakho ki `StringBuilder` ne `Object.equals()` override nahi kiya hai—isliye `sb1.equals(sb2)` text nahi balki object identity (`==`) check karta hai; text compare karne ke liye `.toString().equals(...)` lagao.
 
+:::check
+Q: Loop ke andar 10,000 baar text jodne ke liye `String +` ki jagah `StringBuilder` kyun use karte hain?
+- [ ] `StringBuilder` automatically thread-safe hota hai
+- [x] `StringBuilder` usi buffer ko badalta hai aur har step par naya `String` object nahi banata
+- [ ] `String +` loop ke andar compile nahi hota
+Why: `String +` har iteration mein naya object banata hai (`O(n^2)`), jabki `StringBuilder.append()` `O(n)` mein kaam karta hai.
+:::
+
 ## Example
 
 Pehle array ke names jodne ke liye `+` aur `StringBuilder` ko compare karo.
@@ -181,6 +189,14 @@ Ek `StringBuilder` mein `"idli"` hai. Aap `append(" vada")` call karke `toString
 
 :::answer
 Dono lines `idli vada` print karengi. `toString()` current `length()` characters ko ek naye `String` mein copy karta hai aur `StringBuilder` ko clear ya change nahi karta.
+:::
+
+:::check
+Q: `StringBuilder sb = new StringBuilder("ab"); sb.append("cd").reverse(); System.out.println(sb);` kya print karega?
+- [ ] `abcd`
+- [x] `dcba`
+- [ ] `ba`
+Why: `append("cd")` se `"abcd"` banta hai aur `reverse()` usi `StringBuilder` ko ulta karke `"dcba"` kar deta hai.
 :::
 
 ## Common mistakes

@@ -66,6 +66,14 @@ public class Clerk extends campus.Wallet {
 
 In practice, keep fields `private`, expose your external API on `public` classes with `public` methods, leave internal helpers package-private so other packages cannot depend on them, and save `protected` for intentional subclass hooks.
 
+:::check
+Q: When a class member has no access modifier (package-private), who can access it?
+- [ ] Any class in any package
+- [x] Only classes in the same package
+- [ ] Only subclasses in other packages
+Why: Package-private visibility restricts access to classes within the same package.
+:::
+
 ## Example
 
 First, classes in `campus` demonstrate `private`, package-private (`balance`), `protected` (`marks`), and `public` (`label()`).
@@ -186,6 +194,14 @@ public class DeskApp {
 
 :::answer
 It fails to compile because package-private (`balance`) is only visible inside `campus`. Make `Wallet` a `public` class and expose a `public` getter method instead of making `balance` `public`.
+:::
+
+:::check
+Q: What extra access does `protected` give compared to package-private?
+- [ ] Any class in any package can access it
+- [x] Subclasses in other packages can also access it, in addition to the same package
+- [ ] Only the declaring class can access it
+Why: `protected` grants same-package access plus inheritance access for subclasses in other packages.
 :::
 
 ## Common mistakes

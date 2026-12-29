@@ -48,6 +48,14 @@ Ab dhyan se dekho agar aap `Student rahul = meera;` likho to kya hoga. Yahan `ne
 
 Instance methods jaise `meera.line()` hamesha dot ke pehle wale object par chalte hain—isi se `line()` ko pata chalta hai ki *kis* student ka `name` aur `marks` padhna hai. Kyunki `main` `static` hai, woh poori class ka hissa hai aur uska apna koi object nahi hota, isliye instance method call karne se pehle `new` se object banana padta hai. (Aur jab tak aap aage `this` nahi seekhte, parameters ka naam fields se alag rakho taaki `name = name;` jaisi galti na ho.)
 
+:::check
+Q: `Student s = new Student();` chalane par `s` variable mein kya store hota hai?
+- [ ] Poori `Student` class ka code
+- [x] Heap mein bane naye `Student` object ka reference
+- [ ] Sirf ek `int` value
+Why: `new Student()` heap par object banata hai aur `s` us object ka reference hold karta hai.
+:::
+
 ## Example
 
 Pehle `new` se do independent `Student` objects banao aur dekho ki ek ko badalne par doosra unchanged rehta hai.
@@ -160,6 +168,14 @@ Maan lo aap likhte ho `Student a = new Student(); a.name = "Meera"; Student b = 
 
 :::answer
 `Rahul` print hoga. Kyunki `Student b = a;` ne `new Student()` chalane ke bajaye sirf reference copy kiya, isliye `a` aur `b` dono ek hi object ko refer kar rahe hain (conceptually heap memory mein).
+:::
+
+:::check
+Q: Agar `Student s = null;` ho aur aap `s.name` access karein, toh kya hoga?
+- [ ] Empty string `""` milegi
+- [x] `NullPointerException` aayegi
+- [ ] Compile error aayega
+Why: `null` reference kisi object ko point nahi karta, isliye us par field ya method call karne par `NullPointerException` throw hota hai.
 :::
 
 ## Common mistakes

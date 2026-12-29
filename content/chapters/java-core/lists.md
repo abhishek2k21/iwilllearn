@@ -64,6 +64,14 @@ while (it.hasNext()) {
 
 `Arrays.asList(array)` se bhi savdhan rehna: yeh array ko growable `ArrayList` mein copy **nahi** karta. Yeh usi purane array par ek fixed-size `List` view bana deta hai—`set` seedha array ko badalta hai, jabki `add` ya `remove` `UnsupportedOperationException` throw karta hai. Growable list chahiye to `new ArrayList<>(Arrays.asList(array))` mein wrap karo.
 
+:::check
+Q: `List<String> list = new ArrayList<>();` mein index se element padhne (`list.get(5)`) ki speed `ArrayList` aur `LinkedList` mein kaisi hoti hai?
+- [ ] Dono mein `O(1)`
+- [x] `ArrayList` mein `O(1)` aur `LinkedList` mein `O(n)`
+- [ ] `LinkedList` mein `O(1)` aur `ArrayList` mein `O(n)`
+Why: `ArrayList` backing array use karta hai isliye seedha index jump karta hai, jabki `LinkedList` ko node-by-node chalna padta hai.
+:::
+
 ## Example
 
 Pehle dekhein `ArrayList` `add`, `set`, `contains`, `indexOf`, aur `remove` kaise handle karti hai.
@@ -264,6 +272,14 @@ visit B
 ```
 
 - Doosre loop ne `"C"` kabhi visit nahi kiya aur koi exception bhi nahi aaya: remove ke baad `size()` `2` ho gaya, isliye `hasNext()` ek step pehle hi `false` de gaya.
+
+:::check
+Q: `List<Integer> nums = List.of(1, 2, 3); nums.add(4);` chalane par kya hoga?
+- [ ] List `[1, 2, 3, 4]` ban jayegi
+- [x] `UnsupportedOperationException` throw hogi
+- [ ] `4` ignore ho jayega
+Why: `List.of(...)` unmodifiable list return karta hai, jismein `add`, `remove`, ya `set` karne par `UnsupportedOperationException` aati hai.
+:::
 
 ## Common mistakes
 

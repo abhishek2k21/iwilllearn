@@ -51,6 +51,14 @@ try (Gate gate = new Gate()) {
 
 Notice there is no manual `finally` block needed here—Java generates the close call for you when execution leaves `try`.
 
+:::check
+Q: How does the compiler treat checked exceptions (`IOException`) differently from unchecked exceptions (`NullPointerException`)?
+- [ ] Both must be wrapped in `try-catch`
+- [x] Checked exceptions must be caught or declared with `throws` at compile time; unchecked ones do not
+- [ ] Unchecked exceptions cannot be caught
+Why: The compiler enforces handling or `throws` for checked exceptions, while `RuntimeException` subclasses are unchecked.
+:::
+
 ## Example
 
 First, `pay(-5)` throws a checked `BadFee` exception, handled by `catch`, followed by `finally`.
@@ -192,6 +200,14 @@ If `pay(40)` is called inside the same `try / catch / finally` block as `FeeChec
 
 :::answer
 It prints `40` followed by `done`. `pay(40)` succeeds so `catch` is skipped, and `finally` runs on both normal and exception exits (except on `System.exit(...)`, a JVM crash, or the process being killed).
+:::
+
+:::check
+Q: In `try { return 1; } finally { System.out.print("F"); }`, does `"F"` print?
+- [ ] No, `return` exits immediately before `finally`
+- [x] Yes, `finally` runs before the method returns `1`
+- [ ] Compile error
+Why: `finally` always runs for cleanup whether the `try` block returns normally or throws an exception.
 :::
 
 ## Common mistakes

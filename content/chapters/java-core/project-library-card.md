@@ -55,6 +55,14 @@ Aakhir mein `sameId(LibraryCard other)` `==` ke bajay `id.equals(other.id)` use 
 | Speed ya memory | Loop mein `+` karne par har baar naya object | Ek hi buffer mein edits | Wahi edits, plus lock ka overhead |
 | Common pitfall | Har kitaab par `slip = slip + title` | Aakhir mein `toString()` bhoolna | Single-threaded code mein lock ka kharch |
 
+:::check
+Q: Library Card project mein `issuedCount` ko `private` rakh kar sirf `issueBook()` aur `returnBook()` methods se badalna kis rule ko enforce karta hai?
+- [ ] Inheritance
+- [x] Encapsulation — taaki koi bahar se direct negative ya limit se zyada count set na kar sake
+- [ ] Polymorphism
+Why: State ko `private` rakhne aur methods ke through update karne se business rules (jaise max borrow limit) safe rehte hain.
+:::
+
 ## Example
 
 ### Sab mila kar ek program kaise banta hai
@@ -361,6 +369,14 @@ Maan lo Meera ke card (`id = "L18"`) par abhi sirf `"Java"` hai. `slip()` kya re
 
 :::answer
 `slip()` `Meera L18 | Java` return karega. Doosre card par `sameId` `true` return karega chahe woh alag object ho aur naam thoda alag ho, jabki dono cards par `==` `false` dega.
+:::
+
+:::check
+Q: Agar ek student ki card limit `3` books hai aur usne pehle se `3` books issue kar rakhi hain, toh 4th `issueBook()` call par kya hona chahiye?
+- [ ] Count `4` ho jana chahiye
+- [x] Request reject honi chahiye aur count `3` hi rehna chahiye
+- [ ] Count `0` par reset hona chahiye
+Why: Domain invariant ("max 3 books") tabhi sach rehta hai jab method limit check karke extra issue ko block kare.
 :::
 
 ## Common mistakes

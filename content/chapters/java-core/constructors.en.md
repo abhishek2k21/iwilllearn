@@ -54,6 +54,14 @@ The moment you write **even one** constructor of your own, that free default van
 
 Sometimes you want to create a `Student` with just a name (defaulting `year` to `1`), and other times you want to pass both `name` and `year`. Just like methods, you can write multiple constructors in the same class as long as their parameter lists differ. The compiler looks at the arguments inside `new Student(...)` and picks the matching constructor at compile time. (In the next chapter, you will see how one constructor can call another using `this(...)` so you do not have to repeat assignments.)
 
+:::check
+Q: Once you write a parameterized constructor `Book(String title)`, does Java still generate a default no-arg constructor `Book()`?
+- [ ] Yes, Java always generates one
+- [x] No, you must write `Book()` explicitly if you still need it
+- [ ] Only for `static` classes
+Why: The compiler only inserts a default no-arg constructor when a class defines zero constructors.
+:::
+
 ## Example
 
 First, run a constructor that initializes both fields and prints `"ready"` before `new` returns.
@@ -179,6 +187,14 @@ You add `Student(String studentName, int studentMarks)` and then write `new Stud
 
 :::answer
 `new Student()` fails to compile because adding your own constructor removed the compiler's automatic zero-arg constructor. Either pass the required arguments (`new Student("Meera", 0)`) or explicitly add a `Student()` constructor.
+:::
+
+:::check
+Q: Why does a constructor have no return type (not even `void`)?
+- [ ] Return types are optional on constructors
+- [x] A constructor initializes a new instance and uses the class name without a return type
+- [ ] Adding `void` makes it `static`
+Why: Adding `void` turns it into an ordinary method instead of a constructor.
 :::
 
 ## Common mistakes

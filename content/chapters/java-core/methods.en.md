@@ -59,6 +59,14 @@ Trace this carefully: when you pass an `int` like `marks = 40`, the method gets 
 
 So if a caller needs an updated `int` or `String`, return the new value; only mutate a passed array or `StringBuilder` when sharing that object is intentional.
 
+:::check
+Q: If a method only prints output and returns no value, what must its return type be?
+- [ ] `int`
+- [x] `void`
+- [ ] `null`
+Why: `void` tells Java the method does not return a value to its caller.
+:::
+
 ## Example
 
 First, split a bill using value-returning methods (`share`, `leftOver`) and a `void` helper (`announce`).
@@ -178,6 +186,14 @@ What do `share(100, 4)` and `leftOver(100, 4)` return?
 
 :::answer
 `share(100, 4)` returns `25` and `leftOver(100, 4)` returns `0`. Neither method prints anything on its own—it is up to the caller to print, store, or combine the returned `int`.
+:::
+
+:::check
+Q: Given `static void bump(int x) { x = x + 10; }`, what does `int a = 5; bump(a); System.out.println(a);` print?
+- [ ] `15`
+- [x] `5`
+- [ ] `10`
+Why: Java passes primitive arguments by value, so `bump` modifies its own copy `x`, leaving `a` as `5`.
 :::
 
 ## Common mistakes

@@ -68,6 +68,14 @@ public class AverageCast {
 74.2
 ```
 
+:::check
+Q: Marks Report mein sabhi 5 marks ka average nikalne ke liye sum ko kis type mein divide karna chahiye?
+- [ ] `sum / marks.length` (`int` division)
+- [x] `(double) sum / marks.length`
+- [ ] `marks.length / sum`
+Why: `(double) sum` karne se decimal part bacha rehta hai, warna `int` division decimal kaat deta hai.
+:::
+
 ## Example
 
 Input `78 64 91 55 83` ke liye pehle khud trace karo ki kya print hoga, phir code dekho.
@@ -145,6 +153,14 @@ Agar kisi subject mein `39` marks aayein to aakhri loop kya print karega, aur `(
 
 :::answer
 `39` `40` se kam hai, isliye woh subject `fail` print karega. Agar aap `(double)` hata do, to `total / marks.length` integer division ban jayega: `371 / 5` `74` print karega, `74.2` nahi (halanki grade phir bhi `C` hi rahega).
+:::
+
+:::check
+Q: Array ke sabhi elements mein se sabse bada number dhundhne ke liye `max` ko shuru mein kis value par set karte hain?
+- [ ] `0` (hamesha zero)
+- [x] `marks[0]` (pehle element par)
+- [ ] `marks.length`
+Why: `marks[0]` se start karne par negative numbers wale arrays mein bhi sahi maximum milta hai.
 :::
 
 ## Common mistakes

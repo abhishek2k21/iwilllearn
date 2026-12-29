@@ -53,6 +53,14 @@ Bas ek pakka rule yaad rakho: `this(...)` constructor ka **sabse pehla statement
 | `this.` kab zaroori hai | Jab parameter ya local field ko shadow kare | Caller ka input padhne ke liye |
 | Common pitfall | `this.` chhod kar field ko `null` chhodna | Maanna ki seedha `name` ab bhi field hai |
 
+:::check
+Q: Constructor `User(String name)` ke andar `name = name;` likhne par field kyun nahi set hoti?
+- [ ] Parameter `name` read-only hota hai
+- [x] Dono `name` parameter ko hi refer karte hain; field ke liye `this.name = name;` likhna padta hai
+- [ ] Java constructor mein assignment allow nahi karta
+Why: Local parameter field ko shadow kar leta hai, isliye current object ki field dikhane ke liye `this.name` zaroori hai.
+:::
+
 ## Example
 
 Pehle, `this` constructor mein parameter shadowing solve karta hai.
@@ -172,6 +180,14 @@ Agar constructor `Student(String name) { name = name; }` likha ho aur aap `new S
 
 :::answer
 Field `null` rahega kyunki dono taraf seedha `name` parameter ko point karta hai. Fix `this.name = name;` hai, jo parameter ki value object ke field mein store karta hai.
+:::
+
+:::check
+Q: Ek constructor se usi class ke doosre overloaded constructor ko call karne ke liye `this(...)` kahan likhna hota hai?
+- [ ] Constructor ke end mein
+- [x] Constructor ki sabse pehli statement ke roop mein
+- [ ] Kisi bhi line par chal jata hai
+Why: Java rule ke mutabik `this(...)` constructor chaining call hamesha constructor ki pehli line par honi chahiye.
 :::
 
 ## Common mistakes

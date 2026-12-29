@@ -81,6 +81,14 @@ Because fields do not go through the runtime vtable, `javac` binds `card.kind` d
 
 If `Pass` and `StaffPass` both declare `static String type()`, the child version **hides** the parent version; it does not override it. Static methods belong to the class, not to an object, so there is no dynamic dispatch. The call is resolved at compile time from the **reference type**: `Pass card = new StaffPass(); card.type()` runs `Pass.type()`. Always call static methods through the class name (`StaffPass.type()`) to avoid this confusion.
 
+:::check
+Q: Given `Parent p = new Child(); p.speak();` where `Child` overrides `speak()`, which method runs?
+- [ ] `Parent.speak()`
+- [x] `Child.speak()`
+- [ ] Compile error
+Why: Runtime polymorphism (dynamic dispatch) selects the method based on the actual `Child` object, not the `Parent` reference.
+:::
+
 ## Example
 
 Let's trace runtime dispatch first: two `Pass` variables hold different objects on the heap, and `gate()` picks the right body automatically.
@@ -282,6 +290,14 @@ Given `Pass card = new StaffPass();`, where `StaffPass` overrides `gate()` to re
 
 :::answer
 `card.gate()` prints `staff` (methods follow the runtime object), and `card.kind` prints `student` (fields follow the compile-time variable type `Pass`).
+:::
+
+:::check
+Q: How do method overloading and overriding differ?
+- [ ] Overloading resolves at runtime, overriding at compile time
+- [x] Overloading resolves at compile time by parameters; overriding resolves at runtime by object type
+- [ ] Both require different return types
+Why: Overloading uses static binding on parameter signatures, while overriding uses dynamic dispatch on the runtime instance.
 :::
 
 ## Common mistakes

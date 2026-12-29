@@ -51,6 +51,14 @@ try (Gate gate = new Gate()) {
 
 Yahan alag se `finally` likhne ki zaroorat hi nahi—`try` block se bahar nikalte hi Java khud `close()` chala deta hai.
 
+:::check
+Q: Checked exception (jaise `IOException`) aur unchecked exception (jaise `NullPointerException`) mein compiler ka kya rule alag hai?
+- [ ] Dono ko `try-catch` karna zaroori hai
+- [x] Checked exception ko compile time par `try-catch` ya `throws` se handle karna zaroori hai, unchecked ko nahi
+- [ ] Unchecked exception `try-catch` mein nahi aa sakti
+Why: Compiler checked exceptions ke liye handling ya `throws` enforce karta hai, jabki `RuntimeException` subclasses par aisa check nahi lagta.
+:::
+
 ## Example
 
 Pehle, `pay(-5)` checked `BadFee` exception throw karta hai, jise `catch` handle karta hai aur phir `finally` chalta hai.
@@ -192,6 +200,14 @@ Agar `FeeCheck` ke usi `try / catch / finally` block mein `pay(40)` call ho, to 
 
 :::answer
 `40` aur phir `done` print hoga. `pay(40)` succeed karta hai isliye `catch` skip hota hai, aur `finally` normal aur exception dono paths par chalta hai (`System.exit(...)`, JVM crash ya process kill chhod kar).
+:::
+
+:::check
+Q: `try { return 1; } finally { System.out.print("F"); }` chalane par kya `"F"` print hoga?
+- [ ] Nahi, `return` se pehle hi method khatam ho jayega
+- [x] Haan, `finally` block `return` complete hone se pehle zaroor chalta hai
+- [ ] Compile error aayega
+Why: Chahe `try` mein `return` ho ya exception throw ho, `finally` block cleanup ke liye hamesha execute hota hai.
 :::
 
 ## Common mistakes

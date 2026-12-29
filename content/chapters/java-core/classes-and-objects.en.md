@@ -48,6 +48,14 @@ Now watch what happens if you write `Student rahul = meera;`. There is no `new` 
 
 Instance methods like `meera.line()` always run on the object placed before the dot—that is how `line()` knows *which* student's `name` and `marks` to read. Because `main` is `static`, it belongs to the class as a whole and has no object of its own, so you must create an instance with `new` before calling any instance method. (Also avoid naming parameters the exact same as fields like `name = name;` until you learn `this` in the next chapters.)
 
+:::check
+Q: When `Student s = new Student();` runs, what does the variable `s` hold?
+- [ ] The entire `Student` class source code
+- [x] A reference to the new `Student` object in memory
+- [ ] Only an `int` value
+Why: `new Student()` allocates the object on the heap and stores its reference in `s`.
+:::
+
 ## Example
 
 First, create two independent `Student` objects with `new` and verify that updating one leaves the other untouched.
@@ -160,6 +168,14 @@ Suppose you write `Student a = new Student(); a.name = "Meera"; Student b = a; b
 
 :::answer
 `Rahul` prints. Because `Student b = a;` only copied the reference rather than calling `new Student()`, both `a` and `b` refer to the exact same object (conceptually in heap memory).
+:::
+
+:::check
+Q: What happens at runtime if `Student s = null;` and you access `s.name`?
+- [ ] It returns an empty string `""`
+- [x] It throws `NullPointerException`
+- [ ] It fails to compile
+Why: A `null` reference points to no object, so reading a field or calling a method on it throws `NullPointerException`.
 :::
 
 ## Common mistakes

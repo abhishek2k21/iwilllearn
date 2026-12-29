@@ -54,6 +54,14 @@ Par jaise hi aapne apna **ek bhi** constructor likh diya, woh free wala default 
 
 Kai baar aap chahte ho ki `Student` sirf naam se ban jaaye (aur `year` apne aap `1` ho), aur kabhi naam aur `year` dono pass hon. Methods ki tarah aap ek class mein alag parameter lists wale multiple constructors likh sakte ho. Compiler `new Student(...)` ke arguments dekh kar compile time par hi sahi constructor chun leta hai. (Agle chapter mein aap `this(...)` se ek constructor ko doosre se chain karna seekhoge taaki assignments repeat na karne padein.)
 
+:::check
+Q: Agar aapne class mein ek parameterized constructor `Book(String title)` likh diya, toh kya Java default zero-arg constructor `Book()` khud banayega?
+- [ ] Haan, Java hamesha zero-arg constructor banata hai
+- [x] Nahi, agar chahiye toh `Book()` alag se likhna padega
+- [ ] Sirf `static` classes mein banata hai
+Why: Jab aap khud koi constructor likh dete ho, toh compiler automatic default no-arg constructor nahi deta.
+:::
+
 ## Example
 
 Pehle ek constructor chalao jo dono fields set kare aur `new` return hone se pehle `"ready"` print kare.
@@ -179,6 +187,14 @@ Aap `Student(String studentName, int studentMarks)` add karte ho aur phir `new S
 
 :::answer
 `new Student()` compile nahi hoga kyunki apna constructor likhne se compiler ka automatic zero-arg constructor hat gaya. Ya to required arguments pass karo (`new Student("Meera", 0)`) ya khud ek `Student()` constructor add karo.
+:::
+
+:::check
+Q: Constructor ki pehli line mein return type (jaise `void` ya `int`) kyun nahi hota?
+- [ ] Constructor return type optional hota hai
+- [x] Constructor ka kaam naye object ko initialize karna hai, aur uska naam class ke naam se match hota hai
+- [ ] Return type lagane se `static` ban jata hai
+Why: Agar aap constructor par `void` likh doge, toh Java use normal method maanne lagega, constructor nahi.
 :::
 
 ## Common mistakes

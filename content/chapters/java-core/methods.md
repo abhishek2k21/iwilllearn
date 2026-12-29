@@ -59,6 +59,14 @@ Ise dhyan se trace karo: jab aap `marks = 40` pass karte ho, to method ko `40` k
 
 Isliye jab caller ko naya `int` ya `String` chahiye ho to `return` karo; array ya `StringBuilder` ko tabhi mutate karo jab shared object badalna aapka irada ho.
 
+:::check
+Q: Agar ek method koi value wapas nahi bhejta aur sirf print karta hai, toh uska return type kya hoga?
+- [ ] `int`
+- [x] `void`
+- [ ] `null`
+Why: `void` ka matlab hai ki method caller ko koi value return nahi karega.
+:::
+
 ## Example
 
 Pehle value-returning methods (`share`, `leftOver`) aur `void` helper (`announce`) se bill split karo.
@@ -178,6 +186,14 @@ Har call ko trace karo: `bump(marks)` ne apni local copy ko `45` kiya, jisse `ma
 
 :::answer
 `share(100, 4)` `25` aur `leftOver(100, 4)` `0` return karta hai. Dono khud kuch print nahi karte—caller decide karta hai ki returned `int` ko print karna hai, store karna hai, ya aage use karna hai.
+:::
+
+:::check
+Q: `static void bump(int x) { x = x + 10; }` ko `int a = 5; bump(a);` ke saath chalane par `a` kya print karega?
+- [ ] `15`
+- [x] `5`
+- [ ] `10`
+Why: Java pass-by-value hai, isliye `bump` ko `a` ki copy milti hai aur `a` unchanged rehta hai.
 :::
 
 ## Common mistakes

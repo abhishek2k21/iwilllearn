@@ -57,6 +57,14 @@ Kuch rozmarra ke methods par aksar log galti kar dete hain:
 - `substring(start, end)` `start` ko shamil karta hai aur `end` se ek pehle ruk jaata hai (`end` exclusive hai).
 - `compareTo()` `int` return karta hai (equal par `0`, chhota hone par negative, bada hone par positive)—ise `boolean` mat samjho.
 
+:::check
+Q: `String s = "java"; s.toUpperCase(); System.out.println(s);` kya print karega?
+- [ ] `JAVA`
+- [x] `java`
+- [ ] Compile error
+Why: `String` immutable hota hai, isliye `s.toUpperCase()` naya `String` banata hai aur `s` ko nahi badalta.
+:::
+
 ## Example
 
 Pehle memory mein pooled literals, `new String`, `intern()`, aur runtime `+` ko trace karo.
@@ -181,6 +189,14 @@ Agar aap likho `String id = "  UPI  ".trim().toLowerCase();`, to `id` kya hoga a
 
 :::answer
 `id` `"upi"` banega, kyunki `trim()` spaces hata kar `"UPI"` deta hai aur `toLowerCase()` use `"upi"` bana deta hai. `"upi".equals(id)` `true` return karega—aur `"upi"` ko pehle rakhne se `id` `null` hone par bhi `NullPointerException` nahi aayega.
+:::
+
+:::check
+Q: Do `String` objects ka text content compare karne ke liye kya use karna chahiye?
+- [ ] `a == b`
+- [x] `a.equals(b)`
+- [ ] `a = b`
+Why: `==` memory references compare karta hai, jabki `.equals()` characters ka actual content check karta hai.
 :::
 
 ## Common mistakes

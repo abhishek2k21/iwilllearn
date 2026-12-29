@@ -53,6 +53,14 @@ One strict rule applies here: `this(...)` **must be the very first statement** i
 | When `this.` is needed | When a parameter or local shadows the field | Whenever reading caller input |
 | Common pitfall | Dropping `this.` and leaving the field `null` | Thinking bare `name` still reads the field |
 
+:::check
+Q: Inside `User(String name)`, why does `name = name;` fail to set the object's field?
+- [ ] Parameters are read-only
+- [x] Both `name` refer to the parameter; you need `this.name = name;` to target the field
+- [ ] Constructors cannot assign fields
+Why: The parameter shadows the field name, so `this.name` is required to refer to the current object's field.
+:::
+
 ## Example
 
 First, `this` resolves parameter shadowing in a constructor.
@@ -172,6 +180,14 @@ If a constructor is written as `Student(String name) { name = name; }` and you c
 
 :::answer
 The field stays `null` because bare `name` on both sides refers to the parameter. The fix is `this.name = name;`, which writes the parameter's value into the object's field.
+:::
+
+:::check
+Q: Where must `this(...)` appear when one constructor calls another constructor in the same class?
+- [ ] At the end of the constructor
+- [x] As the very first statement in the constructor
+- [ ] Anywhere inside the constructor
+Why: Java requires explicit constructor chaining with `this(...)` to be the first statement.
 :::
 
 ## Common mistakes

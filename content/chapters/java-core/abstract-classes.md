@@ -61,6 +61,14 @@ Jab `bus.line()` chalta hai, to execution `Ticket.line()` ke andar jaata hai, `t
 
 Shared fields, constructors, aur common skeleton (`line()`) ko `abstract` parent mein rakho, aur sirf badalne wale step (`fare()`) ko `abstract` mark karo.
 
+:::check
+Q: Kya aap `new Shape()` likh kar ek `abstract class Shape` ka seedha object bana sakte ho?
+- [ ] Haan, agar usmein constructor ho
+- [x] Nahi, abstract class ko seedha instantiate nahi kiya ja sakta (compile error)
+- [ ] Sirf `main` method ke andar bana sakte ho
+Why: Abstract class adhoori (abstract methods wali) ho sakti hai, isliye sirf uski concrete subclass ka object ban sakta hai.
+:::
+
 ## Example
 
 Pehle dekho `Ticket` kaise `name` aur `line()` share karta hai, jabki `BusTicket` aur `MetroTicket` apna `fare()` dete hain.
@@ -200,6 +208,14 @@ Agar aap `class WalkTicket extends Ticket` bina `fare()` implement kiye add karo
 
 :::answer
 Compiler `WalkTicket` ko reject karega kyunki concrete subclass ko har inherited `abstract` method implement karna padta hai. `super(name)` call karne wala constructor aur `int fare() { return 0; }` add karo (ya agar instantiate nahi karna to `WalkTicket` ko `abstract` mark karo).
+:::
+
+:::check
+Q: Agar ek concrete subclass `Circle extends Shape` parent ke `abstract double area();` method ko implement na kare, toh kya hoga?
+- [ ] Runtime error aayega
+- [x] Compile error aayega (jab tak `Circle` ko bhi `abstract` na banaya jaye)
+- [ ] `area()` `0.0` return karega
+Why: Concrete subclass ko parent ke sabhi `abstract` methods ka body dena mandatory hota hai.
 :::
 
 ## Common mistakes

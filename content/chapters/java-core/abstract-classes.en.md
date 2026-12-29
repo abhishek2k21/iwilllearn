@@ -59,6 +59,14 @@ When `bus.line()` runs, execution enters `Ticket.line()`, reads `this.name`, and
 
 Put shared fields, constructors, and the common skeleton (`line()`) in the `abstract` parent, and mark only the varying step (`fare()`) `abstract`. (Access modifiers like `protected`/`private` are covered in detail in ch26—just recognize the names for now.)
 
+:::check
+Q: Can you instantiate an `abstract class Shape` directly with `new Shape()`?
+- [ ] Yes, if it defines a constructor
+- [x] No, abstract classes cannot be instantiated directly (compile error)
+- [ ] Only inside `main`
+Why: An abstract class may contain unimplemented abstract methods, so only a concrete subclass can be instantiated.
+:::
+
 ## Example
 
 First, trace how `Ticket` shares `name` and `line()`, while `BusTicket` and `MetroTicket` supply `fare()`.
@@ -198,6 +206,14 @@ If you add `class WalkTicket extends Ticket` without implementing `fare()`, what
 
 :::answer
 The compiler rejects `WalkTicket` because a concrete subclass must implement every inherited `abstract` method. Add a constructor calling `super(name)` and implement `int fare() { return 0; }` (or mark `WalkTicket` `abstract` if it shouldn't be instantiated).
+:::
+
+:::check
+Q: What happens if a concrete class `Circle extends Shape` omits the body for `abstract double area();`?
+- [ ] A runtime exception
+- [x] A compile error (unless `Circle` is also declared `abstract`)
+- [ ] `area()` returns `0.0` automatically
+Why: Every concrete subclass must implement all inherited abstract methods.
 :::
 
 ## Common mistakes

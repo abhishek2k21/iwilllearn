@@ -55,6 +55,14 @@ Beginners often reach for `extends` whenever they want to borrow a single helper
 | Best used when | Child must work anywhere parent works | Object just holds a value or helper |
 | Common pitfall | Extending just to reuse one utility method | Forgetting `super(...)` when parent has no empty constructor |
 
+:::check
+Q: How many classes can a Java class directly `extends` at the same time?
+- [ ] Any number of classes
+- [x] Only one class (single inheritance)
+- [ ] Up to two classes
+Why: Java allows single class inheritance to avoid multiple-inheritance ambiguity.
+:::
+
 ## Example
 
 First, `StaffCard` inherits `label()` from `MessCard` and adds its own `desk` field and `full()` method.
@@ -194,6 +202,14 @@ If `StaffCard` only defines `StaffCard(String name, String desk)`, what happens 
 
 :::answer
 `new StaffCard("Meera")` fails to compile because `StaffCard` has no one-argument constructor. Add `StaffCard(String name) { super(name); this.desk = "gate"; }` (or `this(name, "gate");`), keeping `super(name)` or `this(...)` on line 1.
+:::
+
+:::check
+Q: What does `super(...)` do inside a subclass constructor?
+- [ ] Deletes the parent class
+- [x] Calls the parent constructor to initialize inherited fields
+- [ ] Makes the constructor `static`
+Why: The parent part of the object must be initialized first, which `super(...)` triggers.
 :::
 
 ## Common mistakes

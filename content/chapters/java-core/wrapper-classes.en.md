@@ -54,6 +54,14 @@ Both parse a `String` like `"86"` and both throw `NumberFormatException` on bad 
 
 If you are doing arithmetic or loop counters, stay with primitive `int` and `parseInt`—you avoid heap allocations and `NullPointerException` altogether. Reach for `Integer` and `valueOf` only when you genuinely need `null` or a generic collection, and always compare wrapper objects with `.equals()`.
 
+:::check
+Q: Why does `ArrayList<int>` fail to compile while `ArrayList<Integer>` works?
+- [ ] `int` is deprecated
+- [x] Java generics only accept reference types (objects), not primitives
+- [ ] `Integer` always uses less memory than `int`
+Why: Generic type parameters cannot be primitives, so we use the wrapper class `Integer`.
+:::
+
 ## Example
 
 First, `127` hits the guaranteed `Integer` cache (`==` is `true`), while `128` gets separate objects on default JVM settings (`==` is `false`, but this result is not guaranteed by the spec).
@@ -135,6 +143,14 @@ Given `Integer a = 100; Integer b = 100; Integer c = 200; Integer d = 200;`, wha
 
 :::answer
 `a == b` prints `true` (`100` is cached), `c == d` prints `false` on default JVM settings (`200` is outside the guaranteed cache, so it usually gets distinct objects; a larger `-XX:AutoBoxCacheMax` could make it `true`), and `c.equals(d)` prints `true` (numeric values match).
+:::
+
+:::check
+Q: What does `Integer a = 200; Integer b = 200; System.out.println(a == b);` print?
+- [ ] `true`
+- [x] `false`
+- [ ] Compile error
+Why: Java caches `Integer` instances only for `-128` to `127`; `200` creates two distinct objects, so `==` is `false` (use `.equals()`).
 :::
 
 ## Common mistakes
