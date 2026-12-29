@@ -296,6 +296,6 @@ Official references on queues, dedup, and rate limiting behind this design:
 1. [Amazon SQS FIFO queues and deduplication](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html)
 2. [Amazon SNS push and SMS](https://docs.aws.amazon.com/sns/latest/dg/welcome.html)
 3. [PostgreSQL unique constraints](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS)
-4. [Redis rate limiting patterns](https://redis.io/docs/latest/develop/use/patterns/rate-limiting/)
+4. [Redis rate limiting patterns](https://redis.io/docs/latest/commands/incr/)
 5. [HTTP 429 Too Many Requests (RFC 6585)](https://www.rfc-editor.org/rfc/rfc6585.html)
 6. [MDN Push API](https://developer.mozilla.org/en-US/docs/Web/API/Push_API)

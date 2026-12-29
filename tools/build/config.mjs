@@ -11,7 +11,7 @@ export const ANALYTICS_CONFIG = {
   cfBeaconToken: process.env.LEARN_CF_BEACON || "",
   gaMeasurementId: process.env.LEARN_GA_ID || "",
 };
-export const COMMUNITY_URL = "https://github.com/abhishek2k21/iwilllearn/discussions";
+export const COMMUNITY_URL = "https://github.com/abhishek2k21/iwilllearn/issues";
 export const DRAFT = process.argv.includes("--draft");
 export const SKIP_JAVA = process.argv.includes("--no-java");
 
