@@ -122,8 +122,8 @@
       <p class="kicker"><a href="../">Next.js</a> · Chapter 4 of 8</p>
       <p class="lede">Server component menu padh kar HTML bhejta hai. loading, error, empty, aur ready alag hain. Secret browser tak nahi jaata. Client fetch tab jab user type kare.</p>
       <ul class="meta">
-        <li>16 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        <li>17 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept model — code run nahi hota</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=data">data</a> <a class="tag" href="../../../search/?tag=loading">loading</a> <a class="tag" href="../../../search/?tag=server">server</a></li>
       </ul>
@@ -150,7 +150,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-server-pe-padho">1. Server pe padho</a><ol><li><a href="#hi-11-server-component">1.1 Server component</a></li><li><a href="#hi-12-chaar-results">1.2 Chaar results</a></li></ol></li><li><a href="#hi-2-loadingjs">2. loading.js</a><ol><li><a href="#hi-21-segment">2.1 Segment</a></li><li><a href="#hi-22-errorjs">2.2 error.js</a></li></ol></li><li><a href="#hi-3-client-filter">3. Client filter</a><ol><li><a href="#hi-31-do-jagah">3.1 Do jagah</a></li><li><a href="#hi-32-stale-filter">3.2 Stale filter</a></li></ol></li><li><a href="#hi-4-kaise-bolein">4. Kaise bolein</a><ol><li><a href="#hi-41-do-sentences">4.1 Do sentences</a></li><li><a href="#hi-42-model">4.2 Model</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
-<p>Tools se pehle picture ka naam lo. Naam Server data hai. App router mein server component server pe data padh kar HTML mein rakh sakta hai, jo us content ka SSR hai. Swiggy menu server se ready:idli print kar sakta hai, jabki loading, error:timeout, aur empty alag screens rehti hain. Public menu ko sirf useEffect mein mat lao agar use pehle HTML mein chahiye. loading.js wait cover karti hai. error.js failure cover karti hai. Page khud empty ya list render karti hai. Yeh file concept-model hai. Bolte waqt server read ko chaar screens se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>Tools se pehle picture ka naam lo. Naam Server data hai. App router mein server component server pe data padh kar HTML mein rakh sakta hai, jo us content ka SSR hai. Swiggy menu server se ready:idli print kar sakta hai, jabki loading, error:timeout, aur empty alag screens rehti hain. Public menu ko sirf useEffect mein mat lao agar use pehle HTML mein chahiye. loading.js wait cover karti hai. error.js failure cover karti hai. Page khud empty ya list render karti hai. Neeche js files concept models hain; tsx files asli Next.js code hain. Bolte waqt server read ko chaar screens se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Khaali menu aur timeout ek hi error string share karte hain. User nahi jaan sakta ki retry kare ya kitchen mein dishes nahi. loading, error, empty, aur ready ko chaar results rakho. Swiggy ka sample chaar alag lines print karta hai taaki branches saaf rahein. Main menu server pe padhta hoon, aur loading, error, empty, aur ready ko alag UI mein render karta hoon.</p>
 <h2 id="hi-1-server-pe-padho"><a href="#hi-1-server-pe-padho" tabindex="-1">1. Server pe padho</a></h2>
 <h3 id="hi-11-server-component"><a href="#hi-11-server-component" tabindex="-1">1.1 Server component</a></h3>
@@ -171,6 +171,45 @@ console.log(readPlace(&quot;browser-secret&quot;));</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>read:server
 read:client
 rejected</code></pre></figure>
+<p>Is chapter ke tsx fences asli Next.js App Router code hain jo aap apne project mein rakh sakte ho, lekin yahan CI Next nahi chalati, isliye build inhe execute ya verify nahi karta. js fences runnable concept models hain, aur unka printed output check hota hai. Asli app mein yeh read ek async server component hai; menu aur offers ke independent fetches Promise.all se saath shuru hote hain, ek ke baad ek wait nahi karte, aur failed fetch error.tsx tak throw hota hai jabki khaali list sirf UI hai.</p>
+<figure class="code"><figcaption><span>app/menu/page.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>type Dish = { id: string; name: string; price: number };
+type Offer = { id: string; label: string };
+
+async function getJson&lt;T&gt;(url: string): Promise&lt;T&gt; {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+  return (await res.json()) as T;
+}
+
+// Async server component: this runs only on the server, so any
+// token used here never reaches the browser bundle.
+export default async function MenuPage() {
+  // Independent reads start together instead of one after another.
+  const [dishes, offers] = await Promise.all([
+    getJson&lt;Dish[]&gt;(&quot;https://api.example.com/menu&quot;),
+    getJson&lt;Offer[]&gt;(&quot;https://api.example.com/offers&quot;),
+  ]);
+
+  if (dishes.length === 0) return &lt;p&gt;No dishes today.&lt;/p&gt;;
+
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Menu&lt;/h1&gt;
+      &lt;ul&gt;
+        {offers.map((offer) =&gt; (
+          &lt;li key={offer.id}&gt;{offer.label}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+      &lt;ul&gt;
+        {dishes.map((dish) =&gt; (
+          &lt;li key={dish.id}&gt;
+            {dish.name} - Rs. {dish.price}
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></figure>
 <h3 id="hi-12-chaar-results"><a href="#hi-12-chaar-results" tabindex="-1">1.2 Chaar results</a></h3>
 <p>Tools se pehle picture ka naam lo. Naam Four results hai. Length se pehle status pe branch karo. loading, error, empty, aur ready chaar alag descriptions hain. Swiggy loading, error:timeout, empty, aur ready:idli print karta hai. Loading ke dauran initial khaali array ko khaali kitchen nahi dikhna chahiye. loading.js wait dikha sakti hai. Empty sentence success ke baad page mein hoti hai. Bolte waqt status ko length se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Timeout aur zero dishes dono Could not load menu render karte hain. Ek string yeh chhupati hai ki retry ka koi matlab hai ya nahi. Error pe retry. Zero dishes pe shant empty line. Bina dishes wala Swiggy kitchen timeout nahi hai. Error ko retry milta hai. Empty ka matlab request chali aur list zero hai.</p>
@@ -197,6 +236,39 @@ ready:idli</code></pre></figure>
 <h3 id="hi-21-segment"><a href="#hi-21-segment" tabindex="-1">2.1 Segment</a></h3>
 <p>Agar aap ek case dobara suna sako to samajh aa gaya hai ki A segment wait kya hai. loading.js us segment ke wait ko wrap karti hai taaki baaki layout screen pe reh sake. Swiggy header reh sakta hai jab app/orders/loading.js list ke liye chhota wait dikhaye. Root loading file mein poora blank mat rakho agar sirf ek segment slow ho. Server read khatam hone pe page loading UI ki jagah aa jaati hai. Bolte waqt segment ko layout se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Galat move likh lo, phir use badal do. Yeh isliye karo. Root loading.js har order click pe poori shop replace kar deta hai. Wait bahut upar tha, isliye header unmount ho jaata hai. loading.js ko slow page.js ke bagal mein rakho. Swiggy orders account layout ke andar wait kar sakte hain bina logo chhupaye. Main loading.js slow segment ke bagal mein rakhta hoon, poori app ke upar nahi.</p>
+<p>loading.tsx usi boundary ka segment-level version hai; page ke andar Suspense boundary sirf slow hisse ko stream karti hai, heading pehle render ho jaati hai.</p>
+<figure class="code"><figcaption><span>app/orders/page.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>import { Suspense } from &quot;react&quot;;
+
+type Order = { id: string; item: string };
+
+async function OrderList() {
+  const res = await fetch(&quot;https://api.example.com/orders&quot;, {
+    cache: &quot;no-store&quot;,
+  });
+  if (!res.ok) throw new Error(`Orders failed: ${res.status}`);
+  const orders = (await res.json()) as Order[];
+
+  if (orders.length === 0) return &lt;p&gt;No orders yet.&lt;/p&gt;;
+  return (
+    &lt;ul&gt;
+      {orders.map((order) =&gt; (
+        &lt;li key={order.id}&gt;{order.item}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}
+
+export default function OrdersPage() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Orders&lt;/h1&gt;
+      {/* Only this part waits; the heading above renders first. */}
+      &lt;Suspense fallback={&lt;p&gt;Loading orders...&lt;/p&gt;}&gt;
+        &lt;OrderList /&gt;
+      &lt;/Suspense&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></figure>
 <h3 id="hi-22-errorjs"><a href="#hi-22-errorjs" tabindex="-1">2.2 error.js</a></h3>
 <p>Pehle definition rakho, phir use asli screen pe baithao. Yeh definition error.js hai. error.js us segment ki unexpected failure ka UI hai, retry ke raaste ke saath. Swiggy error:timeout retry ke saath dikha sakta hai, aur not-found jab dish id maujood na ho. Jo retry safal na ho sake, jaise missing id, woh akela action nahi hona chahiye. Empty phir bhi page hai, error.js nahi. Bolte waqt error.js ko not-found se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Har thrown not-found catch hokar timeout ki tarah dikhta hai. User us dish ko retry karta hai jo kabhi thi hi nahi. Missing id ke liye not-found aur timeout ke liye error.js use karo. Jo Swiggy dish 999 maujood nahi use network timeout nahi dikhna chahiye. Timeout error.js hai jisme retry ho. Missing dish not-found hai. Zero dishes empty hai.</p>
@@ -212,7 +284,7 @@ ready:idli</code></pre></figure>
 <p>Agar aap ek case dobara suna sako to samajh aa gaya hai ki Two sentences kya hai. Ek sentence: menu server pe padi jaati hai taaki HTML mein ho. Doosri: loading, error, empty, aur ready alag hain. Swiggy ke chaar prints doosri sentence hain, aur read:server pehli hai. Yeh kaho ki secret server pe rehta hai. Agar woh typing poochein, client filter aur stale id jod do. Bolte waqt server read ko chaar states se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Galat move likh lo, phir use badal do. Yeh isliye karo. Jawab sirf data library ka naam leta hai aur empty chhod deta hai. Screen ko phir bhi chaar results render karne hain. States ka naam lo, phir woh jagah jahan aap padhte ho. Bina dishes ke Swiggy menu ko phir bhi empty sentence chahiye. Main server pe padhta hoon, aur loading, error, empty, aur ready ko alag render karta hoon.</p>
 <h3 id="hi-42-model"><a href="#hi-42-model" tabindex="-1">4.2 Model</a></h3>
-<p>Pehle definition rakho, phir use asli screen pe baithao. Yeh definition The stand-in hai. Stand-in yeh print karta hai ki aap kahan padhte ho aur kaun si screen dikhate ho. Woh kitchen API call nahi karta. MenuView.js aur ReadPlace.js Swiggy lesson files hain. timeout aur idli lesson labels hain, private menu nahi. App mein server component ready list ya empty message return karta hai, aur loading.js wait cover karti hai. Bolte waqt print ko live menu se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>Pehle definition rakho, phir use asli screen pe baithao. Yeh definition The stand-in hai. Stand-in yeh print karta hai ki aap kahan padhte ho aur kaun si screen dikhate ho. Woh kitchen API call nahi karta. MenuView.js aur ReadPlace.js Swiggy js model files hain. timeout aur idli lesson labels hain, private menu nahi. App mein server component ready list ya empty message return karta hai, aur loading.js wait cover karti hai. Bolte waqt print ko live menu se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Sample ko Swiggy ki internal timeout string ki tarah quote kar diya jaata hai. Yeh lesson ka shabd hai taaki branch dikhe. Kaho menu screen yeh chaar results dikha sakti hai. Swiggy menu ki picture hai, quoted payload nahi. Prints server menu aur uski chaar screens ke lesson labels hain.</p>
 <h2 id="hi-speak-it"><a href="#hi-speak-it" tabindex="-1">Speak it</a></h2>
 <p>Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.</p>
@@ -275,8 +347,8 @@ ready:idli</code></pre></figure>
       <p class="kicker"><a href="../">Next.js</a> · Chapter 4 of 8</p>
       <p class="lede">A server component reads the menu and sends HTML. loading, error, empty, and ready are separate. A secret does not reach the browser. A client fetch is for when the user types.</p>
       <ul class="meta">
-        <li>16 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        <li>17 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept model — code is not executed</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=data">data</a> <a class="tag" href="../../../search/?tag=loading">loading</a> <a class="tag" href="../../../search/?tag=server">server</a></li>
       </ul>
@@ -303,7 +375,7 @@ ready:idli</code></pre></figure>
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-read-on-the-server">1. Read on the server</a><ol><li><a href="#en-11-a-server-component">1.1 A server component</a></li><li><a href="#en-12-four-results">1.2 Four results</a></li></ol></li><li><a href="#en-2-loadingjs">2. loading.js</a><ol><li><a href="#en-21-the-segment">2.1 The segment</a></li><li><a href="#en-22-errorjs">2.2 error.js</a></li></ol></li><li><a href="#en-3-a-client-filter">3. A client filter</a><ol><li><a href="#en-31-two-places">3.1 Two places</a></li><li><a href="#en-32-a-stale-filter">3.2 A stale filter</a></li></ol></li><li><a href="#en-4-how-to-say-it">4. How to say it</a><ol><li><a href="#en-41-two-sentences">4.1 Two sentences</a></li><li><a href="#en-42-the-model">4.2 The model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
-<p>Give the picture a name before you touch the tools. The name is Server data. In the app router a server component can read data on the server and include it in the HTML, which is SSR of that content. A Swiggy menu can print ready:idli from the server, while loading, error:timeout, and empty stay different screens. Do not fetch the public menu only in useEffect if you want it in the first HTML. loading.js covers the wait. error.js covers failure. The page itself renders empty or the list. This file is a concept-model. When you speak, keep the server read separate from the four screens.</p>
+<p>Give the picture a name before you touch the tools. The name is Server data. In the app router a server component can read data on the server and include it in the HTML, which is SSR of that content. A Swiggy menu can print ready:idli from the server, while loading, error:timeout, and empty stay different screens. Do not fetch the public menu only in useEffect if you want it in the first HTML. loading.js covers the wait. error.js covers failure. The page itself renders empty or the list. The js files below are concept models; the tsx files are real Next.js code. When you speak, keep the server read separate from the four screens.</p>
 <p>Say the trap out loud so you can hear it. An empty menu and a timeout share one error string. The user cannot tell whether to retry or whether the kitchen has no dishes. Keep loading, error, empty, and ready as four results. Swiggy's sample prints four different lines so the branches stay obvious. I read the menu on the server, and I render loading, error, empty, and ready as different UI.</p>
 <h2 id="en-1-read-on-the-server"><a href="#en-1-read-on-the-server" tabindex="-1">1. Read on the server</a></h2>
 <h3 id="en-11-a-server-component"><a href="#en-11-a-server-component" tabindex="-1">1.1 A server component</a></h3>
@@ -324,6 +396,45 @@ console.log(readPlace(&quot;browser-secret&quot;));</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>read:server
 read:client
 rejected</code></pre></figure>
+<p>The tsx fences in this chapter are real Next.js App Router code for your own project, but CI here does not run Next, so they are not executed or verified by the build. The js fences are the runnable concept models, and their printed output is checked. In a real app this read is an async server component; the independent menu and offers fetches start together with Promise.all instead of waiting one after another, and a failed fetch throws to error.tsx while an empty list is just UI.</p>
+<figure class="code"><figcaption><span>app/menu/page.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>type Dish = { id: string; name: string; price: number };
+type Offer = { id: string; label: string };
+
+async function getJson&lt;T&gt;(url: string): Promise&lt;T&gt; {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+  return (await res.json()) as T;
+}
+
+// Async server component: this runs only on the server, so any
+// token used here never reaches the browser bundle.
+export default async function MenuPage() {
+  // Independent reads start together instead of one after another.
+  const [dishes, offers] = await Promise.all([
+    getJson&lt;Dish[]&gt;(&quot;https://api.example.com/menu&quot;),
+    getJson&lt;Offer[]&gt;(&quot;https://api.example.com/offers&quot;),
+  ]);
+
+  if (dishes.length === 0) return &lt;p&gt;No dishes today.&lt;/p&gt;;
+
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Menu&lt;/h1&gt;
+      &lt;ul&gt;
+        {offers.map((offer) =&gt; (
+          &lt;li key={offer.id}&gt;{offer.label}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+      &lt;ul&gt;
+        {dishes.map((dish) =&gt; (
+          &lt;li key={dish.id}&gt;
+            {dish.name} - Rs. {dish.price}
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></figure>
 <h3 id="en-12-four-results"><a href="#en-12-four-results" tabindex="-1">1.2 Four results</a></h3>
 <p>Give the picture a name before you touch the tools. The name is Four results. Branch on status before length. loading, error, empty, and ready are four different descriptions. Swiggy prints loading, error:timeout, empty, and ready:idli. An initial empty array during loading must not look like an empty kitchen. loading.js can show the wait. The empty sentence belongs in the page after success. When you speak, keep status separate from length.</p>
 <p>Say the trap out loud so you can hear it. Timeout and zero dishes both render Could not load menu. One string hides whether a retry makes sense. Retry on error. A calm empty line on zero dishes. A Swiggy kitchen with no dishes is not a timeout. Error gets a retry. Empty means the request worked and the list is zero.</p>
@@ -350,6 +461,39 @@ ready:idli</code></pre></figure>
 <h3 id="en-21-the-segment"><a href="#en-21-the-segment" tabindex="-1">2.1 The segment</a></h3>
 <p>One case you can retell is enough to show that you understand A segment wait. loading.js wraps the wait for that segment so the rest of the layout can stay on screen. A Swiggy header can stay while app/orders/loading.js shows a small wait for the list. Do not put a full-page blank in the root loading file if only one segment is slow. The page then replaces the loading UI when the server read finishes. When you speak, keep the segment separate from the layout.</p>
 <p>Write the wrong move down, then replace it. The root loading.js replaces the whole shop on every order click. The wait was placed too high, so the header unmounts. Put loading.js next to the slow page.js. Swiggy orders can wait inside the account layout without hiding the logo. I put loading.js beside the slow segment, not over the whole app.</p>
+<p>loading.tsx is the segment-level version of this boundary; a Suspense boundary inside the page streams just the slow part while the heading renders first.</p>
+<figure class="code"><figcaption><span>app/orders/page.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>import { Suspense } from &quot;react&quot;;
+
+type Order = { id: string; item: string };
+
+async function OrderList() {
+  const res = await fetch(&quot;https://api.example.com/orders&quot;, {
+    cache: &quot;no-store&quot;,
+  });
+  if (!res.ok) throw new Error(`Orders failed: ${res.status}`);
+  const orders = (await res.json()) as Order[];
+
+  if (orders.length === 0) return &lt;p&gt;No orders yet.&lt;/p&gt;;
+  return (
+    &lt;ul&gt;
+      {orders.map((order) =&gt; (
+        &lt;li key={order.id}&gt;{order.item}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}
+
+export default function OrdersPage() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Orders&lt;/h1&gt;
+      {/* Only this part waits; the heading above renders first. */}
+      &lt;Suspense fallback={&lt;p&gt;Loading orders...&lt;/p&gt;}&gt;
+        &lt;OrderList /&gt;
+      &lt;/Suspense&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></figure>
 <h3 id="en-22-errorjs"><a href="#en-22-errorjs" tabindex="-1">2.2 error.js</a></h3>
 <p>Start with the definition, then place it on a real screen. This definition is error.js. error.js is the UI for an unexpected failure in that segment, with a way to retry. Swiggy can show error:timeout with a retry, and not-found when the dish id does not exist. A retry that cannot succeed, such as a missing id, should not be the only action. Empty is still the page, not error.js. When you speak, keep error.js separate from not-found.</p>
 <p>In review, hunt for this pattern first. Every thrown not-found is caught and shown as a timeout. The user retries a dish that was never there. Use not-found for a missing id and error.js for timeout. A Swiggy dish 999 that does not exist should not look like a network timeout. Timeout is error.js with retry. A missing dish is not-found. Zero dishes is empty.</p>
@@ -365,7 +509,7 @@ ready:idli</code></pre></figure>
 <p>One case you can retell is enough to show that you understand Two sentences. One sentence: the menu is read on the server so HTML has it. Another: loading, error, empty, and ready are different. Swiggy's four prints are the second sentence, and read:server is the first. Mention that a secret stays on the server. If they ask about typing, add the client filter and the stale id. When you speak, keep the server read separate from the four states.</p>
 <p>Write the wrong move down, then replace it. The answer only names a data library and skips empty. The screen still has to render four results. Name the states, then the place you read. A Swiggy menu with no dishes still needs an empty sentence. I read on the server, and I render loading, error, empty, and ready separately.</p>
 <h3 id="en-42-the-model"><a href="#en-42-the-model" tabindex="-1">4.2 The model</a></h3>
-<p>Start with the definition, then place it on a real screen. This definition is The stand-in. The stand-in prints where you read and which screen you show. It does not call a kitchen API. MenuView.js and ReadPlace.js are the Swiggy lesson files. The words timeout and idli are lesson labels, not a private menu. In the app, the server component returns the ready list or the empty message, and loading.js covers the wait. When you speak, keep the print separate from a live menu.</p>
+<p>Start with the definition, then place it on a real screen. This definition is The stand-in. The stand-in prints where you read and which screen you show. It does not call a kitchen API. MenuView.js and ReadPlace.js are the Swiggy js model files. The words timeout and idli are lesson labels, not a private menu. In the app, the server component returns the ready list or the empty message, and loading.js covers the wait. When you speak, keep the print separate from a live menu.</p>
 <p>In review, hunt for this pattern first. The sample is quoted as Swiggy's internal timeout string. It is a lesson word so the branch is visible. Say a menu screen could show these four results. Swiggy is the picture of a menu, not a quoted payload. The prints are lesson labels for a server menu and its four screens.</p>
 <h2 id="en-speak-it"><a href="#en-speak-it" tabindex="-1">Speak it</a></h2>
 <p>Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.</p>

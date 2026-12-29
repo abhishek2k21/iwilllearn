@@ -122,8 +122,8 @@
       <p class="kicker"><a href="../">Next.js</a> · Chapter 2 of 8</p>
       <p class="lede">layout.js child page ke bahar ka UI hai aur page badalne pe mounted rehta hai. Nested layout section chrome rakhta hai. Root layout html aur body rakhta hai.</p>
       <ul class="meta">
-        <li>16 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        <li>17 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept model — code run nahi hota</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=layout">layout</a> <a class="tag" href="../../../search/?tag=children">children</a> <a class="tag" href="../../../search/?tag=nested">nested</a></li>
       </ul>
@@ -150,7 +150,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-wrap">1. Wrap</a><ol><li><a href="#hi-11-same-header">1.1 Same header</a></li><li><a href="#hi-12-children">1.2 children</a></li></ol></li><li><a href="#hi-2-nested">2. Nested</a><ol><li><a href="#hi-21-do-layers">2.1 Do layers</a></li><li><a href="#hi-22-state-kahan">2.2 State kahan</a></li></ol></li><li><a href="#hi-3-root">3. Root</a><ol><li><a href="#hi-31-document">3.1 Document</a></li><li><a href="#hi-32-kaise-bolein">3.2 Kaise bolein</a></li></ol></li><li><a href="#hi-4-skip-link">4. Skip link</a><ol><li><a href="#hi-41-pehla-control">4.1 Pehla control</a></li><li><a href="#hi-42-focus-mat-churao">4.2 Focus mat churao</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
-<p>A layout woh idea hai jiska naam pehle lena chahiye. Layout woh component hai jo child page ko wrap karta hai aur uske andar ke pages ke beech navigate karte waqt mounted rehta hai. Amazon shop header shop-header rehta hai jab child orders se order:9 ho jaata hai. Agar header har click pe flash kare, to woh har page mein copy tha, layout mein nahi. children prop current page ka slot hai. Yeh file us wrap ka concept-model hai, chalta hua Next server nahi. Bolte waqt layout ko page se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>A layout woh idea hai jiska naam pehle lena chahiye. Layout woh component hai jo child page ko wrap karta hai aur uske andar ke pages ke beech navigate karte waqt mounted rehta hai. Amazon shop header shop-header rehta hai jab child orders se order:9 ho jaata hai. Agar header har click pe flash kare, to woh har page mein copy tha, layout mein nahi. children prop current page ka slot hai. js fences us wrap ka concept-model hain; neeche ke tsx fences asli Next layout code hain, par CI unhe execute nahi karta. Bolte waqt layout ko page se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Header har page.js mein paste ho jaata hai taaki har route khatam dikhe. Copies drift karti hain, aur navigation header ko remount karke uski state mita deta hai. Header ko ek baar layout.js mein rakho aur children ko uske bagal mein render karo. Amazon ko logo list page aur detail page dono mein paste nahi karna chahiye. Layout pages ko wrap karta hai aur mounted rehta hai. Main header ko har page mein copy nahi karta.</p>
 <h2 id="hi-1-wrap"><a href="#hi-1-wrap" tabindex="-1">1. Wrap</a></h2>
 <h3 id="hi-11-same-header"><a href="#hi-11-same-header" tabindex="-1">1.1 Same header</a></h3>
@@ -176,6 +176,30 @@ shop-header+order:9</code></pre></figure>
 <h3 id="hi-12-children"><a href="#hi-12-children" tabindex="-1">1.2 children</a></h3>
 <p>Tools se pehle picture ka naam lo. Naam children hai. Layout children leta hai aur unhe render karta hai. Page chrome ke andar aise hi dikhta hai. Amazon ka object header aur child ko saath rakhta hai. child hataane se orders gir jayenge. Khaali content area ka matlab aksar yeh hota hai ki layout children bhool gaya. Yahan children wahi idea hai jo React children prop ka hai, router use bharta hai. Bolte waqt slot ko chrome se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Layout hardcoded orders list render karta hai aur children ignore karta hai. Detail route kabhi nahi dikhta, kyunki slot unused hai. children ko wahan render karo jahan page dikhna chahiye. Jo Amazon layout hamesha list dikhaye woh order 9 nahi khol sakta. Main layout mein children render karta hoon. Woh slot current page hai.</p>
+<p>Neeche wala tsx fence asli root layout hai — CI mein execute nahi hota, jabki upar wala js fence runnable model hai jiska output verify hota hai. Sirf root layout <code>html</code> aur <code>body</code> return karta hai, <code>metadata</code> yahin export hota hai, aur <code>children</code> woh slot hai jisme current page aata hai.</p>
+<figure class="code"><figcaption><span>app/layout.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>import type { Metadata } from &quot;next&quot;;
+import Link from &quot;next/link&quot;;
+import type { ReactNode } from &quot;react&quot;;
+
+export const metadata: Metadata = {
+  title: &quot;Shop&quot;,
+  description: &quot;Orders and account pages&quot;,
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    &lt;html lang=&quot;en&quot;&gt;
+      &lt;body&gt;
+        &lt;a href=&quot;#main&quot;&gt;Skip to content&lt;/a&gt;
+        &lt;header&gt;
+          &lt;Link href=&quot;/orders&quot;&gt;Orders&lt;/Link&gt;{&quot; &quot;}
+          &lt;Link href=&quot;/account/orders&quot;&gt;Account&lt;/Link&gt;
+        &lt;/header&gt;
+        &lt;main id=&quot;main&quot;&gt;{children}&lt;/main&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre></figure>
 <h2 id="hi-2-nested"><a href="#hi-2-nested" tabindex="-1">2. Nested</a></h2>
 <h3 id="hi-21-do-layers"><a href="#hi-21-do-layers" tabindex="-1">2.1 Do layers</a></h3>
 <p>Agar aap ek case dobara suna sako to samajh aa gaya hai ki Nested layouts kya hai. Nested layout sirf apne folder ke routes ko wrap karta hai, root layout ke andar. Amazon root&gt;account&gt;orders aur root&gt;account&gt;order:9 print karta hai. root aur section rehte hain. Sirf aakhri segment badalta hai. Har folder mein layout zaroori nahi. Jab us section ka chrome ho tab jodo. Bolte waqt root ko section se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -191,6 +215,21 @@ console.log(nest(&quot;root&quot;, &quot;account&quot;, &quot;order:9&quot;));</
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>root&gt;account&gt;orders
 root&gt;account&gt;order:9</code></pre></figure>
+<p>Nested layout asli code mein aisa dikhta hai: koi <code>html</code> ya <code>body</code> nahi, sirf section ka nav aur <code>children</code>. Root layout iske bahar mounted rehta hai, isliye header dobara nahi banta.</p>
+<figure class="code"><figcaption><span>app/account/layout.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>import Link from &quot;next/link&quot;;
+import type { ReactNode } from &quot;react&quot;;
+
+export default function AccountLayout({ children }: { children: ReactNode }) {
+  return (
+    &lt;section&gt;
+      &lt;nav aria-label=&quot;Account&quot;&gt;
+        &lt;Link href=&quot;/account/orders&quot;&gt;My orders&lt;/Link&gt;{&quot; &quot;}
+        &lt;Link href=&quot;/account/settings&quot;&gt;Settings&lt;/Link&gt;
+      &lt;/nav&gt;
+      {children}
+    &lt;/section&gt;
+  );
+}</code></pre></figure>
 <h3 id="hi-22-state-kahan"><a href="#hi-22-state-kahan" tabindex="-1">2.2 State kahan</a></h3>
 <p>Pehle definition rakho, phir use asli screen pe baithao. Yeh definition State lifetime hai. Layout ki state us layout ke neeche navigation se bachi rehti hai. Page ki state page chhodne pe reset hoti hai. Amazon header ki search shoes shabd rakh sakti hai jab aap product kholo. Draft address root layout mein nahi rehni chahiye warna woh agle order pe dikhegi. Template navigation pe remount hota hai agar aap sacch mein draft clear karna chahte ho. Bolte waqt layout state ko page state se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Checkout draft root layout mein store ho jaata hai taaki pahunchna aasan ho. Checkout chhod kar wapas aane pe purana card number field phir bhi dikhta hai. Draft ko page mein rakho, ya template mein jo remount ho. Amazon checkout ko aadha typed card site header mein nahi rakhna chahiye. Layout state navigation se bachi rehti hai. Page state tab reset honi chahiye jab aap nikal jao.</p>
@@ -269,8 +308,8 @@ root&gt;account&gt;order:9</code></pre></figure>
       <p class="kicker"><a href="../">Next.js</a> · Chapter 2 of 8</p>
       <p class="lede">layout.js is the UI outside the child page and stays mounted when the page changes. A nested layout holds section chrome. The root layout holds html and body.</p>
       <ul class="meta">
-        <li>16 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        <li>17 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept model — code is not executed</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=layout">layout</a> <a class="tag" href="../../../search/?tag=children">children</a> <a class="tag" href="../../../search/?tag=nested">nested</a></li>
       </ul>
@@ -297,7 +336,7 @@ root&gt;account&gt;order:9</code></pre></figure>
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-wrap">1. The wrap</a><ol><li><a href="#en-11-the-same-header">1.1 The same header</a></li><li><a href="#en-12-children">1.2 children</a></li></ol></li><li><a href="#en-2-nested">2. Nested</a><ol><li><a href="#en-21-two-layers">2.1 Two layers</a></li><li><a href="#en-22-where-state-lives">2.2 Where state lives</a></li></ol></li><li><a href="#en-3-the-root">3. The root</a><ol><li><a href="#en-31-the-document">3.1 The document</a></li><li><a href="#en-32-how-to-say-it">3.2 How to say it</a></li></ol></li><li><a href="#en-4-a-skip-link">4. A skip link</a><ol><li><a href="#en-41-the-first-control">4.1 The first control</a></li><li><a href="#en-42-do-not-steal-focus">4.2 Do not steal focus</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
-<p>A layout is the idea to name first. A layout is a component that wraps a child page and stays mounted when you navigate between pages inside it. An Amazon shop header stays shop-header while the child changes from orders to order:9. If the header flashes on every click, it was copied into each page instead of living in a layout. The children prop is the slot for the current page. This file is a concept-model of that wrap, not a running Next server. When you speak, keep the layout separate from the page.</p>
+<p>A layout is the idea to name first. A layout is a component that wraps a child page and stays mounted when you navigate between pages inside it. An Amazon shop header stays shop-header while the child changes from orders to order:9. If the header flashes on every click, it was copied into each page instead of living in a layout. The children prop is the slot for the current page. The js fences are a concept model of that wrap; the tsx fences below are real Next layout code, but CI does not execute them. When you speak, keep the layout separate from the page.</p>
 <p>Retire this slip before it becomes a habit. The header is pasted into every page.js so each route looks finished. Copies drift, and navigation remounts the header and clears its state. Put the header in layout.js once and render children beside it. Amazon should not paste the logo into both the list page and the detail page. A layout wraps pages and stays mounted. I do not copy the header into every page.</p>
 <h2 id="en-1-the-wrap"><a href="#en-1-the-wrap" tabindex="-1">1. The wrap</a></h2>
 <h3 id="en-11-the-same-header"><a href="#en-11-the-same-header" tabindex="-1">1.1 The same header</a></h3>
@@ -323,6 +362,30 @@ shop-header+order:9</code></pre></figure>
 <h3 id="en-12-children"><a href="#en-12-children" tabindex="-1">1.2 children</a></h3>
 <p>Give the picture a name before you touch the tools. The name is children. The layout receives children and must render them. That is how the page appears inside the chrome. Amazon's object keeps header and child together. Dropping child would drop orders. A blank content area usually means the layout forgot children. children here is the same idea as the React children prop, filled by the router. When you speak, keep the slot separate from the chrome.</p>
 <p>Say the trap out loud so you can hear it. The layout renders a hardcoded orders list and ignores children. The detail route never appears, because the slot is unused. Render children where the page should show. An Amazon layout that always shows the list cannot open order 9. I render children in the layout. That slot is the current page.</p>
+<p>The tsx fence below is a real root layout — it is not executed in CI, while the js fence above is the runnable model whose output is verified. Only the root layout returns <code>html</code> and <code>body</code>, <code>metadata</code> is exported here, and <code>children</code> is the slot the current page arrives in.</p>
+<figure class="code"><figcaption><span>app/layout.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>import type { Metadata } from &quot;next&quot;;
+import Link from &quot;next/link&quot;;
+import type { ReactNode } from &quot;react&quot;;
+
+export const metadata: Metadata = {
+  title: &quot;Shop&quot;,
+  description: &quot;Orders and account pages&quot;,
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    &lt;html lang=&quot;en&quot;&gt;
+      &lt;body&gt;
+        &lt;a href=&quot;#main&quot;&gt;Skip to content&lt;/a&gt;
+        &lt;header&gt;
+          &lt;Link href=&quot;/orders&quot;&gt;Orders&lt;/Link&gt;{&quot; &quot;}
+          &lt;Link href=&quot;/account/orders&quot;&gt;Account&lt;/Link&gt;
+        &lt;/header&gt;
+        &lt;main id=&quot;main&quot;&gt;{children}&lt;/main&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre></figure>
 <h2 id="en-2-nested"><a href="#en-2-nested" tabindex="-1">2. Nested</a></h2>
 <h3 id="en-21-two-layers"><a href="#en-21-two-layers" tabindex="-1">2.1 Two layers</a></h3>
 <p>One case you can retell is enough to show that you understand Nested layouts. A nested layout wraps only the routes inside its folder, inside the root layout. Amazon prints root&gt;account&gt;orders and root&gt;account&gt;order:9. The root and the section stay. Only the last segment changes. You do not need a layout in every folder. Add one when that section has chrome. When you speak, keep root separate from the section.</p>
@@ -338,6 +401,21 @@ console.log(nest(&quot;root&quot;, &quot;account&quot;, &quot;order:9&quot;));</
 <p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>root&gt;account&gt;orders
 root&gt;account&gt;order:9</code></pre></figure>
+<p>A nested layout looks like this in real code: no <code>html</code> or <code>body</code>, only the section nav and <code>children</code>. The root layout stays mounted outside it, so the header is not rebuilt.</p>
+<figure class="code"><figcaption><span>app/account/layout.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>import Link from &quot;next/link&quot;;
+import type { ReactNode } from &quot;react&quot;;
+
+export default function AccountLayout({ children }: { children: ReactNode }) {
+  return (
+    &lt;section&gt;
+      &lt;nav aria-label=&quot;Account&quot;&gt;
+        &lt;Link href=&quot;/account/orders&quot;&gt;My orders&lt;/Link&gt;{&quot; &quot;}
+        &lt;Link href=&quot;/account/settings&quot;&gt;Settings&lt;/Link&gt;
+      &lt;/nav&gt;
+      {children}
+    &lt;/section&gt;
+  );
+}</code></pre></figure>
 <h3 id="en-22-where-state-lives"><a href="#en-22-where-state-lives" tabindex="-1">2.2 Where state lives</a></h3>
 <p>Start with the definition, then place it on a real screen. This definition is State lifetime. State in a layout survives navigation under that layout. State in a page resets when you leave the page. An Amazon search in the header can keep the word shoes while you open a product. A draft address should not live in the root layout or it will appear on the next order. A template remounts on navigation if you truly want the draft to clear. When you speak, keep layout state separate from page state.</p>
 <p>In review, hunt for this pattern first. The checkout draft is stored in the root layout so it is easy to reach. Leaving checkout and coming back still shows the old card number field. Keep the draft in the page, or in a template that remounts. Amazon checkout should not keep a half-typed card in the site header. Layout state survives navigation. Page state should reset when you leave.</p>

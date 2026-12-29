@@ -122,8 +122,8 @@
       <p class="kicker"><a href="../">Next.js</a> · Chapter 3 of 8</p>
       <p class="lede">SSR ka matlab server pehle HTML banata hai. Hydration us HTML pe clicks jodti hai. use client state aur events ki file mark karta hai. Server component browser state nahi rakhta.</p>
       <ul class="meta">
-        <li>17 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        <li>18 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept model — code run nahi hota</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=ssr">ssr</a> <a class="tag" href="../../../search/?tag=hydration">hydration</a> <a class="tag" href="../../../search/?tag=use-client">use-client</a></li>
       </ul>
@@ -150,7 +150,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-pehla-html">1. Pehla HTML</a><ol><li><a href="#hi-11-ssr">1.1 SSR</a></li><li><a href="#hi-12-hydration">1.2 Hydration</a></li></ol></li><li><a href="#hi-2-do-tarah-ke-components">2. Do tarah ke components</a><ol><li><a href="#hi-21-server">2.1 Server</a></li><li><a href="#hi-22-use-client">2.2 use client</a></li></ol></li><li><a href="#hi-3-data-aur-secrets">3. Data aur secrets</a><ol><li><a href="#hi-31-server-pe-padho">3.1 Server pe padho</a></li><li><a href="#hi-32-browser-api">3.2 Browser API</a></li></ol></li><li><a href="#hi-4-mismatch">4. Mismatch</a><ol><li><a href="#hi-41-same-tree">4.1 Same tree</a></li><li><a href="#hi-42-kaise-bolein">4.2 Kaise bolein</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
-<p>Pehle definition rakho, phir use asli screen pe baithao. Yeh definition SSR hai. Server-side rendering, jise SSR kehte hain, ka matlab hai server browser ke draw se pehle page ka HTML banata hai. Netflix menu aise HTML ke roop mein aa sakta hai jisme pehle se Menu likha ho, jise sample kind server se mark karta hai. Hydration baad ka step hai jisme browser us server HTML pe event handlers aur state jodta hai taaki clicks chalne lagen. Sample phir hydrated aur true print karta hai. Server component useState call nahi kar sakta. use client wali file kar sakti hai. Yeh concept-model hai, chalta hua Next server nahi. Bolte waqt SSR ko hydration se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>Pehle definition rakho, phir use asli screen pe baithao. Yeh definition SSR hai. Server-side rendering, jise SSR kehte hain, ka matlab hai server browser ke draw se pehle page ka HTML banata hai. Netflix menu aise HTML ke roop mein aa sakta hai jisme pehle se Menu likha ho, jise sample kind server se mark karta hai. Hydration baad ka step hai jisme browser us server HTML pe event handlers aur state jodta hai taaki clicks chalne lagen. Sample phir hydrated aur true print karta hai. Server component useState call nahi kar sakta. use client wali file kar sakti hai. js fences concept-model hain; neeche ke tsx fences asli Next code hain, par CI unhe execute nahi karta. Bolte waqt SSR ko hydration se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. SSR ko aise bataya jaata hai jaise server har click handle kare. Server ne HTML bheja. Click hydration ke baad browser mein chalta hai. Pehle HTML ke liye SSR kaho, aur use interactive banane ke liye hydration. Netflix play button tab tak kuch nahi karta jab tak hydration na ho, chahe title HTML mein pehle se ho. SSR HTML banata hai. Hydration clicks jodti hai.</p>
 <h2 id="hi-1-pehla-html"><a href="#hi-1-pehla-html" tabindex="-1">1. Pehla HTML</a></h2>
 <h3 id="hi-11-ssr"><a href="#hi-11-ssr" tabindex="-1">1.1 SSR</a></h3>
@@ -196,9 +196,49 @@ console.log(canUseState(&quot;edge&quot;));</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>state:no
 state:yes
 rejected</code></pre></figure>
+<p>Neeche wala tsx fence asli server page hai — CI mein execute nahi hota, jabki upar wala js fence runnable model hai. Koi directive nahi hai, isliye yeh server component hai: titles server pe padhe jaate hain aur HTML mein jaate hain, aur client button ko sirf <code>title</code> prop milta hai.</p>
+<figure class="code"><figcaption><span>app/page.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>import PlayButton from &quot;./PlayButton&quot;;
+
+// Server-only data read: replace with a database call in a real app.
+async function getTitles(): Promise&lt;string[]&gt; {
+  return [&quot;Menu&quot;, &quot;Trending now&quot;];
+}
+
+export default async function HomePage() {
+  const titles = await getTitles();
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Menu&lt;/h1&gt;
+      &lt;ul&gt;
+        {titles.map((title) =&gt; (
+          &lt;li key={title}&gt;
+            {title} &lt;PlayButton title={title} /&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></figure>
 <h3 id="hi-22-use-client"><a href="#hi-22-use-client" tabindex="-1">2.2 use client</a></h3>
 <p>Pehle definition rakho, phir use asli screen pe baithao. Yeh definition Client component hai. Client component woh file hai jise use client directive se mark kiya gaya ho. Woh state, effects, aur event handlers use kar sakti hai. Netflix play button client component hai. Uske aas paas ka page server component reh sakta hai. Sample ka state:yes wahi boundary hai. String edge rejected hai kyunki woh dono mein se koi nahi. Client component phir bhi pehle HTML ka hissa hota hai jab page server-render ho, aur phir hydrate hota hai. Bolte waqt use client ko server file se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Root layout use client se mark ho jaata hai isliye har page client bundle ban jaata hai. Client file ke imports apna tree browser mein kheench lete hain. Server ka fayda ghat jaata hai. Jis leaf ko state chahiye use mark karo, aur parents ko server components rehne do. Netflix layout client nahi hona chahiye sirf isliye ki ek button ko useState chahiye. Main use client us sabse chhoti file pe lagata hoon jise state ya events chahiye.</p>
+<p>Boundary asli code mein sirf pehli line hai: <code>'use client'</code> wali file state aur click handler rakh sakti hai, jabki use import karne wala page server component rehta hai. <code>PlayButton.tsx</code> ka apna URL nahi hai kyunki naam <code>page.tsx</code> nahi hai.</p>
+<figure class="code"><figcaption><span>app/PlayButton.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use client&quot;;
+
+import { useState } from &quot;react&quot;;
+
+export default function PlayButton({ title }: { title: string }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    &lt;button
+      type=&quot;button&quot;
+      aria-pressed={playing}
+      onClick={() =&gt; setPlaying((value) =&gt; !value)}
+    &gt;
+      {playing ? `Pause ${title}` : `Play ${title}`}
+    &lt;/button&gt;
+  );
+}</code></pre></figure>
 <h2 id="hi-3-data-aur-secrets"><a href="#hi-3-data-aur-secrets" tabindex="-1">3. Data aur secrets</a></h2>
 <h3 id="hi-31-server-pe-padho"><a href="#hi-31-server-pe-padho" tabindex="-1">3.1 Server pe padho</a></h3>
 <p>Server data woh idea hai jiska naam pehle lena chahiye. Server component database ke paas data padh kar HTML render kar sakta hai, bina query secret ko browser bheje. Netflix titles ki row HTML ho sakti hai. Connection string client bundle mein kabhi nahi aati. Agar token browser sources mein dikhe, to kisi client component ne use import kiya. Client button ko sirf titles props se do, secret nahi. Bolte waqt secret ko public title se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -275,7 +315,7 @@ rejected</code></pre></figure>
       <p class="lede">SSR means the server builds the HTML first. Hydration attaches clicks to that HTML. use client marks the file for state and events. A server component does not hold browser state.</p>
       <ul class="meta">
         <li>17 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        <li><span class="verified-badge verified-badge--concept">Concept model — code is not executed</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=ssr">ssr</a> <a class="tag" href="../../../search/?tag=hydration">hydration</a> <a class="tag" href="../../../search/?tag=use-client">use-client</a></li>
       </ul>
@@ -302,7 +342,7 @@ rejected</code></pre></figure>
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-the-first-html">1. The first HTML</a><ol><li><a href="#en-11-ssr">1.1 SSR</a></li><li><a href="#en-12-hydration">1.2 Hydration</a></li></ol></li><li><a href="#en-2-two-kinds-of-components">2. Two kinds of components</a><ol><li><a href="#en-21-server">2.1 Server</a></li><li><a href="#en-22-use-client">2.2 use client</a></li></ol></li><li><a href="#en-3-data-and-secrets">3. Data and secrets</a><ol><li><a href="#en-31-read-on-the-server">3.1 Read on the server</a></li><li><a href="#en-32-a-browser-api">3.2 A browser API</a></li></ol></li><li><a href="#en-4-mismatch">4. Mismatch</a><ol><li><a href="#en-41-the-same-tree">4.1 The same tree</a></li><li><a href="#en-42-how-to-say-it">4.2 How to say it</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
-<p>Start with the definition, then place it on a real screen. This definition is SSR. Server-side rendering, shortened to SSR, means the server builds the HTML for the page before the browser draws it. A Netflix menu can arrive as HTML that already says Menu, which the sample marks as kind server. Hydration is the later step where the browser attaches event handlers and state to that server HTML so clicks start working. The sample then prints hydrated and true. A server component cannot call useState. A file with use client can. This is a concept-model, not a running Next server. When you speak, keep SSR separate from hydration.</p>
+<p>Start with the definition, then place it on a real screen. This definition is SSR. Server-side rendering, shortened to SSR, means the server builds the HTML for the page before the browser draws it. A Netflix menu can arrive as HTML that already says Menu, which the sample marks as kind server. Hydration is the later step where the browser attaches event handlers and state to that server HTML so clicks start working. The sample then prints hydrated and true. A server component cannot call useState. A file with use client can. The js fences are a concept model; the tsx fences below are real Next code, but CI does not execute them. When you speak, keep SSR separate from hydration.</p>
 <p>In review, hunt for this pattern first. SSR is described as the server handling every click. The server sent HTML. The click runs in the browser after hydration. Say SSR for the first HTML, and hydration for making it interactive. A Netflix play button does nothing until hydration, even though the title was already in the HTML. SSR builds the HTML. Hydration attaches the clicks.</p>
 <h2 id="en-1-the-first-html"><a href="#en-1-the-first-html" tabindex="-1">1. The first HTML</a></h2>
 <h3 id="en-11-ssr"><a href="#en-11-ssr" tabindex="-1">1.1 SSR</a></h3>
@@ -348,9 +388,49 @@ console.log(canUseState(&quot;edge&quot;));</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>state:no
 state:yes
 rejected</code></pre></figure>
+<p>The tsx fence below is a real server page — it is not executed in CI, while the js fence above is the runnable model. There is no directive, so this is a server component: titles are read on the server and go into the HTML, and the client button receives only the <code>title</code> prop.</p>
+<figure class="code"><figcaption><span>app/page.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>import PlayButton from &quot;./PlayButton&quot;;
+
+// Server-only data read: replace with a database call in a real app.
+async function getTitles(): Promise&lt;string[]&gt; {
+  return [&quot;Menu&quot;, &quot;Trending now&quot;];
+}
+
+export default async function HomePage() {
+  const titles = await getTitles();
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Menu&lt;/h1&gt;
+      &lt;ul&gt;
+        {titles.map((title) =&gt; (
+          &lt;li key={title}&gt;
+            {title} &lt;PlayButton title={title} /&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></figure>
 <h3 id="en-22-use-client"><a href="#en-22-use-client" tabindex="-1">2.2 use client</a></h3>
 <p>Start with the definition, then place it on a real screen. This definition is Client component. A client component is a file marked with the use client directive. It can use state, effects, and event handlers. A Netflix play button is a client component. The page around it can stay a server component. state:yes in the sample is that boundary. The string edge is rejected because it is neither. A client component is still part of the first HTML when the page is server-rendered, and then it hydrates. When you speak, keep use client separate from a server file.</p>
 <p>In review, hunt for this pattern first. The root layout is marked use client so every page becomes a client bundle. Imports of a client file pull their tree into the browser. The server benefit shrinks. Mark the leaf that needs state, and keep parents as server components. A Netflix layout should not be client just because one button needs useState. I put use client on the smallest file that needs state or events.</p>
+<p>In real code the boundary is just the first line: the <code>'use client'</code> file can hold state and a click handler, while the page importing it stays a server component. <code>PlayButton.tsx</code> has no URL of its own because its name is not <code>page.tsx</code>.</p>
+<figure class="code"><figcaption><span>app/PlayButton.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use client&quot;;
+
+import { useState } from &quot;react&quot;;
+
+export default function PlayButton({ title }: { title: string }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    &lt;button
+      type=&quot;button&quot;
+      aria-pressed={playing}
+      onClick={() =&gt; setPlaying((value) =&gt; !value)}
+    &gt;
+      {playing ? `Pause ${title}` : `Play ${title}`}
+    &lt;/button&gt;
+  );
+}</code></pre></figure>
 <h2 id="en-3-data-and-secrets"><a href="#en-3-data-and-secrets" tabindex="-1">3. Data and secrets</a></h2>
 <h3 id="en-31-read-on-the-server"><a href="#en-31-read-on-the-server" tabindex="-1">3.1 Read on the server</a></h3>
 <p>Server data is the idea to name first. A server component can read data next to the database and render HTML, without shipping the query secret to the browser. A Netflix row of titles can be HTML. The connection string never appears in the client bundle. If a token shows up in the browser sources, a client component imported it. Pass only the titles as props into a client button, not the secret. When you speak, keep the secret separate from the public title.</p>

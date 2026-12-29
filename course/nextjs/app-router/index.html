@@ -122,8 +122,8 @@
       <p class="kicker"><a href="../">Next.js</a> · Chapter 1 of 8</p>
       <p class="lede">app folder ki page.js URL banati hai. [id] dynamic segment hai. loading.js aur error.js alag UI hain. Folder bina page.js ke route nahi hai.</p>
       <ul class="meta">
-        <li>16 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
+        <li>17 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept model — code run nahi hota</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=app-router">app-router</a> <a class="tag" href="../../../search/?tag=page">page</a> <a class="tag" href="../../../search/?tag=routing">routing</a></li>
       </ul>
@@ -150,7 +150,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-introduction">Introduction</a></li><li><a href="#hi-1-folder-se-url">1. Folder se URL</a><ol><li><a href="#hi-11-pagejs">1.1 page.js</a></li><li><a href="#hi-12-dynamic-id">1.2 Dynamic id</a></li></ol></li><li><a href="#hi-2-special-files">2. Special files</a><ol><li><a href="#hi-21-loading-aur-error">2.1 loading aur error</a></li><li><a href="#hi-22-private-files">2.2 Private files</a></li></ol></li><li><a href="#hi-3-missing-order">3. Missing order</a><ol><li><a href="#hi-31-not-found">3.1 not-found</a></li><li><a href="#hi-32-layout-baad-mein">3.2 Layout baad mein</a></li></ol></li><li><a href="#hi-4-share-aur-refresh">4. Share aur refresh</a><ol><li><a href="#hi-41-url-yaad-rakhta-hai">4.1 URL yaad rakhta hai</a></li><li><a href="#hi-42-model-ki-seema">4.2 Model ki seema</a></li></ol></li><li><a href="#hi-speak-it">Speak it</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice-questions">Practice Questions</a></li><li><a href="#hi-assignment">Assignment</a></li><li><a href="#hi-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-introduction"><a href="#hi-introduction" tabindex="-1">Introduction</a></h2>
-<p>Agar aap ek case dobara suna sako to samajh aa gaya hai ki The app router kya hai. App router app ke neeche ke folders ko URLs banata hai. page.js file us folder ke path ki screen hai. Myntra shop app/page.js ko / banati hai, app/orders/page.js ko /orders, aur app/orders/[id]/page.js ko /orders/:id. Bina page.js ka folder apna URL nahi banta. Woh helpers rakh sakta hai. loading.js aur error.js page ke bagal ki special files hain, extra routes nahi. Yeh lesson map ko Node mein model karta hai kyunki Next.js CI mein nahi chalta. Bolte waqt folder ko URL se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>Agar aap ek case dobara suna sako to samajh aa gaya hai ki The app router kya hai. App router app ke neeche ke folders ko URLs banata hai. page.js file us folder ke path ki screen hai. Myntra shop app/page.js ko / banati hai, app/orders/page.js ko /orders, aur app/orders/[id]/page.js ko /orders/:id. Bina page.js ka folder apna URL nahi banta. Woh helpers rakh sakta hai. loading.js aur error.js page ke bagal ki special files hain, extra routes nahi. Yeh lesson map ko Node model se verify karta hai aur asli Next tsx bhi dikhata hai, kyunki Next.js CI mein nahi chalta. Bolte waqt folder ko URL se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Galat move likh lo, phir use badal do. Yeh isliye karo. Folder ki har file ko public URL maan liya jaata hai. Sirf conventions, jaise page.js, routes banati hain. Component file folder ke liye private hai. Screen ka naam page.js rakho. Helpers ka naam kuch aur rakho. page.js ke bagal ki Myntra OrderCard.js /orders/OrderCard bankar nahi khulni chahiye. page.js route banati hai. Folder ki doosri files nahi.</p>
 <h2 id="hi-1-folder-se-url"><a href="#hi-1-folder-se-url" tabindex="-1">1. Folder se URL</a></h2>
 <h3 id="hi-11-pagejs"><a href="#hi-11-pagejs" tabindex="-1">1.1 page.js</a></h3>
@@ -175,6 +175,32 @@ console.log(route(&quot;app/orders/[id]/page.js&quot;));</code></pre></figure>
 <h3 id="hi-12-dynamic-id"><a href="#hi-12-dynamic-id" tabindex="-1">1.2 Dynamic id</a></h3>
 <p>Tools se pehle picture ka naam lo. Naam A segment hai. [id] naam ka folder ek dynamic segment hai. URL use asli id se bharta hai, jaise 1042. Myntra us folder ko pattern /orders/:id se map karta hai. Page ko params milta hai (Next.js 15 se Promise, isliye await karo) aur phir params.id padhta hai. Poori URL string haath se mat todo agar framework params de chuka ho. Agla routing chapter us id ko padhta hai. Yeh chapter sirf dikhata hai file kahan rehti hai. Bolte waqt folder ka naam ko asli id se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Folder ka naam bina brackets ke id hai, isliye sirf literal path /orders/id maujood hai. Bina brackets ke naam fixed text hai, param nahi. Folder ka naam [id] rakho. Myntra order 1042 404 ho jayega agar folder literal id ho. Square brackets param banate hain. Plain folder naam literal hai.</p>
+<p>Neeche wala tsx fence asli Next.js App Router code hai, lekin CI mein execute nahi hota kyunki Next yahan install nahi hai; upar wala js fence runnable concept model hai jiska output verify hota hai. Is page mein <code>params</code> ek Promise hai (Next 15), isliye <code>await</code> ke baad <code>id</code> milti hai, aur <code>generateMetadata</code> wahi id title mein use karta hai. Folder <code>app/orders/[id]/</code> hi URL <code>/orders/1042</code> banata hai.</p>
+<figure class="code"><figcaption><span>app/orders/[id]/page.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>import type { Metadata } from &quot;next&quot;;
+import { notFound } from &quot;next/navigation&quot;;
+
+const ORDERS: Record&lt;string, { item: string; status: string }&gt; = {
+  &quot;1042&quot;: { item: &quot;Running shoes&quot;, status: &quot;Shipped&quot; },
+};
+
+type Props = { params: Promise&lt;{ id: string }&gt; };
+
+export async function generateMetadata({ params }: Props): Promise&lt;Metadata&gt; {
+  const { id } = await params;
+  return { title: `Order ${id}` };
+}
+
+export default async function OrderPage({ params }: Props) {
+  const { id } = await params;
+  const order = ORDERS[id];
+  if (!order) notFound();
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Order {id}&lt;/h1&gt;
+      &lt;p&gt;{order.item} — {order.status}&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></figure>
 <h2 id="hi-2-special-files"><a href="#hi-2-special-files" tabindex="-1">2. Special files</a></h2>
 <h3 id="hi-21-loading-aur-error"><a href="#hi-21-loading-aur-error" tabindex="-1">2.1 loading aur error</a></h3>
 <p>Agar aap ek case dobara suna sako to samajh aa gaya hai ki Special files kya hai. loading.js tab dikhti hai jab segment wait kare. error.js tab dikhti hai jab segment fail ho. page.js success UI hai. Myntra teen file names ke liye loading-ui, error-ui, aur page print karta hai. Khaali orders loading.js nahi hain. Empty khatam hua page hai jisme zero rows hon. error.js unexpected failure ke liye hai, retry ke saath. Missing order not-found ho sakta hai. Bolte waqt loading.js ko page.js se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
@@ -195,6 +221,26 @@ console.log(kind(&quot;app/orders/page.js&quot;));</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>loading-ui
 error-ui
 page</code></pre></figure>
+<p>Asli app mein yahi segment <code>loading.tsx</code> aur <code>error.tsx</code> bhi rakh sakta hai: <code>loading.tsx</code> default-export skeleton return karta hai jo Next page ke wait karte waqt dikhata hai, aur <code>error.tsx</code> client component hota hai jo <code>reset()</code> se segment dobara render karne ki koshish karta hai.</p>
+<figure class="code"><figcaption><span>app/orders/[id]/error.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use client&quot;;
+
+export default function OrderError({
+  error,
+  reset,
+}: {
+  error: Error &amp; { digest?: string };
+  reset: () =&gt; void;
+}) {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;This order could not load&lt;/h1&gt;
+      &lt;p&gt;{error.message}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; reset()}&gt;
+        Try again
+      &lt;/button&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></figure>
 <h3 id="hi-22-private-files"><a href="#hi-22-private-files" tabindex="-1">2.2 Private files</a></h3>
 <p>Pehle definition rakho, phir use asli screen pe baithao. Yeh definition Colocation hai. Helpers page.js ke bagal mein reh sakte hain bina route bane, kyunki file ka naam convention nahi hai. Myntra OrderCard.js page import karti hai aur uska apna URL nahi hota. Agar helper ka achanak URL ho, to aapne galti se use page.js naam diya. Parentheses wale route groups folders ko organise kar sakte hain bina URL segment jode. Yeh optional structure hai, naya public path nahi. Bolte waqt helper ko page.js se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Private component app mein rakh kar page.js naam de diya jaata hai taaki milna aasan ho. Woh naam route publish kar deta hai. Use kaam ke hisaab se naam do, jaise OrderCard.js. Myntra ko internal card ko public URL nahi banana chahiye. Sirf convention names routes bante hain. Main helpers ko unke kaam se naam deta hoon.</p>
@@ -210,7 +256,7 @@ page</code></pre></figure>
 <p>Agar aap ek case dobara suna sako to samajh aa gaya hai ki Refresh kya hai. Kyunki route folder hai, refresh us URL ko phir maangta hai aur wahi page.js jawab deti hai. Jo Myntra shopper /orders refresh kare use orders page milti hai, khaali client shell nahi jo path bhool gayi. Agar refresh hamesha home khole, to screen sirf memory mein thi, URL mein nahi. Dynamic id us URL ka hissa hai, isliye /orders/1042 refresh ke baad bhi 1042 ka naam leti hai. Bolte waqt folder ko refresh se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Galat move likh lo, phir use badal do. Yeh isliye karo. Khula order module variable mein rehta hai, aur URL / pe rehta hai. Naye tab ke paas module memory nahi hoti. URL wahi hai jo aap bhej aur refresh kar sako. Folder path ko hi order id rehne do, aur page.js mein use padho. Chat ki Myntra link ko woh order kholna chahiye bina pichhle click ke. File path hi URL hai, isliye refresh aur share wahi page kholte hain.</p>
 <h3 id="hi-42-model-ki-seema"><a href="#hi-42-model-ki-seema" tabindex="-1">4.2 Model ki seema</a></h3>
-<p>Pehle definition rakho, phir use asli screen pe baithao. Yeh definition The stand-in hai. Stand-in file name se URL tak ka pure map hai. Woh Next start nahi karta aur JSX compile nahi karta. AppRoutes.js aur SpecialFiles.js Myntra paths aur special file kinds print karte hain. In files mein JSX paste karke yeh expect mat karo ki CI use chalaye. Asli app mein wahi folders hote hain aur Next unhe serve karta hai. Lesson map hai. Bolte waqt map ko live server se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
+<p>Pehle definition rakho, phir use asli screen pe baithao. Yeh definition The stand-in hai. Stand-in file name se URL tak ka pure map hai. Woh Next start nahi karta aur JSX compile nahi karta. AppRoutes.js aur SpecialFiles.js Myntra paths aur special file kinds print karte hain. js model files mein JSX paste karke yeh expect mat karo ki CI use chalaye; tsx fences asli Next code hain, par CI unhe bhi execute nahi karta. Asli app mein wahi folders hote hain aur Next unhe serve karta hai. Lesson map hai. Bolte waqt map ko live server se alag rakho, kyunki yeh dono ek cheez nahi hote.</p>
 <p>Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Printed paths ko Myntra ki private route list bata diya jaata hai. Woh home, orders, aur id ke lesson labels hain. Kaho ek shop folders ko aise map kar sakti hai. Myntra orders URL ki picture hai, internal diagram nahi. Prints page.js files se URLs tak ka lesson map hain.</p>
 <h2 id="hi-speak-it"><a href="#hi-speak-it" tabindex="-1">Speak it</a></h2>
 <p>Shadowing ka matlab hai line suno aur uske saath bolo, awaaz se thoda peeche. Poora paragraph khatam hone ka wait mat karo. Paanch se dus line ek sitting hai. Agar freeze ho to pehle 0.75×, phir 1×.</p>
@@ -273,8 +319,8 @@ page</code></pre></figure>
       <p class="kicker"><a href="../">Next.js</a> · Chapter 1 of 8</p>
       <p class="lede">A page.js file in the app folder becomes a URL. [id] is a dynamic segment. loading.js and error.js are separate UI. A folder without page.js is not a route.</p>
       <ul class="meta">
-        <li>16 min read</li>
-        <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
+        <li>17 min read</li>
+        <li><span class="verified-badge verified-badge--concept">Concept model — code is not executed</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nextjs">nextjs</a> <a class="tag" href="../../../search/?tag=app-router">app-router</a> <a class="tag" href="../../../search/?tag=page">page</a> <a class="tag" href="../../../search/?tag=routing">routing</a></li>
       </ul>
@@ -301,7 +347,7 @@ page</code></pre></figure>
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-introduction">Introduction</a></li><li><a href="#en-1-folder-to-url">1. Folder to URL</a><ol><li><a href="#en-11-pagejs">1.1 page.js</a></li><li><a href="#en-12-a-dynamic-id">1.2 A dynamic id</a></li></ol></li><li><a href="#en-2-special-files">2. Special files</a><ol><li><a href="#en-21-loading-and-error">2.1 loading and error</a></li><li><a href="#en-22-private-files">2.2 Private files</a></li></ol></li><li><a href="#en-3-a-missing-order">3. A missing order</a><ol><li><a href="#en-31-not-found">3.1 not-found</a></li><li><a href="#en-32-layouts-come-next">3.2 Layouts come next</a></li></ol></li><li><a href="#en-4-share-and-refresh">4. Share and refresh</a><ol><li><a href="#en-41-the-url-remembers">4.1 The URL remembers</a></li><li><a href="#en-42-limit-of-the-model">4.2 Limit of the model</a></li></ol></li><li><a href="#en-speak-it">Speak it</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice-questions">Practice Questions</a></li><li><a href="#en-assignment">Assignment</a></li><li><a href="#en-q-and-a">Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-introduction"><a href="#en-introduction" tabindex="-1">Introduction</a></h2>
-<p>One case you can retell is enough to show that you understand The app router. The app router turns folders under app into URLs. A page.js file is the screen for that folder's path. A Myntra shop maps app/page.js to /, app/orders/page.js to /orders, and app/orders/[id]/page.js to /orders/:id. A folder with no page.js does not become its own URL. It can still hold helpers. loading.js and error.js are special files beside the page, not extra routes. This lesson models the map in Node because Next.js does not run in CI. When you speak, keep a folder separate from a URL.</p>
+<p>One case you can retell is enough to show that you understand The app router. The app router turns folders under app into URLs. A page.js file is the screen for that folder's path. A Myntra shop maps app/page.js to /, app/orders/page.js to /orders, and app/orders/[id]/page.js to /orders/:id. A folder with no page.js does not become its own URL. It can still hold helpers. loading.js and error.js are special files beside the page, not extra routes. This lesson verifies the map with a Node model and also shows real Next tsx, because Next.js does not run in CI. When you speak, keep a folder separate from a URL.</p>
 <p>Write the wrong move down, then replace it. Every file in the folder is treated as a public URL. Only the conventions, such as page.js, create routes. A component file is private to the folder. Name the screen page.js. Name helpers something else. A Myntra OrderCard.js next to page.js should not open as /orders/OrderCard. page.js makes the route. Other files in the folder do not.</p>
 <h2 id="en-1-folder-to-url"><a href="#en-1-folder-to-url" tabindex="-1">1. Folder to URL</a></h2>
 <h3 id="en-11-pagejs"><a href="#en-11-pagejs" tabindex="-1">1.1 page.js</a></h3>
@@ -326,6 +372,32 @@ console.log(route(&quot;app/orders/[id]/page.js&quot;));</code></pre></figure>
 <h3 id="en-12-a-dynamic-id"><a href="#en-12-a-dynamic-id" tabindex="-1">1.2 A dynamic id</a></h3>
 <p>Give the picture a name before you touch the tools. The name is A segment. A folder named [id] is one dynamic segment. The URL fills it with a real id such as 1042. Myntra maps that folder to the pattern /orders/:id. The page receives params (a Promise since Next.js 15, so await it) and then reads params.id. Do not parse the whole URL string by hand if the framework already gives params. The next routing chapter reads that id. This chapter only shows where the file lives. When you speak, keep the folder name separate from the real id.</p>
 <p>Say the trap out loud so you can hear it. The folder is named id without brackets, so only the literal path /orders/id exists. Without brackets the name is fixed text, not a param. Name the folder [id]. A Myntra order 1042 would 404 if the folder were a literal id. Square brackets make a param. A plain folder name is literal.</p>
+<p>The tsx fence below is real Next.js App Router code, but it is not executed in CI because Next is not installed here; the js fence above is the runnable concept model whose output is verified. In this page <code>params</code> is a Promise (Next 15), so <code>id</code> arrives after <code>await</code>, and <code>generateMetadata</code> uses that same id in the title. The folder <code>app/orders/[id]/</code> itself makes the URL <code>/orders/1042</code>.</p>
+<figure class="code"><figcaption><span>app/orders/[id]/page.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>import type { Metadata } from &quot;next&quot;;
+import { notFound } from &quot;next/navigation&quot;;
+
+const ORDERS: Record&lt;string, { item: string; status: string }&gt; = {
+  &quot;1042&quot;: { item: &quot;Running shoes&quot;, status: &quot;Shipped&quot; },
+};
+
+type Props = { params: Promise&lt;{ id: string }&gt; };
+
+export async function generateMetadata({ params }: Props): Promise&lt;Metadata&gt; {
+  const { id } = await params;
+  return { title: `Order ${id}` };
+}
+
+export default async function OrderPage({ params }: Props) {
+  const { id } = await params;
+  const order = ORDERS[id];
+  if (!order) notFound();
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Order {id}&lt;/h1&gt;
+      &lt;p&gt;{order.item} — {order.status}&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></figure>
 <h2 id="en-2-special-files"><a href="#en-2-special-files" tabindex="-1">2. Special files</a></h2>
 <h3 id="en-21-loading-and-error"><a href="#en-21-loading-and-error" tabindex="-1">2.1 loading and error</a></h3>
 <p>One case you can retell is enough to show that you understand Special files. loading.js shows while the segment waits. error.js shows when that segment fails. page.js is the success UI. Myntra prints loading-ui, error-ui, and page for the three file names. Empty orders are not loading.js. Empty is a finished page with zero rows. error.js is for an unexpected failure, with a retry. A missing order can be not-found instead. When you speak, keep loading.js separate from page.js.</p>
@@ -346,6 +418,26 @@ console.log(kind(&quot;app/orders/page.js&quot;));</code></pre></figure>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>loading-ui
 error-ui
 page</code></pre></figure>
+<p>In a real app this same segment can also hold <code>loading.tsx</code> and <code>error.tsx</code>: <code>loading.tsx</code> default-exports a skeleton that Next shows while the page waits, and <code>error.tsx</code> is a client component that retries rendering the segment with <code>reset()</code>.</p>
+<figure class="code"><figcaption><span>app/orders/[id]/error.tsx</span><span class="code__lang">TSX (Next.js)</span><span class="code__concept">Concept model</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;use client&quot;;
+
+export default function OrderError({
+  error,
+  reset,
+}: {
+  error: Error &amp; { digest?: string };
+  reset: () =&gt; void;
+}) {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;This order could not load&lt;/h1&gt;
+      &lt;p&gt;{error.message}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; reset()}&gt;
+        Try again
+      &lt;/button&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></figure>
 <h3 id="en-22-private-files"><a href="#en-22-private-files" tabindex="-1">2.2 Private files</a></h3>
 <p>Start with the definition, then place it on a real screen. This definition is Colocation. Helpers can sit next to page.js without becoming routes, because the file name is not a convention. A Myntra OrderCard.js is imported by the page and has no URL of its own. If a helper suddenly has a URL, you named it page.js by mistake. Route groups with parentheses can organise folders without adding a URL segment. That is optional structure, not a new public path. When you speak, keep a helper separate from page.js.</p>
 <p>In review, hunt for this pattern first. A private component is placed in app and named page.js so it is easy to find. That name publishes a route. Name it for the job, such as OrderCard.js. Myntra should not expose an internal card as a public URL. Only convention names become routes. I name helpers for their job.</p>
@@ -361,7 +453,7 @@ page</code></pre></figure>
 <p>One case you can retell is enough to show that you understand Refresh. Because the route is the folder, a refresh requests that URL again and the same page.js answers. A Myntra shopper who refreshes /orders still gets the orders page, not a blank client shell that forgot the path. If refresh always opens home, the screen was stored only in memory and not in the URL. The dynamic id is part of that URL, so /orders/1042 still names 1042 after refresh. When you speak, keep the folder separate from the refresh.</p>
 <p>Write the wrong move down, then replace it. The open order is kept in a module variable, and the URL stays on /. A new tab has no module memory. The URL is what you can send and refresh. Let the folder path be the order id, and read it in page.js. A Myntra link in a chat should open that order without a previous click. The file path is the URL, so refresh and share open the same page.</p>
 <h3 id="en-42-limit-of-the-model"><a href="#en-42-limit-of-the-model" tabindex="-1">4.2 Limit of the model</a></h3>
-<p>Start with the definition, then place it on a real screen. This definition is The stand-in. The stand-in is a pure map from file name to URL. It does not start Next or compile JSX. AppRoutes.js and SpecialFiles.js print the Myntra paths and the special file kinds. Do not paste JSX into these files and expect CI to run it. In a real app the same folders exist and Next serves them. The lesson is the map. When you speak, keep the map separate from a live server.</p>
+<p>Start with the definition, then place it on a real screen. This definition is The stand-in. The stand-in is a pure map from file name to URL. It does not start Next or compile JSX. AppRoutes.js and SpecialFiles.js print the Myntra paths and the special file kinds. Do not paste JSX into the js model files and expect CI to run it; the tsx fences are real Next code, but CI does not execute them either. In a real app the same folders exist and Next serves them. The lesson is the map. When you speak, keep the map separate from a live server.</p>
 <p>In review, hunt for this pattern first. The printed paths are described as Myntra's private route list. They are lesson labels for home, orders, and an id. Say a shop could map folders this way. Myntra is the picture of an orders URL, not an internal diagram. The prints are a lesson map from page.js files to URLs.</p>
 <h2 id="en-speak-it"><a href="#en-speak-it" tabindex="-1">Speak it</a></h2>
 <p>Shadowing means you hear a line and speak with it, a little behind the voice. Do not wait for the whole paragraph. Five to ten lines is one sitting. Say them at 0.75× first if you freeze, then at 1×.</p>
