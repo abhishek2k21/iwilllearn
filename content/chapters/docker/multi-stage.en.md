@@ -111,7 +111,7 @@ Try it yourself. Why does the second `FROM` not bring the first stage's files by
 The second `FROM` is a new stack. Only `COPY --from` brings a file. `--target build` stops on the JDK stage. Do not tag that as `demo-api:1`. Put the final tag on the last stage, which holds the JRE and the jar.
 :::
 
-Below is the real Dockerfile from this repo's `api/` backend — a separate Maven build stage, runtime on JRE Alpine as a non-root user.
+Below is the real Dockerfile from this repo's `api/` backend — a separate Maven build stage (leaving source and `.m2` cache behind), and a runtime stage running only the compiled jar as a non-root user.
 
 :::code-ref api/Dockerfile#L4-L25 "AS build"
 

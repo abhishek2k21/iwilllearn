@@ -141,6 +141,8 @@ public class SecurityConfig {
                         // Register/login/refresh/logout authenticate with
                         // credentials or the refresh cookie, not a Bearer token.
                         .requestMatchers("/api/v1/auth/**").permitAll()
+                        // Public sandboxed Java 21 code runner (rate-limited per IP).
+                        .requestMatchers(HttpMethod.POST, "/api/v1/run").permitAll()
                         .anyRequest().authenticated())
                 .oauth2Login(oauth2 -> oauth2
                         .authorizationEndpoint(endpoint -> endpoint

@@ -81,11 +81,16 @@ public class RateLimiterService {
 
     /** Consume one token for {@code key} (already namespaced by caller intent, e.g. "user:<uuid>"). */
     public RateLimitDecision tryAcquire(String key) {
+        return tryAcquire(key, properties.capacity(), properties.refillPerSecond());
+    }
+
+    /** Consume one token with an explicit bucket capacity and refill rate (e.g. stricter per-IP runner limit). */
+    public RateLimitDecision tryAcquire(String key, long capacity, double refillPerSecond) {
         try {
             List<Long> result = redis.execute(SCRIPT,
                     List.of(properties.keyPrefix() + key),
-                    String.valueOf(properties.capacity()),
-                    String.valueOf(properties.refillPerSecond()),
+                    String.valueOf(capacity),
+                    String.valueOf(refillPerSecond),
                     String.valueOf(clock.millis()));
             if (result == null || result.size() < 3) {
                 log.warn("Rate limiter got unexpected Redis reply for key {}; failing open", key);

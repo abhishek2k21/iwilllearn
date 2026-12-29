@@ -14,13 +14,13 @@ RUN mvn -B -q package -DskipTests \
     && cp target/iwilllearn-api-*.jar /workspace/app.jar
 
 # ---------- Runtime stage ----------
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:21-jdk-noble
 WORKDIR /app
 
-# wget is used by the HEALTHCHECK below.
-RUN apk add --no-cache wget \
-    && addgroup -S app \
-    && adduser -S app -G app
+# Non-root user; JDK (not JRE) is needed for /api/v1/run Java compilation.
+RUN groupadd -r app \
+    && useradd -r -g app -d /app -s /usr/sbin/nologin app \
+    && chown -R app:app /app
 
 COPY --from=build --chown=app:app /workspace/app.jar /app/app.jar
 
@@ -33,7 +33,7 @@ ENV JAVA_OPTS="-XX:MaxRAMPercentage=75.0 -Djava.security.egd=file:/dev/./urandom
     SPRING_PROFILES_ACTIVE=prod
 
 HEALTHCHECK --interval=15s --timeout=5s --start-period=40s --retries=3 \
-    CMD wget -qO- "http://localhost:${SERVER_PORT:-8080}/actuator/health" | grep -q '"status":"UP"' || exit 1
+    CMD curl -fsS "http://localhost:${SERVER_PORT:-8080}/actuator/health" | grep -q '"status":"UP"' || exit 1
 
 # `exec` so the JVM is PID 1 and receives SIGTERM for graceful shutdown.
 ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]

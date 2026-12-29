@@ -201,9 +201,9 @@ Pehla program: expired token identity par fail, toh `401`, chahe role refund all
 
 Doosra program: unexpired, unlisted token allowed hai; `jti` denylist mein jaate hi wahi token refused. Refresh `r1` se `r2` rotate hota hai; mara `r1` dobara aate hi reuse detection family saaf kar deta hai, toh sahi `r2` bhi marta hai aur user dobara login karta hai — replay ko theft manne ki keemat.
 
-Is repo ke `api/` backend ke asal authorization rules neeche hain — public health, ADMIN-only actuator, baaki sab authenticated.
+Is repo ke `api/` backend ke asal authorization rules neeche hain — public health aur sandboxed `/api/v1/run`, ADMIN-only actuator, baaki sab authenticated.
 
-:::code-ref api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L124-L144 "authorizeHttpRequests"
+:::code-ref api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L124-L146 "authorizeHttpRequests"
 
 ## Common mistakes
 
