@@ -518,6 +518,73 @@
     });
   });
 
+  var DEFAULT_API_BASE = "https://152-70-69-118.sslip.io";
+
+  function resolveApiBase() {
+    var base = DEFAULT_API_BASE;
+    try {
+      base = window.__IWILLLEARN_API_BASE__ || localStorage.getItem("iwilllearn-api-base") || DEFAULT_API_BASE;
+    } catch (_e) {}
+    return String(base || "").replace(/\/+$/, "");
+  }
+
+  function runJavaViaOwnApi(rawCode, stdinText) {
+    var apiBase = resolveApiBase();
+    if (!apiBase) return Promise.reject(new Error("No API base configured"));
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = controller ? window.setTimeout(function () { controller.abort(); }, 8000) : null;
+    return fetch(apiBase + "/api/v1/run", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: rawCode, stdin: stdinText }),
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      if (timer) window.clearTimeout(timer);
+      if (!res.ok) throw new Error("API HTTP " + res.status);
+      return res.json();
+    }).then(function (data) {
+      var stdout = data.stdout ? String(data.stdout).trimEnd() : "";
+      var stderr = data.stderr ? String(data.stderr).trimEnd() : "";
+      var code = typeof data.exitCode === "number" ? data.exitCode : 0;
+      if (code !== 0 && !stdout && /(?:^|\n)(?:prog\.java:\d+:\s*)?error:/i.test(stderr)) {
+        return { kind: "compile_error", error: stderr };
+      }
+      if (code !== 0) {
+        return { kind: "runtime_error", status: String(code), stdout: stdout, stderr: stderr };
+      }
+      return { kind: "ok", stdout: stdout };
+    }, function (err) {
+      if (timer) window.clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function runJavaViaWandbox(payloadCode, stdinText) {
+    return fetch("https://wandbox.org/api/compile.json", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        compiler: "openjdk-jdk-21+35",
+        code: payloadCode,
+        stdin: stdinText
+      })
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (data) {
+      if (data.compiler_error) {
+        return { kind: "compile_error", error: data.compiler_error.trimEnd() };
+      }
+      var hasRuntimeErr = Boolean(data.program_error) || (data.status && data.status !== "0");
+      var stdout = data.program_output ? data.program_output.trimEnd() : "";
+      var stderr = data.program_error ? data.program_error.trimEnd() : "";
+      if (hasRuntimeErr) {
+        return { kind: "runtime_error", status: String(data.status || "1"), stdout: stdout, stderr: stderr };
+      }
+      return { kind: "ok", stdout: stdout };
+    });
+  }
+
   document.querySelectorAll("[data-run]").forEach(function (button) {
     var fig = button.closest("figure");
     if (!fig) return;
@@ -549,80 +616,71 @@
         esc(english ? "Running on JDK 21..." : "JDK 21 par chal raha hai...") +
         "</div>";
 
-      fetch("https://wandbox.org/api/compile.json", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          compiler: "openjdk-jdk-21+35",
-          code: payloadCode,
-          stdin: stdinText
+      runJavaViaOwnApi(rawCode, stdinText)
+        .catch(function () {
+          return runJavaViaWandbox(payloadCode, stdinText);
         })
-      }).then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      }).then(function (data) {
-        if (data.compiler_error) {
-          outEl.className = "code__result is-err";
+        .then(function (result) {
+          if (result.kind === "compile_error") {
+            outEl.className = "code__result is-err";
+            outEl.innerHTML = "<div class=\"code__result-head\">" +
+              esc(english ? "Compile error" : "Compile error") +
+              "</div><pre>" + esc(result.error) + "</pre>";
+            if (fixBox && fixVerdict) {
+              var expC = fixBox.getAttribute("data-expected") || "";
+              fixVerdict.className = "fix__verdict is-err";
+              fixVerdict.innerHTML = "<strong>" + esc(english ? "Not yet. Try again." : "Abhi nahi. Phir try karo.") + "</strong> " +
+                esc(english ? "Expected: " : "Chahiye: ") + "<code>" + esc(expC) + "</code> · " +
+                esc(english ? "Got: compile error" : "Mila: compile error");
+              fixVerdict.hidden = false;
+            }
+            return;
+          }
+          if (result.kind === "runtime_error") {
+            var combined = [result.stdout, result.stderr].filter(Boolean).join("\n");
+            outEl.className = "code__result is-err";
+            outEl.innerHTML = "<div class=\"code__result-head\">" +
+              esc(english ? "Runtime error (exit " + result.status + ")" : "Runtime error (exit " + result.status + ")") +
+              "</div><pre>" + esc(combined || "(no output)") + "</pre>";
+            if (fixBox && fixVerdict) {
+              var expR = fixBox.getAttribute("data-expected") || "";
+              fixVerdict.className = "fix__verdict is-err";
+              fixVerdict.innerHTML = "<strong>" + esc(english ? "Not yet. Try again." : "Abhi nahi. Phir try karo.") + "</strong> " +
+                esc(english ? "Expected: " : "Chahiye: ") + "<code>" + esc(expR) + "</code> · " +
+                esc(english ? "Got: runtime error" : "Mila: runtime error");
+              fixVerdict.hidden = false;
+            }
+            return;
+          }
+          var stdout = result.stdout || "";
+          outEl.className = "code__result is-ok";
           outEl.innerHTML = "<div class=\"code__result-head\">" +
-            esc(english ? "Compile error" : "Compile error") +
-            "</div><pre>" + esc(data.compiler_error.trimEnd()) + "</pre>";
+            esc(english ? "Output" : "Output") +
+            "</div><pre>" + esc(stdout || (english ? "(no output)" : "(koi output nahi)")) + "</pre>";
           if (fixBox && fixVerdict) {
-            var expC = fixBox.getAttribute("data-expected") || "";
-            fixVerdict.className = "fix__verdict is-err";
-            fixVerdict.innerHTML = "<strong>" + esc(english ? "Not yet. Try again." : "Abhi nahi. Phir try karo.") + "</strong> " +
-              esc(english ? "Expected: " : "Chahiye: ") + "<code>" + esc(expC) + "</code> · " +
-              esc(english ? "Got: compile error" : "Mila: compile error");
+            var expected = (fixBox.getAttribute("data-expected") || "").trim();
+            var why = fixBox.getAttribute("data-why") || "";
+            if (stdout.trim() === expected) {
+              fixVerdict.className = "fix__verdict is-ok";
+              fixVerdict.innerHTML = "<strong>" + esc(english ? "Correct! Fixed." : "Sahi ho gaya!") + "</strong> " + esc(why);
+            } else {
+              fixVerdict.className = "fix__verdict is-err";
+              fixVerdict.innerHTML = "<strong>" + esc(english ? "Not yet. Try again." : "Abhi nahi. Phir try karo.") + "</strong> " +
+                esc(english ? "Expected: " : "Chahiye: ") + "<code>" + esc(expected) + "</code> · " +
+                esc(english ? "Got: " : "Mila: ") + "<code>" + esc(stdout.trim() || "(empty)") + "</code>";
+            }
             fixVerdict.hidden = false;
           }
-          return;
-        }
-        var hasRuntimeErr = Boolean(data.program_error) || (data.status && data.status !== "0");
-        var stdout = data.program_output ? data.program_output.trimEnd() : "";
-        var stderr = data.program_error ? data.program_error.trimEnd() : "";
-        if (hasRuntimeErr) {
-          var combined = [stdout, stderr].filter(Boolean).join("\n");
+        }).catch(function (err) {
           outEl.className = "code__result is-err";
           outEl.innerHTML = "<div class=\"code__result-head\">" +
-            esc(english ? "Runtime error (exit " + (data.status || "1") + ")" : "Runtime error (exit " + (data.status || "1") + ")") +
-            "</div><pre>" + esc(combined || "(no output)") + "</pre>";
-          if (fixBox && fixVerdict) {
-            var expR = fixBox.getAttribute("data-expected") || "";
-            fixVerdict.className = "fix__verdict is-err";
-            fixVerdict.innerHTML = "<strong>" + esc(english ? "Not yet. Try again." : "Abhi nahi. Phir try karo.") + "</strong> " +
-              esc(english ? "Expected: " : "Chahiye: ") + "<code>" + esc(expR) + "</code> · " +
-              esc(english ? "Got: runtime error" : "Mila: runtime error");
-            fixVerdict.hidden = false;
-          }
-          return;
-        }
-        outEl.className = "code__result is-ok";
-        outEl.innerHTML = "<div class=\"code__result-head\">" +
-          esc(english ? "Output" : "Output") +
-          "</div><pre>" + esc(stdout || (english ? "(no output)" : "(koi output nahi)")) + "</pre>";
-        if (fixBox && fixVerdict) {
-          var expected = (fixBox.getAttribute("data-expected") || "").trim();
-          var why = fixBox.getAttribute("data-why") || "";
-          if (stdout.trim() === expected) {
-            fixVerdict.className = "fix__verdict is-ok";
-            fixVerdict.innerHTML = "<strong>" + esc(english ? "Correct! Fixed." : "Sahi ho gaya!") + "</strong> " + esc(why);
-          } else {
-            fixVerdict.className = "fix__verdict is-err";
-            fixVerdict.innerHTML = "<strong>" + esc(english ? "Not yet. Try again." : "Abhi nahi. Phir try karo.") + "</strong> " +
-              esc(english ? "Expected: " : "Chahiye: ") + "<code>" + esc(expected) + "</code> · " +
-              esc(english ? "Got: " : "Mila: ") + "<code>" + esc(stdout.trim() || "(empty)") + "</code>";
-          }
-          fixVerdict.hidden = false;
-        }
-      }).catch(function (err) {
-        outEl.className = "code__result is-err";
-        outEl.innerHTML = "<div class=\"code__result-head\">" +
-          esc(english ? "Run failed" : "Run nahi hua") +
-          "</div><pre>" + esc(english ? "Could not reach Java runner (" + err.message + ")." : "Java runner se connect nahi ho paya (" + err.message + ").") + "</pre>";
-      }).finally(function () {
-        button.disabled = false;
-        button.classList.remove("is-loading");
-        button.textContent = originalLabel;
-      });
+            esc(english ? "Run failed" : "Run nahi hua") +
+            "</div><pre>" + esc(english ? "Could not reach Java runner (" + err.message + ")." : "Java runner se connect nahi ho paya (" + err.message + ").") + "</pre>";
+        }).finally(function () {
+          button.disabled = false;
+          button.classList.remove("is-loading");
+          button.textContent = originalLabel;
+        });
     });
   });
 
@@ -2102,10 +2160,9 @@
       return { source: "local", targetMinutes: 30, totalMinutes: totalMinutes, items: selected };
     }
 
-    var apiBase = "";
+    var apiBase = resolveApiBase();
     var token = "";
     try {
-      apiBase = (window.__IWILLLEARN_API_BASE__ || localStorage.getItem("iwilllearn-api-base") || "").replace(/\/+$/, "");
       token = localStorage.getItem("iwilllearn-token") || "";
     } catch (_e) {}
 
