@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Train mein koi khatra dikhe to zanjeer kheenchne se train wahin ruk jaati hai aur staff aakar sambhalta hai; yatra chupchaap aage nahi badhti. Exception bhi waisi hi zanjeer hai: gadbad par normal flow rukta hai, aur `catch` wala hissa aakar use sambhalta hai.
+
 Maan lo aapka ek payment helper galat fee aane par `-1` return karta hai. Ab har caller ko yaad rakhna padega ki `-1` ka matlab error hai—aur jis din kisi ne `if (fee == -1)` check miss kiya, `-1` seedha bill ke total mein jud jayega. Upar se yeh bhi nahi pata chalta ki fail *kyun* hua.
 
 Named exception throw karne se galat path turant ruk jaata hai aur call stack tab tak unwind hota hai jab tak koi handler use pakad na le. Ek baar aap checked vs. unchecked exceptions aur `finally` / try-with-resources ka cleanup flow samajh lo, to error handling bilkul natural lagti hai.

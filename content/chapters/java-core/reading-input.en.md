@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+At a counter, the clerk asks questions and you answer; say a name where a number belongs and the form gets stuck. Reading input works the same way: the program shows a prompt, you type, and only an answer of the right type moves things forward.
+
 Hardcoding values in your code only ever tests one scenario. The moment you start reading live input from the terminal, though, almost everyone hits the same weird bug: you call `nextInt()` to read a number, call `nextLine()` right after to read a name, and Java skips straight past the prompt with an empty string `""`.
 
 `Scanner` is mostly used in CLI utilities, coding-practice problems, and quick internal scripts—backend web APIs don't read `System.in`, they receive HTTP and JSON requests over the network. Still, understanding how `Scanner` buffers input saves you hours of confusion early on.

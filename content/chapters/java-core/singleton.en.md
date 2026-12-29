@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+An office has one shared printer; everyone prints on it instead of bringing their own. A singleton is that printer: only one object of the class is created, the whole program uses that same one, and so its state is visible to everyone.
+
 Sometimes you want only one shared instance of a class across the whole program. Sounds tidy—until you write unit tests. If Test A mutates a field on that one global object, Test B runs right after it and sees Test A's leftover data, failing for no obvious reason.
 
 Understanding how an eager singleton works at the JVM level—and why global mutable state bites you in tests—explains why modern backends like Spring prefer passing dependencies into constructors instead of reaching for `static` globals.

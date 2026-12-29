@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Listen to a story about a shop: the shopkeeper, the ticket, and the customer are people and things you can point at, while selling and paying are actions they do. Words like quickly only describe how an action happened, so they never become a person in the story.
+
 Every requirement starts as a plain English sentence, and your design comes from the nouns and verbs in that sentence—not from an empty class named `Manager`. A word like `quickly` should never become a class because it holds neither data nor behaviour. Interviewers often ask for this first cut: which words become classes, which become methods, and which get skipped. In real design work, a ticket exists because the noun owns an id, a name, and a price, and a verb ties them together.
 
 ## Definition

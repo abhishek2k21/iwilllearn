@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Where a city actually jams is found by cameras and counts, not by guessing; otherwise you widen the wrong crossing. Profiling is that camera: it measures and shows which methods are really consuming the time and memory.
+
 When a Java service turns slow in production, guessing which method is the culprit almost always sends you in the wrong direction. You might rewrite a `for` loop while the real bottleneck is JSON serialization, lock contention, or a hidden allocation storm. Instead of guessing, profilers let you attach to a live JVM and see—with hard evidence—which call stacks are burning CPU and which objects are filling up the heap.
 
 ## Definition

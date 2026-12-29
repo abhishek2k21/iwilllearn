@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Ek chhoti dukaan mein ek hi aadmi khana banaye, bill kaate, aur bartan dhoye, to har badlaav poori dukaan rok deta hai. Har kaam alag aadmi ko do, aur nayi dish ke liye menu mein sirf ek nayi line judti hai — purani recipe bilkul waisi hi rehti hai.
+
 Jo class amount bhi check kare aur receipt ki line bhi banaye, woh har hafte do alag wajahon se badalti hai. Aur agar har nayi payment lane usi method ke `switch` mein judti rahe, to purani file ko har baar kholkar edit karna padega. Interviewer single responsibility aur open-closed ko alag-alag poochta hai. Asli job mein amount ka rule ek class mein rehta hai, receipt ki formatting doosri class mein, aur UPI jaisi nayi lane apni alag class bankar aati hai.
 
 ## Definition

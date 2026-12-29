@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Lining children up usually follows height, but a teacher may sometimes line them up by age instead. The first is their natural order; the second is a rule supplied from outside. `Comparable` provides the first, and a `Comparator` provides the second whenever a different order is needed.
+
 When you pass an `ArrayList<String>` or `ArrayList<Integer>` to `Collections.sort`, Java sorts it immediately. Try the same thing with your own `Card` or `Order` class, and the compiler stops you cold—Java has no way of knowing whether you want cards ordered by `id`, by `marks`, or by something else entirely.
 
 Java solves this with two interfaces: `Comparable` lets a class define its one natural default order, while `Comparator` lets you plug in as many alternate sort rules as you need without touching the class itself.

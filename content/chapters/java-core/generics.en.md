@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+If a box is clearly labelled "books only", someone stops you the moment you drop a shoe in, instead of waiting until the box is opened. Generics are that label: the type a collection holds is fixed upfront, and a wrong type is caught at compile time.
+
 Before Java 5, a `List` or `Box` could only hold `Object`. That meant nothing stopped an `Integer` like `86` from sneaking into a list of student names—the code compiled cleanly, shipped, and then blew up at runtime with a `ClassCastException` the moment you tried to cast that element back to `String`.
 
 Generics flip that bug from runtime to compile time. When you write `Box<String>`, the compiler checks every value going in and coming out, rejecting `86` before your program even runs.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Making a new hammer every time you need to drive a nail is silly; a toolbox keeps ready tools you simply pick up and use. The `Collections` class is that toolbox: ready static methods for sorting, reversing, or finding the largest, so you skip writing the loop yourself.
+
 Every time you need to sort a list, find the highest score, or run a fast lookup, writing your own loop from scratch wastes time and invites off-by-one bugs. Java's `java.util.Collections` class gives you battle-tested static methods—like `sort`, `binarySearch`, `reverse`, `min`, `max`, and `unmodifiableList`—that work directly on `List` and `Collection` objects.
 
 Just as importantly, understanding how these helpers behave under the hood saves you from silent traps, like `binarySearch` returning an undefined result on an unsorted list without throwing any error.

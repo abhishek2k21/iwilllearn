@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Padhi hui kitaabon ke naam diary mein likh lo to mahino baad bhi list mil jaati hai, aur koi naam dhoondhna ho to panne palat kar dekh lete ho. Reading log bhi wahi diary hai: titles file mein likhe jaate hain, wapas padhe jaate hain, aur ek-ek line mein dhoondhe jaate hain.
+
 Jo `ArrayList` `main` khatam hote hi RAM se gayab ho jaaye, woh asli reading log nahi hai. Book titles ko save rakhne ke liye aapko unhein disk par ek file mein likhna hoga, wapas list mein padhna hoga, aur bina crash hue search karna hoga—chahe title mile ya na mile.
 
 Yeh chhota project aapke padhe hue chaar core concepts—`ArrayList`, `StringBuilder`, `Path`/`Files`, aur try-with-resources ke saath `BufferedReader`—ko ek saath joddta hai. Interviews mein yahan do cheezein check hoti hain: kya aap early return par reader band karte ho, aur kya missing title ko bina exception feke cleanly handle karte ho.

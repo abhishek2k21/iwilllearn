@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Traffic light mein sirf teen rang hote hain: laal, peeli, hari. Chaarva rang koi bana hi nahi sakta, isliye galti ki gunjaish hi nahi. Enum bhi waisa hi hai: values ki ek fixed list, jiske bahar ki koi value program mein aa hi nahi sakti.
+
 Agar aap day ya meal type ko `String` mein rakhte ho, to `"Lunch"` ya `"lnch"` jaisi typo bina kisi warning ke compile ho jaati hai aur baad mein production mein check miss kar deti hai. `int` codes (`1`, `2`) typos to rok dete hain, par logs mein bina matlab ke numbers chhodte hain aur koi bhi galti se `99` pass kar sakta hai.
 
 `enum` dono problems ek saath khatam karta hai—yeh valid values ko compile time par lock kar deta hai, aur Java mein har constant ek asli object hota hai jo apna data aur methods rakh sakta hai.

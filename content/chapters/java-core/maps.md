@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Cloak room mein coat jama karke aapko ek token milta hai; wapas aakar token dikhao, coat seedha mil jaata hai, saare coat tatolne nahi padte. Map bhi waisa hi cloak room hai: key woh token hai, aur value usse juda saaman, jo key se seedha milta hai.
+
 Socho aapke paas ek `List` mein 50,000 orders hain aur aapko `"ORD-102"` ka status chahiye. List mein aapko shuru se ek-ek item check karna padega, jo O(n) time leta hai. Aur agar `"ORD-102"` update hone par aapne use dubara `add` kar diya, to list mein ek hi order ke do alag records aa jayenge.
 
 `Map` yeh dono problems ek saath solve karta hai. Yeh position se nahi, seedha key se O(1) average time mein value nikaal deta hai, aur `"ORD-102"` ko dubara `put` karne par duplicate banane ke bajaye purani value ko replace kar deta hai.

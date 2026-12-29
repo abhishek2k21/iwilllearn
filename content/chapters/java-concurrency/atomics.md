@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Counter par ek token counter socho jahan har visitor ko agla number lena hai, chahe kai log ek saath aa jayen. Yaad se ek-ek karke number dene par do logon ko ek hi number mil sakta hai. Atomic counter agla number lena ek indivisible step bana deta hai, isliye koi increment kho nahi jaata.
+
 `synchronized` poora block ek waqt par ek thread ko deta hai, jo sirf ek number update karne ke liye zaroorat se zyada bhaari pad sakta hai. `AtomicInteger` wahi read, add, aur write bina monitor lock ke ek atomic step mein karta hai. Interviewer aksar isko `volatile` se mix karke poochta hai kyunki dono latest value dikhane ki baat karte hain. Asli job mein jab do requests ek shared counter badhati hain, to `volatile` par likha `++` ek request ka update kho sakta hai.
 
 ## Definition

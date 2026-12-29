@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Naya phone chalu karte hi setup screen naam, bhasha aur time zone pehle bharwati hai, taaki phone aadha-adhura haal mein istemal na ho. Constructor bhi object ke saath wahi karta hai: object bante hi uski zaroori values bhar deta hai, taaki woh pehle din se istemal ke laayak ho.
+
 Socho aapne `new Student()` se ek blank object banaya aur socha ki agli do lines mein `meera.name = "Meera"` aur `meera.marks = 86` set kar doge. Par agar kisi ne doosri line miss kar di, ya aadha-adhoora object kisi method ko pass kar diya to kya hoga? `marks` chup-chaap `0` reh jayega—jo asli zero number jaisa dikhega—aur `name` `null` reh kar aage `NullPointerException` de dega.
 
 Humein ek aisa mechanism chahiye jo ensure kare ki koi bhi object apni zaroori starting values ke bina paida hi na ho sake. Yahi kaam constructors karte hain.

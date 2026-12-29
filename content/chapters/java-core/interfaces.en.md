@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A wall socket has one standard shape; any plug that matches the shape works, whatever the brand. An interface is that standard: it fixes only the promise of certain methods, and any class keeping that promise can be used wherever it is needed.
+
 A bus ticket has a `fare()` because you pay for it, and a `label()` because you print it on a screen. A gift card or an invoice might also be `Payable` without sharing any ticket fields, while a gate or a user profile might be `Named` without having a fare. Because Java only lets a class `extends` **one** parent class, you cannot inherit from both a `Payable` abstract class and a `Named` abstract class at the same time.
 
 An **interface** solves this by separating *what a class can do* from *who its parent class is*. One class can implement as many interfaces as it needs, and callers can work with `Payable` or `Named` without caring about the concrete class behind them.

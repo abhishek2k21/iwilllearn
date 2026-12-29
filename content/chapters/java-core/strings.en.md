@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Once a shop's printed signboard is up, its letters cannot be edited; changing the name means making a new board. A `String` is that signboard: once its line of characters is created it never changes, and every change produces a new string.
+
 Imagine writing a login check that compares two emails with `==`. It passes every unit test where you used string literals, then silently fails in production the moment an email comes from user input or a database! Even weirder, calling `raw.trim()` on a name leaves the original spaces completely untouched if you forget to save the return value.
 
 Both of those surprises happen because of two core design choices in Java: `String` objects are **immutable**, and string literals live in a special **String pool** in heap memory. Once you see how those two pieces fit together, `==` vs `equals()` and method return values click immediately.

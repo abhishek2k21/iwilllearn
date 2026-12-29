@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Aapki study desk par sirf teen kitab aati hain, baaki kamre ke doosre kone wali almari mein rehti hain. Jab chauthi kitab aati hai, to aap woh wapas rakhte ho jo sabse lambe samay se khuli nahi, kyunki aaj chhui kitab kal phir chahiye hogi.
+
 Cache kuch garam item paas rakhta hai taaki slow store kam chhua jaaye. Woh full ho aur naya item aaye to kuch jaana hoga. Galat item nikala to agli request miss hogi, slow store pe jaayegi, aur cache kuch nahi kamayega. LRU — least recently used — shart lagata hai ki jo haal mein use hua woh jald phir use hoga. Yeh sabse zyada poochhe jaane wale design sawalon mein se hai kyunki naive version slow hai aur tez version ko do structure ek saath kaam karte chahiye.
 
 Asli job mein: database buffer pool, CDN edge, aur CPU cache, sab recency ya uske kareebi rishtedaar se evict karte hain.

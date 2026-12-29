@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Shaadi ke darwaze par teen register rakhe hon: aane walon ki poori list, bina dohraaye mehmanon ke naam, aur har naam ke saamne shagun ki rakam. Yeh project wahi teen register hai: `ArrayList` har swipe, `HashSet` unique naam, aur `HashMap` har naam ki fee rakhta hai.
+
 Maan lo subah gate par card swipes record ho rahe hain: Rahul, Meera, Rahul, Aman. Agar aap har swipe ko ek hi `List` mein rakh kar bill banaoge, to Rahul ko sirf do baar card tap karne par do baar charge lag jayega. Doosri taraf, agar sab kuch seedha `HashSet` mein daal doge, to yeh record kho doge ki kul 4 swipes hui thin, receipt ka alphabetical order bhi nahi milega, aur har insaan ki fee rakhne ki jagah bhi nahi hogi.
 
 Yeh gate register project aapko Java ki ek bahut zaroori aadat sikhata hai: ek hi collection par saara bojh daalne ke bajaye har sawal ke liye sahi container chuno—raw log ke liye list, duplicates rokne ke liye set, aur fees ke liye map.

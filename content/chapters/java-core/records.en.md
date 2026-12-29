@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Once an ID card is printed, the name and number on it cannot be changed, and two cards with the same details count as equal. A record is that card: its fields stay fixed after creation, and `equals` is decided by the values.
+
 Every time you need a small object just to hold two or three values—an API response, a coordinate, or a student's score—a normal Java class forces you to write a constructor, `private final` fields, getters, `equals`, `hashCode`, and `toString`. Miss just one field inside `equals` or forget to update `hashCode` when a new field is added, and you get silent bugs in `HashMap` or `HashSet`. Java 16 introduced `record` so you declare the shape once and let the compiler write all of that boilerplate reliably.
 
 ## Definition

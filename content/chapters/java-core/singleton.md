@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Office mein ek hi printer hota hai; sab usi par print karte hain, har karmchari apna printer nahi laata. Singleton bhi waisa hi printer hai: class ka ek hi object banta hai, aur poora program usi ek ko istemal karta hai, isliye uski haalat sabko dikhti hai.
+
 Kabhi-kabhi lagta hai ki poore program mein kisi class ka sirf ek hi shared object hona chahiye. Sunne mein bada saaf lagta hai—jab tak aap unit tests nahi likhte. Agar Test A ne us ek global object ki koi field badal di, to Test B ke paas Test A ka bacha hua data aa jaata hai aur test bina kisi wajah ke fail hone lagte hain.
 
 JVM level par eager singleton kaise banta hai—aur global mutable state tests ko kaise todta hai—yeh samajhte hi clear ho jaata hai ki Spring jaise frameworks `static` globals ke bajay constructor parameters se dependencies kyun pass karte hain.

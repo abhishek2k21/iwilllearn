@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Telling a friend "meet at three" is not enough; you also need which day, and three o'clock in which city, or you will arrive at different times. The date-time classes make exactly this clear, keeping date, time, and time zone in separate, correct types.
+
 If you ever worked with Java's old `java.util.Date` and `Calendar`, you already know why developers dreaded date bugs: months were 0-indexed so `11` meant December, dates silently carried hidden time-zone offsets, and calling a setter mutated the object in place—so two threads sharing one `Date` could corrupt each other's timestamps.
 
 `java.time` (introduced in Java 8) fixes all three problems from first principles: its value types (`LocalDate`, `LocalTime`, `Instant`, `Period`, ...) are **immutable**, months start at `1`, and calendar dates, wall-clock times, and time-zoned instants each get their own dedicated class.

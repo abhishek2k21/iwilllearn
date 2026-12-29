@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Har nagrik ke paas ek buniyaadi pehchan hoti hai: naam batana, doosre se alag hona, aur register mein ek number paana. Java mein har class ko yahi buniyaad `Object` class se milti hai: `toString()`, `equals()` aur `hashCode()` har object ke paas pehle se hote hain.
+
 Kabhi aisa hua hai ki aapne `System.out.println(card)` likha aur screen par card ke data ke bajaye `Card@5e91993f` jaisa kuch ajeeb sa text aa gaya? Ya phir aapne `Card` mein `equals` likha, do same-id cards ko `HashSet` mein daala, aur set ne phir bhi dono ko rakh liya?
 
 Aisa isliye hota hai kyunki Java mein aap jo bhi class banate ho, woh chupchaap `java.lang.Object` se inherit karti hai. Jab tak aap khud `toString`, `equals`, aur `hashCode` override nahi karte, Java `Object` ke default methods chalata hai—jo aapke fields ko nahi, sirf memory identity ko dekhte hain.

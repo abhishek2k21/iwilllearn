@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Think of a help desk where most visitors are simply waiting for a reply from another office. Keeping one staff member tied to each waiting visitor wastes staff, so the desk parks the waiting case and serves someone else meanwhile. Virtual threads can park waiting work similarly, while `CompletableFuture` tracks a result arriving later.
+
 A platform thread wraps an operating-system thread, so dedicating one to every blocked request gets expensive quickly. A virtual thread is still a `java.lang.Thread`, but the JVM mounts it onto a carrier thread only while it is actively running. `CompletableFuture` solves a complementary problem: when a value arrives asynchronously, a function transforms it and `join()` waits for the final result. Interviewers ask about carrier pinning in Java 21 and what happens if you forget `join()`. Where you'll see this in a real job: thousands of requests block waiting on database responses, and virtual threads let a small set of carrier threads handle other work during those waits.
 
 ## Definition

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Label lage dabbe mein ek cheez rakhi hoti hai; dabbe par likha hota hai ki andar kis tarah ki cheez jayegi, aur cheez badli bhi ja sakti hai. Variable bhi waisa hi dabba hai: uska type tay hota hai, aur usmein ek value rehti hai jo badli ja sakti hai.
+
 Socho ek order ID counter `int` mein store hai. Mahinon tak sab mast chalta hai, phir ek din counter `2,147,483,647` pe pahunchta hai. Agla order `1` add karta hai, aur crash hone ke bajaye Java bina kisi error ke silently counter ko `-2,147,483,648` par palat deti hai! Ya koi fee `double` mein rakhta hai aur paise ke rounding bugs se pareshan hota hai.
 
 Real backend code mein database IDs ke liye `long`, paise ke liye whole integers (`int`/`long`), aur memory mein types kaise behave karte hain yeh jaanna silent data bugs se bachata hai.

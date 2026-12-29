@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Children inherit the family's old recipe notebook; they add their own pages to it instead of rewriting every old recipe. Inheritance works the same way: a subclass receives the parent class's methods and fields, and can add its own extra behaviour on top.
+
 Suppose you have `StudentCard` and `StaffCard`, and both need a `label()` method that returns the cardholder's name. If you copy-paste `label()` into both classes, every formatting change later has to be made twice—and sooner or later the two versions drift out of sync.
 
 You want one shared parent (`MessCard`) holding the common behavior, while `StaffCard` inherits that behavior and adds only what makes it different, like a `desk`. That is what **inheritance** gives you.

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Ghar ka naksha ghar nahi hota; ek hi drawing se kai asal ghar ban sakte hain, har ek ka apna rang aur furniture hota hai. Har ghar ke andar paiso ka dabba band rehta hai, aur paisa sirf usi ke haath se nikalta hai jo pehle amount check karta hai.
+
 Agar wallet ka balance public ho, to koi bhi doosri class use zero kar sakti hai aur `spend` ka check kabhi chalega hi nahi. Isi tarah, bike aur cab ka kiraya alag hota hai, lekin caller ko har jagah `if` likhne ki zaroorat nahi padni chahiye. Interviewer class, object, encapsulation, aur polymorphism ko alag-alag concepts ke roop mein poochta hai. Asli job mein payment code kabhi bhi balance ko raw field ki tarah bahar expose nahi karta; balki ek method deta hai jo paise kam hone par transaction ko mana kar deta hai.
 
 ## Definition

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Writing on a whiteboard can be erased and rewritten, but changing a printed poster means printing a whole new one. `StringBuilder` is the whiteboard, where text keeps being added and removed, while a `String` is the poster that never changes once made.
+
 Suppose you join 1,000 names inside a `for` loop with `plus = plus + name`. Because `String` is immutable, Java cannot append in place. On every pass it allocates a new `String`, copies all old characters, adds the new name, and drops the old object for GC.
 
 That turns a tiny loop into `1 + 2 + ... + N` copies—O(n²) work and lots of garbage. `StringBuilder` fixes this with one resizable buffer you edit in place.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+On a factory belt, items move along one by one: faulty ones are removed, good ones get labelled, then everything is boxed. A stream is that belt: data is filtered, transformed, and finally collected into a result, while the original list stays unchanged.
+
 Think about how you normally process a list with a `for` loop: you create a temporary list, write an `if` to filter, transform the item, and add to an accumulator—all tangled together in one block. If someone reads that loop six months later, they have to trace every line to figure out *what* you are trying to compute, and one stray `.remove()` call silently corrupts the original list.
 
 A `Stream` flips that around: you describe *what* each step should do as a clean pipeline (`filter`, then `map`, then `reduce`), and Java fuses stateless operations into a single pass without mutating your original collection by default (unless a lambda deliberately causes side effects, which is an anti-pattern; stateful operations like `sorted`, `distinct`, or `groupingBy` buffer elements first).

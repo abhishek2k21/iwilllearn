@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Looking into a transparent box tells you what is inside without a separate label, yet the contents are still exactly what they are. `var` works the same way: the compiler fixes the type from the right-hand side, and that type then stays fixed.
+
 When you write `Map<String, List<OrderItem>> ordersByCity = new HashMap<String, List<OrderItem>>();`, you end up repeating the exact same type twice on one line. That visual noise hides what the code is actually doing. Java 10 introduced `var` so you can let the compiler read the right-hand side and fill in the type on the left for you—without giving up a single ounce of compile-time type safety.
 
 Once you see what `javac` actually writes into the `.class` file, you'll know right away when `var` makes code cleaner and when it silently backfires.

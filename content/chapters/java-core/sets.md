@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Mehmanon ki list mein ek hi naam do baar likh do to doosri baar woh naam naya mehman nahi banata; list mein woh ek hi baar rehta hai. Set bhi waisi hi list hai: duplicate value dobara daalne par woh chupchaap ruk jaati hai, aur har value ek hi baar rehti hai.
+
 Maan lo aap incoming webhook IDs ya active user tokens collect kar rahe ho, aur aapne unhe `ArrayList` mein daal diya. Ab har naya ID aane par yeh check karne ke liye ki yeh pehle aaya hai ya nahi, poori list scan karni padegi—har insert par O(n), jo bade data par bahut slow ho jaata hai. `Set` duplicates ko O(1) ya O(log n) mein apne aap rok deta hai.
 
 Lekin yahan ek bug lagbhag har Java learner ko hairan karta hai: aap apni class par `equals()` override karte ho, do equal objects `HashSet` mein daalte ho, aur phir bhi `size()` `1` ke bajay `2` aata hai! Ek baar aap dekh lo ki `HashSet` `equals()` call karne se pehle `hashCode()` se bucket par kaise jump karta hai, to yeh poori kahani clear ho jayegi.

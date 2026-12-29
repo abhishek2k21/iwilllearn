@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Think of two separate shops, each with its own stock register that the other shop cannot directly read or change. Now think of two counters inside one shop: both cashiers share that register, but each keeps a private notepad. A process is like the separate shop, and a thread is like one counter.
+
 Two separate programs cannot read each other's variables, but two threads inside one program can. If you mix up these two boundaries, you will look for a shared counter in the wrong place and get a stale or missing value. Interviewers ask where a static field lives versus where a local variable lives, and what `join()` guarantees about visibility. Where you'll see this in a real job: every request thread on a server reads the same configuration object on the heap, while each method's local variables stay private to that call.
 
 ## Definition

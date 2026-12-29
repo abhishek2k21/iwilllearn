@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Ek chhota kaam karwana ho to poora naukar rakhne ke bajay aap ek parchi par kaam likh kar kisi ko pakda dete ho. Lambda bhi wahi parchi hai: chhota sa behaviour bina alag class banaye, wahin likh kar method ko de diya jaata hai.
+
 Pichhle chapter mein `Greeting` ko ek-line ke kaam ke liye anonymous class se likhne mein paanch lines lag gayi thi: `new Greeting() { public String hello(String name) { ... } }`, aur asli kaam bas `"Hello, " + name` tha. Jab aapko sirf chhota sa behavior pass karna ho—jaise comparator, pass/fail check, ya fee rule—to itna class boilerplate asli logic ko chhupa deta hai.
 
 Lambda yeh saari formality hata kar aapko wahi single-method behavior inline pass karne deta hai, poori compile-time type safety ke saath.

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Samajhdar bawarchi recipe ke saath saaman ki list bhi rakhta hai: kya chahiye, kitna chahiye, aur banane ke steps kis order mein honge. Maven aur Gradle bhi wahi list hain: woh libraries khud laate hain aur compile, test, package ke steps har baar ek jaise chalate hain.
+
 Ek `Main.java` file par haath se `javac` chalana aasaan hai, par asli backend service mein Jackson, JUnit, SLF4J, aur Spring jaisi darjanon libraries lagti hain—aur har library ki apni sub-dependencies hoti hain. Agar aap `.jar` files manually download karke `-cp` flags lagayenge, to naye teammate ke laptop ya CI server par build turant toot jayega.
 
 Build tools iska seedha hal dete hain: aap Git mein ek chhoti si recipe file (`pom.xml` ya `build.gradle`) commit karte ho, aur koi bhi ek command chalakar bilkul same tareeke se code compile, test, aur package kar sakta hai.

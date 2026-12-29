@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Before a real match, a team plays practice games, sometimes against dummy players so one shot can be tried again and again. JUnit is that practice match, rerun after every change, and Mockito is the dummy player standing in for a real dependency.
+
 When you are learning Java, "testing" usually means running `main`, staring at `System.out.println`, and hoping nothing broke. That falls apart the moment your project grows beyond a few classes—you cannot manually click through 50 edge cases after every small edit. Even worse, if the method you want to test sends an email, charges a card, or calls an external API, you definitely don't want that running every time your test suite executes.
 
 JUnit lets you automate fast pass/fail checks on every commit, and Mockito lets you swap out slow or side-effecting dependencies for controllable fakes.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+At some gatherings, only people on the named list may enter; nobody outside the list can declare themselves a guest. A sealed class is that list: only the subclasses named in `permits` may exist, so the compiler can check every case.
+
 With a normal Java interface, any class in any package can implement it tomorrow. Because the compiler can never know the full list of implementations, any `switch` over that interface forces you to write a `default` branch—and that `default` branch can silently swallow a newly added subtype instead of warning you. Java 17's `sealed` classes and interfaces close the hierarchy with `permits`, letting `javac` verify that your `switch` handles every single possible subtype.
 
 ## Definition

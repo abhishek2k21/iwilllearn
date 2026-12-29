@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Jo baat sirf dimaag mein rakhi, woh neend ke baad bhool sakti hai; diary mein likhi baat kal bhi waisi ki waisi milti hai. File I/O bhi wahi diary hai: variables RAM mein rehte hain aur program band hote hi mit jaate hain, file mein likha data bacha rehta hai.
+
 Jo bhi aap variables mein rakhte ho—chahe woh `ArrayList` ho, `HashMap` ho, ya user ka score—sab RAM mein rehta hai. Jaise hi Java program band hota hai ya server restart hota hai, RAM poori saaf ho jaati hai. Agar aapko logs, config, ya user data ek run ke baad bhi bachakar rakhna hai, to disk par likhna hi padega.
 
 Shuruat mein zyada tar log ya to purane `java.io.File` ke boilerplate mein ulajh jaate hain, ya phir poori 2 GB ki log file ko ek `String` mein load karke `OutOfMemoryError` le aate hain. Modern Java (`java.nio.file`) dono kaam cleanly karta hai—bas yeh samajhna zaroori hai ki kab disk touch hoti hai aur kab sirf path banta hai.

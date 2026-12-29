@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Think of waiting for a parcel at a counter without blocking the counter for everyone else. You step aside, the clerk serves others, and you are called back when your parcel arrives, then you check it is really yours. `wait()` and `notify()` give a thread that same step-aside-and-be-called-back behaviour.
+
 Sometimes a thread must pause until another thread makes a condition true, without holding the lock the whole time. Polling a flag in a loop burns a CPU core, and holding the lock while polling blocks the very thread that would set the flag. Interviewers ask why the check uses `while` instead of `if`, what a missed signal is, and when `notify()` loses a wakeup. Where you'll see this in a real job: one worker pauses until another marks a result ready, leaving the lock free for that other worker in between.
 
 ## Definition

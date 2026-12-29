@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Keeping a servant standing by for every hotel guest is expensive, while a token system lets one counter serve many guests because nobody stands idle while waiting. Virtual threads are that token system: waiting becomes cheap, so millions of them can exist.
+
 Think about what happens when a traditional Java web server handles 10,000 incoming requests at once. Each classic **platform thread** wraps a 1:1 OS thread and typically reserves roughly 1 MB of **virtual address space** for its native thread stack (not 10 GB of physical RAM committed upfront—physical pages commit as stack depth grows, yet 10,000 OS threads still carry heavy stack memory footprint and kernel context-switching overhead), even though most of that time they are just sitting idle waiting for a database query or REST API to respond.
 
 Virtual threads solve that bottleneck: they let you write simple, readable blocking code while the JVM multiplexes thousands—or even millions—of waiting tasks onto a tiny pool of OS carrier threads.

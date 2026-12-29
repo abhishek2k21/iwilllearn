@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A new phone's setup screen makes you fill in your name, language, and time zone first, so the phone is never used half-configured. A constructor does the same for an object: the moment it is created, its essential values are filled in, ready for use.
+
 Imagine creating a `Student` object with `new Student()` and telling yourself you will set `meera.name = "Meera"` and `meera.marks = 86` on the next two lines. What happens when someone forgets line 2, or passes the half-built object to a method? `marks` silently stays `0`—which looks like a real zero score—and `name` stays `null` until it crashes with a `NullPointerException` somewhere far away.
 
 You need a way to guarantee that an object cannot even be born without its required starting values. That is exactly why constructors exist.

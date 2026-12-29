@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A big toolbox has small compartments inside it; some are useful only with the box open, others can be lifted out on their own. A nested class is such a compartment: a small helper class living inside a bigger one, with an inner class tied to its outer object.
+
 Suppose you have a `Desk` class and two small helpers: a `Counter` that needs to read `Desk`'s `private int cups`, and a `Slip` that belongs under `Desk`'s namespace without needing a `Desk` object at all. Scattering tiny helper classes across the package clutters your codebase, and putting `Counter` outside `Desk` cuts off its access to `private` fields.
 
 Nesting puts tightly coupled helpers right inside the class that owns them—as long as you pick the right kind of nested class so you don't accidentally pin outer objects in memory.

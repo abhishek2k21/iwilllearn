@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Juice wale ko aap bas "aam ka" bolte ho; kaun sa glass, kitni barf, yeh woh khud tay karke bana deta hai, aap dukaan ke andar nahi ghuste. Factory bhi waisi hi hai: aap naam dete ho, aur object banane ka kaam factory ke andar hota hai.
+
 Socho aapne poore codebase mein 20 alag jagah `new VegThali()` likh diya. Agle mahine kitchen mein `EggThali` ya `PaneerThali` add hoti hai—ab aap 20 files dhoondh-dhoondh kar `if-else` aur `new` calls edit karne baithe ho.
 
 Order desk ko yeh jaanne ki zaroorat hi kya hai ki `VegThali` kaise banti hai? Desk ko bas itna chahiye: "Is naam ki ek `Thali` de do." Jab aap saare `new` calls ek method mein ikattha karke shared `Thali` interface return karte ho, to baaki code ko kabhi kisi concrete class ka naam lena hi nahi padta.

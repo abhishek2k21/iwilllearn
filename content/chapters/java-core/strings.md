@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Dukaan ka chhapa hua board ek baar lag jaaye to uske akshar badle nahi jaate; naam badalna ho to naya board banta hai. `String` bhi waisa hi board hai: aksharon ki line ek baar ban jaaye to badalti nahi, har badlav ek nayi string banata hai.
+
 Socho aapne ek login check mein do emails ko `==` se compare kiya. Unit test mein jab dono literals the tab code pass ho gaya, lekin production mein jab ek email user input ya database se aaya to check silently fail ho gaya! Aur isi tarah agar aap `raw.trim()` likh kar return value save na karo, to original spaces wahin ke wahin reh jaati hain.
 
 Yeh dono surprises Java ke do core design rules ki wajah se hote hain: `String` objects **immutable** hote hain, aur string literals heap memory ke ek special **String pool** mein rehte hain. Ek baar yeh dono concepts dimaag mein baith gaye, to `==` vs `equals()` aur method return values bilkul crystal clear ho jayenge.

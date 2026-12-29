@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Help desk socho, jahan zyada tar visitors doosre office ke reply ka intezaar kar rahe hain. Har waiting visitor ke saath staff member bandhe rakhna waste hai, isliye desk case side rakh kar kisi aur ko serve karta hai. Virtual threads waiting kaam park kar sakte hain; `CompletableFuture` baad wale result ko track karta hai.
+
 Platform thread ek operating-system thread ka wrapper hota hai, isliye har blocked request ke liye ek naya platform thread rakhna kaafi mehnga padta hai. Virtual thread bhi `java.lang.Thread` hi hai, lekin JVM use sirf kaam ke waqt ek carrier thread par mount karta hai. `CompletableFuture` doosra tool hai: jab async value aati hai to agla function chalta hai aur `join()` final result ka intezaar karta hai. Interviewer aksar Java 21 mein pinning aur `join()` bhoolne ke asar ke baare mein poochta hai. Asli job mein hazaaron requests database ke jawab ka intezaar karti hain, aur carrier threads un waits ke beech doosre kaam chala sakti hain.
 
 ## Definition

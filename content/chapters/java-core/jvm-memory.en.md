@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Trays stacked on a desk come off top-first, while goods on warehouse shelves stay stored for a long time. In the JVM, the stack is that pile of trays, one per method call, and the heap is the warehouse where objects live.
+
 When a production Java service crashes with `StackOverflowError` or `OutOfMemoryError`, you cannot fix it by guessing—you have to know which region of JVM memory ran out and why. On top of that, `final`, `finally`, and `finalize` look like siblings by name, yet they belong to three completely different parts of Java.
 
 Once you picture how a method's stack frame points across to objects on the heap—and how the Garbage Collector decides what is still alive—both memory errors and that classic interview trio become crystal clear.

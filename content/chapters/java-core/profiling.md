@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Sheher mein jaam kahan lagta hai, yeh andaze se nahi, camera aur ginati se pata chalta hai; warna galat chauraha chauda kar doge. Profiling bhi wahi camera hai: woh naap kar batata hai ki samay aur memory asal mein kis method mein kharch ho rahe hain.
+
 Jab production mein Java service slow ho jaaye, to andaza lagana ki kaun sa method slow hoga lagbhag hamesha time barbaad karta hai. Aap ek `for` loop optimize karne mein lag jaoge aur asli bottleneck JSON serialization, lock contention, ya kisi chhipe hue allocation loop mein baitha hoga. Andaze ke bajay profilers aapko live JVM se jod kar saboot dikhate hain ki CPU kahan jal raha hai aur heap memory kaun bhar raha hai.
 
 ## Definition

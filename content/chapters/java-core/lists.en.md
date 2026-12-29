@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+In a shopping-list notebook you can add an item anytime, cross one out, and find each item by its line number. An `ArrayList` is that notebook: it grows with `add`, shrinks with `remove`, and any element is reached directly by its index.
+
 Fixed-size arrays break down the moment you do not know upfront how many items are coming back from a database query or user form. `ArrayList` solves that by growing automatically on `add` while still giving you O(1) direct index reads with `get(index)`.
 
 Two things still catch almost everyone off guard when moving from arrays to `List`: calling `list.remove(...)` inside a for-each loop usually crashes with `ConcurrentModificationException` (and sometimes silently skips elements instead), and `Arrays.asList(...)` looks like a normal list until `add` throws `UnsupportedOperationException`. Once you see how `ArrayList` and `LinkedList` lay out memory and how an `Iterator` tracks changes, both behaviors make complete sense.

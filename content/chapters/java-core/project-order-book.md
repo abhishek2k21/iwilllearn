@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Dukaan ka khata roll number ke order mein laga ho to receipt saaf banti hai, aur peeche index dekh kar kisi ek naam ka hisaab turant mil jaata hai. Order book bhi waisa hi khata hai: sorted list receipt ke liye, aur `HashMap` ek order ki keemat turant dhoondhne ke liye.
+
 Socho ek busy counter hai jahan log orders bolte ja rahe hain: `B 40`, `A 25`, `C 15`. Agar aap inhe bas ek list mein daalte raho, to receipt `id` ke order (`A`, `B`, `C`) mein print nahi hogi. Haath se doosri list maintain karna error-prone hai, aur har baar jab koi pooche "Bhai, `B` kitne ka tha?" to poori list scan karna time waste hai.
 
 Yeh mini-project generics, `Comparable`, `ArrayList`, aur `HashMap` ko ek saath laata hai: ek chhoti immutable `Order` class, receipt ke liye ek sorted list, aur turant lookup ke liye ek map.

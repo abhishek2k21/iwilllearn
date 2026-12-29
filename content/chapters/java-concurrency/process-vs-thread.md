@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Do alag shops socho, har shop ka apna stock register hai jise doosri shop seedha padh ya badal nahi sakti. Ab ek hi shop ke do counters socho: dono cashiers wahi register share karte hain, lekin har ek ka apna private notepad hai. Process alag shop jaisa hai, aur thread ek counter jaisa.
+
 Do alag programs ek doosre ke variables nahi padh sakte, lekin ek hi program ke do threads padh sakte hain. Agar aap yeh do boundaries mix kar doge to shared counter galat jagah dhoondhoge aur purani ya missing value milegi. Interviewer poochta hai ki static field kahan rehta hai, local variable kahan rehta hai, aur `join()` visibility ki kya guarantee deta hai. Asli job mein server ki har request thread heap par rakha ek hi configuration object padhti hai, aur har method ke local variables usi call ke private rehte hain.
 
 ## Definition

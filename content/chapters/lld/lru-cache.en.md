@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Your study desk holds only three books, so the rest stay in a cupboard across the room. When a fourth book arrives, you put back the one you have not opened for the longest time, because the books you touched today are likely needed again tomorrow.
+
 A cache holds a few hot items close so the slow store is touched less. When it is full and a new item arrives, something must leave. Evict the wrong item and the next request misses, goes to the slow store, and the cache earns nothing. LRU — least recently used — bets that what was used recently will be used again soon. It is one of the most asked design questions because the naive version is slow and the fast version needs two structures working together.
 
 Where you'll see this in a real job: database buffer pools, CDN edges, and CPU caches all evict by recency or a close cousin.

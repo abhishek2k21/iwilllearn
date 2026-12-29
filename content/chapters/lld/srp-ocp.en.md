@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+In a small eatery, one person cooking, billing, and washing means every change stops the whole shop. Give each job to a different person, and a new dish only needs a new line on the menu — the old recipes stay exactly as they were written.
+
 A class that both validates an amount and formats the receipt line changes every week for two completely different reasons. Worse, if every new payment lane is added as another `switch` arm inside that same method, you have to open and edit the existing file every time. Interviewers often ask about the Single Responsibility Principle and the Open-Closed Principle as separate ideas. In real production code, the amount rule lives in one class, the receipt formatting lives in another, and a new payment method like UPI arrives as its own class.
 
 ## Definition

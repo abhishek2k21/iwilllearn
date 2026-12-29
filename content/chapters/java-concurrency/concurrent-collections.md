@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Shared notice board socho, jahan kai log ek saath notes lagate aur badalte hain. Har note ke liye poora board lock karne se kaam slow hota hai, lekin sab ko khule likhne dene se notes kho sakte hain. `ConcurrentHashMap` usi case ke liye bana hai, har key ko bina poore-board lock ke coordinate karke.
+
 `HashMap` do threads ke ek saath `put()` karne ke liye bana hi nahi hai: entries chupchaap gayab ho sakti hain, aur koi saaf exception milega iski bhi guarantee nahi hoti. `ConcurrentHashMap` concurrent `put()`, `get()`, aur `merge()` ke liye bana hai aur har call par poori table ko lock nahi karta. Interviewer aksar check-then-act aur `null` values ke baare mein poochta hai. Asli job mein jab do requests ek hi subject ka score badhati hain, to `containsKey()` ke baad alag se `put()` karne par ek request doosri ka score mita sakti hai.
 
 ## Definition

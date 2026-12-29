@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Khuli mithaas ko dabbe mein band kar do to woh almaari ki shelf par doosre dabbon ke saath rakhi ja sakti hai, aur khaali dabba bhi dikh sakta hai. Wrapper class bhi wahi dabba hai: `int` ko `Integer` object bana kar collection mein rakha ja sakta hai, aur `null` bhi ho sakta hai.
+
 Primitive `int` seedhe raw bits rakhta hai (local `int` variable aam taur par method ke stack frame mein rehta hai, jabki `int` field apne object ke andar heap par rehta hai), isliye woh kabhi `null` nahi ho sakta—agar kisi student ka score missing hai, to `0` aur "missing" ek jaise lagenge. `int` ko `Integer` object mein wrap karne se aap `null` rakh sakte ho aur `ArrayList<Integer>` jaise generics mein numbers daal sakte ho (Lists chapter, chapter 29 mein detail aayegi).
 
 Par yahan ek aisa trap hai jo lagbhag har Java developer ko interview mein phansata hai: `Integer a = 127, b = 127;` par `a == b` `true` deta hai, lekin number `128` karte hi `c == d` `false` ho jaata hai (default JVM settings par)! Ek baar aap heap memory mein `Integer.valueOf()` ka cache dekh lo, to yeh poora jaadu samajh aa jayega.

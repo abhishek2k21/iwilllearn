@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Nayi rasoi mein pehle chulha aur bartan jagah par rakhte hain, phir ek cup chai bana kar dekhte hain ki sab chalta hai ya nahi. Setup bhi waisa hi hai: JDK lagao, `PATH` theek karo, aur pehla chhota program chala kar pakka karo ki intezaam sahi hai.
+
 Day one pe lagbhag sabko ek hi issue aata hai: aap Java install karte ho, terminal kholte ho, `javac` type karte ho, aur saamne aata hai "command not found." Jab `javac` `PATH` mein na ho to kuch bhi compile nahi hota—na aapke practice programs aur na hi koi CI build.
 
 Kisi IDE ya framework pe jaane se pehle terminal mein `java -version`, `javac -version`, aur ek chhota program chala kar dekh lena sabse fast tareeka hai confirm karne ka ki setup bilkul theek hai. Is course ke saare rules **JDK 21** maan kar chalte hain (**Java 25** baad mein `super()` ko first constructor statement rakhne aur `static main` / compact source files wale rules ko relax karta hai).

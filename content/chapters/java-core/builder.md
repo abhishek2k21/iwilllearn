@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Thali order karte waqt aap ek-ek cheez naam lekar bolte ho: roti do, sabzi kam mirch wali, raita nahi chahiye. Counter wala sab note karke aakhir mein poori thali banata hai. Builder pattern bhi waisa hi hai: har setting naam wale step se hoti hai, aur `build()` par final object banta hai.
+
 Socho ek constructor do `String` values leta hai: `new Label("medium", "cheese")`. Agar kisi ne galti se dono ko swap karke `new Label("cheese", "medium")` likh diya, to Java bina kisi warning ke code compile kar dega—aur app chupchap `"cheese medium"` print kar degi.
 
 Yeh bug isliye hota hai kyunki positional arguments mein aapko parameter order yaad rakhna padta hai. Builder un blind positions ko named methods se replace kar deta hai: `.size("medium").cheese("cheese").build()`, taaki call site par hi har value ka matlab saaf dikhe.

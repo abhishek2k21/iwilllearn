@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Ghar ki purani recipe wali copy bacchon ko milti hai; woh usi mein apne naye page jodte hain, purani recipes dobara nahi likhte. Inheritance bhi waisa hi hai: subclass ko parent class ke methods aur fields mil jaate hain, aur woh apna extra kaam upar jod sakti hai.
+
 Maan lo aapke paas `StudentCard` aur `StaffCard` dono classes hain, aur dono ko `label()` method chahiye jo cardholder ka naam return kare. Agar aap `label()` ko dono jagah copy-paste kar doge, to aage jab bhi formatting badalni hogi aapko do jagah edit karna padega—aur ek din dono alag ho jayenge.
 
 Aap chahte ho ki common behavior ek parent class (`MessCard`) mein rahe, aur `StaffCard` use inherit karke sirf apni extra cheez—jaise `desk`—jode. Yahi kaam **inheritance** karta hai.

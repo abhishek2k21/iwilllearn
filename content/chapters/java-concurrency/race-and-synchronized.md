@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Do log ek hi notebook page ek saath badal rahe hain, dono ek hi purane total se shuru karke. Dono apni rakam alag jodte hain, aur last mein likhne wala bina warning doosre ki rakam mita sakta hai. `synchronized` usi page par unhe baari-baari kaam karata hai, taaki doosra updated total se shuru kare.
+
 Shared counters chup-chaap updates kho dete hain. Koi exception throw nahi hota, aur lucky run sahi jawab print bhi kar sakta hai jabki bug code mein abhi bhi hai. Interviewer poochta hai ki lost update kya hai, kaun sa object monitor hai, aur kya `volatile` `count++` ko theek kar deta hai. Asli job mein do requests ek hi account balance padhti hain aur dono us purani read ke basis par naya balance wapas likh deti hain, isliye ek payment gayab ho jaata hai.
 
 ## Definition

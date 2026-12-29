@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Think of a service desk with a fixed team instead of hiring a new person for every visitor. Visitors leave their requests in a queue, the next free team member picks one up, and each visitor keeps a receipt to collect the result. An `ExecutorService` runs tasks that same queued, receipt-based way.
+
 Creating `new Thread` for every request allocates a fresh stack each time, and a forgotten non-daemon thread keeps the JVM alive. A thread pool owns and reuses a fixed set of workers: you submit a task, read its result from a `Future`, and shut the pool down when you are done. Interviewers ask about the difference between `shutdown()` and `shutdownNow()`, and how `Future.get()` wraps task exceptions. Where you'll see this in a real job: a web server handles thousands of requests on a small pool of worker threads instead of spawning a new thread per click.
 
 ## Definition

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Asli match se pehle team practice match khelti hai, aur kabhi-kabhi saamne nakli khiladi khade karke ek hi shot baar-baar aazmaya jaata hai. JUnit wahi practice match hai jo har badlav par dobara chalta hai, aur Mockito woh nakli khiladi hai jo asli dependency ki jagah khada hota hai.
+
 Shuruat mein hum sab "testing" ke naam par `main` chala kar console mein `System.out.println` dekh lete hain. Par jaise hi project mein 15–20 classes aati hain, har chhote change ke baad haath se 50 edge cases check karna namumkin ho jaata hai. Aur socho agar aapka method asli email bhejta ho, payment card charge karta ho, ya live database hit karta ho—har test run par woh sab chalana bilkul nahi chahenge.
 
 JUnit aapko har commit par milliseconds mein chalne wale automated pass/fail checks deta hai, aur Mockito un slow ya side-effect karne wali dependencies ko controllable fakes se replace kar deta hai.

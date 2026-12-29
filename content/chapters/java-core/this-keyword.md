@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Kamre mein do logon ka naam ek hi ho to "mera naam" bolte waqt aap apni taraf ishara karte ho, taaki saaf ho kiski baat ho rahi hai. `this` bhi wahi ishara hai: woh current object ko dikhata hai, khaas taur par jab parameter aur field ka naam ek ho.
+
 Pichhle chapter mein humne parameter ka naam `studentName` rakh kar ek bug bacha liya tha. Par jaise hi aap `Student(String name)` likh kar andar `name = name;` likhte ho, code bina kisi error ke compile ho jaata hai—aur har naye `Student` ka `name` field `null` reh jaata hai.
 
 Kyun? Kyunki constructor ke andar Java ko do `name` dikhte hain—ek parameter aur ek object ka field—aur parameter jeet jaata hai. Us object ko point karne ke liye jis par abhi kaam chal raha hai, Java aapko `this` deta hai.

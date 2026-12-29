@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Ek hi remote ka power button TV ko bhi chalu karta hai aur AC ko bhi, par dono apne-apne tareeke se jaagte hain. Polymorphism bhi waisa hi button hai: call ek hi hota hai, par kaun sa method chalega yeh runtime par asal object tay karta hai.
+
 Maan lo aap ek college gate scanner bana rahe ho. Aaj aapke paas student `Pass` aur `StaffPass` hai, aur kal ko koi `GuestPass` ya `VendorPass` bhi aa jaata hai. Agar aapka scanner loop ke andar `if/else` ya `instanceof` laga kar har pass ka type check karega, to har naya pass aane par aapko scanner ka code khol kar badalna padega.
 
 Polymorphism is jhanjhat ko khatam karta hai. Aap scanner mein bas parent type `Pass` rakhte ho, usmein koi bhi child object daalte ho, aur card tap hone par object khud tay karta hai ki kaun sa `gate()` method chalega.

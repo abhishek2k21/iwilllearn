@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Ek hi nakshay se mohalle mein kai ghar ban sakte hain. Naksha batata hai kamre kahan honge, par har ghar ka rang aur saaman apna hota hai. Class wahi naksha hai, aur object us nakshay se bana ek asal ghar hai, apni alag values ke saath.
+
 Maan lo aapko apne program mein do students—Meera aur Rahul—ka naam aur marks track karne hain. Agar aap sirf local variables `name` aur `marks` use karoge, to aap dono ko ek saath nahi rakh sakte jab tak `name1`, `marks1`, `name2`, `marks2` na banao. Aur 50 students ya 10 attributes wale `Order` par yeh tareeka poori tarah toot jaata hai.
 
 **Class** iska solution deti hai: aap `Student` ka ek blueprint design karte ho, aur phir `new` se jitne chaho utne independent **objects** bana lete ho. Ek baar aap yeh simple mental model samajh lo ki stack par kya rehta hai (local reference variable) aur heap par kya banta hai (object ki fields), to aliasing bugs aur `NullPointerException` dono bilkul clear ho jaate hain.

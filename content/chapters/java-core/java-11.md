@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Kaagaz par sirf khaali jagah ho to woh khaali hi hai, chahe kitni bhi jagah ho; kinare kaat do to asal likha dikhta hai, aur line-line alag karna bhi aasan hai. Java 11 ke naye `String` methods bhi yahi karte hain: `isBlank()`, `strip()` aur `lines()`.
+
 Socho ek signup form mein user ne do baar spacebar dabaa kar `"  "` submit kar diya. Agar aapka backend `!name.isEmpty()` check karta hai, to Java dekhta hai length `2` hai, bolta hai "Sab sahi hai!" aur database mein ek invisible blank name save ho jaata hai. Java 11 se pehle log har jagah `name.trim().isEmpty()` likhte the—aur `trim()` bhi `U+2003` jaise Unicode spaces ko chhod deta tha.
 
 Java 11 ne in roz ki dikkato ko seedha `String` par `isBlank()`, `strip()`, aur `lines()` dekar solve kar diya.

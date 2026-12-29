@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Jewellery sits locked inside a bank locker; you cannot just reach in, the door opens only after key and identity checks. Encapsulation works the same way: data stays locked in `private` fields, and outsiders can touch it only through checked methods.
+
 Suppose your `Wallet` class leaves `balance` as a `public` (or package-default) field. Anyone in your codebase can write `card.balance = -10;` and suddenly a prepaid wallet owes negative rupees. Putting an `if (rupees < 0)` check inside `main` does not save you either—the next teammate or API endpoint that touches `Wallet` will forget that check.
 
 You want the `Wallet` object itself to guard its own rules so invalid state can never sneak in, no matter who calls it. That is the job of **encapsulation**.

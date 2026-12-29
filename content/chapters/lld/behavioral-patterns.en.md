@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Think of a trip where you can swap the travel plan — bus today, cab tomorrow — without changing the destination. That swap is strategy. Observer is like a newspaper subscription: the paper is printed once, and every subscriber gets a copy without the press knowing their names.
+
 Putting an `if` on the vehicle type inside `TripQuote` forces you to open and edit the trip class for every new ride. The fare calculation is not a fixed property of the trip—it is an interchangeable plan you can swap. Observer solves the opposite problem: a single event notifies many listeners without the emitter knowing the concrete class names of the inbox or banner. Interviewers often ask why adding a third listener does not require editing `drop`. In real production code, a new fare plan is one new class, and a new listener is just one `subscribe` call on a list.
 
 ## Definition

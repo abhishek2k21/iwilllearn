@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Shopping list wali copy mein nayi cheez kabhi bhi jod sakte ho, purani kaat sakte ho, aur har cheez apni line number se milti hai. `ArrayList` bhi waisi hi copy hai: `add` se badhti hai, `remove` se ghatti hai, aur index se koi bhi element seedha mil jaata hai.
+
 Fixed-size arrays tab turant atak jaate hain jab aapko pehle se pata na ho ki database query ya user form se kitne items aayenge. `ArrayList` `add` karne par apne aap grow hoti hai aur `get(index)` ko ab bhi O(1) direct jump par rakhti hai.
 
 Lekin arrays se `List` par aate waqt do cheezein lagbhag sabko surprise karti hain: for-each loop ke andar `list.remove(...)` chalane par aam taur par `ConcurrentModificationException` aata hai (aur kabhi-kabhi bina error ke elements skip ho jaate hain), aur `Arrays.asList(...)` dikhne mein normal list lagti hai par `add` karte hi `UnsupportedOperationException` phenk deti hai. Ek baar aap `ArrayList` aur `LinkedList` ka memory layout aur `Iterator` ka tracking samajh lo, to dono bilkul clear ho jayenge.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Ande wali tray mein khaane fixed hote hain, har khaana apni jagah se milta hai, aur ek anda extra rakhne ke liye tray badi nahi hoti. Nayi tray leni padti hai. Array bhi waisi hi fixed-size line hai, bas khaanon ki jagah index se milne wale elements hote hain.
+
 Agar aapke paas 5 subjects ke marks hain, to `mark1`, `mark2`, `mark3`... alag variables mein rakh kar aap unpar loop nahi chala sakte—ab socho 500 records hon to kya hoga. Arrays iska solution hain, par shuruat mein do cheezein lagbhag sabko surprise karti hain: `marks[marks.length]` bina kisi error ke compile ho jaata hai aur phir runtime par `ArrayIndexOutOfBoundsException` se crash hota hai, aur `System.out.println(marks)` numbers ke bajaye `[I@4617c264` jaisa kuch print kar deta hai.
 
 Ek baar aap memory mein array ka layout samajh lo aur yeh jaan lo ki index `0` se kyun shuru hota hai, to yeh dono baatein bilkul clear ho jayengi.

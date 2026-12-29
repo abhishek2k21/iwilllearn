@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A cook needs the whole kitchen: knives, vessels, and spices. The eater only needs the finished plate, and the actual cooking is done by the stove. The JDK is the kitchen, the JRE is everything needed to serve, and the JVM is the stove that runs bytecode.
+
 Suppose you copy `HelloCampus.java` onto a production server with a runtime-only image, type `java HelloCampus`, and it blows up. Why? Because no `HelloCampus.class` exists there, and the **JVM engine executes `.class` bytecode, not raw `.java` source files**.
 
 That single distinction explains how real teams ship Java: CI/CD build pipelines use the **JDK** to compile your code, while production containers ship only a lightweight **runtime** to execute the compiled `.class` or `.jar` artifact.

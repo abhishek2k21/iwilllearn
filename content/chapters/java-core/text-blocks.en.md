@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A poem on a poster is written exactly as it looks, not assembled line by line from strips. A text block is that poster: multi-line text appears in the code just as it is, without quotes and `\n` on every line.
+
 If you have ever tried embedding a 5-line SQL query or a JSON payload in classic Java, you know the pain: `"{\n" + "  \"name\": \"Meera\"\n" + "}"`. Every quote has to be escaped with `\"`, every newline needs `\n`, and one missing `+` breaks the whole block. Java 15 text blocks let you paste multi-line SQL, JSON, or HTML straight into your source file with zero quote-escaping clutter.
 
 ## Definition

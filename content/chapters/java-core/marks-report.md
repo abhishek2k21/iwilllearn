@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Alag-alag sabzi kaatna, ubalna aur masala daalna seekhna ek baat hai, poori daal bana kar parosna doosri. Yeh project wahi poori daal hai: input lena, store karna, loop se summary nikalna, faisla lena aur report print karna, sab ek flow mein judta hai.
+
 Ab tak humne jitne programs likhe, har ek sirf ek chhota kaam karta tha—kabhi input liya, kabhi loop chalaya, kabhi array print kiya. Lekin real-world programs aise tukdon mein nahi chalte. Ek report card ko input lena hai, use store karna hai, loop chala kar summary nikalni hai, decisions lene hain, aur final result print karna hai—sab ek saath.
 
 Interviewers whiteboard par aksar yahi pattern poochte hain: "N values padho, stats nikalo, aur summary print karo." Yahan hum jaan-boojh kar sirf arrays, loops, conditionals, aur casting use kar rahe hain—aage ke shortcuts nahi—taaki aapka core logic ekdum pakka ho jaaye.

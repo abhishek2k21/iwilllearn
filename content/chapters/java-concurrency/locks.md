@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Storeroom ki chaabi socho, jo ek samay par sirf ek bande ke paas ho sakti hai; baaki bahar intezaar karte hain. Khud band hone wala darwaza chaabi wapas kar deta hai, lekin manual chaabi aapko khud wapas karni padti hai. `ReentrantLock` wahi manual chaabi hai, use maangne ke extra options ke saath.
+
 `synchronized` block khatam hote hi apna monitor apne aap chhod deta hai, exception aane par bhi. `ReentrantLock` aapko extra taakat deta hai, jaise bina intezaar kiye lock try karna, lekin woh zimmedari bhi aapko deta hai: ek `unlock()` bhool jao to baaki har thread hamesha ke liye intezaar karegi. Interviewer poochta hai ki `unlock()` `finally` mein kyun hota hai, hold count kaise kaam karta hai, aur fair flag asal mein kya promise karta hai. Asli job mein ek method doosri method ko call karti hai jo wahi lock leti hai, aur ek bhoola hua `unlock()` uske peeche poori request queue rok deta hai.
 
 ## Definition

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Dabbe par saaf likha ho "sirf kitaabein", to galti se joota daalte hi koi rok dega, dabba khulne tak intezaar nahi karega. Generics bhi wahi label hai: collection kis type ki cheez rakhegi yeh pehle tay hota hai, aur galat type compile time par hi pakda jaata hai.
+
 Java 5 se pehle `List` ya `Box` sirf `Object` rakhta tha. Iska matlab tha ki agar aapke paas naamo ki list hai aur usmein galti se `86` ghus gaya, to compiler ek shabd nahi bolta tha—code compile hota, chal jaata, aur phir runtime par jab aap `String` mein cast karte to `ClassCastException` se crash ho jaata.
 
 Generics is error ko runtime se utha kar compile time par le aate hain. Jab aap `Box<String>` likhte ho, to compiler andar jaane aur bahar aane wali har value check karta hai aur `86` ko code chalne se pehle hi rok deta hai.

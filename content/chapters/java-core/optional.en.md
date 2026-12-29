@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+If a parcel is labelled "may be empty, check before opening", an empty box never surprises you. `Optional` is that parcel: a value may or may not be inside, and the type itself says so openly instead of hiding it as `null`.
+
 When a lookup method returns `null` for a missing record, nothing in the method signature warns the caller. Everything compiles cleanly, and then three methods downstream your app crashes with a `NullPointerException`.
 
 `Optional` puts that possibility right in the return type. Instead of quietly handing back `null`, a method returns an `Optional<T>` box that may hold a value or be empty, signaling the caller to handle the missing case (though it does not strictly *force* it, since `get()` or `orElseThrow()` can still throw at runtime).

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Whiteboard par likha mitakar dobara likh sakte ho, par chhapa hua poster badalna ho to poora naya poster chhaapna padta hai. `StringBuilder` whiteboard hai, jismein text jodte-mitaate rehte ho, jabki `String` woh poster hai jo ek baar ban kar badalta nahi.
+
 Maan lo aap ek `for` loop ke andar `plus = plus + name` likh kar 1,000 names ki comma-separated list bana rahe ho. Kyunki `String` immutable hai, Java `plus` ke peeche `name` nahi jod sakta—har ek iteration par woh ek bilkul naya `String` object banata hai, ab tak ke saare characters usme copy karta hai, naye characters jodta hai, aur purane object ko garbage collector ke liye chhod deta hai.
 
 Isse ek simple dikhne wala loop `1 + 2 + 3 + ... + N` copies kar baithta hai, yani O(n²) kaam aur dher saare waste objects. `StringBuilder` isi problem ko solve karta hai—yeh aapko ek single resizable buffer deta hai jise aap in-place edit kar sakte ho.

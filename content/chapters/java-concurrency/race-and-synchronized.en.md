@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Think of two people editing the same notebook page at once, each starting from the same old total. Both add their amount separately, and whoever writes last can erase the other's addition without warning. `synchronized` makes them take turns on that page, so the second starts from the first's updated total.
+
 Shared counters lose updates silently. No exception is thrown, and a lucky run can even print the right answer while the bug is still in the code. Interviewers ask what a lost update is, which object acts as the monitor, and whether `volatile` fixes `count++`. Where you'll see this in a real job: two requests read the same account balance and both write back a new balance based on that stale read, so one payment disappears.
 
 ## Definition

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Food counter par aap dish ka naam bolte ho, aur kitchen decide karta hai ki kaun sa cook banayega; aap khud kitchen mein nahi jaate. Woh counter factory hai. Builder thali order karne jaisa hai, jisme aap ek-ek item chunke sirf wahi rakhte ho jo chahiye.
+
 Agar har screen apna `new` khud likhne lage, to ek naya meal type aane par har screen ko edit karna padega. Factory woh ek jagah hai jo naam dekhkar sahi class chunti hai, jabki builder aise objects ke liye hai jinke kai optional parts hon—taaki aapko constructor mein lambi `null` list na bhejni pade. Interviewer aksar poochta hai ki `new` kaun call karega, caller ya ek alag class. Asli job mein naya plate type sirf ek factory desk par add hota hai, har button handler mein nahi.
 
 ## Definition

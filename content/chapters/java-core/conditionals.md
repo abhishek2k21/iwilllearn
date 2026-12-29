@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Railway ka kaanta (switch) train ko ek hi patri par bhejta hai: signal dekh kar ya to seedha, ya doosri taraf. Train dono taraf ek saath nahi jaati. Conditional bhi waisa hi kaanta hai: condition sach ho to ek raasta chalta hai, warna doosra, aur baaki code chhootta hai.
+
 Socho aapne age-check likha jahan 18 ya usse bade log vote kar sakte hain, par galti se `age >= 18` ki jagah `age > 18` likh diya. Jo banda aaj hi 18 ka hua hai, system use gate se wapas bhej dega. Ya phir ek classic `switch` mein order status handle karte waqt ek `break` bhool gaye—aur ek hi order par "payment received" aur "order cancelled" dono notifications chali gayin.
 
 Branching bugs isliye khatarnak hote hain kyunki code bina error ke compile ho jaata hai. Ek baar aap yeh samajh jao ki Java `if` aur `switch` ko andar se kaise chalata hai, to yeh boundary aur fall-through bugs aapko turant dikhne lagenge.

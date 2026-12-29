@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Ek form jisme sirf ek khaana khaali ho: "yeh kaam karo." Jo bhi form bharega, woh ek kaam apne tareeke se likhega. Functional interface bhi waisa hi form hai: usmein sirf ek abstract method hota hai, aur lambda usi ek khaane ko bhar deta hai.
+
 Java 8 se pehle, agar aapko ek chhota sa behaviour pass karna hota—jaise "check karo marks 40 se upar hain ya nahi" ya "user ka naam print karo"—to har baar ek naya interface (`Checker`, `Transformer`, `Printer`) banana padta tha. Bade codebase mein aise hi ek-method wale darjanon interfaces jama ho jaate the jo aapas mein compatible bhi nahi hote the.
 
 Isliye har developer ko alag interface banane ke bajaye Java ne `java.util.function` mein chaar core shapes (saath mein `BiFunction`, `UnaryOperator`, aur primitive variants) de diye, aur Streams (ch43) tatha `Optional` (ch44) jaise APIs seedhe inhi par chalte hain.

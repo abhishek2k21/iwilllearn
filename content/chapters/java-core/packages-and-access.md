@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Badi building mein lobby sabke liye khuli hoti hai, flat ke andar sirf ghar wale jaate hain, aur locker sirf malik kholta hai. Package aur access levels bhi wahi darwaze hain: `public` lobby hai, package-private flat hai, aur `private` woh locker hai jo sirf class khud kholti hai.
+
 `private` ek file ke andar fields ko bacha leta hai, jo tab tak kaafi lagta hai jab tak aapka program 50 lines ka hai. Ab socho ek asli project jisme 40 files hain: `web` controller, `billing` calculator, aur `auth` service. Agar har class seedhe `Wallet.balance` ya `User.passwordHash` ko chhoo sake, to `web` ki ek galti `billing` ka data kharab kar degi.
 
 Aur yahan do cheezein aksar logon ko confuse karti hain: modifier na likhne par member `private` nahi banta balki package-private banta hai, aur `protected` ka matlab sirf subclasses nahi hota. Ek baar aap dekh lo ki Java packages ko folders se kaise jodta hai aur compile time par visibility kaise check hoti hai, to yeh poori picture clear ho jayegi.

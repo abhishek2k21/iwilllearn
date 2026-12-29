@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A railway points lever sends a train down exactly one track: straight ahead or off to the side, depending on the signal. The train never takes both. A conditional is that lever: if the condition is true one path runs, otherwise another, and the rest is skipped.
+
 Imagine writing an age-check rule where anyone 18 or older can vote, and you accidentally type `age > 18` instead of `age >= 18`. Someone who is literally 18 gets turned away at the gate. Or picture a classic `switch` block on an order status where you forget one `break`—suddenly a single order fires both the "payment received" and "order cancelled" notifications.
 
 Branching bugs are sneaky because the code compiles cleanly and looks fine at a glance. Once you understand *why* Java enforces strict `boolean` checks and how execution actually flows through `if` and `switch`, those boundary and fall-through bugs become easy to spot before they ever ship.

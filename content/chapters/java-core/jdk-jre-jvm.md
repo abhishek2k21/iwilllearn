@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Khana banane wale ke paas poora rasoi-ghar hota hai: chaaku, bartan, masale. Khane wale ko sirf bani hui thali chahiye, aur asal pakane ka kaam chulha karta hai. JDK rasoi-ghar hai, JRE thali tak ka intezaam, aur JVM woh chulha hai jo bytecode chalata hai.
+
 Maan lo aapne sirf `HelloCampus.java` kisi runtime-only production server pe copy ki aur `java HelloCampus` chalaya—to woh seedha fail ho jayega. Kyun? Kyunki wahan `HelloCampus.class` bani hi nahi hai, aur **JVM engine `.class` bytecode execute karti hai, raw `.java` text nahi**.
 
 Yahi ek baat samajh aate hi production setup clear ho jaata hai: CI/CD pipelines code build karne ke liye **JDK** use karti hain, jabki production containers mein sirf lightweight **runtime** hota hai jo compiled `.class` ya `.jar` chalata hai.

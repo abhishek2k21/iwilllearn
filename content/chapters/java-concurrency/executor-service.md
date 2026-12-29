@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Ek service desk socho jahan har visitor ke liye naya banda rakhne ke bajaye fixed team hai. Visitors requests queue mein chhodte hain, agla free team member ek request utha leta hai, aur har visitor result ke liye receipt rakhta hai. `ExecutorService` tasks ko usi queue aur receipt wale tareeke se chalata hai.
+
 Har request par `new Thread` banane se har baar naya stack allocate hota hai, aur agar koi non-daemon worker band karna bhool jaao to woh JVM process ko chalu rakhta hai. Thread pool workers ko khud manage aur reuse karta hai: aap task submit karte ho, `Future` se result lete ho, aur kaam khatam hone par pool ko shut down kar dete ho. Interviewer aksar `shutdown()` aur `shutdownNow()` ka farak, aur `get()` mein aane wali exception ke baare mein poochta hai. Asli job mein ek server har click par naya thread banane ke bajaye ek chhoti worker pool par hazaaron requests chalata hai.
 
 ## Definition

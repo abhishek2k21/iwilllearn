@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Factory ki belt par cheezein ek-ek karke aage badhti hain: kharab wali alag, achhi wali par label, phir dabbe mein band. Stream bhi wahi belt hai: data filter hota hai, badalta hai, aur aakhir mein result banta hai, jabki asal list waisi ki waisi rehti hai.
+
 Socho jab aap ek normal `for` loop se list process karte ho: ek temporary list banao, `if` lagao, value badlo, aur accumulator mein jodo—sab kuch ek hi block mein uljha rehta hai. Chhah mahine baad koi woh loop padhe, to har line trace karni padti hai yeh samajhne ke liye ki code kar kya raha hai, aur ek galti se laga `.remove()` original list ko bhi bigaad deta hai.
 
 `Stream` iska ulta approach deta hai: aap har step ko ek saaf pipeline ki tarah likhte ho (`filter`, phir `map`, phir `reduce`), aur Java stateless operations ko ek hi pass mein chala deta hai bina original collection ko mutate kiye (jab tak aap lambda mein khud side-effect na likhein, jo ek anti-pattern hai; stateful operations jaise `sorted`, `distinct`, ya `groupingBy` pehle elements buffer karte hain).

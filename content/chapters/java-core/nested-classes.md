@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Bade toolbox ke andar chhote khaane hote hain; kuch khaane toolbox khulte hi kaam aate hain, kuch alag se bhi uthaye ja sakte hain. Nested class bhi waisa hi khaana hai: chhoti helper class badi class ke andar rehti hai, aur inner class apne outer object se judi hoti hai.
+
 Maan lo aapke paas ek `Desk` class hai aur do chhote helpers hain: ek `Counter` jise `Desk` ka `private int cups` padhna hai, aur ek `Slip` jo bina `Desk` object ke sirf `Desk` ke naam ke neeche rehna chahta hai. In chhoti classes ko package mein alag-alag files mein failane se codebase clutter hota hai, aur `Counter` ko bahar rakhne par woh `Desk` ke `private` fields nahi padh payega.
 
 Nesting tightly coupled helpers ko unki owning class ke andar rakhti hai—bas sahi nested form chunna zaroori hai taaki outer objects galti se memory mein na atke rahein.

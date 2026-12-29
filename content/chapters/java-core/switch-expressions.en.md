@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Press a button on a vending machine and exactly the chosen item comes out; the items in between do not fall. A switch expression is that machine: one case runs, its value is the result, and there is no falling through into the next case.
+
 In a classic colon `switch`, forgetting a single `break` doesn't cause a compile error—instead, execution silently falls straight into the next `case` and overwrites your variable. On top of that, you had to declare a mutable temporary variable *before* the `switch` and assign it inside every branch. Java 14's switch expressions fix both problems: arrow arms (`->`) run one branch and exit immediately, and the `switch` itself evaluates to a value you can assign directly.
 
 ## Definition

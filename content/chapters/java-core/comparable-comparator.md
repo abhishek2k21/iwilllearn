@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Bacchon ko line mein khada karna ho to aam taur par height ke hisaab se lagate hain, par kabhi teacher age ke hisaab se bhi laga sakti hai. Pehla unka apna natural order hai, doosra bahar se diya gaya rule. `Comparable` pehla kaam karta hai, aur `Comparator` doosra, jab order badalna ho.
+
 Jab aap `ArrayList<String>` ya `ArrayList<Integer>` ko `Collections.sort` mein daalte ho, Java use turant sort kar deta hai. Lekin yahi cheez apni custom `Card` ya `Order` class par try karo, to compiler wahi rok deta hai—kyunki Java ko kaise pata chalega ki aap cards ko `id` se sort karna chahte ho, `marks` se, ya kisi aur field se?
 
 Java iska solution do interfaces se deta hai: `Comparable` class ko uska ek natural default order deta hai, aur `Comparator` aapko bina original class ko chhede jitne chahe utne alag sort rules lagane deta hai.

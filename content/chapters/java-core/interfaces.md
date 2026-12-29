@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Ghar ka socket ek standard shape ka hota hai; jis plug ka shape milta hai, woh chal jaata hai, chahe company koi bhi ho. Interface bhi wahi standard hai: woh sirf methods ka vaada tay karta hai, aur jo class woh vaada nibhati hai, woh kahin bhi chal sakti hai.
+
 Ek bus ticket mein `fare()` bhi hota hai kyunki uska paisa lagta hai, aur `label()` bhi hota hai kyunki use screen par print karna hota hai. Ab socho ek gift card ya invoice bhi `Payable` ho sakta hai bina ticket ke fields share kiye, aur ek gate ya user profile `Named` ho sakta hai bina kisi fare ke. Kyunki Java ek class ko sirf **ek** parent class `extends` karne deta hai, aap ek saath `Payable` abstract class aur `Named` abstract class dono ko extend nahi kar sakte.
 
 **Interface** is problem ko solve karta hai—yeh *class kya kar sakti hai* ko *uska parent kaun hai* se alag kar deta hai. Ek class jitne chahe utne interfaces implement kar sakti hai, aur callers concrete class jaane bina `Payable` ya `Named` par kaam kar sakte hain.

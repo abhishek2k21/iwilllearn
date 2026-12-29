@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Ek hi sheher jaane ke liye kabhi bus, kabhi train, kabhi cab chun sakte ho; manzil wahi rehti hai, raasta badal jaata hai. Strategy pattern bhi waisa hi hai: kaam karne ka tareeka alag object mein rakha jaata hai, taaki use bina main code chhede badla ja sake.
+
 Socho aap ek checkout method likh rahe ho jahan aaj sirf ek rule hai: flat 15 off. Kal marketing wale festival discount maangenge, phir student discount, phir loyalty tier. Agar aap ek hi method mein `if (type.equals("FLAT")) ... else if (type.equals("FESTIVAL")) ...` bharte jaoge, to har naye offer par aapko wahi chalta hua production code dubara kholna aur edit karna padega.
 
 Iska simple solution yeh hai: checkout ko yeh jaanne ki zaroorat hi kyun hai ki discount *kaise* calculate hota hai? Use bas itna poochna hai, "Bhai, final price bata de." Ek baar aapne *kya* karna hai ko *kaun sa rule* karega se alag kar diya, to dasva discount jodne par bhi caller ko haath nahi lagana padta.

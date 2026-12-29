@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A house plan draws each room as a box and each door as a line joining two rooms. The number written beside a door says how many rooms it connects, so nobody later builds a second door where the plan allowed only one.
+
 A class diagram is the set of boxes and lines you point at on a whiteboard. The top of a box holds the class name, the middle lists its fields, the bottom lists its methods, and the line between two boxes is never just decoration. That line declares that one object knows about another, while the number at each end specifies how many. Interviewers ask about multiplicity because writing the wrong number turns a second `add` call into a contradiction. In real design reviews, teammates inspect the fields and link cardinalities, not just the class names.
 
 ## Definition

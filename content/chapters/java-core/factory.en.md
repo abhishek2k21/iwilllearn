@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+At a juice stall you just say "mango"; which glass and how much ice is the stall's decision, and you never step inside to make it. A factory works the same way: you give the name, and creating the object happens inside the factory.
+
 Suppose you scatter `new VegThali()` across twenty different files in your app. Next month, the kitchen adds `EggThali`, or maybe `PaneerThali`, and suddenly you are hunting through twenty files to update `if-else` blocks and `new` calls.
 
 Why should the order desk even know how a `VegThali` is constructed? All the desk cares about is: "Give me a `Thali` for this order name." When you pull all the `new` calls into one dedicated method and return the shared `Thali` interface, the rest of your codebase never has to name a concrete class again.

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Think of a shared notice board where many people pin and replace notes at the same time. If everyone must lock the whole board for every note, work slows down, but letting everyone write freely can lose notes. `ConcurrentHashMap` is built for that shared-board case, coordinating each key without one whole-board lock.
+
 A `HashMap` is not built for concurrent `put()` calls from multiple threads: entries can silently vanish, and the JDK does not even guarantee a clean exception. `ConcurrentHashMap` supports concurrent `put()`, `get()`, and `merge()` without locking the entire table on every call. Interviewers frequently ask about check-then-act bugs and why `null` keys and values are rejected. Where you'll see this in a real job: two requests update the same subject's score, and doing a `containsKey()` check followed by `put()` lets one request overwrite the other.
 
 ## Definition

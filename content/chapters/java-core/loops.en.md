@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A runner circles the ground until the lap count is complete; every lap follows the same path, only the count changes. A loop is that run: the same code repeats, and the moment the condition turns false, the running stops.
+
 Nobody wants to copy-paste the same 5 lines of code fifty times—and if the logic changes later, you would have to hunt down all fifty copies. Loops solve that, though they come with two classic headaches: forgetting to update a `while` condition so a background worker spins at 100% CPU forever, or writing `<` instead of `<=` and silently skipping the last invoice in a batch.
 
 Once you can trace each pass of a loop in your head, you can process collections, write retry logic, and catch off-by-one bugs before you even hit run.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Kisi jaane-pehchane aadmi ka kaam ho to aap uska naam lekar bolte ho "Ravi se karwa lo", poora kaam samjhane nahi baithte. Method reference bhi wahi naam hai: jo method pehle se bana hai, use lambda mein lapetne ke bajay seedha uska naam de diya jaata hai.
+
 `text -> text.length()` ko dhyaan se dekho. Tumne ek parameter `text` sirf isliye banaya taaki us par `.length()` call kar sako aur kuch nahi. Yeh faltu parameter code mein noise badhata hai jabki koi naya logic hai hi nahi.
 
 Jab koi lambda sirf ek maujood method ko seedha call kar raha ho—jaise `s.length()` (`String::length`), `Integer.sum(...)`, ya `System.out.println(...)`—to Java kehta hai itna lamba mat likho, `::` lagao aur seedha us method ki taraf ishara kar do (`String::length`).

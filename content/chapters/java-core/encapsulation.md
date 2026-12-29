@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Bank locker mein zevar band rehta hai; aap seedha haath daal kar nahi nikaalte, chabi aur pehchan ke baad hi darwaza khulta hai. Encapsulation bhi waisa hi hai: data `private` band rehta hai, aur bahar wala sirf jaanch kiye hue methods se hi use chhoo sakta hai.
+
 Maan lo aapki `Wallet` class mein `balance` `public` (ya default) chhod diya gaya hai. Codebase mein koi bhi `card.balance = -10;` likh sakta hai aur achanak prepaid wallet mein negative rupaye dikhne lagenge. Agar aap `if (rupees < 0)` ka check sirf `main` mein lagate ho, to bhi baat nahi banegi—agli baar koi doosra developer ya API endpoint `Wallet` ko touch karega aur check lagana bhool jayega.
 
 Aap chahte ho ki `Wallet` object khud apne rules ki raksha kare taaki koi bhi galat state andar aa hi na sake. Yahi kaam **encapsulation** karta hai.

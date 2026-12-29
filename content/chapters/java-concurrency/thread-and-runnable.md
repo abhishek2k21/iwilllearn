@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Ek job card socho jisme sirf kaam likha hai, aur ek worker socho jo woh card utha sakta hai. Card likhne se kaam nahi hota, aur card khud padhna use worker ko dene jaisa nahi hai. `Runnable` woh job card hai, aur `Thread` woh worker hai jo use alag se chalata hai.
+
 Beginner ki zyada tar thread galtiyaan teen calls ko mix karne se hoti hain: `run()`, `start()` aur `join()`. Galat call ya to kaam aapki apni thread par chala deti hai, ya exception throw karti hai, ya worker ke likhne se pehle result padh leti hai. Interviewer thread states ke exact naam aur interrupt ka matlab poochta hai. Asli job mein request ka kaam ek task object mein rehta hai, isliye baad mein wahi task thread pool ko de sakte ho bina use dobara likhe.
 
 ## Definition

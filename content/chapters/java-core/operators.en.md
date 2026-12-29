@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+On a calculator, the `+` or `×` symbol says what to do with two numbers, and some symbols act before others. Java's operators are those symbols: they act on values, and the order in which they act decides the answer.
+
 Say you are splitting a 100-rupee bill across 3 people in Java using `int`. Dividing `100` by `3` gives `33`—no warning, no exception, Java just quietly drops the remainder. If that happens inside a billing or settlement job, your ledger ends up short by a rupee with zero clues in the logs. Forgetting parentheses around a discount formula causes the same kind of silent bug because `*` runs before `+`.
 
 Once you understand how Java evaluates operators, you avoid those rounding traps and can write null-safe guard checks like `user != null && user.isActive()` with confidence.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Parcel aaye to dabbe par likha ho "andar kuch ho bhi sakta hai, kholne se pehle dekh lo", to aap khaali dabbe par hairaan nahi hote. `Optional` bhi wahi dabba hai: value ho sakti hai ya nahi, aur yeh baat type mein hi saaf dikhti hai, `null` ki tarah chhupi nahi rehti.
+
 Jab koi lookup method record na milne par chupchaap `null` return kar deta hai, to method signature dekh kar caller ko koi warning nahi milti. Code aaram se compile ho jata hai, aur phir teen methods aage jaakar app `NullPointerException` se crash ho jaati hai.
 
 `Optional` isi possibility ko seedhe return type mein dikha deta hai. Chupchaap `null` dene ke bajaye method ek `Optional<T>` box return karta hai jisme ya to value hogi ya woh empty hoga—taaki caller ko missing case dikhe aur woh use handle kare (halanki yeh strictly *force* nahi karta, kyunki `get()` ya `orElseThrow()` abhi bhi runtime par throw kar sakte hain).

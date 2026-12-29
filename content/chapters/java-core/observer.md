@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Akhbaar ki subscription le lo to roz subah akhbaar ghar aa jaata hai; band karna ho to subscription rok do, akhbaar wale ko har ghar jaakar poochhna nahi padta. Observer pattern bhi waisa hi hai: jo sunna chahta hai woh register karta hai, aur khabar aate hi sabko mil jaati hai.
+
 Socho ek `Desk` hai jo news updates drop karta hai. Agar aapne `drop()` ke andar seedha `mail()` aur `sms()` hardcode kar diya, to kal jab Slack alert, push notification, ya audit log aayega tab har baar aapko `Desk` khol kar `drop()` edit karna padega.
 
 Ab soch ko ulta karo: `Desk` ko yeh jaanne ki zaroorat hi kyun hai ki *kaun-kaun* sun raha hai? `Desk` ko bas itna bolna hai, "Bhai, naya update aaya hai!" aur apni subscribers list ko notify kar dena hai. Koi bhi naya channel shared `Subscriber` interface ke zariye khud list mein jud jaata hai, aur `Desk` ko kabhi haath nahi lagana padta.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Housing society har flat owner ko ek rulebook deti hai, par maintenance ki rakam khaali chhodti hai, kyunki har block ka charge alag hai. Rulebook mein koi reh nahi sakta; har block ko rakam bharni padti hai. Abstract class wahi rulebook hai: common hissa taiyaar, abstract method subclass ke liye khaali, object nahi banta.
+
 Maan lo aap ek base `Ticket` class banate ho jismein `fare()` method hai. Kyunki har ticket ka kiraya alag hota hai, aap `line()` ko compile karane ke liye `Ticket` mein dummy `int fare() { return 0; }` likh dete ho. Ab socho kal koi `class FerryTicket extends Ticket` banata hai aur `fare()` override karna bhool jaata hai—Java bina ek warning ke code compile kar dega, aur har ferry passenger muft mein safar karega.
 
 `Ticket` aur `fare()` ko `abstract` banane se yeh chhupi hui galti seedha compile-time error ban jaati hai, aur saath hi `name` aur `line()` sabhi subclasses ko inherit bhi hote hain (constructors kabhi inherit nahi hote—subclass ka constructor `super(...)` se unhein chain karta hai).

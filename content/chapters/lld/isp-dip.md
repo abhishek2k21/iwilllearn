@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Sau button wala TV remote aapko woh button bhi seekhne par majboor karta hai jo kabhi dabte hi nahi; sirf volume aur channel wala chhota remote aasan hai. Yehi ISP hai. DIP deewar ke socket jaisa hai: sahi plug wala koi bhi lamp lag jaata hai, deewar ek lamp par nirbhar nahi hoti.
+
 Agar interface mein refund, invoice, aur email bhi daal diye jaayein, to har payment lane ko aise methods likhne padte hain jinhe checkout kabhi call hi nahi karta. Aur agar desk khud `new CardLane()` likh le, to wallet lane test karne ke liye bhi desk ki file kholni padegi. Interviewer chhota interface aur bahar se object pass karne ko alag-alag poochta hai. Asli job mein checkout `PayPort` interface leta hai, aur `main` card ya wallet pass karta hai; agar desk ke andar concrete class ka naam likha ho, to har nayi lane par purani file kholni padti hai.
 
 ## Definition

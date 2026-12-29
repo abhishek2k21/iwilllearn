@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Kuch mehfilon mein sirf naam wali list ke log hi andar aa sakte hain; list ke bahar ka koi khud ko mehman ghoshit nahi kar sakta. Sealed class bhi wahi list hai: `permits` mein likhi subclasses hi ban sakti hain, isliye compiler har case jaanch sakta hai.
+
 Ek normal Java interface ko koi bhi class kahin se bhi implement kar sakti hai. Kyunki compiler ko kabhi pata hi nahi hota ki total kitni implementations hain, aise interface par `switch` likhne ke liye `default` branch daalni hi padti hai—aur woh `default` branch kisi naye subtype ko chupchaap nigal sakti hai. Java 17 ke `sealed` classes aur interfaces `permits` ke saath hierarchy ko lock kar dete hain, taaki `javac` khud verify kar sake ki aapke `switch` ne har ek subtype ko cover kiya hai.
 
 ## Definition

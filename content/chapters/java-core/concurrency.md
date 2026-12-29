@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Bank mein kai counter ek saath chalte hain, graahak line mein aage badhte rehte hain, par sabka paisa ek hi ledger mein likha jaata hai, isliye wahan niyam chahiye. Concurrency bhi waisi hi hai: kai kaam ek saath aage badhte hain, aur shared data ko bigadne se bachane ke liye coordination chahiye.
+
 Har task ke liye naya `new Thread(...)` banana OS ki memory aur CPU ko jaldi thaka deta hai. Upar se agar do threads ek saath normal `HashMap` mein likhein to data toot jaata hai, aur agar do locks ulte order mein pakde jaayein to poori service deadlock mein atak jaati hai.
 
 Single `Thread` se aage badhne par `java.util.concurrent` aapko paanch seedhe tools deta hai jo inhi problems ko solve karte hain: thread pools, consistent lock ordering, lock-free atomics (`AtomicInteger`), `ConcurrentHashMap`, aur `ReentrantLock`.

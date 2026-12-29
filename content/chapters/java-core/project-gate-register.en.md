@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Imagine three registers at a wedding gate: the full list of arrivals, guest names without repeats, and the gift amount against each name. This project keeps those three registers: an `ArrayList` for every swipe, a `HashSet` for unique names, and a `HashMap` for each fee.
+
 Suppose a campus gate records card swipes all morning: Rahul, Meera, Rahul, Aman. If you store those swipes in a single `List` and bill every entry, Rahul gets charged twice just for waving his card twice. On the other hand, if you throw everything into a `HashSet`, you lose the fact that four swipes actually happened, you lose alphabetical receipt order, and you still have nowhere to store each person's fee.
 
 Building this gate register teaches you one of the most practical habits in Java: instead of forcing one collection to do everything, you pick the right container for each question—a list for the raw log, a set to catch duplicates, and a map for prices.

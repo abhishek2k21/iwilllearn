@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Ek hi rasoi mein do bawarchi ek saath khana bana sakte hain, kaam tez hota hai, par ek hi counter aur ek hi namak-dani dono istemal karte hain, isliye takraav ho sakta hai. Threads bhi waisi hi hain: ek program ke andar kai kaam saath chalte hain, aur memory sabki saanjhi hoti hai.
+
 Single thread mein ek counter badhana bilkul seedha hai: `inside = inside + 1` hamesha ek jodega. Par jis pal do threads ek saath ek hi object par chalti hain, dono `0` padh sakti hain, dono `1` jod sakti hain, aur dono `1` wapas likh sakti hain—bina kisi error ke aapka ek update chupchap gayab ho jaata hai.
 
 Thread pools ya concurrent collections par jaane se pehle yeh whiteboard par samajhna zaroori hai ki `start()` OS se kya karwata hai, `run()` ek trap kyun hai, aur `synchronized` lock kaise overlapping steps ko line mein lagata hai.

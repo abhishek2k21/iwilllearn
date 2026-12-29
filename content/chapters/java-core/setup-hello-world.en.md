@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+In a new kitchen you first place the stove and vessels, then make one cup of tea to check everything works. Setup is the same: install the JDK, fix the `PATH`, and run one small program to confirm the whole arrangement works.
+
 Almost everyone hits the same wall on day one: you install Java, open your terminal, type `javac`, and get "command not found." When `javac` isn't on your `PATH`, nothing compiles—not your practice files, not a new laptop setup, and not a CI build.
 
 Before touching any framework or IDE magic, checking `java -version`, `javac -version`, and running a single class from the terminal is the quickest way to prove your environment actually works. All rules in this course assume **JDK 21** (note that **Java 25** later relaxes rules like `super()` needing to be the first constructor statement and introduces compact source files without `static main`).

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+An egg tray has fixed compartments in a row, each reached by its position, and the tray never stretches to fit one more egg. You need a bigger tray instead. An array is that fixed-size row, with elements reached by index instead of compartments.
+
 Storing five marks in `mark1` through `mark5` makes looping impossible. Now imagine 500 students. Arrays fix that, yet two surprises hit beginners right away. First, `marks[marks.length]` compiles fine and then crashes at runtime with `ArrayIndexOutOfBoundsException`. Second, `System.out.println(marks)` prints gibberish like `[I@4617c264` instead of your numbers.
 
 Once you picture how Java lays an array out in memory and why indexes start at `0`, both of those surprises make complete sense.

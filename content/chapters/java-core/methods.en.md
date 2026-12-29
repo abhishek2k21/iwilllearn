@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+You put ginger and chillies into a mixer, press the button, and get paste; you never think about how the blades spin inside. A method is that mixer: call it by name, give it input, the work happens inside, and the result comes back.
+
 Suppose you copy-paste the same fee calculation or discount formula into three different places in your program. Next week, the rule changes—you update one place, forget the other two, and now your app silently bills the wrong amount!
 
 Moving that logic into a single **method** means you fix it once and call it everywhere. At the same time, two method rules trip up almost every Java beginner: why two methods can share the same name if their parameters differ (**overloading**), and why changing an `int` inside a method never changes the caller's variable (**pass-by-value**).

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A page with only empty space on it is blank, however much space there is; trim the edges and the real writing shows, and splitting it line by line is easy too. Java 11's new `String` methods do exactly this: `isBlank()`, `strip()`, and `lines()`.
+
 Picture a signup form where a user hits the spacebar twice and submits `"  "`. If your backend checks `!name.isEmpty()`, Java sees a string of length `2`, says "Looks good!" and saves an invisible blank name to your database. Before Java 11, everyone had to write `name.trim().isEmpty()` everywhere—and even `trim()` missed Unicode spaces like an em space (`U+2003`).
 
 Java 11 fixed these daily annoyances right on `String` with `isBlank()`, `strip()`, and `lines()`.

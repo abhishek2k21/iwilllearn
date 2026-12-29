@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Counter par form bharte waqt clerk sawal poochhta hai aur aap jawab bolte ho; number ki jagah naam bol do to form atak jaata hai. Input padhna bhi waisa hi hai: program prompt dikhata hai, aap type karte ho, aur sahi type ka jawab hi aage badhta hai.
+
 Code mein values hardcode karne se aap sirf ek hi case test kar paate ho. Lekin jaise hi aap terminal se live input lena shuru karte ho, lagbhag har koi ek ajeeb bug mein phans jaata hai: `nextInt()` se number padhne ke baad `nextLine()` call karte hi Java prompt skip karke empty string `""` de deta hai.
 
 Real projects mein `Scanner` zyada-tar CLI tools, coding rounds, aur chhote scripts mein dikhta hai—backend web APIs `System.in` nahi padhtin, woh network par HTTP aur JSON requests leti hain. Phir bhi `Scanner` ka buffer samajh lena shuruat mein kaafi headache bacha deta hai.

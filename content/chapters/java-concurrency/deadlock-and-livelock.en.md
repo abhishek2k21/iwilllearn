@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Think of two people in a narrow corridor, each holding a door the other person must pass through. Neither can move forward, and simply stepping aside again and again can also fail if both keep mirroring each other. The first stuck pattern is deadlock; the second, busy but progress-free, is livelock.
+
 When two threads acquire two locks in opposite orders, they can end up waiting on each other forever so `join()` never returns. A build would hang on that code, which is why the reversed order is explained here rather than executed. Interviewers ask you to name the cycle, explain lock ordering, and contrast deadlock with livelock. Where you'll see this in a real job: two services lock pairs of accounts during transfers, so every request must acquire account locks in one consistent order to keep the queue from freezing permanently.
 
 ## Definition

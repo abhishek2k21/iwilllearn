@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A shop promises that any vehicle it sends will tell you the fare as a number before the ride starts. A bike saying twenty and a cab saying sixty both keep that promise. A vehicle that refuses to answer breaks it, even though it is still a vehicle.
+
 A caller holding a parent reference asks `fare` for a number. If a bike returns `20` and a cab returns `60`, the caller can safely add or compare both results as numbers; if a subclass throws an exception on that same call, the caller's calculation crashes before it can finish. Interviewers ask about this distinction to test whether you truly understand substitution. In real code, returning a different price is completely valid, whereas breaking the parent's contract with an unexpected exception violates LSP.
 
 ## Definition

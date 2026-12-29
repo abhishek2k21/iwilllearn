@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+In a large building the lobby is open to everyone, only family enters the flat, and only the owner opens the locker. Packages and access levels are those doors: `public` is the lobby, package-private is the flat, and `private` is the locker only the class itself opens.
+
 `private` protects a field inside one file, which feels enough when your entire program is fifty lines long. Now picture a real codebase with forty files: a `web` controller, a `billing` calculator, and an `auth` service. If every class can reach straight into `Wallet.balance` or `User.passwordHash`, one careless line in `web` silently corrupts `billing` state.
 
 Even worse, Java has a subtle trap that surprises almost everyone at first: if you omit an access modifier, you do not get `private`—you get package-private, and if you write `protected`, you are not restricting access to subclasses alone. Once you see how Java ties packages to folders and checks visibility at compile time, those boundaries become crystal clear.

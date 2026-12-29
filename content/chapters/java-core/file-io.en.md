@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+What you keep only in your head can vanish after sleep; what you write in a diary is still there tomorrow, word for word. File I/O is that diary: variables live in RAM and die when the program ends, while data written to a file survives.
+
 Everything you store in variables—an `ArrayList`, a `HashMap`, a user's score—lives in RAM. The moment your Java program exits or the server restarts, RAM is wiped clean. If you want logs, configuration, or user data to survive beyond one run, you have to write it to disk.
 
 Most beginners either get stuck in legacy `java.io.File` boilerplate or try to load a 2 GB server log into a single `String` and crash the JVM with an `OutOfMemoryError`. Modern Java (`java.nio.file`) gives you a clean, predictable way to handle both small files and huge streams—once you understand what actually touches the disk and what doesn't.

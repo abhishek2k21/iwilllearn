@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Chitthi mein pata, sambodhan aur dastakhat apni-apni jagah par hote hain; ek bhi jagah galat ho to chitthi atak sakti hai. Java program bhi waisa hi hai: class, `main` method aur har statement ki apni sahi jagah hoti hai, warna JVM shuru hi nahi hota.
+
 Aapki `.java` file mein baaki sab kuch sahi ho, par agar aapne galti se `Main` ka `M` capital likh diya ya `String[] args` hata diya, to JVM program start hi nahi karegi. Isi tarah logs mein `println` ki jagah `print` laga diya to alag-alag log lines ek hi line mein chipak jaati hain.
 
 CLI tools aur backend services startup flags `String[] args` se leti hain aur output standard stream pe likhti hain—isliye ratne ke bajaye yeh samajhna zaroori hai ki `main` ka har ek keyword wahan kyun hai.

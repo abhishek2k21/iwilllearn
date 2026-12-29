@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Maidan ke chakkar lagane wala tab tak daudta hai jab tak ginati poori na ho; har chakkar mein wahi raasta, bas ginati badhti hai. Loop bhi waisa hi chakkar hai: wahi code baar-baar chalta hai, aur condition jhoothi hote hi daud ruk jaati hai.
+
 Ek hi 5 line ke code ko 50 baar copy-paste koi nahi karna chahta—aur baad mein logic badalna ho to 50 jagah dhoondhna padega. Loops iska solution hain, par do galtiyan aksar hoti hain: `while` loop mein condition update karna bhoolna jisse backend thread 100% CPU par atak jaata hai, ya `<` aur `<=` ki off-by-one galti se batch ka aakhri record chhoot jaana.
 
 Jab aap loop ke har pass ko step by step trace karna seekh jaate ho, to collections process karna, retry loops likhna, aur off-by-one bugs pakadna bahut aasaan ho jaata hai.

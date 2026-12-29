@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Counter par parcel ka intezaar socho, bina counter baaki sab ke liye roke. Aap side ho jaate ho, clerk doosron ko serve karta hai, aur parcel aane par aapko wapas bulaya jaata hai, phir aap check karte ho ki woh aapka hai. `wait()` aur `notify()` thread ko wahi side-hone aur wapas-bulaye-jaane wala behaviour dete hain.
+
 Kabhi thread ko tab tak rukna padta hai jab tak doosri thread condition true na kar de, bina poori der lock pakde hue. Flag ko loop mein check karna CPU core khaata hai, aur lock pakde rehna usi thread ko rok deta hai jo flag set karegi. Interviewer poochta hai ki check `if` ke bajaye `while` se kyun hota hai, missed signal kya hai, aur `notify()` kab wakeup kho deta hai. Asli job mein ek worker tab tak rukta hai jab tak doosra result ready mark na kar de, aur beech mein lock us doosre worker ke liye khaali rehta hai.
 
 ## Definition

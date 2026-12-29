@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Saaf dabbe mein rakhi cheez dekh kar hi pata chal jaata hai ki andar kya hai, alag se label likhna zaroori nahi, par cheez wahi rehti hai jo hai. `var` bhi waisa hi hai: compiler right side dekh kar type tay kar deta hai, aur type phir fixed rehta hai.
+
 Jab aap `Map<String, List<OrderItem>> ordersByCity = new HashMap<String, List<OrderItem>>();` likhte ho, to ek hi line par wahi lamba type do baar likhna padta hai. Is shor mein asli logic chhup jaata hai. Java 10 mein `var` isi ko saaf karne ke liye aaya—compiler right-hand side dekhkar khud left side ka exact type pakad leta hai, aur Java ki compile-time type safety mein ek percent ki bhi kami nahi aati.
 
 Ek baar aap yeh dekh lo ki `javac` `.class` file mein andar likhta kya hai, to aapko turant samajh aa jayega ki `var` kab code ko clean banata hai aur kab chupchaap bug la sakta hai.

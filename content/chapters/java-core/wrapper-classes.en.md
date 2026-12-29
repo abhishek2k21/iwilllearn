@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Pack loose sweets into a box and it can sit on a shelf beside other boxes, and an empty box is visible too. A wrapper class is that box: an `int` becomes an `Integer` object that can sit in a collection, and can also be `null`.
+
 A primitive `int` holds raw bits directly (a local `int` variable typically lives in the method's stack frame, while an `int` field lives inside its object on the heap), so it can never be `null`—if a student's score is missing, `0` looks identical to a zero mark. Wrapping that `int` inside an `Integer` object lets you store `null` and put numbers inside generics like `ArrayList<Integer>` (covered in the Lists chapter, chapter 29).
 
 Here is the catch that trips up almost every Java developer in an interview: write `Integer a = 127, b = 127;` and `a == b` prints `true`, then change `127` to `128` and `c == d` suddenly prints `false` (on default JVM settings). Once you trace what `Integer.valueOf()` does on the heap behind autoboxing, that mystery disappears.

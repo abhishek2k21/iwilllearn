@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Think of a storeroom key that only one person can hold at a time, while everyone else waits outside. A self-closing door returns the key for you, but a manual key works only if you remember to hand it back. `ReentrantLock` is that manual key, with extra options for how you ask for it.
+
 A `synchronized` block releases its monitor automatically when the block ends, even on an exception. `ReentrantLock` gives you extra powers, like trying a lock without waiting, but it also hands you the responsibility: forget one `unlock()` and every other thread waits forever. Interviewers ask why `unlock()` belongs in `finally`, how the hold count works, and what the fair flag really promises. Where you'll see this in a real job: one method calls another that takes the same lock, and a single forgotten `unlock()` stalls the whole request queue behind it.
 
 ## Definition

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Ek trip socho jisme travel plan badal sakte ho — aaj bus, kal cab — bina manzil badle. Yehi badlaav strategy hai. Observer newspaper subscription jaisa hai: akhbaar ek baar chhapta hai, aur har subscriber ko copy mil jaati hai, bina press ko unke naam jaane.
+
 Agar `TripQuote` ke andar vehicle ke hisaab se `if` likhoge, to har nayi ride ke liye purani file kholni padegi. Fare ka formula trip ka fixed field nahi hai, balki ek alag plan hai jise aap swap kar sakte ho. Doosri taraf observer hai: ek event aata hai aur kai listeners ko khabar mil jaati hai, bina `drop` ko `InboxNote` ya `BannerNote` ka class naam jaane. Interviewer aksar poochta hai ki teesra listener add karne par `drop` ko edit kyun nahi karna padta. Asli job mein naya fare plan ek nayi class hoti hai, aur naya listener list mein ek `subscribe` call.
 
 ## Definition

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Learning to chop, boil, and season separately is one thing; cooking and serving a full dal is another. This project is that full dish: taking input, storing it, looping for a summary, deciding, and printing the report all join into one flow.
+
 Up until now, every program we wrote did just one small job—read a number, run a loop, or print an array. Real programs never work in isolation like that. A report card has to take input, store it, walk through it to compute a summary, make decisions from those numbers, and format the final output—all in one clean flow.
 
 Interviewers love asking for this exact shape on a whiteboard: "Read N values, compute stats, and print a summary." And notice we are deliberately sticking to arrays, loops, conditionals, and casting here—nothing from later chapters—so you build the muscle of combining fundamentals before reaching for shortcuts.

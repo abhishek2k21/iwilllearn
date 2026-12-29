@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Ek dukaan vaada karti hai ki jo bhi vehicle bhejegi, woh ride shuru hone se pehle kiraya ek number mein batayega. Bike ka bees aur cab ka saath, dono vaada nibhaate hain. Jo vehicle jawab dene se mana kar de, woh vaada todta hai, chahe woh vehicle hi kyun na ho.
+
 Caller ke paas parent type ka reference hota hai aur woh `fare` se ek number expect karta hai. Agar bike `20` de aur cab `60` de, to caller dono ko number ki tarah jod ya compare kar sakta hai; lekin agar koi subclass usi call par exception throw kar de, to caller ka agla hisaab chal hi nahi paata. Interviewer substitution ka yehi farq poochta hai. Asli job mein alag price return karna bilkul theek hai, lekin parent ke promise ko exception se todna galat hai.
 
 ## Definition

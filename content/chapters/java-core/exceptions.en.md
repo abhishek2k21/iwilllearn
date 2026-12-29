@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Pulling the emergency chain stops a train on the spot when something is wrong, and the staff step in; the journey does not silently continue. An exception is that chain: normal flow stops at the problem, and the `catch` block steps in to handle it.
+
 Suppose a payment helper returns `-1` whenever someone passes a negative fee. Every caller now has to remember that `-1` means "invalid"—and the day someone forgets that `if (fee == -1)` check, `-1` gets added straight into the invoice total. Worse, you have no idea *why* it failed.
 
 Throwing a named exception aborts the broken path immediately and unwinds the call stack until a handler catches it. Once you see how Java splits exceptions into checked vs. unchecked and how `finally` and try-with-resources guarantee cleanup even when a method blows up mid-way, error handling stops feeling like boilerplate.

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+To reach the same city you may pick a bus, a train, or a cab; the destination stays, only the route changes. The strategy pattern works the same way: the way of doing a job lives in a separate object, so it can be swapped without touching the main code.
+
 Imagine you are building a checkout method and today there is only one rule: flat 15 off. Tomorrow marketing asks for a festival discount, then a student discount, then a loyalty tier. If you keep stuffing `if (type.equals("FLAT")) ... else if (type.equals("FESTIVAL")) ...` into your checkout method, every new promo forces you to reopen and risk breaking code that was already working in production.
 
 There is a much cleaner way to think about this: why should the checkout code know *how* every discount is calculated? It only needs to ask, "Hey, give me the final price." Once you separate *what* you want done from *which rule* does it, adding a tenth discount never touches the caller.

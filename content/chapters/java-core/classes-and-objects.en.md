@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Many houses in a lane can be built from one blueprint. The blueprint says where the rooms go, but each house has its own paint and furniture. A class is that blueprint, and an object is one real house built from it, holding its own values.
+
 Suppose your program needs to track two students—Meera and Rahul—each with a name and a mark. If you only use local variables like `name` and `marks`, you cannot store both students at once without creating `name1`, `marks1`, `name2`, `marks2`, and so on. That falls apart the moment you have 50 students or an `Order` with ten attributes.
 
 A **class** solves this by letting you design one blueprint for a `Student`, and then stamp out as many independent **objects** as you need with `new`. Once you picture the simple mental model of what lives on the stack (the local reference variable) versus what lives on the heap (the object's fields), aliasing bugs and `NullPointerException`s make complete sense.

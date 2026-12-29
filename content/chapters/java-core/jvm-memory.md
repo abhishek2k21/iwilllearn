@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Mez par ek ke upar ek tray rakhi ho to sabse upar wali pehle uthti hai, jabki godam ki almaariyon mein saaman lambe samay tak pada rehta hai. JVM mein stack wahi trayon ka dher hai, har method call ki ek tray, aur heap woh godam hai jahan objects rehte hain.
+
 Jab koi Java service `StackOverflowError` ya `OutOfMemoryError` ke saath crash hoti hai, to andaze se fix nahi hota—aapko dekhna padta hai ki JVM memory ka kaun sa hissa bhara aur kyun. Saath hi `final`, `finally`, aur `finalize` dekhne mein ek jaise lagte hain, par Java mein teenon ka kaam bilkul alag hai.
 
 Ek baar aap whiteboard par dekh lo ki method ka stack frame heap ke objects ko kaise point karta hai—aur Garbage Collector kaise decide karta hai ki kaun sa object zinda hai—to memory errors aur yeh interview trio dono bilkul saaf ho jayenge.

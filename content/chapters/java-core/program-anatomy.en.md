@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+In a letter, the address, greeting, and signature each have their proper place; put one in the wrong spot and the letter can get stuck. A Java program is the same: the class, the `main` method, and every statement have their place, or the JVM will not start.
+
 Everything in your `.java` file can be spelled right, and the JVM will still refuse to start if you write `Main` with a capital `M` or drop `String[] args`. Similarly, calling `print` instead of `println` in a service glues separate log entries onto one unreadable line.
 
 CLI tools and backend services rely on `String[] args` for startup flags and standard output for structured logs, so knowing *why* each piece of the entry point exists saves you from memorizing it blindly.

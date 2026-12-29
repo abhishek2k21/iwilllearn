@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Ek dukaan ki kahani suno: dukaan-daar, ticket, aur customer woh log aur cheezein hain jinhe aap dikha sakte ho, jabki bechna aur paisa dena unke kaam hain. Jaldi se jaisa shabd sirf batata hai ki kaam kaise hua, isliye woh kahani ka kirdaar kabhi nahi banta.
+
 Har requirement ek simple sentence se shuru hoti hai, aur design us sentence ke nouns aur verbs se banta hai—`Manager` naam ki kisi khaali class se nahi. `quickly` jaisa word kabhi class nahi banta, kyunki uske paas na koi field hai aur na hi koi method. Interviewer aksar pehla breakdown poochta hai: kaun sa word class banega, kaun sa method, aur kaun sa skip hoga. Asli job mein ticket tab banti hai jab noun ke paas id, naam, aur price ho, aur verb unhe ek action mein jode.
 
 ## Definition

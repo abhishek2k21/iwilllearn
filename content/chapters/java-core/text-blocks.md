@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Poster par kavita jaisi dikhti hai waisi hi likhi jaati hai, line-line jod kar nahi banani padti. Text block bhi waisa hi poster hai: kai line ka text code mein waisa hi dikhta hai jaisa woh hai, bina har line par quote aur `\n` lagaye.
+
 Agar aapne kabhi purani Java mein 5 line ki SQL query ya JSON likhne ki koshish ki hai, to dard samajhte hoge: `"{\n" + "  \"name\": \"Meera\"\n" + "}"`. Har quote par `\"` lagao, har line par `\n` jodo, aur ek `+` chhoota to poora block toot gaya. Java 15 ke text blocks aapko bina quote escape kiye seedha multi-line SQL, JSON, ya HTML likhne dete hain.
 
 ## Definition

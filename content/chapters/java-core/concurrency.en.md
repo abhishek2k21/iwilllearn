@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+In a bank, several counters run at once and customers keep moving forward, yet every entry lands in one shared ledger, so rules are needed there. Concurrency is the same: many tasks progress together, and shared data needs coordination so it does not get corrupted.
+
 Spawning a raw `new Thread(...)` for every incoming request quickly exhausts OS memory and CPU context-switching budgets. On top of that, a plain `HashMap` breaks silently under concurrent writes, and grabbing two locks in opposite orders freezes your entire service in a deadlock.
 
 Once you move past single `Thread` examples, `java.util.concurrent` gives you production building blocks that solve these failures cleanly: thread pools, consistent lock ordering, lock-free atomics (`AtomicInteger`), `ConcurrentHashMap`, and `ReentrantLock`.

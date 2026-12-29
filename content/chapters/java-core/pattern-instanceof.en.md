@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Reading a parcel's label and opening it are two separate jobs; if checking the label also tags the contents with a name, the second job disappears. Pattern `instanceof` works that way: the type check and the cast happen together, and the value lands in a named variable.
+
 Have you ever written an `instanceof` check and immediately thought, "Why am I repeating the exact same type name on the very next line just to cast it?" In older Java, you had to ask the runtime `if (value instanceof String)` and then manually write `String name = (String) value;`. That looks harmless in a two-line snippet, until someone changes the `if` condition during a refactor and forgets to update the cast—at which point the code still compiles cleanly and then blows up at runtime with a `ClassCastException`.
 
 Pattern matching for `instanceof` fixes this annoyance at the language level so the compiler guarantees the check and the variable type can never drift apart.

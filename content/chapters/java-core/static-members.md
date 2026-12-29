@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+School ka naam building par ek jagah likha hota hai, sab bacchon ke liye ek hi; par har bacche ka apna naam uski copy par alag hota hai. `static` member building par likha naam hai, jo class ka hota hai, aur instance field har object ki apni copy hai.
+
 Maan lo aap ek building mein aane wale visitors ko track kar rahe ho. Har visitor ka apna `name` alag hona chahiye—Rahul ke aane par Meera ka naam `"Meera"` hi rehna chahiye. Agar aapne galti se `name` ko `static` bana diya, to Rahul ke login karte hi Meera ka naam silently mit jayega kyunki dono ek hi memory slot par likh rahe honge.
 
 Doosri taraf, agar aapko yeh ginti rakhni hai ki *total kitne visitors* ab tak andar aaye, to har object ke paas apna alag counter `0` se shuru karne ka koi matlab nahi—wahan poori class par **ek shared counter** chahiye. Kya object ka hai aur kya class ka, yeh samajhna dono bugs se bachata hai.

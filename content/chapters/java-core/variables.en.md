@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A labelled box holds one item; the label says what kind of thing belongs inside, and the item can be swapped for another. A variable is that box: its type is fixed, and it holds one value that can be changed.
+
 Imagine an order ID counter stored in an `int`. Everything runs fine for months until it hits `2,147,483,647`. The next order adds `1`, and instead of crashing with an error, Java silently flips the counter to `-2,147,483,648`. Or someone stores a fee in `double` and wonders why paise are off by a fraction.
 
 In real backend systems, picking `long` for database IDs, whole paise (`int`/`long`) for money, and knowing how types behave in memory prevents silent data corruption.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+When a known person can do a job, you just say "ask Ravi" instead of explaining the whole task. A method reference is that name: instead of wrapping an existing method inside a lambda, you simply point to it by name.
+
 Look closely at `text -> text.length()`. You are inventing a parameter name (`text`) only to immediately call `.length()` on it and do nothing else. That extra parameter adds noise without adding any new logic.
 
 When a lambda is just a thin wrapper around a single existing method—like calling `s.length()` (`String::length`), `Integer.sum(...)`, or `System.out.println(...)` inside a stream—Java lets you point straight at that method with `::` (`String::length`).

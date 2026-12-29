@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+At a cloak room you hand over your coat and get a token; show the token later and your coat comes straight back, with no searching through every coat. A map is that cloak room: the key is the token, and the value is the item fetched directly by it.
+
 Imagine you have 50,000 orders in a `List` and you need the status of `"ORD-102"`. With a list, you have no choice except to walk through items one by one until you hit `"ORD-102"`, which takes O(n) time. Worse, if `"ORD-102"` gets updated and you `add` it again, your list now holds two conflicting records for the same order.
 
 A `Map` solves both problems at once. Instead of searching by position, you look up directly by key in O(1) average time, and putting `"ORD-102"` a second time cleanly replaces the old value instead of creating a duplicate.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A housing society gives every flat owner the same rulebook, but leaves the maintenance amount blank because each block charges differently. Nobody can live inside the rulebook itself; each block must fill in its own amount. An abstract class is that rulebook: common parts ready, abstract methods left for subclasses, and no direct object.
+
 Suppose you create a base `Ticket` class with a `fare()` method. Because every ticket type has a different price, you are tempted to write a dummy `int fare() { return 0; }` in `Ticket` just so `line()` can call `fare()` and compile. Now imagine a teammate adds `class FerryTicket extends Ticket` and forgets to override `fare()`—Java compiles it without a warning, and every ferry passenger rides for free.
 
 Marking `Ticket` and `fare()` as `abstract` turns that silent runtime bug into a compile-time error, while still letting every subclass inherit `name` and `line()` (constructors are never inherited—subclasses chain to them via `super(...)`).

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A sensible cook keeps an ingredient list with the recipe: what is needed, how much, and in what order the steps happen. Maven and Gradle are that list: they fetch the libraries themselves and run compile, test, and package steps the same way every time.
+
 Running `javac` by hand works fine when you have one `Main.java` file, but real backend services pull in dozens of libraries—Jackson for JSON, JUnit for tests, SLF4J for logging, Spring for web APIs—and each of those pulls in its own dependencies. If you download `.jar` files manually and pass `-cp` flags around, the build breaks the moment a teammate or CI server clones your repo.
 
 Build tools solve this by letting you commit one small recipe file (`pom.xml` or `build.gradle`) to Git so anyone can compile, test, and package the exact same way with a single command.

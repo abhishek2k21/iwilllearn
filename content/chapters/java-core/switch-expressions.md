@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Vending machine par button dabate hi chuni hui cheez seedha bahar aa jaati hai, beech wali cheezein nahi girti. Switch expression bhi waisi hi machine hai: ek case chalta hai, usi ki value milti hai, aur agle case mein girne ka khatra nahi rehta.
+
 Purane colon `switch` mein agar ek bhi `break` bhool gaye, to koi compile error nahi aata—execution chupchaap agli case mein gir jaati hai aur aapke variable ki value kharab kar deti hai. Upar se, har branch mein assign karne ke liye `switch` ke bahar ek alag temporary variable banana padta tha. Java 14 ke switch expressions dono problems khatam karte hain: arrow arms (`->`) sirf apni branch chalakar bahar nikalte hain, aur poora `switch` seedha ek value return karta hai.
 
 ## Definition

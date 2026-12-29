@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Two cooks in one kitchen finish faster, but they share one counter and one salt box, so they can get in each other's way. Threads are the same: several tasks run together inside one program, and the memory they use is shared by all.
+
 Updating a counter in a single-threaded program is effortless: `inside = inside + 1` always adds one. But the moment two threads run at the same time on the same object, both can read `0`, both can add `1`, and both can write `1` back—silently losing an update without throwing any error.
 
 Before you reach for thread pools or fancy concurrent collections, you need to see on a whiteboard what `start()` actually asks the OS to do, why `run()` is a trap, and how a single lock (`synchronized`) serializes overlapping steps.

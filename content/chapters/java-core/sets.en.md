@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Writing the same name twice on a guest list does not create a second guest; the name stays on the list once. A set is that list: adding a duplicate value is quietly refused, and every value is kept exactly once.
+
 Suppose you are collecting incoming webhook IDs or tracking active user tokens, and you drop them into an `ArrayList`. Every time a new ID arrives, checking whether you have already seen it requires scanning the entire list—O(n) per insert, which grinds to a halt as the list grows. A `Set` rejects duplicates automatically in O(1) or O(log n) time.
 
 Yet one bug catches almost every Java learner off guard: you override `equals()` on your own class, put two equal objects into a `HashSet`, and `size()` still comes back `2` instead of `1`. Once you trace how `HashSet` jumps to a bucket using `hashCode()` before it ever calls `equals()`, that bug makes complete sense.

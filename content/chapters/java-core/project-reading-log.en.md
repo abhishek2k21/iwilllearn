@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Write the books you have read in a diary and the list is still there months later; to find a title, you flip through the pages. A reading log is that diary: titles are written to a file, read back, and searched line by line.
+
 An `ArrayList` that disappears the moment `main` returns isn't much of a reading log. To make those book titles survive across runs, you have to persist them to a file, read them back cleanly into memory, and search them without crashing when a title isn't found.
 
 This mini-project pulls together four core pieces you've already learned—`ArrayList`, `StringBuilder`, `Path`/`Files`, and `BufferedReader` with try-with-resources—and tests two things interviewers always watch for: do you close your reader on an early return, and do you handle a missing entry without throwing an unnecessary exception?

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+When a shop ledger is arranged in roll-number order, receipts come out clean, and an index at the back finds one name's account instantly. The order book is that ledger: a sorted list for the receipt, and a `HashMap` to look up one order's price at once.
+
 Picture a busy counter where orders are shouted out as `B 40`, `A 25`, `C 15`. If you just append them to a list, you cannot print a clean receipt ordered by ID (`A`, `B`, `C`). Keeping a second list by hand drifts out of sync, and scanning the list every time someone asks "Wait, how much was `B`?" wastes work.
 
 This mini-project brings generics, `Comparable`, `ArrayList`, and `HashMap` together into one clean pattern: a small immutable `Order` type, one sorted list for the receipt, and one map for instant ID lookups.

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Hotel mein har mehmaan ke liye ek naukar khada rakhna mehenga hai, jabki token system mein ek hi counter kai mehmaanon ko sambhal leta hai kyunki intezaar ke samay koi khada nahi rehta. Virtual threads bhi waisa hi token system hain: intezaar sasta padta hai, isliye lakhon ban sakte hain.
+
 Socho ek traditional Java web server par ek saath 10,000 requests aa jayein. Har classic **platform thread** ek OS thread ka 1:1 wrapper hota hai aur apni native stack ke liye lagbhag 1 MB **virtual address space** reserve karta hai (yeh shuruat mein hi 10 GB physical RAM turant commit nahi karta—physical pages stack depth badhne par commit hote hain, par hazaaron OS threads ka stack footprint aur kernel scheduling overhead phir bhi bhaari padta hai), jabki zyada-tar waqt woh sirf database ya kisi REST API ke response ka wait kar rahe hote hain.
 
 Virtual threads is problem ko jad se solve karte hain: aap bilkul simple blocking code likhte ho, aur JVM hazaaron—balki laakhon—waiting tasks ko kuch hi OS carrier threads par chalata rehta hai.

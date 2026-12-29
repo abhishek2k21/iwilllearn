@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Parcel par label padhna aur use kholna do alag kaam hain; label dekhte hi andar ki cheez par naam ki parchi lag jaaye to doosra kaam bachta hai. Pattern `instanceof` bhi waisa hi hai: type check aur cast ek saath ho jaata hai, aur value naam wale variable mein mil jaati hai.
+
 Purane Java mein jab bhi aap `instanceof` likhte the, ek ajeeb si repetition karni padti thi: pehli line par poochho `if (value instanceof String)` aur agli hi line par likho `String name = (String) value;`. Do line ke code mein yeh chhoti baat lagti hai, par jab koi refactor karte waqt `if` ki condition badal de aur neeche cast update karna bhool jaaye, to code bina kisi error ke compile ho jaata hai aur seedha runtime par `ClassCastException` de kar phat jaata hai.
 
 Pattern matching for `instanceof` is double-work ko language level par khatam karta hai taaki compiler khud guarantee kare ki check aur variable ka type kabhi alag na hon.

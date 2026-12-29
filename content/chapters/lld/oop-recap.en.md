@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A house blueprint is not a house; many real houses can be built from the same drawing, each with its own paint and furniture. Inside each house, the cash box stays locked, and money comes out only through the person who checks the amount first.
+
 If a wallet balance is public, any other class can set it to zero and bypass the check inside `spend`. Similarly, a bike and a cab charge different fares, so the caller should not have to write an `if` at every call site. Interviewers often ask about class, object, encapsulation, and polymorphism as distinct concepts. In real production code, payment modules never expose a balance as a raw field; instead, they provide a single method that rejects the transaction when funds are low.
 
 ## Definition

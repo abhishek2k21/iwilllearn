@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Subscribe to a newspaper and it arrives at your door every morning; cancel, and it stops, without the paper boy asking every house. The observer pattern works the same way: whoever wants updates registers once, and when news arrives, every listener gets it.
+
 Imagine a `Desk` that drops news updates. If you hardcode `mail()` and `sms()` directly inside `drop()`, then every time the team adds Slack alerts, push notifications, or an audit log, you have to reopen `Desk` and wire another method call into `drop()`.
 
 Flip the relationship around: why should `Desk` know *who* is listening? `Desk` only needs to shout, "Something just dropped!" to a list of subscribers. Any new channel simply signs up on that list through a shared `Subscriber` interface, and `Desk` never changes again.

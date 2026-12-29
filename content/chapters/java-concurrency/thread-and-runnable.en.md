@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Think of a job card that only lists the work to be done, and a worker who can pick that card up. Writing the card does no work, and reading it yourself is not the same as handing it over. `Runnable` is the job card, and `Thread` is the worker who runs it separately.
+
 Most beginner thread bugs come from mixing up three calls: `run()`, `start()`, and `join()`. Calling the wrong one either runs the work on your own thread, throws an exception, or reads a result before the worker has written it. Interviewers ask for the exact thread state names and what an interrupt does. Where you'll see this in a real job: a request's work lives in a task object, so you can later hand the same task to a thread pool without rewriting it.
 
 ## Definition

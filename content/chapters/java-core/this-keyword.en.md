@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+When two people in a room share a name, saying "my name" comes with pointing at yourself, so it is clear who is meant. `this` is that pointing gesture: it refers to the current object, especially when a parameter and a field share a name.
+
 In the last chapter, we dodged a bug by naming parameters `studentName` instead of `name`. The moment you write `Student(String name)` and `name = name;`, your code compiles cleanly—yet every `Student` you create ends up with `name == null`.
 
 Why? Because inside that constructor, Java sees two variables named `name`—the parameter and the object's field—and the parameter wins. To point at the object currently being constructed or called, Java gives you `this`.

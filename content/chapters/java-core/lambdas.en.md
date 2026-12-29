@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+For one small job, instead of hiring a full-time worker, you write the task on a slip of paper and hand it over. A lambda is that slip: a small piece of behaviour written on the spot and handed to a method, with no separate class.
+
 In the previous chapter, implementing a one-line `Greeting` with an anonymous class took five lines of `new Greeting() { public String hello(String name) { ... } }` just to return `"Hello, " + name`. When you only want to pass a small piece of behavior—a comparator, a pass/fail check, or a fee rule—all that class ceremony hides the actual logic.
 
 A lambda strips away the boilerplate and lets you pass that single-method behavior inline, while keeping Java's full compile-time type safety.

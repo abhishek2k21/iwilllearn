@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+At a service counter three things run together: the customer's card, the register entry, and a count shared between two clerks. This project is that counter: a `record` is the card, a file is the register, and two threads raise the count without corrupting it.
+
 Real backend services rarely use just one Java feature in isolation. A single request might wrap incoming data in an immutable `record`, persist a line to disk with `Files`, and bump a shared counter accessed by multiple threads—without losing updates to a race condition or hardcoding a laptop-specific file path. Putting all three pieces together here shows how they fit cleanly without stepping on each other.
 
 ## Definition

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Service counter par teen cheezein ek saath chalti hain: graahak ka card, register mein entry, aur do karmchariyon ke beech ginati ka hisaab. Yeh project bhi wahi counter hai: `record` card hai, file register hai, aur do threads ginati ko bina gadbad ke badhate hain.
+
 Asli backend services mein koi ek feature akela kaam nahi karta. Ek hi request mein aap incoming data ko immutable `record` mein rakhte ho, `Files` se disk par ek line save karte ho, aur ek shared counter badhate ho jise multiple threads access kar rahi hoti hain—bina kisi race condition ke aur bina kisi aise absolute file path ke jo sirf aapke laptop par chale. Yeh mini-project teeno cheezon ko ek saath jodd kar dikhata hai.
 
 ## Definition

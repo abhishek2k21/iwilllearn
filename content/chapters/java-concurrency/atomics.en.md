@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Think of a token counter at a counter where each visitor must take the next number, even when several arrive together. Handing numbers out one by one from memory can give two people the same number. An atomic counter makes taking the next number one indivisible step, so no increment is lost.
+
 `synchronized` hands an entire block to one thread at a time, which can be heavier than necessary when the only job is updating a single number. `AtomicInteger` performs that read, add, and write as one indivisible operation without a monitor lock. Interviewers often test the difference between `AtomicInteger` and `volatile`, because both deal with seeing the latest value. Where you'll see this in a real job: multiple requests increment a shared counter, and using `++` on a `volatile` field silently drops updates.
 
 ## Definition

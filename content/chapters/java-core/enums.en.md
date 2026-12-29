@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A traffic light has exactly three colours: red, yellow, and green. Nobody can invent a fourth, so that mistake is impossible. An enum is the same idea: a fixed list of values, and nothing outside that list can ever enter the program.
+
 If you store a day or a meal type in a `String`, a typo like `"Lunch"` or `"lnch"` compiles without a single warning and only fails later when a check misses it. Switching to `int` codes (`1`, `2`) avoids typos, but leaves magic numbers in your logs and still lets someone pass `99`.
 
 An `enum` solves both problems by locking the valid values down at compile time—and in Java, each constant is a real object that can carry its own data and methods.

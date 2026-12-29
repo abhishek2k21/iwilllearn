@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Ghar ke nakse mein har kamra ek box banta hai aur har darwaza do kamron ko jodne wali line. Darwaze ke paas likha number batata hai ki woh kitne kamron ko jodta hai, taaki baad mein koi wahan doosra darwaza na bana de jahan nakse mein sirf ek tha.
+
 Class diagram woh boxes aur lines hain jinhe aap whiteboard par point karke samjha sakte ho. Box ke upar class ka naam hota hai, beech mein fields, aur neeche methods—aur do boxes ke beech ki line sirf decoration nahi hoti. Woh line batati hai ki ek object doosre ko jaanta hai, aur line ke kinare likha number batata hai ki kitne objects jude hain. Interviewer multiplicity isliye poochta hai kyunki galat number likhne par doosra `add` call diagram ko jhoota sabit kar deta hai. Asli job ke design review mein log sirf box ka naam nahi, balki fields aur link ki multiplicity bhi dhyan se dekhte hain.
 
 ## Definition

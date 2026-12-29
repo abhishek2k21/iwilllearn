@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Calculator par `+` ya `×` ka nishan batata hai ki do numbers ke saath karna kya hai, aur kuch nishan doosron se pehle chalte hain. Java ke operators bhi wahi nishan hain: woh values par kaam karte hain, aur unka order hi jawab tay karta hai.
+
 Socho aap Java mein `int` use karke `100` rupaye ko `3` logon mein baant rahe ho. `100 / 3` karne par `33` milta hai—koi warning nahi, koi error nahi, Java chupchaap baaki hissa uda deta hai. Agar yeh kisi billing ya settlement job mein ho gaya, to aapki hisaab-kitaab ki sheet bina kisi log ke 1 rupaya kam dikhayegi. Isi tarah discount formula mein parentheses bhoolne par `*` `+` se pehle chal jaata hai aur galat amount calculate ho jaata hai.
 
 Ek baar aap samajh jao ki Java operators ko kaise evaluate karta hai, to aap in silent rounding bugs se bach sakte ho aur `user != null && user.isActive()` jaise null-safe checks aaram se likh sakte ho.

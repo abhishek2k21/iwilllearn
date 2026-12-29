@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+At a food counter you say a dish name, and the kitchen decides which cook makes it; you never enter the kitchen yourself. That counter is a factory. A builder is like ordering a thali item by item, choosing only the dishes you actually want on it.
+
 If every screen calls `new` on its own, adding a new meal type forces you to edit every screen. A factory centralizes class selection in one place based on a name, while a builder constructs objects with many optional parts without forcing callers to pass a long list of `null` values into a constructor. Interviewers often ask who should call `new`—the caller or a dedicated creator. In real production code, a new plate type is registered in a single factory rather than scattered across button handlers.
 
 ## Definition

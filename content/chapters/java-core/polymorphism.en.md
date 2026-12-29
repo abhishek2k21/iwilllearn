@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+The same remote's power button switches on both a TV and an AC, yet each wakes up in its own way. Polymorphism is that button: the call stays the same, but which method actually runs is decided at runtime by the real object.
+
 Imagine you are building a campus gate system. Today you have a student `Pass` and a `StaffPass`, and tomorrow someone adds a `GuestPass` and a `VendorPass`. If your gate scanner loops through cards using `if/else` or `instanceof` checks to decide which gate to open, you have to crack open and edit that scanner loop every single time a new pass type is invented.
 
 Polymorphism flips that around. You write your scanner once against the parent type `Pass`, store whatever child object you want inside it, and let the object itself decide which `gate()` method runs when the card is tapped.

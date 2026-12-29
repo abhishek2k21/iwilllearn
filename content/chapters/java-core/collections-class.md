@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Har baar keel thokne ke liye naya hathoda banana bewakoofi hai; toolbox mein taiyaar auzaar rakhe hote hain, uthao aur kaam karo. `Collections` class bhi waisa hi toolbox hai: sort karna, ulta karna, sabse bada dhoondhna jaise taiyaar static methods, jo aapko khud loop likhne se bachate hain.
+
 Har baar jab aapko koi list sort karni ho, sabse bada number nikaalna ho, ya fast search chalani ho, tab khud ka loop likhne mein time bhi kharab hota hai aur off-by-one bugs bhi aa jaate hain. Java ki `java.util.Collections` class aapko `sort`, `binarySearch`, `reverse`, `min`, `max`, aur `unmodifiableList` jaise tested static helpers deti hai jo seedha `List` aur `Collection` par kaam karte hain.
 
 Aur utna hi zaroori yeh samajhna bhi hai ki yeh methods andar se kaise chalte hain—jaise unsorted list par `binarySearch` bina error diye chupchaap undefined result kyun de deta hai.

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Ordering a thali, you name each item one by one: two rotis, sabzi with less chilli, no raita. The counter notes everything and only then prepares the full plate. The builder pattern works the same way: each setting is a named step, and `build()` creates the final object.
+
 Suppose a constructor takes two `String` values: `new Label("medium", "cheese")`. If someone accidentally swaps them and writes `new Label("cheese", "medium")`, Java compiles it happily without a single warning—and your app silently prints `"cheese medium"`.
 
 That bug happens because positional arguments force you to memorize parameter order. A builder replaces those blind positions with named methods like `.size("medium").cheese("cheese").build()`, so every value announces what it is right at the call site.

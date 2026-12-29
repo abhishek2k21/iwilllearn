@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Chhapa hua ID card ek baar ban jaaye to uspar likha naam aur number badla nahi jaata, aur do cardon ki jaankari ek jaise ho to woh barabar maane jaate hain. Record bhi waisa hi card hai: fields fixed rehte hain, aur `equals` values se banta hai.
+
 Jab bhi aapko 2-3 values pakadne ke liye ek chhoti class chahiye hoti hai—jaise API response, coordinate, ya kisi student ka score—to normal Java class mein constructor, `private final` fields, getters, `equals`, `hashCode`, aur `toString` sab haath se likhna padta hai. Agar `equals` mein ek field bhool gaye ya naya field jodkar `hashCode` update karna reh gaya, to `HashMap` aur `HashSet` mein ajeeb bugs aate hain. Java 16 mein `record` aaya taaki aap ek line mein data ka structure batao aur baaki saara boilerplate compiler khud sahi se likh de.
 
 ## Definition

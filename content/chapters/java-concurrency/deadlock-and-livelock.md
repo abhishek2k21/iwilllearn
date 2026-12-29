@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Ek tang corridor mein do log socho, har ek woh darwaza pakde hai jisse doosre ko guzarna hai. Koi aage nahi badh sakta, aur baar-baar side hona bhi fail ho sakta hai agar dono ek doosre ki nakal karte rahen. Pehla atka hua pattern deadlock hai; doosra, busy lekin bina progress wala, livelock hai.
+
 Jab do threads do locks ko ulte order mein leti hain, to dono ek doosre ka intezaar karti reh jaati hain aur `join()` kabhi return nahi hota. Build aise program par atak jaayega, isliye ulta order yahan run nahi kiya gaya hai. Interviewer aksar is cycle, lock ordering, aur deadlock vs livelock ka farak poochta hai. Asli job mein do services transfer ke dauran accounts lock karti hain, aur har request locks ko ek hi fixed order mein leti hai taaki poori queue hamesha ke liye jam na ho.
 
 ## Definition

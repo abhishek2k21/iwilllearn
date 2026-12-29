@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Imagine a form with just one blank box: "do this job." Whoever fills the form writes that one job in their own way. A functional interface is that form: it has exactly one abstract method, and a lambda fills in that single box.
+
 Before Java 8, if you wanted to pass a small piece of behaviour—like "check if marks are at least 40" or "print a user's name"—you had to invent your own interface (`Checker`, `Transformer`, `Printer`) every single time. Across a real codebase, you would end up with dozens of identical one-method interfaces that cannot talk to each other.
 
 Instead of letting every developer reinvent the wheel, Java ships four core shapes in `java.util.function` (plus specialized variants like `BiFunction`, `UnaryOperator`, and primitive types) that cover almost every callback you will ever write, and APIs like Streams (ch43) and `Optional` (ch44) are built directly on top of them.

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A TV remote with a hundred buttons forces you to learn buttons you never press; a small remote with only volume and channel is easier. That is ISP. DIP is the wall socket: any lamp with the right plug fits, so the wall never depends on one lamp.
+
 If a payment interface also includes refund, invoice, and email methods, every payment lane has to implement methods that checkout never calls. Worse, if the checkout desk instantiates `new CardLane()` itself, even testing a wallet lane forces you to edit the desk's file. Interviewers ask about keeping interfaces small and injecting dependencies from outside as two distinct principles. In real production code, checkout depends on a `PayPort` interface while `main` (or a DI container) passes in the card or wallet implementation; hardcoding concrete class names inside the desk forces you to modify it for every new lane.
 
 ## Definition

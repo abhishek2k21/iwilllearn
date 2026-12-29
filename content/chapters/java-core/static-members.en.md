@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A school's name is written once on the building, the same for every student, while each student's own name sits separately on their notebook. A `static` member is the name on the building, belonging to the class; an instance field is each object's own notebook.
+
 Suppose you are tracking visitors entering a building. Every visitor has their own `name`—Meera's name must stay `"Meera"` even after Rahul walks in. If you accidentally mark `name` as `static`, Rahul's login silently wipes out Meera's name because both objects are writing to the exact same slot.
 
 On the other hand, if you want to count *how many total visitors* have entered so far, every visitor incrementing their own private counter starting from `0` is useless—you want **one shared counter** on the class itself. Knowing what belongs to an object versus what belongs to the class prevents both bugs.

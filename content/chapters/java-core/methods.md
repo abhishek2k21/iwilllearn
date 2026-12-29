@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Mixer mein aap adrak-mirchi daalte ho, button dabate ho, aur paste mil jaata hai; andar blade kaise ghumta hai, har baar sochna nahi padta. Method bhi wahi mixer hai: naam se bulao, input do, kaam andar hota hai, aur result wapas mil jaata hai.
+
 Socho aapne ek fee ya discount calculation ka formula apne program mein teen alag jagah copy-paste kar diya. Agle hafte rule badla—aapne ek jagah update kiya aur baaki do jagah bhool gaye, ab aapka program silently galat bill bana raha hai!
 
 Us logic ko ek **method** mein nikaal dene se aap ek jagah fix karke har jagah call kar sakte ho. Saath hi, methods ke do rules lagbhag har beginner ko confuse karte hain: ek hi naam ke do methods kab valid hote hain (**overloading**), aur method ke andar `int` badalne par bhi `main` wala variable kyun nahi badalta (**pass-by-value**).

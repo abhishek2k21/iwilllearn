@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Every citizen has a basic identity: stating a name, being distinct from others, and holding a number in a register. In Java every class gets that same base from `Object`: `toString()`, `equals()`, and `hashCode()` come with every object from the start.
+
 Have you ever passed a custom object like `Card` to `System.out.println(card)` and seen `Card@5e91993f` instead of the card's actual data? Or overridden `equals` on `Card`, dropped two identical cards into a `HashSet`, and watched the set stubbornly keep both?
 
 That happens because every class you write in Java silently inherits from `java.lang.Object`. Until you override `toString`, `equals`, and `hashCode`, Java falls back to `Object`'s defaults—which only care about memory identity, not your fields.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Dost ko sirf "teen baje milna" bolna kaafi nahi hai; kaun sa din, aur kis sheher ke teen baje, yeh bhi chahiye, warna dono alag samay par pahunchoge. Date-time classes bhi yahi saaf karti hain: tareekh, samay aur time zone ko alag-alag sahi type mein rakhti hain.
+
 Agar aapne kabhi Java ki purani `java.util.Date` aur `Calendar` classes par kaam kiya hai, to aapko pata hoga ki date bugs kitne irritating hote the: months `0` se shuru hote the (`11` ka matlab December hota tha), dates ke saath chupchap time-zone chipka rehta tha, aur object mutable hone ki wajah se do threads ek hi `Date` ko kharab kar sakte the.
 
 `java.time` (Java 8 se) in teeno problems ko jad se khatam karta hai: iske value types (`LocalDate`, `LocalTime`, `Instant`, `Period`, ...) **immutable** hain, months `1` se shuru hote hain, aur calendar date, ghadi ka time, tatha time-zoned timestamp sabke liye alag-alag clean classes hain.
