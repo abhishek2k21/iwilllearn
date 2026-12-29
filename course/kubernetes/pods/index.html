@@ -151,6 +151,7 @@
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Pod ke bina aap Kubernetes cluster pe apni app process start nahi kar sakte. Node woh machine hai jo pods chalati hai, aur pod woh unit hai jise scheduler us machine pe rakhta hai. Agar aap is farq ko samjhe bina node pe SSH karke seedha container chala doge, to agle restart pe Kubernetes use wapas nahi layega. Interviewer aksar shared IP, labels, aur <code>kubectl apply</code> ke baare mein poochta hai. Asli job mein aap ek chhota manifest dete ho, scheduler khud node chunta hai, aur aap pod ka IP kabhi client config mein nahi likhte.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
+<p>Ek analogy se shuru karte hain: thali ek hoti hai, usmein rakhi katoriyan ek saath serve hoti hain aur ek hi table par jaati hain. Pod wahi thali hai: containers katoriyan hain, woh ek hi IP share karte hain, aur scheduler poori thali uthakar node par rakhta hai.</p>
 <p>Pod (English mein <strong>Pod</strong>) sabse chhoti unit hai jo Kubernetes chalata hai. Ek pod ke andar ek ya zyada containers hote hain jo ek hi network namespace share karte hain—yani unka ek hi IP hota hai—aur woh same storage volumes bhi share kar sakte hain. Pod Docker container ka doosra naam nahi hai: container andar chalne wala process hai, jabki pod uske upar schedule hone wali unit hai. Aksar ek pod mein ek hi container hota hai, lekin Kubernetes boundary pod ko hi maanta hai.</p>
 <p>Ek chhota example dekho: <code>kind: Pod</code>, naam <code>demo-web</code>, aur <code>image: nginx:1.27</code>. Isme <code>containerPort: 80</code> sirf ek jankari hai, yeh khud se traffic publish nahi karta.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
@@ -237,7 +238,7 @@ Events:
       <p class="kicker"><a href="../">Kubernetes</a> · Chapter 1 of 10</p>
       <p class="lede">A pod is the smallest unit Kubernetes runs. A node is the machine where the scheduler places that pod.</p>
       <ul class="meta">
-        <li>11 min read</li>
+        <li>12 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: YAML ×1 syntax. The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: YAML ×1 syntax</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=pod">pod</a> <a class="tag" href="../../../search/?tag=node">node</a></li>
@@ -267,6 +268,7 @@ Events:
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>You cannot start an application process on a Kubernetes cluster without a pod. A node is the machine that runs your workloads, and a pod is the smallest unit the scheduler places onto that machine. If you miss this distinction and SSH into a node to start a container directly, Kubernetes will not track or restore it on the next restart. In interviews, you will often be asked about the shared IP inside a pod, how labels work, and how <code>kubectl apply</code> behaves. Where you'll see this in a real job: you write a short manifest, let the scheduler pick a node, and never hardcode a pod IP into client configuration.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
+<p>Start with an analogy: there is one thali, and the bowls on it are served together and go to one table. A pod is that thali: the containers are the bowls, they share one IP, and the scheduler lifts the whole thali onto a node.</p>
 <p>A pod (the English term is <strong>Pod</strong>) is the smallest deployable unit that Kubernetes runs. One pod wraps one or more containers that share a single network namespace—meaning they share one IP address—and can also share the same storage volumes. A pod is not just another name for a Docker container: the container is the running process, while the pod is the scheduling unit around it. Even though most pods hold only a single container, Kubernetes still manages the pod as the boundary.</p>
 <p>As a small example, a manifest with <code>kind: Pod</code>, <code>name: demo-web</code>, and <code>image: nginx:1.27</code> defines one web container. Setting <code>containerPort: 80</code> is only informational and does not publish traffic by itself.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>

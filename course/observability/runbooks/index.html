@@ -152,6 +152,7 @@
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Raat 3 baje kisi ko yaad se debugging plan nahi banana chahiye. Runbook page ko checklist mein badal deta hai: pehle checks, sambhav causes, mitigation steps, aur kab escalate karna hai. Asli job mein: aapke har alert ke saath runbook link hota hai, aur ek runbook likhna aksar naye engineer ka pehla production contribution hota hai.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
+<p>Ek analogy se shuru karte hain: runbook pilot ki emergency checklist hai — ghabraya hua pilot yaad se nahi sochta, card padhkar ek-ek step karta hai. Raat 3 baje page aane par engineer bhi waisa hi hota hai, isliye steps pehle se likhe aur tested hote hain.</p>
 <p><strong>Runbook</strong> ek jaane hue failure ke liye chhoti, tested procedure hai: use kisne trigger kiya, pehle kya check karna hai, mitigate kaise karna hai, recovery verify kaise karni hai, aur kab escalate karna hai. Example: &quot;checkout error burn&quot; runbook RED checks se shuru hota hai, phir rollback decision aata hai agar errors deploy ke turant baad shuru hue hon.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
 <h3 id="hi-structure-jo-stress-mein-kaam-kare"><a href="#hi-structure-jo-stress-mein-kaam-kare" tabindex="-1">Structure jo stress mein kaam kare</a></h3>
@@ -236,7 +237,7 @@ verify=error ratio back under 0.5% for 10 min</code></pre></figure>
       <p class="kicker"><a href="../">Observability &amp; Incident Handling</a> · Chapter 4 of 6</p>
       <p class="lede">Runbook structure, RED and USE first checks, rollback decisions, and where automation must stop.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>8 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: Java ×2 run (JDK 21). The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: Java ×2 run (JDK 21)</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=runbook">runbook</a> <a class="tag" href="../../../search/?tag=incident">incident</a> <a class="tag" href="../../../search/?tag=rollback">rollback</a> <a class="tag" href="../../../search/?tag=automation">automation</a></li>
@@ -266,6 +267,7 @@ verify=error ratio back under 0.5% for 10 min</code></pre></figure>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>At 3 a.m., nobody should invent a debugging plan from memory. A runbook turns the page into a checklist: first checks, likely causes, mitigation steps, and when to escalate. Where you'll see this in a real job: every alert you own links a runbook, and writing one is often a new engineer's first production contribution.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
+<p>Start with an analogy: a runbook is a pilot's emergency checklist — a stressed pilot does not improvise from memory, but reads the card step by step. An engineer paged at 3 a.m. is in the same state, so the steps are written and tested in advance.</p>
 <p>A <strong>runbook</strong> is a short, tested procedure for one known failure: what triggered it, what to check first, how to mitigate, how to verify recovery, and when to escalate. Example: the &quot;checkout error burn&quot; runbook starts with RED checks, then a rollback decision if errors began right after a deploy.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
 <h3 id="en-structure-that-works-under-stress"><a href="#en-structure-that-works-under-stress" tabindex="-1">Structure that works under stress</a></h3>

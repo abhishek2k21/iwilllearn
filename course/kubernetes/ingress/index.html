@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Kubernetes</a> · Chapter 4 of 10</p>
       <p class="lede">Ingress HTTP host aur path ko Service tak le jaata hai. Bina controller ke object traffic nahi chalata.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>10 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho." aria-label="✓ CI me verified: YAML ×1 syntax. Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.">✓ CI me verified: YAML ×1 syntax</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=ingress">ingress</a> <a class="tag" href="../../../search/?tag=http">http</a></li>
@@ -151,6 +151,7 @@
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Cluster ke andar Service ka naam kaafi hota hai, lekin bahar se client ko ek host aur path chahiye hota hai, jaise <code>shop.example.com/api</code>. Ingress wahi HTTP rule hai jo us request ko sahi Service tak pahunchata hai. Bina Ingress ke aapko har app ke liye alag public port kholna padega. Interviewer aksar host, path, aur controller ke baare mein poochta hai. Asli job mein ek hi host ke kai paths alag-alag Services pe jaate hain, jabki pods ko select karne ka kaam ab bhi Service hi karti hai.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
+<p>Ek analogy se shuru karte hain: building ki reception bahar wale ko naam aur kaam sunkar sahi flat ki taraf bhejti hai, lekin reception khud koi flat nahi hoti. Ingress wahi reception hai: host aur path dekhkar request sahi Service tak bhejta hai, pods tak nahi.</p>
 <p>Ingress (English mein <strong>Ingress</strong>) woh Kubernetes object hai jo bahar se aane wale HTTP aur HTTPS traffic ko host aur path ke hisaab se ek Service tak bhejta hai. Yeh Service ki jagah nahi leta: Service ab bhi labels se pods chunti hai, aur Ingress bas yeh batata hai ki kis host aur path ki request kis Service port pe jaani chahiye. Agar cluster mein koi ingress controller nahi chal raha, to Ingress object bas pada rehta hai aur koi traffic nahi aata.</p>
 <p>Ek chhota example dekho: host <code>shop.example.com</code> aur path <code>/api</code> (<code>pathType: Prefix</code>) ke saath request backend Service <code>demo-web</code> ke port <code>80</code> pe bheji jaati hai. Yahan <code>example.com</code> sirf ek documentation domain hai, kisi company ki site nahi.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
@@ -225,7 +226,7 @@ Backend: demo-web:80</code></pre></figure>
       <p class="kicker"><a href="../">Kubernetes</a> · Chapter 4 of 10</p>
       <p class="lede">An Ingress sends an HTTP host and path to a Service. Without a controller the object carries no traffic.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>10 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: YAML ×1 syntax. The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: YAML ×1 syntax</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=ingress">ingress</a> <a class="tag" href="../../../search/?tag=http">http</a></li>
@@ -255,6 +256,7 @@ Backend: demo-web:80</code></pre></figure>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Inside the cluster, a Service name is enough, but from outside, a client needs a host and a path such as <code>shop.example.com/api</code>. An Ingress is the HTTP routing rule that maps that incoming request to the right Service name. Without it, you would have to expose a separate public port for every app. Interviewers ask about host rules, path matching, and how the ingress controller works. Where you'll see this in a real job: you use one host with multiple paths pointing to different Services, while each Service still selects the underlying pods.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
+<p>Start with an analogy: a building's reception hears a visitor's name and purpose and sends them to the right flat, but the reception is not itself a flat. Ingress is that reception: it reads host and path and sends the request to the right Service, not to pods.</p>
 <p>An Ingress (the English term is <strong>Ingress</strong>) is the Kubernetes object that routes external HTTP and HTTPS requests to a Service by host and path. It does not replace the Service: the Service still selects pods by label, while the Ingress simply says which Service port should receive traffic for a given host and path. Without an ingress controller running in the cluster, the Ingress object sits idle and no traffic arrives.</p>
 <p>As a small example, a rule for host <code>shop.example.com</code> and path <code>/api</code> with <code>pathType: Prefix</code> forwards traffic to backend Service <code>demo-web</code> on port <code>80</code>. Here, <code>example.com</code> is a standard documentation domain, not a real company site.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>

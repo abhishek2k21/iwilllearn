@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Kubernetes</a> · Chapter 10 of 10</p>
       <p class="lede">Pehle context aur status, phir events, logs, previous logs, aur Forbidden pe can-i. Secret ki value mat chapo.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>10 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho." aria-label="✓ CI me verified: YAML ×2 syntax. Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.">✓ CI me verified: YAML ×2 syntax</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=kubectl">kubectl</a> <a class="tag" href="../../../search/?tag=debug">debug</a></li>
@@ -151,6 +151,7 @@
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar pod <code>Pending</code> mein ho aur aap seedha <code>kubectl exec</code> chala do, to command fail ho jaati hai kyunki container abhi bana hi nahi hota. Debugging ka ek chhota aur fixed order hota hai: context, <code>get</code>, <code>describe</code>, <code>logs</code>, aur phir <code>logs --previous</code>. Is order ko chhodne par aap khaali current log padhte rehte ho aur pichhle crash ki asli line miss kar dete ho. Interviewer aksar events, <code>--previous</code>, aur RBAC ke baare mein poochta hai. Asli job mein <code>Forbidden</code> ka matlab aksar missing permission hota hai (sirf galat cluster nahi), aur Secret ka YAML kabhi chat mein nahi bheja jaata.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
+<p>Ek analogy se shuru karte hain: bijli jaaye to mistri pehle meter, phir fuse box, phir wire check karta hai — seedha appliance kholna uska pehla step nahi hota. <code>kubectl</code> debugging bhi aisi hi hai: pehle context aur status, phir events aur logs, <code>exec</code> sabse baad mein.</p>
 <p><strong><code>kubectl</code> debugging</strong> ek step-by-step tareeka hai jisse pata chalta hai ki pod traffic serve kyun nahi kar raha. Sabse pehle <code>current-context</code> aur namespace check karo, phir <code>get pods</code> ka status dekho, phir <code>describe</code> ke events padho, aur phir <code>logs</code> (ya CrashLoop hone par <code>logs --previous</code>) dekho. <code>exec</code> sirf tab chalao jab pod <code>Running</code> ho, <code>port-forward</code> ko ek local tunnel ki tarah use karo, aur API <code>Forbidden</code> bole to <code>auth can-i</code> chalao.</p>
 <p>Ek chhota example dekho: <code>kubectl describe pod demo-web</code> ke events mein pehli warning aksar asli wajah hoti hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
@@ -236,7 +237,7 @@ previous: process exited on startup</code></pre></figure>
       <p class="kicker"><a href="../">Kubernetes</a> · Chapter 10 of 10</p>
       <p class="lede">Start with context and status, then events, logs, previous logs, and can-i on Forbidden. Do not print a Secret value.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>10 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: YAML ×2 syntax. The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: YAML ×2 syntax</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=kubectl">kubectl</a> <a class="tag" href="../../../search/?tag=debug">debug</a></li>
@@ -266,6 +267,7 @@ previous: process exited on startup</code></pre></figure>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If a pod is stuck in <code>Pending</code> and you jump straight to <code>kubectl exec</code>, the command fails because the container does not even exist yet. Effective debugging follows a short, fixed order: context, <code>get</code>, <code>describe</code>, <code>logs</code>, and then <code>logs --previous</code>. Skipping that order often leaves you staring at an empty current log while missing the crash line from the previous container instance. Interviewers ask about <code>describe</code> events, <code>--previous</code>, and RBAC. Where you'll see this in a real job: <code>Forbidden</code> points to a missing permission rather than just the wrong cluster, and you never paste Secret YAML into chat.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
+<p>Start with an analogy: when the power goes, an electrician checks the meter first, then the fuse box, then the wire — opening the appliance is never the first step. <code>kubectl</code> debugging is the same: context and status first, then events and logs, <code>exec</code> last.</p>
 <p><strong><code>kubectl</code> debugging</strong> is a step-by-step workflow for finding out why a pod is not serving traffic. First verify <code>current-context</code> and the namespace, then check the status in <code>get pods</code>, inspect events in <code>describe</code>, and read <code>logs</code> (or <code>logs --previous</code> for a crash loop). Only use <code>exec</code> when the pod is <code>Running</code>, use <code>port-forward</code> as a temporary local tunnel, and run <code>auth can-i</code> whenever the API returns <code>Forbidden</code>.</p>
 <p>As a small example, the first warning in <code>kubectl describe pod demo-web</code> events usually reveals the root cause.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>

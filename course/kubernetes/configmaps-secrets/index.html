@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Kubernetes</a> · Chapter 5 of 10</p>
       <p class="lede">ConfigMap plain config hai. Secret sensitive bytes hai. Base64 encryption nahi hai, sirf encoding hai.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>10 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho." aria-label="✓ CI me verified: YAML ×3 syntax. Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.">✓ CI me verified: YAML ×3 syntax</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=configmap">configmap</a> <a class="tag" href="../../../search/?tag=secret">secret</a></li>
@@ -151,6 +151,7 @@
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Agar aap log level aur token ko container image ke andar hi bake kar doge, to har chhote change ke liye naya image build karna padega. ConfigMap plain config ko image ke bahar rakhta hai, jabki Secret sensitive bytes ko sambhalta hai. Is farq ko na samajhne par aap token ko git mein plain text chhod doge ya base64 ko chhupa hua password maan loge. Interviewer aksar env, volume mount, aur base64 ke baare mein poochta hai. Asli job mein config badalne ke baad naya pod chahiye hota hai kyunki env start hote waqt hi set ho chuka hota hai.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
+<p>Ek analogy se shuru karte hain: ConfigMap notice board hai, jahan timing jaisi aam baatein sab padh sakte hain. Secret band lifafa hai — lekin lifafe par taala nahi hota, jo khole woh padh lega. Base64 bhi bilkul waisa hi hai: band hai, chhupa nahi.</p>
 <p><strong>ConfigMap</strong> image ke bahar plain configuration keys rakhne ke liye hai, aur <strong>Secret</strong> sensitive bytes (jaise tokens ya passwords) ke liye. Pod inhe env variables ya files ke roop mein padhta hai taaki aapko values image mein na daalni padein. Dhyan rakho ki Secret ka <code>data</code> field base64 mein hota hai—jo sirf encoding hai, encryption nahi—isliye jo bhi user Secret ko <code>get</code> kar sakta hai, woh use aasani se decode bhi kar sakta hai.</p>
 <p>Ek chhota example dekho: ConfigMap mein <code>LOG_LEVEL</code> ki value <code>info</code> hai, aur Secret mein <code>TOKEN</code> ki value <code>demo</code> hai (jiska base64 <code>ZGVtbw==</code> hota hai).</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
@@ -256,7 +257,7 @@ spec:
       <p class="kicker"><a href="../">Kubernetes</a> · Chapter 5 of 10</p>
       <p class="lede">A ConfigMap holds plain config. A Secret holds sensitive bytes. Base64 is encoding, not encryption.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>10 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: YAML ×3 syntax. The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: YAML ×3 syntax</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=kubernetes">kubernetes</a> <a class="tag" href="../../../search/?tag=configmap">configmap</a> <a class="tag" href="../../../search/?tag=secret">secret</a></li>
@@ -286,6 +287,7 @@ spec:
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>If you bake log levels and API tokens directly into a container image, every small config change forces you to rebuild and push a new image. A ConfigMap keeps plain configuration outside the image, while a Secret holds sensitive bytes. Missing this split leads to leaving plain-text tokens in git or mistakenly treating base64 as encryption. Interviewers regularly ask about environment variables, volume mounts, and base64 encoding. Where you'll see this in a real job: you replace or roll out pods after changing a ConfigMap because environment variables are frozen when a container starts.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
+<p>Start with an analogy: a ConfigMap is a notice board, where ordinary things like timings can be read by everyone. A Secret is a sealed envelope — but an envelope has no lock, so whoever opens it can read it. Base64 is exactly that: sealed, not hidden.</p>
 <p>A <strong>ConfigMap</strong> holds plain configuration keys outside the container image, and a <strong>Secret</strong> holds sensitive bytes such as tokens or passwords. Pods read both as environment variables or as mounted files so you never hardcode values into the image itself. Remember that a Secret stores its <code>data</code> in base64—which is encoding, not encryption—so anyone with permission to <code>get</code> the Secret can easily decode it.</p>
 <p>As a small example, a ConfigMap can hold key <code>LOG_LEVEL</code> with value <code>info</code>, and a Secret can hold key <code>TOKEN</code> with value <code>demo</code> (whose base64 representation is <code>ZGVtbw==</code>).</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>

@@ -152,6 +152,7 @@
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>OpenTelemetry spans banata hai, lekin log file mein pade spans raat 3 baje kisi ke kaam nahi aate. Aapko &quot;pichhle ghante ke slow checkout traces&quot; search karke span tree dekhna hota hai. Yahi Jaeger ka kaam hai. Asli job mein: alert fire hone ke baad aap Jaeger kholte ho, service aur error tag se filter karte ho, aur dekhte ho ki latency kis downstream span ki hai.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
+<p>Ek analogy se shuru karte hain: Jaeger courier ki tracking page jaisa hai — parcel kahan-kahan gaya aur kis jagah sabse zyada ruka, sab ek screen par dikhta hai. Trace woh poori journey hai, aur har stop ek span hai.</p>
 <p><strong>Jaeger</strong> ek open-source distributed tracing backend hai: yeh spans leta hai, store karta hai, aur traces search karne aur span tree dikhane ke liye UI aur API deta hai. Example: aap service <code>checkout</code>, operation <code>POST /checkout</code>, minimum duration 500 ms search karte ho, aur ek trace kholte ho jiska <code>payment</code> span kul 900 ms mein se 640 ms leta hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
 <h3 id="hi-architecture-collector-query-storage"><a href="#hi-architecture-collector-query-storage" tabindex="-1">Architecture: collector, query, storage</a></h3>
@@ -251,6 +252,7 @@ longest span payment.charge duration_ms=640</code></pre></figure>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>OpenTelemetry produces spans, but spans in a log file help nobody at 3 a.m. You need to search &quot;slow checkout traces in the last hour&quot; and see the span tree. That is Jaeger's job. Where you'll see this in a real job: after an alert fires, you open Jaeger, filter by service and error tag, and find which downstream span owns the latency.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
+<p>Start with an analogy: Jaeger is like a courier tracking page — where the parcel went and where it waited longest, all on one screen. The trace is that whole journey, and each stop is a span.</p>
 <p><strong>Jaeger</strong> is an open-source distributed tracing backend: it receives spans, stores them, and serves a UI and API to search traces and draw the span tree. Example: you search service <code>checkout</code>, operation <code>POST /checkout</code>, minimum duration 500 ms, and open a trace whose <code>payment</code> span takes 640 ms of the 900 ms total.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
 <h3 id="en-architecture-collector-query-storage"><a href="#en-architecture-collector-query-storage" tabindex="-1">Architecture: collector, query, storage</a></h3>

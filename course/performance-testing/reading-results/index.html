@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">Performance Testing with JMeter &amp; k6</a> · Chapter 5 of 6</p>
       <p class="lede">Result row mein samples, errors, aur percentile hota hai. p95 ka matlab 95 percent lesson samples us time ya usse kam pe the. Average tail chhupa sakta hai.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — runnable code nahi hai</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=p95">p95</a> <a class="tag" href="../../../search/?tag=average">average</a> <a class="tag" href="../../../search/?tag=errors">errors</a></li>
@@ -149,6 +149,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-samples-aur-errors-pehle">Samples aur errors pehle</a></li><li><a href="#hi-p95-tail-ka-number-hai">p95 tail ka number hai</a></li><li><a href="#hi-average-tail-chhupa-sakta-hai">Average tail chhupa sakta hai</a></li><li><a href="#hi-errors-ko-time-se-pehle-mat-chhupao">Errors ko time se pehle mat chhupao</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Sirf average se results padhna sadak ko uski average speed se judge karne jaisa hota hai jabki paanch car jam mein phansi hon. Sabse dheere chalne wale hi woh hain jinhe average chhupa deta hai.</p>
 <p>Average ek number mein bahut si calls ko mila deta hai, isliye paanch slow calls pachaanve fast calls ke neeche chhup sakti hain aur average theek dikhta hai. Bina percentile ke aap tail ko pass keh dete ho. Interviewer poochta hai p95 ka matlab kya hai, aur average kab dhoka deta hai. Asli job mein result table samples, errors, aur p95 alag columns mein rakhti hai, taaki ek column doosre ko cover na kare. Is page ki rows lesson rows hain, kisi company ka measured result nahi.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
 <p>Result row mein samples, errors, aur ek percentile hota hai. p95 ka matlab hai ki 95 percent lesson samples us time pe ya usse kam pe the. Average un samples ke sum ko unke count se divide karna hai, aur woh slow tail ko chhupa sakta hai. Is page ke times milliseconds mein hain. English mein is number ko percentile kehte hain, aur is lesson ka percentile p95 hai.</p>
@@ -194,7 +195,7 @@ average 50, p95 800, look-at-tail</code></pre></figure>
       <p class="kicker"><a href="../">Performance Testing with JMeter &amp; k6</a> · Chapter 5 of 6</p>
       <p class="lede">A result row has samples, errors, and a percentile. p95 means 95 percent of the lesson samples were at or under that time. An average can hide the tail.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>8 min read</li>
         <li><span class="verified-badge verified-badge--concept">Concept chapter — no runnable code</span></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=p95">p95</a> <a class="tag" href="../../../search/?tag=average">average</a> <a class="tag" href="../../../search/?tag=errors">errors</a></li>
@@ -222,6 +223,7 @@ average 50, p95 800, look-at-tail</code></pre></figure>
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-samples-and-errors-come-first">Samples and errors come first</a></li><li><a href="#en-p95-is-the-tails-number">p95 is the tail's number</a></li><li><a href="#en-an-average-can-hide-the-tail">An average can hide the tail</a></li><li><a href="#en-do-not-hide-errors-behind-time">Do not hide errors behind time</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Reading results by average alone is like judging a road by its average speed while five cars sit stuck in a jam. The slowest travellers are exactly the ones the average hides.</p>
 <p>An average folds many calls into one number, so five slow calls can hide under ninety-five fast calls and the average still looks fine. Without a percentile you call the tail a pass. An interviewer asks what p95 means, and when an average misleads you. Where you'll see this in a real job: a result table keeps samples, errors, and p95 in separate columns, so one column does not cover another. The rows on this page are lesson rows, and they are not a measured result from a company.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
 <p>A result row has samples, errors, and a percentile. p95 means 95 percent of the lesson samples were at or under that time. The average is the sum of those samples divided by their count, and it can hide a slow tail. Times on this page are in milliseconds. The English term for this number is percentile, and the percentile in this lesson is p95.</p>

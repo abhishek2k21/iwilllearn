@@ -152,6 +152,7 @@
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>Ek checkout request paanch services se guzarta hai aur 900 ms leta hai. Metric sirf itna batata hai ki latency badh gayi hai, yeh nahi batata ki time kis hop mein gaya. Trace yeh bata sakta hai, lekin tabhi jab har service wahi trace id aage bhejti hai. Asli job mein: microservices incident mein pehla debugging step ek slow trace kholna hota hai aur lamba span dhoondhna hota hai.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
+<p>Ek analogy se shuru karte hain: ek parcel par ek hi tracking number hota hai, aur har godown mein wohi number scan hota hai, isliye poori journey jud jaati hai. Trace id wohi number hai, aur har service ka scan ek span hai jismein wahan laga time likha hai.</p>
 <p><strong>OpenTelemetry (OTel)</strong> telemetry banane ka ek vendor-neutral standard aur toolkit hai. <strong>Span</strong> ek timed operation hota hai, jaise <code>POST /checkout</code> ya ek database query. <strong>Trace</strong> ek request ke spans ka tree hota hai, jo ek trace id se juda hota hai. Example: 900 ms ke <code>checkout</code> span ke andar 640 ms ka <code>payment</code> child span hai, matlab pehle payment mein dekho.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
 <h3 id="hi-span-log-ya-metric-sawaal-se-chuno"><a href="#hi-span-log-ya-metric-sawaal-se-chuno" tabindex="-1">Span, log, ya metric: sawaal se chuno</a></h3>
@@ -246,7 +247,7 @@ duration_ms=640 status=OK payment.method=card</code></pre></figure>
       <p class="kicker"><a href="../">Observability &amp; Incident Handling</a> · Chapter 1 of 6</p>
       <p class="lede">Spans, traces, W3C traceparent propagation, baggage caveats, and head vs tail sampling with the math.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>9 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: YAML ×1 syntax. The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: YAML ×1 syntax</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=opentelemetry">opentelemetry</a> <a class="tag" href="../../../search/?tag=span">span</a> <a class="tag" href="../../../search/?tag=trace">trace</a> <a class="tag" href="../../../search/?tag=sampling">sampling</a></li>
@@ -276,6 +277,7 @@ duration_ms=640 status=OK payment.method=card</code></pre></figure>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
 <p>One checkout request crosses five services and takes 900 ms. A metric says latency rose; it cannot say which hop ate the time. A trace can, but only if every service passes the same trace id along. Where you'll see this in a real job: the first debugging step in any microservices incident is opening one slow trace and finding the long span.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
+<p>Start with an analogy: one parcel carries one tracking number, and every warehouse scans that same number, so the whole journey joins up. The trace id is that number, and each service's scan is a span recording the time spent there.</p>
 <p><strong>OpenTelemetry (OTel)</strong> is a vendor-neutral standard and toolkit for producing telemetry. A <strong>span</strong> is one timed operation, such as <code>POST /checkout</code> or one database query. A <strong>trace</strong> is the tree of spans for one request, joined by one trace id. Example: a <code>checkout</code> span of 900 ms contains a <code>payment</code> child span of 640 ms, so payment is where you look first.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
 <h3 id="en-span-log-or-metric-pick-by-question"><a href="#en-span-log-or-metric-pick-by-question" tabindex="-1">Span, log, or metric: pick by question</a></h3>
