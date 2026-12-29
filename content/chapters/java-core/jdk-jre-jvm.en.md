@@ -10,154 +10,127 @@ interview:
   junior: "javac is JVM which runs Java program. Jar fails because Java version is different, we should install same JDK everywhere. Java runs on all OS because bytecode is like exe file for all systems."
   senior: "javac, in the JDK, compiles .java to portable .class bytecode; the JVM in a runtime loads, verifies and executes it, interpreting first and JIT-compiling hot methods to native code, so Java is both compiled and interpreted. JDK means compiler, tools and runtime; JRE is the older name for runtime only. One jar runs on Windows and Linux because each OS has its own JVM for the same bytecode. But class files from Java 21 throw UnsupportedClassVersionError on 17, so I set the release target to production. A runtime-only server needs the built jar."
 ---
-
 ## Why it matters
 
-A cook needs the whole kitchen: knives, vessels, and spices. The eater only needs the finished plate, and the actual cooking is done by the stove. The JDK is the kitchen, the JRE is everything needed to serve, and the JVM is the stove that runs bytecode.
-
-Suppose you copy `HelloCampus.java` onto a production server with a runtime-only image, type `java HelloCampus`, and it blows up. Why? Because no `HelloCampus.class` exists there, and the **JVM engine executes `.class` bytecode, not raw `.java` source files**.
-
-That single distinction explains how real teams ship Java: CI/CD build pipelines use the **JDK** to compile your code, while production containers ship only a lightweight **runtime** to execute the compiled `.class` or `.jar` artifact.
+JDK, JRE, and JVM — these three names will come again and again. The confusion is always about which one does what. In this chapter you will learn the work of each one separately.
 
 ## Definition
 
-Java runs your code in two stages. First, **`javac`** compiles your `.java` source into portable **bytecode** (`.class`). Second, the **JVM (Java Virtual Machine)** reads that bytecode and runs `main` on your OS.
+The meaning of each one in one line:
 
-Two layers wrap that engine. The **JRE** (the runtime layer) adds the standard libraries needed to *run* programs; since Java 11 Oracle no longer ships it as a separate download, so you get it as a `jlink`-built or vendor runtime image. The **JDK** adds developer tools like `javac` and debuggers so you can *build* programs.
+- **JVM (Java Virtual Machine)** is the program that actually runs your Java code.
+- **JRE (Java Runtime Environment)** has the JVM and a library of ready-made code. It is only for running programs.
+- **JDK (Java Development Kit)** has the JRE and also the tools for writing code, like `javac`.
 
 ## How it works
 
-### Why Java doesn't compile straight to `.exe`
+Your code runs in four steps:
 
-Wait—why does Java even need bytecode in the middle? Why not compile `.java` directly into Windows or macOS machine code like C++ does?
+1. You write code in the `Hello.java` file.
+2. You run `javac Hello.java`. The `javac` tool checks the code for mistakes.
+3. If there is no mistake, the `Hello.class` file is made. Inside this file is **bytecode**.
+4. You run `java Hello`. The JVM reads `Hello.class` and runs the program.
 
-Let's trace what happens step by step. Your CPU only understands native machine instructions, and Windows, macOS, and Linux each expect a different binary format. If `javac` compiled straight to native machine code, you would have to recompile a separate binary for every OS. Instead, `javac` checks your syntax and types and outputs **bytecode** inside a `.class` file. That `.class` file is platform-independent: you can move the exact same bytecode from a Mac laptop to a Linux server, and each machine's own **JVM** translates it for the local CPU.
+Bytecode is not the computer's own language. The JVM reads it and explains it to the computer. That is why the same `.class` file runs on Windows and Linux, if the JVM is present on both.
 
-:::diagram
-title: From source to a running main
-caption: javac writes Hello.class from Hello.java. The java command asks the JVM to start main. The processor never reads the .java text.
-lane: Hello.java | javac | Hello.class bytecode | JVM interpreter and JIT | OS and CPU
-:::
+A `.class` file made with Java 21 will not run on old Java 17. The Java on the computer that runs it must be the same or newer.
 
-### Compiled *and* interpreted: how the JVM makes bytecode fast
+These days we do not install a separate JRE. Installing JDK 21 gives you everything: `javac` and also the JVM.
 
-People often ask in interviews, "Is Java compiled or interpreted?" The honest answer is **both**, and there's a smart reason why.
-
-At compile time, `javac` turns `.java` into `.class` bytecode. At runtime, inside the JVM, the **interpreter** starts executing that bytecode instruction by instruction (opcode by opcode) right away so your program doesn't stall. Meanwhile, the **JIT (Just-In-Time) compiler** watches which methods get called over and over ("hot" paths) and compiles those hot methods directly into fast native machine code. You get portability from bytecode *and* near-native speed on long-running backend services.
-
-### JDK vs JRE vs JVM (what sits inside what)
-
-The easiest way to remember the relationship is three nested boxes: **JDK ⊃ JRE ⊃ JVM**.
-
-```text
-+------------------------------------------------------------+
-| JDK  (Development Kit: javac, jar, javadoc, javap, jcmd)   |
-|  +------------------------------------------------------+  |
-|  | JRE  (Runtime: core class libraries + JVM)           |  |
-|  |  +------------------------------------------------+  |  |
-|  |  | JVM  (ClassLoader, Heap/Stack/Metaspace,       |  |  |
-|  |  |       Interpreter, JIT Compiler, GC)           |  |  |
-|  |  +------------------------------------------------+  |  |
-|  +------------------------------------------------------+  |
-+------------------------------------------------------------+
-```
-
-- **JVM (Java Virtual Machine):** The execution engine with three main parts:
-  - **ClassLoader:** Loads, verifies, links, and initializes `.class` files (Bootstrap → Platform → Application classloaders).
-  - **Runtime Memory:** Heap (objects), Stack (per-thread frames), Metaspace (class metadata), and PC Register.
-  - **Execution Engine:** Interpreter + JIT compiler + Garbage Collector (GC).
-- **JRE (Java Runtime Environment):** Bundles the JVM plus standard Java class libraries (`java.lang`, `java.util`, `java.io`, etc.) so compiled apps can *run*. Note: since **Java 11**, Oracle no longer ships a standalone JRE download—teams use `jlink` to generate trimmed custom runtimes (or use vendor runtime images like `eclipse-temurin:21-jre` in Docker).
-- **JDK (Java Development Kit):** Everything in the runtime plus developer tools: `javac` (compiler), `java` (launcher), `jar` (packager), `javap` (bytecode disassembler), `jshell` (REPL), `jdb` (debugger), `javadoc` (docs), and `jps`/`jcmd` (diagnostics).
-
-| | JDK | JRE | JVM |
-| --- | --- | --- | --- |
-| What it is | Full developer toolkit | Runtime bundle (JVM + libraries) | Engine that executes bytecode |
-| Contains | Runtime + `javac`, `jar`, `javap`, `jcmd` | JVM + standard libraries | ClassLoader, memory, interpreter, JIT, GC |
-| Commands | `javac`, `java`, `jar`, `jshell` | `java` (runs `.class` / `.jar`) | Launched by `java` |
-| Where used | Dev laptops and CI build steps | Servers running built artifacts | Every running Java process |
-| Platform dependency | OS-specific install | OS-specific install | OS-specific binary (runs portable bytecode) |
-| Common pitfall | Multiple JDKs breaking `PATH` | Expecting `javac` or standalone Oracle JRE 11+ | Calling the JVM "the language" |
-
-In practice, keep **JDK 21** on your laptop and CI runners because you need `javac` to build. Ship a **runtime-only** image (or a `jlink` custom runtime) to production so you skip compiler bloat. On a JDK, since **Java 11**, `java HelloCampus.java` also works for a single file—it compiles in memory and passes the bytecode straight to the JVM.
+| Name | What it does | Who it is for |
+| --- | --- | --- |
+| JDK | All the tools to write and run code | For the person making the program |
+| JRE | The JVM and the ready-made library | Only for running a program |
+| JVM | Actually runs the bytecode | Inside every running Java program |
 
 ## Example
 
-First, compile and run `RunNote.java`—the output only appears after `javac` creates `RunNote.class` and the JVM executes it.
+Look at this program:
 
 ```java RunNote.java run
 public class RunNote {
     public static void main(String[] args) {
-        // Printed by the JVM after javac made the class file
-        System.out.println("Source compiled");
-        System.out.println("JVM is running this class");
+        // The JVM prints both lines
+        System.out.println("Code compile ho gaya");
+        System.out.println("JVM program chala raha hai");
     }
 }
 ```
 
-**Expected output**
+Output:
 
 ```output
-Source compiled
-JVM is running this class
+Code compile ho gaya
+JVM program chala raha hai
 ```
 
-If you delete `RunNote.class`, `java RunNote` immediately fails—even though `RunNote.java` is still sitting right there in the folder (running uncompiled source directly requires the Java 11+ single-file form `java RunNote.java` on a JDK).
 
-Next, verify at runtime that the JVM's **Application ClassLoader** loaded this compiled class into memory and that the standard runtime library (`String`) is loaded by the bootstrap classloader (`null` in Java).
+What each line means:
 
-```java ClassSteps.java run
-public class ClassSteps {
+- `public class RunNote {` — the name of the program is `RunNote`, so the file name will be `RunNote.java`.
+- `public static void main(String[] args) {` — the program starts from here.
+- The first `println` line prints `Code compile ho gaya`.
+- The second `println` line prints `JVM program chala raha hai`.
+
+The commands to run it:
+
+```bash
+javac RunNote.java
+java RunNote
+```
+
+
+Now one more program. It prints only one line:
+
+```java ClassFile.java run
+public class ClassFile {
     public static void main(String[] args) {
-        // Your class is loaded by the Application ClassLoader
-        System.out.println("class=" + ClassSteps.class.getName());
-        System.out.println("appLoaderPresent=" + (ClassSteps.class.getClassLoader() != null));
-        // Core JDK class String comes from the bootstrap loader (represented as null)
-        System.out.println("stringBootstrap=" + (String.class.getClassLoader() == null));
-        System.out.println("vmNamePresent=" + (System.getProperty("java.vm.name") != null));
+        // This line runs from the .class file
+        System.out.println("Class file chal rahi hai");
     }
 }
 ```
 
-**Expected output**
+Output:
 
 ```output
-class=ClassSteps
-appLoaderPresent=true
-stringBootstrap=true
-vmNamePresent=true
+Class file chal rahi hai
 ```
 
-This proves both layers are alive at runtime: `ClassSteps` was loaded from bytecode by the JVM's application classloader, while `String` came from the core runtime library.
+
+The commands are the same: first `javac ClassFile.java`, then `java ClassFile`.
+
+
+After `javac`, the folder will have both `ClassFile.java` and `ClassFile.class`. The `java` command runs the `.class` file; it does not read the `.java` file.
 
 ### Try it yourself
 
-After `javac RunNote.java` succeeds, you rename `RunNote.java` to `notes.txt` and run `java RunNote`. Does it still work?
+After running `javac ClassFile.java`, delete the `ClassFile.class` file. Then run `java ClassFile`. What will happen?
 
 :::answer
-Yes—`java RunNote` still runs as long as `RunNote.class` is present, because the JVM reads `.class` bytecode, not `.java` source. You only need `RunNote.java` again when you want to recompile with `javac`.
+An error will come and the program will not run. The JVM runs the `.class` file, and that file is not there now. Run `javac ClassFile.java` again and the `.class` file will be made again.
 :::
 
 ## Common mistakes
 
-- Calling `javac` the JVM—`javac` is the compiler that writes `.class`, while `java` is the launcher that starts the JVM.
-- Shipping uncompiled `.java` files to a runtime-only server and running `java ClassName` without building `.class` / `.jar` artifacts first (note that on a JDK, `java FileName.java` is valid since Java 11 for launching a single-file source program in memory).
-- Running `java RunNote.class` instead of `java RunNote`—pass the class name, never the `.class` extension.
-- Claiming "Java is only interpreted" or "the CPU runs `.java`." `javac` compiles to bytecode first, and then the JVM (interpreter + JIT) executes it on the CPU.
+- Thinking `javac` is the JVM. The `javac` tool only makes the `.class` file; the JVM runs the program.
+- Writing `java RunNote.class`. With `java` we write only the class name: `java RunNote`.
+- Sending only the `.java` file to another computer and trying to run it there. To run it there, the `.class` file is needed.
 
 ## Summary
 
-- `javac` compiles `.java` source into portable `.class` **bytecode**, and the **JVM** executes that bytecode.
-- The **JVM** is the execution engine (with an interpreter and JIT compiler), not the Java language itself.
-- The **JRE** bundles the JVM plus standard class libraries needed to run compiled programs (since Java 11, teams use `jlink` or vendor runtime images instead of a standalone Oracle JRE).
-- The **JDK** includes the runtime plus developer tools like `javac` for building code.
-- The same `.class` bytecode runs on any OS with a compatible JVM.
+- The JVM is the program that actually runs Java bytecode.
+- The JRE has the JVM and the ready-made library, only for running programs.
+- The JDK has the JRE and also tools like `javac` for writing code.
+- The `javac` tool makes a `.class` file from a `.java` file, and the `java` command runs it with the JVM.
+- The same `.class` file runs on Windows and Linux, if the JVM is present on both.
 
 ## Practice
 
-1. A server has no `javac` installed, yet `java RunNote` prints both lines. Which file must exist in that folder?
+1. On a server, `javac` is not installed, but running `java RunNote` still prints both lines. Which file must be in the folder?
 
 :::answer
-`RunNote.class` must exist in the folder because the JVM executes compiled bytecode. The `.java` source file is not needed at runtime.
+The `RunNote.class` file must be in the folder. The JVM runs the bytecode inside the `.class` file. The `.java` file is not needed to run the program.
 :::
 
 ## Interview Q&A
@@ -165,29 +138,17 @@ Yes—`java RunNote` still runs as long as `RunNote.class` is present, because t
 :::qa
 What is the difference between JDK, JRE, and JVM?
 ---
-The **JVM** executes bytecode. The **JRE** bundles the JVM plus standard libraries to run compiled programs (since Java 11 it is not a standalone Oracle download; teams build it with `jlink` or use a vendor runtime image). The **JDK** includes the runtime plus developer tools like `javac` to compile and debug code.
+The JVM runs bytecode. The JRE has the JVM and the ready-made library, only for running programs. The JDK has the JRE and also tools like `javac`, for making code.
 :::
 
 :::qa
-Why does Java compile to bytecode instead of direct OS executables?
+What is bytecode?
 ---
-Bytecode is a portable intermediate format: one `.class` file runs on Windows, macOS, or Linux as long as each OS has a compatible JVM, avoiding per-OS source rewrites.
+Bytecode is the code that `javac` writes inside the `.class` file. It is not the computer's own language. The JVM reads it and runs the program.
 :::
 
 :::qa
-Is Java compiled or interpreted?
+How does the same `.class` file run on both Windows and Linux?
 ---
-Both. `javac` compiles `.java` source into `.class` bytecode, and the JVM executes that bytecode using an interpreter alongside a **JIT (Just-In-Time)** compiler that optimizes hot methods into native machine code.
+The `.class` file stays the same on both. Each system has its own JVM. The JVM reads the bytecode and explains it to its own computer, so the file does not need to change.
 :::
-
-:::qa
-If javac fails, did the JVM crash?
----
-No. `javac` stopped during compilation due to a syntax or type error, so no `.class` file was produced and the JVM never started.
-:::
-
-### Say this in the interview:
-
-- "The JVM executes bytecode and manages memory, the JRE (today a `jlink` or vendor runtime image, not a standalone Oracle download) adds the standard class libraries, and the JDK adds developer tools like `javac`."
-- "Bytecode is portable across operating systems, whereas the JVM binary itself is OS-specific."
-- "Modern JVMs interpret bytecode first and use the JIT compiler to compile hot methods into native machine code."

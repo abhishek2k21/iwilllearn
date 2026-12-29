@@ -13,236 +13,151 @@ interview:
 
 ## Why it matters
 
-On a calculator, the `+` or `×` symbol says what to do with two numbers, and some symbols act before others. Java's operators are those symbols: they act on values, and the order in which they act decides the answer.
-
-Say you are splitting a 100-rupee bill across 3 people in Java using `int`. Dividing `100` by `3` gives `33`—no warning, no exception, Java just quietly drops the remainder. If that happens inside a billing or settlement job, your ledger ends up short by a rupee with zero clues in the logs. Forgetting parentheses around a discount formula causes the same kind of silent bug because `*` runs before `+`.
-
-Once you understand how Java evaluates operators, you avoid those rounding traps and can write null-safe guard checks like `user != null && user.isActive()` with confidence.
+Storing values is not enough. You also need to calculate with them: a total, an average, money left over. And you need to check whether one number is bigger than another, or equal to it. Operators do this work. This chapter covers only the operators you will use every day.
 
 ## Definition
 
-An **operator** takes existing variables or literals and computes a new value from them. Importantly, binary arithmetic operators do not change the original variables unless you assign the result back with `=` or a compound assignment operator (`+=`, `-=`, `*=`, `/=`, `%=`).
-
-Java follows standard precedence rules where `*`, `/`, and `%` execute before `+` and `-`. Comparison operators (`==`, `!=`, `<`, `>=`) and logical operators (`&&`, `||`, `!`) always evaluate to a `boolean`.
+An operator is a symbol that works on values and makes a new value. `+` adds, `-` subtracts, `*` multiplies, `/` divides, and `%` gives what is left after division. Some operators compare two values and answer `true` or `false`. `=` puts a value in. `==` checks whether two values are equal. These two are different, and this is the most common confusion.
 
 ## How it works
 
-### Dividing whole numbers vs finding leftovers
+First, the calculation operators. Say `a` holds `17` and `b` holds `5`:
 
-In Java, dividing two `int` values always produces an `int`. If you want the leftover amount instead of the quotient, use `%` (modulo/remainder).
-
-| | `/` (Division) | `%` (Remainder / Modulo) |
+| Code | Meaning | Answer |
 | --- | --- | --- |
-| What it does | Whole-number quotient | Leftover after integer division |
-| Example | `100 / 3` -> `33` | `100 % 3` -> `1` |
-| When to use | Per-person share, page counts | Leftover rupee, even/odd (`n % 2 == 0`) |
-| Common pitfall | Expecting `33.333` from two `int`s | Reading `%` as "percent" |
+| `a + b` | Add | `22` |
+| `a - b` | Subtract | `12` |
+| `a * b` | Multiply | `85` |
+| `a / b` | Divide | `3` |
+| `a % b` | What is left over | `2` |
 
-Here's the catch: if you actually need `33.333...`, at least one side of `/` has to be a `double` (for example, `100.0 / 3`). Otherwise Java truncates toward zero. For negative numbers, the sign of `%` follows the **dividend** (left operand): `-7 % 3` is `-1`, whereas `7 % -3` is `1`.
+Stop at `a / b`. The real answer to `17 / 5` is `3.4`, but Java gave `3`. Why? Because `a` and `b` are both `int`. Division of two `int` values always gives an `int`. The decimal part is cut off. It is not rounded. If you want a decimal answer, write one number with a decimal: `17.0 / 5` gives `3.4`.
 
-Division by zero also behaves very differently between integers and floating-point numbers:
-- **Integer division or remainder by zero** (`10 / 0` or `10 % 0`) immediately throws an `ArithmeticException` at runtime.
-- **Floating-point division by zero** follows IEEE 754 rules instead of throwing: `1.0 / 0.0` produces `Infinity` (`-1.0 / 0.0` produces `-Infinity`), and `0.0 / 0.0` produces `NaN` ("Not a Number").
+`a % b` does not mean percent. Divide `17` by `5`: `5` goes three times, that makes `15`, and `2` is left. That left-over `2` is the answer.
 
-### Assignment, compound operators, and comparison
+Now the comparison operators. Their answer is always `true` or `false`:
 
-A single `=` stores a value into a variable (`roll = 18;`), while `==` compares two primitive values (`roll == 18`) or checks whether two object references point to the same object. When updating a variable from its current value, Java provides five arithmetic **compound assignment operators**: `+=`, `-=`, `*=`, `/=`, and `%=`. For example, `balance += 20` adds `20`, `balance -= 10` subtracts `10`, `balance *= 2` doubles it, `balance /= 5` divides in place, and `balance %= 7` keeps the remainder. Unlike `x = x + 2.5;` (which fails to compile if `x` is an `int`), a compound assignment also includes an **implicit cast** back to the left-hand type—so `int x = 10; x += 2.5;` compiles and truncates `x` to `12`. Notice that writing a bare expression like `cups + 1;` on its own line does **not** "compute and discard"—in Java, `cups + 1;` is not a valid standalone statement and fails to compile (`error: not a statement`), unlike `cups++;` or `cups += 1;`.
+| Code | Meaning | Answer when `a = 17`, `b = 5` |
+| --- | --- | --- |
+| `a > b` | Is `a` bigger? | `true` |
+| `a < b` | Is `a` smaller? | `false` |
+| `a == b` | Are both equal? | `false` |
+| `a != b` | Are both different? | `true` |
 
-One rule I always follow on backend projects: never use `==` on `double` when dealing with money. Floating-point numbers have tiny representation drift, so `0.1 + 0.2 == 0.3` can surprise you. Store currency in whole paise using `int` or `long` instead.
+Fix the difference between `=` and `==`. `a = 5;` means put `5` into `a`. `a == 5` means check: does `a` hold `5`? One changes a value. The other only asks a question.
 
-### Short-circuiting and increment order
-
-You will see `&&` everywhere in production Java, and there is a good reason people prefer it over `&`. When the left side of `&&` is `false`, Java skips evaluating the right side completely. That is why `user != null && user.isActive()` is safe—if `user` is `null`, `user.isActive()` never runs and you don't get a `NullPointerException`. By contrast, `&` always evaluates both sides.
-
-As for `i++` vs `++i`, `i++` (post-increment) hands back the old value and then adds `1`, whereas `++i` (pre-increment) adds `1` first and hands back the new value. In practice, avoid mixing them into complex expressions—put increments on their own line so nobody reading your code has to trace them mentally.
+Last thing: increment. `count++` means increase the value of `count` by one. It is the short form of `count = count + 1;`.
 
 ## Example
 
-First, let's see how `/` and `%` split `100` rupees across `3` people.
+Now a full program. Match each line with the output.
 
-```java SplitBill.java run
-public class SplitBill {
+```java Operators.java run
+public class Operators {
+        // small program, output is below
     public static void main(String[] args) {
-        // int division drops the fraction; % keeps the remainder
-        int rupees = 100;
-        int people = 3;
-        System.out.println(rupees / people);
-        System.out.println(rupees % people);
+        int a = 17;
+        int b = 5;
+
+        System.out.println(a + b);
+        System.out.println(a - b);
+        System.out.println(a * b);
+        System.out.println(a / b);
+        System.out.println(a % b);
+        System.out.println(17.0 / 5);
+
+        System.out.println(a > b);
+        System.out.println(a == b);
+
+        int count = 10;
+        count++;
+        System.out.println(count);
     }
 }
 ```
 
-**Expected output**
-
 ```output
-33
-1
-```
-
-Each person gets `33` and `1` rupee is left over (`33 * 3 + 1 = 100`).
-
-Next, compare `a++` (returns the old value) with `++c` (returns the new value).
-
-```java IncrementDemo.java run
-public class IncrementDemo {
-    public static void main(String[] args) {
-        // a++ returns the old value; ++c returns the new one
-        int a = 5;
-        int b = a++;
-        int c = 5;
-        int d = ++c;
-        System.out.println(b);
-        System.out.println(a);
-        System.out.println(d);
-        System.out.println(c);
-    }
-}
-```
-
-**Expected output**
-
-```output
-5
-6
-6
-6
-```
-
-Notice how `b` gets `5` before `a` becomes `6`, while `d` gets `6` after `c` is incremented.
-
-Finally, verify `&&` short-circuiting against `&` eager evaluation.
-
-```java AndDemo.java run
-public class AndDemo {
-    public static void main(String[] args) {
-        // && skips the right side; & does not
-        int hits = 0;
-        boolean lazy = false && (++hits > 0);
-        System.out.println(lazy);
-        System.out.println(hits);
-        boolean eager = false & (++hits > 0);
-        System.out.println(eager);
-        System.out.println(hits);
-    }
-}
-```
-
-**Expected output**
-
-```output
-false
-0
-false
-1
-```
-
-`&&` skipped `++hits`, so `hits` stayed `0`; `&` evaluated the right side anyway and bumped `hits` to `1`.
-
-Next, chain all five compound assignments (`+=`, `-=`, `*=`, `/=`, `%=`) and compare floating-point division by zero against caught integer division by zero.
-
-```java CompoundAndZero.java run
-public class CompoundAndZero {
-    public static void main(String[] args) {
-        // Compound assignments update the variable in place
-        int balance = 100;
-        balance += 20;
-        balance -= 10;
-        balance *= 2;
-        balance /= 5;
-        balance %= 7;
-        System.out.println(balance);
-
-        // Compound assignment includes an implicit cast to the left-hand type
-        int whole = 10;
-        whole += 2.5;
-        System.out.println(whole);
-
-        // Floating-point vs integer division by zero
-        System.out.println(1.0 / 0.0);
-        System.out.println(0.0 / 0.0);
-        System.out.println(-7 % 3);
-        int zero = 0;
-        try {
-            System.out.println(10 / zero);
-        } catch (ArithmeticException e) {
-            System.out.println("int / 0 caught");
-        }
-    }
-}
-```
-
-**Expected output**
-
-```output
-2
+22
 12
-Infinity
-NaN
--1
-int / 0 caught
+85
+3
+2
+3.4
+true
+false
+11
 ```
 
-`balance` moves through `120 -> 110 -> 220 -> 44 -> 2`, and `whole += 2.5` implicitly casts `12.5` to `int`, printing `12`. Then `1.0 / 0.0` prints `Infinity`, `0.0 / 0.0` prints `NaN`, `-7 % 3` prints `-1` (sign follows the dividend `-7`), and `10 / zero` throws `ArithmeticException`, which `catch` handles cleanly (`try/catch` is covered in detail in chapter 27—for now just recognize that it catches the runtime error).
+What each line means:
 
-### Try it yourself
-
-What is `2 + 3 * 4`, and what is `(2 + 3) * 4`?
-
-:::answer
-`2 + 3 * 4` is `14` because `*` runs before `+`. Adding parentheses in `(2 + 3) * 4` forces addition first, giving `20`.
-:::
+- `int a = 17;` and `int b = 5;` — two variables are created. `a` holds `17` and `b` holds `5`.
+- `System.out.println(a + b);` — `17 + 5` is calculated and `22` prints. The values of `a` and `b` do not change.
+- The next two lines print `12` from `17 - 5` and `85` from `17 * 5`.
+- `System.out.println(a / b);` — both are `int`, so `3` prints. The decimal part is cut off.
+- `System.out.println(a % b);` — the left-over part, `2`, prints.
+- `System.out.println(17.0 / 5);` — one number has a decimal, so the full answer `3.4` prints.
+- `System.out.println(a > b);` — `17` is bigger than `5`, so `true` prints.
+- `System.out.println(a == b);` — `17` and `5` are not equal, so `false` prints.
+- `int count = 10;` then `count++;` — `count` increases by one and becomes `11`.
+- `System.out.println(count);` — `11` prints.
 
 ## Common mistakes
 
-- Expecting decimals from `int / int`—`100 / 3` truncates to `33`; cast one operand to `double` if you need a fraction.
-- Writing `cups + 1;` as a standalone statement—unlike `cups++;`, a bare binary expression does not compile (`error: not a statement`); update the variable with `cups += 1;` or `cups = cups + 1;`.
-- Mixing up `=` and `==`—`=` assigns, `==` compares primitives (and checks reference identity on objects).
-- Comparing `double` money values with `==`. Floating-point rounding drift causes subtle mismatches, so keep money in whole paise as `int` or `long`.
+- Expecting `3.4` from `17 / 5`. Both are `int`, so the answer is `3`. For a decimal answer, write `17.0 / 5`.
+- Writing `=` when you want to check. `a = 5` puts a value in. To check, write `a == 5`.
+- Thinking `%` means percent. `%` gives what is left after division, like `2` from `17 % 5`.
 
 ## Summary
 
-- Binary operators compute new values without mutating operands unless assigned back with `=` or compound assignments (`+=`, `-=`, `*=`, `/=`, `%=`).
-- `*`, `/`, and `%` execute before `+` and `-`; use parentheses when clarity or custom order matters.
-- Integer division (`/`) truncates toward zero and `%` returns the remainder (sign follows the dividend, so `-7 % 3 == -1`); `int / 0` throws `ArithmeticException`, while `1.0 / 0.0` yields `Infinity` and `0.0 / 0.0` yields `NaN`.
-- `&&` and `||` short-circuit when the left operand decides the result, protecting null checks.
-- `i++` returns the old value before incrementing; `++i` increments before returning.
+- `+`, `-`, `*`, `/`, and `%` are the calculation operators.
+- Division of two `int` values gives an `int`. The decimal part is cut off.
+- `%` gives what is left after division.
+- A comparison operator answers `true` or `false`.
+- `=` puts a value in, `==` checks equality, and `count++` increases a value by one.
 
 ## Practice
 
-1. Three friends split 200 rupees using `int` math. What does each person get (`200 / 3`), and how much is left (`200 % 3`)?
+1. Try it yourself: take `int x = 20;` and `int y = 6;`. Print `x / y`, `x % y`, and `x > y`. Write the answers on paper first, then run the program and compare.
 
 :::answer
-Each person gets `66` rupees (`200 / 3`), with `2` rupees left over (`200 % 3`).
+```java TryOps.java run
+public class TryOps {
+    public static void main(String[] args) {
+        // khud try wala program
+        int x = 20;
+        int y = 6;
+        System.out.println(x / y);
+        System.out.println(x % y);
+        System.out.println(x > y);
+    }
+}
+```
+
+```output
+3
+2
+true
+```
+
+The output comes on three lines: `3`, then `2`, then `true`. In `20 / 6` the decimal is cut, so the answer is `3`. `6` goes three times and `2` is left.
 :::
 
 ## Interview Q&A
 
 :::qa
-What does integer division do with the fractional part?
+Why does `17 / 5` give `3` in Java?
 ---
-It truncates toward zero—`100 / 3` evaluates to `33`, not `33.333` or `34`. Use `%` for the remainder, or cast to `double` when a decimal result is needed.
+Both numbers are `int`. Division of two `int` values gives an `int` and the decimal part is cut off. Writing `17.0 / 5` gives `3.4`.
 :::
 
 :::qa
-What is the difference between && and & on booleans?
+What is the difference between `=` and `==`?
 ---
-`&&` short-circuits: if the left side is `false`, the right side is never evaluated. `&` always evaluates both sides (and on integers, `&` is a bitwise AND).
+`=` puts a value in. `==` checks whether two values are equal and answers `true` or `false`.
 :::
 
 :::qa
-What is the difference between i++ and ++i?
+What does the `%` operator do?
 ---
-`i++` (post-increment) evaluates to the current value of `i` and then increments `i`. `++i` (pre-increment) increments `i` first and evaluates to the new value.
+It gives what is left after division. The answer to `17 % 5` is `2`. Always use one `=` to put a value and two to check.
 :::
-
-:::qa
-What happens if you write cups + 1; on its own line?
----
-It fails to compile with `error: not a statement` (unlike `cups++;`). Even when `cups + 1` sits inside a valid call like `System.out.println(cups + 1)`, `cups` itself stays unchanged unless you assign back via `cups = cups + 1;` or a compound assignment like `cups += 1;`.
-:::
-
-### Say this in the interview:
-
-- "Integer division `7 / 2` truncates toward zero to `3`, and dividing an `int` by `0` throws `ArithmeticException`."
-- "Short-circuit `&&` and `||` skip evaluating the right-hand side as soon as the left-hand side decides the result."
-- "Compound assignments like `+=`, `-=`, `*=`, `/=`, and `%=` update a variable in place with an implicit cast to the left-hand type."

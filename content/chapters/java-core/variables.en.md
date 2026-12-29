@@ -13,190 +13,143 @@ interview:
 
 ## Why it matters
 
-A labelled box holds one item; the label says what kind of thing belongs inside, and the item can be swapped for another. A variable is that box: its type is fixed, and it holds one value that can be changed.
-
-Imagine an order ID counter stored in an `int`. Everything runs fine for months until it hits `2,147,483,647`. The next order adds `1`, and instead of crashing with an error, Java silently flips the counter to `-2,147,483,648`. Or someone stores a fee in `double` and wonders why paise are off by a fraction.
-
-In real backend systems, picking `long` for database IDs, whole paise (`int`/`long`) for money, and knowing how types behave in memory prevents silent data corruption.
+A program must remember values: a name, an age, marks. Give each value a name, then use the value through that name and change it when needed. That is a variable. This chapter teaches only the five types you will use every day.
 
 ## Definition
 
-A **variable** is a named memory slot that holds one value of a declared type. You declare the type and name first (`int roll = 17;`) or assign a value before reading it, and `=` writes a new value into that same slot while `javac` blocks anything of the wrong type.
+A variable is a name that stores one value. When you create a variable, you write the type first, then the name, then the value after `=`. The type says what kind of value it will hold: a whole number, a decimal number, true or false, one letter, or text. Once the type is fixed, only a value of that type can go into the variable. The value can change later. The type cannot.
 
 ## How it works
 
-### Walking through memory: primitives, ranges, and overflow
+Learn five types. These are all you need for now:
 
-Let's trace what happens in memory. When you write `int roll = 17;`, Java reserves 32 bits of memory, names that slot `roll`, and stores `17` right inside it.
-
-Why does a 32-bit `int` max out at `2,147,483,647` instead of twice that? Because signed integers use **two's complement**: one bit represents the sign, leaving `n` bits with a range from `-2^(n-1)` to `2^(n-1) - 1`. There is one extra negative number because `0` takes up one of the non-negative bit patterns. When you add `1` past the max, the bits simply wrap around to the negative end with zero warning.
-
-| Type | Bits | Range / Notes |
+| Type | What it stores | Example |
 | --- | --- | --- |
-| `byte` | 8 | `-128` to `127` |
-| `short` | 16 | `-32,768` to `32,767` |
-| `int` | 32 | `-2,147,483,648` to `2,147,483,647` |
-| `long` | 64 | `-2^63` to `2^63 - 1` (use `L` suffix on large literals) |
-| `char` | 16 | `0` to `65,535` (unsigned UTF-16 character, single quotes `'B'`) |
-| `float` | 32 | ~`±3.4×10^38` (needs `f` suffix, e.g., `18.5f`) |
-| `double` | 64 | ~`±1.8×10^308` (default for decimal literals) |
-| `boolean` | JVM-dependent | `true` or `false` (size not fixed by spec) |
+| `int` | Whole number, no decimal | `int age = 17;` |
+| `double` | Number with a decimal | `double marks = 87.5;` |
+| `boolean` | Only `true` or `false` | `boolean passed = true;` |
+| `char` | One letter, in single quotes | `char grade = 'A';` |
+| `String` | Text, in double quotes | `String name = "Rahul";` |
 
-Here are three rules that trip people up early on. First, whole-number literals default to `int` and decimals default to `double`, so `3000000000L` needs an `L` and `18.5f` needs an `f`. Second, widening (`int` into `double`) happens automatically and here nothing is lost (but `long` into `float`/`double` is also automatic and can lose precision in low-order digits), whereas narrowing (`(int) 86.9`) drops the `.9` toward zero (`86`) and requires an explicit cast. Third, marking a variable `final` (like `final int PASS_MARK = 40;`) locks the slot so `javac` rejects any later reassignment.
+The line that creates a variable has four parts. In `int age = 17;`, `int` is the type. `age` is the name. `=` means put the value in. `17` is the value. The line ends with `;`.
 
-### Primitive vs Reference (`String`)
+Notice: `String` has a capital `S`. The other four types are in small letters. A `char` value goes in single quotes, like `'A'`. A `String` value goes in double quotes, like `"Rahul"`. A `boolean` can hold only two values: `true` or `false`. No quotes are used.
 
-| | Primitive (`int`, `double`, `boolean`) | Reference (`String`, objects) |
-| --- | --- | --- |
-| What it stores | The actual value in the slot | A reference pointing to a heap object |
-| Syntax | `int roll = 17;` | `String name = "Meera";` |
-| Nullability | Never `null` | Can be `null` |
-| Common pitfall | Overflow wraps silently | Using `==` instead of `.equals()` |
+Changing a value is easy. Write the name, write `=`, write the new value. Do not write the type again.
 
-So in day-to-day code: use `int` for normal counts, `long` for IDs that can cross 2 billion, `double` for non-money decimals, whole paise (`int`/`long`) for money, and `String` (double quotes) for text.
+```java
+age = 18;
+```
 
-:::diagram
-title: One named slot
-caption: The slot is called roll, its type is int, and the value inside is 17. The type is the shape of the box, not a second value.
-lane: roll | int | 17
-:::
+After this line, `age` holds `18`, not `17`. The old value is gone.
 
 ## Example
 
-First, declare and print variables of different types (`long` with `L`, `boolean`, and `char`).
+Now a full program. All five types together, then one value changed and printed.
 
-```java TypeDemo.java run
-public class TypeDemo {
+```java Variables.java run
+public class Variables {
+        // small program, output is below
     public static void main(String[] args) {
-        // L is optional here (value fits in int); char uses single quotes
-        long population = 1400000000L;
-        boolean paid = true;
-        char section = 'B';
-        System.out.println(population);
-        System.out.println(paid);
-        System.out.println(section);
+        String name = "Rahul";
+        int age = 17;
+        double marks = 87.5;
+        boolean passed = true;
+        char grade = 'A';
+
+        System.out.println(name);
+        System.out.println(age);
+        System.out.println(marks);
+        System.out.println(passed);
+        System.out.println(grade);
+
+        age = 18;
+        System.out.println(age);
     }
 }
 ```
 
-**Expected output**
-
 ```output
-1400000000
+Rahul
+17
+87.5
 true
-B
+A
+18
 ```
 
-The `L` in `1400000000L` is optional because 1,400,000,000 fits in `int` (max 2,147,483,647); `L` is only required for literals beyond `int` range, like `3000000000L`. `'B'` is a `char`, whereas `"B"` is a `String`.
+What each line means:
 
-Next, observe silent two's-complement overflow when adding `1` to `Integer.MAX_VALUE` or casting `128` to `byte`.
+- `String name = "Rahul";` — a variable named `name` is created and the text `Rahul` is put in it.
+- `int age = 17;` — the whole number `17` is put in `age`.
+- `double marks = 87.5;` — the decimal number `87.5` is put in `marks`.
+- `boolean passed = true;` — `true` is put in `passed`.
+- `char grade = 'A';` — one letter, `A`, is put in `grade`.
+- `System.out.println(name);` — there are no quotes here, so the value inside `name`, which is `Rahul`, is printed. With quotes, the word `name` would print.
+- The other four `println` lines also print the value of their variable, in the same order.
+- `age = 18;` — the value of `age` changes from `17` to `18`. The type is not written again.
+- `System.out.println(age);` — now `18` prints, because the value has changed.
 
-```java OverflowDemo.java run
-public class OverflowDemo {
-    public static void main(String[] args) {
-        // Two's complement wraps past the top bit
-        int top = Integer.MAX_VALUE;
-        System.out.println(top);
-        System.out.println(top + 1);
-        byte low = (byte) 128;
-        System.out.println(low);
-    }
-}
-```
-
-**Expected output**
-
-```output
-2147483647
--2147483648
--128
-```
-
-`Integer.MAX_VALUE + 1` wraps to `-2147483648` with no runtime exception.
-
-Finally, compare automatic widening (`int` to `double`) with explicit narrowing (`double` to `int`).
-
-```java CastDemo.java run
-public class CastDemo {
-    public static void main(String[] args) {
-        // Widening keeps the value; narrowing drops the fraction
-        int rupees = 100;
-        double widened = rupees;
-        int narrowed = (int) 86.9;
-        System.out.println(widened);
-        System.out.println(narrowed);
-    }
-}
-```
-
-**Expected output**
-
-```output
-100.0
-86
-```
-
-`(int) 86.9` truncates toward zero to `86` rather than rounding to `87`.
-
-### Try it yourself
-
-You write `int marks = 86.5;`. What does `javac` do, and how do you fix it?
-
-:::answer
-`javac` rejects it with a compile error because `86.5` is a `double` and Java will not silently drop `.5`. Use `double marks = 86.5;` to keep the decimal, or `int marks = 86;` if you only want a whole number.
-:::
+Fix this one point: when printing, write the variable name without quotes. With quotes, Java treats it as text and prints the name itself.
 
 ## Common mistakes
 
-- Mixing up `=` (assignment into a variable) and `==` (comparing two values).
-- Writing `long id = 3000000000;` without the `L` suffix—`javac` reads it as an out-of-range `int` literal and fails.
-- Putting single quotes around text like `'Meera'`—use double quotes `"Meera"` for `String` and single quotes `'M'` only for a single `char`.
-- Reading a local variable before assigning it—local variables have no default value in Java.
+- Putting a value of the wrong type, like `int age = "17";`. The `17` in quotes is text, not a number. The correct line is `int age = 17;`.
+- Writing the type again when changing a value, like `int age = 18;` a second time. This gives an error. The correct line is only `age = 18;`.
+- Using double quotes for `char` or single quotes for `String`. The correct forms are `char grade = 'A';` and `String name = "Rahul";`.
 
 ## Summary
 
-- A variable is a named slot whose declared type restricts what values it can hold.
-- `int` (32-bit) handles standard counts; `long` (64-bit, `L` suffix) handles IDs and totals past ~2.14 billion.
-- Integer overflow wraps silently in two's complement without throwing an exception.
-- Narrowing casts like `(int) 86.9` truncate toward zero; `final` locks a variable against reassignment.
-- Primitives store values directly and cannot be `null`; `String` is an object reference type.
+- A variable is a name that stores one value.
+- To create a variable, write the type, the name, `=`, and the value.
+- `int`, `double`, `boolean`, `char`, and `String` are the five basic types.
+- A value changes with `age = 18;`. The type is not written again.
+- When printing, write the variable name without quotes.
 
 ## Practice
 
-1. Someone writes `long id = 3000000000;` without `L`. Why does it fail to compile, and what is the fix?
+1. Try it yourself: store your city in `String city` and your PIN code in `int pin`. Print both. Then change the value of `pin` and print it again.
 
 :::answer
-Without `L`, Java treats `3000000000` as an `int` literal, which exceeds `Integer.MAX_VALUE` (`2,147,483,647`). Append `L` (`3000000000L`) so the compiler treats it as a `long`.
+```java MyCity.java run
+public class MyCity {
+    public static void main(String[] args) {
+        // khud try wala program
+        String city = "Patna";
+        int pin = 800001;
+        System.out.println(city);
+        System.out.println(pin);
+        pin = 800002;
+        System.out.println(pin);
+    }
+}
+```
+
+```output
+Patna
+800001
+800002
+```
+
+The output comes on three lines: `Patna`, then `800001`, then `800002`.
 :::
 
 ## Interview Q&A
 
 :::qa
-Why does int range go from -2,147,483,648 to 2,147,483,647?
+What is a variable?
 ---
-A 32-bit signed `int` uses two's complement (`-2^31` to `2^31 - 1`). Because `0` occupies one of the non-negative patterns, there is one more negative value than positive.
+A name that stores one value. The type says what kind of value it holds. The type is written once when the variable is made.
 :::
 
 :::qa
-What happens when an int overflows?
+What is the difference between `int` and `double`?
 ---
-It wraps silently around to the minimum negative value (`Integer.MAX_VALUE + 1` becomes `Integer.MIN_VALUE`) without throwing an exception. Use `long` or `Math.addExact` when overflow must be caught.
+`int` holds a whole number, like `17`. `double` holds a decimal number, like `87.5`.
 :::
 
 :::qa
-How is String different from primitive types?
+What is the difference between `char` and `String`?
 ---
-Primitives (`int`, `double`, `boolean`, `char`) store values directly and can never be `null`. `String` is a reference type pointing to an object in memory and can be `null`.
+`char` holds one letter in single quotes, like `'A'`. `String` holds text in double quotes, like `"Rahul"`.
 :::
-
-:::qa
-What is the difference between widening and narrowing casts?
----
-Widening (e.g., `int` to `double`) happens automatically; `int` to `double` loses nothing, but `long` to `float` or `double` can silently lose precision for very large values. Narrowing (e.g., `(int) 86.9`) requires an explicit cast and truncates the fractional part toward zero.
-:::
-
-### Say this in the interview:
-
-- "Java has eight primitive types holding raw values directly, while reference variables hold pointers to objects on the heap."
-- "Widening conversions like `int` to `long` happen automatically, though `long` to `float` or `double` can lose precision in low-order bits."
-- "Local variables never receive default values; the compiler rejects reading a local variable before definite assignment."

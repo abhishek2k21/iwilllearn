@@ -11,126 +11,105 @@ interview:
   junior: "Java came in 1991 from Oak and runs anywhere because bytecode. It is slower than C++ and faster than Python generally. Any server can run jar directly without installing anything."
   senior: "Oak began in 1991, Java released in 1995, Oracle acquired Sun in 2010; teams standardize on LTS releases like 21. Source compiles to bytecode and a JVM per platform runs it, so portability needs a compatible JRE installed, not zero setup. Trade-off: managed memory and strong typing suit long-running backend services, versus C++ manual control and Python faster scripting; guard version mismatch, since Java 21 bytecode will not run on a Java 17 JVM."
 ---
-
 ## Why it matters
 
-Agar aap kisi teammate ko bolo "ship karne se pehle order check kar lena," to woh samajh jayega. Par computer ko yeh bolo to woh kuch nahi karega—use har ek rule bilkul seedhe aur strict **programming language** mein batana padta hai, jahan guess karne ki koi jagah na ho.
-
-Yahi strictness banking, payments, aur e-commerce ke backends mein Java LTS ko itna popular banati hai. Jab ek service har minute hazaaron requests handle karti hai, to aap yeh risk nahi le sakte ki laptop pe kuch aur chale aur production server pe kuch aur.
+Java backend development mein bahut use hoti hai. Bank, payment aur e-commerce companies apne server programs Java mein likhti hain. Is chapter mein sirf teen baatein hain: Java kya hai, Java kahan use hoti hai, aur hum kaun sa version use karenge. Asli code agle chapter se shuru hoga.
 
 ## Definition
 
-**Programming language** grammar aur type rules ka ek strict set hai jismein aap computer ke liye instructions likhte ho taaki woh har baar wahi kaam kare, bina kuch guess kiye.
-
-**Java** ek statically typed, object-oriented language hai: aap `.java` text file mein code likhte ho, **compiler** (`javac`) run hone se pehle har rule check karta hai, aur **JVM** compiled output ko kisi bhi compatible runtime wali machine pe chala deti hai.
+**Java ek programming language hai.** Programming language woh fixed rules hain jinse hum computer ko kaam batate hain. Java mein hum code `.java` file mein likhte hain. Phir ek tool us code ko check karke dusri file banata hai, aur woh file computer par chalti hai. Java mein har cheez ka type pehle se fixed hota hai, jaise number ya text. Galat type likhne par program chalne se pehle hi error mil jata hai.
 
 ## How it works
 
-### Language, program, aur run
+Java zyada tar in jagahon par use hoti hai:
 
-Interviews mein log in teeno words ko aksar mix kar dete hain, isliye inhe dimaag mein alag rakho:
+- **Backend server programs** — bank, payment aur shopping website ka peeche wala hissa jo data sambhalta hai.
+- **Badi companies ke systems** — purane aur naye dono tarah ke bade programs Java mein bane hain.
+- **Android apps** — bahut saara Android code Java mein likha hai.
 
-- **Language** matlab Java khud—uski grammar, keywords, aur type rules.
-- **Program** woh `.java` source file hai jo aap likhte ho.
-- **Run** ka matlab hai machine us compiled program ko step by step execute kar rahi hai.
+Java ka naya version har 6 mahine mein aata hai. Companies har naya version nahi leti. Woh **LTS version** leti hain. LTS ka matlab hai lambe samay tak support milne wala version. Is course mein hum **JDK 21** use karenge. JDK woh packet hai jisme Java code likhne aur chalane ke tools hote hain. Agle chapter mein hum JDK 21 install karenge.
 
-Java kaafi picky bhi hai. Yeh case-sensitive hai (`marks` aur `Marks` do bilkul alag naam hain), aur ek semicolon `;` ya brace `{ }` chhoot gaya to poori build ruk jaati hai.
+Java ka kaam 1991 mein Sun Microsystems mein shuru hua tha, pehle iska naam Oak tha. Java 1995 mein sabke saamne aayi, aur aaj Oracle ise sambhalta hai.
 
-### 1991 ke Oak se aaj ke JDK 21 tak
-
-Java ek raat mein nahi bani. Sun Microsystems mein **James Gosling** ne team lead ki (Mike Sheridan aur Patrick Naughton ke saath). Kaam **1991** mein **Oak** naam se shuru hua, Sun ne Java ko publicly **23 May 1995** ko announce kiya, aur **JDK 1.0** **23 January 1996** ko ship hua. Baad mein Oracle ne **27 January 2010** ko Sun acquire kiya aur aaj Java Community Process (JCP) ke saath Java sambhalta hai.
-
-Aapne **"Write Once, Run Anywhere"** zaroor suna hoga. Asal mein iska matlab bas itna hai ki aapko Windows, macOS, aur Linux ke liye alag-alag code nahi likhna padta—ek baar compile karo aur chalao. Bas ek catch hai: har target machine pe compatible Java runtime installed hona zaroori hai.
-
-Java har 6 mahine mein naya version nikalti hai, lekin production teams har release ke peeche nahi bhaagti. Real projects **LTS (Long-Term Support)** versions pe chalte hain: **Java 8** (2014), **Java 11** (2018), **Java 17** (2021), **Java 21** (19 September 2023), aur **Java 25** (16 September 2025). Is course mein hum **JDK 21** use karenge. Core basics—classes, variables, loops, collections—sabhi LTS versions mein same rehte hain; bas agar koi purani service Java 8 ya 17 pe hai to naya syntax avoid karna hota hai.
-
-### Java vs C++ vs Python
-
-| | Java | C++ | Python |
-| --- | --- | --- | --- |
-| Execution | Bytecode banta hai, JVM chalati hai | Native OS machine code banta hai | Bytecode, phir interpreter chalata hai |
-| Typing & Memory | Static types; garbage collected | Static types; manual memory control | Dynamic types; garbage collected |
-| Best fit | Long-running backend services | Game engines, OS/hardware code | Quick scripts, data tasks, prototypes |
-| Trade-off | JVM startup cost; lamba run tez | Native code, VM nahi chahiye (runtime library phir bhi link hoti hai); leak risk | Likhna tez; tight loops slow |
-| Common pitfall | "Run anywhere" ko zero-setup samajhna | Memory leaks ya dangling pointers | Prototype script ko service maan lena |
-
-Practically dekho to high-throughput backend APIs aur SDE interviews ke liye **Java** best fit hai, game engines ya low-level OS code ke liye **C++**, aur quick automation scripts ya data tasks ke liye **Python**.
+| Sawal | Jawab |
+| --- | --- |
+| Code kis file mein likhte hain? | `.java` file mein |
+| Hum kaun sa version use karenge? | JDK 21 |
+| Java sabse zyada kahan use hoti hai? | Backend server programs mein |
+| Wahi program Windows aur Linux par chalega? | Haan, dono par Java install ho to |
 
 ## Example
 
-Ek API gateway rule socho: request sirf tab allow hogi jab auth token valid ho **aur** user ne apna rate limit cross na kiya ho.
+Yeh sabse chhota Java program hai. Abhi sirf dekho, yaad mat karo. Agle chapter mein tum yahi khud likhoge.
 
-Insaan shayad kisi VIP user ko ek baar chhod de, lekin program har baar exact rule chalata hai. Socho jab token valid ho, par rate limit exceed ho chuki ho to kya hoga:
-
-```text
-if (tokenValid && !rateLimitExceeded) -> allow request
-else -> reject with 429 / 401
+```java Hello.java run
+public class Hello {
+    public static void main(String[] args) {
+        // Yeh line screen par text dikhati hai
+        System.out.println("Hello");
+    }
+}
 ```
 
-Kyunki dono conditions `true` honi zaroori hain, valid token ke bawajood rate limit cross hone par request reject hogi. Java mein yeh rule likhne se har server instance bilkul ek jaisa behave karta hai.
+Output:
+
+```output
+Hello
+```
+
+Har line ka matlab:
+
+- `public class Hello {` — program ka naam `Hello` hai.
+- `public static void main(String[] args) {` — program yahan se shuru hota hai.
+- `System.out.println("Hello");` — screen par `Hello` print hota hai.
+- Dono `}` upar khule hue hisso ko band karte hain.
 
 ### Khud try karo
 
-Ek order-dispatch rule ko teen crisp steps mein likho—bina "usually" ya "khud dekh lena" jaise vague words ke.
+`"Hello"` ki jagah apna naam likh do. Output mein kya aayega?
 
 :::answer
-1. Check karo ki payment status `PAID` hai.
-2. Check karo ki har item ka inventory count `>= 1` hai.
-3. Dono checks `true` hone par hi order dispatch karo; warna `REJECTED` mark karo.
+Sirf tumhara naam print hoga. Baaki saari lines waisi hi rahengi, kyunki print hone wala text sirf `println` wali line mein hai.
 :::
 
 ## Common mistakes
 
-- **Language, program, aur run** ko ek hi samajhna—Java language hai, `.java` file program hai, aur JVM execution run hai.
-- Yeh bolna ki Java 1991 mein launch hui thi. Kaam 1991 mein Oak ke naam se shuru hua tha; public announcement **23 May 1995** ko hui aur **JDK 1.0** **23 January 1996** ko aaya.
-- "Write Once, Run Anywhere" ko zero-setup samajhna. Portable bytecode ka matlab yeh nahi ki bina Java runtime install kiye server pe code chal jayega.
-- 1995 ki trivia yaad rakhna par LTS versions ignore karna. Job par yeh jaanna zaroori hai ki team Java 8, 11, 17, 21, ya 25 mein se kaun sa chala rahi hai.
+- Java aur JavaScript ko ek samajhna. Dono alag language hain, sirf naam milta-julta hai.
+- Sochna ki Java program bina kuch install kiye har computer par chal jayega. Har computer par Java install hona chahiye.
+- Purana version install karna. Is course ke liye JDK 21 install karo, Java 8 nahi.
 
 ## Summary
 
-- Programming language strict rules ka set hai taaki computer bina guess kiye deterministic steps chalaye.
-- **Language** (Java rules), **program** (`.java` file), aur **run** (JVM execution) ko alag rakho.
-- Sun ne 1991 mein Oak shuru kiya, **23 May 1995** ko Java announce ki, **23 January 1996** ko **JDK 1.0** diya, aur **2010** mein Oracle ne Sun acquire kiya.
-- Backend teams LTS releases (**8, 11, 17, 21, 25**) use karti hain; yeh course **JDK 21** use karta hai.
-- Reliable backend services aur backend SDE interviews ke liye Java ek seedha raasta hai.
+- Java ek programming language hai jisme code `.java` file mein likhte hain.
+- Java zyada tar backend server programs mein use hoti hai, jaise bank aur payment systems.
+- Java mein type pehle se fixed hota hai, isliye galti program chalne se pehle pakdi jati hai.
+- Is course mein hum JDK 21 use karenge, jo ek LTS version hai.
+- Wahi Java program Windows aur Linux dono par chal sakta hai, bas dono par Java install ho.
 
 ## Practice
 
-1. Ek teammate kehta hai, "Java 1991 mein aayi thi, aur Write Once, Run Anywhere ka matlab meri file bina kisi setup ke har server pe chal jayegi." Aap kya do baatein theek karoge?
+1. Ek dost kehta hai: "Java aur JavaScript ek hi hai, aur Java file bina kuch install kiye har computer par chal jayegi." Usne do galtiyan ki hain. Woh do galtiyan batao.
 
 :::answer
-1. Kaam 1991 mein shuru hua tha, lekin public announcement **23 May 1995** ko hui aur **JDK 1.0** **23 January 1996** ko release hua.
-2. "Write Once, Run Anywhere" ke liye bhi har target server pe compatible **Java runtime** installed hona zaroori hai.
+Pehli galti: Java aur JavaScript do alag language hain. Dusri galti: Java program chalane ke liye computer par Java install hona chahiye, bina install kiye program nahi chalega.
 :::
 
 ## Interview Q&A
 
 :::qa
-Language, program, aur run mein kya farak hai?
+Java kahan use hoti hai?
 ---
-**Language** grammar aur type rules hain (Java). **Program** woh `.java` source file hai jo aap likhte ho. **Run** us compiled program ka machine pe step-by-step execute hona hai.
+Java zyada tar backend server programs mein use hoti hai, jaise bank, payment aur e-commerce systems. Badi companies ke bade systems aur bahut saara Android code bhi Java mein hai.
 :::
 
 :::qa
-Java kisne banayi aur kab release hui?
+Hum JDK 21 kyun use karte hain?
 ---
-James Gosling ne Sun Microsystems mein team lead ki (Mike Sheridan aur Patrick Naughton ke saath). Kaam 1991 mein Oak naam se shuru hua, Sun ne 23 May 1995 ko announce kiya, aur JDK 1.0 23 January 1996 ko aaya. Oracle ne 27 January 2010 ko Sun acquire kiya.
+JDK 21 ek LTS version hai, matlab ise lambe samay tak support milta hai. Companies bhi LTS version hi use karti hain, isliye seekhne ke liye bhi wahi sahi hai.
 :::
 
 :::qa
-"Write Once, Run Anywhere" sach mein kya promise karta hai?
+Java kab aayi?
 ---
-Aap Java program ek baar likhte aur compile karte ho, aur woh har us OS (Windows, macOS, Linux) pe chal sakta hai jahan compatible Java runtime installed ho—har OS ke liye alag source nahi likhna padta.
+Java ka kaam 1991 mein Sun Microsystems mein Oak naam se shuru hua tha. Java 1995 mein release hui, aur aaj Oracle ise sambhalta hai.
 :::
-
-:::qa
-Backend development ke liye kaun sa Java version target karna chahiye?
----
-Koi LTS release target karo—**JDK 21** (ya kai existing services mein 17, aur naya LTS 25). Core fundamentals jaise classes, variables, loops, aur collections Java 8, 11, 17, 21, aur 25 mein same rehte hain, lekin `var`, records, text blocks, sealed classes, aur virtual threads jaise naye features Java 8 mein nahi hote.
-:::
-
-### Interview me ye bolo:
-
-- "Java `.java` source ko platform-independent `.class` bytecode mein compile karta hai, jise har OS ka apna JVM run karta hai."
-- "Java statically typed language hai, isliye type mismatch ki galtiyan runtime se pehle `javac` compile time par hi pakad leta hai."
-- "Production backend services ke liye teams long-term support wale LTS versions jaise Java 17 ya Java 21 use karti hain."

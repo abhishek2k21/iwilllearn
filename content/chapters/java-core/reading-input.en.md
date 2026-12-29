@@ -13,150 +13,154 @@ interview:
 
 ## Why it matters
 
-At a counter, the clerk asks questions and you answer; say a name where a number belongs and the form gets stuck. Reading input works the same way: the program shows a prompt, you type, and only an answer of the right type moves things forward.
-
-Hardcoding values in your code only ever tests one scenario. The moment you start reading live input from the terminal, though, almost everyone hits the same weird bug: you call `nextInt()` to read a number, call `nextLine()` right after to read a name, and Java skips straight past the prompt with an empty string `""`.
-
-`Scanner` is mostly used in CLI utilities, coding-practice problems, and quick internal scripts—backend web APIs don't read `System.in`, they receive HTTP and JSON requests over the network. Still, understanding how `Scanner` buffers input saves you hours of confusion early on.
+Until now, every value was written in the code. A real program takes values from the user: type a name, type an age, and the program uses them. The simplest way to read keyboard input in Java is `Scanner`.
 
 ## Definition
 
-**`Scanner`** (`java.util.Scanner`) is a standard-library helper that parses text and numbers from an input source such as the keyboard (`System.in`).
-
-When you create `new Scanner(System.in)`, it simply wraps standard input; your program only blocks on the first read call (such as `nextLine()` or `nextInt()`) until the user types input and presses Enter. You then store whatever it returns in a matching variable—a `String` for `nextLine()`, or an `int` for `nextInt()`.
+`Scanner` is a ready-made Java tool that reads input from the keyboard. You create one `Scanner` at the start of the program. Then `nextLine()` gives you a full line of text, `nextInt()` gives you a whole number, and `nextDouble()` gives you a decimal number. You store the value you get in a variable. After that, the variable is used in the rest of the program in the normal way.
 
 ## How it works
 
-### Stick to one Scanner and leave it open
+First, the simplest program: read a name, print the name. The user types `Meera` and presses Enter.
 
-Because `Scanner` lives in `java.util`, you have to import `java.util.Scanner;` at the top of your file. Keep **one** `Scanner` instance on `System.in` for your program—creating two separate scanners on the same `System.in` stream causes them to buffer ahead independently and steal input from each other.
+```java Greet.java run stdin:Meera
+import java.util.Scanner;
 
-Also, do **not** call `scanner.close()` on `System.in` in small programs. Closing a `Scanner` also closes the underlying `System.in` stream for the entire JVM process, and you cannot reopen it later.
+public class Greet {
+        // small program, output is below
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String name = sc.nextLine();
+        System.out.println("Hello " + name);
+    }
+}
+```
 
-### The newline trap between `nextInt()` and `nextLine()`
+```output
+Hello Meera
+```
 
-Here is what actually happens when you mix `nextInt()` and `nextLine()`. When the user types `17` and presses Enter, the input stream contains `17\n`. `nextInt()` reads only the digits `17` and stops right before the `\n`, leaving that newline sitting in the buffer. The very next `nextLine()` sees that leftover `\n` and immediately returns `""` (or if the user typed `17 Rahul` on the same line, `nextLine()` reads `" Rahul"`—the rest of that line).
+What each new line means:
 
-You can fix this cleanly by calling an extra `scanner.nextLine()` right after `nextInt()` to throw away the leftover newline. Another common habit is to read every line with `nextLine()` and parse numbers afterward.
+- `import java.util.Scanner;` — this line sits at the very top of the file, before the class. It means: I want to use Java's `Scanner` tool. Forget this line and `Scanner` gives an error.
+- `Scanner sc = new Scanner(System.in);` — a `Scanner` is created and named `sc`. `System.in` means the keyboard. So this scanner reads from the keyboard.
+- `String name = sc.nextLine();` — the program stops here and waits. What the user types is stored in `name`. The user typed `Meera`, so `name` holds `Meera`.
+- `System.out.println("Hello " + name);` — the text `Hello ` and the value of `name` join and print: `Hello Meera`. Notice the space after `Hello`. That is why the output has a space too.
 
-| | `nextInt()` | `nextLine()` |
+Learn the three reading methods:
+
+| Method | What it reads | Store it in |
 | --- | --- | --- |
-| What it reads | One whole number (stops at whitespace) | Entire remaining line including spaces |
-| Syntax | `int marks = scanner.nextInt();` | `String name = scanner.nextLine();` |
-| Buffer behavior | Leaves trailing newline in stream | Consumes and discards the newline |
-| Common pitfall | Non-digits throw `InputMismatchException` | Consumes leftover `\n` (`""`) or rest of same line after `nextInt()` |
+| `sc.nextLine()` | A full line of text | `String` |
+| `sc.nextInt()` | A whole number | `int` |
+| `sc.nextDouble()` | A decimal number | `double` |
+
+Now the mistake that traps everyone. Say you must read an age first, then a name. This code is wrong:
+
+```java
+int age = sc.nextInt();
+String name = sc.nextLine();
+```
+
+The user types `17` and presses Enter. `nextInt()` takes only the `17`. The Enter part stays behind. Then `nextLine()` reads that leftover Enter and returns empty text. The name stays empty.
+
+The fix is one line. Right after `nextInt()`, write one extra `sc.nextLine();`. This line eats the leftover Enter. The `nextLine()` after it reads the real name.
 
 ## Example
 
-First, read a full line of text with `nextLine()` (`stdin: Meera`).
+Now the correct program. First the age, then the name, then the marks. The user types `17`, `Rahul`, `87.5`, pressing Enter each time.
 
-```java GreetStudent.java run stdin:Meera
+```java StudentInput.java run stdin:17|Rahul|87.5
 import java.util.Scanner;
 
-public class GreetStudent {
+public class StudentInput {
+        // small program, output is below
     public static void main(String[] args) {
-        // nextLine reads until the user presses Enter
-        Scanner scanner = new Scanner(System.in);
-        String name = scanner.nextLine();
-        System.out.println("Hello, " + name);
+        Scanner sc = new Scanner(System.in);
+
+        int age = sc.nextInt();
+        sc.nextLine();
+        String name = sc.nextLine();
+        double marks = sc.nextDouble();
+
+        System.out.println("Age: " + age);
+        System.out.println("Name: " + name);
+        System.out.println("Marks: " + marks);
     }
 }
 ```
 
-**Expected output**
-
 ```output
-Hello, Meera
+Age: 17
+Name: Rahul
+Marks: 87.5
 ```
 
-`nextLine()` reads `"Meera"` and consumes the newline at the end.
+What each line means:
 
-Next, read an `int` followed by a `String` without losing the name to the leftover newline (`stdin: 17`, then `Rahul`).
+- `import java.util.Scanner;` — the `Scanner` tool is brought in. This line is at the very top.
+- `Scanner sc = new Scanner(System.in);` — a scanner that reads from the keyboard is created and named `sc`.
+- `int age = sc.nextInt();` — the program waits. The user types `17` and presses Enter. `age` holds `17`. The Enter part is still left over.
+- `sc.nextLine();` — this extra line eats the leftover Enter. Its result is not stored in any variable, because it is empty. This is the fix.
+- `String name = sc.nextLine();` — the program waits again. The user types `Rahul` and presses Enter. `name` holds `Rahul`.
+- `double marks = sc.nextDouble();` — the user types `87.5`. `marks` holds `87.5`.
+- The three `println` lines print the three values with labels.
 
-```java NameAfterAge.java run stdin:17|Rahul
-import java.util.Scanner;
-
-public class NameAfterAge {
-    public static void main(String[] args) {
-        // nextInt leaves the newline; the next nextLine eats it
-        Scanner scanner = new Scanner(System.in);
-        int age = scanner.nextInt();
-        scanner.nextLine();
-        String name = scanner.nextLine();
-        System.out.println("Hello, " + name);
-        System.out.println(age);
-    }
-}
-```
-
-**Expected output**
-
-```output
-Hello, Rahul
-17
-```
-
-That extra `scanner.nextLine()` clears the leftover newline from `nextInt()`, so `name` gets `"Rahul"` instead of `""`.
-
-### Try it yourself
-
-You call `scanner.nextInt()` and the user types `84 marks`. What does `marks` hold?
-
-:::answer
-`marks` holds `84`. `nextInt()` stops at the space after `84`, leaving `marks` in the buffer for a subsequent `next()` or `nextLine()` call.
-:::
+Remember the rule: if you read with `nextLine()` after `nextInt()` or `nextDouble()`, write one extra `sc.nextLine();` in between. If you read only with `nextLine()`, no extra line is needed.
 
 ## Common mistakes
 
-- Forgetting `import java.util.Scanner;`—unlike `java.lang`, `java.util` is not imported automatically.
-- Calling `nextLine()` directly after `nextInt()` without clearing the buffer, which reads the leftover `\n` as `""` (or the rest of that same line if more text followed the number).
-- Passing letters or symbols to `nextInt()`, which crashes with `InputMismatchException` at runtime.
-- Calling `scanner.close()` on `System.in` mid-program and accidentally shutting down standard input for everything else.
+- Forgetting `import java.util.Scanner;`. Write this line at the very top of the file, before the class.
+- Not writing the extra `sc.nextLine();` after `nextInt()`. The name will come out empty and the program will move ahead without asking for it.
+- Typing text at `nextInt()`, like `Rahul` where the age is expected. The program stops with an error. Type a number where a number is expected.
 
 ## Summary
 
-- `Scanner(System.in)` wraps standard input and blocks on read calls (like `nextLine()` or `nextInt()`) until input arrives.
-- `nextLine()` reads an entire line as a `String` and consumes the newline.
-- `nextInt()` parses a whole number and leaves the trailing newline in the buffer.
-- Clear the leftover newline with an extra `scanner.nextLine()` before calling `nextLine()` after `nextInt()`.
-- Keep one `Scanner` on `System.in` and avoid calling `close()` on it while the process still needs stdin.
+- `Scanner` reads input from the keyboard.
+- `import java.util.Scanner;` must be written at the top of the file.
+- `nextLine()` reads text, `nextInt()` reads a whole number, and `nextDouble()` reads a decimal number.
+- The value you get is stored in a variable.
+- After `nextInt()`, write one extra `sc.nextLine();` before reading with `nextLine()`.
 
 ## Practice
 
-1. A CLI program reads an `int` ID with `nextInt()`, then calls `nextLine()` for a customer name, and the name is always blank. Why, and how do you fix it?
+1. Try it yourself: take a roll number (`int`) from the user first, then a name (`String`). Print both. Do not forget the extra line.
 
 :::answer
-`nextInt()` left the trailing newline in the input buffer, so `nextLine()` immediately consumed it and returned `""`. Call an extra `scanner.nextLine()` right after `nextInt()` to discard that newline before reading the name.
+```java
+import java.util.Scanner;
+
+public class RollName {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int roll = sc.nextInt();
+        sc.nextLine();
+        String name = sc.nextLine();
+        System.out.println("Roll: " + roll);
+        System.out.println("Name: " + name);
+    }
+}
+```
+
+If the user types `5` and presses Enter, then types `Meera` and presses Enter, the output is: first line `Roll: 5`, second line `Name: Meera`.
 :::
 
 ## Interview Q&A
 
 :::qa
-Why does nextLine() often return an empty string after nextInt()?
+Why does `nextLine()` return empty after `nextInt()`?
 ---
-`nextInt()` reads only the digits and leaves the trailing characters (usually `\n` when the user pressed Enter) in the buffer. The next `nextLine()` consumes that leftover `\n` and returns `""` (or returns the rest of the same line if the user typed extra text after the number). Consume the leftover line with an extra `scanner.nextLine()` first.
+`nextInt()` takes the number but leaves the Enter part behind. The next `nextLine()` reads that leftover Enter and returns empty text. Writing one extra `sc.nextLine();` in between fixes it.
 :::
 
 :::qa
-Should you close a Scanner wrapped around System.in?
+Why do we write `import java.util.Scanner;`?
 ---
-No, not while the process still needs standard input—closing it closes `System.in` for the entire JVM and it cannot be reopened. (Do close scanners opened on files.)
+`Scanner` lives in Java's `java.util` part. The import line tells Java that this tool will be used. Without the import, `Scanner` gives an error.
 :::
 
 :::qa
-What happens if nextInt() receives letters instead of digits?
+What is the difference between `nextLine()`, `nextInt()`, and `nextDouble()`?
 ---
-It throws `InputMismatchException` at runtime because the token cannot be parsed as an `int`. Use `hasNextInt()` or read with `nextLine()` and parse safely.
+`nextLine()` gives a full line of text. `nextInt()` gives a whole number. `nextDouble()` gives a decimal number.
 :::
-
-:::qa
-Do backend web services use Scanner to read user requests?
----
-No. `Scanner` is for CLI/stream input; web frameworks like Spring Boot read HTTP requests over the network and deserialize JSON payloads into Java objects.
-:::
-
-### Say this in the interview:
-
-- "`Scanner` token methods like `nextInt()` stop before the delimiter, so a follow-up `nextLine()` reads the leftover newline unless consumed."
-- "`Scanner` blocks waiting for input until its delimiter—whitespace by default—or stream end arrives."
-- "In production or defensive CLI tools, check `hasNextInt()` before calling `nextInt()` to avoid `InputMismatchException`."

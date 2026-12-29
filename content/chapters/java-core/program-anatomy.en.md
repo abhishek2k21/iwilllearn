@@ -13,175 +13,127 @@ interview:
 
 ## Why it matters
 
-In a letter, the address, greeting, and signature each have their proper place; put one in the wrong spot and the letter can get stuck. A Java program is the same: the class, the `main` method, and every statement have their place, or the JVM will not start.
-
-Everything in your `.java` file can be spelled right, and the JVM will still refuse to start if you write `Main` with a capital `M` or drop `String[] args`. Similarly, calling `print` instead of `println` in a service glues separate log entries onto one unreadable line.
-
-CLI tools and backend services rely on `String[] args` for startup flags and standard output for structured logs, so knowing *why* each piece of the entry point exists saves you from memorizing it blindly.
+Every Java program starts at one fixed place. Write that place wrong and the program will not start, even if the rest of the code is correct. This chapter covers only that fixed structure, line by line. Once you know it, every later program is easy to read.
 
 ## Definition
 
-Every runnable Java program begins inside a method named **`main`**, wrapped inside a **`class`**. If that class is declared `public` (as ours are), its name must match the `.java` file name exactly; a non-public top-level class has no such rule.
-
-`public static void main(String[] args)` is the standard entry-point signature the JVM looks for at startup, and `System.out.println(...)` is how you write a line of text to the terminal and move the cursor to the next line.
+A Java program is written inside a `class`. Inside the class there is a method named `main`. When you run the program, Java first runs the lines inside `main`, from top to bottom, one by one. `System.out.println(...)` prints text on the screen and then moves to a new line. Every line ends with a semicolon `;`. Curly braces `{ }` show where the class and the method start and end.
 
 ## How it works
 
-### Why Java wraps everything in a class
+This is the smallest Java program. Look at the code first, then read what each line means.
 
-If you've seen Python or C, you might wonder: why can't I just write `System.out.println("Hi")` at the top of a file? Java is strictly object-oriented at its structural level—it does not allow loose top-level functions floating outside a class. Every executable statement has to live inside a method, and every method has to live inside a `class`. When you declare `public class OrderSlip`, you're giving that container a name, which is why `javac` insists the file is named `OrderSlip.java`.
+```java Hello.java run
+public class Hello {
+        // small program, output is below
+    public static void main(String[] args) {
+        System.out.println("Hello");
+        System.out.println("Java");
+    }
+}
+```
 
-### Breaking down `public static void main(String[] args)` from first principles
+```output
+Hello
+Java
+```
 
-Don't just memorize those five tokens—each one answers a specific question the JVM has when it loads your class:
+Now each line, one by one:
 
-- **`public`**: The JVM lives outside your class and package. If `main` isn't `public`, the JVM isn't allowed to call it.
-- **`static`**: Think about startup—when you run `java OrderSlip`, no object of `OrderSlip` has been created with `new` yet! Making `main` `static` attaches it to the class itself so the JVM can call `OrderSlip.main(...)` without instantiating anything first.
-- **`void`**: Once `main` finishes, the program is done. `main` doesn't hand a return value back to the JVM, so its return type is `void`.
-- **`main`**: This is simply the exact lowercase method name the JVM is hardcoded to search for. Write `Main` and the JVM treats it as an ordinary method, not the entry point.
-- **`String[] args`**: Any extra words you pass after the class name in the terminal (like `java SlipArgs Rahul 3`) get packed into this `String` array so your program can read startup arguments. If you omit `String[] args`, Java treats it as a completely different overloaded method and the JVM won't run it.
+- `public class Hello {` — this makes a class named `Hello`. The file must also be named `Hello.java`, because the class is `public`.
+- `public static void main(String[] args) {` — this is the first line of the `main` method. The program starts here. For now, write this whole line exactly as it is. You do not need to memorise it word by word.
+- `System.out.println("Hello");` — `Hello` is printed on the screen. The text inside the double quotes is printed exactly as written.
+- `System.out.println("Java");` — `Java` is printed on the second line, because the first `println` moved to a new line.
+- The first `}` — the `main` method ends.
+- The second `}` — the class ends.
 
-One detail interviewers love asking: swapping the two modifiers to `static public void main(String[] args)` is **not** a compile error—it compiles and runs normally (`public static` is simply the standard convention), whereas the return type `void` must stay right before `main`.
+Notice three things. One, `main` has a small `m`. In Java, capital and small letters are different, so writing `Main` stops the program from starting. Two, every print line ends with `;`. The semicolon means: this line ends here. Three, every `{` that opens has a matching `}` that closes. Miss one brace and you get an error.
 
-### `print` vs `println` vs `printf`
+`print` and `println` differ in only one way:
 
-| | print | println | printf |
-| --- | --- | --- | --- |
-| What it is | Writes text, stays on same line | Writes text, adds newline | Writes formatted string with placeholders |
-| Syntax | `System.out.print("Gate ")` | `System.out.println("Walk in")` | `System.out.printf("Marks: %d%n", 86)` |
-| When to use | Stitching one line from pieces | Logs, slips, standard output | Fixed decimals (`%.2f`) or aligned tables |
-| Common pitfall | Next log sticks to this line | Calling `println()` with no args prints a blank line (two `println("x")` calls do not) | Using `%d` for a `double` (also: `\n` works, but `%n` is preferred as the platform line separator) |
-
-Default to `println` for normal output, reach for `print` when you're stitching one line together in pieces, and use `printf` with `%n` (the platform-specific line separator: `\n` on Linux/macOS and `\r\n` on Windows) whenever you need clean decimal formatting.
+| Code | What happens |
+| --- | --- |
+| `System.out.print("Hello");` | `Hello` is printed and the cursor stays on the same line |
+| `System.out.println("Hello");` | `Hello` is printed and the cursor moves to a new line |
 
 ## Example
 
-First, print two separate lines and see how `print` vs `println` controls line breaks.
+One more program. It prints three lines.
 
-```java PrintVersusPrintln.java run
-public class PrintVersusPrintln {
+```java MyInfo.java run
+public class MyInfo {
+        // small program, output is below
     public static void main(String[] args) {
-        // print stays on the line; println ends it
-        System.out.print("Gate ");
-        System.out.print("A");
-        System.out.println();
-        System.out.println("Walk in");
+        System.out.println("Name: Rahul");
+        System.out.println("City: Patna");
+        System.out.println("Course: Java");
     }
 }
 ```
 
-**Expected output**
-
 ```output
-Gate A
-Walk in
+Name: Rahul
+City: Patna
+Course: Java
 ```
 
-Both `print` calls share the same line, the empty `println()` ends it, and `Walk in` starts on a fresh line.
+- `public class MyInfo {` — the class is named `MyInfo`, so the file is named `MyInfo.java`.
+- `public static void main(String[] args) {` — the program starts here.
+- The three `println` lines run one after another, so the output comes in the same order.
+- The quotes contain `Name: Rahul`, so exactly that appears on the screen, with the colon and the space.
+- The last two `}` close `main` first, then the class.
 
-Next, format numbers with `printf` (`%d` for `int`, `%.2f` for two decimal places, `%n` for newline).
-
-```java PrintfDemo.java run
-public class PrintfDemo {
-    public static void main(String[] args) {
-        // %d is an int, %.2f is a double with two decimals, %n ends the line
-        System.out.printf("Marks: %d%n", 86);
-        System.out.printf("Fee: %.2f%n", 18.5);
-    }
-}
-```
-
-**Expected output**
-
-```output
-Marks: 86
-Fee: 18.50
-```
-
-`%.2f` pads `18.5` to `18.50`. Mismatching a specifier (for example, passing `18.5` to `%d`) throws an exception at runtime.
-
-Finally, read startup arguments passed via `String[] args` (`java SlipArgs Rahul 3`).
-
-```java SlipArgs.java run args:Rahul|3
-public class SlipArgs {
-    public static void main(String[] args) {
-        // args are the words after the class name
-        System.out.println(args.length);
-        System.out.println(args[0]);
-        System.out.println(args[1]);
-    }
-}
-```
-
-**Expected output**
-
-```output
-2
-Rahul
-3
-```
-
-`args.length` is `2`, with `"Rahul"` at `args[0]` and `"3"` at `args[1]`.
-
-### Try it yourself
-
-You want `Counter: 4` and `Order: paneer roll` on one line separated by a space. Which calls do you use?
-
-:::answer
-Use `System.out.print("Counter: 4");`, then `System.out.println(" Order: paneer roll");`. Using `println` on the first call would split them across two lines.
-:::
+That is all. A class, `main` inside it, and print lines inside `main`. Every Java program has this shape.
 
 ## Common mistakes
 
-- Writing `Main(String[] args)` with a capital `M`—the JVM only recognizes lowercase `main`.
-- Dropping `String[] args` or changing the `void` return type (note that swapping modifiers to `static public void main(String[] args)` actually compiles and runs fine, whereas `void` must stay right before `main`).
-- Using `print` for log lines so separate messages merge onto a single row.
-- Putting executable statements directly inside the `class` body instead of inside `main` or another method.
+- Writing `Main` with a capital `M`. The correct name is `main`, with a small `m`.
+- Forgetting the `;` at the end of a line. Put a semicolon at the end of every print line.
+- Keeping the class name and file name different. If it is `public class Hello`, the file must be `Hello.java`.
 
 ## Summary
 
-- A runnable Java program starts in `main` inside a `class`; only a `public` top-level class must match the `.java` file name.
-- `public` lets the JVM access `main`, `static` lets it run without an object, and `void` returns nothing.
-- `String[] args` receives command-line arguments and must remain in the `main` signature.
-- `println` appends a newline, `print` stays on the same line, and `printf` formats values using `%d`, `%.2f`, and `%n`.
-- Executable statements belong inside methods, not directly in the class body.
+- A Java program is written inside a `class`.
+- The program starts from the `main` method.
+- The lines inside `main` run from top to bottom.
+- `System.out.println(...)` prints text and moves to a new line.
+- Every line ends with `;` and every `{` has a matching `}`.
 
 ## Practice
 
-1. `OrderSlip.java` compiles cleanly, but `java OrderSlip` says it cannot find `main`. The header is `public static void Main(String[] args)`. What is wrong?
+1. Try it yourself: write a program that prints your name on the first line and your city on the second line. Name the class `AboutMe`.
 
 :::answer
-`Main` has a capital `M`. Java is case-sensitive and the JVM specifically looks for lowercase `main(String[] args)`. Rename `Main` to `main` and recompile.
+Name the file `AboutMe.java` and write this. Put your own name and city.
+
+```java
+public class AboutMe {
+    public static void main(String[] args) {
+        System.out.println("Rahul");
+        System.out.println("Patna");
+    }
+}
+```
+
+The output comes on two lines: first the name, then the city.
 :::
 
 ## Interview Q&A
 
 :::qa
-Why is main declared static?
+Where does a Java program start?
 ---
-The JVM invokes `main` at startup before any objects exist. Making `main` `static` binds it to the class itself so the JVM can call it without instantiating the class with `new`.
+From the `main` method. Java first runs the lines inside `main`. That is why every program must have a main method; without it the program will not start.
 :::
 
 :::qa
-What does each keyword in public static void main(String[] args) mean?
+What is the difference between `print` and `println`?
 ---
-`public` allows external access by the JVM, `static` lets it run without an object, `void` means no return value, `main` is the exact entry-point name, and `String[] args` holds command-line arguments.
+`println` moves to a new line after printing. `print` stays on the same line. So use println when the next thing should start on a new line.
 :::
 
 :::qa
-What is the difference between print, println, and printf?
+What must the file name be for `public class Hello`?
 ---
-`print` leaves the cursor on the same line, `println` appends a newline, and `printf` formats values with placeholders like `%d`, `%.2f`, and `%n`.
+`Hello.java`. The public class name and the file name must be the same. If the names differ, you get a compile error and the program does not run.
 :::
-
-:::qa
-What happens if a public class name doesn't match its .java filename?
----
-`javac` rejects it with a compile error. A `public class` must be saved in a `.java` file with the exact same name, including capitalization.
-:::
-
-### Say this in the interview:
-
-- "The JVM looks for `public static void main(String[] args)` as the standard entry point without creating an object first."
-- "Modifier order on `main` is flexible—`static public void main(String[] args)` compiles and runs the same way."
-- "`System.out.println` prints text and appends a newline, whereas `System.out.print` keeps the cursor on the same line."

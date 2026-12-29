@@ -13,236 +13,151 @@ interview:
 
 ## Why it matters
 
-Calculator par `+` ya `×` ka nishan batata hai ki do numbers ke saath karna kya hai, aur kuch nishan doosron se pehle chalte hain. Java ke operators bhi wahi nishan hain: woh values par kaam karte hain, aur unka order hi jawab tay karta hai.
-
-Socho aap Java mein `int` use karke `100` rupaye ko `3` logon mein baant rahe ho. `100 / 3` karne par `33` milta hai—koi warning nahi, koi error nahi, Java chupchaap baaki hissa uda deta hai. Agar yeh kisi billing ya settlement job mein ho gaya, to aapki hisaab-kitaab ki sheet bina kisi log ke 1 rupaya kam dikhayegi. Isi tarah discount formula mein parentheses bhoolne par `*` `+` se pehle chal jaata hai aur galat amount calculate ho jaata hai.
-
-Ek baar aap samajh jao ki Java operators ko kaise evaluate karta hai, to aap in silent rounding bugs se bach sakte ho aur `user != null && user.isActive()` jaise null-safe checks aaram se likh sakte ho.
+Values store karna kaafi nahi hai. Unse hisaab bhi karna padta hai: total, average, bacha hua paisa. Aur yeh bhi check karna padta hai ki ek number dusre se bada hai ya barabar. Yeh kaam operators karte hain. Is chapter me sirf roz wale operators hain.
 
 ## Definition
 
-**Operator** existing variables ya literals se ek nayi value compute karta hai. Dhyan rakhna ki binary arithmetic operators original variables ko tab tak nahi badalte jab tak aap result wapas `=` ya compound assignment operators (`+=`, `-=`, `*=`, `/=`, `%=`) se assign na karo.
-
-Precedence ke hisaab se `*`, `/`, aur `%` hamesha `+` aur `-` se pehle chalte hain. Comparisons (`==`, `!=`, `<`, `>=`) aur logical operators (`&&`, `||`, `!`) hamesha `boolean` return karte hain.
+Operator ek nishan hai jo values par kaam karke nayi value banata hai. `+` jodta hai, `-` ghatata hai, `*` guna karta hai, `/` bhaag deta hai aur `%` bhaag ke baad bacha hua hissa deta hai. Kuch operator do values ko compare karte hain aur jawab `true` ya `false` dete hain. `=` value daalta hai. `==` check karta hai ki do values barabar hain ya nahi. Yeh dono alag hain, aur yahi sabse zyada confuse karta hai.
 
 ## How it works
 
-### Whole numbers divide karna vs remainder nikalna
+Pehle hisaab wale operator. Maan lo `a` me `17` hai aur `b` me `5` hai:
 
-Java mein do `int` values ko divide karne par result bhi `int` hi aata hai. Agar aapko bacha hua hissa chahiye, to `%` (modulo/remainder) use karo.
-
-| | `/` (Division) | `%` (Remainder / Modulo) |
+| Code | Matlab | Jawab |
 | --- | --- | --- |
-| Kya karta hai | Whole-number quotient | Integer division ke baad bacha hissa |
-| Example | `100 / 3` -> `33` | `100 % 3` -> `1` |
-| Kab use karo | Per-person share, page counts | Bacha hua rupaya, even/odd (`n % 2 == 0`) |
-| Common pitfall | Do `int`s se `33.333` ki ummeed | `%` ko "percent" samajh lena |
+| `a + b` | Jod | `22` |
+| `a - b` | Ghatao | `12` |
+| `a * b` | Guna | `85` |
+| `a / b` | Bhaag | `3` |
+| `a % b` | Bacha hua hissa | `2` |
 
-Ab dekho hota kya hai: agar aapko sach mein `33.333...` chahiye, to `/` ke kam se kam ek side `double` hona zaroori hai (jaise `100.0 / 3`). Warna Java zero ki taraf truncate kar deta hai. Negative numbers ke liye `%` ka sign hamesha **dividend** (left operand) ko follow karta hai: `-7 % 3` `-1` deta hai, jabki `7 % -3` `1` deta hai.
+`a / b` par ruko. `17 / 5` ka asli jawab `3.4` hai, lekin Java ne `3` diya. Kyun? Kyunki `a` aur `b` dono `int` hain. Do `int` ka bhaag hamesha `int` deta hai. Decimal wala hissa kat jata hai, round nahi hota. Decimal jawab chahiye to ek number ko decimal me likho: `17.0 / 5` se `3.4` milega.
 
-Zero se divide karne par integers aur floating-point ka behavior bhi bilkul alag hota hai:
-- **Integer division ya remainder by zero** (`10 / 0` ya `10 % 0`) runtime par seedha `ArithmeticException` throw karta hai.
-- **Floating-point division by zero** exception throw karne ke bajay IEEE 754 follow karta hai: `1.0 / 0.0` `Infinity` deta hai (`-1.0 / 0.0` `-Infinity`), aur `0.0 / 0.0` `NaN` ("Not a Number") deta hai.
+`a % b` ka matlab percent nahi hai. `17` ko `5` se bhaag do: `5` teen baar jata hai, `15` hua, `2` bach gaya. Wahi bacha hua `2` jawab hai.
 
-### Assignment, compound operators, aur comparison
+Ab compare wale operator. Inka jawab hamesha `true` ya `false` hota hai:
 
-Ek single `=` variable mein value daalta hai (`roll = 18;`), jabki `==` do primitive values ko compare karta hai (`roll == 18`) ya objects ke reference equality check karta hai. Kisi variable ko uski current value se update karne ke liye Java mein paanch arithmetic **compound assignment operators** hain: `+=`, `-=`, `*=`, `/=`, aur `%=` (jaise `balance += 20`, `balance -= 10`, `balance *= 2`, `balance /= 5`, `balance %= 7`). `x = x + 2.5;` (agar `x` `int` ho) ke ulat, compound assignment left-hand type mein **implicit cast** bhi kar deta hai—isliye `int x = 10; x += 2.5;` compile ho jaata hai aur `x` truncate hokar `12` ban jaata hai. Ek bada misconception yaad rakhna: akeli line mein `cups + 1;` likhna "compute karke discard" nahi karta—Java mein `cups + 1;` valid standalone statement hi nahi hai aur `error: not a statement` dekar compile fail ho jaata hai (`cups++;` ya `cups += 1;` ke ulat).
+| Code | Matlab | `a = 17`, `b = 5` par jawab |
+| --- | --- | --- |
+| `a > b` | `a` bada hai? | `true` |
+| `a < b` | `a` chhota hai? | `false` |
+| `a == b` | Dono barabar hain? | `false` |
+| `a != b` | Dono alag hain? | `true` |
 
-Backend projects mein ek rule hamesha yaad rakhna: paise ke liye `double` par `==` kabhi mat lagao. Floating-point numbers mein chhota-mota rounding drift hota hai, isliye currency ko whole paise (`int` ya `long`) mein rakhna safe rehta hai.
+`=` aur `==` ka farak pakka kar lo. `a = 5;` ka matlab hai `a` me `5` daal do. `a == 5` ka matlab hai check karo, kya `a` me `5` hai? Ek value badalta hai, dusra sirf sawal poochhta hai.
 
-### Short-circuiting aur increment ka order
-
-Production Java mein aapko har jagah `&&` dikhega, aur `&` ke bajaye isi ko use karne ki ek solid wajah hai. Jab `&&` ka left side `false` hota hai, to Java right side ko check hi nahi karta. Isi wajah se `user != null && user.isActive()` safe hai—agar `user` `null` hua, to `user.isActive()` chalega hi nahi aur `NullPointerException` nahi aayega. Lekin `&` hamesha dono sides evaluate karta hai.
-
-Rahi baat `i++` vs `++i` ki, to `i++` (post-increment) pehle purani value deta hai aur phir `1` badhata hai, jabki `++i` (pre-increment) pehle `1` badhata hai aur phir nayi value deta hai. Real code mein inhein ek hi expression mein mat uljhao—clean readability ke liye increment alag line par rakho.
+Aakhri cheez: increment. `count++` ka matlab hai `count` ki value ek badha do. Yeh `count = count + 1;` ka chhota roop hai.
 
 ## Example
 
-Pehle dekho ki `/` aur `%` `100` rupaye ko `3` logon mein kaise baantte hain.
+Ab poora program. Har line ka jawab output me dekho.
 
-```java SplitBill.java run
-public class SplitBill {
+```java Operators.java run
+public class Operators {
+        // chhota program, output neeche hai
     public static void main(String[] args) {
-        // int division drops the fraction; % keeps the remainder
-        int rupees = 100;
-        int people = 3;
-        System.out.println(rupees / people);
-        System.out.println(rupees % people);
+        int a = 17;
+        int b = 5;
+
+        System.out.println(a + b);
+        System.out.println(a - b);
+        System.out.println(a * b);
+        System.out.println(a / b);
+        System.out.println(a % b);
+        System.out.println(17.0 / 5);
+
+        System.out.println(a > b);
+        System.out.println(a == b);
+
+        int count = 10;
+        count++;
+        System.out.println(count);
     }
 }
 ```
 
-**Expected output**
-
 ```output
-33
-1
-```
-
-Har kisi ko `33` milta hai aur `1` rupaya bachta hai (`33 * 3 + 1 = 100`).
-
-Ab `a++` (purani value) aur `++c` (nayi value) ka farak dekho.
-
-```java IncrementDemo.java run
-public class IncrementDemo {
-    public static void main(String[] args) {
-        // a++ returns the old value; ++c returns the new one
-        int a = 5;
-        int b = a++;
-        int c = 5;
-        int d = ++c;
-        System.out.println(b);
-        System.out.println(a);
-        System.out.println(d);
-        System.out.println(c);
-    }
-}
-```
-
-**Expected output**
-
-```output
-5
-6
-6
-6
-```
-
-Dekho `b` ko `a` ke `6` banne se pehle `5` mila, aur `d` ko `c` ke `6` banne ke baad `6` mila.
-
-Aakhir mein `&&` short-circuiting aur `&` eager evaluation ko test karte hain.
-
-```java AndDemo.java run
-public class AndDemo {
-    public static void main(String[] args) {
-        // && skips the right side; & does not
-        int hits = 0;
-        boolean lazy = false && (++hits > 0);
-        System.out.println(lazy);
-        System.out.println(hits);
-        boolean eager = false & (++hits > 0);
-        System.out.println(eager);
-        System.out.println(hits);
-    }
-}
-```
-
-**Expected output**
-
-```output
-false
-0
-false
-1
-```
-
-`&&` ne `++hits` skip kiya isliye `hits` `0` raha; `&` ne right side chalayi aur `hits` `1` ho gaya.
-
-Ab paanchon compound operators (`+=`, `-=`, `*=`, `/=`, `%=`) aur floating-point vs caught integer division-by-zero dekho.
-
-```java CompoundAndZero.java run
-public class CompoundAndZero {
-    public static void main(String[] args) {
-        // Compound assignments update the variable in place
-        int balance = 100;
-        balance += 20;
-        balance -= 10;
-        balance *= 2;
-        balance /= 5;
-        balance %= 7;
-        System.out.println(balance);
-
-        // Compound assignment includes an implicit cast to the left-hand type
-        int whole = 10;
-        whole += 2.5;
-        System.out.println(whole);
-
-        // Floating-point vs integer division by zero
-        System.out.println(1.0 / 0.0);
-        System.out.println(0.0 / 0.0);
-        System.out.println(-7 % 3);
-        int zero = 0;
-        try {
-            System.out.println(10 / zero);
-        } catch (ArithmeticException e) {
-            System.out.println("int / 0 caught");
-        }
-    }
-}
-```
-
-**Expected output**
-
-```output
-2
+22
 12
-Infinity
-NaN
--1
-int / 0 caught
+85
+3
+2
+3.4
+true
+false
+11
 ```
 
-`balance` step by step `120 -> 110 -> 220 -> 44 -> 2` banta hai, aur `whole += 2.5` implicitly `int` mein cast hokar `12` print karta hai. Phir `1.0 / 0.0` `Infinity`, `0.0 / 0.0` `NaN`, aur `-7 % 3` `-1` (sign dividend `-7` ko follow karta hai) print karta hai, jabki `10 / zero` `ArithmeticException` throw karta hai jise `catch` block sambhal leta hai (`try/catch` ch27 me detail me hai, abhi sirf naam yaad rakho).
+Har line ka matlab:
 
-### Khud try karo
-
-`2 + 3 * 4` kya hoga, aur `(2 + 3) * 4` kya hoga?
-
-:::answer
-`2 + 3 * 4` `14` hoga kyunki `*` `+` se pehle chalta hai. `(2 + 3) * 4` mein parentheses lagane se addition pehle hota hai aur `20` milta hai.
-:::
+- `int a = 17;` aur `int b = 5;` — do variable bane, `a` me `17` aur `b` me `5`.
+- `System.out.println(a + b);` — `17 + 5` hua, `22` print hua. `a` aur `b` ki value nahi badli.
+- Agli do lines `17 - 5` se `12` aur `17 * 5` se `85` print karti hain.
+- `System.out.println(a / b);` — dono `int` hain, isliye `3` print hua. Decimal hissa kat gaya.
+- `System.out.println(a % b);` — bacha hua hissa `2` print hua.
+- `System.out.println(17.0 / 5);` — ek number decimal hai, isliye poora jawab `3.4` print hua.
+- `System.out.println(a > b);` — `17` bada hai `5` se, isliye `true` print hua.
+- `System.out.println(a == b);` — `17` aur `5` barabar nahi hain, isliye `false` print hua.
+- `int count = 10;` phir `count++;` — `count` ek badh kar `11` ho gaya.
+- `System.out.println(count);` — `11` print hua.
 
 ## Common mistakes
 
-- `int / int` se decimal ki ummeed rakhna—`100 / 3` `33` ban jaata hai; fraction chahiye to ek operand ko `double` mein cast karo.
-- Akeli line mein `cups + 1;` likhna—`cups++;` ke ulat yeh valid Java statement nahi hai aur compile hi nahi hota (`error: not a statement`); variable update karne ke liye `cups += 1;` ya `cups = cups + 1;` likho.
-- `==` ki jagah `=` lagana—`=` assignment hai, `==` primitives (aur objects par reference identity) compare karta hai.
-- `double` money ko `==` se compare karna. Floating-point rounding se galti hoti hai, isliye paise ko `int` ya `long` mein store karo.
+- `17 / 5` se `3.4` ki ummeed karna. Dono `int` hain to jawab `3` hi milega. Decimal chahiye to `17.0 / 5` likho.
+- Check karne ki jagah `=` likh dena. `a = 5` value daalta hai. Check karne ke liye `a == 5` likho.
+- `%` ko percent samajhna. `%` bhaag ke baad bacha hua hissa deta hai, jaise `17 % 5` se `2`.
 
 ## Summary
 
-- Binary operators original variables ko badle bina nayi values compute karte hain jab tak `=` ya compound assignments (`+=`, `-=`, `*=`, `/=`, `%=`) se assign na karo.
-- `*`, `/`, aur `%` `+` aur `-` se pehle chalte hain; custom order ke liye parentheses lagao.
-- Integer division (`/`) zero ki taraf truncate karta hai aur `%` remainder deta hai (sign dividend ko follow karta hai, jaise `-7 % 3 == -1`); `int / 0` `ArithmeticException` deta hai, jabki `1.0 / 0.0` `Infinity` aur `0.0 / 0.0` `NaN` deta hai.
-- `&&` aur `||` left side se result decide hone par short-circuit karte hain, jo null checks ko safe rakhta hai.
-- `i++` badhane se pehle purani value deta hai; `++i` badhane ke baad nayi value deta hai.
+- `+`, `-`, `*`, `/` aur `%` hisaab wale operator hain.
+- Do `int` ka bhaag `int` deta hai, decimal hissa kat jata hai.
+- `%` bhaag ke baad bacha hua hissa deta hai.
+- Compare wale operator ka jawab `true` ya `false` hota hai.
+- `=` value daalta hai, `==` barabar hai ya nahi check karta hai, aur `count++` value ek badhata hai.
 
 ## Practice
 
-1. Teen dost `int` math se 200 rupaye baantte hain. Har kisi ko kitna milega (`200 / 3`), aur kitna bachega (`200 % 3`)?
+1. Khud try karo: `int x = 20;` aur `int y = 6;` lo. `x / y`, `x % y` aur `x > y` print karo. Pehle kagaz par jawab likho, phir program chala kar milao.
 
 :::answer
-Har kisi ko `66` rupaye milenge (`200 / 3`), aur `2` rupaye bachenge (`200 % 3`).
+```java TryOps.java run
+public class TryOps {
+    public static void main(String[] args) {
+        // khud try wala program
+        int x = 20;
+        int y = 6;
+        System.out.println(x / y);
+        System.out.println(x % y);
+        System.out.println(x > y);
+    }
+}
+```
+
+```output
+3
+2
+true
+```
+
+Output teen lines me aayega: `3`, phir `2`, phir `true`. `20 / 6` me decimal kata, isliye `3`. `6` teen baar gaya, `2` bacha.
 :::
 
 ## Interview Q&A
 
 :::qa
-Integer division fractional part ke saath kya karta hai?
+`17 / 5` ka jawab Java me `3` kyun aata hai?
 ---
-Woh zero ki taraf truncate karta hai—`100 / 3` `33` deta hai, `33.333` ya `34` nahi. Remainder ke liye `%` use karo, ya decimal ke liye `double` mein cast karo.
+Dono number `int` hain. Do `int` ka bhaag `int` deta hai aur decimal hissa kat jata hai. `17.0 / 5` likhne se `3.4` milega.
 :::
 
 :::qa
-Booleans par && aur & mein kya farak hai?
+`=` aur `==` me kya farak hai?
 ---
-`&&` short-circuit karta hai: agar left side `false` hai to right side nahi chalti. `&` hamesha dono sides chalata hai (aur integers par `&` bitwise AND hota hai).
+`=` value daalta hai. `==` check karta hai ki do values barabar hain ya nahi, aur jawab `true` ya `false` deta hai.
 :::
 
 :::qa
-i++ aur ++i mein kya farak hai?
+`%` operator kya karta hai?
 ---
-`i++` (post-increment) pehle `i` ki purani value deta hai phir `i` badhata hai. `++i` (pre-increment) pehle `i` badhata hai aur phir nayi value deta hai.
+Bhaag ke baad bacha hua hissa deta hai. `17 % 5` ka jawab `2` hai. Value daalte time hamesha ek `=` use karo, check karte time do.
 :::
-
-:::qa
-Agar akeli line mein cups + 1; likh dein to kya hota hai?
----
-Code `error: not a statement` dekar compile hi nahi hota (`cups++;` ke ulat). Aur agar `System.out.println(cups + 1)` jaise valid call ke andar likho, tab bhi `cups` khud nahi badalta jab tak `cups = cups + 1;` ya `cups += 1;` se wapas assign na karo.
-:::
-
-### Interview me ye bolo:
-
-- "Do `int` values ka division `7 / 2` fraction hata kar `3` deta hai, aur integer ko `0` se divide karne par `ArithmeticException` aata hai."
-- "Short-circuit `&&` aur `||` mein agar left side se result tay ho jaaye, to right side evaluate hi nahi hoti."
-- "Compound operators `+=`, `-=`, `*=`, `/=`, aur `%=` variable ko update karte waqt left-hand type mein implicit cast bhi laga dete hain."

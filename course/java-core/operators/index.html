@@ -121,8 +121,8 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 6 of 68</p>
       <p class="lede">Operators purani values se nayi values compute karte hain—integer division, remainder, precedence, short-circuiting, aur increments.</p>
       <ul class="meta">
-        <li>8 min read</li>
-        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho." aria-label="✓ CI me verified: Java ×4 run (JDK 21). Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.">✓ CI me verified: Java ×4 run (JDK 21)</a></li>
+        <li>4 min read</li>
+        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho." aria-label="✓ CI me verified: Java ×3 run (JDK 21). Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.">✓ CI me verified: Java ×3 run (JDK 21)</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=operators">operators</a> <a class="tag" href="../../../search/?tag=arithmetic">arithmetic</a> <a class="tag" href="../../../search/?tag=remainder">remainder</a></li>
       </ul>
@@ -147,136 +147,79 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-whole-numbers-divide-karna-vs-remainder-nikalna">Whole numbers divide karna vs remainder nikalna</a></li><li><a href="#hi-assignment-compound-operators-aur-comparison">Assignment, compound operators, aur comparison</a></li><li><a href="#hi-short-circuiting-aur-increment-ka-order">Short-circuiting aur increment ka order</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Calculator par <code>+</code> ya <code>×</code> ka nishan batata hai ki do numbers ke saath karna kya hai, aur kuch nishan doosron se pehle chalte hain. Java ke operators bhi wahi nishan hain: woh values par kaam karte hain, aur unka order hi jawab tay karta hai.</p>
-<p>Socho aap Java mein <code>int</code> use karke <code>100</code> rupaye ko <code>3</code> logon mein baant rahe ho. <code>100 / 3</code> karne par <code>33</code> milta hai—koi warning nahi, koi error nahi, Java chupchaap baaki hissa uda deta hai. Agar yeh kisi billing ya settlement job mein ho gaya, to aapki hisaab-kitaab ki sheet bina kisi log ke 1 rupaya kam dikhayegi. Isi tarah discount formula mein parentheses bhoolne par <code>*</code> <code>+</code> se pehle chal jaata hai aur galat amount calculate ho jaata hai.</p>
-<p>Ek baar aap samajh jao ki Java operators ko kaise evaluate karta hai, to aap in silent rounding bugs se bach sakte ho aur <code>user != null &amp;&amp; user.isActive()</code> jaise null-safe checks aaram se likh sakte ho.</p>
+<p>Values store karna kaafi nahi hai. Unse hisaab bhi karna padta hai: total, average, bacha hua paisa. Aur yeh bhi check karna padta hai ki ek number dusre se bada hai ya barabar. Yeh kaam operators karte hain. Is chapter me sirf roz wale operators hain.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong>Operator</strong> existing variables ya literals se ek nayi value compute karta hai. Dhyan rakhna ki binary arithmetic operators original variables ko tab tak nahi badalte jab tak aap result wapas <code>=</code> ya compound assignment operators (<code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>) se assign na karo.</p>
-<p>Precedence ke hisaab se <code>*</code>, <code>/</code>, aur <code>%</code> hamesha <code>+</code> aur <code>-</code> se pehle chalte hain. Comparisons (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;=</code>) aur logical operators (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>) hamesha <code>boolean</code> return karte hain.</p>
+<p>Operator ek nishan hai jo values par kaam karke nayi value banata hai. <code>+</code> jodta hai, <code>-</code> ghatata hai, <code>*</code> guna karta hai, <code>/</code> bhaag deta hai aur <code>%</code> bhaag ke baad bacha hua hissa deta hai. Kuch operator do values ko compare karte hain aur jawab <code>true</code> ya <code>false</code> dete hain. <code>=</code> value daalta hai. <code>==</code> check karta hai ki do values barabar hain ya nahi. Yeh dono alag hain, aur yahi sabse zyada confuse karta hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-whole-numbers-divide-karna-vs-remainder-nikalna"><a href="#hi-whole-numbers-divide-karna-vs-remainder-nikalna" tabindex="-1">Whole numbers divide karna vs remainder nikalna</a></h3>
-<p>Java mein do <code>int</code> values ko divide karne par result bhi <code>int</code> hi aata hai. Agar aapko bacha hua hissa chahiye, to <code>%</code> (modulo/remainder) use karo.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>/</code> (Division)</th><th scope="col"><code>%</code> (Remainder / Modulo)</th></tr></thead><tbody><tr><th scope="row">Kya karta hai</th><td>Whole-number quotient</td><td>Integer division ke baad bacha hissa</td></tr><tr><th scope="row">Example</th><td><code>100 / 3</code> -&gt; <code>33</code></td><td><code>100 % 3</code> -&gt; <code>1</code></td></tr><tr><th scope="row">Kab use karo</th><td>Per-person share, page counts</td><td>Bacha hua rupaya, even/odd (<code>n % 2 == 0</code>)</td></tr><tr><th scope="row">Common pitfall</th><td>Do <code>int</code>s se <code>33.333</code> ki ummeed</td><td><code>%</code> ko &quot;percent&quot; samajh lena</td></tr></tbody></table></div>
-<p>Ab dekho hota kya hai: agar aapko sach mein <code>33.333...</code> chahiye, to <code>/</code> ke kam se kam ek side <code>double</code> hona zaroori hai (jaise <code>100.0 / 3</code>). Warna Java zero ki taraf truncate kar deta hai. Negative numbers ke liye <code>%</code> ka sign hamesha <strong>dividend</strong> (left operand) ko follow karta hai: <code>-7 % 3</code> <code>-1</code> deta hai, jabki <code>7 % -3</code> <code>1</code> deta hai.</p>
-<p>Zero se divide karne par integers aur floating-point ka behavior bhi bilkul alag hota hai:</p>
-<ul><li><strong>Integer division ya remainder by zero</strong> (<code>10 / 0</code> ya <code>10 % 0</code>) runtime par seedha <code>ArithmeticException</code> throw karta hai.</li><li><strong>Floating-point division by zero</strong> exception throw karne ke bajay IEEE 754 follow karta hai: <code>1.0 / 0.0</code> <code>Infinity</code> deta hai (<code>-1.0 / 0.0</code> <code>-Infinity</code>), aur <code>0.0 / 0.0</code> <code>NaN</code> (&quot;Not a Number&quot;) deta hai.</li></ul>
-<h3 id="hi-assignment-compound-operators-aur-comparison"><a href="#hi-assignment-compound-operators-aur-comparison" tabindex="-1">Assignment, compound operators, aur comparison</a></h3>
-<p>Ek single <code>=</code> variable mein value daalta hai (<code>roll = 18;</code>), jabki <code>==</code> do primitive values ko compare karta hai (<code>roll == 18</code>) ya objects ke reference equality check karta hai. Kisi variable ko uski current value se update karne ke liye Java mein paanch arithmetic <strong>compound assignment operators</strong> hain: <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, aur <code>%=</code> (jaise <code>balance += 20</code>, <code>balance -= 10</code>, <code>balance *= 2</code>, <code>balance /= 5</code>, <code>balance %= 7</code>). <code>x = x + 2.5;</code> (agar <code>x</code> <code>int</code> ho) ke ulat, compound assignment left-hand type mein <strong>implicit cast</strong> bhi kar deta hai—isliye <code>int x = 10; x += 2.5;</code> compile ho jaata hai aur <code>x</code> truncate hokar <code>12</code> ban jaata hai. Ek bada misconception yaad rakhna: akeli line mein <code>cups + 1;</code> likhna &quot;compute karke discard&quot; nahi karta—Java mein <code>cups + 1;</code> valid standalone statement hi nahi hai aur <code>error: not a statement</code> dekar compile fail ho jaata hai (<code>cups++;</code> ya <code>cups += 1;</code> ke ulat).</p>
-<p>Backend projects mein ek rule hamesha yaad rakhna: paise ke liye <code>double</code> par <code>==</code> kabhi mat lagao. Floating-point numbers mein chhota-mota rounding drift hota hai, isliye currency ko whole paise (<code>int</code> ya <code>long</code>) mein rakhna safe rehta hai.</p>
-<h3 id="hi-short-circuiting-aur-increment-ka-order"><a href="#hi-short-circuiting-aur-increment-ka-order" tabindex="-1">Short-circuiting aur increment ka order</a></h3>
-<p>Production Java mein aapko har jagah <code>&amp;&amp;</code> dikhega, aur <code>&amp;</code> ke bajaye isi ko use karne ki ek solid wajah hai. Jab <code>&amp;&amp;</code> ka left side <code>false</code> hota hai, to Java right side ko check hi nahi karta. Isi wajah se <code>user != null &amp;&amp; user.isActive()</code> safe hai—agar <code>user</code> <code>null</code> hua, to <code>user.isActive()</code> chalega hi nahi aur <code>NullPointerException</code> nahi aayega. Lekin <code>&amp;</code> hamesha dono sides evaluate karta hai.</p>
-<p>Rahi baat <code>i++</code> vs <code>++i</code> ki, to <code>i++</code> (post-increment) pehle purani value deta hai aur phir <code>1</code> badhata hai, jabki <code>++i</code> (pre-increment) pehle <code>1</code> badhata hai aur phir nayi value deta hai. Real code mein inhein ek hi expression mein mat uljhao—clean readability ke liye increment alag line par rakho.</p>
+<p>Pehle hisaab wale operator. Maan lo <code>a</code> me <code>17</code> hai aur <code>b</code> me <code>5</code> hai:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Code</th><th scope="col">Matlab</th><th scope="col">Jawab</th></tr></thead><tbody><tr><th scope="row"><code>a + b</code></th><td>Jod</td><td><code>22</code></td></tr><tr><th scope="row"><code>a - b</code></th><td>Ghatao</td><td><code>12</code></td></tr><tr><th scope="row"><code>a * b</code></th><td>Guna</td><td><code>85</code></td></tr><tr><th scope="row"><code>a / b</code></th><td>Bhaag</td><td><code>3</code></td></tr><tr><th scope="row"><code>a % b</code></th><td>Bacha hua hissa</td><td><code>2</code></td></tr></tbody></table></div>
+<p><code>a / b</code> par ruko. <code>17 / 5</code> ka asli jawab <code>3.4</code> hai, lekin Java ne <code>3</code> diya. Kyun? Kyunki <code>a</code> aur <code>b</code> dono <code>int</code> hain. Do <code>int</code> ka bhaag hamesha <code>int</code> deta hai. Decimal wala hissa kat jata hai, round nahi hota. Decimal jawab chahiye to ek number ko decimal me likho: <code>17.0 / 5</code> se <code>3.4</code> milega.</p>
+<p><code>a % b</code> ka matlab percent nahi hai. <code>17</code> ko <code>5</code> se bhaag do: <code>5</code> teen baar jata hai, <code>15</code> hua, <code>2</code> bach gaya. Wahi bacha hua <code>2</code> jawab hai.</p>
+<p>Ab compare wale operator. Inka jawab hamesha <code>true</code> ya <code>false</code> hota hai:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Code</th><th scope="col">Matlab</th><th scope="col"><code>a = 17</code>, <code>b = 5</code> par jawab</th></tr></thead><tbody><tr><th scope="row"><code>a &gt; b</code></th><td><code>a</code> bada hai?</td><td><code>true</code></td></tr><tr><th scope="row"><code>a &lt; b</code></th><td><code>a</code> chhota hai?</td><td><code>false</code></td></tr><tr><th scope="row"><code>a == b</code></th><td>Dono barabar hain?</td><td><code>false</code></td></tr><tr><th scope="row"><code>a != b</code></th><td>Dono alag hain?</td><td><code>true</code></td></tr></tbody></table></div>
+<p><code>=</code> aur <code>==</code> ka farak pakka kar lo. <code>a = 5;</code> ka matlab hai <code>a</code> me <code>5</code> daal do. <code>a == 5</code> ka matlab hai check karo, kya <code>a</code> me <code>5</code> hai? Ek value badalta hai, dusra sirf sawal poochhta hai.</p>
+<p>Aakhri cheez: increment. <code>count++</code> ka matlab hai <code>count</code> ki value ek badha do. Yeh <code>count = count + 1;</code> ka chhota roop hai.</p>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle dekho ki <code>/</code> aur <code>%</code> <code>100</code> rupaye ko <code>3</code> logon mein kaise baantte hain.</p>
-<figure class="code"><figcaption><span>SplitBill.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SplitBill {
+<p>Ab poora program. Har line ka jawab output me dekho.</p>
+<figure class="code"><figcaption><span>Operators.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Operators {
+        <span class="tok-c">// chhota program, output neeche hai</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// int division drops the fraction; % keeps the remainder</span>
-        <span class="tok-k">int</span> rupees = <span class="tok-n">100</span>;
-        <span class="tok-k">int</span> people = <span class="tok-n">3</span>;
-        System.out.println(rupees / people);
-        System.out.println(rupees % people);
-    }
-}</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>33
-1</code></pre></figure>
-<p>Har kisi ko <code>33</code> milta hai aur <code>1</code> rupaya bachta hai (<code>33 * 3 + 1 = 100</code>).</p>
-<p>Ab <code>a++</code> (purani value) aur <code>++c</code> (nayi value) ka farak dekho.</p>
-<figure class="code"><figcaption><span>IncrementDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> IncrementDemo {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// a++ returns the old value; ++c returns the new one</span>
-        <span class="tok-k">int</span> a = <span class="tok-n">5</span>;
-        <span class="tok-k">int</span> b = a++;
-        <span class="tok-k">int</span> c = <span class="tok-n">5</span>;
-        <span class="tok-k">int</span> d = ++c;
-        System.out.println(b);
-        System.out.println(a);
-        System.out.println(d);
-        System.out.println(c);
-    }
-}</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>5
-6
-6
-6</code></pre></figure>
-<p>Dekho <code>b</code> ko <code>a</code> ke <code>6</code> banne se pehle <code>5</code> mila, aur <code>d</code> ko <code>c</code> ke <code>6</code> banne ke baad <code>6</code> mila.</p>
-<p>Aakhir mein <code>&amp;&amp;</code> short-circuiting aur <code>&amp;</code> eager evaluation ko test karte hain.</p>
-<figure class="code"><figcaption><span>AndDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AndDemo {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// &amp;&amp; skips the right side; &amp; does not</span>
-        <span class="tok-k">int</span> hits = <span class="tok-n">0</span>;
-        <span class="tok-k">boolean</span> lazy = <span class="tok-l">false</span> &amp;&amp; (++hits &gt; <span class="tok-n">0</span>);
-        System.out.println(lazy);
-        System.out.println(hits);
-        <span class="tok-k">boolean</span> eager = <span class="tok-l">false</span> &amp; (++hits &gt; <span class="tok-n">0</span>);
-        System.out.println(eager);
-        System.out.println(hits);
-    }
-}</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
-0
-false
-1</code></pre></figure>
-<p><code>&amp;&amp;</code> ne <code>++hits</code> skip kiya isliye <code>hits</code> <code>0</code> raha; <code>&amp;</code> ne right side chalayi aur <code>hits</code> <code>1</code> ho gaya.</p>
-<p>Ab paanchon compound operators (<code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>) aur floating-point vs caught integer division-by-zero dekho.</p>
-<figure class="code"><figcaption><span>CompoundAndZero.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CompoundAndZero {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// Compound assignments update the variable in place</span>
-        <span class="tok-k">int</span> balance = <span class="tok-n">100</span>;
-        balance += <span class="tok-n">20</span>;
-        balance -= <span class="tok-n">10</span>;
-        balance *= <span class="tok-n">2</span>;
-        balance /= <span class="tok-n">5</span>;
-        balance %= <span class="tok-n">7</span>;
-        System.out.println(balance);
+        <span class="tok-k">int</span> a = <span class="tok-n">17</span>;
+        <span class="tok-k">int</span> b = <span class="tok-n">5</span>;
 
-        <span class="tok-c">// Compound assignment includes an implicit cast to the left-hand type</span>
-        <span class="tok-k">int</span> whole = <span class="tok-n">10</span>;
-        whole += <span class="tok-n">2.5</span>;
-        System.out.println(whole);
+        System.out.println(a + b);
+        System.out.println(a - b);
+        System.out.println(a * b);
+        System.out.println(a / b);
+        System.out.println(a % b);
+        System.out.println(<span class="tok-n">17.0</span> / <span class="tok-n">5</span>);
 
-        <span class="tok-c">// Floating-point vs integer division by zero</span>
-        System.out.println(<span class="tok-n">1.0</span> / <span class="tok-n">0.0</span>);
-        System.out.println(<span class="tok-n">0.0</span> / <span class="tok-n">0.0</span>);
-        System.out.println(-<span class="tok-n">7</span> % <span class="tok-n">3</span>);
-        <span class="tok-k">int</span> zero = <span class="tok-n">0</span>;
-        <span class="tok-k">try</span> {
-            System.out.println(<span class="tok-n">10</span> / zero);
-        } <span class="tok-k">catch</span> (ArithmeticException e) {
-            System.out.println(<span class="tok-s">&quot;int / 0 caught&quot;</span>);
-        }
+        System.out.println(a &gt; b);
+        System.out.println(a == b);
+
+        <span class="tok-k">int</span> count = <span class="tok-n">10</span>;
+        count++;
+        System.out.println(count);
     }
 }</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>22
 12
-Infinity
-NaN
--1
-int / 0 caught</code></pre></figure>
-<p><code>balance</code> step by step <code>120 -&gt; 110 -&gt; 220 -&gt; 44 -&gt; 2</code> banta hai, aur <code>whole += 2.5</code> implicitly <code>int</code> mein cast hokar <code>12</code> print karta hai. Phir <code>1.0 / 0.0</code> <code>Infinity</code>, <code>0.0 / 0.0</code> <code>NaN</code>, aur <code>-7 % 3</code> <code>-1</code> (sign dividend <code>-7</code> ko follow karta hai) print karta hai, jabki <code>10 / zero</code> <code>ArithmeticException</code> throw karta hai jise <code>catch</code> block sambhal leta hai (<code>try/catch</code> ch27 me detail me hai, abhi sirf naam yaad rakho).</p>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p><code>2 + 3 * 4</code> kya hoga, aur <code>(2 + 3) * 4</code> kya hoga?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>2 + 3 * 4</code> <code>14</code> hoga kyunki <code>*</code> <code>+</code> se pehle chalta hai. <code>(2 + 3) * 4</code> mein parentheses lagane se addition pehle hota hai aur <code>20</code> milta hai.</p></div></details>
+85
+3
+2
+3.4
+true
+false
+11</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>int a = 17;</code> aur <code>int b = 5;</code> — do variable bane, <code>a</code> me <code>17</code> aur <code>b</code> me <code>5</code>.</li><li><code>System.out.println(a + b);</code> — <code>17 + 5</code> hua, <code>22</code> print hua. <code>a</code> aur <code>b</code> ki value nahi badli.</li><li>Agli do lines <code>17 - 5</code> se <code>12</code> aur <code>17 * 5</code> se <code>85</code> print karti hain.</li><li><code>System.out.println(a / b);</code> — dono <code>int</code> hain, isliye <code>3</code> print hua. Decimal hissa kat gaya.</li><li><code>System.out.println(a % b);</code> — bacha hua hissa <code>2</code> print hua.</li><li><code>System.out.println(17.0 / 5);</code> — ek number decimal hai, isliye poora jawab <code>3.4</code> print hua.</li><li><code>System.out.println(a &gt; b);</code> — <code>17</code> bada hai <code>5</code> se, isliye <code>true</code> print hua.</li><li><code>System.out.println(a == b);</code> — <code>17</code> aur <code>5</code> barabar nahi hain, isliye <code>false</code> print hua.</li><li><code>int count = 10;</code> phir <code>count++;</code> — <code>count</code> ek badh kar <code>11</code> ho gaya.</li><li><code>System.out.println(count);</code> — <code>11</code> print hua.</li></ul>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li><code>int / int</code> se decimal ki ummeed rakhna—<code>100 / 3</code> <code>33</code> ban jaata hai; fraction chahiye to ek operand ko <code>double</code> mein cast karo.</li><li>Akeli line mein <code>cups + 1;</code> likhna—<code>cups++;</code> ke ulat yeh valid Java statement nahi hai aur compile hi nahi hota (<code>error: not a statement</code>); variable update karne ke liye <code>cups += 1;</code> ya <code>cups = cups + 1;</code> likho.</li><li><code>==</code> ki jagah <code>=</code> lagana—<code>=</code> assignment hai, <code>==</code> primitives (aur objects par reference identity) compare karta hai.</li><li><code>double</code> money ko <code>==</code> se compare karna. Floating-point rounding se galti hoti hai, isliye paise ko <code>int</code> ya <code>long</code> mein store karo.</li></ul>
+<ul><li><code>17 / 5</code> se <code>3.4</code> ki ummeed karna. Dono <code>int</code> hain to jawab <code>3</code> hi milega. Decimal chahiye to <code>17.0 / 5</code> likho.</li><li>Check karne ki jagah <code>=</code> likh dena. <code>a = 5</code> value daalta hai. Check karne ke liye <code>a == 5</code> likho.</li><li><code>%</code> ko percent samajhna. <code>%</code> bhaag ke baad bacha hua hissa deta hai, jaise <code>17 % 5</code> se <code>2</code>.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Binary operators original variables ko badle bina nayi values compute karte hain jab tak <code>=</code> ya compound assignments (<code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>) se assign na karo.</li><li><code>*</code>, <code>/</code>, aur <code>%</code> <code>+</code> aur <code>-</code> se pehle chalte hain; custom order ke liye parentheses lagao.</li><li>Integer division (<code>/</code>) zero ki taraf truncate karta hai aur <code>%</code> remainder deta hai (sign dividend ko follow karta hai, jaise <code>-7 % 3 == -1</code>); <code>int / 0</code> <code>ArithmeticException</code> deta hai, jabki <code>1.0 / 0.0</code> <code>Infinity</code> aur <code>0.0 / 0.0</code> <code>NaN</code> deta hai.</li><li><code>&amp;&amp;</code> aur <code>||</code> left side se result decide hone par short-circuit karte hain, jo null checks ko safe rakhta hai.</li><li><code>i++</code> badhane se pehle purani value deta hai; <code>++i</code> badhane ke baad nayi value deta hai.</li></ul>
+<ul><li><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> aur <code>%</code> hisaab wale operator hain.</li><li>Do <code>int</code> ka bhaag <code>int</code> deta hai, decimal hissa kat jata hai.</li><li><code>%</code> bhaag ke baad bacha hua hissa deta hai.</li><li>Compare wale operator ka jawab <code>true</code> ya <code>false</code> hota hai.</li><li><code>=</code> value daalta hai, <code>==</code> barabar hai ya nahi check karta hai, aur <code>count++</code> value ek badhata hai.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../reading-input/"><strong>Input Read Karna</strong></a> — Scanner standard input se lines aur numbers padhta hai, aur nextInt() ke baad bache newline ko handle karna zaroori hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li>Teen dost <code>int</code> math se 200 rupaye baantte hain. Har kisi ko kitna milega (<code>200 / 3</code>), aur kitna bachega (<code>200 % 3</code>)?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Har kisi ko <code>66</code> rupaye milenge (<code>200 / 3</code>), aur <code>2</code> rupaye bachenge (<code>200 % 3</code>).</p></div></details>
+<ol><li>Khud try karo: <code>int x = 20;</code> aur <code>int y = 6;</code> lo. <code>x / y</code>, <code>x % y</code> aur <code>x &gt; y</code> print karo. Pehle kagaz par jawab likho, phir program chala kar milao.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code"><figcaption><span>TryOps.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TryOps {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        <span class="tok-k">int</span> x = <span class="tok-n">20</span>;
+        <span class="tok-k">int</span> y = <span class="tok-n">6</span>;
+        System.out.println(x / y);
+        System.out.println(x % y);
+        System.out.println(x &gt; y);
+    }
+}</code></pre></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
+2
+true</code></pre></figure>
+<p>Output teen lines me aayega: <code>3</code>, phir <code>2</code>, phir <code>true</code>. <code>20 / 6</code> me decimal kata, isliye <code>3</code>. <code>6</code> teen baar gaya, <code>2</code> bacha.</p></div></details>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Integer division fractional part ke saath kya karta hai?</summary><div class="qa__a prose"><p>Woh zero ki taraf truncate karta hai—<code>100 / 3</code> <code>33</code> deta hai, <code>33.333</code> ya <code>34</code> nahi. Remainder ke liye <code>%</code> use karo, ya decimal ke liye <code>double</code> mein cast karo.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Booleans par &amp;&amp; aur &amp; mein kya farak hai?</summary><div class="qa__a prose"><p><code>&amp;&amp;</code> short-circuit karta hai: agar left side <code>false</code> hai to right side nahi chalti. <code>&amp;</code> hamesha dono sides chalata hai (aur integers par <code>&amp;</code> bitwise AND hota hai).</p></div></details>
-<details class="note qa" id="hi-q3"><summary>i++ aur ++i mein kya farak hai?</summary><div class="qa__a prose"><p><code>i++</code> (post-increment) pehle <code>i</code> ki purani value deta hai phir <code>i</code> badhata hai. <code>++i</code> (pre-increment) pehle <code>i</code> badhata hai aur phir nayi value deta hai.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Agar akeli line mein cups + 1; likh dein to kya hota hai?</summary><div class="qa__a prose"><p>Code <code>error: not a statement</code> dekar compile hi nahi hota (<code>cups++;</code> ke ulat). Aur agar <code>System.out.println(cups + 1)</code> jaise valid call ke andar likho, tab bhi <code>cups</code> khud nahi badalta jab tak <code>cups = cups + 1;</code> ya <code>cups += 1;</code> se wapas assign na karo.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Do <code>int</code> values ka division <code>7 / 2</code> fraction hata kar <code>3</code> deta hai, aur integer ko <code>0</code> se divide karne par <code>ArithmeticException</code> aata hai.&quot;</li><li>&quot;Short-circuit <code>&amp;&amp;</code> aur <code>||</code> mein agar left side se result tay ho jaaye, to right side evaluate hi nahi hoti.&quot;</li><li>&quot;Compound operators <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, aur <code>%=</code> variable ko update karte waqt left-hand type mein implicit cast bhi laga dete hain.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary><code>17 / 5</code> ka jawab Java me <code>3</code> kyun aata hai?</summary><div class="qa__a prose"><p>Dono number <code>int</code> hain. Do <code>int</code> ka bhaag <code>int</code> deta hai aur decimal hissa kat jata hai. <code>17.0 / 5</code> likhne se <code>3.4</code> milega.</p></div></details>
+<details class="note qa" id="hi-q2"><summary><code>=</code> aur <code>==</code> me kya farak hai?</summary><div class="qa__a prose"><p><code>=</code> value daalta hai. <code>==</code> check karta hai ki do values barabar hain ya nahi, aur jawab <code>true</code> ya <code>false</code> deta hai.</p></div></details>
+<details class="note qa" id="hi-q3"><summary><code>%</code> operator kya karta hai?</summary><div class="qa__a prose"><p>Bhaag ke baad bacha hua hissa deta hai. <code>17 % 5</code> ka jawab <code>2</code> hai. Value daalte time hamesha ek <code>=</code> use karo, check karte time do.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../variables/"><span>Pichla</span><strong>Variables aur Types</strong></a><a class="pager__next" href="../reading-input/"><span>Agla</span><strong>Input Read Karna</strong></a></nav>
     </div>
@@ -284,8 +227,8 @@ int / 0 caught</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 6 of 68</p>
       <p class="lede">Operators compute new values from existing ones—covering integer division, remainder, precedence, short-circuiting, and increments.</p>
       <ul class="meta">
-        <li>7 min read</li>
-        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: Java ×4 run (JDK 21). The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: Java ×4 run (JDK 21)</a></li>
+        <li>4 min read</li>
+        <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: Java ×3 run (JDK 21). The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: Java ×3 run (JDK 21)</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=operators">operators</a> <a class="tag" href="../../../search/?tag=arithmetic">arithmetic</a> <a class="tag" href="../../../search/?tag=remainder">remainder</a></li>
       </ul>
@@ -310,136 +253,79 @@ int / 0 caught</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-dividing-whole-numbers-vs-finding-leftovers">Dividing whole numbers vs finding leftovers</a></li><li><a href="#en-assignment-compound-operators-and-comparison">Assignment, compound operators, and comparison</a></li><li><a href="#en-short-circuiting-and-increment-order">Short-circuiting and increment order</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>On a calculator, the <code>+</code> or <code>×</code> symbol says what to do with two numbers, and some symbols act before others. Java's operators are those symbols: they act on values, and the order in which they act decides the answer.</p>
-<p>Say you are splitting a 100-rupee bill across 3 people in Java using <code>int</code>. Dividing <code>100</code> by <code>3</code> gives <code>33</code>—no warning, no exception, Java just quietly drops the remainder. If that happens inside a billing or settlement job, your ledger ends up short by a rupee with zero clues in the logs. Forgetting parentheses around a discount formula causes the same kind of silent bug because <code>*</code> runs before <code>+</code>.</p>
-<p>Once you understand how Java evaluates operators, you avoid those rounding traps and can write null-safe guard checks like <code>user != null &amp;&amp; user.isActive()</code> with confidence.</p>
+<p>Storing values is not enough. You also need to calculate with them: a total, an average, money left over. And you need to check whether one number is bigger than another, or equal to it. Operators do this work. This chapter covers only the operators you will use every day.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>An <strong>operator</strong> takes existing variables or literals and computes a new value from them. Importantly, binary arithmetic operators do not change the original variables unless you assign the result back with <code>=</code> or a compound assignment operator (<code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>).</p>
-<p>Java follows standard precedence rules where <code>*</code>, <code>/</code>, and <code>%</code> execute before <code>+</code> and <code>-</code>. Comparison operators (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;=</code>) and logical operators (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>) always evaluate to a <code>boolean</code>.</p>
+<p>An operator is a symbol that works on values and makes a new value. <code>+</code> adds, <code>-</code> subtracts, <code>*</code> multiplies, <code>/</code> divides, and <code>%</code> gives what is left after division. Some operators compare two values and answer <code>true</code> or <code>false</code>. <code>=</code> puts a value in. <code>==</code> checks whether two values are equal. These two are different, and this is the most common confusion.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-dividing-whole-numbers-vs-finding-leftovers"><a href="#en-dividing-whole-numbers-vs-finding-leftovers" tabindex="-1">Dividing whole numbers vs finding leftovers</a></h3>
-<p>In Java, dividing two <code>int</code> values always produces an <code>int</code>. If you want the leftover amount instead of the quotient, use <code>%</code> (modulo/remainder).</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>/</code> (Division)</th><th scope="col"><code>%</code> (Remainder / Modulo)</th></tr></thead><tbody><tr><th scope="row">What it does</th><td>Whole-number quotient</td><td>Leftover after integer division</td></tr><tr><th scope="row">Example</th><td><code>100 / 3</code> -&gt; <code>33</code></td><td><code>100 % 3</code> -&gt; <code>1</code></td></tr><tr><th scope="row">When to use</th><td>Per-person share, page counts</td><td>Leftover rupee, even/odd (<code>n % 2 == 0</code>)</td></tr><tr><th scope="row">Common pitfall</th><td>Expecting <code>33.333</code> from two <code>int</code>s</td><td>Reading <code>%</code> as &quot;percent&quot;</td></tr></tbody></table></div>
-<p>Here's the catch: if you actually need <code>33.333...</code>, at least one side of <code>/</code> has to be a <code>double</code> (for example, <code>100.0 / 3</code>). Otherwise Java truncates toward zero. For negative numbers, the sign of <code>%</code> follows the <strong>dividend</strong> (left operand): <code>-7 % 3</code> is <code>-1</code>, whereas <code>7 % -3</code> is <code>1</code>.</p>
-<p>Division by zero also behaves very differently between integers and floating-point numbers:</p>
-<ul><li><strong>Integer division or remainder by zero</strong> (<code>10 / 0</code> or <code>10 % 0</code>) immediately throws an <code>ArithmeticException</code> at runtime.</li><li><strong>Floating-point division by zero</strong> follows IEEE 754 rules instead of throwing: <code>1.0 / 0.0</code> produces <code>Infinity</code> (<code>-1.0 / 0.0</code> produces <code>-Infinity</code>), and <code>0.0 / 0.0</code> produces <code>NaN</code> (&quot;Not a Number&quot;).</li></ul>
-<h3 id="en-assignment-compound-operators-and-comparison"><a href="#en-assignment-compound-operators-and-comparison" tabindex="-1">Assignment, compound operators, and comparison</a></h3>
-<p>A single <code>=</code> stores a value into a variable (<code>roll = 18;</code>), while <code>==</code> compares two primitive values (<code>roll == 18</code>) or checks whether two object references point to the same object. When updating a variable from its current value, Java provides five arithmetic <strong>compound assignment operators</strong>: <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, and <code>%=</code>. For example, <code>balance += 20</code> adds <code>20</code>, <code>balance -= 10</code> subtracts <code>10</code>, <code>balance *= 2</code> doubles it, <code>balance /= 5</code> divides in place, and <code>balance %= 7</code> keeps the remainder. Unlike <code>x = x + 2.5;</code> (which fails to compile if <code>x</code> is an <code>int</code>), a compound assignment also includes an <strong>implicit cast</strong> back to the left-hand type—so <code>int x = 10; x += 2.5;</code> compiles and truncates <code>x</code> to <code>12</code>. Notice that writing a bare expression like <code>cups + 1;</code> on its own line does <strong>not</strong> &quot;compute and discard&quot;—in Java, <code>cups + 1;</code> is not a valid standalone statement and fails to compile (<code>error: not a statement</code>), unlike <code>cups++;</code> or <code>cups += 1;</code>.</p>
-<p>One rule I always follow on backend projects: never use <code>==</code> on <code>double</code> when dealing with money. Floating-point numbers have tiny representation drift, so <code>0.1 + 0.2 == 0.3</code> can surprise you. Store currency in whole paise using <code>int</code> or <code>long</code> instead.</p>
-<h3 id="en-short-circuiting-and-increment-order"><a href="#en-short-circuiting-and-increment-order" tabindex="-1">Short-circuiting and increment order</a></h3>
-<p>You will see <code>&amp;&amp;</code> everywhere in production Java, and there is a good reason people prefer it over <code>&amp;</code>. When the left side of <code>&amp;&amp;</code> is <code>false</code>, Java skips evaluating the right side completely. That is why <code>user != null &amp;&amp; user.isActive()</code> is safe—if <code>user</code> is <code>null</code>, <code>user.isActive()</code> never runs and you don't get a <code>NullPointerException</code>. By contrast, <code>&amp;</code> always evaluates both sides.</p>
-<p>As for <code>i++</code> vs <code>++i</code>, <code>i++</code> (post-increment) hands back the old value and then adds <code>1</code>, whereas <code>++i</code> (pre-increment) adds <code>1</code> first and hands back the new value. In practice, avoid mixing them into complex expressions—put increments on their own line so nobody reading your code has to trace them mentally.</p>
+<p>First, the calculation operators. Say <code>a</code> holds <code>17</code> and <code>b</code> holds <code>5</code>:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th><th scope="col">Answer</th></tr></thead><tbody><tr><th scope="row"><code>a + b</code></th><td>Add</td><td><code>22</code></td></tr><tr><th scope="row"><code>a - b</code></th><td>Subtract</td><td><code>12</code></td></tr><tr><th scope="row"><code>a * b</code></th><td>Multiply</td><td><code>85</code></td></tr><tr><th scope="row"><code>a / b</code></th><td>Divide</td><td><code>3</code></td></tr><tr><th scope="row"><code>a % b</code></th><td>What is left over</td><td><code>2</code></td></tr></tbody></table></div>
+<p>Stop at <code>a / b</code>. The real answer to <code>17 / 5</code> is <code>3.4</code>, but Java gave <code>3</code>. Why? Because <code>a</code> and <code>b</code> are both <code>int</code>. Division of two <code>int</code> values always gives an <code>int</code>. The decimal part is cut off. It is not rounded. If you want a decimal answer, write one number with a decimal: <code>17.0 / 5</code> gives <code>3.4</code>.</p>
+<p><code>a % b</code> does not mean percent. Divide <code>17</code> by <code>5</code>: <code>5</code> goes three times, that makes <code>15</code>, and <code>2</code> is left. That left-over <code>2</code> is the answer.</p>
+<p>Now the comparison operators. Their answer is always <code>true</code> or <code>false</code>:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th><th scope="col">Answer when <code>a = 17</code>, <code>b = 5</code></th></tr></thead><tbody><tr><th scope="row"><code>a &gt; b</code></th><td>Is <code>a</code> bigger?</td><td><code>true</code></td></tr><tr><th scope="row"><code>a &lt; b</code></th><td>Is <code>a</code> smaller?</td><td><code>false</code></td></tr><tr><th scope="row"><code>a == b</code></th><td>Are both equal?</td><td><code>false</code></td></tr><tr><th scope="row"><code>a != b</code></th><td>Are both different?</td><td><code>true</code></td></tr></tbody></table></div>
+<p>Fix the difference between <code>=</code> and <code>==</code>. <code>a = 5;</code> means put <code>5</code> into <code>a</code>. <code>a == 5</code> means check: does <code>a</code> hold <code>5</code>? One changes a value. The other only asks a question.</p>
+<p>Last thing: increment. <code>count++</code> means increase the value of <code>count</code> by one. It is the short form of <code>count = count + 1;</code>.</p>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, let's see how <code>/</code> and <code>%</code> split <code>100</code> rupees across <code>3</code> people.</p>
-<figure class="code"><figcaption><span>SplitBill.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SplitBill {
+<p>Now a full program. Match each line with the output.</p>
+<figure class="code"><figcaption><span>Operators.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> Operators {
+        <span class="tok-c">// small program, output is below</span>
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// int division drops the fraction; % keeps the remainder</span>
-        <span class="tok-k">int</span> rupees = <span class="tok-n">100</span>;
-        <span class="tok-k">int</span> people = <span class="tok-n">3</span>;
-        System.out.println(rupees / people);
-        System.out.println(rupees % people);
-    }
-}</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>33
-1</code></pre></figure>
-<p>Each person gets <code>33</code> and <code>1</code> rupee is left over (<code>33 * 3 + 1 = 100</code>).</p>
-<p>Next, compare <code>a++</code> (returns the old value) with <code>++c</code> (returns the new value).</p>
-<figure class="code"><figcaption><span>IncrementDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> IncrementDemo {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// a++ returns the old value; ++c returns the new one</span>
-        <span class="tok-k">int</span> a = <span class="tok-n">5</span>;
-        <span class="tok-k">int</span> b = a++;
-        <span class="tok-k">int</span> c = <span class="tok-n">5</span>;
-        <span class="tok-k">int</span> d = ++c;
-        System.out.println(b);
-        System.out.println(a);
-        System.out.println(d);
-        System.out.println(c);
-    }
-}</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>5
-6
-6
-6</code></pre></figure>
-<p>Notice how <code>b</code> gets <code>5</code> before <code>a</code> becomes <code>6</code>, while <code>d</code> gets <code>6</code> after <code>c</code> is incremented.</p>
-<p>Finally, verify <code>&amp;&amp;</code> short-circuiting against <code>&amp;</code> eager evaluation.</p>
-<figure class="code"><figcaption><span>AndDemo.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AndDemo {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// &amp;&amp; skips the right side; &amp; does not</span>
-        <span class="tok-k">int</span> hits = <span class="tok-n">0</span>;
-        <span class="tok-k">boolean</span> lazy = <span class="tok-l">false</span> &amp;&amp; (++hits &gt; <span class="tok-n">0</span>);
-        System.out.println(lazy);
-        System.out.println(hits);
-        <span class="tok-k">boolean</span> eager = <span class="tok-l">false</span> &amp; (++hits &gt; <span class="tok-n">0</span>);
-        System.out.println(eager);
-        System.out.println(hits);
-    }
-}</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
-0
-false
-1</code></pre></figure>
-<p><code>&amp;&amp;</code> skipped <code>++hits</code>, so <code>hits</code> stayed <code>0</code>; <code>&amp;</code> evaluated the right side anyway and bumped <code>hits</code> to <code>1</code>.</p>
-<p>Next, chain all five compound assignments (<code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>) and compare floating-point division by zero against caught integer division by zero.</p>
-<figure class="code"><figcaption><span>CompoundAndZero.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CompoundAndZero {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// Compound assignments update the variable in place</span>
-        <span class="tok-k">int</span> balance = <span class="tok-n">100</span>;
-        balance += <span class="tok-n">20</span>;
-        balance -= <span class="tok-n">10</span>;
-        balance *= <span class="tok-n">2</span>;
-        balance /= <span class="tok-n">5</span>;
-        balance %= <span class="tok-n">7</span>;
-        System.out.println(balance);
+        <span class="tok-k">int</span> a = <span class="tok-n">17</span>;
+        <span class="tok-k">int</span> b = <span class="tok-n">5</span>;
 
-        <span class="tok-c">// Compound assignment includes an implicit cast to the left-hand type</span>
-        <span class="tok-k">int</span> whole = <span class="tok-n">10</span>;
-        whole += <span class="tok-n">2.5</span>;
-        System.out.println(whole);
+        System.out.println(a + b);
+        System.out.println(a - b);
+        System.out.println(a * b);
+        System.out.println(a / b);
+        System.out.println(a % b);
+        System.out.println(<span class="tok-n">17.0</span> / <span class="tok-n">5</span>);
 
-        <span class="tok-c">// Floating-point vs integer division by zero</span>
-        System.out.println(<span class="tok-n">1.0</span> / <span class="tok-n">0.0</span>);
-        System.out.println(<span class="tok-n">0.0</span> / <span class="tok-n">0.0</span>);
-        System.out.println(-<span class="tok-n">7</span> % <span class="tok-n">3</span>);
-        <span class="tok-k">int</span> zero = <span class="tok-n">0</span>;
-        <span class="tok-k">try</span> {
-            System.out.println(<span class="tok-n">10</span> / zero);
-        } <span class="tok-k">catch</span> (ArithmeticException e) {
-            System.out.println(<span class="tok-s">&quot;int / 0 caught&quot;</span>);
-        }
+        System.out.println(a &gt; b);
+        System.out.println(a == b);
+
+        <span class="tok-k">int</span> count = <span class="tok-n">10</span>;
+        count++;
+        System.out.println(count);
     }
 }</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>22
 12
-Infinity
-NaN
--1
-int / 0 caught</code></pre></figure>
-<p><code>balance</code> moves through <code>120 -&gt; 110 -&gt; 220 -&gt; 44 -&gt; 2</code>, and <code>whole += 2.5</code> implicitly casts <code>12.5</code> to <code>int</code>, printing <code>12</code>. Then <code>1.0 / 0.0</code> prints <code>Infinity</code>, <code>0.0 / 0.0</code> prints <code>NaN</code>, <code>-7 % 3</code> prints <code>-1</code> (sign follows the dividend <code>-7</code>), and <code>10 / zero</code> throws <code>ArithmeticException</code>, which <code>catch</code> handles cleanly (<code>try/catch</code> is covered in detail in chapter 27—for now just recognize that it catches the runtime error).</p>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>What is <code>2 + 3 * 4</code>, and what is <code>(2 + 3) * 4</code>?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>2 + 3 * 4</code> is <code>14</code> because <code>*</code> runs before <code>+</code>. Adding parentheses in <code>(2 + 3) * 4</code> forces addition first, giving <code>20</code>.</p></div></details>
+85
+3
+2
+3.4
+true
+false
+11</code></pre></figure>
+<p>What each line means:</p>
+<ul><li><code>int a = 17;</code> and <code>int b = 5;</code> — two variables are created. <code>a</code> holds <code>17</code> and <code>b</code> holds <code>5</code>.</li><li><code>System.out.println(a + b);</code> — <code>17 + 5</code> is calculated and <code>22</code> prints. The values of <code>a</code> and <code>b</code> do not change.</li><li>The next two lines print <code>12</code> from <code>17 - 5</code> and <code>85</code> from <code>17 * 5</code>.</li><li><code>System.out.println(a / b);</code> — both are <code>int</code>, so <code>3</code> prints. The decimal part is cut off.</li><li><code>System.out.println(a % b);</code> — the left-over part, <code>2</code>, prints.</li><li><code>System.out.println(17.0 / 5);</code> — one number has a decimal, so the full answer <code>3.4</code> prints.</li><li><code>System.out.println(a &gt; b);</code> — <code>17</code> is bigger than <code>5</code>, so <code>true</code> prints.</li><li><code>System.out.println(a == b);</code> — <code>17</code> and <code>5</code> are not equal, so <code>false</code> prints.</li><li><code>int count = 10;</code> then <code>count++;</code> — <code>count</code> increases by one and becomes <code>11</code>.</li><li><code>System.out.println(count);</code> — <code>11</code> prints.</li></ul>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Expecting decimals from <code>int / int</code>—<code>100 / 3</code> truncates to <code>33</code>; cast one operand to <code>double</code> if you need a fraction.</li><li>Writing <code>cups + 1;</code> as a standalone statement—unlike <code>cups++;</code>, a bare binary expression does not compile (<code>error: not a statement</code>); update the variable with <code>cups += 1;</code> or <code>cups = cups + 1;</code>.</li><li>Mixing up <code>=</code> and <code>==</code>—<code>=</code> assigns, <code>==</code> compares primitives (and checks reference identity on objects).</li><li>Comparing <code>double</code> money values with <code>==</code>. Floating-point rounding drift causes subtle mismatches, so keep money in whole paise as <code>int</code> or <code>long</code>.</li></ul>
+<ul><li>Expecting <code>3.4</code> from <code>17 / 5</code>. Both are <code>int</code>, so the answer is <code>3</code>. For a decimal answer, write <code>17.0 / 5</code>.</li><li>Writing <code>=</code> when you want to check. <code>a = 5</code> puts a value in. To check, write <code>a == 5</code>.</li><li>Thinking <code>%</code> means percent. <code>%</code> gives what is left after division, like <code>2</code> from <code>17 % 5</code>.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Binary operators compute new values without mutating operands unless assigned back with <code>=</code> or compound assignments (<code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>).</li><li><code>*</code>, <code>/</code>, and <code>%</code> execute before <code>+</code> and <code>-</code>; use parentheses when clarity or custom order matters.</li><li>Integer division (<code>/</code>) truncates toward zero and <code>%</code> returns the remainder (sign follows the dividend, so <code>-7 % 3 == -1</code>); <code>int / 0</code> throws <code>ArithmeticException</code>, while <code>1.0 / 0.0</code> yields <code>Infinity</code> and <code>0.0 / 0.0</code> yields <code>NaN</code>.</li><li><code>&amp;&amp;</code> and <code>||</code> short-circuit when the left operand decides the result, protecting null checks.</li><li><code>i++</code> returns the old value before incrementing; <code>++i</code> increments before returning.</li></ul>
+<ul><li><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, and <code>%</code> are the calculation operators.</li><li>Division of two <code>int</code> values gives an <code>int</code>. The decimal part is cut off.</li><li><code>%</code> gives what is left after division.</li><li>A comparison operator answers <code>true</code> or <code>false</code>.</li><li><code>=</code> puts a value in, <code>==</code> checks equality, and <code>count++</code> increases a value by one.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../reading-input/"><strong>Reading Input</strong></a> — Scanner reads lines and numbers from standard input, with care around the leftover newline after nextInt().</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>Three friends split 200 rupees using <code>int</code> math. What does each person get (<code>200 / 3</code>), and how much is left (<code>200 % 3</code>)?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Each person gets <code>66</code> rupees (<code>200 / 3</code>), with <code>2</code> rupees left over (<code>200 % 3</code>).</p></div></details>
+<ol><li>Try it yourself: take <code>int x = 20;</code> and <code>int y = 6;</code>. Print <code>x / y</code>, <code>x % y</code>, and <code>x &gt; y</code>. Write the answers on paper first, then run the program and compare.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code"><figcaption><span>TryOps.java</span><span class="code__lang">Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TryOps {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        <span class="tok-k">int</span> x = <span class="tok-n">20</span>;
+        <span class="tok-k">int</span> y = <span class="tok-n">6</span>;
+        System.out.println(x / y);
+        System.out.println(x % y);
+        System.out.println(x &gt; y);
+    }
+}</code></pre></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3
+2
+true</code></pre></figure>
+<p>The output comes on three lines: <code>3</code>, then <code>2</code>, then <code>true</code>. In <code>20 / 6</code> the decimal is cut, so the answer is <code>3</code>. <code>6</code> goes three times and <code>2</code> is left.</p></div></details>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>What does integer division do with the fractional part?</summary><div class="qa__a prose"><p>It truncates toward zero—<code>100 / 3</code> evaluates to <code>33</code>, not <code>33.333</code> or <code>34</code>. Use <code>%</code> for the remainder, or cast to <code>double</code> when a decimal result is needed.</p></div></details>
-<details class="note qa" id="en-q2"><summary>What is the difference between &amp;&amp; and &amp; on booleans?</summary><div class="qa__a prose"><p><code>&amp;&amp;</code> short-circuits: if the left side is <code>false</code>, the right side is never evaluated. <code>&amp;</code> always evaluates both sides (and on integers, <code>&amp;</code> is a bitwise AND).</p></div></details>
-<details class="note qa" id="en-q3"><summary>What is the difference between i++ and ++i?</summary><div class="qa__a prose"><p><code>i++</code> (post-increment) evaluates to the current value of <code>i</code> and then increments <code>i</code>. <code>++i</code> (pre-increment) increments <code>i</code> first and evaluates to the new value.</p></div></details>
-<details class="note qa" id="en-q4"><summary>What happens if you write cups + 1; on its own line?</summary><div class="qa__a prose"><p>It fails to compile with <code>error: not a statement</code> (unlike <code>cups++;</code>). Even when <code>cups + 1</code> sits inside a valid call like <code>System.out.println(cups + 1)</code>, <code>cups</code> itself stays unchanged unless you assign back via <code>cups = cups + 1;</code> or a compound assignment like <code>cups += 1;</code>.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;Integer division <code>7 / 2</code> truncates toward zero to <code>3</code>, and dividing an <code>int</code> by <code>0</code> throws <code>ArithmeticException</code>.&quot;</li><li>&quot;Short-circuit <code>&amp;&amp;</code> and <code>||</code> skip evaluating the right-hand side as soon as the left-hand side decides the result.&quot;</li><li>&quot;Compound assignments like <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, and <code>%=</code> update a variable in place with an implicit cast to the left-hand type.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>Why does <code>17 / 5</code> give <code>3</code> in Java?</summary><div class="qa__a prose"><p>Both numbers are <code>int</code>. Division of two <code>int</code> values gives an <code>int</code> and the decimal part is cut off. Writing <code>17.0 / 5</code> gives <code>3.4</code>.</p></div></details>
+<details class="note qa" id="en-q2"><summary>What is the difference between <code>=</code> and <code>==</code>?</summary><div class="qa__a prose"><p><code>=</code> puts a value in. <code>==</code> checks whether two values are equal and answers <code>true</code> or <code>false</code>.</p></div></details>
+<details class="note qa" id="en-q3"><summary>What does the <code>%</code> operator do?</summary><div class="qa__a prose"><p>It gives what is left after division. The answer to <code>17 % 5</code> is <code>2</code>. Always use one <code>=</code> to put a value and two to check.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../variables/"><span>Previous</span><strong>Variables and Types</strong></a><a class="pager__next" href="../reading-input/"><span>Next</span><strong>Reading Input</strong></a></nav>
     </div>
