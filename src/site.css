@@ -1271,10 +1271,10 @@ html:fullscreen .shell {
   }
   .table-wrap > table { min-width: 32rem; }
   .toc a {
-    display: inline-flex;
-    align-items: center;
+    display: block;
     min-height: 44px;
-    padding: 0.25rem 0;
+    padding: 0.55rem 0;
+    overflow-wrap: anywhere;
   }
   .fig {
     overflow-x: auto;
@@ -1306,7 +1306,7 @@ html:fullscreen .shell {
   .card-grid,
   .section-grid,
   .pager,
-  .post-list a { grid-template-columns: 1fr; }
+  .post-list a { grid-template-columns: minmax(0, 1fr); }
   .chapter-list a,
   .chapter-list .row {
     grid-template-columns: auto 1fr auto;
@@ -1552,11 +1552,14 @@ html:fullscreen .shell {
 
 .quiz-opts {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.45rem;
 }
 
 .quiz-opt {
   min-height: 2.75rem;
+  min-width: 0;
+  max-width: 100%;
   padding: 0.55rem 0.85rem;
   border-radius: 10px;
   border: 1px solid var(--line-strong);
@@ -1567,7 +1570,7 @@ html:fullscreen .shell {
   font-size: 0.92rem;
   line-height: 1.45;
   white-space: normal;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 
@@ -1722,7 +1725,7 @@ html:fullscreen .focus-exit-fab { display: inline-flex; align-items: center; }
   margin-top: 1rem;
 }
 @media (max-width: 640px) {
-  .interview-mode__answer { grid-template-columns: 1fr; }
+  .interview-mode__answer { grid-template-columns: minmax(0, 1fr); }
 }
 .interview-mode__card {
   border: 1px solid var(--line);
