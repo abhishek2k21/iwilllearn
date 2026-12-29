@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+In a restaurant you do not walk into the kitchen and cook; the waiter writes your order on a slip, carries it to the kitchen, and brings the food back to your table. You never need to speak the kitchen's language, only to write the order clearly. JDBC is that waiter for a Java program: it carries SQL to the database and brings rows back.
+
 A Java program cannot read database tables directly—it sends SQL over a driver and reads back the results. If you concatenate user input straight into a SQL string instead of using JDBC properly, a single quote can rewrite the meaning of the entire query. In a real-world job, every login, search, and fee update passes through this layer; in interviews, you will be asked why `?` keeps quotes out of the SQL syntax and why a rollback restores all 5 balances (`100`, `40`, `80`, `60`, and `20`).
 
 ## Definition

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Paanch sau panne ki kitab koi ek saans mein nahi padhta; ek baar mein das panne padhe, bookmark lagaya, phir agle das. Lekin panne palatne ka matlab tabhi hai jab panne sahi kram mein lage hon—bikhre panne hon to 'agla page' bolna hi bekaar hai. Pagination bhi yahi hai: ordered rows ko page-page karke dikhana, ek baar mein thode se.
+
 Bina `ORDER BY` ke "pehli do rows" maangne ka koi matlab nahi hota kyunki storage order kabhi bhi badal sakta hai. Purane Oracle versions mein `ROWNUM` sorting se *pehle* lag jaata tha, jisse query pehle koi bhi do rows pakad kar baad mein unhe sort karti thi aur galat page dikhati thi. Real-world job mein Oracle 12c+ `ORDER BY id FETCH FIRST 2 ROWS ONLY` use karta hai, jabki Postgres aur MySQL wahi kaam `LIMIT 2` se karte hain; interviews mein aapse `FETCH FIRST`, `ROWNUM`, aur `LIMIT` ke beech farak poochha jaata hai.
 
 ## Definition

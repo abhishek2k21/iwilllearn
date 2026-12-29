@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+In a hospital emergency room, whoever arrived first is not treated first; the most serious patient is seen before everyone else. When a new patient arrives, they take their place in line according to their condition. A heap is that triage: in a min-heap, the smallest number sits at the root like the most urgent patient.
+
 In a BST, a smaller key goes left and a larger key goes right, whereas a heap keeps the smallest number at the root without sorting left and right children against each other, so you never write a left-right search.
 
 Two operations matter: `add` inserts a number, and `poll` removes the smallest. Java's `PriorityQueue` is a min-heap for integers unless you pass a comparator to reverse the order.

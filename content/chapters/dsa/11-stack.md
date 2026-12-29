@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Galti ho jaaye to Ctrl+Z dabate ho, aur sabse aakhri kaam sabse pehle undo hota hai. Usse purana kaam tabhi undo hoga jab uske upar wale saare kaam pehle undo ho jaayein, beech se kuch nahi nikalta. Stack wahi undo list hai: jo sabse baad mein aaya, wahi sabse pehle bahar jaata hai.
+
 Stack beech se nahi khulta: aap ek hi end par add karte ho aur usi end se remove karte ho.
 
 Plates ka dher bhi yahi rule dikhata hai—nayi plate upar rakho aur plate usi upar se uthao, jabki beech ki plate tab tak nahi nikalti jab tak upar ki plates na hatt jaayein. Is rule ka naam last in, first out (LIFO) hai.

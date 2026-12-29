@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Open a Russian doll and inside is a smaller doll just like it; open that one and there is an even smaller one. The smallest doll does not open at all, and that is where you stop, then close them back one by one. Recursion is that doll: a method calls itself on smaller input and stops at the base case.
+
 Recursion means a method calls itself on a smaller input and stops at a base case. Here we cover the base case, the call stack, `O(log10 n)` digit sum, and branching `O(2^n)` Fibonacci (plus why Java has no TCO).
 
 The samples stay small (`fact(5) = 120`, `sum(123) = 6`, `fib(6) = 8`) so every call can be traced on paper—this habit powers trees later.

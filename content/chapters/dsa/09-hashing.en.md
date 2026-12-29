@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Hand your bag in at a cloakroom and you get a token; show the token later and your bag comes straight back — nobody searches through every bag. The token is the bag's address. Hashing is that token system: the key itself computes where the value lives, so lookup never walks the whole line.
+
 To find a number in an array, you can walk from start to end, yet every new question repeats that same walk. Hashing replaces that repetition with memory: turn what you see into a key, and next time ask the map whether that key is present along with its stored value. In Java, `HashMap` handles this for you—no need to write a hash function yourself, just use `put`, `get`, and `containsKey`.
 
 This chapter asks three questions: in Two Sum, how do you remember each number's index and check whether its partner has already appeared; after counting frequencies, how do you find the first unique character; and why do you trade extra memory for fast lookup without printing the map directly?

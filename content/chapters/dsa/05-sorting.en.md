@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Before a card game, arranging the scattered cards in your hand from smallest to largest is second nature. Once they are in order, finding any card and naming the smallest or largest becomes easy, but with many cards the arranging method starts to matter. Sorting is that arranging, with numbers instead of cards.
+
 Sorting puts values into increasing order. Here we cover bubble sort (with `swapped` for `O(n)` best case), merge sort (`O(n log n)`), quick sort partition, selection/insertion sort, and `Arrays.sort` with `Comparator`.
 
 On a short list they all look fast; on large `n`, `O(n²)` vs `O(n log n)` decides whether your code finishes in time.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Notes scattered on loose paper go wrong fast: one sheet is lost, another has an old number, and a third is with someone else. A library register works differently: every book has one fixed place, one entry, and everyone checks the same register. A DBMS is that register system, with tables instead of paper and software guarding it.
+
 Multiple programs often need access to the same menu data at the same time. While a comma-separated file can store `dosa` and `idli`, it cannot guarantee that `id` 1 stays unique when two programs write to it concurrently. A database management system (DBMS) solves this by storing the table, enforcing key constraints, and serving consistent answers to every client. In a real-world job, the menu and prices live in one shared table that every backend service reads from, and interviewers almost always ask you to distinguish a row from a column before moving on to harder topics.
 
 ## Definition

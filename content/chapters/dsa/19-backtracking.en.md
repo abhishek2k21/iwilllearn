@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+In a maze, you follow one path forward, and where a wall blocks you, you do not stop there. You walk back to the last turn you skipped, then try a new path from there. Every wrong path leaves one option fewer. Backtracking is exactly that: make a choice, come back when blocked, and try the next.
+
 Backtracking tries choices one by one: you pick a choice, move forward with it, and when that path finishes, remove it so the next choice starts from a clean state.
 
 This chapter has two small programs: the first builds subsets, and the second builds permutations. You already know recursion, where a method calls itself on a smaller job until it hits a base case. Backtracking builds on top of recursion by restoring the shared state after each call returns.

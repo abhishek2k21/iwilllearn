@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Think of searching phone contacts: type 'R' and Rahul, Rohit, and Riya appear; type 'Ra' and only Rahul remains. Every new letter shrinks the list, so the full name never needs typing. A trie is exactly that convenience: each letter is one step, and words starting the same way share one path.
+
 A trie is a tree of prefixes where each step is one letter, so words starting with the same letters share that path. `cat` and `car` walk together from `c` through `a`, then split at `t` and `r`, allowing the trie to store that shared start once.
 
 In this trie, each node has `26` children (from `a` to `z`) and an `end` mark. When `end` is true, a whole word finishes at that node; when false, the node is only the middle of a prefix.

@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+In the number guessing game, a friend thinks of a number between 1 and 100 and you guess the middle one. If the answer is 'smaller', the upper part is cut away; if 'bigger', the lower part goes, and each answer leaves only one side. A BST is that game: a smaller key goes left, a bigger key goes right.
+
 In the last tree, `2` was larger than `1` yet still sat on the left—the walk ran, but the numbers were not sorted.
 
 A BST sends smaller keys left and larger keys right (ignoring duplicates), so search chooses a single path at each step.

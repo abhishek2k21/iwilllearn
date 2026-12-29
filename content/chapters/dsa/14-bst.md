@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Number guessing game mein dost 1 se 100 ke beech ek number sochta hai aur aap beech wala number bolte ho. Jawab 'chhota' aaye to upar wala hissa kat jaata hai, 'bada' aaye to neeche wala, aur har jawab par ek hi side bachta hai. BST wahi game hai: chhota key left jaata hai, bada key right.
+
 Pichhle tree mein `2`, `1` se bada hote hue bhi left par tha—walk chal gayi, par numbers sorted nahi the.
 
 BST chhote key ko left mein aur bade key ko right mein bhejta hai (duplicates ignore karke), isliye search har step par ek hi raasta chunta hai.

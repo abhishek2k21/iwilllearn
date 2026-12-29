@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Think of finding a word in a dictionary: you never read page by page from the start, you open it in the middle. If your word comes earlier, only the left half survives; if later, only the right half. Each look throws away half the dictionary at once. Binary search is exactly that habit, with a sorted array instead of a dictionary and an index instead of a page.
+
 Linear scan on a sorted array takes `O(n)` time, whereas binary search discards half the range per step to run in `O(log n)`. Here we cover exact search (`lo <= hi`), lower bound (`>= target`), and upper bound (`> target`) for first/last occurrence.
 
 ## Definition

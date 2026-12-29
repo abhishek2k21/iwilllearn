@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+School mein ek register mein student ka naam hai aur doosre mein uske marks, to report card banane ke liye dono ko roll number se milana padta hai. Akele koi register poora jawab nahi deta. Join wahi milaan hai: do tables ki matching rows ko jodkar ek poora jawab banata hai, jaise sale ke saath dish ka naam.
+
 Dishes ek table mein rehti hain aur sales doosri table mein, isliye kitni plates biki hain yeh jaanne ke liye dono tables ko milana padta hai. Join do tables ki matching rows ko ek saath laata hai. Real-world job mein har sale sirf ek `dish_id` store karti hai aur screen par quantity ke saath dish ka naam dikhana hota hai; interviews mein poochha jaata hai ki output mein `dosa` do baar kyun aaya aur `paratha` ki quantity `0` ki jagah `NULL` kyun hai.
 
 ## Definition

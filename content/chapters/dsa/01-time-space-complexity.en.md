@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+At a wedding, cooking for 10 guests is easy, but if 1000 arrive, how much will the same work grow? Some work grows in step with the guests, some grows far faster, and extra vessels and space are needed too. Time and space complexity measure exactly that growth, with input size `n` instead of guests.
+
 You have already run loops and built arrays. The first question here is how much work the code does when the input grows, because a short list can feel fast while a hundred thousand numbers can stall the same program.
 
 We will not look at the clock, because a fast and slow laptop execute the same shape of steps. Treat `n` as the input size and count how steps and extra memory grow with `n`—count by hand first, match the output, and name the complexity afterwards.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+College ke daftar mein ek sawaal ka jawab aksar ek register mein nahi milta: admission wala register alag, fees wala alag, course wala alag. Clerk teeno kholkar, naam mila-mila kar, tab jaakar ek poora jawab banata hai. Yeh project bilkul wahi daftar hai—student, course, aur enroll ke teen registers ko jod-jod kar registrar ki reports banana.
+
 Pichhle chapters mein aapne constraints, joins, `GROUP BY`, `HAVING`, CTEs, aur window functions alag-alag padhe—yeh college-office capstone un sabko ek normalized schema par saath laata hai. Registrar ko ek threshold se upar course revenue, city-wise running fee ledger, har student ka sabse mehnga course, aur har course ki seat count chahiye. Real-world backends mein yahi blocks billing dashboards chalate hain jabki `PRIMARY KEY`, `FOREIGN KEY`, aur `CHECK` constraints database level par data ko galat hone se rokte hain.
 
 ## Definition

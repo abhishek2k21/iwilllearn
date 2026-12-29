@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Think of answers in an old notebook: a question already solved is not solved again from scratch; you open the page and pick up the answer. Then you build the next, bigger question on it. As the notebook fills, new work gets lighter. Dynamic programming is that notebook: compute a small answer once, write it down, reuse it repeatedly.
+
 Dynamic programming stores a smaller answer so you do not compute it again, building larger answers from smaller ones that are requested repeatedly. You compute each subproblem once and keep it in a variable or an array.
 
 The stair code slides two numbers forward instead of building the full recursion tree, while the second program is a small knapsack storing the best value for each capacity in an `int` array. `ways(4)` is `5` and `ways(2)` is `2`; for the knapsack, weights `2` and `3` with values `3` and `4` in capacity `5` give a best value of `7` since both items fit.

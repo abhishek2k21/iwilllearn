@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Ghar ki almari mein fixed size ke khaane bane hon to har cheez unhi khaanon mein thoonsni padti hai—chhoti cheez ke aas-paas khaali jagah, badi cheez ghusti hi nahi. Iske badle alag-alag size ke dabbe rakho to har saaman apne naap ke dabbe mein aaram se baith jaata hai. MongoDB wahi dabbon wali almari hai: har record apne shape ka document, bina fixed columns ke.
+
 Har dish ka structure ek jaisa nahi hota—ek `dosa` ke alag sizes ho sakte hain, jabki ek `thali` mein kai items ki list hoti hai. Rigid table mein har naye field ke liye ya to naya column banana padta hai ya bahut saari empty cells chhodni padti hain, jabki ek document un saare fields ko ek hi object mein rakh leta hai. Real-world job mein menus, user profiles, aur event logs ek hi sawal par depend karte hain: kya aap poora object ek saath padhte hain, ya uske tukdon ko filter aur join karte hain? Interviews mein poochha jaata hai ki kab relational table use karni chahiye aur kab document store sahi rehta hai.
 
 ## Definition

@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Google Maps par ghar ka raasta yaad karo: ek jagah jaane ke kai raaste hain, par har raaste ka time alag hai. Aap wohi chunte ho jisme total minute sabse kam lagein, chahe mod zyada hi kyun na hon. Shortest path bilkul wahi hisaab hai, sadak ki jagah edge aur minute ki jagah weight.
+
 Pichhle chapter ne visit order likha tha. Is chapter ka sawal yeh hai: `0` se kisi node tak kitna door hai?
 
 Pehli file mein har edge ek hop hai, jahan edges `0-1`, `0-2`, `1-3`, aur `2-3` hain. `0` se `1` ek hop door hai aur `0` se `3` do hop door hai, chahe aap `0-1-3` raaste se jaayein ya `0-2-3` se.

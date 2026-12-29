@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Mohalle ke doston ka group yaad karo: Rahul ka dost Rohit hai, Rohit ka dost Aman, to teeno ek group ke maane jaate hain. Naya ladka kisi ek se dosti kar le to poora group uska ho jaata hai. Do ladke ek group ke hain ya nahi, yeh kadiyan jod kar pata chalta hai. Union-find wahi hisaab hai: dost ke dost, sab ek group.
+
 Do items ek hi group mein hain ya nahi, yeh order ka sawal nahi hai—yahi kaam union-find karta hai. Is lesson mein chaar items (`0`, `1`, `2`, aur `3`) hain: `0-1`, `2-3`, aur `1-2` ko unite karne ke baad sirf `1` component bachta hai, aur `0` tatha `3` ka root same hone se doosri line `1` print hoti hai.
 
 Asli kaam mein do records ek group mein judte hain jabki teesra alag rehta hai jab tak koi use na jode, aur har sawal par poora graph ghoomne ki zaroorat nahi padti.

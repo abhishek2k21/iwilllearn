@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Metro map yaad karo: har station ek jagah hai, aur line batati hai ki do stationon ke beech seedha ja sakte ho. Naye station par pahunch kar aap uske padosi note kar lete ho taaki koi chhoot na jaaye. Graph mein BFS aur DFS wahi ghoomna hai, station ki jagah node aur line ki jagah edge.
+
 Is graph mein cycle hai: nodes `0`, `1`, `2`, aur `3` hain, aur undirected edges `0-1`, `0-2`, `1-3`, aur `2-3` hain. Har edge dono taraf chalti hai aur `0` se `3` tak seedhi edge nahi hai, isliye `3` tak aap `1` ya `2` ke raaste pahunch sakte hain.
 
 ```text

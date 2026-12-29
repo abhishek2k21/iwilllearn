@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+On a train, your berth number takes you straight to your seat; you never walk through the whole coach searching. Every berth has a fixed number, berths sit one after another, and squeezing a new berth into the middle would shift everyone else. An array is exactly that coach, with an index instead of a berth number.
+
 You already know array slots, indexes, and `length`. Here questions land directly on that row: summing a range in `O(1)`, rotating by `1` or `k` steps, and finding the best contiguous subarray sum. The prefix sample is `2, 1, 3, 4` (`10` total, `8` for `1..3`), and the rotate samples are `1, 2, 3, 4` and `1, 2, 3, 4, 5`.
 
 ## Definition

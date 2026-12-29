@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Company ka org chart socho: sabse upar ek boss, uske neeche uski team, aur har member ke neeche uski apni chhoti team. Koi bhi shakha uthao, woh khud ek chhota org chart hai. Tree bilkul wahi shape hai — ek root, uske children, aur har child ke neeche uska apna chhota tree.
+
 Array aur queue dono ek seedhi line hain, jabki tree ka shape alag hota hai—ek node upar hota hai aur uske neeche children hote hain, jahan har child khud ek chhota tree ho sakta hai.
 
 Is chapter ka tree chhota rakha hai taaki aap chaar nodes trace kar sako: root `1` hai, uska left `2` aur right `3` hai, `2` ka left `4` aur right khali hai, aur `3` aur `4` ke neeche koi child nahi—chaar nodes, teen links, aur koi cycle nahi.

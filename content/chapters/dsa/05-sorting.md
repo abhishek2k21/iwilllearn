@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Taash khelne se pehle haath ke bikhre patton ko chhote se bade order mein jamana aam baat hai. Sahi order lag jaaye to koi bhi patta dhoondhna aur sabse chhota ya bada batana aasan ho jaata hai, par patte zyada hon to jamane ka tareeka matter karta hai. Sorting wahi jamana hai, bas patton ki jagah numbers hain.
+
 Sorting ka matlab hai numbers ko badhte order mein rakhna. Yahan bubble sort (`swapped` flag se `O(n)` best case), merge sort (`O(n log n)`), quick sort partition, selection/insertion sort, aur `Arrays.sort` (plus `Comparator`) ek saath aate hain.
 
 Chhoti list par sab tez lagte hain, par bade `n` par `O(n²)` aur `O(n log n)` ka farq saaf dikhta hai.

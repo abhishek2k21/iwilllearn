@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A report card shows not just your marks but also your class rank, and the rest of the class list does not disappear. Every student keeps their place; group information is simply added beside them. A window function does the same: it keeps every row while adding a rank or running total from its group.
+
 `GROUP BY` collapses Chennai's sales into a single summary row, which is great until you still need every individual sale alongside a running total, a rank, or yesterday's quantity. A **window function** computes a value across a related set of rows without collapsing them away. In production, you use window functions for ledgers, leaderboards with ties, day-over-day comparisons (`LAG`/`LEAD`), and top-N-per-group reports—and interviews frequently test the difference between `ROW_NUMBER`, `RANK`, and `DENSE_RANK`.
 
 ## Definition

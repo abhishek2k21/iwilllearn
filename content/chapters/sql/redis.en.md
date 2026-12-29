@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A sensible person keeps everyday items on the desk, not in the storeroom. Need a pen? Reach out and it is there; going to the storeroom means stairs, a lock, and five wasted minutes. Redis is that desk for the database: it keeps frequently asked data close in memory, so every request does not have to walk to the storeroom.
+
 If every incoming request hits the `users` table directly, the database quickly becomes a bottleneck because the same rows are fetched over and over. Keeping frequently read items in memory under a fast lookup key lets subsequent requests skip the database entirely. In a real-world job, user profiles, menus, and sessions are served from this cache layer; in interviews, you will be asked what happens on a cache miss and why a stale value lingers after the underlying table changes.
 
 ## Definition

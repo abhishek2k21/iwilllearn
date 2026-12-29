@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Moti kitab mein koi topic dhoondhna ho to aap pehle page se nahi padhte, peeche wala index kholkar seedha page number dekh lete ho. Index khud kahani nahi hai, bas sahi jagah tak ka shortcut hai. Database index bhi waisa hi hai: sorted shortcut jo poori table scan kiye bina matching row tak seedha pahuncha deta hai.
+
 `id = 4` ya `category = 'north'` dhoondhne ke liye poori table scan karna chhah dishes par chal jaata hai, par laakhon rows par database atak jaata hai. Indexes sorted B-tree ki madad se seedhe matching keys par jump karne dete hain. Real-world backends mein yeh jaanna zaroori hai ki kaun sa `CREATE INDEX` lagana hai, composite aur covering index kab kaam aate hain, aur writes par kya cost aati hai; interviews mein InnoDB, PostgreSQL, aur SQLite ke primary vs secondary lookup aur leftmost-prefix rule zaroor poochhe jaate hain.
 
 ## Definition

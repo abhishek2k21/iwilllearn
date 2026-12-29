@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+To find a topic in a thick book, you do not start at page one; you open the index at the back and jump straight to the page number. The index is not the story, just a shortcut to the right place. A database index works the same way, reaching matching rows without scanning the whole table.
+
 Scanning every row in a table to find `id = 4` or `category = 'north'` is fine on six dishes, but it grinds to a halt at millions of rows. Indexes let the database jump straight to matching keys using a sorted B-tree. In real-world backends, knowing *which* `CREATE INDEX` to add—and when a composite index, covering index, or write-overhead trade-off applies—is essential; in interviews, you will be asked how primary-key and secondary-index lookups actually work in InnoDB, PostgreSQL, and SQLite, and why the leftmost-prefix rule matters.
 
 ## Definition

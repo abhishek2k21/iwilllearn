@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Think of the line of slips at a mess counter: each slip carries a roll number, and the worker picks them up one by one. If the same roll number returns, he recognises it at once, remembering the first slip. The last few slips also stay in his view. This project is that counter: recognition, repeats, and recent history on one line.
+
 Hashing, the sliding window, and two pointers were separate chapters. This counter asks for all three on one line of slips.
 
 The slips are `40, 20, 40, 10`, with three separate questions: how many times `40` appears, what the largest sum of two neighbouring slips is, and whether a pair sums to `60` on the sorted line.

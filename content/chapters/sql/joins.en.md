@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+One school register holds student names and another holds their marks, so making a report card means matching both by roll number. Neither register alone gives the full answer. A join is that matching: it pairs rows from two tables into one complete answer, like showing a dish name beside each sale.
+
 Dishes live in one table and sales live in another, so answering any question about plates sold requires combining both. A join pairs up matching rows across two tables into a single result set. In a real-world job, each sale row only stores a `dish_id`, and the UI needs the dish name next to the quantity; in interviews, you will be asked why `dosa` appears twice in the output and why `paratha`'s quantity is `NULL` instead of `0`.
 
 ## Definition

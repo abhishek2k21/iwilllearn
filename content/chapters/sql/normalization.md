@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Agar apna mobile number paanch diaryon mein likho, to number badalte hi paanch jagah sudhaarna padega, aur ek bhool gaye to purana number ghumega. Samajhdari yahi hai: ek baat ek hi jagah likho, baaki jagah sirf uska reference rakho. Normalization database mein yahi karta hai, taaki har fact ek jagah rahe aur update ek baar mein sahi ho.
+
 Maan lijiye `dosa` ki price 120 rupaye hai, aur aapka menu table is `120` ko do alag rows mein store karta hai—ek baar Bengaluru ke liye aur ek baar Chennai ke liye. Agar aap ek row update karein aur doosri bhool jaayein, to aapka menu khud ko contradict karne lagta hai. Normalization isi tarah ki duplication ko khatam karta hai. Real-world job mein price, fee, ya address aksar do jagah likh diye jaate hain, jisse do reports alag-alag numbers dikhati hain; interviews mein aapse poochha jaata hai ki koi fact asal mein kis column par depend karta hai.
 
 ## Definition

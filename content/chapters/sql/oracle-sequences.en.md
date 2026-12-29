@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+At a bank or hospital, people standing before a token machine do not fight over numbers; each press hands out the next number. Even if two people press at once, both get different numbers, because the counting lives with the machine, not with the people. An Oracle sequence is that token machine: every `NEXTVAL` gives the next guaranteed-distinct number.
+
 Using `max(id) + 1` to pick the next primary key breaks under concurrency: two sessions can read the same maximum and collide on the exact same ID. A sequence solves this by handing out the next number independently of the table's rows, so concurrent sessions always receive distinct IDs. In a real-world job, Oracle inserts write `card_seq.NEXTVAL` (or 12c+ identity) explicitly, PostgreSQL supports both standalone sequences (`nextval('card_seq')`) and `GENERATED ALWAYS AS IDENTITY`, and MySQL uses column-level `AUTO_INCREMENT`; in interviews, you are expected to distinguish `NEXTVAL`, `GENERATED ALWAYS AS IDENTITY`, and `AUTO_INCREMENT`.
 
 ## Definition

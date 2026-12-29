@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Campus ka map haath mein lena yaad karo: hostel, library aur canteen alag buildings hain, beech mein chhoti pagdandiyan hain. Kuch buildings pagdandiyon se jud jaati hain, kuch bilkul alag pad jaati hain. Hostel se library jaana ho to sabse kam mod wala raasta ginte ho. Yeh project wahi map hai: buildings node, pagdandiyan edge, sawal group aur doori ke.
+
 Graph, union-find, aur shortest path alag chapters the, aur yeh project unhein ek saath chaar buildings (`0`, `1`, `2`, aur `3`) par laata hai. Yahan do alag sawal hain: kitne alag groups hain, aur ek building se doosri building kitne hops door hai?
 
 `0-1` aur `1-3` ek hi campus graph ki edges hain: inhein unite karne se `2` parts (`{0, 1, 3}` aur akela `{2}`) bachte hain, aur isi graph par `0` se `3` ki doori `2` hops aati hai. Dono programs `2` print karte hain—number barabar hai, lekin sawal bilkul alag hai.

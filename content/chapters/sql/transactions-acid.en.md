@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+When the network stalls while you send money from your phone, the screen keeps spinning and your heart pounds: did the money leave or not? Half-done simply cannot stand here—either it leaves your account and fully reaches your friend's, or nothing is deducted at all. A transaction gives the database exactly that promise: every step lands together, or none of them does.
+
 When transferring money between two accounts, subtracting 30 from one and adding 30 to the other must happen as a single atomic unit. If the server crashes halfway through, a half-finished transfer must never remain in the table. In production backends, money transfers, seat reservations, and inventory deductions depend on transactions—and interviews routinely test the isolation-level matrix, `SELECT ... FOR UPDATE`, and how databases break deadlocks.
 
 ## Definition

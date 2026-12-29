@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Think of a neighbourhood friend group: Rahul is friends with Rohit, and Rohit with Aman, so all three count as one group. If a new boy befriends any one of them, the whole group becomes his. Whether two boys share a group is found by following the links between them. Union-find is that accounting: a friend of a friend, same group.
+
 Checking whether two items belong to the same group is not an ordering problem—that is what union-find is for. This lesson starts with four items numbered `0`, `1`, `2`, and `3`. After uniting `0-1`, `2-3`, and `1-2`, only `1` component remains, and `0` and `3` share the same root, so the second line prints `1`.
 
 Where you'll see this in a real job: two records join the same group while a third stays separate until something connects it, without walking the whole graph on every query.

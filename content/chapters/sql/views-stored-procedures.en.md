@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+If the same sales report is needed every morning at the office, no sensible clerk rewrites the whole calculation from scratch daily. They pin a ready shortcut on the wall: press the button, and the report appears. A view is that shortcut—a name for a long query—and a stored procedure is the ready-made form with several steps bundled together.
+
 Repeating the same `price >= 100` filter or multi-table aggregation across dozens of queries invites bugs—sooner or later someone types `80` instead of `100`. A **view** gives that `SELECT` a reusable name, while a **materialized view** caches heavy query results on disk for fast reads. Meanwhile, **stored procedures** package multi-step write logic inside the database engine. In interviews, you will be asked how a regular view differs from a materialized view and how `CREATE PROCEDURE` syntax differs between MySQL and PostgreSQL.
 
 ## Definition

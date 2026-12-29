@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Think of checking the route home on Google Maps: several roads reach the same place, but each takes a different time. You pick the one whose total minutes are smallest, even if it has more turns. Shortest path is exactly that calculation, with edges instead of roads and weights instead of minutes.
+
 The last chapter wrote the visit order. This chapter asks how far a node is from `0`.
 
 In the first file, every edge is one hop: `0-1`, `0-2`, `1-3`, and `2-3`. Node `1` is one hop from `0`, while `3` is two hops away along either `0-1-3` or `0-2-3`.

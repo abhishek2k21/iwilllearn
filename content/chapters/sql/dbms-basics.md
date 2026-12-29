@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Ghar mein bikhre kagaz par hisaab likho to ek kagaz gum, doosre par purana number, aur teesra kisi aur ke paas milta hai. Library ka register alag hai: har kitab ki ek fix jagah, ek entry, aur sab ek hi register dekhte hain. DBMS wahi register-wala system hai, bas kagaz ki jagah tables hain aur register sambhalne wala software hai.
+
 Ek saath kai programs ko same menu data ki zaroorat padti hai. Ek comma-separated file `dosa` aur `idli` ko store to kar sakti hai, lekin woh yeh guarantee nahi de sakti ki jab do programs ek saath likhein to `id` 1 unique rahe. Database management system (DBMS) woh software hai jo table ko store karta hai, key rules check karta hai, aur sabhi programs ko consistent jawab deta hai. Real-world job mein menu aur prices ek hi table mein rehte hain jahan se har service data padhti hai, aur interviews mein aksar aage badhne se pehle aapko row aur column mein farak batane ke liye kaha jaata hai.
 
 ## Definition

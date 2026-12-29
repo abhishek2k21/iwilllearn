@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">DSA in Java</a> · Chapter 22 of 28</p>
       <p class="lede">Chaar buildings. Ek hi graph (0-1, 1-3) par 2 parts bachte hain aur 0 se 3 do hop hai.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>7 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho." aria-label="✓ CI me verified: Java ×2 run (JDK 21). Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.">✓ CI me verified: Java ×2 run (JDK 21)</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=capstone">capstone</a> <a class="tag" href="../../../search/?tag=union-find">union-find</a> <a class="tag" href="../../../search/?tag=bfs">bfs</a></li>
@@ -149,6 +149,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Campus ka map haath mein lena yaad karo: hostel, library aur canteen alag buildings hain, beech mein chhoti pagdandiyan hain. Kuch buildings pagdandiyon se jud jaati hain, kuch bilkul alag pad jaati hain. Hostel se library jaana ho to sabse kam mod wala raasta ginte ho. Yeh project wahi map hai: buildings node, pagdandiyan edge, sawal group aur doori ke.</p>
 <p>Graph, union-find, aur shortest path alag chapters the, aur yeh project unhein ek saath chaar buildings (<code>0</code>, <code>1</code>, <code>2</code>, aur <code>3</code>) par laata hai. Yahan do alag sawal hain: kitne alag groups hain, aur ek building se doosri building kitne hops door hai?</p>
 <p><code>0-1</code> aur <code>1-3</code> ek hi campus graph ki edges hain: inhein unite karne se <code>2</code> parts (<code>{0, 1, 3}</code> aur akela <code>{2}</code>) bachte hain, aur isi graph par <code>0</code> se <code>3</code> ki doori <code>2</code> hops aati hai. Dono programs <code>2</code> print karte hain—number barabar hai, lekin sawal bilkul alag hai.</p>
 <p>Asli kaam mein gate se lab tak ka sawal bhi do hisson mein aata hai: kitne alag hisse hain, aur rasta kitne hops ka hai—isliye units hamesha alag rakhein.</p>
@@ -258,7 +259,7 @@
       <p class="kicker"><a href="../">DSA in Java</a> · Chapter 22 of 28</p>
       <p class="lede">Four buildings. On the same graph (0-1, 1-3), 2 parts remain and 0 to 3 is 2 hops.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>7 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: Java ×2 run (JDK 21). The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: Java ×2 run (JDK 21)</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=capstone">capstone</a> <a class="tag" href="../../../search/?tag=union-find">union-find</a> <a class="tag" href="../../../search/?tag=bfs">bfs</a></li>
@@ -286,6 +287,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Think of holding a campus map: hostel, library, and canteen are separate buildings, with small footpaths between them. Some buildings connect through those paths, while others stand completely apart. Going from hostel to library, you count the route with the fewest turns. This project is that map: buildings are nodes, footpaths edges, questions about groups and distance.</p>
 <p>Graphs, union-find, and shortest path were separate chapters, and this project brings them together on four buildings numbered <code>0</code>, <code>1</code>, <code>2</code>, and <code>3</code>. It asks two separate questions: how many separate groups exist, and how many hops one building is from another.</p>
 <p>Edges <code>0-1</code> and <code>1-3</code> define one campus graph: uniting them leaves <code>2</code> parts (<code>{0, 1, 3}</code> and isolated <code>{2}</code>), and on that exact same graph the distance from <code>0</code> to <code>3</code> is <code>2</code> hops. Both programs print <code>2</code>—the number matches, even though the questions do not.</p>
 <p>Where you'll see this in a real job: a gate-to-lab query often splits into two separate questions—how many disconnected pieces exist, and how many hops a path takes—so keep the units separate.</p>

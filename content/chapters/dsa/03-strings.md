@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Mala ke moti ek dhage mein ek ke baad ek piroye hote hain, aur unka order badal do to mala ka look hi badal jaata hai. Har moti ko gin bhi sakte ho, aur bandhi mala mein ek moti badalna ho to aksar nayi mala banani padti hai. String wahi mala hai, bas motiyon ki jagah characters hain.
+
 String characters ki ek line hai, aur aap `length()` aur `charAt()` jaante ho. DSA mein aksar yeh sawal aata hai ki har letter kitni baar aaya, ya do words anagram hain ya nahi. Fixed lowercase alphabet par `26` slots ka count array sorting se sasta padta hai—aur `String` immutable hone ke kaaran loop mein `StringBuilder` use karna zaroori hota hai.
 
 Do programs `aabbc` ko ginte hain aur `listen`/`silent` ko `rat`/`car` se alag karte hain, jabki ant mein `26` slots ki limits aur `StringBuilder` saaf dikhte hain.

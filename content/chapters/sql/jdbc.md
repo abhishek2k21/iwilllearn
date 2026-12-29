@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Restaurant mein aap seedha kitchen mein ghuskar khana nahi banate; waiter aapka order slip par likhkar kitchen tak le jaata hai aur taiyaar khana wapas aapki table par rakhta hai. Aapko kitchen ki bhasha jaanne ki zaroorat nahi, bas order saaf likhna hai. JDBC Java program ke liye wahi waiter hai: SQL database tak le jaata hai aur rows wapas laata hai.
+
 Java program database table ko khud nahi padh sakta—woh driver ke zariye SQL bhejta hai aur jawab wapas leta hai. Agar aap JDBC ko sahi se use karne ke bajay user input ko seedhe SQL string mein jod dein, to ek single quote poori query ka matlab badal sakta hai. Real-world job mein login, search, aur fee updates sab isi layer se hokar guzarte hain; interviews mein poochha jaata hai ki `?` quote ko SQL syntax se alag kaise rakhta hai aur rollback paanchon balances (`100`, `40`, `80`, `60`, aur `20`) ko wapas kaise laata hai.
 
 ## Definition

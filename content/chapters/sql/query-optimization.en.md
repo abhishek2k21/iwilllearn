@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+If reaching office takes an hour every day, a sensible person does not blindly try new roads; first they see where the time actually gets stuck. Maybe the crowded main road eats the whole hour, and one small lane could save half of it. Query optimization is the same: first use `EXPLAIN` to see where the query gets stuck, then build that shortcut.
+
 A query can return the exact right rows and still bring a production server to its knees. On six rows, a full table scan finishes in microseconds; on ten million rows, that same plan saturates disk I/O and stalls every API request. In real-world engineering, the first move on a slow endpoint is reading `EXPLAIN`, not guessing indexes; in interviews, you will be asked how to read `EXPLAIN` output in PostgreSQL and MySQL, why wrapping an indexed column in a function breaks index usage, and how refreshing planner statistics differs across engines.
 
 ## Definition

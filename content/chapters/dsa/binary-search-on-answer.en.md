@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Think of turning a tap knob for the right water temperature: too hot, turn one way; too cold, turn the other. Each time you halve your guess until the water feels just right. The correct position was never known in advance; hot-or-cold alone gives the direction. Binary search on answer is that: guess, check, and halve the range.
+
 You have already used binary search on a sorted array to look for an index, but here the array does not have to be sorted—instead, the range of possible answers is sorted.
 
 With weights `1, 2, 3, 4` and a day limit of `3`, we want the smallest capacity that ships the entire load within three days. Think of loading boxes onto a truck: the truck must hold at least the heaviest box (`4`), can never need more than the total weight (`10`), and if a `7`-unit truck finishes in time, every bigger truck also finishes in time—so you binary-search the truck size instead of trying every size one by one. That answer is `4`, which also takes `3` days. Remember that capacity is a load and days are a separate count, so never mix them into one number: the first printed line is capacity, and the second is days.

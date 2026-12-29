@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+The same word can mean different things in two cities: somewhere 'empty' means the box exists but holds nothing, elsewhere it means there is no box at all. The listener understands by their own city's meaning, and things quietly go wrong. Oracle works the same way: an empty string `''` becomes `NULL` here, while other databases keep the two apart.
+
 An `INSERT` that stores an empty string on SQLite gets saved as `NULL` on Oracle. As a result, `WHERE holder = ''` will not return that row because `NULL` is never equal to any text. In a real-world job, legacy enterprise Java schemas often use `VARCHAR2(40)` and query missing names with `IS NULL`—so copying a Postgres or MySQL query straight onto Oracle breaks silently. In interviews, you are expected to explain both `VARCHAR2` and Oracle's empty-string-as-`NULL` rule as distinct behaviors.
 
 ## Definition

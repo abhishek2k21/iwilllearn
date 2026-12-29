@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Aata chhaanne wali chhalni yaad karo: mota hissa upar ruk jaata hai, sirf bareek aata neeche girta hai. Phir aap use ek order mein sajate ho taaki chahiye wala hissa turant mile. SQL mein `WHERE` wahi chhalni hai jo shart pass karne wali rows rakhta hai, aur `ORDER BY` unhe chaahe gaye kram mein laga deta hai.
+
 Jab table kuch rows se badi ho jaati hai, to aapko sirf woh rows nikaalni hoti hain jo kisi condition ko pass karein, aur unhe ek fix order mein dikhana hota hai. `WHERE` rows ko filter karta hai aur `ORDER BY` bachi hui rows ko sort karta hai. Real-world job mein aapko ek city ki dishes chahiye hoti hain—sabse sasti pehle—na ki poora menu. Interviews mein aksar poochha jaata hai ki kaun si row test mein fail hui aur `'Dosa'` aur `'dosa'` har database engine par ek jaise kyun nahi behave karte.
 
 ## Definition

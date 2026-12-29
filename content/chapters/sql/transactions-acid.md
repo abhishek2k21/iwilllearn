@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Phone par paise bhejte waqt network atak jaaye to screen ghoomti rehti hai aur dil dhadakta hai: paise kate ya nahi? Aadha kaam yahan chal hi nahi sakta—ya to aapke khaate se katkar dost ke khaate mein poora pahunche, ya kuch bhi na kate. Transaction database ko bilkul yahi vaada deta hai: saare steps ek saath pakke, ya ek bhi nahi.
+
 Do accounts ke beech paise transfer karte waqt ek se 30 ghatana aur doosre mein 30 jodna ek hi atomic unit hona chahiye. Agar beech mein server crash ho jaaye, to adhura transfer table mein nahi rehna chahiye. Production backends mein money transfers, seat bookings, aur inventory updates transactions par tikte hain—aur interviews mein isolation-level matrix, `SELECT ... FOR UPDATE`, aur deadlocks zaroor poochhe jaate hain.
 
 ## Definition

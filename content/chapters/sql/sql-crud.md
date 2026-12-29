@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Dukaan ka khata roz badalta hai: naya graahak aaya to naam joda, udhaar badla to rakam sudhaari, hisaab band hua to entry kaati. Sirf khata padhna kaafi nahi, use roz update bhi karna padta hai. SQL mein yahi chaar kaam CRUD hain: `INSERT` jodta hai, `SELECT` padhta hai, `UPDATE` sudhaarta hai, `DELETE` hataata hai.
+
 Jo table kabhi nahi badalti, woh sirf ek baar padhi jaane wali static list hoti hai. Asal kaam mein aap nayi dishes add karte hain, prices update karte hain, aur jo dish menu se hat gayi ho use delete karte hain—yeh teeno writes `INSERT`, `UPDATE`, aur `DELETE` se hote hain, aur `SELECT` dikhata hai ki write ke baad kya badla. Real-world job mein jab counter `idli` ko 40 se 50 rupaye karta hai, to agle read mein 50 dikhna chahiye na ki purana 40; interviews mein bhi join se pehle aksar yeh poochha jaata hai ki agar `WHERE` lagana bhool jaayein to kya hoga.
 
 ## Definition

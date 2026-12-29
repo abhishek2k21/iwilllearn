@@ -12,9 +12,11 @@ interview:
 
 ## Why it matters
 
-A pattern is the name of a shape you have already solved, and in an interview, a new question often sits on top of an old shape. Your first job is not to write a loop—it is to read the clue and name the tool from the chapter where that shape first became code.
+Think of familiar exam questions: a new paper, and you say this is the type from practice, so you apply its method at once. Interview patterns are that skill: read the clue, recognise the old type, pick its tool.
 
-This chapter adds no new data structure: one file holds two sketches, and a second file maps a clue string to a tool name. Where you'll see this in a real job: name the old shape before you write the new code.
+A pattern is the name of a shape you have already solved, and a new question often sits on an old shape. Your first job is not a loop—it is reading the clue and naming the tool.
+
+This chapter adds no new data structure: one file holds two sketches, a second maps a clue string to a tool name.
 
 ## Definition
 

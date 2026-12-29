@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+The beads of a necklace are strung one after another on a thread, and changing their order changes how the whole necklace looks. You can count every bead, and changing one bead in a finished necklace often means making a new necklace. A string is that necklace, with characters instead of beads.
+
 A string is a line of characters, and you already know `length()` and `charAt()`. On a fixed lowercase alphabet, a `26`-slot count array beats sorting for frequency and anagram checks—and because `String` is immutable, loops should use `StringBuilder` instead of `+`.
 
 The programs count `aabbc`, check `listen`/`silent` vs `rat`/`car`, and close with the `26`-slot limits and `StringBuilder`.

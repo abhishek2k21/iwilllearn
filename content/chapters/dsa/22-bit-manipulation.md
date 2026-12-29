@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Ghar ka switch board dekho: har switch ya on hai ya off, beech ki koi haalat nahi. Ek line ke das switch milkar batate hain ki kaunsi light jal rahi hai, kaunsi band hai. Ek switch palatne se sirf wahi light badalti hai. Bit manipulation wahi board hai: number ke andar on-off ki line, jise ek-ek karke palat sakte ho.
+
 Bit `0` ya `1` hota hai, aur Java ka `int` aisi bits ki ek line hai. Ab tak aap `int` ko poora number samajh kar jodte rahe, lekin is chapter mein us number ke andar ki bit line dikhegi jahan `AND`, `OR`, `XOR`, aur shift seedhe kaam karte hain.
 
 Do chhote numbers kaafi hain: `5` ki bits `101` aur `3` ki `011` hain (baki extra bits is pair mein `0` hain). In dono se `AND` `1`, `OR` `7`, `XOR` `6`, aur `1 << 3` `8` milta hai—yahi chaar `BitOps` ke outputs hain.

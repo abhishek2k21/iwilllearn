@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A class teacher does not read out every student's marks one by one; she reports the total and average section by section. First students are split by section, then each section gets one number. `GROUP BY` does exactly this: it splits rows into groups and uses `SUM` or `AVG` to give one summary answer per group.
+
 A raw list of individual sales is rarely the final answer—usually you want one summary number per city. `GROUP BY` collapses all rows for each city into a single group, `SUM` adds up the quantities inside each group, and `HAVING` decides which groups to keep after the addition. In a real-world job, you report a daily total per city instead of printing every plate on its own line; in interviews, you are asked why `AVG(qty)` for Chennai is `2.5` instead of `1.67` and whether `WHERE` could have done the job of `HAVING`.
 
 ## Definition

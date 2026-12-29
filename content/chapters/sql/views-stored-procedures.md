@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Roz subah daftar mein wahi bikri wali report banana ho to koi samajhdaar clerk poora hisaab roz naye sire se nahi likhta. Woh ek taiyaar shortcut bana kar deewar par chipka deta hai: button dabao, report haazir. View wahi shortcut hai—lambi query ko ek naam—aur stored procedure woh taiyaar form hai jismein kai steps ek saath bandhe hote hain.
+
 Darjanon queries mein wahi `price >= 100` filter ya multi-table aggregation baar-baar likhne se galtiyan hoti hain—kabhi na kabhi koi `100` ki jagah `80` likh hi dega. **View** us `SELECT` ko ek reusable naam deta hai, jabki **materialized view** bhaari query ke result ko tez reads ke liye disk par cache kar leta hai. Wahin **stored procedures** multi-step write logic ko database engine ke andar pack karte hain. Interviews mein regular vs materialized view aur MySQL vs PostgreSQL `CREATE PROCEDURE` syntax zaroor poochha jaata hai.
 
 ## Definition

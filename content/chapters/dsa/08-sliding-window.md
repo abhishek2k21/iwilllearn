@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Chalti train ki khidki se bahar dekho: ek baar mein sirf utna dikhta hai jitna frame mein aata hai. Train aage badhti hai to peeche ka nazara frame se nikal jaata hai aur aage ka naya nazara andar aa jaata hai — poora nazara dobara nahi banana padta, sirf kinare badalte hain. Sliding window wahi khidki hai, bas train ki jagah array hai.
+
 Ek lambi line mein aapko aksar ek chhota lagataar tukda dekhna hota hai, jahan beech ka number chhodkar agla nahi utha sakte. Is tukde ko window kehte hain—array par subarray aur string par substring—aur sawal yeh hai ki iske start aur end edges ko aise kaise hilaayein ki poori line baar-baar shuru se na jodni pade.
 
 Is chapter mein teen sawal hain: fixed-size window par pehla sum kaise banta hai aur agla sum purane se kaise slide hota hai, repeat letter na ho to start aage kaise kudta hai, aur fixed window aur grow-shrink window mein kya farq hai aur memory mein kya rakhte hain.

@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Purani copy ke jawab yaad karo: jo sawal pehle hal kar chuke ho, use shuru se dobara nahi karte, page khol kar jawab utha lete ho. Phir usi par agla bada sawal khada karte ho. Copy bharti jaati hai to naya kaam halka hota jaata hai. Dynamic programming wahi copy hai: chhota jawab ek baar nikalo, likho, baar-baar reuse karo.
+
 Dynamic programming chhota jawab store karta hai taaki aap use dobara na gino, aur un chhote jawabon se bada jawab banta hai. Jab wahi chhota sawal baar-baar aata hai, to aap use ek baar nikaal kar kisi variable ya array mein rakh lete ho.
 
 Aap recursion dekh chuke ho jahan method chhote input par khud ko call karti thi. Stairs ka sawal bhi yahi karta hai—`n` seedhiyon ke tareeke `n - 1` aur `n - 2` ke tareekon ka jod hain—lekin is chapter ka code poora tree banane ke bajaye sirf do numbers ko aage sarkata hai.

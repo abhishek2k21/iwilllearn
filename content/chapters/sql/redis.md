@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Roz use hone wali cheez samajhdaar aadmi desk par rakhta hai, godown mein nahi. Pen chahiye to haath badhaya aur mil gaya; godown jaana matlab seedhiyan, taala, aur paanch minute barbaad. Redis database ke liye wahi desk hai: baar-baar maanga jaane wala data memory mein paas rakhta hai, taaki har request ko godown tak na jaana pade.
+
 Agar har request seedhe `users` table ko padhe, to database jaldi bottleneck ban jaata hai kyunki wahi rows baar-baar maangi jaati hain. Frequently read data ko memory mein ek key ke neeche rakhne se agali requests database tak jaaye bina hi jawab paa leti hain. Real-world job mein user profiles, menus, aur sessions isi cache layer se serve hote hain; interviews mein poochha jaata hai ki cache miss par kya hota hai aur table update hone ke baad bhi purani value cache mein kyun atki rehti hai.
 
 ## Definition

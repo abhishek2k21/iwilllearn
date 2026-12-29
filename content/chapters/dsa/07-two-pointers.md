@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Ek lambi line ke dono siron par do dost khade socho. Beech mein milna hai, par har kadam soch kar uthana hai: jod chhota pad raha hai to left wala dost aage badhta hai, jod bada hai to right wala dost peeche aata hai. Har kadam par ek dost hamesha ke liye bahar ho jaata hai, isliye poori line sirf ek baar chalni padti hai. Two pointers wahi do dost hain.
+
 Sorted line mein opposite-end two pointers (`i` left se, `j` right se) har pair ko `O(n²)` mein check karne ke bajaye `O(n)` mein pair sum aur palindrome solve karte hain. Yahan hum yeh bhi dekhenge ki unsorted data par yeh kab fail hota hai aur same-direction (`slow`/`fast`) two pointers kaise kaam karte hain.
 
 ## Definition

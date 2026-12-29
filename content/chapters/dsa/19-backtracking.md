@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Bhool-bhulaiya mein aap ek raasta pakad kar aage badhte ho, aur deewaar aa jaaye to wahan rukte nahi. Utne kadam peeche lautte ho jahan doosra mod chhoota tha, phir wahan se naya raasta try karte ho. Har galat raasta ek option kam kar deta hai. Backtracking bilkul wahi hai: choice lo, band mile to peeche aao, agli try karo.
+
 Backtracking choices try karta hai: ek choice lo, aage badho, aur raasta khatam hone par use hata do taaki agli choice saaf state se shuru ho.
 
 Is chapter mein do programs hain: pehla subsets aur doosra permutations banata hai. Recursion mein method chhote kaam ke saath khud ko call karti hai aur base case par rukti hai; backtracking us par shared state wapas purani halat mein laane ka tarika hai.

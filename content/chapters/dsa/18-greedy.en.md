@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+At every turn of a hill path, you take the trail that looks shortest and clearest right now. Instead of measuring the whole hill first, you make the best decision of that moment at each step. Sometimes it reaches the top directly, sometimes a dead lane. Greedy is exactly that habit: the best choice now, without turning back.
+
 Greedy is a local rule: you take the best choice right now and never go back to change it, applying the same rule at the next step. This works only when the local choice does not spoil the optimal answer later. Each problem has its own rule, so "always take the largest" is not the whole meaning of greedy.
 
 This chapter has two programs. The first sorts unsorted meetings `(2,4)`, `(5,7)`, `(1,3)`, and `(3,5)` by end time: you take the meeting that finishes first, then the next one that starts at or after that end time, which fits three meetings and prints `3`.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Nal ka knob ghuma kar sahi garam paani laana yaad karo: paani zyada garam hai to knob ek taraf, thanda hai to doosri taraf. Har baar andaza aadha karte jaate ho, jab tak paani bilkul sahi na ho. Sahi position pehle se pata nahi hoti, garam-thanda hi disha batata hai. Binary search on answer wahi hai: jawab guess karo, check karo, range aadhi karo.
+
 Sorted array par binary search aap kar chuke ho, jahan aap ek index dhoondhte ho. Is chapter mein array ka sorted hona zaroori nahi hai—yahan jawab ki range sorted hoti hai.
 
 Weights `1, 2, 3, 4` hain aur din ki limit `3` hai. Sawal yeh hai ki sabse chhoti capacity kaun si hai jisse saara load teen din mein bheja ja sake. Ise ek truck mein boxes load karne jaisa samjho: truck kam se kam sabse bhaari box (`4`) jitna bada hona chahiye, total weight (`10`) se bada kabhi nahi chahiye, aur agar `7` capacity ka truck samay par pahuncha deta hai to usse bada har truck bhi pahuncha dega—isliye aap ek-ek karke nahi, balki truck size par binary search karte ho. Jawab `4` hai, aur usi capacity par din bhi `3` lagte hain. Dhyan rahe ki capacity ek load hai aur din ek alag ginti, isliye dono ko ek mat samjho: pehli printed line capacity hai aur doosri din.

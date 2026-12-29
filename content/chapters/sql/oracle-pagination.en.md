@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Nobody reads a five-hundred-page book in one breath; you read ten pages, place a bookmark, then take the next ten. But turning pages only makes sense when the pages sit in the right order—with scattered pages, saying 'next page' means nothing. Pagination is exactly that: showing ordered rows page by page, a few at a time.
+
 Without an `ORDER BY`, asking for "the first two rows" is meaningless because physical storage order can shift at any time. Older Oracle versions also applied `ROWNUM` *before* sorting, which caused queries to grab two arbitrary rows first and sort them afterward—returning the wrong page. In a real-world job, Oracle 12c+ uses `ORDER BY id FETCH FIRST 2 ROWS ONLY`, while Postgres and MySQL use `LIMIT 2`; in interviews, you will be asked to compare `FETCH FIRST`, `ROWNUM`, and `LIMIT`.
 
 ## Definition

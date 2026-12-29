@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Picture two friends standing at opposite ends of a long line. They must meet in the middle, but every step is a decision: if the sum is too small the left friend steps forward, if too big the right friend steps back. Each step retires one friend forever, so the line is walked only once. Two pointers are those two friends.
+
 On a sorted line, opposite-end two pointers (`i` from the left, `j` from the right) solve pair sum and palindrome checks in `O(n)` instead of `O(n²)`. We also cover when unsorted data breaks this rule and how same-direction (`slow`/`fast`) two pointers work.
 
 ## Definition

@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Pahadi raaste ke har mod par aap wohi pagdandi chunte ho jo abhi sabse chhoti aur saaf dikhti hai. Poora pahad pehle naapne ke bajaye, har kadam par usi pal ka best faisla lete ho. Kabhi yeh seedha manzil tak le jaata hai, kabhi band gali mein. Greedy bilkul wahi aadat hai: har step par abhi ka best, bina peeche mude.
+
 Greedy ek local rule hai: abhi ki best choice lo aur us par wapas mat jaao. Yeh tabhi kaam karta hai jab local choice baad ka best jawab kharab na kare, isliye har problem ka rule alag hota hai.
 
 Is chapter mein do programs hain. Pehla unsorted meetings `(2,4)`, `(5,7)`, `(1,3)`, aur `(3,5)` ko end time par sort karke schedule karta hai: sabse pehle khatam hone wali meeting lo, phir agli jo uske baad shuru ho, jisse `3` meetings fit hoti hain. Doosra `10`, `5`, aur `1` coins se amount `16` banata hai, sabse bada coin pehle lekar—teen coins (`10 + 5 + 1`) lagte hain aur `0` bachta hai.

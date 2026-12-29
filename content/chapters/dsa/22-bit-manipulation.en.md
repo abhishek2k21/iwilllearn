@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Look at a switch board at home: every switch is either on or off, with no state in between. Ten switches in a row together show which lights are burning and which are dark. Flipping one switch changes only that light. Bit manipulation is that board: a line of on-off switches inside a number, flippable one by one.
+
 A bit is either `0` or `1`, and a Java `int` is a line of those bits where `AND`, `OR`, `XOR`, and bit shifts operate directly.
 
 Two small numbers are enough to see this: `5` is `101` and `3` is `011` (ignoring the leading `0` bits of a full `int`). From these two, `AND` gives `1`, `OR` gives `7`, `XOR` gives `6`, and `1 << 3` gives `8`—the four output lines of `BitOps`.

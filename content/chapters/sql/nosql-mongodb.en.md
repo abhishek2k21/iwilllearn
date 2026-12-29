@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+If a home cupboard has fixed-size compartments, everything must be stuffed into those slots—empty space around small items, and big items simply do not fit. Keep boxes of different sizes instead, and each item sits comfortably in a box of its own measure. MongoDB is that cupboard of boxes: every record is a document in its own shape, without fixed columns.
+
 Not every dish shares the same fixed shape—a `dosa` might have size options, while a `thali` bundles a list of items. In a rigid table, every new attribute forces either a new column or lots of empty cells, whereas a document stores all of those fields together in one object. In a real-world job, menus, user profiles, and event logs all hinge on one question: do you load the whole object at once, or do you need to filter and join its pieces? In interviews, you will be asked when a relational table should stay and when a document store fits better.
 
 ## Definition

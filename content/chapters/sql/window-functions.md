@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Report card mein sirf apne marks nahi milte, saath mein class rank bhi likha hota hai, aur baaki students ki list bhi gayab nahi hoti. Har student apni jagah rehta hai, bas uske saath group ki jaankari jud jaati hai. Window function yahi karta hai: har row rakhe hue, uske group par rank ya running total jod deta hai.
+
 `GROUP BY` Chennai ki saari sales ko ek summary row mein samet deta hai, jo tab tak theek hai jab tak aapko har individual sale ke saath uska running total, rank, ya pichhle din ki quantity na chahiye ho. **Window function** related rows ke ek set par calculation karta hai bina unhe mitaye. Production mein yeh ledgers, tie wale leaderboards, day-over-day comparisons (`LAG`/`LEAD`), aur top-N-per-group reports mein use hota hai—aur interviews mein `ROW_NUMBER`, `RANK`, aur `DENSE_RANK` ka farak zaroor poochha jaata hai.
 
 ## Definition

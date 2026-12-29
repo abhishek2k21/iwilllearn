@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+In a college office, one question's answer rarely sits in a single register: the admission register is separate, the fees register separate, the course register separate. The clerk opens all three, matches names across them, and only then builds one complete answer. This project is exactly that office—joining the student, course, and enroll registers to build the registrar's reports.
+
 Earlier chapters covered constraints, joins, `GROUP BY`, `HAVING`, CTEs, and window functions separately—this college-office capstone brings them together on a single normalized schema. The registrar needs course revenue totals above a threshold, a city-wise running fee ledger, each student's highest-fee course, and enrollment counts per course. In real-world backends, these same building blocks power billing dashboards while `PRIMARY KEY`, `FOREIGN KEY`, and `CHECK` constraints protect data integrity at the database layer.
 
 ## Definition

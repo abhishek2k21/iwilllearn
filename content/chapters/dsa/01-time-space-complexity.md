@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Shaadi mein 10 mehmaan aayein to khana banana aasan hai, par 1000 aayein to wahi kaam kitna badhega, yahi asli sawal hai. Kuch kaam mehmaanon ke saath seedha badhte hain, kuch unse kahin tez, aur saath mein extra bartan aur jagah bhi chahiye. Time aur space complexity bas yahi growth naapti hai, bas mehmaanon ki jagah input size `n` hai.
+
 Aap loops aur arrays bana chuke ho. DSA ka pehla sawal yeh hai ki input bada hone par code kitna kaam karega—chhoti list pe program theek lagta hai, par lakh numbers pe wahi atak sakta hai.
 
 Hum clock nahi dekhenge, kyunki laptop tez ho ya slow, steps ka shape same rehta hai. `n` ko input size maano: `n` badalne par step count aur extra memory kaise badalte hain, wahi complexity hai. Pehle steps haath se gino, phir output se milao, aur complexity ka naam baad mein lagao.

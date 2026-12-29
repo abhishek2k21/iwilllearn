@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Write your mobile number in five diaries and changing it means fixing five places; miss one and the old number keeps circulating. The sensible rule is simple: write each fact in one place and keep only a reference elsewhere. Normalization does this in a database, so every fact lives once and one update fixes it.
+
 Suppose `dosa` costs 120 rupees, and your menu table stores that `120` on two separate rows—once for Bengaluru and once for Chennai. If you update one row and forget the other, your menu now contradicts itself. Normalization eliminates that kind of duplication. In a real-world job, a price, fee, or address gets duplicated across tables, causing two different reports to show two different numbers; in interviews, you will be asked which column a given fact actually depends on.
 
 ## Definition

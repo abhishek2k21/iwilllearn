@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+In a treasure hunt, the first clue sends you to a second place, the clue there sends you to a third, and so on until the treasure. You cannot jump straight to a middle place, because only the previous clue knows its address. A linked list is that hunt: every node holds the next node's address, its `next`.
+
 In an array, `a[2]` jumps straight to the third slot, whereas a linked list has no such index. Instead, each node holds a value and the address of the next node—called `next`—and when `next` is `null`, the list ends.
 
 To reach a middle node, you start at the first node and follow `next` step by step without shortcuts.

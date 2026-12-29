@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Think of a flour sieve: the coarse bits stay on top and only the fine flour falls through. Then you arrange what passed in the order you need, so the right part is easy to find. In SQL, `WHERE` is that sieve, keeping only rows that pass the condition, and `ORDER BY` lines them up.
+
 Once a table grows beyond a handful of rows, you need a way to pull out only the rows that match a condition and present them in a predictable order. `WHERE` filters the rows, and `ORDER BY` sorts whatever survives. In a real-world job, you want the list of dishes in one city, cheapest first—not the entire menu. In interviews, you will be asked which rows fail a condition and why `'Dosa'` and `'dosa'` behave differently across database engines.
 
 ## Definition

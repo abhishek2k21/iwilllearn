@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Class teacher har student ke marks alag-alag nahi sunati, woh section-wise total aur average bata deti hai. Pehle bachche section ke hisaab se baante jaate hain, phir har section ka ek number banta hai. `GROUP BY` bilkul yahi karta hai: rows ko group mein baantkar `SUM` ya `AVG` se har group ka ek summary jawab deta hai.
+
 Sales ki raw list aksar final jawab nahi hoti—aapko har city ka ek summary number chahiye hota hai. `GROUP BY` ek city ki saari rows ko ek group mein samet deta hai, `SUM` us group ke andar ki quantities ko jodta hai, aur `HAVING` decide karta hai ki jod ke baad kis group ko rakhna hai. Real-world job mein aapko har plate ki alag line nahi balki har city ka daily total chahiye hota hai; interviews mein poochha jaata hai ki Chennai ka `AVG(qty)` `2.5` kyun aaya (`1.67` nahi) aur kya `WHERE` bhi `HAVING` jaisa kaam kar sakta tha.
 
 ## Definition

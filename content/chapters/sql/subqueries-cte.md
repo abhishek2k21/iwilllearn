@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Kuch sawal ek saans mein solve nahi hote: pehle class ka average nikalo, phir dekho kaun usse upar hai. Chhota sawal pehle, uska jawab bade sawal mein istemal baad mein. Subquery aur CTE yahi karte hain: pehle andar wali query se ek chhota jawab banakar, bahar wali query usi par apna final jawab nikaalti hai.
+
 Kai SQL sawal do steps mein solve hote hain: pehle mehngi dishes alag karo, ya har category ka average price nikaalo, aur phir har row ko usse compare karo. Queries ko parentheses mein nest karna kaam karta hai, par zyada nesting se code padhna mushkil ho jaata hai. Common Table Expression (`WITH`) inner query ko upar hi ek saaf naam de deta hai taaki outer query seedhi angrezi jaisi lage. Real-world reports mein aapko correlated subqueries likhni hongi jo har row ko uske apne group se compare karein, aur yeh bhi samajhna hoga ki subquery mein `NULL` aane par `NOT IN` zero rows kyun lautaata hai.
 
 ## Definition

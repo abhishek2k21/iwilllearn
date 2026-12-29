@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Look out of a moving train window: you see only what fits inside the frame. As the train moves, the view behind leaves the frame and new view enters ahead — you never rebuild the whole scene, only the edges change. A sliding window is that window, with an array instead of the train.
+
 Given a long line, you often need to inspect a small contiguous piece without skipping elements in the middle. That piece is a window—a subarray on an array or a substring on a string—and the key question is how to slide its start and end edges without re-summing everything from scratch.
 
 This chapter asks three questions: how a fixed window builds its initial sum and slides in constant time, how a no-repeat window jumps its start edge forward, and how fixed and grow-shrink windows differ in what they keep in memory.

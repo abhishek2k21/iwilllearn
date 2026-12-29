@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Make a mistake and press Ctrl+Z, and your most recent action is the first one undone. An older action can be undone only after every action above it is undone first; nothing comes out from the middle. A stack is that undo list: whatever arrived last leaves first.
+
 A stack does not open from the middle: you add at one end and remove from that same end.
 
 A pile of plates follows the same rule—you place a new plate on top and take from that same top, while any plate in the middle waits until the plates above it are gone. That rule is called last in, first out (LIFO).

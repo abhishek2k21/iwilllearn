@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Dictionary mein shabd dhoondhna yaad karo: aap pehle page se ek-ek shabd nahi padhte, beech se kholte ho. Shabd usse pehle aata hai to left aadha hissa bachta hai, baad mein aata hai to right aadha. Har baar aadhi dictionary ek jhatke mein bahar ho jaati hai. Binary search bilkul wahi aadat hai, bas dictionary ki jagah sorted array hai aur page ki jagah index.
+
 Sorted array par linear scan `O(n)` leta hai, jabki binary search beech se aadha hissa phenk kar `O(log n)` mein kaam karta hai. Yahan exact search (`lo <= hi`), lower bound (`>= target`), aur upper bound (`> target`) se first/last occurrence seekhenge.
 
 ## Definition

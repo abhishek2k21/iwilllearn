@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Train mein berth number milte hi aap seedha apni seat par pahunch jaate ho, poora coach ghoomna nahi padta. Har berth ka ek fixed number hai, berths ek ke baad ek lagi hain, aur beech mein nayi berth ghusana ho to baaki sab ko khisakna padega. Array bilkul wahi coach hai, bas berth number ki jagah index hai.
+
 Aap array ke slot, index, aur `length` jaan chuke ho. DSA mein usi line par sawal aate hain—kisi range ka sum nikalna, array ko `1` ya `k` steps rotate karna, ya sabse bada contiguous subarray dhoondhna. Pehla array `2, 1, 3, 4` hai (prefix `10`, index `1` se `3` ka sum `8`), aur rotate samples `1, 2, 3, 4` aur `1, 2, 3, 4, 5` hain.
 
 ## Definition

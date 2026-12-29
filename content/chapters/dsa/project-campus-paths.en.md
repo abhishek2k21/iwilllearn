@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Think of holding a campus map: hostel, library, and canteen are separate buildings, with small footpaths between them. Some buildings connect through those paths, while others stand completely apart. Going from hostel to library, you count the route with the fewest turns. This project is that map: buildings are nodes, footpaths edges, questions about groups and distance.
+
 Graphs, union-find, and shortest path were separate chapters, and this project brings them together on four buildings numbered `0`, `1`, `2`, and `3`. It asks two separate questions: how many separate groups exist, and how many hops one building is from another.
 
 Edges `0-1` and `1-3` define one campus graph: uniting them leaves `2` parts (`{0, 1, 3}` and isolated `{2}`), and on that exact same graph the distance from `0` to `3` is `2` hops. Both programs print `2`—the number matches, even though the questions do not.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Roz office jaane mein ek ghanta lagta ho to samajhdaar aadmi andhere mein naye raaste nahi aazmata; pehle dekhta hai ki time asal mein atak kahan raha hai. Shayad bheed wala main road hi poora ghanta kha raha ho aur ek chhoti gali aadha time bacha de. Query optimization bhi yahi hai: pehle `EXPLAIN` se dekho query atak kahan rahi hai, phir wahi shortcut banao.
+
 Ek query bilkul sahi rows lauta sakti hai aur phir bhi production server ko slow kar sakti hai. Chhah rows par full table scan microseconds mein khatam ho jaata hai, par ek crore rows par wahi plan disk I/O bhar deta hai aur har API request rok deta hai. Real-world engineering mein kisi slow endpoint par pehla kadam andaze se index lagana nahi balki `EXPLAIN` padhna hota hai; interviews mein PostgreSQL aur MySQL ka `EXPLAIN` padhna, function lagane par index kyun skip hota hai, aur planner stats refresh karne ka syntax poochha jaata hai.
 
 ## Definition

@@ -12,9 +12,11 @@ interview:
 
 ## Why it matters
 
-Pattern us shape ka naam hai jo aap pehle solve kar chuke ho, aur interview mein naya sawal aksar kisi purani shape par hi baitha hota hai. Pehla kaam loop likhna nahi hai—pehla kaam clue padhna aur uske hisaab se tool ka naam lena hai, yani woh chapter jahan yeh shape pehli baar code bani thi.
+Exam ke pehchane hue sawal yaad karo: naya paper, aur aap kehte ho yeh practice wala type hai, seedha uska tareeka lagate ho. Interview patterns wahi kala hai: clue dekho, purana type pehchano, tool uthao.
 
-Is chapter mein koi nayi data structure nahi aati: ek file mein do sketches hain, aur doosri file clue ko tool ke naam se map karti hai. Asli kaam mein naya code likhne se pehle purani shape ka naam lo.
+Pattern us shape ka naam hai jo aap solve kar chuke ho, aur naya sawal aksar purani shape par baitha hota hai. Pehla kaam loop nahi—clue padhna aur tool ka naam lena hai.
+
+Is chapter mein nayi data structure nahi aati: ek file mein do sketches hain, doosri clue ko tool se map karti hai.
 
 ## Definition
 

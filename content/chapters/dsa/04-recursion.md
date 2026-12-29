@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Russian doll kholo to andar usi jaisi ek chhoti doll milti hai, use kholo to aur chhoti. Sabse chhoti doll khulti hi nahi, wahi rukne ki jagah hai, phir ek-ek karke sab wapas band hoti hain. Recursion wahi doll hai: method khud ko chhote input par bulata hai aur base case par rukta hai.
+
 Recursion ka matlab hai ek method khud ko chhote input par call kare aur base case par ruk jaaye. Yahan char ideas hain: base case, call stack par wait, `O(log10 n)` digit sum, aur branching `O(2^n)` Fibonacci (plus Java mein TCO na hona).
 
 Numbers chhote rakhe hain (`fact(5) = 120`, `sum(123) = 6`, `fib(6) = 8`) taaki har call paper par trace ho sake—yahi "chhota sawal, phir jodna" ki aadat aage trees mein kaam aayegi.

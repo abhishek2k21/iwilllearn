@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Think of a company org chart: one boss at the top, a team below, and under each member their own smaller team. Pick any branch and it is itself a small org chart. A tree is exactly that shape — one root, its children, and under each child its own smaller tree.
+
 An array is a line and a queue is a line too, whereas a tree branches downward—one node sits on top with children below it.
 
 The tree in this chapter is small so you can trace all four nodes: the root is `1`, its left child is `2` and right child is `3`, `2`'s left child is `4` with an empty right, and neither `3` nor `4` has any children—four nodes, three links, and no cycles.

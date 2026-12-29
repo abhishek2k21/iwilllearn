@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Aadhaar number har aadmi ki alag pehchan hai, do logon ka ek nahi ho sakta, aur bina pehchan wala form reject ho jaata hai. Kuch rules pehchan ke hain, kuch is baat ke ki reference asli ho. Keys aur constraints database ke wahi rules hain: primary key har row ki pehchan rakhti hai, aur baaki constraints galat entry rok dete hain.
+
 Agar koi sale aisi dish ka naam le jo database mein maujood hi nahi hai, to woh ek broken row hai. Isi tarah agar doosri dish `id` 1 ko dubara use kar le, to woh bhi galat hai kyunki phir aap pata nahi laga sakte ki `1` kis row ki baat kar raha hai. Constraints woh rules hain jinhe engine har write par check karta hai. Real-world job mein `sale` table ek `dish_id` store karti hai aur agar woh dish missing ho to database us sale ko reject kar deta hai; interviews mein bhi aksar poochha jaata hai ki kaun si key row ko identify karti hai aur kaun si sirf doosri table ki row ki taraf point karti hai.
 
 ## Definition

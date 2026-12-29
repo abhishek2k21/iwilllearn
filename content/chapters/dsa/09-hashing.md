@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Cloakroom mein bag jama karo to ek token milta hai, aur wapas aane par token dikhate hi bag mil jaata hai — koi saare bag ulta-pulta karke nahi dhoondhta. Token bag ka pata hai. Hashing wahi token system hai: key se seedha uski jagah ka pata banta hai, isliye dhoondhne mein poori line nahi chalni padti.
+
 Array mein kisi number ko dhoondhne ke liye har naye sawal par shuru se chalna kaam dohrana hai. Hashing ise yaad se badal deti hai: jo cheez dekh li uska key bana do, aur agli baar map se value pooch lo. Java mein `HashMap` yeh kaam `put`, `get`, aur `containsKey` se karta hai.
 
 Is chapter mein teen sawal hain: Two Sum mein index kaise yaad rakhte hain, frequency count ke baad pehla unique character kaise milta hai, aur extra memory kyun dete hain jabki map ko seedha print nahi karte.

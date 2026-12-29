@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Think of a metro map: every station is a place, and a line says you can travel directly between two stations. On reaching a new station, you note its neighbours so that none gets missed. BFS and DFS on a graph are exactly that walk, with nodes for stations and edges for lines.
+
 This graph has a cycle: the nodes are `0`, `1`, `2`, and `3`, and the undirected edges are `0-1`, `0-2`, `1-3`, and `2-3`. Because each edge runs both ways and there is no direct edge from `0` to `3`, you can reach `3` either through `1` or through `2`.
 
 ```text

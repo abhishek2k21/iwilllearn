@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Think of getting dressed in the morning: socks go on before shoes can, and the shirt comes over the vest. Some things can happen in any order, but for others the before-and-after is fixed. Choose wrongly and you get stuck midway. Topological sort is exactly that ordering: whatever must happen first is always placed first.
+
 In a course schedule, an earlier course must come before a later one, so an edge from `0` to `1` means `0` comes first. This lesson uses four nodes with edges `0->1`, `0->2`, `1->3`, and `2->3`: Kahn's algorithm produces `0 1 2 3`, and the second output line is `4`, meaning every node was placed.
 
 Node `3` can enter only after both `1` and `2` have left the queue. Since `1` and `2` depend only on `0` and not on each other, their relative order comes directly from the edge list.

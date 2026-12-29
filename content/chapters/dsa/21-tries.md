@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Phone contacts mein naam dhoondhna yaad karo: 'R' type karte hi Rahul, Rohit aur Riya aa jaate hain, 'Ra' likhte hi sirf Rahul bachta hai. Har naya letter list chhoti karta jaata hai, poora naam likhna hi nahi padta. Trie bilkul wahi suvidha hai: har letter ek kadam, aur ek jaise shuru hone wale shabd ek raasta baantte hain.
+
 Trie prefixes ka tree hai jahan har kadam ek letter hota hai, isliye ek hi letters se shuru hone wale words wahi raasta share karte hain. `cat` aur `car` dono `c` se `a` tak saath chalte hain aur phir `t` aur `r` par alag ho jaate hain; poori strings alag rakhne ke bajaye trie us common shuruaat ko ek hi baar store karta hai.
 
 Is trie mein har node ke `26` children (`a` se `z` tak) aur ek `end` mark hota hai. Mark true ho to us node par poora word khatam hota hai, aur false ho to woh sirf kisi prefix ka beech ka hissa hai.

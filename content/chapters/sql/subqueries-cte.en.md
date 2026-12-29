@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Some questions cannot be solved in one breath: first find the class average, then see who scored above it. The small question comes first, and its answer feeds the bigger one. Subqueries and CTEs work this way: an inner query builds a small answer first, and the outer query uses it for the final result.
+
 Many SQL problems are multi-step questions: first isolate the expensive dishes, or compute each category's average price, and then compare individual rows against that result. Nesting queries inside parentheses works, but deeply nested subqueries quickly become hard to read. A Common Table Expression (`WITH`) gives the inner query a clean name up front so the outer query reads like plain English. In real-world reporting, you will also write correlated subqueries that check one row against its own group, and you must know why `NOT IN` silently returns zero rows whenever a subquery contains `NULL`.
 
 ## Definition

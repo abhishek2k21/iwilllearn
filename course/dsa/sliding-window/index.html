@@ -121,7 +121,7 @@
       <p class="kicker"><a href="../">DSA in Java</a> · Chapter 9 of 28</p>
       <p class="lede">Fixed window ka sabse bada sum, aur sabse lambi substring bina repeat letter ke.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>10 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho." aria-label="✓ CI me verified: Java ×5 run (JDK 21). Full CI build is chapter ka code compile/run karke output match karta hai; mismatch par build fail hota hai. Workflow runs dekho.">✓ CI me verified: Java ×5 run (JDK 21)</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sliding-window">sliding-window</a> <a class="tag" href="../../../search/?tag=substring">substring</a></li>
@@ -149,6 +149,7 @@
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-1-fixed-size">1. Fixed size</a></li><li><a href="#hi-2-a-moving-start">2. A moving start</a></li><li><a href="#hi-3-name-the-difference">3. Name the difference</a></li></ol></li><li><a href="#hi-dry-run">Dry run</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#hi-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Chalti train ki khidki se bahar dekho: ek baar mein sirf utna dikhta hai jitna frame mein aata hai. Train aage badhti hai to peeche ka nazara frame se nikal jaata hai aur aage ka naya nazara andar aa jaata hai — poora nazara dobara nahi banana padta, sirf kinare badalte hain. Sliding window wahi khidki hai, bas train ki jagah array hai.</p>
 <p>Ek lambi line mein aapko aksar ek chhota lagataar tukda dekhna hota hai, jahan beech ka number chhodkar agla nahi utha sakte. Is tukde ko window kehte hain—array par subarray aur string par substring—aur sawal yeh hai ki iske start aur end edges ko aise kaise hilaayein ki poori line baar-baar shuru se na jodni pade.</p>
 <p>Is chapter mein teen sawal hain: fixed-size window par pehla sum kaise banta hai aur agla sum purane se kaise slide hota hai, repeat letter na ho to start aage kaise kudta hai, aur fixed window aur grow-shrink window mein kya farq hai aur memory mein kya rakhte hain.</p>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
@@ -319,7 +320,7 @@ true</code></pre></figure></div></details>
       <p class="kicker"><a href="../">DSA in Java</a> · Chapter 9 of 28</p>
       <p class="lede">The largest sum in a fixed window, and the longest substring with no repeated letter.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>10 min read</li>
         <li><a class="verified-badge" href="https://github.com/abhishek2k21/iwilllearn/actions/workflows/learn-site.yml" target="_blank" rel="noopener" title="The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs." aria-label="✓ CI-verified: Java ×5 run (JDK 21). The full CI build compiles/runs this chapter's code and compares output; a mismatch fails the build. See workflow runs.">✓ CI-verified: Java ×5 run (JDK 21)</a></li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sliding-window">sliding-window</a> <a class="tag" href="../../../search/?tag=substring">substring</a></li>
@@ -347,6 +348,7 @@ true</code></pre></figure></div></details>
     </section>
       <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-example">Example</a><ol><li><a href="#en-1-fixed-size">1. Fixed size</a></li><li><a href="#en-2-a-moving-start">2. A moving start</a></li><li><a href="#en-3-name-the-difference">3. Name the difference</a></li></ol></li><li><a href="#en-dry-run">Dry run</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li><li><a href="#en-problems">Problems</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
+<p>Look out of a moving train window: you see only what fits inside the frame. As the train moves, the view behind leaves the frame and new view enters ahead — you never rebuild the whole scene, only the edges change. A sliding window is that window, with an array instead of the train.</p>
 <p>Given a long line, you often need to inspect a small contiguous piece without skipping elements in the middle. That piece is a window—a subarray on an array or a substring on a string—and the key question is how to slide its start and end edges without re-summing everything from scratch.</p>
 <p>This chapter asks three questions: how a fixed window builds its initial sum and slides in constant time, how a no-repeat window jumps its start edge forward, and how fixed and grow-shrink windows differ in what they keep in memory.</p>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>

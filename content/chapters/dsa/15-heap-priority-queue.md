@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Hospital emergency mein jo pehle aaya, usi ka ilaaj pehle nahi hota; sabse gambhir mareez ko sabse pehle dekha jaata hai. Naya mareez aate hi use uski haalat ke hisaab se line mein sahi jagah mil jaati hai. Heap wahi triage hai: min-heap mein sabse chhota number sabse urgent mareez ki tarah root par rehta hai.
+
 BST mein chhota key left jaata tha aur bada right, par heap alag rule follow karta hai: min-heap mein sabse chhota number root par rehta hai, aur left-right children ka sorted hona zaroori nahi hota, isliye left-right search nahi likhna padta.
 
 Do kaam zaroori hain: `add` se naya number daalna, aur `poll` se sabse chhota nikaalna. Java ka `PriorityQueue` integers ke liye yahi min-heap hai, jab tak aap comparator dekar order ulta na kar dein.

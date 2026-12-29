@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A shopkeeper's ledger changes every day: a new customer is added, a balance is corrected, and a closed account is crossed out. Reading the ledger is not enough; it must be updated daily. CRUD is exactly those four jobs in SQL: `INSERT` adds, `SELECT` reads, `UPDATE` corrects, and `DELETE` removes.
+
 A table that never changes is just a static list you read once. In practice, you constantly add new dishes, update prices, and remove dishes that are no longer served—using `INSERT`, `UPDATE`, and `DELETE`, with `SELECT` to verify what changed. In a real-world job, when a counter updates `idli` from 40 rupees to 50, the very next read must return 50 instead of the stale 40; in interviews, you are often asked what happens when you forget a `WHERE` clause before you are even asked about joins.
 
 ## Definition

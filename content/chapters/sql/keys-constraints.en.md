@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+An Aadhaar number gives every person a separate identity: two people cannot share one, and a form without a valid reference gets rejected. Some rules protect identity, others check that a reference is real. Keys and constraints are those rules in a database: the primary key identifies each row, and other constraints block bad entries.
+
 A sale referencing a dish that does not exist is a broken record, and a second dish reusing `id` 1 is just as broken because you can no longer tell which row `1` actually refers to. Constraints are the rules the database engine enforces on every write to prevent this kind of corruption. In a real-world job, a `sale` row stores a `dish_id` and the database rejects the write if that dish is missing; in interviews, you are routinely asked which key identifies a row versus which key merely points to a row in another table.
 
 ## Definition

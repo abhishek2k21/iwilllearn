@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Bank ya hospital mein token machine ke saamne khade log number ke liye aapas mein nahi ladte; machine har dabane par agla number de deti hai. Do log ek saath dabayein to bhi dono ko alag number milta hai, kyunki ginati machine ke paas hai, logon ke paas nahi. Oracle sequence wahi token machine hai: har `NEXTVAL` par agla pakka alag number.
+
 Next primary key ke liye `max(id) + 1` use karna concurrency mein toot jaata hai, kyunki do sessions ek hi maximum padh kar same ID par takra sakte hain. Sequence is problem ko solve karta hai—yeh table ki rows se alag reh kar har call ko agla number deta hai, taaki ek saath chalne wale sessions ko hamesha alag IDs milein. Real-world job mein Oracle inserts explicitly `card_seq.NEXTVAL` (ya 12c+ identity) likhte hain, PostgreSQL standalone sequences (`nextval('card_seq')`) aur column-level `GENERATED ALWAYS AS IDENTITY` dono support karta hai, aur MySQL `AUTO_INCREMENT` use karta hai; interviews mein aapse `NEXTVAL`, `GENERATED ALWAYS AS IDENTITY`, aur `AUTO_INCREMENT` ke beech farak poochha jaata hai.
 
 ## Definition

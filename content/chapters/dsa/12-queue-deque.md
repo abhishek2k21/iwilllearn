@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Pipe mein jo paani pehle ghusta hai, wahi doosre sire se pehle bahar aata hai, aur naya paani hamesha peeche judta hai. Ab socho pipe ke dono sire khul sakte hon, to dono taraf se daalna aur nikaalna bhi mumkin ho jaata hai. Queue wahi pipe hai, aur deque usi ka dono-sire-wala roop hai.
+
 Queue ek line ki tarah hai: jo pehle aaya woh pehle nikalta hai, aur naya number peeche judta hai. Stack par jo baad mein aaya tha woh pehle nikalta tha, jabki queue uska ulta intezam hai.
 
 Teen sawal yeh hain: `addLast` aur `removeFirst` `10`, `20`, `30` ka order kaise banate hain, window maximum ki deque indexes kyun rakhti hai, aur front answer kyun hai jabki output ek line `3 5 5` hai.

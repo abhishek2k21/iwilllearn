@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+Treasure hunt mein pehla clue aapko doosri jagah bhejta hai, wahan mila clue teesri jagah, aur aise hi khazane tak pahunchte ho. Beech wali jagah par seedha nahi ja sakte, kyunki uska pata sirf pichhle clue ke paas hai. Linked list wahi hunt hai: har node agle node ka pata, yani `next`, rakhta hai.
+
 Array mein `a[2]` seedha teesre slot par le jaata hai, par linked list mein aisa koi index nahi hota. Har node ek value aur agle node ka address (`next`) rakhta hai, aur jab `next` `null` ho to list khatam ho jaati hai.
 
 Beech ke node tak pahunchne ke liye aapko pehle node se shuru karke ek-ek `next` follow karna padta hai—koi shortcut nahi hota.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Mess counter ki slipon wali line yaad karo: har slip par ek roll number hai, aur counter wala ek-ek karke slip uthata jaata hai. Wahi roll number dobara aaye to woh turant pehchan leta hai, kyunki pehli slip yaad hai. Pichhli kuch slipon ka hisaab bhi uski nazar mein rehta hai. Yeh project wahi counter hai: ek line par pehchan, dohraav aur pichhla hisaab.
+
 Hashing, sliding window, aur two pointers alag chapters mein the. Yeh counter unhe ek slip line pe maangta hai.
 
 Slips `40, 20, 40, 10` hain, aur yahan teen alag sawal hain: `40` ki slip kitni baar aayi, do padosi slips ka sabse bada sum kya hai, aur kya sorted line par `60` ka pair milta hai?

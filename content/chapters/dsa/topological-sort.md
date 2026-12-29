@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Subah kapde pehenne ka order yaad karo: moje pehle pehnoge tabhi joote pehen sakte ho, aur baniyan ke upar hi shirt aayegi. Kuch cheezein kisi bhi order mein chalti hain, par kuch ka pehle-baad pakka hota hai. Galat order chuno to beech mein atak jaoge. Topological sort wahi order hai: jo pehle hona zaroori hai, use hamesha pehle rakho.
+
 Course schedule mein pehle wala course baad wale se pehle aana chahiye, isliye `0` se `1` ki edge ka matlab hai ki `0` pehle aata hai. Is lesson mein chaar nodes aur edges `0->1`, `0->2`, `1->3`, aur `2->3` hain: Kahn ka order `0 1 2 3` hai, aur doosri line `4` hai, jiska matlab saare nodes place hue.
 
 `3` tabhi aa sakta hai jab `1` aur `2` dono queue se nikal chuke hon. Kyunki `1` aur `2` sirf `0` par depend karte hain aur ek-doosre par nahi, unka aapas ka order edge list se tay hota hai.

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Ek hi shabd do shehron mein alag matlab de sakta hai: kahin 'khali' ka matlab hai dabba hai par andar kuch nahi, kahin matlab hai dabba hi nahi hai. Sunne wala apne sheher ke matlab se samjhega, aur baat chupchaap bigad jaayegi. Oracle ke saath bhi yahi hota hai: khaali string `''` yahan `NULL` ban jaati hai, jabki doosre databases mein dono alag hain.
+
 Jo `INSERT` SQLite par ek empty string (`''`) save karta hai, wahi Oracle par `NULL` ban kar save hota hai. Iska natija yeh hota hai ki `WHERE holder = ''` us row ko wapas nahi laata kyunki `NULL` kisi bhi text ke barabar nahi hota. Real-world job mein purane Java enterprise schemas `VARCHAR2(40)` use karte hain aur missing naam `IS NULL` se dhoondhte hain—isliye Postgres ya MySQL ki query seedhe Oracle par copy karne par silently toot jaati hai. Interviews mein `VARCHAR2` aur empty-string-as-`NULL` rule dono ke baare mein alag-alag poochha jaata hai.
 
 ## Definition

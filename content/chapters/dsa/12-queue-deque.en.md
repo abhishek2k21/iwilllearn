@@ -12,6 +12,8 @@ interview:
 
 ## Why it matters
 
+In a pipe, the water that entered first is the first to come out the other end, and new water always joins at the back. Now imagine both ends of the pipe can open, so adding and removing become possible from either side. A queue is that pipe, and a deque is its both-ends-open form.
+
 A queue works like a line of people: the one who arrived first leaves first, while a new number joins at the back. On a stack, the last arrival left first; a queue uses the opposite rule.
 
 Three questions sit in this chapter: how `addLast` and `removeFirst` produce the order `10`, `20`, `30`; why the window-maximum deque stores indexes; and why the front is the answer while the output is one line, `3 5 5`.
