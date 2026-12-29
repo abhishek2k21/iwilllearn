@@ -83,10 +83,10 @@ public class RebalanceLabApplication {
      */
     @Bean
     @SuppressWarnings({"rawtypes", "unchecked"})
-    public ConcurrentKafkaListenerContainerFactory kafkaListenerContainerFactory(
+    public ConcurrentKafkaListenerContainerFactory<String, String> kafkaListenerContainerFactory(
             ConcurrentKafkaListenerContainerFactoryConfigurer configurer,
             ConsumerFactory<String, String> consumerFactory, RebalanceCounter rebalanceCounter) {
-        ConcurrentKafkaListenerContainerFactory factory =
+        ConcurrentKafkaListenerContainerFactory<String, String> factory =
                 new ConcurrentKafkaListenerContainerFactory<>();
         configurer.configure(factory, consumerFactory);
         factory.getContainerProperties().setConsumerRebalanceListener(rebalanceCounter);

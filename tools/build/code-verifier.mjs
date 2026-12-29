@@ -168,7 +168,7 @@ export async function springTestClasspath() {
   const out = path.join(dir, "target", "cp-test.txt");
   const ran = await runCmd(
     path.join(dir, "mvnw"),
-    ["-s", ".mvn/settings.xml", "-q", "dependency:build-classpath", "-DincludeScope=test", `-Dmdep.outputFile=${out}`],
+    ["-s", ".mvn/settings.xml", "-q", "-Psecurity", "dependency:build-classpath", "-DincludeScope=test", `-Dmdep.outputFile=${out}`],
     dir,
     180000,
   );

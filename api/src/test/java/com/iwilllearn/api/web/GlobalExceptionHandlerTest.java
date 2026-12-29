@@ -149,7 +149,7 @@ class GlobalExceptionHandlerTest {
         when(violation.getMessage()).thenReturn("must be greater than or equal to 0");
 
         ResponseEntity<ProblemDetail> response = handler.handleConstraintViolation(
-                new ConstraintViolationException(Set.of(violation)),
+                new ConstraintViolationException(Set.<ConstraintViolation<?>>of(violation)),
                 request("GET", "/api/v1/progress"));
 
         assertProblem(response, 400, "Validation failed",
