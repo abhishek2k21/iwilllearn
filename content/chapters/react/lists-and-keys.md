@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-React mein list elements ka ek array hoti hai—aam taur par `.map()` se bani hui—jahan har element ko ek `key` chahiye taaki React renders ke beech same item ko pehchan sake. `Idli` aur `Dosa` wali Flipkart cart `a:Idli,b:Dosa` print karti hai, aur list ko reverse karne ke baad bhi woh IDs unhi product naamon ke saath rehti hain. `key` screen par nahi dikhti; yeh React ke liye ek internal hint hai, isliye agar ID screen par dikhani ho to use normal prop ki tarah alag se pass karo. `.map()` ke andar kabhi hook call mat karo kyunki hooks top level par rehte hain—agar har row ko apni state chahiye to uska apna component banao.
+Coat-check ka token coat ke saath hi rehta hai, rack ka order badal jaye tab bhi. Key list item ke liye wahi kaam karti hai, taaki React item ko pehchane, uski position ko nahi.
+
+React mein list elements ka ek array hoti hai—aam taur par `.map()` se bani hui—jahan har element ko ek `key` chahiye taaki React renders ke beech same item ko pehchan sake. `key` screen par nahi dikhti; yeh React ke liye ek internal hint hai, isliye agar ID screen par dikhani ho to use normal prop ki tarah alag se pass karo.
 
 Aisi list mein kabhi array index ko `key` mat banao jo sort, filter ya reorder ho sakti ho, warna quantity input kisi doosre product par chala jayega. React component state ko key ke hisaab se reuse karta hai, aur index product ko nahi balki position ko track karta hai. Jaisa hamara index sample reverse karne par `0:Idli` ke baad `0:Dosa` print karke dikhata hai, position `0` ki identity badal gayi—hamesha data ki stable ID use karo, aur index sirf tab rakho jab list kabhi reorder, beech mein insert ya delete na ho.
 

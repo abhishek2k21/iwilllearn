@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+The interviewer opens your GitHub, sees code, but cannot tell what the project does. The README should say three things first: what it does, how to run it, and what you would not do again.
+
 The first line in this chapter is: "The README says what it does, how to run it, and what I would not do again". The README says what it does, how to run it, and what you would not do again. One project you can run in fifteen minutes. Do not keep a tutorial clone. Put run steps in the README. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I have many repos. Please look around" into "Start with this repo. The README has the run steps. It is a refund test harness". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

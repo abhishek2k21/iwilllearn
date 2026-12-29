@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Mockito is like a stand-in actor who says exactly the lines you script and remembers every cue you gave. The real actor stays home, so the rehearsal never sends a real letter.
+
 If your tests hit a real mail server, every run can send actual emails and depend on network flakiness; leave `Mailer` uninitialized instead, and the test crashes immediately with a `NullPointerException` on `fee()`. Interviewers ask how `when` and `verify` differ because on a real team, a mail test stubs the fee (`40`) with `when` and asserts the outgoing call (`send("Meera")`) with `verify`.
 
 ## Definition

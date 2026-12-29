@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A function type is the idea to name first. A function type names the arguments and the return, so the checker can reject a bad call before the fare is computed. An Ola fare that expects kilometres as a number will not even accept the text 3 in typed code; the sample sends the text through the unknown boundary readFare, which prints rejected. Read the signature before the body. If you cannot tell what comes out, the type is not finished. The signature is compile time and it is erased. The typeof test inside readFare is the runtime partner that actually branches. When you speak, keep the signature separate from the runtime guard.
+A job card states what goes in and what must come out before work starts. A function type is that card, and this depends on whose desk the card is called from.
 
-Retire this slip before it becomes a habit. this is treated as a compile-time value that will be correct no matter how the function is called. The annotation can describe the expected this, but the call expression is what binds it at runtime. Call methods as methods, or bind them, and use an arrow when you mean the surrounding value. The Ola sample prints method:5, then TypeError for a bare call, then bound:6, then arrow:6. A function type checks the arguments. this is decided by the way the function is called.
+A function type names the arguments and the return, so the checker can reject a bad call before the fare is computed. An Ola fare that expects kilometres as a number will not even accept the text 3 in typed code; the sample sends the text through the unknown boundary readFare, which prints rejected. Read the signature before the body. If you cannot tell what comes out, the type is not finished. The signature is compile time and it is erased. The typeof test inside readFare is the runtime partner that actually branches.
+
+this is treated as a compile-time value that will be correct no matter how the function is called. The annotation can describe the expected this, but the call expression is what binds it at runtime. Call methods as methods, or bind them, and use an arrow when you mean the surrounding value. The Ola sample prints method:5, then TypeError for a bare call, then bound:6, then arrow:6. A function type checks the arguments. this is decided by the way the function is called.
 
 ## 1. The shape of a function
 

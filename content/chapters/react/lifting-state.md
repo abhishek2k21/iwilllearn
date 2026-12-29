@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Lifting state ka matlab hai `useState` call ko upar us sabse nazdeek parent component mein le jana jise woh value ek se zyada children ke saath share karni ho. Uber trip flow mein `pickup` parent mein `"Home"` se `"Airport"` par update hota hai, aur child label wahi value padhta hai jo parent ke paas hoti hai. Agar ek edit ke baad do sibling components alag-alag pickup dikhayein, to dono apni alag state rakh rahe hain. Child memory ka maalik nahi hota—woh value aur setter dono props ke roop mein parent se leta hai.
+Do desk ki alag sticky notes pickup par jald alag baat kahengi; shared whiteboard nahi. Lifting state value ko usi whiteboard par le jata hai, woh parent jahan se dono children padhte hain.
 
-Har widget mein `pickup` ko alag se `useState` mein copy mat karo, warna map aur booking form alag-alag value dikhane lagenge. Do alag `useState` calls do alag memories banate hain; shared parent mein ek hi `pickup` rakho aur value tatha setter neeche pass karo.
+Lifting state ka matlab hai `useState` call ko upar us sabse nazdeek parent component mein le jana jise woh value ek se zyada children ke saath share karni ho. Agar ek edit ke baad do sibling components alag-alag pickup dikhayein, to dono apni alag state rakh rahe hain. Child memory ka maalik nahi hota—woh value aur setter dono props ke roop mein parent se leta hai.
+
+Har widget mein `pickup` ko alag se `useState` mein copy mat karo, warna map aur booking form alag-alag value dikhane lagenge.
 
 ## 1. Parent yaad rakhe
 

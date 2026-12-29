@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Test types are like the different questions you ask about one car: does it start, did the repair hold, and does everything that worked yesterday still work today. Same car, three different questions.
+
 Where test levels describe how much of the product a check covers, test types describe the exact question you are asking. Checking whether the login page opens, whether one bug fix holds, and whether an old fee rule still works are three completely different questions—mixing them into one case means a failure won't tell you whether the build is dead or an existing rule broke. Interviewers ask you to separate smoke, sanity, and regression, because on a real team the suite name tells everyone whether you're checking build health, a single fix, or existing behaviour.
 
 ## Definition

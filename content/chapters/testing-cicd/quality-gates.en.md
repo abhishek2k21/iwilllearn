@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A quality gate is like a railway crossing barrier: the train of changes waits until the signal is truly green. A signal that never lit up is not green, and neither is one nobody checked.
+
 If a merge happens while tests are fail, the wrong code moves into the next person's branch, and a gate is the rule that stops that merge. Without a gate, a fail in the report stays a line, not a stop. An interviewer asks why not-run is not a pass, and why a skip is not a pass when the check did not run. Where you'll see this in a real job: a gate reads the checks you chose, and the merge stops when one of them is not pass. You read the rule as the words pass, fail, and not-run.
 
 ## Definition

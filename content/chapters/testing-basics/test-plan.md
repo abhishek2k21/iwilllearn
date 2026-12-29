@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Test plan trip se pehle ke ek-page route plan jaisa hota hai: kaun se sheher andar hain, kaun se bahar, raasta kahan risky hai, aur wapas kab mudna hai. Roz ki packing list ek alag kagaz hai.
+
 Test cases ki lambi list yeh nahi batati ki payments is round mein shamil hain ya nahi—log aksar maan lete hain ki jo list mein nahi hai woh bhi kisi tarah check ho gaya hoga. Ek page ka test plan saaf likhta hai ki kya andar hai, kya bahar hai, risk kya hai, environment kaun sa hai, aur testing kab rukegi. Interviews mein scope aur exit ek saath poochhe jaate hain, kyunki asli job mein "login andar hai aur payments bahar" tabhi pakka hota hai jab dono lines likhi hon.
 
 ## Definition

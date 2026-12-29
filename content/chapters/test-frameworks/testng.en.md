@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+TestNG groups are like labelled trays at a counter: the smoke tray holds only the few items you grab on every visit, while the slow tray waits for a fuller check. Priority is simply the order you pick from the tray.
+
 If you only need two smoke tests to run on every push, running the entire slow suite wastes time on every commit; without explicit ordering, you also end up guessing execution order from method names that break the moment someone renames a method. Interviewers ask what TestNG's `priority` and `groups` do and how JUnit's `@Tag` compares, because on a real team the smoke group stays fast while slower suites run separately.
 
 ## Definition

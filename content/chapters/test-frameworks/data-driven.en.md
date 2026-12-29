@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A data-driven test is like one form filled with many rows of names instead of printing a fresh form for every person. The questions stay fixed; only the row changes, and each row gets its own verdict.
+
 If you copy the same addition check into three separate test methods, one copy can get updated while another silently keeps an old expected value—and you end up maintaining the same logic in three places. Interviewers ask how `@ParameterizedTest` and `@CsvSource` work together, because on a real team a fee or discount table runs through one shared test method where every row reports its own pass or fail.
 
 ## Definition

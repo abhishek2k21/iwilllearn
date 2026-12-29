@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Test levels bicycle ko chaar doori se check karne jaise hain: ek bolt, chain ke saath ghoomta pahiya, poori ride, aur kya woh aapko kaam tak pahunchaati hai. Har doori ek alag sawaal ka jawab deti hai.
+
 Ek galat fee kai jagah dikh sakti hai, aur har layer pe check karne ka tareeka alag hota hai. Ek method ka formula, do modules ka contract, poori checkout screen, aur user se kiya gaya wada—yeh chaar alag sawal hain, aur galat scope chunne se asli bug ki jagah chhup jaati hai. Interviews mein chaaron levels aur unka scope poochha jaata hai, kyunki asli job mein aap pehle sabse chhota level chalate ho jo rule pakad sake, aur poori screen baad mein.
 
 ## Definition

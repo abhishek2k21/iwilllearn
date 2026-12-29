@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Counter par order liya gaya, par kitchen ko pata hi nahi chala, aur customer khada wait kar raha hai. Order ki ek parchi counter se kitchen tak jaani chahiye, aur usi parchi par haal badalna chahiye. Wahi parchi is project ki ticket hai.
+
 Kitchen ka screen menu ki list nahi hai. Menu woh hai jo canteen bechti hai. Yeh project ticket hai jo counter se kitchen tak jaata hai.
 
 Naya ticket state `new` mein hota hai. Phir `cooking`, phir `ready`. Sirf yahi rasta allowed hai. `new` se seedha `ready` nahi. `ready` se wapas `cooking` nahi. Is allowed raste ko state machine kehte hain. State machine ka matlab hai state sirf likhe hue steps pe badalti hai.

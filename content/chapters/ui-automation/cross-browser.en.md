@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Cross-browser testing is like trying the same key in every lock of a building instead of only your own door. A key that turns smoothly at home can still jam in the next lock.
+
 A pass on one browser leaves the other engine as a guess, and a guess is not a layout. Without a name, a failure does not say whether it was Firefox or WebKit. An interviewer asks why `ChromeOptions` and `FirefoxOptions` differ, and why clipped text is a failure. Where you'll see this in a real job, the same login case asks for its own line on every name. This matrix is a lesson list. Each row keeps both the name and the result.
 
 ## Definition

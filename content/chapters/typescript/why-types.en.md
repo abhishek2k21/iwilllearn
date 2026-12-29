@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Compile time is the idea to name first. Compile time is the moment a checker reads the file and reports a mismatch, while the program is still stopped. A Swiggy cart can mark a text price before any delivery fee is added on a customer phone. Save the file and look at the editor first, because the terminal should still be empty. TypeScript adds those checks to JavaScript, and a build step then emits plain JavaScript for the browser. When you speak, keep the check separate from the run.
+Proofreading a letter catches a wrong address while it is still on your desk. Type checking is that proofread, reporting mismatches at compile time, before the program runs.
 
-Retire this slip before it becomes a habit. People treat a red underline as if the browser had already crashed. Both events feel like failure, so the check and the run get merged into one story. Ask whether any code has run yet. An empty terminal means you are still in the check. A cart page can show an editor mark while the live site is still serving yesterday's bundle. Types are checked before the program runs, and the running file is plain JavaScript.
+Compile time is the moment a checker reads the file and reports a mismatch, while the program is still stopped. A Swiggy cart can mark a text price before any delivery fee is added on a customer phone. Save the file and look at the editor first, because the terminal should still be empty. TypeScript adds those checks to JavaScript, and a build step then emits plain JavaScript for the browser.
+
+People treat a red underline as if the browser had already crashed. Both events feel like failure, so the check and the run get merged into one story. Ask whether any code has run yet. An empty terminal means you are still in the check. A cart page can show an editor mark while the live site is still serving yesterday's bundle. Types are checked before the program runs, and the running file is plain JavaScript.
 
 ## 1. Two moments
 

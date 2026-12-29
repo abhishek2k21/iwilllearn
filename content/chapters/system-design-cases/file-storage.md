@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Ek user 50 MB ki video upload kar raha hai aur file aapke API server ke beech se guzar rahi hai. Bees aise upload ek saath aaye to server sirf file dhone mein phas jaayega. File seedha storage mein jaaye, server sirf ijazat de.
+
 50 MB ki file ko API server se guzarna memory aur bandwidth ki barbaadi hai. 20 uploads per second par API ko 1,000 MB/s proxy karna padega. Binary bytes seedha object storage mein jaane chahiye, aur API par sirf authorization aur chhota manifest record rehna chahiye.
 
 Files ko fixed-size chunks mein baantne se kharab networks par bhi upload resilient rehta hai. Connection drop hone par poori 50 MB file dubara bhejne ke bajaye, client sirf missing 8 MB chunk retry karta hai.

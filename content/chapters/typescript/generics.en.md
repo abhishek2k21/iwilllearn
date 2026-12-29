@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Start with the definition, then place it on a real screen. This definition is A generic. A generic is a type parameter, often called T, that lets one function keep the caller's type instead of falling back to any. A Flipkart helper can return the first SKU string or the first numeric price, and the checker still knows which call is which. If you can replace the parameter with any and lose no safety, you did not need the generic. If the calls disagree, you did. The parameter is compile time. After erasure the JavaScript only has values, so a list from the network still needs a runtime guard. When you speak, keep the caller's type separate from any.
+A transparent box handed back with its contents still labelled never turns shoes into a mystery parcel. A generic keeps that label: one function works for many types, and the caller still knows which type returns.
 
-In review, hunt for this pattern first. A generic is added to every function so the file looks advanced. A single concrete type is easier to read, and a useless parameter becomes noise. Write the real type first. Introduce T only when a second call needs a different type and the link between input and output matters. A Flipkart formatter that only accepts SKU strings should say string, not a type parameter with one use. A generic links an input type to an output type. If there is only one type, I write that type.
+A generic is a type parameter, often called T, that lets one function keep the caller's type instead of falling back to any. A Flipkart helper can return the first SKU string or the first numeric price, and the checker still knows which call is which. If you can replace the parameter with any and lose no safety, you did not need the generic. If the calls disagree, you did. The parameter is compile time. After erasure the JavaScript only has values, so a list from the network still needs a runtime guard.
+
+A generic is added to every function so the file looks advanced. A single concrete type is easier to read, and a useless parameter becomes noise. Write the real type first. Introduce T only when a second call needs a different type and the link between input and output matters. A Flipkart formatter that only accepts SKU strings should say string, not a type parameter with one use. A generic links an input type to an output type. If there is only one type, I write that type.
 
 ## 1. Instead of any
 

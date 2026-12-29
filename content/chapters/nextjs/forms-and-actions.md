@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Pehle definition rakho, phir use asli screen pe baithao. Yeh definition A server action hai. Server action woh function hai jo form submit hone pe server pe chalti hai, taaki secret client se door rahe aur input dubara check ho. Razorpay form empty:name, 0 ke liye empty:amount, aur jab dono fields theek hon to ok:Asha:50 print karta hai. Browser ka required attribute kaafi nahi. Action trim karti hai aur empty ya non-positive amount reject karti hai. Jab woh chale, pending dikhao aur button disable karo. ok pe receipt pe jao taaki refresh do baar pay na kare. Neeche js files concept models hain; tsx files asli Next.js code hain. Bolte waqt action ko browser check se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Aap bank form counter par bharte ho, lekin peeche baitha clerk har field dobara jaanchta hai aur tijori ki chaabi usi ke paas rehti hai. Server action wahi clerk hai: form server ko jaata hai, jo dobara jaanch karta hai.
 
-Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Payment key client form mein import ho jaati hai taaki woh bank ko seedha call kare. Jo koi page load kare woh client bundle padh sakta hai. Form ko server action pe post karo jo key rakhe. Razorpay ka sample ok ya empty return karta hai bina key ko browser mein rakhe. Form server action pe post hota hai. Secret server pe rehta hai.
+Server action woh function hai jo form submit hone pe server pe chalti hai, taaki secret client se door rahe aur input dubara check ho. Razorpay form empty:name, 0 ke liye empty:amount, aur jab dono fields theek hon to ok:Asha:50 print karta hai. Browser ka required attribute kaafi nahi. Action trim karti hai aur empty ya non-positive amount reject karti hai. Jab woh chale, pending dikhao aur button disable karo. ok pe receipt pe jao taaki refresh do baar pay na kare. Neeche js files concept models hain; tsx files asli Next.js code hain.
+
+Payment key client form mein import ho jaati hai taaki woh bank ko seedha call kare. Jo koi page load kare woh client bundle padh sakta hai. Form ko server action pe post karo jo key rakhe. Razorpay ka sample ok ya empty return karta hai bina key ko browser mein rakhe. Form server action pe post hota hai. Secret server pe rehta hai.
 
 ## 1. Server pe check
 

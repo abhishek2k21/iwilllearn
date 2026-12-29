@@ -18,6 +18,8 @@ A monitoring system that pages twenty times a night trains its humans to ignore 
 
 ## Definition
 
+Start with an analogy: on-call is the night-duty watchman — one primary, one backup, and the bell should ring only for real danger. If the bell rings falsely every night, the watchman learns to ignore the real one too.
+
 **On-call** is a rotation where a named **primary** engineer is paged first for production problems, with a **secondary** as backup if the primary does not acknowledge. Example: the primary gets paged for a fast error-budget burn, acknowledges in five minutes, and pulls in the secondary when the incident grows.
 
 ## How it works

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Test report us marksheet jaisi hoti hai jisme present, passed, aur absent alag-alag column mein hote hain. Sirf pass ginne se woh students chhup jaate hain jo paper dene aaye hi nahi.
+
 Sirf green count dekho ge to do checks chhoot sakte hain aur aap phir bhi pass bol doge. Fail aur skip alag hain: ek chala aur galat nikla, doosra chala hi nahi. Interviewer poochta hai skip ko pass kyun nahi kehte, aur fail wali line ko pehle kyun padhte ho. Asli job mein report teeno counts dikhati hai, aur review pehle fail kholta hai, green total nahi. Is page ke counts lesson counts hain, kisi company ki report nahi, aur green total akela is lesson mein kaafi nahi hota.
 
 ## Definition

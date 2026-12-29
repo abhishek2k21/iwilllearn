@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-JSX ek aisi syntax hai jo JavaScript ke andar HTML jaise tags likhne deti hai, aur compiler un tags ko ek function call mein badal deta hai jo element banata hai. Myntra title ko aise likha ja sakta hai: `function Title(props) { return <h2>{props.name}</h2>; }`, jo ek `h2` element banata hai aur product ka naam uske andar rakhta hai. Neeche diya gaya sample JSX parse nahi karta, balki seedha `createElement` call karta hai aur `h2` aur `Kurta` print karta hai—yeh us element-creation call ka model hai (modern setup automatic runtime se `jsx()`/`jsxs()` emit karta hai; `createElement` classic/manual equivalent hai). Kyunki CI bina JSX compiler ke plain Node chalati hai, executable model plain JavaScript mein hai aur tag syntax prose mein inline code ke roop mein rakha gaya hai. Samjhate waqt source file ke tags aur unse banne wale function call ko hamesha alag-alag samjho.
+Shorthand note usi letter jaisa dikhta hai jo aap bhejna chahte ho, lekin bhejne se pehle use poora likhna padta hai. JSX tags wahi shorthand hain: compiler unhe element banane wale function calls mein badal deta hai.
 
-Ek common galatfehmi yeh hai ki JSX ko HTML ki string maan liya jaata hai jise browser khud parse kar lega. Asal mein browser ko compile step ke baad JavaScript milti hai, source ke raw angle brackets nahi. Hamesha clear rakho ki compiler tags ko element-creation calls mein rewrite karta hai (aaj `jsx()`, classic transform mein `createElement`). Myntra product page aise calls ka bundle ship karta hai, aur sample ka `h2` aur `Kurta` wala print ek call ka simplified model hai.
+JSX ek aisi syntax hai jo JavaScript ke andar HTML jaise tags likhne deti hai, aur compiler un tags ko ek function call mein badal deta hai jo element banata hai. Myntra title ko aise likha ja sakta hai: `function Title(props) { return <h2>{props.name}</h2>; }`, jo ek `h2` element banata hai aur product ka naam uske andar rakhta hai. Neeche diya gaya sample JSX parse nahi karta, balki seedha `createElement` call karta hai aur `h2` aur `Kurta` print karta hai—yeh us element-creation call ka model hai (modern setup automatic runtime se `jsx()`/`jsxs()` emit karta hai; `createElement` classic/manual equivalent hai). Kyunki CI bina JSX compiler ke plain Node chalati hai, executable model plain JavaScript mein hai aur tag syntax prose mein inline code ke roop mein rakha gaya hai.
+
+Ek common galatfehmi yeh hai ki JSX ko HTML ki string maan liya jaata hai jise browser khud parse kar lega. Asal mein browser ko compile step ke baad JavaScript milti hai, source ke raw angle brackets nahi. Hamesha clear rakho ki compiler tags ko element-creation calls mein rewrite karta hai (aaj `jsx()`, classic transform mein `createElement`).
 
 ## 1. Tags aur call
 

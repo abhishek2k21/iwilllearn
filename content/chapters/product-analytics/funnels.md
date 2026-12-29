@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Hazaar log app kholte hain, par sirf assi pay karte hain. Beech mein log kahan girte hain, yahi asli sawal hai. Open, search, add, pay, har kadam par bache hue log gino. Wahi seedhi funnel hai.
+
 Funnel ordered steps hain jo ek insaan goal tak leta hai, aur har step pe kitne log bache yeh dikhata hai. Open, search, add, pay ek lesson funnel hai. 1000, 600, 200, aur 80 lesson assumptions hain. Swiggy ke real orders nahi hain. Koi dashboard in numbers ko measure nahi karta is page pe. Event ka naam tracking plan se aana chahiye. Naya naam andaaz se mat banao.
 
 Step ka naam tracking plan se aana chahiye. open_app, search, add_item, pay lesson names hain. Agar code mein naam alag ho to funnel tootta hai. Assumption file yeh clearly label karti hai. User ki personal detail event mein mat daalna. City ya count kaafi hai jab plan yeh kehe. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.

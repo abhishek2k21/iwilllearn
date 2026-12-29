@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Boundary seedhi ke aakhri step jaisi hoti hai: beech mein khade hone se kuch pata nahi chalta, par aakhri step pe hi samajh aata hai ki railing jaldi to khatam nahi ho gayi. Testing wahi aakhri safe step aur uske turant baad wala step check karti hai.
+
 Beech ka koi number tab bhi pass ho sakta hai jab code mein comparison ka sign galat ho—jaise `40` ki fee tab bhi accept ho jaati hai jab code galti se `100` ko reject kar raha ho. Range ke edge pe hi asli faisla hota hai ki sign sahi hai ya nahi, isliye interviews mein aksar `0`, `1`, `100`, aur `101` ki list poochhi jaati hai. Asli job mein allowed range ki aakhri valid value aur uske turant baad wali pehli invalid value ko alag test cases ki tarah likha jaata hai, ek hi happy path mein nahi milaya jaata.
 
 ## Definition

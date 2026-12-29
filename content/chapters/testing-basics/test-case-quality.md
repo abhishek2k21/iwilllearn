@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Achha test case us recipe jaisa hota hai jise doosra cook aapko phone kiye bina follow kar sake. Ek dish, saaf steps, aur aisa result jise koi bhi plate dekh kar judge kar sake.
+
 Doosra insaan aapka test case tabhi bharose ke saath chala sakta hai jab title behaviour bataye aur expected result ka sirf ek hi matlab nikle. "Works" jaise shabd pe do log do alag faisle kar lete hain, aur agar size aur price ek hi case mein mila diye jaayein to fail hone par pata nahi chalta ki kaun sa rule toota. Interviews mein ek case mein ek behaviour aur judge hone layak expected result poochha jaata hai—asli job mein `Cart line shows size S` har kisi ke liye same pass ya fail batata hai, jabki `works` kabhi nahi.
 
 ## Definition

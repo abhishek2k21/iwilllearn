@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Gate par khada student pooch raha hai, lab tak kaise pahunchoon aur agli shuttle kab hai. Board ko do jawab dene hain: raaste mein kitne hop hain, aur gaadi kab chhutegi. Stops ki list dono mein se ek bhi nahi deti.
+
 Campus shuttle ka sawal stops ki list nahi hai. Sawal yeh hai ki gate se lab kitne hop hain, aur agli gaadi kis time chhutegi.
 
 Stop graph ka node hai. Do stops ke beech ki line edge hai. Yahan har edge ek hop hai. Weight nahi hai. Weight tab hota hai jab ek line doosri se lambi ya mehengi ho. Yahan aap sirf gaadi badalne ki ginti chahte ho.

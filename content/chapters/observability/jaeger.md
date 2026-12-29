@@ -18,6 +18,8 @@ OpenTelemetry spans banata hai, lekin log file mein pade spans raat 3 baje kisi 
 
 ## Definition
 
+Ek analogy se shuru karte hain: Jaeger courier ki tracking page jaisa hai — parcel kahan-kahan gaya aur kis jagah sabse zyada ruka, sab ek screen par dikhta hai. Trace woh poori journey hai, aur har stop ek span hai.
+
 **Jaeger** ek open-source distributed tracing backend hai: yeh spans leta hai, store karta hai, aur traces search karne aur span tree dikhane ke liye UI aur API deta hai. Example: aap service `checkout`, operation `POST /checkout`, minimum duration 500 ms search karte ho, aur ek trace kholte ho jiska `payment` span kul 900 ms mein se 640 ms leta hai.
 
 ## How it works

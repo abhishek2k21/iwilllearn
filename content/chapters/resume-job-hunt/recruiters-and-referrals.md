@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Recruiter ko message bhejna hai aur aapne sirf "hi sir, job chahiye" likh kar bhej diya, jawab nahi aaya. Role, sheher, notice, ek line mein rakho: "I am an SDET in Pune, thirty days notice. Here is the role I want."
+
 Is chapter ki pehli line yeh hai: "I am an SDET in Pune, thirty days notice. Here is the role I want". SDET, Pune, thirty days. Yeh role chahiye. Seedha message. Recruiter ko role, notice, city, aur resume. Referral maangte waqt unka time ek paragraph mein rakho. Unse likhwao mat. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Bro please refer me urgently, any company" ki jagah "I am applying to the checkout SDET role. A four-line blurb is ready if a referral is possible". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

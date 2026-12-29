@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Props woh input object hai jo parent component ko deta hai, aur component un fields ko padh kar apna UI description banata hai. Swiggy dish card naam, price aur `veg` flag leta hai, aur hamara sample `Idli:40:veg` print karta hai. JSX mein `name="Idli"` `props.name` ban jaata hai, jabki number ke liye curly braces chahiye hote hain—jaise `price={40}`—taaki woh text na reh jaye. Child ko `props` ko read-only maanna chahiye, kyunki unhe badalna us parent ke liye problem khadi kar sakta hai jiske paas abhi bhi wahi object hai. Hamesha parent ki ownership aur child ke read-only view ko alag rakho.
+Cook ko diya gaya label wala parcel batata hai ki andar kya hai; cook label padhta hai, use badalta nahi. Props wahi label hain: parent fields likhta hai, child unhe sirf padhta hai.
+
+Props woh input object hai jo parent component ko deta hai, aur component un fields ko padh kar apna UI description banata hai. JSX mein `name="Idli"` `props.name` ban jaata hai, jabki number ke liye curly braces chahiye hote hain—jaise `price={40}`—taaki woh text na reh jaye. Child ko `props` ko read-only maanna chahiye, kyunki unhe badalna us parent ke liye problem khadi kar sakta hai jiske paas abhi bhi wahi object hai.
 
 Agar price missing ho to child mein `props.price = 0` mat likho: woh props object per-render snapshot hai (development mein frozen), isliye write na parent ko update karta hai na render trigger karta hai, aur agle render par gayab ho jaata hai. Props ke andar ke nested object ya array ko mutate karna leak hota hai, kyunki woh reference shared hai. Uski jagah ek local variable mein value padho aur default wahin lagao, bina `props` par wapas likhe. Fallback sample pass kiye gaye object ko mutate kiye bina `Idli:0:no-note` print karta hai.
 

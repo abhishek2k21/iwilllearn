@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A boundary is like the last step of a staircase: standing in the middle tells you nothing, but the final step is where you learn whether the railing ends too early. Testing checks that last safe step and the first step beyond it.
+
 A middle number can easily pass even when the comparison sign in the code is wrong—for instance, a fee of `40` still looks valid when the code mistakenly rejects `100`. The edge of the range is where the comparison sign actually makes the decision, which is why interviewers routinely ask for the exact list `0`, `1`, `100`, and `101`. On a real team, the last legal value of an allowed range and the first illegal value right outside it are treated as separate test cases, never lumped into one happy path.
 
 ## Definition

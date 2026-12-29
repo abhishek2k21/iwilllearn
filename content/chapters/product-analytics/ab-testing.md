@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Team ne naya pay button lagaya aur sale badh gayi, par usi hafte tyohar bhi tha. Sale button se badhi ya tyohar se, kaise pata chalega? Aadhe logon ko purana button aur aadhe ko naya dikhao, phir farak naapo. Yahi A/B test hai.
+
 A/B test mein log randomly control ya variant mein jaate hain. Control purana option hai. Variant naya hai. Aap ek metric pehle chunte ho, jaise pay step. Flipkart ka live experiment yahan nahi hai. Homepage company box hai. Neeche ka output example shape hai. Mixpanel ya GA yahan start nahi hote. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.
 
 Illustration: maan lo control 10 percent convert kare aur variant 11 percent. Yeh assumption hai, result nahi. Itna chhota farak bada sample maangta hai. Is page ne winner nahi banaya aur koi p-value measure nahi ki. Docs link isliye hai taaki tool ka naam aap khud check kar sako. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.

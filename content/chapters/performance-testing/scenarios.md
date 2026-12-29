@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Scenario ek tay sawaal ko chuni hui volume pe poochhne jaisa hota hai: wahi sadak, pehle das car ke saath, phir sau ke saath. Sadak aur volume dono saath badal do, to kisi ko nahi pata chalega ki jam kis badlaav se hua.
+
 Agar aap path aur count ek saath badal do, result yeh nahi kehta ki dheere kaun si change ki wajah se aaya. Checkout 10 pe aur search 100 pe do alag sawal hain, aur unhe ek scenario keh doge to report mix ho jaati hai. Interviewer poochta hai ki scenario kya hai, aur count badalne se sawal kyun badalta hai jab path wahi ho. Asli job mein ek scenario file ek path rakhti hai aur count ko alag line pe likhti hai, taaki review sirf size badle, destination nahi. Is page ke counts lesson numbers hain, kisi company ka measured traffic nahi.
 
 ## Definition

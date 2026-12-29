@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Agar aap ek case dobara suna sako to samajh aa gaya hai ki An interface kya hai. Interface object shape ka naam hai, taaki checker program chalne se pehle dekh sake ki kaun si fields required hain. Uber rider ko name string aur numeric trip count se describe kiya ja sakta hai, aur missing name compile-time mark hai. Fields yaad se likho, phir wapas dekho. Jo field bhool gaye wahi checker bolega. Type alias bhi shape ka naam ho sakta hai. Type alias tab lo jab naam union ho, jaise ride ya reservation. Bolte waqt interface ko type alias se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Admission checklist un fields ke naam deti hai jo har form mein hone chahiye, tabhi woh sweekar hota hai. Interface object shape ke liye wahi checklist hai, jo program chalne se pehle jaanchi jati hai.
 
-Galat move likh lo, phir use badal do. Yeh isliye karo. Log expect karte hain ki interface page chalte waqt bhi ek value ki tarah maujood rahe. Naam baaki annotations ke saath erase ho jaata hai, isliye runtime pe sirf woh object hota hai jo aapne banaya. Check ke liye interface use karo, aur runtime guard tab use karo jab field optional ho ya bahar se aaye. Rider sample phone tab print karta hai jab string test pass ho, jo optional field ka runtime hissa hai. Interface shape ka compile-time naam hai. Runtime ka object alag fact hai.
+Interface object shape ka naam hai, taaki checker program chalne se pehle dekh sake ki kaun si fields required hain. Uber rider ko name string aur numeric trip count se describe kiya ja sakta hai, aur missing name compile-time mark hai. Fields yaad se likho, phir wapas dekho. Jo field bhool gaye wahi checker bolega. Type alias bhi shape ka naam ho sakta hai. Type alias tab lo jab naam union ho, jaise ride ya reservation.
+
+Yeh isliye karo. Log expect karte hain ki interface page chalte waqt bhi ek value ki tarah maujood rahe. Naam baaki annotations ke saath erase ho jaata hai, isliye runtime pe sirf woh object hota hai jo aapne banaya. Check ke liye interface use karo, aur runtime guard tab use karo jab field optional ho ya bahar se aaye. Rider sample phone tab print karta hai jab string test pass ho, jo optional field ka runtime hissa hai. Interface shape ka compile-time naam hai. Runtime ka object alag fact hai.
 
 ## 1. Shape ka naam
 

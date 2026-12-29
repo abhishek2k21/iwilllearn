@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-One case you can retell is enough to show that you understand A result union. A result union is a success shape or a failure shape, so a normal decline is data instead of a thrown exception. A Razorpay response can be ok with pay_1 or an error with the message declined, and the sample prints both narrowed lines. If the page crashes on a decline, the code threw. If it shows a message, it handled a result. The ok flag is the discriminant. Reading id is safe only on the true branch, which is compile-time narrowing plus a runtime test. When you speak, keep a result separate from a throw.
+A bank counter hands back either a receipt or a decline slip; both are normal paper, not a fire alarm. A result union does that in code, returning success or failure as data instead of throwing.
 
-Write the wrong move down, then replace it. Every failure, including a bank decline, is thrown and caught at the top of the page. A catch that was meant for bugs also swallows expected declines, so the user sees a generic crash. Return a result for expected cases, and throw only for a broken program. A declined Razorpay payment should show the bank message, not a blank error page. Expected failures are results. Throws are for broken assumptions.
+A result union is a success shape or a failure shape, so a normal decline is data instead of a thrown exception. A Razorpay response can be ok with pay_1 or an error with the message declined, and the sample prints both narrowed lines. If the page crashes on a decline, the code threw. If it shows a message, it handled a result. The ok flag is the discriminant. Reading id is safe only on the true branch, which is compile-time narrowing plus a runtime test.
+
+Every failure, including a bank decline, is thrown and caught at the top of the page. A catch that was meant for bugs also swallows expected declines, so the user sees a generic crash. Return a result for expected cases, and throw only for a broken program. A declined Razorpay payment should show the bank message, not a blank error page. Expected failures are results. Throws are for broken assumptions.
 
 ## 1. A result
 

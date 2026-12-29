@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Cucumber us play script jaisa hota hai jisme har boli jaane wali line ke liye ek actor tay hota hai jo use karke dikhata hai. Actor ko bataye bina line ka ek shabd badal do, to stage pe koi aata hi nahi.
+
 Java method ek non-programmer ko seedha nahi padhti, isliye scenario teen lines mein likha jaata hai. Line ka text method se ek akshar bhi alag ho to step undefined reh jaata hai, aur `assertEquals` chalta hi nahi. Interviewer poochta hai ki `@Given` line ko method se kaise jodta hai. Asli job mein cart ki khaali state aur size S aisi story hai jo product wala bhi padh sake, aur fail par expected S aur actual size dono dikhte hain. Glue ke bina teen lines sirf text hain.
 
 ## Definition

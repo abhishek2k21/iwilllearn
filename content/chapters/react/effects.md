@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Effect woh code hai jo screen paint hone ke baad chalta hai, taaki aapka component timers, subscriptions ya network calls jaise external systems ke saath sync mein rahe—aur yeh ek cleanup function bhi return kar sakta hai. WhatsApp chat message thread screen par aane ke baad subscribe karta hai, aur hamara sample kaam shuru aur band hone par `subscribe,cleanup` print karta hai. Agar koi kaam user ke click se trigger hota hai, to woh event handler mein jaata hai; agar woh paint ke baad screen ko bahar ki duniya se sync karta hai, to woh `useEffect` mein jaata hai. Effects aur event handlers ko alag-alag samjho.
+Kamre mein rehne aane ke baad aap paani aur bijli jodte ho, aur jaate waqt dono band karte ho. Effect paint ke baad wahi jodna karta hai, aur uska cleanup wahi band karna hai.
+
+Effect woh code hai jo screen paint hone ke baad chalta hai, taaki aapka component timers, subscriptions ya network calls jaise external systems ke saath sync mein rahe—aur yeh ek cleanup function bhi return kar sakta hai. Agar koi kaam user ke click se trigger hota hai, to woh event handler mein jaata hai; agar woh paint ke baad screen ko bahar ki duniya se sync karta hai, to woh `useEffect` mein jaata hai.
 
 Render ke dauran kabhi subscription shuru mat karo, warna har re-render par ek aur naya socket khul jayega. Render ko ek pure UI description rehna chahiye—render ke dauran side effects aapki ummeed se kahin zyada baar chalte hain. `subscribe` call ko `useEffect` ke andar rakho aur ek cleanup function return karo jo socket band kare.
 

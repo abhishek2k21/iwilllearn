@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Mockito us stand-in actor jaisa hota hai jo wahi lines bolta hai jo aap likhte ho aur aapka diya har cue yaad rakhta hai. Asli actor ghar pe rehta hai, isliye rehearsal mein asli chitthi kabhi nahi jaati.
+
 Agar aap tests mein asli mail server chalaoge, to har run pe asli emails jayengi aur fee network pe depend karegi; aur agar `Mailer` ko bina mock ke `null` chhod doge, to `fee()` call karte hi test crash ho jayega. Interviews mein `when` aur `verify` ka farq isliye poochha jaata hai kyunki asli job mein mail test `when` se fee `40` stub karta hai aur `verify` se `send("Meera")` call pakadta hai.
 
 ## Definition

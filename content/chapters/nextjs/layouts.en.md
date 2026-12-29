@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A layout is the idea to name first. A layout is a component that wraps a child page and stays mounted when you navigate between pages inside it. An Amazon shop header stays shop-header while the child changes from orders to order:9. If the header flashes on every click, it was copied into each page instead of living in a layout. The children prop is the slot for the current page. The js fences are a concept model of that wrap; the tsx fences below are real Next layout code, but CI does not execute them. When you speak, keep the layout separate from the page.
+A wall frame stays fixed while the photo inside it is swapped. A layout is that frame: the header stays mounted, and only the child page in the middle changes.
 
-Retire this slip before it becomes a habit. The header is pasted into every page.js so each route looks finished. Copies drift, and navigation remounts the header and clears its state. Put the header in layout.js once and render children beside it. Amazon should not paste the logo into both the list page and the detail page. A layout wraps pages and stays mounted. I do not copy the header into every page.
+A layout is a component that wraps a child page and stays mounted when you navigate between pages inside it. An Amazon shop header stays shop-header while the child changes from orders to order:9. If the header flashes on every click, it was copied into each page instead of living in a layout. The children prop is the slot for the current page. The js fences are a concept model of that wrap; the tsx fences below are real Next layout code, but CI does not execute them.
+
+The header is pasted into every page.js so each route looks finished. Copies drift, and navigation remounts the header and clears its state. Put the header in layout.js once and render children beside it. Amazon should not paste the logo into both the list page and the detail page. A layout wraps pages and stays mounted. I do not copy the header into every page.
 
 ## 1. The wrap
 

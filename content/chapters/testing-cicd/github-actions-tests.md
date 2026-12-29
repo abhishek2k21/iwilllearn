@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Workflow file office ke notice board pe likhe instructions chhodne jaisi hoti hai, pehle aane wale insaan pe nirbhar rehne jaisi nahi. Har push wahi board padhta hai aur wahi steps usi order mein chalata hai.
+
 Jenkinsfile ek machine maangti hai jo aapne khud join ki ho. GitHub pe code push hote hi wahi tests ek workflow se chal sakte hain, agar file repo mein ho. Bina file ke aap yaad se bolte ho ki push pe tests chalte hain, aur doosra insaan command dhoondhta hai. Interviewer checkout, Java setup, aur Maven step alag poochta hai. Asli job mein `.github/workflows/tests.yml` repo ka hissa hoti hai, aur push us file ko consider karti hai, aur yeh page runner start nahi karta.
 
 ## Definition

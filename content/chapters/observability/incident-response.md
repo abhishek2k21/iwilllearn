@@ -18,6 +18,8 @@ Jab checkout down ho toh ek chat mein paanch samajhdar logon ka paanch theories 
 
 ## Definition
 
+Ek analogy se shuru karte hain: aag lagne par ek commander hota hai, pehle log bahar nikale jaate hain, aag ki wajah baad mein dhoondhi jaati hai. Incident response bhi aisa hi hai: pehle mitigate karke users bachao, root cause uske baad.
+
 **Incident** users ke liye ek unplanned disruption hai jise coordinated response chahiye. **Incident response** wahi coordination hai: declare karo, severity aur roles tay karo, mitigate karo, communicate karo, resolve karo, aur seekho. Example: checkout par error ratio 8% ho jata hai, aap SEV2 declare karte ho, deploy rollback karte ho, aur users recover ho jate hain isse pehle ki koi exact bug jaane.
 
 ## How it works

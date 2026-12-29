@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Sale wale din saari read requests ek hi cache machine par gir rahi hain aur woh machine garam ho gayi hai. Woh band hui to saara bojh database par jaayega. Keys ko kai machines par baanto, taaki ek ke rukne se poora system na ruke.
+
 Ek akeli cache machine single point of failure bhi hai aur ek single network card bhi jo heavy read traffic par jaldi saturate ho jaati hai. Keys ko kai cache nodes par partition karne se memory capacity aur network bandwidth dono badhti hai, par turant do naye sawal khade hote hain: client ko kaise pata chalega ki kaun si key kis node par hai, aur jab woh node crash hoga toh kya hoga?
 
 Iska jawab deterministic key routing aur slot replication ke combination mein hai, na ki cluster ke har node ko broadcast karne mein. Key ko hash karke ek specific primary node par bhejne aur alag failure domain mein uska replica rakhne se normal reads single-hop rehti hain aur ek node fail hone par poora cache khali nahi hota.

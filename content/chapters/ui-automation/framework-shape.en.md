@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Framework shape is like a kitchen where knives, plates, groceries, and the gas connection each have their own place. When one thing moves, you know exactly which drawer to open.
+
 A locator inside the test method means one button id breaks every test. Once a token lands in git, history keeps that line even after the next commit. An interviewer asks for four folders: pages, tests, data, and config. Where you'll see this in a real job, the secret stays in an environment variable, not in a test class or a committed config file, and `LoginTest` only calls `page.signIn("Meera")`. One change should touch one folder, not two.
 
 ## Definition

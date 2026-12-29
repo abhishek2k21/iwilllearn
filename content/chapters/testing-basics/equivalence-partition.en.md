@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Equivalence partitioning is like tasting one spoon from a well-mixed pot instead of drinking the whole pot. If every spoon holds the same soup, one representative spoon tells you the taste.
+
 Writing a separate test case for every number in a range wastes time without asking a new question—if a rule sends both `40` and `41` down the exact same branch, the second run just repeats the first check. An equivalence class groups those identical inputs together so you only need one representative, which is what interviewers expect instead of an exhaustive list. On a real team, you pick one valid value and one value for each invalid side so every new test case actually exercises a different behaviour.
 
 ## Definition

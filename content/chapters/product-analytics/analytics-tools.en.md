@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Your manager asks how many people stopped at the pay step yesterday, and you are stuck between two tools. One tool tells the story of events, the other of pages and sessions. Decide first which question belongs to which tool.
+
 Mixpanel is an event analytics tool: funnels, retention, and cohorts on the same tracking-plan events. Google Analytics, GA4, is also event-based: page views are `page_view` events and sessions are derived from events. Its strength is acquisition/site measurement; Mixpanel is built around product events. Treat both as concepts. Docs: [What is Mixpanel](https://docs.mixpanel.com/docs/what-is-mixpanel) and [GA4](https://developers.google.com/analytics/devguides/collection/ga4). The docs link is there so you can check the tool name yourself. This remains only a learning example, not a number from a live system, so do not treat the copy as production.
 
 This page did not log in to either tool. There is no screenshot number. The Google homepage is the company box, not their GA account. The counts from earlier chapters were assumptions, not live boards inside these tools. Even a small difference in an A/B test needs a sample size. Do not write a winner.

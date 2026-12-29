@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Start with the definition, then place it on a real screen. This definition is A server action. A server action is a function that runs on the server when a form is submitted, so the secret stays off the client and the input is checked again. A Razorpay form prints empty:name, empty:amount for 0, and ok:Asha:50 when both fields are usable. A browser required attribute is not enough. The action trims and rejects empty or non-positive amounts. While it runs, show pending and disable the button. On ok, go to a receipt so refresh does not pay twice. The js files below are concept models; the tsx files are real Next.js code. When you speak, keep the action separate from the browser check.
+You fill a bank form at the counter, but the clerk behind it rechecks every field and holds the vault key. A server action is that clerk: the form posts to the server, which validates again.
 
-In review, hunt for this pattern first. The payment key is imported into the client form so it can call the bank directly. Anyone who loads the page can read the client bundle. Post the form to a server action that holds the key. Razorpay's sample returns ok or empty without putting a key in the browser. The form posts to a server action. The secret stays on the server.
+A server action is a function that runs on the server when a form is submitted, so the secret stays off the client and the input is checked again. A Razorpay form prints empty:name, empty:amount for 0, and ok:Asha:50 when both fields are usable. A browser required attribute is not enough. The action trims and rejects empty or non-positive amounts. While it runs, show pending and disable the button. On ok, go to a receipt so refresh does not pay twice. The js files below are concept models; the tsx files are real Next.js code.
+
+The payment key is imported into the client form so it can call the bank directly. Anyone who loads the page can read the client bundle. Post the form to a server action that holds the key. Razorpay's sample returns ok or empty without putting a key in the browser. The form posts to a server action. The secret stays on the server.
 
 ## 1. Check on the server
 

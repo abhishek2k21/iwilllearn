@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+An order has shipped and the user needs a push, an email, and an SMS. Sending all three inside one request means one failure stalls the whole order. Keep one event, and send the three deliveries separately.
+
 A domain event—such as "order shipped"—is a single fact, whereas notifying the customer may fan out into three separate deliveries: a mobile push, an email, and an SMS. If the API sends those notifications inline during the request, a slow SMTP server or flaky push gateway stalls the caller, and an upstream retry ends up spamming the customer with duplicate emails.
 
 Separating event ingestion from channel delivery solves both problems. The API persists the event once and enqueues per-channel jobs, while a deduplication check keyed by event ID ensures retries never send the same notification twice.

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A page object is like a remote control for one television: the buttons hide the wiring inside, and you only press watch. If the wiring changes, you repair the remote, not every viewer's habits.
+
 If the locator sits inside the test method, every test asks for an edit when the button id changes. If two screens share one class, a login change also disturbs the cart total. An interviewer asks why the test does not see a `By`. Where you'll see this in a real job, `LoginPage` keeps the locators, and the test only calls `page.signIn("Meera")`. The id changes in one file, and the expected value stays in the other file.
 
 ## Definition

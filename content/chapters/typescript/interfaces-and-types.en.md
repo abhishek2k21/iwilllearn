@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-One case you can retell is enough to show that you understand An interface. An interface is a name for an object shape, so the checker can see which fields are required before the program runs. An Uber rider can be described as a name string plus a numeric trip count, and a missing name is a compile-time mark. List the fields from memory, then look back. A field you forgot is the one the checker would mention. A type alias can also name a shape. Reach for a type alias when the name has to be a union, such as a ride or a reservation. When you speak, keep an interface separate from a type alias.
+An admission checklist names the fields every form must carry before it is accepted. An interface is that checklist for an object shape, checked before the program runs.
 
-Write the wrong move down, then replace it. People expect the interface to still exist as a value when the page is running. The name is erased with the other annotations, so runtime only has the object you actually built. Use the interface for the check, and use a runtime guard when a field is optional or comes from outside. The rider sample prints a phone only after a string test, which is the runtime half of an optional field. An interface is a compile-time name for a shape. The object at runtime is a separate fact.
+An interface is a name for an object shape, so the checker can see which fields are required before the program runs. An Uber rider can be described as a name string plus a numeric trip count, and a missing name is a compile-time mark. List the fields from memory, then look back. A field you forgot is the one the checker would mention. A type alias can also name a shape. Reach for a type alias when the name has to be a union, such as a ride or a reservation.
+
+People expect the interface to still exist as a value when the page is running. The name is erased with the other annotations, so runtime only has the object you actually built. Use the interface for the check, and use a runtime guard when a field is optional or comes from outside. The rider sample prints a phone only after a string test, which is the runtime half of an optional field. An interface is a compile-time name for a shape. The object at runtime is a separate fact.
 
 ## 1. A name for a shape
 

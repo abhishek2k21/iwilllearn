@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Component ek aisa function hai jo input leta hai aur screen ke ek hisse ka description return karta hai, seedha pixels paint nahi karta. Jaise Netflix ki ek row aisa function ho sakti hai jo title leti hai aur us title card ka description return karti hai. Neeche diya gaya sample `p` aur `Hello Asha` print karta hai—woh returned object description hai, koi browser window nahi. React baad mein in descriptions ko asli screen banata hai, jabki yeh lesson Node stand-in use karta hai kyunki CI mein React nahi chalta. Samjhate waqt component function aur uske returned description ko alag-alag rakho.
+Ek tile ka saancha kai tiles bana sakta hai, har tile par alag naam dabakar. Component wahi saancha hai: same function, alag input, aur har baar screen ke ek hisse ka naya description.
 
-Yeh mat samjho ki component koi HTML file hai ya aisi class jo seedha DOM ko badalti hai. Function ka kaam sirf UI ko describe karna hai; screen par paint karna baad ka step hai jo yeh model nahi karta. Netflix title card ka function sirf text aur type return karta hai, bina kisi browser API ko call kiye.
+Component ek aisa function hai jo input leta hai aur screen ke ek hisse ka description return karta hai, seedha pixels paint nahi karta. Jaise Netflix ki ek row aisa function ho sakti hai jo title leti hai aur us title card ka description return karti hai. React baad mein in descriptions ko asli screen banata hai, jabki yeh lesson Node stand-in use karta hai kyunki CI mein React nahi chalta.
+
+Yeh mat samjho ki component koi HTML file hai ya aisi class jo seedha DOM ko badalti hai. Function ka kaam sirf UI ko describe karna hai; screen par paint karna baad ka step hai jo yeh model nahi karta.
 
 ## 1. Ek function
 

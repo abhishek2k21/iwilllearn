@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+At night you sent the same resume to fifty jobs and by morning not one reply came. Ten careful applications beat fifty clicks: read the role, match one line, log it in the sheet.
+
 The first line in this chapter is: "Ten careful applications beat fifty clicks". Careful applications beat blind clicks; ten is a starting pace, not a proven ratio. Read the role. Match one resume line to that role. Keep a sheet: company, date, status. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "I applied to 100 jobs last night" into "I sent ten applications. Each note names one proof". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

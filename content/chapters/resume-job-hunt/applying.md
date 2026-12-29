@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Raat ko pachaas jobs par ek hi resume bhej diya aur subah ek bhi jawab nahi aaya. Das dhyan se bhari applications pachaas clicks se behtar hain: role padho, ek line milao, sheet mein likho.
+
 Is chapter ki pehli line yeh hai: "Ten careful applications beat fifty clicks". Das dhyan se bhari applications, pachaas clicks se behtar. Role padho. Resume ki ek line us role se milao. Sheet mein company, date, status. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I applied to 100 jobs last night" ki jagah "I sent ten applications. Each note names one proof". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

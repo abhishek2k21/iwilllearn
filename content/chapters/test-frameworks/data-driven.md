@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Data-driven test ek hi form mein naamon ki kai rows bharne jaisa hota hai, har insaan ke liye naya form chhapne jaisa nahi. Sawaal wahi rehte hain; sirf row badalti hai, aur har row ko apna verdict milta hai.
+
 Agar aap wahi jod teen alag methods mein copy karoge, to ek jagah expected value update hogi aur doosri jagah purana number chhoot sakta hai—aur aapko teen copies sambhalni padengi. Interviews mein `@ParameterizedTest` aur `@CsvSource` ka farq poochha jaata hai, kyunki asli job mein fee ya discount table ek hi shared method se chalti hai jahan har row apna alag pass ya fail dikhati hai.
 
 ## Definition

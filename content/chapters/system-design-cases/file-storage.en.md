@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+A user is uploading a 50 MB video and the file is passing through your API server. Twenty such uploads at once and the server gets stuck just carrying files. The file should go straight to storage; the server only gives permission.
+
 Routing a 50 MB file upload through your application API server wastes memory, network bandwidth, and worker threads. At 20 uploads per second, that API tier would have to proxy 1,000 MB/s of raw binary data while doing almost nothing useful. Large binary payloads belong directly in object storage, leaving the API responsible only for authorization, upload coordination, and a lightweight manifest record.
 
 Splitting files into fixed-size chunks also makes uploads resilient to flaky mobile and residential networks. Instead of restarting a 50 MB transfer from byte zero after a dropped TCP connection, the client retries only the missing 8 MB chunk.

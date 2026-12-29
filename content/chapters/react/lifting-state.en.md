@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Lifting state means moving a `useState` call up to the closest parent component that needs to share that value with multiple children. In an Uber trip flow, `pickup` starts at `"Home"` and updates to `"Airport"` in the parent, while the child label simply reads whatever the parent currently holds. If two sibling components ever display different pickups after a single edit, each one is holding its own separate state. The child does not own the memory—it receives the value and the setter as props from the parent.
+Two desks with separate sticky notes soon disagree about the pickup point; one shared whiteboard cannot. Lifting state moves the value to that whiteboard, the closest parent both children read from.
 
-Never let each widget copy `pickup` into its own `useState`, or the map and the booking form will drift out of sync. Two separate `useState` calls create two independent memories; keep one `pickup` in the shared parent and pass both the value and its setter down.
+Lifting state means moving a `useState` call up to the closest parent component that needs to share that value with multiple children. If two sibling components ever display different pickups after a single edit, each one is holding its own separate state. The child does not own the memory—it receives the value and the setter as props from the parent.
+
+Never let each widget copy `pickup` into its own `useState`, or the map and the booking form will drift out of sync.
 
 ## 1. The parent remembers
 

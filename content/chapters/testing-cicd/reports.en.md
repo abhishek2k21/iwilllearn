@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A test report is like an exam marksheet with present, passed, and absent kept in separate columns. Counting only the passes hides the students who never sat the paper.
+
 If you only look at a green count, two checks can be missing and you still say pass. Fail and skip are different: one ran and was wrong, and the other did not run. An interviewer asks why a skip is not a pass, and why you read the fail line first. Where you'll see this in a real job: a report shows all three counts, and a review opens the fail first, not the green total. The counts on this page are lesson counts, not a company's report, and a green total alone is not enough.
 
 ## Definition

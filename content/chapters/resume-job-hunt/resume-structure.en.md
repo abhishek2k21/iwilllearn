@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Your resume is open in front of a recruiter for six seconds and the first page holds a photo and a long story. Put name, role, and city on top, then skills, experience, education. The work should show within six seconds.
+
 The first line in this chapter is: "Name, role, city. Then skills, experience, education". Name, the role you want, city. Then skills, experience, education. No photo and no personal detail. One page is a good default early on; two relevant pages beat one cramped page, and the ten-year line is a rule of thumb, not a rule. Phone and email in the header. Remove a long objective paragraph. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Objective: to work in a challenging environment" into "SDET, Pune. Automation, API testing, Java". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Order ship hua hai aur user ko push bhi chahiye, email bhi, SMS bhi. Teenon ek hi request mein bhejne lage to ek ke fail hone par poora order atak jaayega. Ek ghatna rakho, teen deliveries alag alag bhejo.
+
 Ek domain event—jaise "order shipped"—ek akela fact hai, jabki uske baare mein user ko teen alag deliveries bhejni pad sakti hain: mobile push, email, aur SMS. Agar API request ke dauran hi email ya push bhejne lage, toh ek slow SMTP server ya push gateway poori request ko rok lega, aur upstream retry hone par user ko duplicate emails chali jaayengi.
 
 Event ingestion ko channel delivery se alag karne se dono problems solve hoti hain. API event ko ek baar persist karke per-channel jobs enqueue karta hai, jabki `event_id` par keyed deduplication check ensure karta hai ki retries kabhi ek hi notification do baar na bhejein.

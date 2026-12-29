@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Your resume says "responsible for testing" and the reader moved on, because no work showed in it. Write it with the result: "Cut the nightly checkout run from 40 minutes to 18 by splitting flaky cases."
+
 The first line in this chapter is: "Cut the nightly checkout run from 40 minutes to 18 by splitting flaky cases". Cut a nightly run from 40 minutes to 18 by splitting flaky cases. Verb, work, result. Do not write responsible for. Start with a verb: cut, built, found, reduced. One bullet, one piece of work. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Responsible for testing and various other duties" into "Cut the nightly checkout run from 40 minutes to 18 by splitting flaky cases". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

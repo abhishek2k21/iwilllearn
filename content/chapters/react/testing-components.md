@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Component test woh cheez assert karta hai jo user khud dekhta aur mehsoos karta hai: in props par screen par yeh text aata hai, aur click karne par yeh callback sahi argument ke saath chalta hai. Zerodha par `50` rupaye ka quote `Rs 50` dikhna chahiye, aur Pay dabane par `onPay` `50` ke saath call hona chahiye; hamara sample tabhi `pass` print karta hai jab dono baatein sach hon. Agar aap text badal kar `Rs 51` kar do, to assertion error throw karega aur `pass` print nahi hoga. Asli testing library component ko DOM mein mount karti hai, lekin assertions ka logic bilkul yahi rehta hai. Visible text assertions aur callback assertions ko alag-alag samjho.
+Dukaan ki jaanch ka matlab hai price board padhna aur ghanti bajakar dekhna, deewar ki wiring kholna nahi. Component test bhi bahar ki wahi cheez jaanchta hai: dikhne wala text aur click par chalne wala callback.
 
-Kabhi bhi private variable naamon ya internal CSS classes ko assert mat karo, kyunki woh implementation details hain jo styling badalne par toot jaati hain bhale hi user ko ab bhi `Rs 50` dikh raha ho aur Pay `50` bhej raha ho. Visible text aur callback arguments assert karo taaki visual refactor ke baad bhi tests pass rahein.
+Component test woh cheez assert karta hai jo user khud dekhta aur mehsoos karta hai: in props par screen par yeh text aata hai, aur click karne par yeh callback sahi argument ke saath chalta hai. Zerodha par `50` rupaye ka quote `Rs 50` dikhna chahiye, aur Pay dabane par `onPay` `50` ke saath call hona chahiye; hamara sample tabhi `pass` print karta hai jab dono baatein sach hon. Asli testing library component ko DOM mein mount karti hai, lekin assertions ka logic bilkul yahi rehta hai.
+
+Kabhi bhi private variable naamon ya internal CSS classes ko assert mat karo, kyunki woh implementation details hain jo styling badalne par toot jaati hain bhale hi user ko ab bhi `Rs 50` dikh raha ho aur Pay `50` bhej raha ho.
 
 ## 1. Text aur click
 

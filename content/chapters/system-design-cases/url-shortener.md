@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Dost ko ek lamba sa link bhejna hai jo SMS mein teen lines mein toot raha hai. Wahi link chhota ho jaaye to bhejna bhi aasan aur kholna bhi. Chhota code asli link tak le jaaye, yahi is design ka kaam hai.
+
 Chat messages, SMS, ya QR codes mein lambe links share karna aukha lagta hai. Product simple hai: ek lambe URL ko chhote short code mein badlo, aur jab koi visitor us code ko khole toh use original destination par redirect kar do.
 
 Asli engineering challenge read-write asymmetry hai. Is system mein redirects link creations se 100 guna zyada hoti hain, isliye agar har redirect seedha database hit karega toh database connections bhar jaayengi jabki link creation abhi bhi normal dikhega. Aapko shuru se hi cache key, expiration handling, aur shard key sahi design karni hogi.

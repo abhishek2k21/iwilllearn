@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Start with the definition, then place it on a real screen. This definition is SSR. Server-side rendering, shortened to SSR, means the server builds the HTML for the page before the browser draws it. A Netflix menu can arrive as HTML that already says Menu, which the sample marks as kind server. Hydration is the later step where the browser attaches event handlers and state to that server HTML so clicks start working. The sample then prints hydrated and true. A server component cannot call useState. A file with use client can. The js fences are a concept model; the tsx fences below are real Next code, but CI does not execute them. When you speak, keep SSR separate from hydration.
+A printed menu board can be read the moment a shop opens, before any staff arrive to take orders. SSR sends that readable HTML first; hydration is the staff arriving, attaching clicks and state.
 
-In review, hunt for this pattern first. SSR is described as the server handling every click. The server sent HTML. The click runs in the browser after hydration. Say SSR for the first HTML, and hydration for making it interactive. A Netflix play button does nothing until hydration, even though the title was already in the HTML. SSR builds the HTML. Hydration attaches the clicks.
+Server-side rendering, shortened to SSR, means the server builds the HTML for the page before the browser draws it. A Netflix menu can arrive as HTML that already says Menu, which the sample marks as kind server. Hydration is the later step where the browser attaches event handlers and state to that server HTML so clicks start working. The sample then prints hydrated and true. A server component cannot call useState. A file with use client can. The js fences are a concept model; the tsx fences below are real Next code, but CI does not execute them.
+
+SSR is described as the server handling every click. The server sent HTML. The click runs in the browser after hydration. Say SSR for the first HTML, and hydration for making it interactive. A Netflix play button does nothing until hydration, even though the title was already in the HTML. SSR builds the HTML. Hydration attaches the clicks.
 
 ## 1. The first HTML
 

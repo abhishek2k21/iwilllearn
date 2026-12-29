@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Tools se pehle picture ka naam lo. Naam A union hai. Union ka matlab hai value kai types mein se ek ho sakti hai, aur checker har possibility rakhta hai jab tak aap narrow na karo. PhonePe ki amount rupee ka number ho sakti hai ya UPI object, aur test chalne tak dono possible rehte hain. if se pehle har shape ka naam lo jo aap ab bhi mante ho. if ke baad sirf ek naam bachna chahiye. Union compile-time ki list hai. if runtime test hai. Sample us shape ko print karta hai jise test ne rakha. Bolte waqt shapes ki list ko jo branch bachi se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Band parcel mein kitaab bhi ho sakti hai aur bottle bhi, isliye kholne ka tareeka chunne se pehle label dekhte ho. Union dono sambhavnaayein khuli rakhta hai, jab tak ek test use ek par na le aaye.
 
-Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Code UPI id padh leta hai us value pe jo abhi plain number ho sakti hai. Woh field union ke sirf ek member pe hoti hai, isliye baaki members pe woh nahi hoti. typeof ya in se narrow karo, aur field sirf matching branch ke andar padho. Sample string cash ke liye rejected print karta hai, kyunki cash na number hai na known object shape. Main union ko narrow karta hoon usse pehle ki aisi field padhun jo sirf ek member ki hai.
+Union ka matlab hai value kai types mein se ek ho sakti hai, aur checker har possibility rakhta hai jab tak aap narrow na karo. PhonePe ki amount rupee ka number ho sakti hai ya UPI object, aur test chalne tak dono possible rehte hain. if se pehle har shape ka naam lo jo aap ab bhi mante ho. if ke baad sirf ek naam bachna chahiye. Union compile-time ki list hai. if runtime test hai. Sample us shape ko print karta hai jise test ne rakha.
+
+Yeh trap hai. Code UPI id padh leta hai us value pe jo abhi plain number ho sakti hai. Woh field union ke sirf ek member pe hoti hai, isliye baaki members pe woh nahi hoti. typeof ya in se narrow karo, aur field sirf matching branch ke andar padho. Sample string cash ke liye rejected print karta hai, kyunki cash na number hai na known object shape. Main union ko narrow karta hoon usse pehle ki aisi field padhun jo sirf ek member ki hai.
 
 ## 1. Kai shapes
 

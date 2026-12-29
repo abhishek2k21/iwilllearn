@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Conditional rendering ka matlab hai ki component current state ke hisaab se alag UI description return kare, `if` statements ya ternary expression use karke. Amazon cart request chalte waqt `loading` print karta hai, ready hone par agar item na ho to `empty`, aur item hone par `ready:Kindle`. Hamesha `item` padhne se pehle `status` check karo, kyunki loading ke dauran `null` item ka matlab khaali cart nahi hota. Isi tarah `&&` tabhi safe hai jab uski left side ek asli boolean ho, kyunki `0` falsy hota hai aur screen par literal `0` bankar dikh sakta hai. `if` branches aur `&&` shortcuts ko alag-alag samjho.
+Dukaan ka board 'khul raha hai', 'band hai' aur aaj ke menu ke beech badalta hai. Conditional rendering bhi UI aise hi badalta hai, current state ke liye ek description chunte hue.
+
+Conditional rendering ka matlab hai ki component current state ke hisaab se alag UI description return kare, `if` statements ya ternary expression use karke. Hamesha `item` padhne se pehle `status` check karo, kyunki loading ke dauran `null` item ka matlab khaali cart nahi hota. Isi tarah `&&` tabhi safe hai jab uski left side ek asli boolean ho, kyunki `0` falsy hota hai aur screen par literal `0` bankar dikh sakta hai.
 
 Kabhi `count && <Badge />` mat likho, warna cart khaali hone par shoppers ko icon ke bagal mein ek akela `0` dikhega. Kyunki left side falsy hone par `&&` wahi left value return kar deta hai, React number `0` render kar deta hai. Uski jagah `count > 0 && <Badge />` likho, ya `if` use karke `empty` return karo—jaisa hamara Amazon sample `raw(0)` ke liye `0` aur `fixed(0)` ke liye `empty` print karke dikhata hai.
 

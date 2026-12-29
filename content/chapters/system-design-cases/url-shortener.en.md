@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+You have to send a friend a long link that breaks across three lines in an SMS. If that link becomes short, sending and opening both get easy. The short code must lead back to the real link; that is this design's job.
+
 Long links are awkward to share in chat messages, SMS, or QR codes. The product itself is simple: turn a long URL into a compact short code, and redirect visitors who open that code back to the original destination.
 
 The real engineering challenge is read-write asymmetry. In this system, redirects outnumber link creations by 100 to 1, so a design that queries the primary database on every redirect will saturate database connections while link creation still looks idle. You have to get the cache key, expiration handling, and shard key right from the start.

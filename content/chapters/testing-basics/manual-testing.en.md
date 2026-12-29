@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Manual testing is like walking a new route yourself before trusting a map of it. Your eyes catch the broken footpath that a drawn line never mentions.
+
 Before any automation tool can verify a feature, a human needs to see the expected result with their own eyes at least once. When login steps are written down clearly, anyone on the team can walk that exact path; when you explore under a charter, you focus on one area and capture concrete notes—without a written note, the session might as well not have happened. Interviewers often ask you to contrast scripted and exploratory testing, because on a real team, the checks you eventually automate are the ones worth seeing clearly by hand first.
 
 ## Definition

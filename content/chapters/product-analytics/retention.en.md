@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+A hundred people came this week; next week only forty returned. Bringing new people is one thing, old ones returning is another. How many came back is the retention question.
+
 Retention asks: of the people who started, how many came back later. A funnel was one trip. Retention is the next week or the next day. The lesson assumption is 100 people in week 0 and 40 back the next week. These are not Zomato's real users. Do not put a personal detail in the event. A city or a count is enough when the plan says so.
 
 Do not turn 100 and 40 into a dashboard reading. The file will carry a label. The return event must be in the tracking plan, or 40 has no meaning. No tool ran here. A funnel is ordered steps. A cohort is a group with the same start. Do not call them the same thing.

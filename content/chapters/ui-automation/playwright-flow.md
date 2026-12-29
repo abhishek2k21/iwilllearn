@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Playwright ka auto-wait us lift ke darwaaze jaisa hota hai jo aapko aata dekh kar khud ko khula rakhta hai jab tak aap andar na aa jaao. Aap us darwaaze ki taraf daudne ka time naapna band kar dete ho jo shayad band ho raha ho.
+
 Selenium mein fee ke liye `WebDriverWait` aap khud likhte ho. Playwright mein click us wait ko andar rakh leta hai, isliye alag `until` bhoolna mushkil ho jaata hai. Bina us wait ke button der se aaye to click galat pal par padta hai. Interviewer poochta hai ki auto-wait explicit wait se alag kaise hai. Asli job mein login ka Java flow `page.locator("#login-button").click()` aur `assertThat(...).hasText("Meera")` se likha hota hai. Text der se aaye to `hasText` retry karta hai, ek instant ka `getText` nahi.
 
 ## Definition

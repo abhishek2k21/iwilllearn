@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A layout woh idea hai jiska naam pehle lena chahiye. Layout woh component hai jo child page ko wrap karta hai aur uske andar ke pages ke beech navigate karte waqt mounted rehta hai. Amazon shop header shop-header rehta hai jab child orders se order:9 ho jaata hai. Agar header har click pe flash kare, to woh har page mein copy tha, layout mein nahi. children prop current page ka slot hai. js fences us wrap ka concept-model hain; neeche ke tsx fences asli Next layout code hain, par CI unhe execute nahi karta. Bolte waqt layout ko page se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Deewaar ka frame wahi rehta hai, andar ki photo badal jati hai. Layout wahi frame hai: header mounted rehta hai, aur beech ka child page hi badalta hai.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Header har page.js mein paste ho jaata hai taaki har route khatam dikhe. Copies drift karti hain, aur navigation header ko remount karke uski state mita deta hai. Header ko ek baar layout.js mein rakho aur children ko uske bagal mein render karo. Amazon ko logo list page aur detail page dono mein paste nahi karna chahiye. Layout pages ko wrap karta hai aur mounted rehta hai. Main header ko har page mein copy nahi karta.
+Layout woh component hai jo child page ko wrap karta hai aur uske andar ke pages ke beech navigate karte waqt mounted rehta hai. Amazon shop header shop-header rehta hai jab child orders se order:9 ho jaata hai. Agar header har click pe flash kare, to woh har page mein copy tha, layout mein nahi. children prop current page ka slot hai. js fences us wrap ka concept-model hain; neeche ke tsx fences asli Next layout code hain, par CI unhe execute nahi karta.
+
+Header har page.js mein paste ho jaata hai taaki har route khatam dikhe. Copies drift karti hain, aur navigation header ko remount karke uski state mita deta hai. Header ko ek baar layout.js mein rakho aur children ko uske bagal mein render karo. Amazon ko logo list page aur detail page dono mein paste nahi karna chahiye. Layout pages ko wrap karta hai aur mounted rehta hai. Main header ko har page mein copy nahi karta.
 
 ## 1. Wrap
 

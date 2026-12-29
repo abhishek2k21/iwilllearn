@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A bottleneck is like the one narrow door through which a whole crowd must leave a hall. Widening every other door changes nothing until you find the door where the queue actually forms.
+
 If you say the name first, you blame a server while the signal is still sitting in the table. p95 up and errors up are two different signals, and they do not get the same part. An interviewer asks what you read first, the signal or the name of a machine. Where you'll see this in a real job: you write the signal from the result row, then you place a part name next to that signal, and you keep calling that name a guess until a real run confirms it. The lesson only teaches that reading order.
 
 ## Definition

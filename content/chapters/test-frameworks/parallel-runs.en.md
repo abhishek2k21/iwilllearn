@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Parallel tests are like several cooks in one kitchen, each with their own pan. The moment two cooks stir the same shared pot and overwrite each other's seasoning, the result changes run to run.
+
 A large test suite takes too long when tests run one after another, so teams turn on parallel execution. But if two parallel tests increment a shared counter, both can read the same value and overwrite each other—producing `2` on one run and `1` on the next. Interviewers ask where you configure parallel mode and why shared state breaks it, because on a real team each test keeps its own local result so another test can never corrupt it.
 
 ## Definition

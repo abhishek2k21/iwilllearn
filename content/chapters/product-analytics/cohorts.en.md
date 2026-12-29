@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+A hundred people signed up this week and a hundred last week too, but their stories differ. Keep the people who arrived in the same week in one group and follow that group forward. That group is a cohort.
+
 A cohort is a group of people who share a starting event in the same time window, such as everyone who signed up in one week. That is the starting group from the retention chapter, now with a name. The 100 people that week are a lesson assumption. They are not Netflix subscribers. A funnel is ordered steps. A cohort is a group with the same start. Do not call them the same thing.
 
 You can compare two cohorts, such as this week's signups and last week's. The sample has only one cohort so the definition stays clean. A second cohort's number was not invented. The Netflix homepage is the company box. The output below is an example shape. Mixpanel or GA does not start here.

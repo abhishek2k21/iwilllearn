@@ -18,6 +18,8 @@ When checkout is down, five smart people debugging five theories in one chat is 
 
 ## Definition
 
+Start with an analogy: when a fire breaks out there is one commander, people are brought out first, and the cause is found later. Incident response is the same: mitigate and save the users first, root cause after.
+
 An **incident** is an unplanned disruption to users that needs a coordinated response. **Incident response** is that coordination: declare, assign severity and roles, mitigate, communicate, resolve, and learn. Example: error ratio hits 8% on checkout, you declare a SEV2, roll back the deploy, and users recover before anyone knows the exact bug.
 
 ## How it works

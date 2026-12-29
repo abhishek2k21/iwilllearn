@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Equivalence partitioning achhi tarah mile hue bartan se ek chammach chakhne jaisi hoti hai, poora bartan peene jaisi nahi. Jab har chammach mein wahi soup hai, to ek representative chammach hi swaad bata deta hai.
+
 Range ke har ek number ke liye alag test case likhna time waste karta hai aur koi naya sawal nahi poochta—agar rule `40` aur `41` dono ko ek hi branch pe bhejta hai, to doosra run sirf pehli baat dohrata hai. Equivalence class unhi ek jaise inputs ka group hai, isliye interviews mein poori list ke bajaye ek representative maanga jaata hai. Asli job mein aap ek valid value aur har invalid side ki ek value likhte ho, taaki har naya case ek alag behaviour check kare.
 
 ## Definition

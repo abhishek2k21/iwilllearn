@@ -18,6 +18,8 @@ One checkout request crosses five services and takes 900 ms. A metric says laten
 
 ## Definition
 
+Start with an analogy: one parcel carries one tracking number, and every warehouse scans that same number, so the whole journey joins up. The trace id is that number, and each service's scan is a span recording the time spent there.
+
 **OpenTelemetry (OTel)** is a vendor-neutral standard and toolkit for producing telemetry. A **span** is one timed operation, such as `POST /checkout` or one database query. A **trace** is the tree of spans for one request, joined by one trace id. Example: a `checkout` span of 900 ms contains a `payment` child span of 640 ms, so payment is where you look first.
 
 ## How it works

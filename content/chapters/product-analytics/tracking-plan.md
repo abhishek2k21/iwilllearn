@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Teen developers ne ek hi kaam ke teen naam bhej diye, order_placed, orderPlaced, aur placed_order, aur report toot gayi. Pehle ek list banao ki kaun sa event kab jayega aur uske saath kya jayega. Wahi tracking plan hai.
+
 Tracking plan ek list hai: kaun sa event kab fire hoga aur kaun si properties saath jayengi. Bina plan ke har developer alag naam bhejta hai aur report toot jaati hai. order_placed ek lesson event hai. Myntra ke real orders ka count nahi hai. Yeh number lesson assumption hai, kisi dashboard ki live reading nahi, isliye use fact mat banana.
 
 Sample JSON properties city, item_count, aur payment_method rakhta hai. required mein city aur item_count hain. Phone number ya naam nahi hai. Yeh PII kam rakhne ka choice hai, kisi dashboard ki reading nahi. Event ka naam tracking plan se aana chahiye. Naya naam andaaz se mat banao. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.

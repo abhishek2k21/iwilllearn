@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+JUnit test class alag-alag exam questions ki kataar jaisi hoti hai, har question apne aap mein check hota hai. Ek galat jawab agle question ko nahi mitaata, aur koi question doosre ka kaam udhaar nahi leta.
+
 Ek hi test method mein do checks rakhne par pehla failure doosre ko chhupa deta hai, aur report mein sirf ek hi naam dikhta hai. Isse bhi bura, agar doosra test pehle test ke result pe tika ho to execution order badalte hi woh toot jaata hai. Interviews mein `@Test` ka kaam aur tests ki independence poochhi jaati hai, kyunki asli job mein refund aur fee checks ko alag methods mein rakhne se red line turant batati hai ki kaun sa rule toota.
 
 ## Definition

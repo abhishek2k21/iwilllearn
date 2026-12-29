@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Controlled input apni value React state se dikhata hai aur `onChange` ke zariye har keystroke wapas state mein likhta hai, jisse React hi single source of truth rehta hai. Hamara IRCTC naam field `narrowed:Asha` print karta hai aur `Asha` ko save rakhta hai, jabki koi `submit` event use overwrite nahi karta. Agar input typing ignore kar raha ho, to `value` set hai lekin `onChange` missing hai—dono ka saath hona zaroori hai. Asli JSX mein aap `value={name}` aur `onChange={(event) => setName(event.target.value)}` likhte ho, jise hamara Node model dikhata hai.
+Clerk aapke naam ka har akshar register mein likhta jata hai, ek bharosemand copy banaye rakhkar. Controlled input bhi yahi karta hai: state register hai, aur har keystroke usi mein wapas likha jata hai.
+
+Controlled input apni value React state se dikhata hai aur `onChange` ke zariye har keystroke wapas state mein likhta hai. Agar input typing ignore kar raha ho, to `value` set hai lekin `onChange` missing hai—dono ka saath hona zaroori hai. Asli JSX mein aap `value={name}` aur `onChange={(event) => setName(event.target.value)}` likhte ho.
 
 Controlled aur uncontrolled modes ko kabhi mix mat karo—jaise `value` set karke input ko sirf DOM mein edit karna. Jab bhi DOM aur React state alag honge, React agli render par DOM ko wapas state par reset kar dega. Ek mode chuno: ya to controlled (`state` + `onChange`), ya uncontrolled (submit par DOM padho).
 

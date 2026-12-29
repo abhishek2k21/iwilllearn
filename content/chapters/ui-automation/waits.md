@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Explicit wait kettle ko dekhte rehne aur ubalte hi paani daalne jaisa hota hai, har baar teen minute ka andaaza lagane jaisa nahi. Andaaza jaldi ubalne pe samay barbaad karta hai aur der se ubalne pe aapko jala deta hai.
+
 Fee ka number click ke turant baad DOM mein nahi hota, isliye seedha `findElement` aksar `NoSuchElementException` de deta hai. `Thread.sleep` ek fixed gap rokta hai: element jaldi aa jaaye to test bekaar sota hai, aur element der se aaye to test pehle hi padh leta hai. Interviewer poochta hai ki sleep result ko product ke bagair kyun hilaata hai. Asli job mein fee wali row `WebDriverWait` se dikhti hai, aur timeout ka message `By.id("fee")` ka naam likh kar aata hai. Sahi rukna wahi hai jo condition true hote hi aage badhe.
 
 ## Definition

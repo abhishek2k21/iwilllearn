@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A decision table is like writing out every combination of two switches on paper before wiring them. With both switches listed, no pairing is left to memory or luck.
+
 Two yes-or-no conditions easily hide inside a single sentence—saying "allow a known user with the right password, otherwise deny" doesn't show whether anyone actually thought through an unknown user. A decision table turns every combination into its own visible row, which is why interviewers ask for the hidden row that prose would have glossed over. On a real team, a login or refund rule isn't finished until every yes-or-no combination has an explicit action written down.
 
 ## Definition

@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-A list in React is an array of elements—usually built with `.map()`—where each element needs a `key` so React can match the same item across renders. A Flipkart cart containing `Idli` and `Dosa` prints `a:Idli,b:Dosa`, and after reversing the list, those IDs still travel with the same product names. The `key` is not displayed on screen; it is an internal hint to React, so if you need the ID visible, pass it as a normal prop as well. Never call hooks inside `.map()`, because hooks belong at the top level—instead, give each row its own component if it needs local hooks.
+A coat-check token stays pinned to its coat even when the rack is rearranged. A key does that for a list item, so React follows the item itself, not its position.
+
+A list in React is an array of elements—usually built with `.map()`—where each element needs a `key` so React can match the same item across renders. The `key` is not displayed on screen; it is an internal hint to React, so if you need the ID visible, pass it as a normal prop as well.
 
 Never use the array index as a `key` on a list that can sort, filter, or reorder, or a quantity input can jump to the wrong product. React reuses component state by key, and the index tracks position rather than the product itself. As our index sample shows by printing `0:Idli` and then `0:Dosa` after reversing, position `0` changed identity—always use a stable ID from the data unless the list never reorders, inserts in the middle, or deletes items.
 

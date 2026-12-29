@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+SDLC aur STLC ghar banane aur uski jaanch saath-saath karne jaise hain: ek team deewarein khadi karti hai aur doosri har stage ko paint se pehle check karti hai, taaki cracks chhup na jaayein. Banana aur jaanchna ek hi timeline pe chalne wale do alag kaam hain.
+
 Product users tak bharose ke saath tabhi pahunchta hai jab banane ka order clear ho, aur testing tabhi disciplined hoti hai jab aapko pata ho ki woh kab shuru ho sakti hai aur kab ruk sakti hai. Sirf code likh dena SDLC nahi hai, aur sirf ek screen khol kar dekh lena STLC nahi hai. Interviews mein phases, entry criteria, aur exit criteria alag-alag poochhe jaate hain—kyunki asli job mein release ka faisla is baat pe tikta hai ki testing ready build pe shuru hui aur exit gate poora kiya.
 
 ## Definition

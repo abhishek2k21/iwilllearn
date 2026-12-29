@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Parallel tests ek kitchen mein kai cooks jaise hain, har ek ke paas apna pan hai. Jaise hi do cooks ek hi shared bartan ko hilaa kar ek-doosre ka masala badalne lagte hain, result har run mein badal jaata hai.
+
 Agar test suite lambi ho to ek ke baad ek tests chalane mein bahut time lagta hai, isliye teams parallel mode on kar deti hain. Par agar us mode mein do tests ek hi shared counter badhayein, to dono ek hi purani value padh kar ek doosre ko overwrite kar sakte hain—kabhi result `2` aayega aur kabhi `1`. Interviews mein poochha jaata hai ki parallel property kahan likhte hain aur shared state kyun toot-ti hai, kyunki asli job mein har test apna local result rakhta hai taaki koi aur test use badal na sake.
 
 ## Definition

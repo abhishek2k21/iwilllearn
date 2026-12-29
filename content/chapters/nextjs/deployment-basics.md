@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A deploy woh idea hai jiska naam pehle lena chahiye. Deploy built app ko host pe le jaana hai taaki log use khol sakein. Preview check host hai. Production woh host hai jo log use karte hain. Amazon shop build host:preview, host:production, aur khaali env ke liye rejected print karta hai. PAY_KEY jaisa secret server pe rehta hai. NEXT_PUBLIC_SITE browser mein padha ja sakta hai. Neeche js files hosts aur names ke concept models hain, aur tsx files asli Next.js code hain. Yeh chapter asli site deploy nahi karta aur company ke traffic numbers invent nahi karta. Bolte waqt preview ko production se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Rehearsal wala stage play jaanchne ke liye hota hai; opening night wala stage public dekhti hai. Preview aur production wohi do stage hain, aur secret keys backstage rehti hain, audience ko kabhi nahi di jati.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. PAY_KEY ka naam NEXT_PUBLIC_PAY_KEY rakh diya jaata hai taaki browser cards charge kar sake. Jo bhi public prefix ke saath hai woh client bundle mein jaata hai aur padha ja sakta hai. Key ko PAY_KEY bankar server pe rakho. Browser ko sirf public site name milta hai. Amazon ka sample client:NEXT_PUBLIC_SITE aur server:PAY_KEY print karta hai. Main secrets server pe rakhta hoon. Client bundle mein sirf public names rakhta hoon.
+Deploy built app ko host pe le jaana hai taaki log use khol sakein. Preview check host hai. Production woh host hai jo log use karte hain. Amazon shop build host:preview, host:production, aur khaali env ke liye rejected print karta hai. PAY_KEY jaisa secret server pe rehta hai. NEXT_PUBLIC_SITE browser mein padha ja sakta hai. Neeche js files hosts aur names ke concept models hain, aur tsx files asli Next.js code hain. Yeh chapter asli site deploy nahi karta aur company ke traffic numbers invent nahi karta.
+
+PAY_KEY ka naam NEXT_PUBLIC_PAY_KEY rakh diya jaata hai taaki browser cards charge kar sake. Jo bhi public prefix ke saath hai woh client bundle mein jaata hai aur padha ja sakta hai. Key ko PAY_KEY bankar server pe rakho. Browser ko sirf public site name milta hai. Amazon ka sample client:NEXT_PUBLIC_SITE aur server:PAY_KEY print karta hai. Main secrets server pe rakhta hoon. Client bundle mein sirf public names rakhta hoon.
 
 ## 1. Do hosts
 

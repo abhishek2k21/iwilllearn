@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Props are the input object a parent passes into a component, and the component reads those fields to build its UI description. A Swiggy dish card receives a name, a price, and a `veg` flag, and our sample prints `Idli:40:veg`. In JSX, `name="Idli"` becomes `props.name`, while a number needs curly braces like `price={40}` so it stays a number rather than text. The child must treat `props` as read-only, because mutating them would surprise the parent that still holds the same object. Always keep the parent's ownership separate from the child's read-only view.
+A labelled parcel handed to a cook says what is inside; the cook reads the label, not rewrites it. Props are that label: the parent writes the fields, the child only reads them.
+
+Props are the input object a parent passes into a component, and the component reads those fields to build its UI description. In JSX, `name="Idli"` becomes `props.name`, while a number needs curly braces like `price={40}` so it stays a number rather than text. The child must treat `props` as read-only, because mutating them would surprise the parent that still holds the same object.
 
 Never let a child write `props.price = 0` when a price is missing: that props object is a per-render snapshot (frozen in development), so the write neither updates the parent nor triggers a render and is lost on the next render. Mutating a nested object or array inside props does leak, because that reference is shared. Instead, read into a local variable and apply a default there without writing back onto `props`. The fallback sample prints `Idli:0:no-note` without mutating the object that was passed in.
 

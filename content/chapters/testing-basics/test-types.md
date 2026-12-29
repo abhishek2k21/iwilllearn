@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Test types ek hi car ke baare mein poochhe gaye alag sawaalon jaise hain: kya woh start hoti hai, kya repair tik gaya, aur jo kal chalta tha kya woh aaj bhi chalta hai. Car wahi hai, sawaal teen alag hain.
+
 Jahan test level yeh batata hai ki check kitna bada hissa cover kar raha hai, wahin test type yeh batata hai ki aap kaun sa sawal pooch rahe ho. Login page khul raha hai ya nahi, ek bug fix tika ya nahi, aur purana fee rule abhi bhi sahi hai ya nahi—yeh teen bilkul alag sawal hain, aur inhe ek case mein milane par fail hone pe pata nahi chalta ki build tooti hai ya purana rule. Interviews mein smoke, sanity, aur regression ka farq poochha jaata hai, kyunki asli job mein suite ka naam hi batata hai ki aap build ki jaan check kar rahe ho, ek fix, ya purane rules.
 
 ## Definition

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Give the picture a name before you touch the tools. The name is Server data. In the app router a server component can read data on the server and include it in the HTML, which is SSR of that content. A Swiggy menu can print ready:idli from the server, while loading, error:timeout, and empty stay different screens. Do not fetch the public menu only in useEffect if you want it in the first HTML. loading.js covers the wait. error.js covers failure. The page itself renders empty or the list. The js files below are concept models; the tsx files are real Next.js code. When you speak, keep the server read separate from the four screens.
+A kitchen sends a plated dish to the table; the customer does not fetch ingredients and cook there. Server data fetching plates the menu on the server, so the first HTML already carries it.
 
-Say the trap out loud so you can hear it. An empty menu and a timeout share one error string. The user cannot tell whether to retry or whether the kitchen has no dishes. Keep loading, error, empty, and ready as four results. Swiggy's sample prints four different lines so the branches stay obvious. I read the menu on the server, and I render loading, error, empty, and ready as different UI.
+In the app router a server component can read data on the server and include it in the HTML, which is SSR of that content. A Swiggy menu can print ready:idli from the server, while loading, error:timeout, and empty stay different screens. Do not fetch the public menu only in useEffect if you want it in the first HTML. loading.js covers the wait. error.js covers failure. The page itself renders empty or the list. The js files below are concept models; the tsx files are real Next.js code.
+
+An empty menu and a timeout share one error string. The user cannot tell whether to retry or whether the kitchen has no dishes. Keep loading, error, empty, and ready as four results. Swiggy's sample prints four different lines so the branches stay obvious. I read the menu on the server, and I render loading, error, empty, and ready as different UI.
 
 ## 1. Read on the server
 

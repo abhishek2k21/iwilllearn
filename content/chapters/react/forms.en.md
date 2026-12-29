@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-A controlled input displays its value from React state and writes every keystroke back into state via `onChange`, making React the single source of truth. Our IRCTC name field prints `narrowed:Asha` and keeps `Asha`, while a stray `submit` event does not overwrite it. If an input ignores keystrokes, `value` is set without an `onChange` handler—both are required together. In real JSX, you write `value={name}` and `onChange={(event) => setName(event.target.value)}`, which our Node model represents cleanly.
+A clerk writes each letter into a register as you spell your name, keeping one trusted copy. A controlled input does the same: state is the register, and each keystroke is written back.
+
+A controlled input displays its value from React state and writes every keystroke back into state via `onChange`. If an input ignores keystrokes, `value` is set without an `onChange` handler—both are required together. In real JSX, you write `value={name}` and `onChange={(event) => setName(event.target.value)}`.
 
 Never mix controlled and uncontrolled modes by setting `value` while also editing the input only in the DOM. Whenever the DOM and React state disagree, React resets the DOM back to state on the next render—choose controlled (`state` + `onChange`) or uncontrolled (read the DOM on submit), and stick with it.
 

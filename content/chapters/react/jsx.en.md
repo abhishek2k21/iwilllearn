@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-JSX is a syntax that lets you write HTML-like tags inside JavaScript, and a compiler turns those tags into a function call that builds an element. A Myntra title can be written as `function Title(props) { return <h2>{props.name}</h2>; }`, which declares an `h2` element and places the product name inside it. The runnable sample below does not parse JSX directly; instead, it calls `createElement` and prints `h2` and `Kurta`, which models the element-creation call it compiles to (modern setups emit `jsx()`/`jsxs()` from the automatic runtime; `createElement` is the classic/manual equivalent). Because CI runs plain Node without a JSX compiler, the executable model uses plain JavaScript while the tag syntax stays in prose as inline code. When explaining this, always distinguish the tags you write in source files from the function call they compile into.
+Shorthand notes look like the letter you mean, but an assistant must expand them before anyone can send it. JSX tags are that shorthand: a compiler expands them into function calls that build elements.
 
-A common misconception is treating JSX as a string of HTML that the browser parses on its own. In reality, the browser receives compiled JavaScript, never the raw angle brackets from your source file. Always state clearly that a compiler rewrites the tags into element-creation calls (`jsx()` today, `createElement` in the classic transform) before the code ever ships. A Myntra product page delivers a bundle of these calls, and our sample's output of `h2` and `Kurta` is a simplified model of one such call.
+JSX is a syntax that lets you write HTML-like tags inside JavaScript, and a compiler turns those tags into a function call that builds an element. A Myntra title can be written as `function Title(props) { return <h2>{props.name}</h2>; }`, which declares an `h2` element and places the product name inside it. The runnable sample below does not parse JSX directly; instead, it calls `createElement` and prints `h2` and `Kurta`, which models the element-creation call it compiles to (modern setups emit `jsx()`/`jsxs()` from the automatic runtime; `createElement` is the classic/manual equivalent). Because CI runs plain Node without a JSX compiler, the executable model uses plain JavaScript while the tag syntax stays in prose as inline code.
+
+A common misconception is treating JSX as a string of HTML that the browser parses on its own. In reality, the browser receives compiled JavaScript, never the raw angle brackets from your source file. Always state clearly that a compiler rewrites the tags into element-creation calls (`jsx()` today, `createElement` in the classic transform) before the code ever ships.
 
 ## 1. Tags and a call
 

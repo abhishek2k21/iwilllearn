@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+SDLC and STLC are like building a house and inspecting it side by side: one crew raises the walls while the other checks each stage before the paint hides the cracks. Building and checking are two jobs running on one timeline.
+
 A product reaches users reliably only when the build order is clear, and testing is disciplined only when you know exactly when it may start and when it may stop. Writing code alone is not the SDLC, and opening one screen is not the STLC. Interviewers ask for the phases, entry criteria, and exit criteria as distinct concepts—because on a real team, every release decision rests on clear evidence that testing started on a ready build and met its exit gate.
 
 ## Definition

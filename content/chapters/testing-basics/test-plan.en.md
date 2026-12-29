@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A test plan is like the one-page route plan before a trip: which cities are in, which are out, where the road is risky, and when you turn back. The daily packing list is a different paper.
+
 A long list of test cases alone never tells anyone whether payments are included in this round—people naturally assume anything missing from the list was still somehow checked. A one-page test plan spells out what is in scope, what is out of scope, the key risks, the environment, and the exit criteria. Interviewers ask for scope and exit in one breath, because on a real team saying "login is in and payments are out" only holds when both lines are written down.
 
 ## Definition

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A workflow file is like leaving written instructions on the office notice board instead of relying on whoever arrives first. Every push reads the same board and runs the same steps in the same order.
+
 A Jenkinsfile asks for a machine you joined yourself. On GitHub the same tests can run from a workflow as soon as code is pushed, if the file is in the repo. Without the file you say from memory that tests run on push, and the next person has to hunt for the command. An interviewer asks for checkout, the Java setup, and the Maven step as separate parts. Where you'll see this in a real job: `.github/workflows/tests.yml` is part of the repo, and a push can consider that file, and this page does not start a runner.
 
 ## Definition

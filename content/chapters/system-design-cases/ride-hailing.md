@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Barish wali shaam ek rider cab maang raha hai aur aas paas ke drivers har pal jagah badal rahe hain. Saare drivers ki list scan karne tak sabse paas wala aage nikal jaayega. Jagah ke hisaab se dhoondhna padega, list ke hisaab se nahi.
+
 Har ride request par sabhi active drivers ke coordinates scan karke paas ka driver dhoondhna location updates ki baadh mein turant fail ho jaata hai. Drivers lagatar move kar rahe hain, isliye spatial index ko poori table padhe bina ek chhote local slice se jawab dena hota hai ki "is pickup point ke paas kaun hai?"
 
 Matching mein ek strict concurrency requirement bhi hoti hai: ek hi pal par car mangne wale do riders—ya ek hi ride offer karne wale do dispatch workers—kabhi yeh na samjhein ki un dono ne ek hi driver ya ek hi ride claim kar li hai.

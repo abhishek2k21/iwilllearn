@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Sirf average se results padhna sadak ko uski average speed se judge karne jaisa hota hai jabki paanch car jam mein phansi hon. Sabse dheere chalne wale hi woh hain jinhe average chhupa deta hai.
+
 Average ek number mein bahut si calls ko mila deta hai, isliye paanch slow calls pachaanve fast calls ke neeche chhup sakti hain aur average theek dikhta hai. Bina percentile ke aap tail ko pass keh dete ho. Interviewer poochta hai p95 ka matlab kya hai, aur average kab dhoka deta hai. Asli job mein result table samples, errors, aur p95 alag columns mein rakhti hai, taaki ek column doosre ko cover na kare. Is page ki rows lesson rows hain, kisi company ka measured result nahi.
 
 ## Definition

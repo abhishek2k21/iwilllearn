@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A cache is the idea to name first. A cache stores a result for a time so the next request can reuse it instead of reading the source again. A Flipkart catalogue prints miss:menu-v1, then hit:menu-v1 while the ttl holds, then miss:menu-v2 after it expires. A hit can be slightly old. That is the trade for speed. Do not cache a cart or a token. revalidate is how long you accept that old copy. The js files below are concept models of the clock, not Next's full cache; the tsx files are real Next.js code. When you speak, keep a hit separate from a miss.
+A printed counter menu serves everyone until reprint time; a personal bill is never shared. A Next.js cache reuses a stored result the same way, while revalidate allows.
 
-Retire this slip before it becomes a habit. The cart HTML is cached like the catalogue and shown to the next shopper. A shared cache does not know the cart belongs to one person unless you refuse to store it. Cache the public catalogue. Mark the cart as cache:no. Flipkart prints cache:yes for the catalogue and cache:no for the cart. I cache public pages. I do not cache a cart, a balance, or a token.
+A cache stores a result for a time so the next request can reuse it instead of reading the source again. A Flipkart catalogue prints miss:menu-v1, then hit:menu-v1 while the ttl holds, then miss:menu-v2 after it expires. A hit can be slightly old. That is the trade for speed. Do not cache a cart or a token. revalidate is how long you accept that old copy. The js files below are concept models of the clock, not Next's full cache; the tsx files are real Next.js code.
+
+The cart HTML is cached like the catalogue and shown to the next shopper. A shared cache does not know the cart belongs to one person unless you refuse to store it. Cache the public catalogue. Mark the cart as cache:no. Flipkart prints cache:yes for the catalogue and cache:no for the cart. I cache public pages. I do not cache a cart, a balance, or a token.
 
 ## 1. Hit and miss
 

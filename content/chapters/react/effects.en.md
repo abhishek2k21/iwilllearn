@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-An effect is code that runs after the screen has painted, keeping your component in step with external systems such as timers, subscriptions, or network calls—and it can return a cleanup function. A WhatsApp chat subscribes after the message thread is on screen, and our sample prints `subscribe,cleanup` as that work starts and stops. If work is triggered by a user click, it belongs in an event handler; if it syncs the screen with the outside world after paint, it belongs in `useEffect`. Keep effects distinct from event handlers.
+After moving into a room, you connect the water and electricity, and disconnect both when you leave. An effect does that connecting after paint, and its cleanup is the disconnecting.
+
+An effect is code that runs after the screen has painted, keeping your component in step with external systems such as timers, subscriptions, or network calls—and it can return a cleanup function. If work is triggered by a user click, it belongs in an event handler; if it syncs the screen with the outside world after paint, it belongs in `useEffect`.
 
 Never start a subscription during render, because every re-render will open another socket. Render must stay a pure UI description—side effects during render run far more often than you expect. Place the `subscribe` call inside `useEffect` and return a cleanup function that closes the socket.
 

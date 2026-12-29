@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Pehle definition rakho, phir use asli screen pe baithao. Yeh definition SSR hai. Server-side rendering, jise SSR kehte hain, ka matlab hai server browser ke draw se pehle page ka HTML banata hai. Netflix menu aise HTML ke roop mein aa sakta hai jisme pehle se Menu likha ho, jise sample kind server se mark karta hai. Hydration baad ka step hai jisme browser us server HTML pe event handlers aur state jodta hai taaki clicks chalne lagen. Sample phir hydrated aur true print karta hai. Server component useState call nahi kar sakta. use client wali file kar sakti hai. js fences concept-model hain; neeche ke tsx fences asli Next code hain, par CI unhe execute nahi karta. Bolte waqt SSR ko hydration se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Chhapa menu board dukaan khulte hi padha ja sakta hai, order lene wala staff aane se pehle bhi. SSR pehle wahi padhne layak HTML bhejta hai; hydration staff ka aana hai, jo clicks aur state jod deta hai.
 
-Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. SSR ko aise bataya jaata hai jaise server har click handle kare. Server ne HTML bheja. Click hydration ke baad browser mein chalta hai. Pehle HTML ke liye SSR kaho, aur use interactive banane ke liye hydration. Netflix play button tab tak kuch nahi karta jab tak hydration na ho, chahe title HTML mein pehle se ho. SSR HTML banata hai. Hydration clicks jodti hai.
+Server-side rendering, jise SSR kehte hain, ka matlab hai server browser ke draw se pehle page ka HTML banata hai. Netflix menu aise HTML ke roop mein aa sakta hai jisme pehle se Menu likha ho, jise sample kind server se mark karta hai. Hydration baad ka step hai jisme browser us server HTML pe event handlers aur state jodta hai taaki clicks chalne lagen. Sample phir hydrated aur true print karta hai. Server component useState call nahi kar sakta. use client wali file kar sakti hai. js fences concept-model hain; neeche ke tsx fences asli Next code hain, par CI unhe execute nahi karta.
+
+SSR ko aise bataya jaata hai jaise server har click handle kare. Server ne HTML bheja. Click hydration ke baad browser mein chalta hai. Pehle HTML ke liye SSR kaho, aur use interactive banane ke liye hydration. Netflix play button tab tak kuch nahi karta jab tak hydration na ho, chahe title HTML mein pehle se ho. SSR HTML banata hai. Hydration clicks jodti hai.
 
 ## 1. Pehla HTML
 

@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Context aapko kisi provider ke neeche ke components tak value pahunchane deta hai, bina us prop ko beech ke har component se guzare. LinkedIn theme provider ke bahar `light` aur andar `dark` padhta hai, jise hamara sample `theme:light`, `theme:dark`, aur `theme:light` print karta hai. Jab sirf ek parent aur do paas ke children ko value chahiye ho, to state lift karke props pass karo; Context un values ke liye hai jinhe kai door ke components padhte hain. Kyunki `useContext` ek hook hai, use hamesha top level par call karo. Props aur Context ko alag-alag samjho.
+Building ki announcement har floor tak pahunch jati hai, bina note haath-haath ghumaye. Context bhi value ko provider ke neeche ke components tak isi tarah pahunchata hai, beech walon ko chhodkar.
+
+Context aapko kisi provider ke neeche ke components tak value pahunchane deta hai, bina us prop ko beech ke har component se guzare. Jab sirf ek parent aur do paas ke children ko value chahiye ho, to state lift karke props pass karo; Context un values ke liye hai jinhe kai door ke components padhte hain. Kyunki `useContext` ek hook hai, use hamesha top level par call karo.
 
 Apni poori app ki har value ko ek hi bade context object mein mat daalo, warna ek field badalne par har consumer re-render ho jayega. Jab bhi context ki padhi hui value badalti hai, consumers jaag jaate hain—theme aur user jaisi alag-alag badalne wali cheezon ko alag contexts mein baanto taaki LinkedIn theme toggle karne par sirf naam padhne wala profile badge re-render na ho.
 

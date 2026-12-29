@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Tools se pehle picture ka naam lo. Naam A module hai. Module ek file hai jiska andar private hai aur exported surface chhoti hai, taaki doosri files har naam ko chhu na saken. Amazon cart file item array chhupa sakti hai aur add aur count named export kar sakti hai, CartItem type ke saath, jo sample 1, 2, aur count 2 print karta hai. Agar doosri file array mein seedha push kar sake, to module ne use chhupaya nahi. Us surface ke types compile time hain. import type bundle se gayab ho jaata hai, jabki functions chalne ke liye rehte hain. Bolte waqt private list ko export se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Graahak dukaan ke counter ka istemal karte hain; woh godam mein ghuskar dabbe khud nahi hilate. Module wahi dukaan hai: andar private hai, aur counter par sirf exported naam milte hain.
 
-Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Har function aur raw array export kar diye jaate hain taaki agali file jo chahe kar sake. Chaudi surface ka matlab hai array shape ka badlav har caller ko todega, unhe bhi jinhe sirf count chahiye tha. Jo operations aap chahte ho unhe export karo, aur storage ko private rakho. Sample cart array return nahi karta. Callers sirf add aur count ke numbers dekhte hain. Module storage chhupata hai aur operations export karta hai. Type-only import bundle tak nahi pahunchta.
+Module ek file hai jiska andar private hai aur exported surface chhoti hai, taaki doosri files har naam ko chhu na saken. Amazon cart file item array chhupa sakti hai aur add aur count named export kar sakti hai, CartItem type ke saath, jo sample 1, 2, aur count 2 print karta hai. Agar doosri file array mein seedha push kar sake, to module ne use chhupaya nahi. Us surface ke types compile time hain. import type bundle se gayab ho jaata hai, jabki functions chalne ke liye rehte hain.
+
+Yeh trap hai. Har function aur raw array export kar diye jaate hain taaki agali file jo chahe kar sake. Chaudi surface ka matlab hai array shape ka badlav har caller ko todega, unhe bhi jinhe sirf count chahiye tha. Jo operations aap chahte ho unhe export karo, aur storage ko private rakho. Sample cart array return nahi karta. Callers sirf add aur count ke numbers dekhte hain. Module storage chhupata hai aur operations export karta hai. Type-only import bundle tak nahi pahunchta.
 
 ## 1. File ek module hai
 

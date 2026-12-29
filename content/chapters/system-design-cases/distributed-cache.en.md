@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+On sale day every read request is landing on one cache machine and that machine is overheating. If it stops, the whole load falls on the database. Spread the keys across many machines, so one stopping does not stop the whole system.
+
 A single cache machine is both a single point of failure and a single network interface that saturates under heavy read traffic. Partitioning keys across multiple cache nodes scales memory capacity and network bandwidth, while immediately raising two core questions: how does a client know which node owns a given key, and what happens when that node crashes?
 
 The answer relies on deterministic key routing combined with slot replication rather than broadcasting requests to every node in the cluster. By hashing the key to a specific primary node and maintaining a replica on a separate failure domain, reads stay single-hop in the common case and survive single-node failures without wiping out the cache.

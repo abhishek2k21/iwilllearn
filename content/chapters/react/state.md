@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Hook ek aisa function hai jiska naam convention se `use` se shuru hota hai. Yeh component ko renders ke beech koi value yaad rakhne ya render ke bahar kisi cheez se judne deta hai, aur React in hooks ke call order par bharosa karta hai. Hooks sirf components ya custom hooks mein chalte hain; React 19 ka `use()` woh exception hai jo conditionally call ho sakta hai. Zomato quantity control `useState` hook use karta hai taaki count ek render se agle render tak bana rahe; hamara sample `1`, phir `2`, phir `3` print karta hai, jo us getter-aur-setter pair ko model karta hai. Hooks ko hamesha component ke top level par call karo, kisi `if` ke andar nahi, kyunki call order hi React ki memory hai. Hooks ko aam helper functions se alag samjho.
+Desk par rakhi notebook kal ki ginti yaad rakhti hai; alag kagaz har baar phenk diya jata hai. useState wahi notebook hai, aur React har entry ko usi order se dhoondhta hai jisme aapne likha tha.
+
+Hook ek aisa function hai jiska naam convention se `use` se shuru hota hai. Yeh component ko renders ke beech koi value yaad rakhne ya render ke bahar kisi cheez se judne deta hai, aur React in hooks ke call order par bharosa karta hai. Hooks sirf components ya custom hooks mein chalte hain; React 19 ka `use()` woh exception hai jo conditionally call ho sakta hai. Hooks ko hamesha component ke top level par call karo, kisi `if` ke andar nahi, kyunki call order hi React ki memory hai.
 
 Kabhi `useState` ko ek aam variable ki tarah mat samjho jise aap `qty = 2` assign kar doge aur screen update ho jayegi. Local variable assignment function return hote hi gayab ho jaati hai; sirf setter (`setQty`) call karne se hi React nayi value yaad rakhta hai aur dubara render karta hai.
 

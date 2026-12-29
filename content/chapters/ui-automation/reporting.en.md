@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A test report is like a delivery register that writes the parcel name, whether it arrived, and where to look when it did not. A single green tick for the whole day tells the next shift nothing.
+
 A green bar alone does not say which test it was, or what text arrived on a failure. Tomorrow someone else will read the log, and they will not call you. An interviewer asks why Surefire's `testcase` line keeps the name. Where you'll see this in a real job, the failure of `meeraCanSignIn` writes expected Meera and actual Register, and the shot's name sits next to that failure. Without the name, the colour of the suite does no work.
 
 ## Definition

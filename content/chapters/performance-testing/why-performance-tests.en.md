@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A performance test is like checking a bridge with a full line of trucks instead of one bicycle. One easy crossing says nothing about the morning rush.
+
 One correct click only says that one user got a page. It does not say how many errors appear when many scripts send a request together. A performance test is that question, and without it you give the name speed to a single page. An interviewer asks for load, stress, soak, and spike as separate questions, and also asks whether a number is a lesson or a measured result. Where you'll see this in a real job: a checkout plan writes the expected count first, then the error-rate limit for that count, and keeps calling the limit a lesson assumption until the team gives a real target.
 
 ## Definition

@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Event handler ek aisa function hai jise React tab call karta hai jab user koi action kare—jaise click ya form submit—jab UI pehle hi describe ho chuki ho. Paytm pay button ek click event pass karta hai, aur hamara sample `narrowed:click:pay` tabhi print karta hai jab `event.type` `"click"` ho. Function reference pass karne ke liye `onClick={pay}` likho, `onClick={pay()}` nahi—warna woh render ke dauran hi turant chal jayega. Effect paint ke baad sync karta hai, jabki handler user ke action ka wait karta hai, aur yeh file usi check ko model karti hai. Event handlers aur effects ko alag-alag samjho.
+Doorbell tab tak chup rehti hai jab tak koi use dabaye nahi, aur dabte hi bajti hai. Event handler wahi ghanti hai: aap React ko function dete ho, aur action hone par React use call karta hai.
+
+Event handler ek aisa function hai jise React tab call karta hai jab user koi action kare—jaise click ya form submit—jab UI pehle hi describe ho chuki ho. Function reference pass karne ke liye `onClick={pay}` likho, `onClick={pay()}` nahi—warna woh render ke dauran hi turant chal jayega.
 
 JSX attribute ke andar `pay()` mat call karo, kyunki curly braces expression ko render ke dauran hi evaluate kar dete hain aur parentheses turant function chala dete hain. Uski jagah `pay` pass karo, ya agar argument bhejna ho to `() => pay(amount)` jaisa arrow function pass karo. Jo Paytm button har render par charge kar de, woh `onClick={pay}` ki jagah `onClick={pay()}` likha gaya tha.
 

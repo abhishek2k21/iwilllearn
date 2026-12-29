@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A flaky test is like a weighing scale that shows a different weight each time you step on it. You stop trusting the scale, even on the days it happens to be right.
+
 If the same build passes once and fails once, the product did not change, and the check moved. `Thread.sleep(2000)` sometimes ends before the fee and sometimes waits for nothing. An interviewer asks why a green rerun does not prove the product is fine. Where you'll see this in a real job, the failure line is read first, and then `WebDriverWait` replaces the sleep. Write the reason before the rerun, or the same movement comes back the next day.
 
 ## Definition

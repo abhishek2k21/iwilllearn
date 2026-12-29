@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A JUnit test class is like a row of separate exam questions, each marked on its own. One wrong answer does not erase the next question, and no question borrows another's working.
+
 Putting two checks inside one test method means the first failure hides the second, and the test report only gives you a single method name. Even worse, a second test that relies on a value left behind by the first test breaks the moment execution order changes. Interviewers ask what `@Test` marks and why tests must stay independent, because on a real team keeping a refund check and a fee check in separate methods ensures a red failure immediately names the exact rule that broke.
 
 ## Definition

@@ -18,6 +18,8 @@ Raat 3 baje kisi ko yaad se debugging plan nahi banana chahiye. Runbook page ko 
 
 ## Definition
 
+Ek analogy se shuru karte hain: runbook pilot ki emergency checklist hai — ghabraya hua pilot yaad se nahi sochta, card padhkar ek-ek step karta hai. Raat 3 baje page aane par engineer bhi waisa hi hota hai, isliye steps pehle se likhe aur tested hote hain.
+
 **Runbook** ek jaane hue failure ke liye chhoti, tested procedure hai: use kisne trigger kiya, pehle kya check karna hai, mitigate kaise karna hai, recovery verify kaise karni hai, aur kab escalate karna hai. Example: "checkout error burn" runbook RED checks se shuru hota hai, phir rollback decision aata hai agar errors deploy ke turant baad shuru hue hon.
 
 ## How it works

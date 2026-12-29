@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+One client is sending a thousand requests every second and everyone else's requests have slowed down. If the limit lives in one server's memory, the second server cannot count it. The count must be shared across all servers.
+
 A rate limit stored inside a single API server's local memory breaks the moment you run two servers behind a load balancer. Each instance counts only the requests it sees, allowing a client to spend their full quota on every machine in the fleet.
 
 A real distributed rate limiter needs one shared decision per key across all API servers, and that decision must be atomic. If two concurrent requests both read "1 token remaining" and then separately write `0`, both calls slip through on a single token.

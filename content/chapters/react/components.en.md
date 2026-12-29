@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A component is a function that takes input and returns a description of one piece of the screen, rather than painting pixels directly. For example, a Netflix row can be a function that receives a title and returns a description of that title card. The sample below prints `p` and `Hello Asha`—that returned object is the description, not a browser window. React later turns those descriptions into the actual screen, while this lesson uses a plain Node stand-in because CI does not run React. Keep the component function distinct from the description it returns.
+One tile mould can stamp many tiles, each with a different name pressed into it. A component is that mould: same function, different input, and a fresh description of one screen piece each time.
 
-Avoid thinking of a component as an HTML file or a class that directly mutates the DOM. The function's job is purely to describe the UI; painting is a separate, later step that this model does not perform. A Netflix title card function simply returns text and a type without calling any browser API.
+A component is a function that takes input and returns a description of one piece of the screen, rather than painting pixels directly. For example, a Netflix row can be a function that receives a title and returns a description of that title card. React later turns those descriptions into the actual screen, while this lesson uses a plain Node stand-in because CI does not run React.
+
+Avoid thinking of a component as an HTML file or a class that directly mutates the DOM. The function's job is purely to describe the UI; painting is a separate, later step that this model does not perform.
 
 ## 1. One function
 

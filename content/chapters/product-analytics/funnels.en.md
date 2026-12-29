@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+A thousand people open the app, but only eighty pay. Where do people drop in between? That is the real question. Count the people left at each step: open, search, add, pay. That staircase is a funnel.
+
 A funnel is the ordered steps a person takes toward a goal, and how many people remain at each step. Open, search, add, and pay is a lesson funnel. 1000, 600, 200, and 80 are lesson assumptions. They are not Swiggy's real orders. No dashboard on this page measured these numbers. The event name should come from the tracking plan. Do not invent a new name on the spot.
 
 The step name should come from the tracking plan. open_app, search, add_item, and pay are lesson names. If the code uses a different name, the funnel breaks. The assumption file labels this clearly. Do not put a personal detail in the event. A city or a count is enough when the plan says so.

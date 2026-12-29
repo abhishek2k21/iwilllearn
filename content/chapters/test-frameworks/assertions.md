@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Assertion us taraazu jaisi hoti hai jiske paas expected weight likha ho: jaise hi dono number alag hote hain, woh zor se bata deti hai. Sirf palde ko dekhte rehne se galat weight chupchaap nikal jaata hai.
+
 Agar aap sirf aankh se output padhoge to galat `20` bhi `40` jaisa lag sakta hai, kyunki koi line expected aur actual ko saath rakh kar compare nahi karti. Isi tarah agar exception ka type galat ho aur test phir bhi pass dikh jaaye, to galat error handling seedha production mein pahunch jaati hai. Interviews mein `assertEquals` ke arguments ka order aur `assertThrows` ka kaam aksar poochha jaata hai, kyunki asli job mein fee check ko exact expected `40` aur invalid input ko exact exception type chahiye hota hai.
 
 ## Definition

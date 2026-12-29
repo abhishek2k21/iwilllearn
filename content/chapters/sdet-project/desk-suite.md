@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Desk suite us chhote sample case jaisa hota hai jo badhai apna bana hua kaam dikhane ke liye le jaata hai, bag mein bikhre tools ki tarah nahi. Andar ki har cheez ek skill saabit karti hai, aur case khud saabit karta hai ki sab saath fit hote hain.
+
 Alag pages pe page object, API check, aur workflow padh chuke ho, aur interviewer ek hi repo maangta hai jismein teeno juden. Bina is project ke aap har idea ko alag file ki tarah bolte ho. Asli job mein chhoti suite resume ke saath jaati hai: login ka page object, heading ka UI test, aur card ka API test. Review wahi `pom.xml` kholta hai jo versions pin karti hai. Yeh page browser launch nahi karta.
 
 ## Definition

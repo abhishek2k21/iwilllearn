@@ -18,6 +18,8 @@ At 3 a.m., nobody should invent a debugging plan from memory. A runbook turns th
 
 ## Definition
 
+Start with an analogy: a runbook is a pilot's emergency checklist — a stressed pilot does not improvise from memory, but reads the card step by step. An engineer paged at 3 a.m. is in the same state, so the steps are written and tested in advance.
+
 A **runbook** is a short, tested procedure for one known failure: what triggered it, what to check first, how to mitigate, how to verify recovery, and when to escalate. Example: the "checkout error burn" runbook starts with RED checks, then a rollback decision if errors began right after a deploy.
 
 ## How it works

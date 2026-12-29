@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+A recruiter opens your profile and the headline only says "seeking opportunities"; he stops right there. Write the role and the work: "Headline: SDET, checkout and API tests, Pune." The first line itself should say what you do.
+
 The first line in this chapter is: "Headline: SDET, checkout and API tests, Pune". Headline: SDET, checkout and API tests, Pune. Seeking opportunities is empty. Headline is role and scope. About is four lines you can defend from the resume. A simple photo, the way you look at work. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Seeking opportunities in a reputed organisation" into "SDET. Checkout and API tests. Pune. Open to product companies". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

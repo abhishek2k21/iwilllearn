@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A good test case is like a recipe another cook can follow without calling you. One dish, clear steps, and a result anyone can judge by looking at the plate.
+
 Another teammate can run your test case reliably only when its title names the behaviour and its expected result has a single, unambiguous meaning. A vague expectation like "works" invites two people to reach two different verdicts, and lumping size and price into one case hides which rule actually broke when the test turns red. Interviewers look for one behaviour per case with a judgeable expected result—on a real team, "Cart line shows size S" means the exact same pass or fail to everyone, whereas "works" never does.
 
 ## Definition

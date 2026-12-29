@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Manager poochta hai, kal kitne log pay step par ruke, aur aap do tools ke beech atak gaye. Ek tool events ki kahani batata hai, doosra pages aur sessions ki. Kaun sa sawal kis tool ka hai, yahi pehle tay karo.
+
 Mixpanel event analytics ka tool hai: funnels, retention, aur cohorts usi tracking plan ke events pe. Google Analytics, GA4, site aur app measurement hai, pages aur sessions ke saath. Dono ko concept samjho. Docs: [What is Mixpanel](https://docs.mixpanel.com/docs/what-is-mixpanel) aur [GA4](https://developers.google.com/analytics/devguides/collection/ga4). Docs link isliye hai taaki tool ka naam aap khud check kar sako.
 
 Is page ne dono tools login nahi kiye. Koi screenshot number nahi hai. Google ka homepage company box hai, unka GA account nahi. Jo counts pehle aaye woh assumptions the, in tools ke live boards nahi. A/B mein chhota farak bhi sample size maangta hai. Winner mat likho. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.

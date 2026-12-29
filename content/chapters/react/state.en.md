@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-A hook is a function whose name starts with `use` by convention. It lets a component remember a value across renders or connect to something outside render, and React relies on the exact call order of these hooks. Hooks run only in components or custom hooks; React 19's `use()` is the exception that may be called conditionally. A Zomato quantity control uses `useState` so the count survives from one render to the next; our sample prints `1`, then `2`, then `3`, modelling that getter-and-setter pair. Always call hooks at the top level of your component, never inside an `if`, because React uses call order as its memory. Keep hooks distinct from ordinary helper functions.
+A notebook kept at your desk remembers yesterday's count; a loose scrap is thrown away after each visit. useState is that notebook, and React finds each entry by the order you wrote them.
+
+A hook is a function whose name starts with `use` by convention. It lets a component remember a value across renders or connect to something outside render, and React relies on the exact call order of these hooks. Hooks run only in components or custom hooks; React 19's `use()` is the exception that may be called conditionally. Always call hooks at the top level of your component, never inside an `if`, because React uses call order as its memory.
 
 Never treat `useState` like a plain variable you can reassign with `qty = 2` and expect the screen to update. A local variable assignment disappears as soon as the function returns; only calling the setter (`setQty`) asks React to remember the new value and render again.
 

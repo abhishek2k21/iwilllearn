@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Jenkins mein suites chalana ghar ke experiment ko shared lab mein le jaane jaisa hota hai, jahan ek likha register bhi hai. Wahi steps wahan chalte hain, aur koi bhi register khol kar dekh sakta hai ki kaun sa step fail hua.
+
 Test machine pe green dikhe aur job ki report khali ho, to review ko pata nahi chalta kaun sa method toota. Bina stage ke aap command chat mein chipka dete ho aur agla insaan use dhoondhta hai. Interviewer poochta hai ki Maven test kahan chalti hai aur XML report tak kaise pahunchti hai. Asli job mein `Jenkinsfile` repo mein rehti hai, aur stage wahi command chalata hai jo aap laptop pe chalate ho. Yeh page Jenkins start nahi karta.
 
 ## Definition

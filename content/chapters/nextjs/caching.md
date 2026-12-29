@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A cache woh idea hai jiska naam pehle lena chahiye. Cache result ko thodi der rakhta hai taaki agla request source ko dubara padhne ki jagah use reuse kar sake. Flipkart catalogue miss:menu-v1 print karta hai, phir ttl ke andar hit:menu-v1, aur expire ke baad miss:menu-v2. Hit thoda purana ho sakta hai. Yahi speed ka sauda hai. Cart ya token cache mat karo. revalidate yeh hai ki purani copy kitni der theek hai. Neeche js files clock ke concept models hain, Next ka poora cache nahi; tsx files asli Next.js code hain. Bolte waqt hit ko miss se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Counter par rakha chhapa menu reprint ke samay tak har graahak ko milta hai, lekin kisi ka personal bill kabhi baanta nahi jata. Next.js cache bhi rakha hua result isi tarah dobara istemal karta hai, jab tak revalidate ijaazat de.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Cart ka HTML catalogue ki tarah cache ho kar agle shopper ko dikh jaata hai. Shared cache nahi jaanta ki cart ek insaan ki hai jab tak aap use store karne se mana na karo. Public catalogue cache karo. Cart ko cache:no mark karo. Flipkart catalogue ke liye cache:yes aur cart ke liye cache:no print karta hai. Main public pages cache karta hoon. Cart, balance, ya token cache nahi karta.
+Cache result ko thodi der rakhta hai taaki agla request source ko dubara padhne ki jagah use reuse kar sake. Flipkart catalogue miss:menu-v1 print karta hai, phir ttl ke andar hit:menu-v1, aur expire ke baad miss:menu-v2. Hit thoda purana ho sakta hai. Yahi speed ka sauda hai. Cart ya token cache mat karo. revalidate yeh hai ki purani copy kitni der theek hai. Neeche js files clock ke concept models hain, Next ka poora cache nahi; tsx files asli Next.js code hain.
+
+Cart ka HTML catalogue ki tarah cache ho kar agle shopper ko dikh jaata hai. Shared cache nahi jaanta ki cart ek insaan ki hai jab tak aap use store karne se mana na karo. Public catalogue cache karo. Cart ko cache:no mark karo. Flipkart catalogue ke liye cache:yes aur cart ke liye cache:no print karta hai. Main public pages cache karta hoon. Cart, balance, ya token cache nahi karta.
 
 ## 1. Hit aur miss
 

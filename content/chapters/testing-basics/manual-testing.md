@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Manual testing naye raaste pe map pe bharosa karne se pehle khud chal kar dekhne jaisi hoti hai. Aapki aankhein woh toota footpath pakad leti hain jiska zikr khinchi hui line kabhi nahi karti.
+
 Kisi bhi tool ke chalne se pehle, pehli baar expected result ek insaan khud apni aankhon se dekhta hai. Agar login ke steps pehle se likhe hon, to agla insaan bhi bilkul wahi raasta chal sakta hai; aur agar aap charter ke saath explore kar rahe ho, to aap ek jagah dhyan dekar note likhte ho—kyunki bina note ke session ka koi saboot nahi bachta. Interviews mein aksar scripted aur exploratory ka farq poochha jaata hai, aur asli job mein wahi check baad mein repeat hota hai jise ek baar haath se dekhna zaroori tha.
 
 ## Definition

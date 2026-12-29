@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+JMeter plan likhe hue rehearsal schedule jaisa hota hai: kitne actors aayenge, kitni tez aayenge, aur har ek kaun sa scene karega. Schedule ke bina stage ki photo bheed ke baare mein kuch saabit nahi karti.
+
 Graph akela yeh nahi batata ki kitne threads chale, kaun sa URL maanga gaya, aur rows kis file mein girin. Bina plan file ke aap 180 ms ko kisi bhi request ka number bana dete ho. Interviewer thread group, sampler, aur listener alag poochta hai, aur non-GUI command bhi poochta hai. Asli job mein `desk.jmx` repo mein rehti hai, aur job wahi file CLI se chalati hai. Yeh page JMeter start nahi karta.
 
 ## Definition

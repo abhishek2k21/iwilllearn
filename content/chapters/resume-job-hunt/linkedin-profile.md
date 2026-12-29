@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Recruiter ne aapki profile kholi aur headline mein sirf "seeking opportunities" dikha, woh wahi ruk gaya. Role aur kaam likho: "Headline: SDET, checkout and API tests, Pune." Pehli line hi bataye aap karte kya ho.
+
 Is chapter ki pehli line yeh hai: "Headline: SDET, checkout and API tests, Pune". Headline: SDET, checkout aur API tests, Pune. Seeking opportunities khali hai. Headline role aur scope. About mein chaar lines, wahi jo resume pe defend kar sako. Photo simple, office jaisa. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Seeking opportunities in a reputed organisation" ki jagah "SDET. Checkout and API tests. Pune. Open to product companies". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

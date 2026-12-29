@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Playwright's auto-wait is like a lift door that senses you coming and holds itself open until you are in. You stop timing your run at a door that might already be closing.
+
 In Selenium you write the `WebDriverWait` for the fee yourself. In Playwright the click keeps that wait inside, so forgetting a separate `until` is harder. Without that wait, a late button takes the click at the wrong moment. An interviewer asks how auto-wait differs from an explicit wait. Where you'll see this in a real job, a Java login flow is written with `page.locator("#login-button").click()` and `assertThat(...).hasText("Meera")`. When the text arrives late, `hasText` retries. It is not a one-instant `getText`.
 
 ## Definition

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Give the picture a name before you touch the tools. The name is A union. A union means a value may be one of several types, and the checker keeps every possibility until you narrow it. A PhonePe amount might be a number of rupees or a UPI object, and both stay possible until a test runs. Before the if, name every shape you still believe. After the if, only one name should remain. The union is a compile-time list. The if is a runtime test. The sample prints the shape that the test kept. When you speak, keep the list of shapes separate from the branch you kept.
+A sealed parcel might hold a book or a bottle, so you check the label before choosing how to open it. A union keeps both possibilities open until a test narrows it to one.
 
-Say the trap out loud so you can hear it. Code reads a UPI id on a value that might still be a plain number. The field exists on only one member of the union, so the other members do not have it. Narrow with typeof or in, and read the field only inside the matching branch. The sample prints rejected for the string cash, because cash matches neither a number nor a known object shape. I narrow a union before I read a field that belongs to only one member.
+A union means a value may be one of several types, and the checker keeps every possibility until you narrow it. A PhonePe amount might be a number of rupees or a UPI object, and both stay possible until a test runs. Before the if, name every shape you still believe. After the if, only one name should remain. The union is a compile-time list. The if is a runtime test. The sample prints the shape that the test kept.
+
+Code reads a UPI id on a value that might still be a plain number. The field exists on only one member of the union, so the other members do not have it. Narrow with typeof or in, and read the field only inside the matching branch. The sample prints rejected for the string cash, because cash matches neither a number nor a known object shape. I narrow a union before I read a field that belongs to only one member.
 
 ## 1. Several shapes
 

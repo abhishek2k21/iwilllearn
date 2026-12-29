@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A function type woh idea hai jiska naam pehle lena chahiye. Function type arguments aur return ka naam leti hai, taaki checker fare compute hone se pehle galat call reject kar sake. Jo Ola fare kilometres ko number maange, checker usme text 3 bhejne hi nahi dega; sample text ko unknown boundary readFare se bhejta hai, jo rejected print karta hai. Body se pehle signature padho. Agar yeh na pata chale ki bahar kya aayega, to type khatam nahi hui. Signature compile time hai aur erase ho jaati hai. readFare ke andar ka typeof test woh runtime partner hai jo sach mein branch karta hai. Bolte waqt signature ko runtime guard se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Job card kaam shuru hone se pehle bata deta hai ki andar kya jayega aur bahar kya aana chahiye. Function type wahi card hai, aur this is par nirbhar hai ki card kiski desk se call hua.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. this ko aisi compile-time value maan liya jaata hai jo call ke style se kabhi bigdegi nahi. Annotation expected this ko describe kar sakti hai, lekin call expression hi use runtime pe bind karti hai. Methods ko method ki tarah call karo, ya bind karo, aur arrow tab use karo jab aap surrounding value chahte ho. Ola sample method:5 print karta hai, phir bare call pe TypeError, phir bound:6, phir arrow:6. Function type arguments check karti hai. this is baat se decide hota hai ki function kaise call hui.
+Function type arguments aur return ka naam leti hai, taaki checker fare compute hone se pehle galat call reject kar sake. Jo Ola fare kilometres ko number maange, checker usme text 3 bhejne hi nahi dega; sample text ko unknown boundary readFare se bhejta hai, jo rejected print karta hai. Body se pehle signature padho. Agar yeh na pata chale ki bahar kya aayega, to type khatam nahi hui. Signature compile time hai aur erase ho jaati hai. readFare ke andar ka typeof test woh runtime partner hai jo sach mein branch karta hai.
+
+this ko aisi compile-time value maan liya jaata hai jo call ke style se kabhi bigdegi nahi. Annotation expected this ko describe kar sakti hai, lekin call expression hi use runtime pe bind karti hai. Methods ko method ki tarah call karo, ya bind karo, aur arrow tab use karo jab aap surrounding value chahte ho. Ola sample method:5 print karta hai, phir bare call pe TypeError, phir bound:6, phir arrow:6. Function type arguments check karti hai. this is baat se decide hota hai ki function kaise call hui.
 
 ## 1. Function ki shape
 

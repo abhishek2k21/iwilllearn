@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A student standing at the gate asks how to reach the lab and when the next shuttle leaves. The board must give two answers: how many hops the route has, and when the vehicle departs. A list of stops gives neither.
+
 The campus shuttle question is not a list of stops. The question is how many hops sit between the gate and the lab, and at what time the next bus leaves.
 
 A stop is a node in a graph. The line between two stops is an edge. Here each edge is one hop. There is no weight. A weight exists when one line is longer or costlier than another. Here you only want the count of buses you change.

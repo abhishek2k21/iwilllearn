@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Test levels are like checking a bicycle at four distances: one bolt, the wheel turning with the chain, the whole ride, and whether it gets you to work. Each distance answers a different question.
+
 A wrong fee can surface in more than one place, and each layer requires a different kind of check. A single method's formula, the contract between two modules, the full checkout screen, and whether the user got what they were promised are four distinct questions—using the wrong scope hides where the failure actually lives. Interviewers ask for all four levels and their scope, because on a real team you run the narrowest level that can catch the rule first and save whole-screen checks for later.
 
 ## Definition

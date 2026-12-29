@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+An order is taken at the counter, but the kitchen never hears of it, and the customer stands waiting. One slip should travel from counter to kitchen, and its state should change on that same slip. That slip is this project's ticket.
+
 The kitchen screen is not the menu list. The menu is what the canteen sells. This project is the ticket that travels from the counter to the kitchen.
 
 A new ticket is in state `new`. Then `cooking`, then `ready`. Only this path is allowed. `new` does not jump to `ready`. `ready` does not go back to `cooking`. That allowed path is a state machine. A state machine means the state changes only along the steps you wrote down.

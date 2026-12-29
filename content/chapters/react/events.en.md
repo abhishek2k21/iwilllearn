@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-An event handler is a function React calls when the user performs an action—such as a click or a form submit—after the UI has already been described. A Paytm pay button receives a click event, and our sample prints `narrowed:click:pay` only when `event.type` is `"click"`. Pass the function reference as `onClick={pay}` rather than calling it with `onClick={pay()}`, which would execute immediately during render. Unlike an effect that syncs after paint, an event handler simply waits for user input, and this file models that check. Keep event handlers distinct from effects.
+A doorbell sits silent until a visitor presses it, and only then does it ring. An event handler is that bell: you hand React the function, and React calls it when the action happens.
+
+An event handler is a function React calls when the user performs an action—such as a click or a form submit—after the UI has already been described. Pass the function reference as `onClick={pay}` rather than calling it with `onClick={pay()}`, which would execute immediately during render.
 
 Never call `pay()` inside the JSX attribute, because curly braces evaluate their expression immediately during render and parentheses invoke the function right away. Instead, pass `pay`, or wrap it in an arrow function like `() => pay(amount)` whenever you need to pass arguments. A Paytm button that charges on every render was written as `onClick={pay()}` instead of `onClick={pay}`.
 

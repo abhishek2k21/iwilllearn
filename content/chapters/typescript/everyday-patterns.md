@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Agar aap ek case dobara suna sako to samajh aa gaya hai ki A result union kya hai. Result union success shape ya failure shape hai, taaki normal decline data ho, thrown exception nahi. Razorpay response pay_1 ke saath ok ho sakti hai ya message declined ke saath error, aur sample dono narrowed lines print karta hai. Agar decline pe page crash ho, to code ne throw kiya. Agar message dikhe, to usne result handle kiya. ok flag discriminant hai. id padhna sirf true branch pe safe hai, jo compile-time narrowing aur runtime test dono hai. Bolte waqt result ko throw se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Bank counter ya to raseed deta hai ya decline slip; dono aam kagaz hain, fire alarm nahi. Result union code mein wahi karta hai, success ya failure ko throw karne ke bajaye data ke roop mein lauta kar.
 
-Galat move likh lo, phir use badal do. Yeh isliye karo. Har failure, bank decline samet, throw karke page ke top pe catch kar liya jaata hai. Jo catch bugs ke liye tha woh expected declines ko bhi nigal jaata hai, isliye user generic crash dekhta hai. Expected cases ke liye result return karo, aur throw sirf tab karo jab program toota ho. Declined Razorpay payment ko bank ka message dikhana chahiye, khaali error page nahi. Expected failures results hain. Throws toot chuki assumptions ke liye hain.
+Result union success shape ya failure shape hai, taaki normal decline data ho, thrown exception nahi. Razorpay response pay_1 ke saath ok ho sakti hai ya message declined ke saath error, aur sample dono narrowed lines print karta hai. Agar decline pe page crash ho, to code ne throw kiya. Agar message dikhe, to usne result handle kiya. ok flag discriminant hai. id padhna sirf true branch pe safe hai, jo compile-time narrowing aur runtime test dono hai.
+
+Yeh isliye karo. Har failure, bank decline samet, throw karke page ke top pe catch kar liya jaata hai. Jo catch bugs ke liye tha woh expected declines ko bhi nigal jaata hai, isliye user generic crash dekhta hai. Expected cases ke liye result return karo, aur throw sirf tab karo jab program toota ho. Declined Razorpay payment ko bank ka message dikhana chahiye, khaali error page nahi. Expected failures results hain. Throws toot chuki assumptions ke liye hain.
 
 ## 1. Result
 

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A scenario is like one fixed question asked at a chosen volume: the same road, first with ten cars, then with a hundred. Change the road and the volume together, and nobody knows which change caused the jam.
+
 If you change the path and the count together, the result does not say which change made things slow. Checkout at 10 and search at 100 are two different questions, and if you call them one scenario the report gets mixed. An interviewer asks what a scenario is, and why the question changes when the count changes and the path stays. Where you'll see this in a real job: one scenario file keeps one path and writes the count on a separate line, so a review changes only the size, not the destination. The counts on this page are lesson numbers, not measured traffic from a company.
 
 ## Definition

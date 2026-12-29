@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+TestNG groups counter pe label lagi trays jaise hain: smoke tray mein sirf woh kuch cheezein hain jo aap har visit pe uthate ho, jabki slow tray poori jaanch ke liye rukti hai. Priority bas tray se uthane ka order hai.
+
 Agar smoke suite mein sirf do methods chalane hon aur phir bhi poori slow suite chal jaaye, to har push pe faltu time kharch hota hai; aur bina order number ke aap method ke naam se order guess karte ho jo rename karte hi badal jaata hai. Interviews mein TestNG ke `priority` aur `groups` ke saath JUnit ke `@Tag` ka comparison poochha jaata hai, kyunki asli job mein smoke group chhota aur tez rehta hai jabki slow tests alag chalte hain.
 
 ## Definition

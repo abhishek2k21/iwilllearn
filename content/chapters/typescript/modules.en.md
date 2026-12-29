@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Give the picture a name before you touch the tools. The name is A module. A module is one file with a private inside and a small exported surface, so other files cannot touch every name. An Amazon cart file can hide the item array and named-export add and count, with the CartItem type, which is what the sample prints as 1, 2, and count 2. If another file can push into the array directly, the module did not hide it. Types on that surface are compile time. import type disappears in the bundle, while the functions remain to run. When you speak, keep the private list separate from the export.
+Customers use a shop counter; they do not walk into the stockroom and move boxes themselves. A module is that shop: a private inside, with only exported names offered at the counter.
 
-Say the trap out loud so you can hear it. Every function and the raw array are exported so the next file can do whatever it wants. A wide surface means a change to the array shape breaks every caller, including ones that should only have asked for a count. Export the operations you intend, and keep the storage private. The sample cart never returns the array. Callers only see the numbers from add and count. A module hides storage and exports operations. A type-only import does not survive into the bundle.
+A module is one file with a private inside and a small exported surface, so other files cannot touch every name. An Amazon cart file can hide the item array and named-export add and count, with the CartItem type, which is what the sample prints as 1, 2, and count 2. If another file can push into the array directly, the module did not hide it. Types on that surface are compile time. import type disappears in the bundle, while the functions remain to run.
+
+Every function and the raw array are exported so the next file can do whatever it wants. A wide surface means a change to the array shape breaks every caller, including ones that should only have asked for a count. Export the operations you intend, and keep the storage private. The sample cart never returns the array. Callers only see the numbers from add and count. A module hides storage and exports operations. A type-only import does not survive into the bundle.
 
 ## 1. A file is a module
 

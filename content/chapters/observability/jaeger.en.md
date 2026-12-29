@@ -18,6 +18,8 @@ OpenTelemetry produces spans, but spans in a log file help nobody at 3 a.m. You 
 
 ## Definition
 
+Start with an analogy: Jaeger is like a courier tracking page — where the parcel went and where it waited longest, all on one screen. The trace is that whole journey, and each stop is a span.
+
 **Jaeger** is an open-source distributed tracing backend: it receives spans, stores them, and serves a UI and API to search traces and draw the span tree. Example: you search service `checkout`, operation `POST /checkout`, minimum duration 500 ms, and open a trace whose `payment` span takes 640 ms of the 900 ms total.
 
 ## How it works

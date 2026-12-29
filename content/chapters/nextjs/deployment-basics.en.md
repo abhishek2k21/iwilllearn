@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A deploy is the idea to name first. A deploy is taking a built app onto a host so people can open it. Preview is a check host. Production is the host people use. An Amazon shop build prints host:preview, host:production, and rejected for an empty env. A secret such as PAY_KEY stays on the server. NEXT_PUBLIC_SITE can be read in the browser. The js files below are concept models of hosts and names, and the tsx files are real Next.js code. This chapter does not deploy a real site and it does not invent a company's traffic numbers. When you speak, keep preview separate from production.
+Rehearsal checks the play; opening night is the stage the public sees. Preview and production are those stages, and secret keys stay backstage, never handed to the audience.
 
-Retire this slip before it becomes a habit. PAY_KEY is named NEXT_PUBLIC_PAY_KEY so the browser can charge cards. Anything with the public prefix is shipped in the client bundle and can be read. Keep the key as PAY_KEY on the server. The browser only gets a public site name. Amazon's sample prints client:NEXT_PUBLIC_SITE and server:PAY_KEY. I put secrets on the server. I put only public names in the client bundle.
+A deploy is taking a built app onto a host so people can open it. Preview is a check host. Production is the host people use. An Amazon shop build prints host:preview, host:production, and rejected for an empty env. A secret such as PAY_KEY stays on the server. NEXT_PUBLIC_SITE can be read in the browser. The js files below are concept models of hosts and names, and the tsx files are real Next.js code. This chapter does not deploy a real site and it does not invent a company's traffic numbers.
+
+PAY_KEY is named NEXT_PUBLIC_PAY_KEY so the browser can charge cards. Anything with the public prefix is shipped in the client bundle and can be read. Keep the key as PAY_KEY on the server. The browser only gets a public site name. Amazon's sample prints client:NEXT_PUBLIC_SITE and server:PAY_KEY. I put secrets on the server. I put only public names in the client bundle.
 
 ## 1. Two hosts
 

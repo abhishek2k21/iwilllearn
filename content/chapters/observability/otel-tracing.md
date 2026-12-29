@@ -18,6 +18,8 @@ Ek checkout request paanch services se guzarta hai aur 900 ms leta hai. Metric s
 
 ## Definition
 
+Ek analogy se shuru karte hain: ek parcel par ek hi tracking number hota hai, aur har godown mein wohi number scan hota hai, isliye poori journey jud jaati hai. Trace id wohi number hai, aur har service ka scan ek span hai jismein wahan laga time likha hai.
+
 **OpenTelemetry (OTel)** telemetry banane ka ek vendor-neutral standard aur toolkit hai. **Span** ek timed operation hota hai, jaise `POST /checkout` ya ek database query. **Trace** ek request ke spans ka tree hota hai, jo ek trace id se juda hota hai. Example: 900 ms ke `checkout` span ke andar 640 ms ka `payment` child span hai, matlab pehle payment mein dekho.
 
 ## How it works

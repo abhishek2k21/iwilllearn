@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Reading results by average alone is like judging a road by its average speed while five cars sit stuck in a jam. The slowest travellers are exactly the ones the average hides.
+
 An average folds many calls into one number, so five slow calls can hide under ninety-five fast calls and the average still looks fine. Without a percentile you call the tail a pass. An interviewer asks what p95 means, and when an average misleads you. Where you'll see this in a real job: a result table keeps samples, errors, and p95 in separate columns, so one column does not cover another. The rows on this page are lesson rows, and they are not a measured result from a company.
 
 ## Definition

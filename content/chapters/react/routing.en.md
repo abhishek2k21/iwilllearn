@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-A route is a rule that reads the URL and decides which component to display so the address bar always matches the screen. Google Maps prints `home` for `/`, `place:delhi` for `/place/delhi`, and `not-found` for `/nope`. Placing the ID in the URL path lets refreshing or sharing reopen the same place—provided the server rewrites unknown paths to the app shell (SPA fallback), otherwise a deep link 404s before React loads. While a real router listens to browser navigation events, our Node model runs the pure matching function so CI can test it. Keep the URL distinct from the component it renders.
+Signboards at a junction turn an address into the road you should take. A route does that with the URL, matching the address bar to the component on screen.
+
+A route is a rule that reads the URL and decides which component to display so the address bar always matches the screen. Placing the ID in the URL path lets refreshing or sharing reopen the same place—provided the server rewrites unknown paths to the app shell (SPA fallback), otherwise a deep link 404s before React loads. While a real router listens to browser navigation events, our Node model runs the pure matching function.
 
 Never change the screen's place using only local component state while leaving the URL stuck on `/`. If the address bar does not know about `delhi`, refreshing the page loses the place—treat the URL as the source of truth for which screen is open.
 

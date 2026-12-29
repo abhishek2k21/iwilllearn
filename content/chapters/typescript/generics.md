@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Pehle definition rakho, phir use asli screen pe baithao. Yeh definition A generic hai. Generic ek type parameter hai, aksar T, jo ek function ko caller ka type rakhne deta hai, any pe girne ki jagah. Flipkart helper pehli SKU string ya pehli numeric price return kar sakta hai, aur checker phir bhi jaanta hai kaun si call kaun si hai. Agar parameter ko any se badalne pe safety na ghatे, to generic ki zaroorat nahi thi. Agar calls alag hon, to zaroorat thi. Parameter compile time hai. Erasure ke baad JavaScript mein sirf values hoti hain, isliye network ki list ko runtime guard chahiye. Bolte waqt caller ka type ko any se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Label ke saath lautaaya gaya paaradarshi dabba jooton ko kabhi anjaan parcel nahi banata. Generic wahi label banaye rakhta hai: ek function kai types par chalta hai, aur caller ko phir bhi pata rehta hai ki kaun sa type lauta.
 
-Review mein pehle yahi pattern dhoondo, kyunki yahin se bug nikalta hai. Har function pe generic laga diya jaata hai taaki file advanced lage. Ek concrete type padhna aasan hai, aur bekaar parameter shor ban jaata hai. Pehle asli type likho. T tab lao jab doosri call ko alag type chahiye aur input aur output ka link matter kare. Jo Flipkart formatter sirf SKU strings leta hai use string kehna chahiye, ek hi use wala type parameter nahi. Generic input type ko output type se jodta hai. Agar sirf ek type ho to main wahi type likhta hoon.
+Generic ek type parameter hai, aksar T, jo ek function ko caller ka type rakhne deta hai, any pe girne ki jagah. Flipkart helper pehli SKU string ya pehli numeric price return kar sakta hai, aur checker phir bhi jaanta hai kaun si call kaun si hai. Agar parameter ko any se badalne pe safety na ghatे, to generic ki zaroorat nahi thi. Agar calls alag hon, to zaroorat thi. Parameter compile time hai. Erasure ke baad JavaScript mein sirf values hoti hain, isliye network ki list ko runtime guard chahiye.
+
+Har function pe generic laga diya jaata hai taaki file advanced lage. Ek concrete type padhna aasan hai, aur bekaar parameter shor ban jaata hai. Pehle asli type likho. T tab lao jab doosri call ko alag type chahiye aur input aur output ka link matter kare. Jo Flipkart formatter sirf SKU strings leta hai use string kehna chahiye, ek hi use wala type parameter nahi. Generic input type ko output type se jodta hai. Agar sirf ek type ho to main wahi type likhta hoon.
 
 ## 1. any ki jagah
 

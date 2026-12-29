@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Bug ek parcel jaisa hota hai: sirf label chhap jaane se parcel deliver nahi ho jaata. Woh booked se picked up, phir out for delivery tak jaata hai, aur receiver ke confirm karne pe hi safar band hota hai.
+
 Sirf bug ka note likh dene se bug khatam nahi hota, aur developer ke code change bhej dene se bhi woh band nahi hota. Bug tabhi sach mein `closed` hota hai jab koi nayi build pe wahi steps chala kar fix ko verify kar le. Saath hi, severity aur priority ek hi cheez nahi hain—interviews mein aksar dono ka farq aur bug states ka sahi order poochha jaata hai. Asli job mein galat fee total ki severity high ho sakti hai, par agar checkout abhi bhi chal raha hai to shayad woh aaj ki pehli fix na ho.
 
 ## Definition

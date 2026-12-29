@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Data-fetching screen ki chaar alag states hoti hain: request chalte waqt `loading`, fail hone par `error`, zero items ke saath safal hone par `empty`, aur items maujood hone par `ready`. Hamara PhonePe balance sample `loading`, `error:network`, `empty`, aur `ready:1` chaar alag outputs print karta hai. Khaali array ko kabhi error mat maano—request safal rahi, bas dikhane ke liye kuch nahi hai. Kyunki fetch paint ke baad network se baat karta hai, yeh `useEffect` mein (ya manual refresh ke liye event handler mein) jaata hai. `loading` aur `empty` ko alag-alag samjho.
+Courier parcel raaste mein ho sakta hai, kho sakta hai, khaali aa sakta hai, ya saaman ke saath aa sakta hai. Data-fetching screen ko bhi yahi chaar jawab alag rakhne hain: loading, error, empty aur ready.
 
-Loading, empty aur error teeno ko ek hi `isLoading` boolean se mat chalaao. Jab `isLoading` `false` hota hai, to UI yeh nahi samajh paati ki request data ke saath safal hui, khaali wallet ke saath safal hui, ya fail hui—ek explicit `status` string (`loading`, `error`, `empty`, ya `ready`) rakho taaki PhonePe screen error par retry button dikha sake aur khaali wallet par nahi.
+Data-fetching screen ki chaar alag states hoti hain: request chalte waqt `loading`, fail hone par `error`, zero items ke saath safal hone par `empty`, aur items maujood hone par `ready`. Khaali array ko kabhi error mat maano—request safal rahi, bas dikhane ke liye kuch nahi hai. Kyunki fetch paint ke baad network se baat karta hai, yeh `useEffect` mein (ya manual refresh ke liye event handler mein) jaata hai.
+
+Jab `isLoading` `false` hota hai, to UI yeh nahi samajh paati ki request data ke saath safal hui, khaali wallet ke saath safal hui, ya fail hui—ek explicit `status` string (`loading`, `error`, `empty`, ya `ready`) rakho taaki PhonePe screen error par retry button dikha sake aur khaali wallet par nahi.
 
 ## 1. Chaar states
 

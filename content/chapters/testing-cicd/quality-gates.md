@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Quality gate railway crossing ke barrier jaisa hota hai: changes ki train tab tak rukti hai jab tak signal sach mein green na ho. Jo signal jala hi nahi woh green nahi hai, aur jise kisi ne check hi nahi kiya woh bhi nahi.
+
 Merge ho jaaye jab tests fail hon, to galat code agle insaan ki branch mein chala jaata hai, aur gate woh rule hai jo is merge ko rokta hai. Bina gate ke report ka fail sirf ek line reh jaata hai, rokne wala kaam nahi. Interviewer poochta hai not-run ko pass kyun nahi kehte, aur skip ko bhi pass kyun nahi likhte jab check chala hi nahi. Asli job mein gate chune hue checks padhta hai, aur unme se koi pass na ho to merge rukta hai. Is page pe koi server merge nahi karta, aap rule plain Java mein padhte ho.
 
 ## Definition

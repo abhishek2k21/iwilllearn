@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Is hafte sau log sign up hue aur pichhle hafte bhi sau hue, par dono ki kahani alag hai. Ek hi hafte mein aaye logon ko ek group mein rakho aur unhi ko aage dekho. Wahi group cohort hai.
+
 Cohort woh group hai jo log same starting event ek hi time window mein share karte hain, jaise ek hafte mein sign up karne wale sab log. Retention chapter ka starting group yahi hai, ab naam ke saath. 100 log us week ki lesson assumption hain. Netflix ke subscribers nahi hain. Funnel ordered steps hai. Cohort same start wala group hai. Dono ko ek mat bolo.
 
 Do cohorts compare kar sakte ho, jaise is hafte ke signups aur pichle hafte ke. Sample mein sirf ek cohort hai taaki definition saaf rahe. Doosre cohort ka number invent nahi kiya. Netflix ka homepage company box hai. Neeche ka output example shape hai. Mixpanel ya GA yahan start nahi hote. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.

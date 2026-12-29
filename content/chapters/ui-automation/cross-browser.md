@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Cross-browser testing ek hi chaabi ko building ke har taale mein ghumane jaisi hoti hai, sirf apne darwaaze pe nahi. Jo chaabi ghar pe aaram se ghoomti hai woh agle taale mein atak bhi sakti hai.
+
 Ek browser par pass ho jaaye to doosre engine ka result andaaza reh jaata hai, aur andaaza layout nahi hai. Naam ke bina fail yeh nahi batati ki Firefox tha ya WebKit. Interviewer poochta hai ki `ChromeOptions` aur `FirefoxOptions` alag kyun hain, aur clipped text fail kyun hai. Asli job mein wahi login case har naam ki apni line maangta hai. Yeh matrix ek lesson list hai. Har row naam aur result dono rakhti hai.
 
 ## Definition

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Page object ek television ke remote jaisa hota hai: button andar ki wiring chhupa dete hain, aur aap sirf watch dabate ho. Agar wiring badle, to aap remote theek karte ho, har dekhne wale ki aadat nahi.
+
 Locator agar test method ke andar pada ho to button ka id badalte hi har test edit maangta hai. Do screens ek hi class mein hon to login ka change cart ke total ko bhi chhed deta hai. Interviewer poochta hai ki test `By` kyun nahi dekhta. Asli job mein `LoginPage` locators rakhti hai, aur test sirf `page.signIn("Meera")` call karta hai. Id ek file mein badalti hai, expected doosri file mein rehta hai.
 
 ## Definition

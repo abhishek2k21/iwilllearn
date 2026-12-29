@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A basic type is the idea to name first. A basic type is a small label, such as string or number, that tells the checker what kind of value a name may hold. A Zomato dish needs a string name, a number price, and a boolean veg flag, and those three labels are already a useful file. Point at one field and say its label before you read the sample output. The labels are compile-time notes written as annotations in the sample. The sample still uses typeof at runtime because the emitted JavaScript only has values. When you speak, keep the label separate from the value.
+A box marked 'amount' should not accept a date, nor a 'date' box rupees. A basic type is that marking, telling the checker what kind of value a name may hold.
 
-Retire this slip before it becomes a habit. null and undefined get treated as the same kind of empty. Both print in a confusing way, but a missing field and an explicit empty are different facts. Use undefined for a field that was never set, and null only when you chose an empty on purpose. A dish with no photo has an undefined photo, while a photo that was cleared on purpose can be null. undefined means missing. null means present and empty, and I narrow both before I read them.
+A basic type is a small label, such as string or number, that tells the checker what kind of value a name may hold. A Zomato dish needs a string name, a number price, and a boolean veg flag, and those three labels are already a useful file. Point at one field and say its label before you read the sample output. The labels are compile-time notes written as annotations in the sample. The sample still uses typeof at runtime because the emitted JavaScript only has values.
+
+null and undefined get treated as the same kind of empty. Both print in a confusing way, but a missing field and an explicit empty are different facts. Use undefined for a field that was never set, and null only when you chose an empty on purpose. A dish with no photo has an undefined photo, while a photo that was cleared on purpose can be null. undefined means missing. null means present and empty, and I narrow both before I read them.
 
 ## 1. Everyday types
 

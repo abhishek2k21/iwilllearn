@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Bug report un directions jaisi hoti hai jo aap dost ke liye chhodte ho taaki woh aapke bina wahi galat mod tak pahunch jaaye. Shuruaat kahan se hai, har mod kaun sa hai, aur jo dikhna chahiye tha uske badle kya dikha, yeh sab likhna padta hai.
+
 "It is broken" sun kar doosra insaan wahi cart nahi chala sakta, kyunki use pata hi nahi hota ki fee page Chrome 131 pe khula tha, size `S` honi chahiye thi, aur screen pe `M` dikh rahi thi. Ek bug report tabhi reproduce ho paati hai jab title, environment, steps, expected result, aur actual result sab clear bhare hon. Asli job mein galat size tab tak atka rehta hai jab tak koi aur wahi steps chala kar khud `M` na dekh le, aur interviews mein bhi poochha jaata hai ki ek hi ticket pe high severity aur medium priority saath kaise aa sakti hain.
 
 ## Definition

@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A basic type woh idea hai jiska naam pehle lena chahiye. Basic type ek chhota label hai, jaise string ya number, jo checker ko batata hai ki naam kis tarah ki value rakh sakta hai. Zomato dish ko string naam, number price, aur boolean veg flag chahiye, aur yeh teen labels pehle se hi useful file hain. Ek field pe ungli rakho aur sample output padhne se pehle uska label bolo. Labels compile-time notes hain jo sample mein annotations ki tarah likhe hain. Sample runtime pe typeof isliye bhi use karta hai kyunki emitted JavaScript mein sirf values hoti hain. Bolte waqt label ko value se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Jis form box par 'amount' likha ho, usme date nahi jaani chahiye, aur 'date' wale box mein rupaye nahi. Basic type wahi nishaan hai, jo checker ko batata hai ki naam kis kism ki value rakh sakta hai.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. null aur undefined ko ek hi tarah ki khaali value maan liya jaata hai. Dono confuse karne wale andaaz mein print hote hain, lekin missing field aur explicit empty alag facts hain. Jo field set hi nahi hui uske liye undefined rakho, aur null tab rakho jab aapne jaan kar khaali chuna ho. Jis dish ki photo nahi hai uski photo undefined hoti hai, aur jaan kar hatayi gayi photo null ho sakti hai. undefined ka matlab missing hai. null ka matlab present aur khaali hai, aur main dono ko padhne se pehle narrow karta hoon.
+Basic type ek chhota label hai, jaise string ya number, jo checker ko batata hai ki naam kis tarah ki value rakh sakta hai. Zomato dish ko string naam, number price, aur boolean veg flag chahiye, aur yeh teen labels pehle se hi useful file hain. Ek field pe ungli rakho aur sample output padhne se pehle uska label bolo. Labels compile-time notes hain jo sample mein annotations ki tarah likhe hain. Sample runtime pe typeof isliye bhi use karta hai kyunki emitted JavaScript mein sirf values hoti hain.
+
+null aur undefined ko ek hi tarah ki khaali value maan liya jaata hai. Dono confuse karne wale andaaz mein print hote hain, lekin missing field aur explicit empty alag facts hain. Jo field set hi nahi hui uske liye undefined rakho, aur null tab rakho jab aapne jaan kar khaali chuna ho. Jis dish ki photo nahi hai uski photo undefined hoti hai, aur jaan kar hatayi gayi photo null ho sakti hai. undefined ka matlab missing hai. null ka matlab present aur khaali hai, aur main dono ko padhne se pehle narrow karta hoon.
 
 ## 1. Roz ke types
 

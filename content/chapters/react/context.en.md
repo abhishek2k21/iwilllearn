@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Context lets you pass a value to components below a provider without threading that prop through every intermediate component. A LinkedIn theme reads `light` outside the provider and `dark` inside it, which our sample prints as `theme:light`, `theme:dark`, and `theme:light`. When only a parent and two nearby children need a value, lift state and pass props instead; reserve Context for values read by many distant components. Because `useContext` is a hook, always call it at the top level. Keep props distinct from Context.
+A building announcement reaches every floor without passing a note hand to hand. Context carries a value down to components below a provider the same way, skipping the middlemen.
+
+Context lets you pass a value to components below a provider without threading that prop through every intermediate component. When only a parent and two nearby children need a value, lift state and pass props instead; reserve Context for values read by many distant components. Because `useContext` is a hook, always call it at the top level.
 
 Never dump every value in your app into a single giant context object, or any change to one field will re-render every consumer. Context wakes up readers whenever the value they read changes—split independent values like theme and user into separate contexts so toggling a LinkedIn theme does not re-render a profile badge that only reads the user's name.
 

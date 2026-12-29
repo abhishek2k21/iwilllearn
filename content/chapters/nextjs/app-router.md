@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Agar aap ek case dobara suna sako to samajh aa gaya hai ki The app router kya hai. App router app ke neeche ke folders ko URLs banata hai. page.js file us folder ke path ki screen hai. Myntra shop app/page.js ko / banati hai, app/orders/page.js ko /orders, aur app/orders/[id]/page.js ko /orders/:id. Bina page.js ka folder apna URL nahi banta. Woh helpers rakh sakta hai. loading.js aur error.js page ke bagal ki special files hain, extra routes nahi. Yeh lesson map ko Node model se verify karta hai aur asli Next tsx bhi dikhata hai, kyunki Next.js CI mein nahi chalta. Bolte waqt folder ko URL se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Building ki directory galiyaron aur kamra numbers ko woh raasta bana deti hai jo visitor follow kar sakta hai. App router folders ke saath wahi karta hai: har folder path URL banta hai, aur page.js woh kamra hai jo khulta hai.
 
-Galat move likh lo, phir use badal do. Yeh isliye karo. Folder ki har file ko public URL maan liya jaata hai. Sirf conventions, jaise page.js, routes banati hain. Component file folder ke liye private hai. Screen ka naam page.js rakho. Helpers ka naam kuch aur rakho. page.js ke bagal ki Myntra OrderCard.js /orders/OrderCard bankar nahi khulni chahiye. page.js route banati hai. Folder ki doosri files nahi.
+App router app ke neeche ke folders ko URLs banata hai. page.js file us folder ke path ki screen hai. Myntra shop app/page.js ko / banati hai, app/orders/page.js ko /orders, aur app/orders/[id]/page.js ko /orders/:id. Bina page.js ka folder apna URL nahi banta. Woh helpers rakh sakta hai. loading.js aur error.js page ke bagal ki special files hain, extra routes nahi. Yeh lesson map ko Node model se verify karta hai aur asli Next tsx bhi dikhata hai, kyunki Next.js CI mein nahi chalta.
+
+Yeh isliye karo. Folder ki har file ko public URL maan liya jaata hai. Sirf conventions, jaise page.js, routes banati hain. Component file folder ke liye private hai. Screen ka naam page.js rakho. Helpers ka naam kuch aur rakho. page.js ke bagal ki Myntra OrderCard.js /orders/OrderCard bankar nahi khulni chahiye. page.js route banati hai. Folder ki doosri files nahi.
 
 ## 1. Folder se URL
 

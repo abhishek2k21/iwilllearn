@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Cucumber is like a play script where each spoken line has an actor assigned to act it out. Change one word in the line without telling the actor, and nobody steps on stage.
+
 A Java method does not read clearly for a non-programmer, so the scenario is written as three lines. If the line's text differs from the method by even one word, the step stays undefined, and `assertEquals` never runs. An interviewer asks how `@Given` joins a line to a method. Where you'll see this in a real job, an empty cart and size S are a story a product person can also read, and a failure shows both the expected S and the actual size. Without the glue, the three lines are only text.
 
 ## Definition

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A data-driven UI test is like one bus route carrying many passengers: the route stays fixed while each passenger boards with their own ticket. One passenger's bad ticket does not cancel the route for the rest.
+
 Copy a new test for every name and the sign-in flow lives in three places, so one place keeps an old rule. Turn an empty required field into a skip and that row never runs, so the bug stays hidden. An interviewer asks why `@ParameterizedTest` gives one method many rows. Where you'll see this in a real job, Meera and Asha both go through the same `signIn`, and an empty name shows `fail` on its own row. A row's result belongs to that row.
 
 ## Definition

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Flaky test us taraazu jaisa hota hai jo har baar khade hone pe alag weight dikhata hai. Aap taraazu pe bharosa karna chhod dete ho, un dinon mein bhi jab woh ittefaq se sahi ho.
+
 Ek hi build kabhi pass ho aur kabhi fail ho to product nahi badla, check hil gayi. `Thread.sleep(2000)` kabhi fee se pehle khatam ho jaata hai aur kabhi bekaar lamba rukta hai. Interviewer poochta hai ki green rerun product ko theek kyun nahi sabit karta. Asli job mein pehle fail ki line padhi jaati hai, phir sleep ki jagah `WebDriverWait` aata hai. Rerun se pehle wajah likho, warna agla din wahi hilna wapas aata hai.
 
 ## Definition

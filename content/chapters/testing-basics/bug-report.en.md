@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A bug report is like directions you leave for a friend who must reach the same wrong turn without you. The starting point, each turn, and what they should see instead of what you saw all have to be written down.
+
 Saying "It is broken" does not give the next person enough information to reproduce the same cart—they have no idea that the fee page was open in Chrome 131, that the saved size should have been `S`, and that the screen actually showed `M`. A bug note becomes reproducible only when the title, environment, steps, expected result, and actual result are all filled in. On a real team, a wrong size stays stuck in triage until another engineer can follow the exact steps and see `M` for themselves, and interviewers often ask why high severity and medium priority can belong on the very same ticket.
 
 ## Definition

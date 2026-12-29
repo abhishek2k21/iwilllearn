@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Running suites in Jenkins is like moving a home experiment into a shared lab with a written register. The same steps run there, and anyone can open the register to see which step failed.
+
 A green test on your machine and an empty job report leave a review with no way to see which method broke. Without a stage you paste the command into chat and the next person has to hunt for it. An interviewer asks where Maven test runs and how the XML becomes a report. Where you'll see this in a real job: the `Jenkinsfile` lives in the repo, and the stage runs the same command you run on a laptop. This page does not start Jenkins.
 
 ## Definition

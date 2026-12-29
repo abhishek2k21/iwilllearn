@@ -18,6 +18,8 @@ An incident that teaches nothing will repeat, usually at a worse time. The postm
 
 ## Definition
 
+Start with an analogy: a postmortem is the team review after a match — no player is blamed; the team looks at what happened and what to practise before the next match. Action items are that practice list, with owners and dates.
+
 A **postmortem** is a written, **blameless** review of an incident: impact, timeline, contributing factors, what helped, and action items with owners and dates. Example: the checkout SEV2 postmortem records 55 minutes of impact, the deploy that triggered it, and an action item to add a burn-rate alert, owned by the checkout team, due in two weeks.
 
 ## How it works

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+The Desk suite is like a small sample case a carpenter carries to show finished work, not loose tools in a bag. Each piece inside proves one skill, and the case itself proves they fit together.
+
 You have already read the page object, the API check, and the workflow on separate pages, and an interviewer asks for one repo where the three meet. Without this project you talk about each idea as a separate file. Where you'll see this in a real job: a small suite travels with a resume, a login page object, a UI test of the heading, and an API test of the card. This page does not launch the browser.
 
 ## Definition

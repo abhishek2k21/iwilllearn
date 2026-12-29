@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Data-driven UI test ek bus route jaisa hota hai jo kai passengers ko le jaata hai: route wahi rehta hai aur har passenger apni ticket ke saath chadhta hai. Ek passenger ki kharab ticket baaki sab ke liye route band nahi karti.
+
 Har naam ke liye naya test copy karoge to sign-in ka flow teen jagah hoga, aur ek jagah purana rule reh jaayega. Khaali required field ko skip bana doge to woh row chalti hi nahi, aur bug chhup jaata hai. Interviewer poochta hai ki `@ParameterizedTest` ek method ko kai rows kyun deta hai. Asli job mein Meera aur Asha ek hi `signIn` se jaati hain, aur khaali naam apni row par `fail` dikhata hai. Row ka result usi row ka hota hai.
 
 ## Definition

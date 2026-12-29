@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Resume mein likha hai "responsible for testing" aur padhne wala aage badh gaya, kyunki ismein kaam dikha hi nahi. Natije ke saath likho: "Cut the nightly checkout run from 40 minutes to 18 by splitting flaky cases."
+
 Is chapter ki pehli line yeh hai: "Cut the nightly checkout run from 40 minutes to 18 by splitting flaky cases". Nightly checkout run 40 se 18 minute, flaky cases alag karke. Verb, kaam, result. Responsible for mat likho. Verb se shuru: cut, built, found, reduced. Ek bullet, ek kaam. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Responsible for testing and various other duties" ki jagah "Cut the nightly checkout run from 40 minutes to 18 by splitting flaky cases". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

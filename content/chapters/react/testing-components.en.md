@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A component test asserts what the user actually observes: given these props, the component renders this text, and given a click, the callback runs with the expected argument. A Zerodha quote of `50` rupees must read `Rs 50`, and clicking Pay must call `onPay` with `50`; our sample prints `pass` only when both assertions hold. If you change the text to `Rs 51`, the assertion throws and `pass` never prints. While a real testing library mounts components in a DOM environment, the assertions themselves follow the exact same ideas. Keep visible text assertions distinct from callback assertions.
+Checking a shop means reading the price board and pressing the bell, not opening the wall wiring. A component test checks the same outside: the text shown and the callback a click triggers.
 
-Never assert against private variable names or internal CSS classes, because those are implementation details that break whenever styling changes even though the user still sees `Rs 50` and Pay still sends `50`. Assert visible text and callback arguments so a visual refactor leaves passing tests green.
+A component test asserts what the user actually observes: given these props, the component renders this text, and given a click, the callback runs with the expected argument. A Zerodha quote of `50` rupees must read `Rs 50`, and clicking Pay must call `onPay` with `50`; our sample prints `pass` only when both assertions hold. While a real testing library mounts components in a DOM environment, the assertions themselves follow the exact same ideas.
+
+Never assert against private variable names or internal CSS classes, because those are implementation details that break whenever styling changes even though the user still sees `Rs 50` and Pay still sends `50`.
 
 ## 1. Text and a click
 

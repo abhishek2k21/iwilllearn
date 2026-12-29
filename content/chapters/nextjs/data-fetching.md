@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Tools se pehle picture ka naam lo. Naam Server data hai. App router mein server component server pe data padh kar HTML mein rakh sakta hai, jo us content ka SSR hai. Swiggy menu server se ready:idli print kar sakta hai, jabki loading, error:timeout, aur empty alag screens rehti hain. Public menu ko sirf useEffect mein mat lao agar use pehle HTML mein chahiye. loading.js wait cover karti hai. error.js failure cover karti hai. Page khud empty ya list render karti hai. Neeche js files concept models hain; tsx files asli Next.js code hain. Bolte waqt server read ko chaar screens se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Kitchen taiyaar dish table par bhejta hai; graahak saaman laakar wahi khana nahi pakata. Server data fetching menu ko server par hi taiyaar kar deta hai, taaki pehla HTML use saath lekar aaye.
 
-Trap ko zor se bolo taaki aap sun sako. Yeh trap hai. Khaali menu aur timeout ek hi error string share karte hain. User nahi jaan sakta ki retry kare ya kitchen mein dishes nahi. loading, error, empty, aur ready ko chaar results rakho. Swiggy ka sample chaar alag lines print karta hai taaki branches saaf rahein. Main menu server pe padhta hoon, aur loading, error, empty, aur ready ko alag UI mein render karta hoon.
+App router mein server component server pe data padh kar HTML mein rakh sakta hai, jo us content ka SSR hai. Swiggy menu server se ready:idli print kar sakta hai, jabki loading, error:timeout, aur empty alag screens rehti hain. Public menu ko sirf useEffect mein mat lao agar use pehle HTML mein chahiye. loading.js wait cover karti hai. error.js failure cover karti hai. Page khud empty ya list render karti hai. Neeche js files concept models hain; tsx files asli Next.js code hain.
+
+Yeh trap hai. Khaali menu aur timeout ek hi error string share karte hain. User nahi jaan sakta ki retry kare ya kitchen mein dishes nahi. loading, error, empty, aur ready ko chaar results rakho. Swiggy ka sample chaar alag lines print karta hai taaki branches saaf rahein. Main menu server pe padhta hoon, aur loading, error, empty, aur ready ko alag UI mein render karta hoon.
 
 ## 1. Server pe padho
 

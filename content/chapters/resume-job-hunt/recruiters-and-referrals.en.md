@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+You must message a recruiter and you sent only "hi sir, I need a job"; no reply came. Put role, city, and notice in one line: "I am an SDET in Pune, thirty days notice. Here is the role I want."
+
 The first line in this chapter is: "I am an SDET in Pune, thirty days notice. Here is the role I want". An SDET in Pune, thirty days notice, and the role you want. A direct message. A recruiter gets role, notice, city, and the resume. When you ask for a referral, keep their time to one paragraph. Do not ask them to write it for you. The rule comes after the line. Say it with your mouth first. At work and outside, nobody waits while you stare at a chart.
 
 Keep this practice order. Say the line. Then look at how it is built. Then say the three situation lines. Then repair "Bro please refer me urgently, any company" into "I am applying to the checkout SDET role. A four-line blurb is ready if a referral is possible". Record one take on your phone. Listen once. Say the rushed word again. Then stop. You do not need ten takes.

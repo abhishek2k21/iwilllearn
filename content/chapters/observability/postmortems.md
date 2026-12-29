@@ -18,6 +18,8 @@ Jo incident kuch nahi sikhata woh repeat hoga, aam taur par bure time par. Postm
 
 ## Definition
 
+Ek analogy se shuru karte hain: postmortem match ke baad ki team review hai — kisi khiladi ko blame nahi kiya jaata, dekha jaata hai ki kya hua aur agle match se pehle kya practice karni hai. Action items wohi practice list hai, owner aur date ke saath.
+
 **Postmortem** ek incident ki likhi hui, **blameless** review hai: impact, timeline, contributing factors, kya kaam aaya, aur owners aur dates ke saath action items. Example: checkout SEV2 postmortem 55 minute ka impact record karta hai, use trigger karne wala deploy, aur burn-rate alert jodne ka action item, jiska owner checkout team hai aur jo do hafte mein due hai.
 
 ## How it works

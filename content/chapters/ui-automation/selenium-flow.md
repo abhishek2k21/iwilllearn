@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Selenium flow ek hi driver ke saath poori bus trip jaisa hota hai: bus start karo, route chalao, destination board check karo, aur aakhir mein park karo. Galat stop ke baad bus chalti chhod dena kisi ke kaam ka nahi.
+
 Alag alag snippets se yeh nahi dikhta ki session, click, aur assert ek hi driver par chalte hain. Assert ke baad hi `quit` likhoge to fail par process reh jaayega. Interviewer poochta hai ki `getText` kya padhta hai aur `assertEquals` Register par kya karta hai. Asli job mein login ka flow ek class mein `get` se lekar `quit` tak likha hota hai, aur pass wali line dikhta hua naam hoti hai. Register aaye to assert ruk jaata hai, print nahi hota.
 
 ## Definition

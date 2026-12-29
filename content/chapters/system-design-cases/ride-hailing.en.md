@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+On a rainy evening a rider is asking for a cab and the drivers around him keep changing place every moment. By the time you scan the full driver list, the nearest one has moved on. You must search by place, not by list.
+
 Finding a nearby driver by scanning every active driver's coordinates on every ride request collapses immediately under location updates. Drivers are constantly moving, so the spatial index must answer "who is near this pickup point?" by reading a tiny local slice rather than scanning the entire fleet.
 
 Matching also introduces a strict concurrency requirement: two riders requesting a car at the same instant—or two dispatch workers offering the same ride—must never end up believing they both claimed the same driver or assigned the same ride twice.

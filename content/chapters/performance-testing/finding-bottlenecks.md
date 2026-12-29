@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Bottleneck us ek tang darwaaze jaisa hota hai jisse poori bheed ko hall se bahar nikalna hai. Baaki har darwaaza chauda karne se kuch nahi badalta jab tak aap woh darwaaza na dhoondh lo jahan asal mein line lagti hai.
+
 Naam pehle bol doge to aap ek server ko blame kar dete ho, aur signal abhi table mein pada hai. p95 up hai ya errors up hain, yeh do alag signals hain, aur dono ka part same nahi hota. Interviewer poochta hai ki aap pehle kya padhte ho, signal ya machine ka naam. Asli job mein aap result row se signal likhte ho, phir us signal ke saath ek part ka naam rakhte ho, aur us naam ko tab tak guess kehte ho jab tak real run use confirm na kare. Is page pe woh confirm nahi hota, yahan sirf padhne ka order hai.
 
 ## Definition

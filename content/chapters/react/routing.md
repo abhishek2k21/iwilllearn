@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Route woh rule hai jo URL padhta hai aur tay karta hai ki kaun sa component dikhana hai, taaki address bar hamesha screen se match kare. Google Maps `/` ke liye `home`, `/place/delhi` ke liye `place:delhi`, aur `/nope` ke liye `not-found` print karta hai. ID ko URL path mein rakhne se page refresh ya link share karne par wahi jagah khul sakti hai—basharte server unknown paths ko app shell par rewrite kare (SPA fallback), warna deep link React load hone se pehle hi 404 dega. Asli router browser navigation events sunta hai, jabki hamara Node model sirf pure matching function chalata hai taaki CI use test kar sake. URL aur usse render hone wale component ko alag-alag samjho.
+Chauraha par lage sign board pate ko us raaste mein badal dete hain jo aapko lena hai. Route URL ke saath wahi karta hai, address bar ko screen ke component se milakar.
+
+Route woh rule hai jo URL padhta hai aur tay karta hai ki kaun sa component dikhana hai, taaki address bar hamesha screen se match kare. ID ko URL path mein rakhne se page refresh ya link share karne par wahi jagah khul sakti hai—basharte server unknown paths ko app shell par rewrite kare (SPA fallback), warna deep link React load hone se pehle hi 404 dega. Asli router browser navigation events sunta hai, jabki hamara Node model sirf pure matching function chalata hai.
 
 Kabhi bhi URL ko `/` par chhod kar sirf local component state se screen ki jagah mat badlo. Agar address bar ko `delhi` ke baare mein pata nahi hoga, to page refresh karne par jagah gayab ho jayegi—hamesha URL ko hi open screen ka source of truth maano.
 

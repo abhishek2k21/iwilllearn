@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A bug is like a parcel that is not delivered just because someone printed its label. It moves from booked, to picked up, to out for delivery, and only the receiver's confirmation closes the trip.
+
 Simply writing a bug note does not finish the bug, and a developer pushing a fix does not close it either. A bug is only truly closed when someone verifies that fix by running the exact same steps on the new build. Just as important, severity and priority are not the same thing—interviewers routinely ask for both the exact order of bug states and the difference between those two terms. On a real team, a wrong fee total can carry high severity and still not be today's top fix if checkout continues to complete.
 
 ## Definition

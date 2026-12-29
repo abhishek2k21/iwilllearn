@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Interviewer ne aapka GitHub khola, code dikha, par samajh nahi aaya project karta kya hai. README pehle teen baatein bataye: kya karta hai, kaise chalega, aur dobara kya nahi karoge.
+
 Is chapter ki pehli line yeh hai: "The README says what it does, how to run it, and what I would not do again". README batata hai kya karta hai, kaise chalta hai, aur kya dobara nahi karunga. Ek project jo aap fifteen minute mein chala sako. Tutorial clone mat rakho. README mein run steps. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "I have many repos. Please look around" ki jagah "Start with this repo. The README has the run steps. It is a refund test harness". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

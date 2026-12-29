@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Three developers sent three names for the same action, order_placed, orderPlaced, and placed_order, and the report broke. Make one list first: which event fires when, and what goes with it. That is a tracking plan.
+
 A tracking plan is a list: which event fires when, and which properties go with it. Without a plan every developer sends a different name and the report breaks. order_placed is a lesson event. It is not a count of Myntra's real orders. This number is a lesson assumption, not a live reading from a dashboard, so do not turn it into a fact.
 
 The sample JSON keeps properties city, item_count, and payment_method. required holds city and item_count. There is no phone number and no name. That is a choice to keep PII low, not a reading from a dashboard. The event name should come from the tracking plan. Do not invent a new name on the spot.

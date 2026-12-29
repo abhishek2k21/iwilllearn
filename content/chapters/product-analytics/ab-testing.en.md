@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+The team shipped a new pay button and sales rose, but that same week was a festival. Did sales rise from the button or the festival? Show half the people the old button and half the new one, then measure the difference. That is an A/B test.
+
 In an A/B test, people go randomly into control or variant. Control is the old option. Variant is the new one. You choose one metric first, such as the pay step. Flipkart's live experiment is not here. The homepage is the company box. The output below is an example shape. Mixpanel or GA does not start here.
 
 Illustration: suppose control converts at 10 percent and the variant at 11 percent. That is an assumption, not a result. A gap that small needs a large sample. This page did not name a winner and did not measure a p-value. The docs link is there so you can check the tool name yourself.

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Framework shape us kitchen jaisi hoti hai jahan chaaku, plate, rashan, aur gas connection, har cheez ki apni jagah hai. Jab koi cheez badalti hai, to aapko bilkul pata hota hai ki kaun si drawer kholni hai.
+
 Locator test method mein pada ho to button ka ek id har test ko tod deta hai. Token git mein chala jaaye to history us line ko commit ke baad bhi rakhti hai. Interviewer chaar folders poochta hai: pages, tests, data, aur config. Asli job mein secret environment variable mein rehta hai, test class ya commit hui config file mein nahi, aur `LoginTest` sirf `page.signIn("Meera")` call karta hai. Ek change ek folder chhue, do nahi.
 
 ## Definition

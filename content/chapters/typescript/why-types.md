@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-Compile time woh idea hai jiska naam pehle lena chahiye. Compile time woh pal hai jab checker file padhta hai aur mismatch batata hai, aur program abhi ruka hota hai. Swiggy jaisi cart text price ko mark kar sakti hai, usse pehle ki customer ke phone pe fee judti hai. File save karke pehle editor dekho, kyunki terminal abhi khaali hona chahiye. TypeScript yeh checks JavaScript pe jodta hai, aur build step browser ke liye plain JavaScript nikaalta hai. Bolte waqt check ko run se alag rakho, kyunki yeh dono ek cheez nahi hote.
+Letter bhejne se pehle use padh lena galat pata tabhi pakad leta hai jab woh aapki desk par hi hai. Type checking wahi jaanch hai: galtiyaan compile time par mil jati hain, program user ke liye chalne se pehle.
 
-Is slip ko pehle chhod do, warna yeh aadat ban sakti hai. Log laal underline ko aise lete hain jaise browser pehle hi crash ho gaya ho. Dono events failure jaise lagte hain, isliye check aur run ek hi kahani ban jaate hain. Pocho ki koi code chala hai ya nahi. Khaali terminal ka matlab hai ki aap abhi check mein ho. Cart page pe editor mark dikh sakta hai jab live site kal ka bundle abhi bhi de rahi ho. Types program chalne se pehle check hote hain, aur jo file chalti hai woh plain JavaScript hoti hai.
+Compile time woh pal hai jab checker file padhta hai aur mismatch batata hai, aur program abhi ruka hota hai. Swiggy jaisi cart text price ko mark kar sakti hai, usse pehle ki customer ke phone pe fee judti hai. File save karke pehle editor dekho, kyunki terminal abhi khaali hona chahiye. TypeScript yeh checks JavaScript pe jodta hai, aur build step browser ke liye plain JavaScript nikaalta hai.
+
+Log laal underline ko aise lete hain jaise browser pehle hi crash ho gaya ho. Dono events failure jaise lagte hain, isliye check aur run ek hi kahani ban jaate hain. Pocho ki koi code chala hai ya nahi. Khaali terminal ka matlab hai ki aap abhi check mein ho. Cart page pe editor mark dikh sakta hai jab live site kal ka bundle abhi bhi de rahi ho. Types program chalne se pehle check hote hain, aur jo file chalti hai woh plain JavaScript hoti hai.
 
 ## 1. Do pal
 

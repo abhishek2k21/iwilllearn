@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A Selenium flow is like one complete bus trip with the same driver: start the bus, drive the route, check the destination board, and park at the end. Leaving the bus running after a wrong stop helps nobody.
+
 Separate snippets do not show that the session, the click, and the assert run on one driver. Write `quit` only after the assert and the process stays up on a failure. An interviewer asks what `getText` reads and what `assertEquals` does when the text is Register. Where you'll see this in a real job, a login flow is one class from `get` through `quit`, and the passing line is the name that was shown. When Register appears, the assert stops and the print does not run.
 
 ## Definition

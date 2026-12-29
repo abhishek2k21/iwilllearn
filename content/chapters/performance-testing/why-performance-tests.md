@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Performance test pul ko ek bicycle ke bajaye trucks ki poori line se check karne jaisa hota hai. Ek aasan crossing subah ki bheed ke baare mein kuch nahi kehti.
+
 Ek sahi click sirf itna kehta hai ki ek user ka page khula. Woh yeh nahi kehta ki sau scripts ek saath request bhejein to error kitni hai. Performance test woh sawal hai, aur bina is sawal ke aap ek akele page ko speed ka naam de dete ho. Interviewer load, stress, soak, aur spike alag-alag poochta hai, aur number ke saath yeh bhi poochta hai ki woh number lesson hai ya measured result. Asli job mein checkout ka plan pehle expected count likhta hai, phir us count pe error rate ka limit, aur us limit ko tab tak lesson assumption kehta hai jab tak team ka real target na aaye.
 
 ## Definition

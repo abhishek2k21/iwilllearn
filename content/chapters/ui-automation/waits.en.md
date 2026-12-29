@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+An explicit wait is like watching a kettle and pouring the moment it boils, instead of guessing three minutes every time. Guessing wastes time when it boils early and scalds you when it boils late.
+
 The fee number is not in the DOM in the instant after the click, so a direct `findElement` often throws `NoSuchElementException`. `Thread.sleep` pauses for a fixed gap: when the element arrives early the test sleeps for nothing, and when the element arrives late the test has already read. An interviewer asks why sleep moves the result while the product stays the same. Where you'll see this in a real job, the fee row shows up through `WebDriverWait`, and the timeout message names `By.id("fee")`. A sound wait is the one that moves on as soon as the condition is true.
 
 ## Definition

@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+A JMeter plan is like a written rehearsal schedule: how many actors enter, how fast they arrive, and which scene each one performs. Without the schedule, a photograph of the stage proves nothing about the crowd.
+
 A graph by itself does not say how many threads ran, which URL was requested, or which file kept the rows. Without the plan file you can attach 180 ms to any request. An interviewer asks for the thread group, the sampler, and the listener as separate parts, and also asks for the non-GUI command. Where you'll see this in a real job: `desk.jmx` lives in the repo, and the job runs that file from the CLI. This page does not start JMeter.
 
 ## Definition

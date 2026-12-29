@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Sau log is hafte aaye, agle hafte sirf chaalees wapas aaye. Naye log laana ek baat hai, purano ka wapas aana doosri. Kitne wapas aaye, yahi retention ka sawal hai.
+
 Retention yeh sawal hai: jin logon ne shuruat ki, unme se kitne baad mein wapas aaye. Funnel ek trip thi. Retention agla hafte ya agla din hai. Lesson assumption: week 0 mein 100 log, agle hafte 40 wapas. Yeh Zomato ke real users nahi hain. User ki personal detail event mein mat daalna. City ya count kaafi hai jab plan yeh kehe.
 
 100 aur 40 ko dashboard reading mat banana. File mein label hoga. Wapas aane ka event tracking plan mein hona chahiye, warna 40 ka matlab nahi. Yahan koi tool chala nahi. Funnel ordered steps hai. Cohort same start wala group hai. Dono ko ek mat bolo. Yeh sirf seekhne ka example hai, kisi live system ka number nahi, isliye isse production mat samajhna.

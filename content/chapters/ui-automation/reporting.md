@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Test report us delivery register jaisi hoti hai jo parcel ka naam, woh pahuncha ya nahi, aur na pahunche to kahan dekhna hai, yeh sab likhti hai. Poore din ke liye ek green tick agli shift ko kuch nahi batata.
+
 Sirf green bar yeh nahi kehti kaun sa test tha aur fail par kya text mila. Kal koi aur log padhega, aur woh aapko phone nahi karega. Interviewer poochta hai ki Surefire ki `testcase` line naam kyun rakhti hai. Asli job mein `meeraCanSignIn` ki failure expected Meera aur actual Register likhti hai, aur shot ka naam usi fail ke paas hota hai. Naam ke bina suite ka rang kisi kaam ka nahi.
 
 ## Definition

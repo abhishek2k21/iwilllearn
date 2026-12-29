@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+An assertion is like a weighing scale with the expected weight written beside it: the moment the two numbers differ, it says so out loud. Eyeballing the pan lets a wrong weight slip past quietly.
+
 If you only eyeball `40` in a print statement, a wrong `20` can still slip past because nothing pairs the expected and actual values side by side. Worse, if a test passes even when the wrong exception type is thrown, the wrong error handling travels straight into production. Interviewers routinely ask for the argument order of `assertEquals` and how `assertThrows` works, because on a real team a fee check requires an exact expected value (`40`) and an invalid-input check requires a specific exception type.
 
 ## Definition

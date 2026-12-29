@@ -13,9 +13,11 @@ interview:
 
 ## Introduction
 
-A data-fetching screen has four distinct states: `loading` while the request is in flight, `error` when it fails, `empty` when it succeeds with zero items, and `ready` when items are present. Our PhonePe balance sample prints `loading`, `error:network`, `empty`, and `ready:1` as four separate outputs. Never treat an empty array as an error—the request succeeded, there is just nothing to show. Because fetching talks to the network after paint, it belongs in `useEffect` (or an event handler for manual refreshes). Keep `loading` distinct from `empty`.
+A courier parcel can be on its way, lost, delivered empty, or delivered with the item inside. A data-fetching screen needs those same four answers kept apart: loading, error, empty, and ready.
 
-Do not use a single `isLoading` boolean to cover loading, empty, and error states. When `isLoading` is `false`, the UI cannot tell whether the request succeeded with data, succeeded with an empty wallet, or failed—store an explicit `status` string (`loading`, `error`, `empty`, or `ready`) so a PhonePe screen can show a retry button for errors without showing it for an empty wallet.
+A data-fetching screen has four distinct states: `loading` while the request is in flight, `error` when it fails, `empty` when it succeeds with zero items, and `ready` when items are present. Never treat an empty array as an error—the request succeeded, there is just nothing to show. Because fetching talks to the network after paint, it belongs in `useEffect` (or an event handler for manual refreshes).
+
+When `isLoading` is `false`, the UI cannot tell whether the request succeeded with data, succeeded with an empty wallet, or failed—store an explicit `status` string (`loading`, `error`, `empty`, or `ready`) so a PhonePe screen can show a retry button for errors without showing it for an empty wallet.
 
 ## 1. Four states
 

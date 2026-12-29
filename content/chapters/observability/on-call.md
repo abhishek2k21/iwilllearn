@@ -18,6 +18,8 @@ Jo monitoring system ek raat mein bees baar page karta hai woh apne humans ko us
 
 ## Definition
 
+Ek analogy se shuru karte hain: on-call raat ki duty wala chaukidaar hai — ek primary hota hai, ek backup, aur ghanti sirf asli khatre par bajni chahiye. Har raat jhooti ghanti baje to chaukidaar asli ghanti bhi ignore karna seekh jaata hai.
+
 **On-call** ek rotation hai jisme ek named **primary** engineer ko production problems ke liye pehle page jata hai, aur **secondary** backup hota hai agar primary acknowledge na kare. Example: primary ko fast error-budget burn ka page milta hai, woh paanch minute mein acknowledge karta hai, aur incident badhne par secondary ko bulata hai.
 
 ## How it works

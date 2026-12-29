@@ -13,6 +13,8 @@ interview:
 
 ## Why it matters
 
+Ek client har second hazaar requests bhej raha hai aur baaki users ki requests dheemi pad gayi hain. Limit ek server ki memory mein rakhi to doosra server use gin hi nahi paayega. Ginti sab servers ke beech saajhi honi chahiye.
+
 Ek single API server ki local memory mein rakha gaya rate limit tabhi toot jaata hai jab aap load balancer ke peeche do servers chalate hain. Har server sirf wahi requests ginta hai jo uske paas aati hain, jisse client har machine par poora budget kharch kar sakta hai.
 
 Ek sahi distributed rate limiter ko sabhi API servers ke beech har key ke liye ek shared decision dena hota hai, aur woh decision atomic hona chahiye. Agar do concurrent requests dono "1 token remaining" padh kar alag-alag `0` likh dein, toh ek token par dono calls nikal jaayengi.

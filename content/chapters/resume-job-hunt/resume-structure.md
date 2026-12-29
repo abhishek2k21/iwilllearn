@@ -13,6 +13,8 @@ interview:
 
 ## Introduction
 
+Recruiter ke paas aapka resume chhah second ke liye khula hai aur pehle page par photo aur lambi kahani hai. Upar naam, role, sheher rakho, phir skills, experience, education. Chhah second mein kaam dikhna chahiye.
+
 Is chapter ki pehli line yeh hai: "Name, role, city. Then skills, experience, education". Naam, role, city. Phir skills, experience, education. Photo aur personal detail nahi. Ek page agar das saal se kam ho. Header mein phone aur email. Objective ki lambi paragraph hatao. Rule baad mein aata hai. Pehle muh se bolo, kyunki job aur sadak pe time table dekhne ka nahi hota.
 
 Practice ka order yaad rakho. Line bolo. Phir dekho line kaise banti hai. Phir teen jagah ki line bolo. Phir galat line ko sahi line mein badlo: "Objective: to work in a challenging environment" ki jagah "SDET, Pune. Automation, API testing, Java". Phone pe ek take lo. Ek baar suno. Ek jaldi shabd dubara bolo. Phir ruk jao. Dus take ki zaroorat nahi hai.

@@ -13,7 +13,9 @@ interview:
 
 ## Introduction
 
-Conditional rendering means a component returns a different UI description depending on current state, using `if` statements or a ternary expression. An Amazon cart prints `loading` while the request is in flight, `empty` when ready with no item, and `ready:Kindle` when an item exists. Always check `status` before reading `item`, because a `null` item during loading is not an empty cart. Similarly, `&&` is only safe when its left-hand side is a true boolean, because a count of `0` is falsy and renders as a literal `0`. Keep `if` branches distinct from `&&` shortcuts.
+A shop board flips between 'opening', 'closed', and today's menu as the day changes. Conditional rendering flips the UI the same way, choosing one description for the current state.
+
+Conditional rendering means a component returns a different UI description depending on current state, using `if` statements or a ternary expression. Always check `status` before reading `item`, because a `null` item during loading is not an empty cart. Similarly, `&&` is only safe when its left-hand side is a true boolean, because a count of `0` is falsy and renders as a literal `0`.
 
 Never write `count && <Badge />`, or shoppers will see a stray `0` beside the icon when the cart is empty. Because `&&` returns the left-hand value whenever it is falsy, React renders the number `0`. Write `count > 0 && <Badge />`, or use an `if` that returns `empty`—as our Amazon sample shows by printing `0` for `raw(0)` and `empty` for `fixed(0)`.
 

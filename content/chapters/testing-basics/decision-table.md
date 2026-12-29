@@ -14,6 +14,8 @@ interview:
 
 ## Why it matters
 
+Decision table do switches ke har combination ko wiring se pehle kagaz pe likhne jaisi hoti hai. Dono switches saamne likhe hon to koi pairing yaad ya kismat pe nahi chhootti.
+
 Do yes/no conditions ek paragraph ke andar aasani se chhup jaate hain—"known user aur right password pe allow, warna deny" padh kar yeh pata nahi chalta ki unknown user ke baare mein kisi ne socha bhi ya nahi. Decision table har combination ko ek saaf row bana kar saamne laati hai, aur interviews mein aksar wahi chhupi hui row poochhi jaati hai. Asli job mein login ya refund jaise rules tab tak adhoore rehte hain jab tak har yes/no combination ka action likha na ho.
 
 ## Definition
