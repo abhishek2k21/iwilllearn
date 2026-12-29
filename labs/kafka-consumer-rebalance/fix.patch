@@ -1,0 +1,14 @@
+--- a/src/main/resources/application.yml
++++ b/src/main/resources/application.yml
+@@ -21,9 +21,9 @@
+       # record takes 400ms, so a full batch needs 20 * 400ms = 8s of
+       # processing — but max.poll.interval.ms gives it only 3s before
+       # the coordinator expels this member and rebalances. See FIX.md.
+-      max-poll-records: 20
++      max-poll-records: 5
+       properties:
+-        max.poll.interval.ms: 3000
++        max.poll.interval.ms: 30000
+     listener:
+       ack-mode: batch
+       missing-topics-fatal: false

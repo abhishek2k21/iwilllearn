@@ -1,0 +1,40 @@
+server:
+  port: ${SERVER_PORT:8088}
+
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: lab-group
+      auto-offset-reset: earliest
+      # Offsets commit only after a whole poll batch is processed
+      # (listener ack-mode: batch below). If the batch never finishes
+      # inside max.poll.interval.ms, nothing commits and the same
+      # records are redelivered after the rebalance.
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # BROKEN on purpose: one poll returns up to 20 records and each
+      # record takes 400ms, so a full batch needs 20 * 400ms = 8s of
+      # processing — but max.poll.interval.ms gives it only 3s before
+      # the coordinator expels this member and rebalances. See FIX.md.
+      max-poll-records: 20
+      properties:
+        max.poll.interval.ms: 3000
+    listener:
+      ack-mode: batch
+      missing-topics-fatal: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+
+logging:
+  level:
+    org.apache.kafka.clients.consumer: INFO
+    org.springframework.kafka: INFO

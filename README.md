@@ -83,6 +83,8 @@ Reproducible Spring Boot 3.4.1 / Java 21 failure labs with `docker-compose.lab.y
 - [redis-cache-stampede](labs/redis-cache-stampede/README.md) — hot-key expiry stampede hammering the DB, SET NX lock fix
 - [thread-pool-queue-saturation](labs/thread-pool-queue-saturation/README.md) — unbounded executor queue hiding overload, bounded queue + rejection fix
 - [db-deadlock-lock-ordering](labs/db-deadlock-lock-ordering/README.md) — opposite lock ordering deadlock, consistent ordering fix
+- [jwt-clock-skew](labs/jwt-clock-skew/README.md) — skewed validator clock rejecting fresh tokens, 60s leeway fix
+- [kafka-consumer-rebalance](labs/kafka-consumer-rebalance/README.md) — slow batch exceeding `max.poll.interval.ms`, rebalance loop, poll tuning fix
 
 ## Phase 2 (backend, in `api/`)
 

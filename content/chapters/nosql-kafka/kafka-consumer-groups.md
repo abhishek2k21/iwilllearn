@@ -124,6 +124,8 @@ Nahi. Ek group mein ek partition ek member ka hota hai. Member A partition 0 let
 
 Agla chapter Delivery teen tarah hai, jahan commit pehle ho to message kho sakta hai aur process pehle ho to message dohra sakta hai.
 
+**Break & Fix Lab:** [Kafka consumer rebalance](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/kafka-consumer-rebalance) — Docker par todo, poll records aur interval tuning se theek karo.
+
 ## Practice
 
 1. Ek group ka lag 12,000 hai. Consumers kul 900 messages per second process karte hain aur producers 600 per second jodte hain. Rates wahi rahein to group kitni der mein pakdega?

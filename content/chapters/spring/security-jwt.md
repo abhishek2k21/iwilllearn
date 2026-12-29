@@ -728,6 +728,8 @@ Sana ko 403: token ka signature sahi hai, pehchaan bani, par roles mein sirf ROL
 
 Agla chapter 26 actuator aur logging hai. Chapter 24 ka security test yahi `/admin` use karta hai.
 
+**Break & Fix Lab:** [JWT clock skew](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/jwt-clock-skew) — Docker par todo, 60-second leeway se theek karo.
+
 ## Practice
 
 1. Naya user Kabir `ROLE_USER` hai. Uska sahi token `/desk` aur `/admin` par kya dega, aur kyun?

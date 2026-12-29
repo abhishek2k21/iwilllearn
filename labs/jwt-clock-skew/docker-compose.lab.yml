@@ -1,0 +1,11 @@
+name: lab-jwt-clock-skew
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      SERVER_PORT: "8087"
+    ports:
+      - "${APP_PORT:-8087}:8087"

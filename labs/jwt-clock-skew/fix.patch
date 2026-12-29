@@ -1,0 +1,20 @@
+--- a/src/main/java/com/iwilllearn/labs/clockskew/ClockSkewLabApplication.java
++++ b/src/main/java/com/iwilllearn/labs/clockskew/ClockSkewLabApplication.java
+@@ -42,7 +42,7 @@
+     private static final long TOKEN_TTL_SECONDS = 30;
+     private static final long DEFAULT_OFFSET_SECONDS = 45;
+     // Allowed clock skew (leeway) for token expiry checks, in seconds.
+-    private static final long LEEWAY_SECONDS = 0;
++    private static final long LEEWAY_SECONDS = 60;
+ 
+     private final AtomicLong offsetSeconds = new AtomicLong(DEFAULT_OFFSET_SECONDS);
+     private final AtomicInteger issued = new AtomicInteger();
+@@ -98,7 +98,7 @@
+         }
+         long validatorNow = Instant.now().getEpochSecond() + offsetSeconds.get();
+         // Reject if the validator clock is past exp (plus any leeway).
+-        if (validatorNow > exp) {
++        if (validatorNow > exp + LEEWAY_SECONDS) {
+             rejectedExpired.incrementAndGet();
+             return unauthorized("token expired");
+         }

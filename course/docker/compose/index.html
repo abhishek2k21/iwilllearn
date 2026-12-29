@@ -238,7 +238,7 @@ volumes:
           exec redis-server --appendonly yes
         fi
     ports:
-      - &quot;${REDIS_PORT:-6379}:6379&quot;
+      - &quot;127.0.0.1:${REDIS_PORT:-6379}:6379&quot;
     volumes:
       - redis-data:/data</code></pre></figure>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
@@ -384,7 +384,7 @@ volumes:
           exec redis-server --appendonly yes
         fi
     ports:
-      - &quot;${REDIS_PORT:-6379}:6379&quot;
+      - &quot;127.0.0.1:${REDIS_PORT:-6379}:6379&quot;
     volumes:
       - redis-data:/data</code></pre></figure>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>

@@ -16,7 +16,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-iwilllearn}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-iwilllearn}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -42,7 +42,7 @@ services:
           exec redis-server --appendonly yes
         fi
     ports:
-      - "${REDIS_PORT:-6379}:6379"
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
     volumes:
       - redis-data:/data
     healthcheck:
@@ -60,6 +60,9 @@ services:
       start_period: 5s
 
   api:
+    # Graceful shutdown: server.shutdown=graceful + 30s lifecycle timeout
+    # in application.yml; give compose 35s before SIGKILL.
+    stop_grace_period: 35s
     build:
       context: ./api
       dockerfile: Dockerfile

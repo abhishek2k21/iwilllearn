@@ -4,10 +4,10 @@ Spring Boot backend that plugs in behind the static iwilllearn site for
 auth, progress tracking, and related features. The static content layer
 stays as-is; this API is additive.
 
-> **Caveat:** these build/infra files were authored on a VM without a JDK
-> toolchain run against them — the code was **not compiled** there. First
-> step on a real machine: `./mvnw -v` then `./mvnw test` (needs Docker for
-> Testcontainers) and fix anything that surfaces.
+> **Status:** verified on a real machine — `./mvnw test` green and a
+> `docker compose up` smoke run (seeded user, `/api/v1/cram` HTTP 200).
+> Test count has since grown; re-run `./mvnw test` after pulling.
+> Production deployment guide: [`DEPLOY.md`](DEPLOY.md).
 
 ## Stack
 

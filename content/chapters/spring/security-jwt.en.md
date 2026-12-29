@@ -728,6 +728,8 @@ Sana gets 403: the signature is valid and identity is established, but her roles
 
 Next is chapter 26, actuator and logging. Chapter 24's security test uses this same `/admin`.
 
+**Break & Fix Lab:** [JWT clock skew](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/jwt-clock-skew) — break it on Docker, fix with a 60-second leeway.
+
 ## Practice
 
 1. New user Kabir has `ROLE_USER`. What does his valid token get on `/desk` and `/admin`, and why?

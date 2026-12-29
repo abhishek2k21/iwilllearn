@@ -124,6 +124,8 @@ No. Inside one group a partition belongs to one member. Member A takes partition
 
 The next chapter is Three kinds of delivery, where a commit first can lose a message and processing first can repeat a message.
 
+**Break & Fix Lab:** [Kafka consumer rebalance](https://github.com/abhishek2k21/iwilllearn/tree/main/labs/kafka-consumer-rebalance) — break it on Docker, fix with poll records and interval tuning.
+
 ## Practice
 
 1. A group has lag 12,000. Consumers process 900 messages per second in total and producers add 600 per second. How long until the group catches up, assuming rates stay constant?

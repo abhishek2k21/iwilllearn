@@ -10,3 +10,7 @@ projects/**/target/
 Thumbs.db
 .kilo/
 .vscode/
+
+# Secrets / build output — never commit
+.env
+api/target/
