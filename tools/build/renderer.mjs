@@ -946,7 +946,7 @@ export function layout({ title, description: rawDescription, titleEn, descriptio
       </div>
     </div>
   </header>
-  <div class="shell">
+  <div class="shell${active === "home" ? " shell--home" : ""}">
     <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links">${sideLinks}</ul>
@@ -1241,7 +1241,7 @@ export function courseListItem(section, index) {
     ? `<span class="badge badge--ready">${bi("Shuru yahin se", "Start here")}</span>`
     : `<span class="badge">${bi("Khola hai", "Also open")}</span>`;
   const progress = progressWidgets(section, (chapter) => `course/${section.id}/${chapter.slug}/`);
-  return `<li class="home-course" data-course-id="${esc(section.id)}" data-track="${esc(section.track || "sde")}"><a href="course/${esc(section.id)}/">${num}${name}${note}</a>${progress}</li>`;
+  return `<li class="home-course" data-glow data-course-id="${esc(section.id)}" data-track="${esc(section.track || "sde")}"><a href="course/${esc(section.id)}/">${num}<span class="home-course__title">${name}</span>${note}</a>${progress}</li>`;
 }
 
 export function renderHome(sections, posts, stats = {}) {
@@ -1253,27 +1253,123 @@ export function renderHome(sections, posts, stats = {}) {
   const firstChapter = featured && featured.chapters.find((chapter) => chapter.written);
   const startHref = featured && firstChapter ? `course/${featured.id}/${firstChapter.slug}/` : (featured ? `course/${featured.id}/` : "course/");
   const readyCount = featured ? featured.chapters.filter((chapter) => chapterIsReady(chapter)).length : 0;
+
+  const heroJavaCode = [
+    "public class Hello {",
+    "  public static void main(String[] args) {",
+    '    String stack = "Java 21 · Spring Boot · SQL";',
+    `    int chapters = ${totalChapters};`,
+    '    System.out.println("Namaste! " + stack);',
+    '    System.out.println("Live across " + chapters + " chapters");',
+    "  }",
+    "}",
+  ].join("\n");
+
+  const heroDemoWindow = `<div class="hero-demo-stage">
+      <div class="hero-demo" data-hero-demo data-tilt>
+        <div class="hero-demo__chrome" aria-hidden="true">
+          <span class="hero-demo__dots"><i></i><i></i><i></i></span>
+          <span class="hero-demo__tab">Hello.java — JDK 21 Sandbox</span>
+          <span class="hero-demo__live"><span class="hero-demo__pulse"></span>Live</span>
+        </div>
+        <figure class="code code--runnable hero-demo__figure">
+          <figcaption>
+            <span>Hello.java</span><span class="code__lang">Java 21</span>
+            <div class="code__actions">
+              <button type="button" class="code__btn code__run" data-run data-hi-label="Chalao" data-en-label="Run">Chalao</button>
+              <button type="button" class="code__btn code__edit" data-edit aria-pressed="false" data-hi-label="Badlo" data-en-label="Edit">Badlo</button>
+              <button type="button" data-copy>Copy</button>
+            </div>
+          </figcaption>
+          <pre><code data-hero-code>${highlightJava(heroJavaCode)}</code></pre>
+          <div class="code__result" data-run-output hidden aria-live="polite"></div>
+        </figure>
+      </div>
+    </div>`;
+
+  const statsRow = `<ul class="hero-stats" aria-label="Platform stats">
+      <li data-glow>
+        <strong data-count-to="${esc(totalChapters)}">${esc(totalChapters)}</strong>
+        <span>${bi("chapters", "chapters")}</span>
+      </li>
+      <li data-glow>
+        <strong data-count-to="${esc(totalCodeFiles)}">${esc(totalCodeFiles)}</strong>
+        <span>${bi("run-checked code files", "run-checked code files")}</span>
+      </li>
+      <li data-glow>
+        <strong data-count-to="${esc(totalCourses)}">${esc(totalCourses)}</strong>
+        <span>${bi("courses", "courses")}</span>
+      </li>
+    </ul>`;
+
+  const marqueeTopics = [
+    { label: "Java 21 & Virtual Threads", href: "course/java-core/virtual-threads/" },
+    { label: "DSA Patterns", href: "course/dsa/" },
+    { label: "Spring Boot 3", href: "course/spring/" },
+    { label: "JWT Rotation", href: "course/spring/security-jwt/" },
+    { label: "System Design", href: "course/system-design/" },
+    { label: "Redis Rate Limiter", href: "course/system-design/rate-limiter-design/" },
+    { label: "PostgreSQL & SQL", href: "course/sql/" },
+    { label: "Break & Fix Docker Labs", href: "https://github.com/abhishek2k21/iwilllearn/tree/main/labs", ext: true },
+    { label: "30-Min Interview Cram", href: "cram/" },
+    { label: "Docker & Compose", href: "course/docker/" },
+    { label: "Kubernetes", href: "course/kubernetes/" },
+    { label: "Playwright & API Testing", href: "course/ui-automation/" },
+    { label: "CI/CD & AWS", href: "course/aws/" },
+  ];
+  const renderMarqueeList = (ariaHidden) => `<ul class="topics-marquee__list"${ariaHidden ? ' aria-hidden="true"' : ""}>${marqueeTopics
+    .map((item) => {
+      const extAttrs = item.ext ? ' target="_blank" rel="noopener"' : "";
+      const tabAttr = ariaHidden ? ' tabindex="-1"' : "";
+      return `<li><a class="topics-marquee__chip" href="${esc(item.href)}"${extAttrs}${tabAttr}><span class="topics-marquee__dot" aria-hidden="true"></span>${esc(item.label)}</a></li>`;
+    })
+    .join("")}</ul>`;
+  const marqueeSection = `<section class="topics-marquee" aria-label="Topics covered">
+      <div class="topics-marquee__inner">
+        ${renderMarqueeList(false)}
+        ${renderMarqueeList(true)}
+      </div>
+    </section>`;
+
   const featuredBlock = featured
-    ? `<article class="section-card section-card--featured">
-        <p class="kicker">${bi("Ab yahi course", "The course to take")}</p>
-        <h2>${esc(featured.title)}</h2>
-        <p><span class="lang-hi">${esc(featured.blurb)}</span><span class="lang-en">${esc(featured.blurbEn || featured.blurb)}</span></p>
+    ? `<article class="section-card section-card--featured" data-glow data-reveal>
+        <div class="featured-card__top">
+          <div>
+            <p class="kicker">${bi("Featured Flagship Course · Ab yahi course", "Featured Flagship Course · Start here")}</p>
+            <h2>${esc(featured.title)}</h2>
+          </div>
+          <span class="featured-card__pill">${bi(`${readyCount} / ${featured.chapters.length} chapters tayyar`, `${readyCount} / ${featured.chapters.length} chapters ready`)}</span>
+        </div>
+        <p class="featured-card__blurb"><span class="lang-hi">${esc(featured.blurb)}</span><span class="lang-en">${esc(featured.blurbEn || featured.blurb)}</span></p>
+        <ul class="featured-card__chips" aria-label="Java Core interactive features">
+          <li>${bi("▶ Browser me Java 21 Run", "▶ In-browser Java 21 Run")}</li>
+          <li>${bi("⚡ Mid-chapter Instant Checks", "⚡ Mid-chapter Instant Checks")}</li>
+          <li>${bi("🛠 Toota Code Theek Karo", "🛠 Fix-the-Broken-Code Labs")}</li>
+        </ul>
         <p class="muted">${bi(`${readyCount} / ${featured.chapters.length} chapters poori tayyari ke saath.`, `${readyCount} / ${featured.chapters.length} chapters meet the full standard.`)}</p>
         <div class="actions">
           <a class="btn" href="${esc(startHref)}">${bi("Pehla chapter", "First chapter")}</a>
           <a class="btn btn--ghost" href="course/${esc(featured.id)}/">${bi("Poori list", "Full list")}</a>
         </div>
         ${progressWidgets(featured, (chapter) => `course/${featured.id}/${chapter.slug}/`)}
-      </article>`
+      </article>
+      <p class="continue-row"><a class="btn btn--ghost" data-continue href="${esc(startHref)}">${bi("Jahan chhoda tha, wahan se", "Continue where you left off")}</a></p>`
     : "";
+
+  const trackJumpChips = `<nav class="track-jumps" aria-label="Jump to track">${tracks
+    .map((track) => `<a class="track-jump" href="#track-${esc(track.id)}">${esc(trackLabel(track))}</a>`)
+    .join("")}</nav>`;
+
   const openTrackBlocks = tracks
     .map((track) => {
       const open = track.sections.filter((section) => courseStatus(section) !== "soon");
       if (!open.length) return "";
       const cards = open.map((section, index) => courseListItem(section, index)).join("");
-      return `<section class="track-block" id="track-${esc(track.id)}" data-track-block="${esc(track.id)}">
-        <h2>${esc(trackLabel(track))} <span class="badge">${open.length}</span></h2>
-        <ol class="track-courses">${cards}</ol>
+      return `<section class="track-block" id="track-${esc(track.id)}" data-track-block="${esc(track.id)}" data-reveal>
+        <div class="track-block__head">
+          <h2>${esc(trackLabel(track))} <span class="badge">${open.length}</span></h2>
+        </div>
+        <ol class="track-courses track-courses--grid">${cards}</ol>
       </section>`;
     })
     .join("");
@@ -1288,63 +1384,85 @@ export function renderHome(sections, posts, stats = {}) {
     })
     .join("");
   const latest = posts[0]
-    ? `<article class="block"><h2><span class="lang-hi">Blog ka naya post</span><span class="lang-en">Latest from the blog</span></h2>
+    ? `<article class="block home-blog-card" data-glow data-reveal><h2><span class="lang-hi">Blog ka naya post</span><span class="lang-en">Latest from the blog</span></h2>
         <ul class="post-list"><li><a href="blog/${esc(posts[0].slug)}/">
           <time datetime="${esc(posts[0].date)}">${esc(formatDate(posts[0].date))}</time>
           <span><strong><span class="lang-hi">${esc(posts[0].title)}</span><span class="lang-en">${esc(posts[0].enTitle || posts[0].title)}</span></strong><span><span class="lang-hi">${esc(posts[0].description)}</span><span class="lang-en">${esc(posts[0].enDescription || posts[0].description)}</span></span></span>
         </a></li></ul></article>`
     : "";
-  const statsRow = `<ul class="hero-stats" aria-label="Platform stats">
-      <li><strong>${esc(totalChapters)}</strong><span>${bi("chapters", "chapters")}</span></li>
-      <li><strong>${esc(totalCodeFiles)}</strong><span>${bi("run-checked code files", "run-checked code files")}</span></li>
-      <li><strong>${esc(totalCourses)}</strong><span>${bi("courses", "courses")}</span></li>
-    </ul>`;
-  const diffCards = `<section class="diff-section" aria-label="Platform differentiators">
+  const diffCards = `<section class="diff-section" aria-label="Platform differentiators" data-reveal>
       <div class="diff-grid">
-        <a class="diff-card" href="course/spring/security-jwt/">
+        <a class="diff-card" data-glow href="course/spring/security-jwt/">
+          <span class="diff-card__eyebrow">01 · Architecture</span>
           <strong>Live <code>code-ref</code></strong>
           <span>${bi("Chapters seedha api/ ke real code se jude hain.", "Chapters embed live files from api/ with drift checks.")}</span>
         </a>
-        <a class="diff-card" href="course/spring/h2-and-postgres/">
+        <a class="diff-card" data-glow href="course/spring/h2-and-postgres/">
+          <span class="diff-card__eyebrow">02 · Zero Drift</span>
           <strong>Run-checked code</strong>
-          <span>${bi("Har runnable code aur SQL CI me test hota hai.", "Every runnable Java & SQL snippet is verified in CI.")}</span>
+          <span>${bi("Har runnable code aur SQL build-time par verify hota hai.", "Every runnable Java & SQL snippet is run-checked at build time.")}</span>
         </a>
-        <a class="diff-card" href="course/system-design/caching/">
+        <a class="diff-card" data-glow href="course/system-design/caching/">
+          <span class="diff-card__eyebrow">03 · 90s Drill</span>
           <strong>Interview Mode</strong>
           <span>${bi("90-second timer + Junior vs Senior phrasing.", "90-second senior prompt + Junior vs Senior reveal.")}</span>
         </a>
-        <a class="diff-card" href="https://github.com/abhishek2k21/iwilllearn/tree/main/labs" target="_blank" rel="noopener">
+        <a class="diff-card" data-glow href="https://github.com/abhishek2k21/iwilllearn/tree/main/labs" target="_blank" rel="noopener">
+          <span class="diff-card__eyebrow">04 · Production Bugs</span>
           <strong>Break &amp; Fix Labs</strong>
           <span>${bi("HikariCP, N+1, aur HALF_OPEN Docker labs.", "Reproduce & fix real HikariCP, N+1, and breaker bugs.")}</span>
         </a>
-        <a class="diff-card" href="cram/">
+        <a class="diff-card" data-glow href="cram/">
+          <span class="diff-card__eyebrow">05 · Personalized</span>
           <strong>30-Min Cram</strong>
           <span>${bi("Weak spots se 30-min personal revision plan.", "30-minute revision plan from quiz & progress gaps.")}</span>
         </a>
       </div>
     </section>`;
-  const main = `<section class="hero">
-      <p class="kicker">iwilllearn</p>
-      <h1><span class="lang-hi">Backend engineering, Hinglish me — har code run karke check hua.</span><span class="lang-en">Backend engineering in Hinglish &amp; English — every code snippet run-checked.</span></h1>
-      <p class="lede"><span class="lang-hi">Java Core, DSA, SQL, Spring Boot, System Design, aur SDE Projects khule hain. SDET aur DevOps paths bhi khule hain. Jo card Coming soon kahe, use Ready mat samajhna.</span><span class="lang-en">Java Core, DSA, SQL, Spring Boot, System Design, and SDE Projects are open, alongside SDET and DevOps tracks. A card that says Coming soon is not Ready.</span></p>
-      ${statsRow}
-      <div class="actions">
-        <a class="btn" href="${esc(startHref)}"><span class="lang-hi">Yahin se shuru</span><span class="lang-en">Start here</span></a>
-        <a class="btn btn--ghost" href="cram/"><span class="lang-hi">30-Min Cram</span><span class="lang-en">30-Min Cram</span></a>
-        <a class="btn btn--ghost" href="blog/"><span class="lang-hi">Blog kholo</span><span class="lang-en">Open the blog</span></a>
+  const main = `<section class="hero hero--award">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid-bg"></div>
+        <div class="hero__orb hero__orb--1"></div>
+        <div class="hero__orb hero__orb--2"></div>
+      </div>
+      <div class="hero__layout">
+        <div class="hero__copy">
+          <p class="hero__pill"><span class="hero__pill-dot" aria-hidden="true"></span>${bi("iwilllearn · Open Backend Engineering Platform", "iwilllearn · Open Backend Engineering Platform")}</p>
+          <h1 class="hero__title">
+            <span class="lang-hi">
+              <span class="hero__line">Code padho.</span>
+              <span class="hero__line hero__grad">Yahin chalao.</span>
+              <span class="hero__line">Samajh jao.</span>
+            </span>
+            <span class="lang-en">
+              <span class="hero__line">Read the code.</span>
+              <span class="hero__line hero__grad">Run it right here.</span>
+              <span class="hero__line">Own the concept.</span>
+            </span>
+          </h1>
+          <p class="lede hero__lede"><span class="lang-hi">Backend engineering simple Hinglish aur English me — har runnable code check hua. Java Core, DSA, SQL, Spring Boot, System Design, SDE Projects, SDET aur DevOps khule hain. Jo card Coming soon kahe, use Ready mat samajhna.</span><span class="lang-en">Backend engineering in plain Hinglish &amp; English — every code snippet run-checked. Java Core, DSA, SQL, Spring Boot, System Design, SDE Projects, SDET, and DevOps tracks are open. A card marked Coming soon is not Ready.</span></p>
+          <div class="actions hero__actions">
+            <a class="btn btn--hero" href="${esc(startHref)}"><span class="lang-hi">Yahin se shuru karo →</span><span class="lang-en">Start learning free →</span></a>
+            <a class="btn btn--ghost" href="cram/"><span class="lang-hi">30-Min Cram</span><span class="lang-en">30-Min Cram</span></a>
+            <a class="btn btn--ghost" href="blog/"><span class="lang-hi">Blog kholo</span><span class="lang-en">Open the blog</span></a>
+          </div>
+          ${statsRow}
+        </div>
+        ${heroDemoWindow}
       </div>
     </section>
+    ${marqueeSection}
     ${diffCards}
-    ${goalPickerBlock()}
+    <div data-reveal>${goalPickerBlock()}</div>
     ${featuredBlock}
-    <p class="continue-row"><a class="btn btn--ghost" data-continue data-continue-course="${esc(featured ? featured.id : "")}" href="${esc(startHref)}"><span class="lang-hi">Jahan chhoda tha, wahan se</span><span class="lang-en">Continue where you left off</span></a></p>
+    ${trackJumpChips}
     ${openTrackBlocks}
-    <details class="roadmap">
+    <details class="roadmap" data-reveal>
       <summary><span class="lang-hi">Roadmap: baaki courses</span><span class="lang-en">Roadmap: the other courses</span></summary>
       ${roadmap}
     </details>
     ${latest}
-    ${captureBanner(false)}`;
+    <div data-reveal>${captureBanner(false)}</div>`;
   const sidebar = trackNav(sections, 0);
   return withSidebar(
     layout({

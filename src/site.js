@@ -676,11 +676,13 @@
           outEl.innerHTML = "<div class=\"code__result-head\">" +
             esc(english ? "Run failed" : "Run nahi hua") +
             "</div><pre>" + esc(english ? "Could not reach Java runner (" + err.message + ")." : "Java runner se connect nahi ho paya (" + err.message + ").") + "</pre>";
-        }).finally(function () {
-          button.disabled = false;
-          button.classList.remove("is-loading");
-          button.textContent = originalLabel;
-        });
+      }).finally(function () {
+        button.disabled = false;
+        button.classList.remove("is-loading");
+        var enNow = root.getAttribute("data-lang") === "en";
+        var customLabel = button.getAttribute(enNow ? "data-en-label" : "data-hi-label");
+        button.textContent = customLabel || originalLabel;
+      });
     });
   });
 
@@ -2192,5 +2194,167 @@
     } else {
       fallbackLocal("Local Browser Storage (offline fallback)");
     }
+  }
+
+  // ---------- Award Homepage Interactive Enhancements (Vanilla JS) ----------
+  var reducedMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  function prefersReducedMotion() {
+    return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+  }
+
+  // Sync bilingual hero Run/Edit button labels whenever language switches
+  function syncBilingualCodeButtons() {
+    var en = root.getAttribute("data-lang") === "en";
+    document.querySelectorAll("[data-hi-label][data-en-label]").forEach(function (btn) {
+      if (btn.classList.contains("is-loading")) return;
+      if (btn.hasAttribute("data-edit") && btn.getAttribute("aria-pressed") === "true") {
+        btn.textContent = en ? "Done" : "Theek hai";
+        return;
+      }
+      btn.textContent = btn.getAttribute(en ? "data-en-label" : "data-hi-label") || btn.textContent;
+    });
+  }
+  syncBilingualCodeButtons();
+  document.querySelectorAll("[data-lang-set]").forEach(function (langBtn) {
+    langBtn.addEventListener("click", function () {
+      window.setTimeout(syncBilingualCodeButtons, 0);
+    });
+  });
+
+  // 1) Live Hello.java Hero Typing Animation (cancels cleanly on Run/Edit click)
+  var heroCodeEl = document.querySelector("[data-hero-code]");
+  var heroDemoEl = document.querySelector("[data-hero-demo]");
+  if (heroCodeEl && !prefersReducedMotion()) {
+    var fullHighlightedHtml = heroCodeEl.innerHTML;
+    var fullPlainText = heroCodeEl.textContent || "";
+    var typingTimer = null;
+    var typingDone = false;
+
+    function finishHeroTyping() {
+      if (typingDone) return;
+      typingDone = true;
+      if (typingTimer) window.clearTimeout(typingTimer);
+      heroCodeEl.classList.remove("is-typing");
+      heroCodeEl.innerHTML = fullHighlightedHtml;
+    }
+
+    if (heroDemoEl) {
+      heroDemoEl.querySelectorAll("[data-run], [data-edit], [data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", finishHeroTyping, { capture: true });
+      });
+    }
+
+    var charPos = 0;
+    heroCodeEl.textContent = "";
+    heroCodeEl.classList.add("is-typing");
+    function stepHeroType() {
+      if (typingDone) return;
+      charPos = Math.min(fullPlainText.length, charPos + 3);
+      heroCodeEl.textContent = fullPlainText.slice(0, charPos);
+      if (charPos >= fullPlainText.length) {
+        finishHeroTyping();
+      } else {
+        typingTimer = window.setTimeout(stepHeroType, 18);
+      }
+    }
+    typingTimer = window.setTimeout(stepHeroType, 180);
+  }
+
+  // 2) Subtle 3D Mouse Tilt on Hero Demo Window (desktop fine pointer only)
+  var canHoverFine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (heroDemoEl && canHoverFine) {
+    heroDemoEl.addEventListener("mousemove", function (ev) {
+      if (prefersReducedMotion()) return;
+      var activeEditor = heroDemoEl.querySelector(".code__editor:not([hidden])");
+      if (activeEditor) {
+        heroDemoEl.style.setProperty("--rx", "0deg");
+        heroDemoEl.style.setProperty("--ry", "0deg");
+        return;
+      }
+      var rect = heroDemoEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var px = (ev.clientX - rect.left) / rect.width;
+      var py = (ev.clientY - rect.top) / rect.height;
+      var ry = ((px - 0.5) * 7).toFixed(2) + "deg";
+      var rx = ((0.5 - py) * 6).toFixed(2) + "deg";
+      heroDemoEl.style.setProperty("--rx", rx);
+      heroDemoEl.style.setProperty("--ry", ry);
+      heroDemoEl.style.setProperty("--mx", Math.round(px * 100) + "%");
+      heroDemoEl.style.setProperty("--my", Math.round(py * 100) + "%");
+    });
+    heroDemoEl.addEventListener("mouseleave", function () {
+      heroDemoEl.style.setProperty("--rx", "0deg");
+      heroDemoEl.style.setProperty("--ry", "0deg");
+    });
+  }
+
+  // 3) Stats Count-Up (587 chapters / 631 code files / 39 courses)
+  var countNodes = document.querySelectorAll("[data-count-to]");
+  if (countNodes.length && !prefersReducedMotion()) {
+    function runCountUp(node) {
+      if (node.getAttribute("data-counted") === "1") return;
+      node.setAttribute("data-counted", "1");
+      var target = parseInt(node.getAttribute("data-count-to") || "0", 10);
+      if (!target || isNaN(target)) return;
+      var duration = 1100;
+      var startTs = null;
+      node.textContent = "0";
+      function tick(ts) {
+        if (!startTs) startTs = ts;
+        var progress = Math.min(1, (ts - startTs) / duration);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        node.textContent = String(Math.round(target * eased));
+        if (progress < 1) {
+          window.requestAnimationFrame(tick);
+        } else {
+          node.textContent = String(target);
+        }
+      }
+      window.requestAnimationFrame(tick);
+    }
+
+    if ("IntersectionObserver" in window) {
+      var countIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            runCountUp(entry.target);
+            countIo.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      countNodes.forEach(function (node) { countIo.observe(node); });
+    } else {
+      countNodes.forEach(runCountUp);
+    }
+  }
+
+  // 4) Scroll-Reveal Sections
+  var revealNodes = document.querySelectorAll("[data-reveal]");
+  if (revealNodes.length) {
+    if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+      revealNodes.forEach(function (node) { node.classList.add("is-visible"); });
+    } else {
+      root.classList.add("js-reveal");
+      var revealIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealIo.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
+      revealNodes.forEach(function (node) { revealIo.observe(node); });
+    }
+  }
+
+  // 5) Cursor-Glow Spotlight Cards
+  if (canHoverFine) {
+    document.querySelectorAll("[data-glow]").forEach(function (card) {
+      card.addEventListener("mousemove", function (ev) {
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty("--glow-x", Math.round(ev.clientX - rect.left) + "px");
+        card.style.setProperty("--glow-y", Math.round(ev.clientY - rect.top) + "px");
+      }, { passive: true });
+    });
   }
 })();
