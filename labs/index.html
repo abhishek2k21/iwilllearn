@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="hi-Latn" data-title-hi="Break &amp; Fix Labs — Learn" data-title-en="Break &amp; Fix Labs — Learn" data-desc-hi="8 Docker Break &amp; Fix production backend failure labs: HikariCP, N+1, circuit breaker, Redis stampede, thread pool, deadlock, JWT skew, Kafka." data-desc-en="8 hands-on Docker Break &amp; Fix backend labs: HikariCP, JPA N+1, circuit breaker, Redis stampede, thread pool, deadlock, JWT skew, and Kafka.">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("learn-theme"); } catch (error) { saved = null; }
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      else if (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+      var lang = null;
+      try { lang = localStorage.getItem("learn-lang"); } catch (error) { lang = null; }
+      var english = lang === "en";
+      if (english) document.documentElement.setAttribute("data-lang", "en");
+      document.documentElement.lang = english ? "en" : "hi-Latn";
+      if (document.documentElement.getAttribute("data-chapter") === "true") {
+        var side = null;
+        try { side = localStorage.getItem("learn-sidebar"); } catch (error) { side = null; }
+        if (side === "hidden") document.documentElement.classList.add("sidebar-hidden");
+      }
+    })();
+  </script>
+  <title>Break &amp; Fix Labs — Learn</title>
+  <meta name="description" content="8 Docker Break &amp; Fix production backend failure labs: HikariCP, N+1, circuit breaker, Redis stampede, thread pool, deadlock, JWT skew, Kafka.">
+  <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/labs/">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta property="og:locale" content="hi_IN">
+  <meta property="og:locale:alternate" content="en_IN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Break &amp; Fix Labs — Learn">
+  <meta property="og:description" content="8 Docker Break &amp; Fix production backend failure labs: HikariCP, N+1, circuit breaker, Redis stampede, thread pool, deadlock, JWT skew, Kafka.">
+  <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/labs/">
+  <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <meta property="og:site_name" content="Learn · Abhishek Kumar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Break &amp; Fix Labs — Learn">
+  <meta name="twitter:description" content="8 Docker Break &amp; Fix production backend failure labs: HikariCP, N+1, circuit breaker, Redis stampede, thread pool, deadlock, JWT skew, Kafka.">
+  <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://abhishek2k21.github.io/iwilllearn/"},{"@type":"ListItem","position":2,"name":"Labs","item":"https://abhishek2k21.github.io/iwilllearn/labs/"}]}]}</script>
+  <script>
+    (function () {
+      var english = document.documentElement.getAttribute("data-lang") === "en";
+      var title = document.documentElement.getAttribute(english ? "data-title-en" : "data-title-hi");
+      if (title) document.title = title;
+      var desc = document.querySelector('meta[name="description"]');
+      var descText = document.documentElement.getAttribute(english ? "data-desc-en" : "data-desc-hi");
+      if (desc && descText) desc.setAttribute("content", descText);
+      function setMeta(selector, value) {
+        var node = document.querySelector(selector);
+        if (node && value) node.setAttribute("content", value);
+      }
+      setMeta('meta[property="og:title"]', title);
+      setMeta('meta[property="og:description"]', descText);
+      setMeta('meta[name="twitter:title"]', title);
+      setMeta('meta[name="twitter:description"]', descText);
+    })();
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=00e20132">
+  
+</head>
+<body>
+  <a class="skip" href="#main"><span class="lang-hi">Seedha content pe</span><span class="lang-en">Skip to content</span></a>
+  <div class="backdrop" data-backdrop hidden></div>
+  <header class="top">
+    <div class="top__inner">
+      <a class="brand" href="../">
+        <span class="brand__mark">AK</span>
+        <span>
+          <span class="brand__name">Learn</span>
+          <span class="brand__sub">Abhishek Kumar</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Learn"><a href="../">Home</a><a href="../blog/">Blog</a><a href="../course/">Course</a><a href="../labs/" aria-current="page">Labs</a><a href="../cram/">Cram</a><a href="../search/">Search</a></nav>
+      <div class="top__tools">
+        <form class="header-search" data-header-search data-index="../search-index.json" data-root="../" role="search">
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
+          <span class="header-search__field">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
+            <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
+          </span>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
+        </form>
+        <a class="tool portfolio-link" href="../../">Portfolio</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
+        </div>
+        <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
+        <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <p class="side-label">Site</p>
+      <ul class="side-links"><li><a href="../">Home</a></li><li><a href="../blog/">Blog</a></li><li><a href="../course/">Course</a></li><li><a href="../labs/" aria-current="page">Labs</a></li><li><a href="../cram/">Cram</a></li><li><a href="../search/">Search</a></li></ul>
+      <p class="side-label"><span class="lang-hi">Path</span><span class="lang-en">Tracks</span></p><ul class="chapter-nav"><li><a href="../#track-sde">SDE</a></li><li><a href="../#track-sdet">SDET</a></li><li><a href="../#track-frontend">Frontend</a></li><li><a href="../#track-devops">DevOps</a></li><li><a href="../#track-career">Career</a></li></ul>
+    </aside>
+    <main id="main" tabindex="-1">
+      <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
+      <header class="page-head">
+      <p class="kicker">Break &amp; Fix Production Labs</p>
+      <h1><span class="lang-hi">Tooti service chalao. Logs dekho. 2 line me theek karo.</span><span class="lang-en">Run a broken service. Watch it fail. Fix it in 2 lines.</span></h1>
+      <p class="lede"><span class="lang-hi">8 asli backend production outages jinhe tum apne laptop par reproduce aur fix kar sakte ho — HikariCP pool timeout, N+1 queries, stuck circuit breaker, Redis stampede, thread-pool queue saturation, Postgres deadlock, JWT clock skew, aur Kafka rebalance loop.</span><span class="lang-en">8 real backend production failures you can reproduce and fix locally — HikariCP pool exhaustion, JPA N+1, stuck circuit breaker, Redis stampede, thread-pool saturation, Postgres deadlock, JWT clock skew, and Kafka rebalance loops.</span></p>
+    </header>
+    <aside class="labs-note" aria-label="Docker requirement">
+      <strong><span class="lang-hi">Chalane ke liye kya chahiye (Docker zaroori hai)</span><span class="lang-en">What you need locally (Docker required)</span></strong>
+      <p><span class="lang-hi">Ye labs asli Spring Boot 3, PostgreSQL 16, Redis 7, aur Kafka containers chalate hain — isliye laptop par <strong>Docker Desktop / Docker Engine</strong> (<code>docker compose</code>), <code>git</code>, aur <code>bash</code> + <code>curl</code> hona chahiye. Alag se Java/JDK install karne ki zaroorat nahi hai.</span><span class="lang-en">Each lab boots real Spring Boot 3, PostgreSQL 16, Redis 7, or Kafka containers — so you need <strong>Docker Desktop / Docker Engine</strong> (<code>docker compose</code>), <code>git</code>, and <code>bash</code> + <code>curl</code>. No local JDK installation is needed.</span></p>
+    </aside>
+    <section class="labs-guide" aria-label="How to run a lab">
+      <h2 class="labs-guide__heading"><span class="lang-hi">Har lab 4 step me kaise chalayein</span><span class="lang-en">How every lab works in 4 steps</span></h2>
+      <ol class="labs-steps">
+        <li class="labs-step">
+          <span class="labs-step__num">1</span>
+          <strong><span class="lang-hi">Clone karo aur lab chuno</span><span class="lang-en">Clone &amp; enter a lab</span></strong>
+          <p><span class="lang-hi">Repo clone karke kisi bhi <code>labs/&lt;slug&gt;</code> folder me jao.</span><span class="lang-en">Clone the repo and <code>cd</code> into any <code>labs/&lt;slug&gt;</code> directory.</span></p>
+          <code>cd iwilllearn/labs/n-plus-one-queries</code>
+        </li>
+        <li class="labs-step">
+          <span class="labs-step__num">2</span>
+          <strong><span class="lang-hi">Bug reproduce karo (FAIL)</span><span class="lang-en">Reproduce the bug (FAIL)</span></strong>
+          <p><span class="lang-hi">Container uthao aur verifier chalao — toote code par <code>FAIL</code> aur asli error dikhega.</span><span class="lang-en">Boot the stack and run the verifier — broken code exits with <code>FAIL</code> and real metrics/logs.</span></p>
+          <code>docker compose -f docker-compose.lab.yml up --build -d &amp;&amp; ./verify.sh</code>
+        </li>
+        <li class="labs-step">
+          <span class="labs-step__num">3</span>
+          <strong><span class="lang-hi">1–2 line ka fix lagao</span><span class="lang-en">Apply the 1–2 line fix</span></strong>
+          <p><span class="lang-hi">Logs padho, khud 2 line badlo (ya atakne par <code>README.md</code> hints / <code>fix.patch</code> dekho).</span><span class="lang-en">Inspect the logs, edit the 1–2 broken lines yourself (or peek at <code>README.md</code> hints / <code>fix.patch</code>).</span></p>
+          <code>git diff</code>
+        </li>
+        <li class="labs-step">
+          <span class="labs-step__num">4</span>
+          <strong><span class="lang-hi">PASS verify karo aur band karo</span><span class="lang-en">Verify PASS &amp; clean up</span></strong>
+          <p><span class="lang-hi">Rebuild karke <code>./verify.sh</code> se <code>PASS</code> dekho, phir volumes hata kar container band kar do.</span><span class="lang-en">Rebuild, confirm <code>./verify.sh</code> prints <code>PASS</code>, then tear down containers cleanly.</span></p>
+          <code>docker compose -f docker-compose.lab.yml up --build -d &amp;&amp; ./verify.sh &amp;&amp; docker compose -f docker-compose.lab.yml down -v</code>
+        </li>
+      </ol>
+    </section>
+    <section class="labs-catalog" aria-label="8 Break and Fix labs">
+      <div class="labs-grid"><article class="lab-card" data-glow>
+        <div class="lab-card__meta">
+          <span class="lab-card__num">#01</span>
+          <span class="lab-card__badge lab-card__badge--mid"><span class="lang-hi">Madhyam</span><span class="lang-en">Intermediate</span></span>
+          <span class="lab-card__time">15 min</span>
+          <code class="lab-card__slug">labs/hikaricp-pool-exhaustion</code>
+        </div>
+        <h2 class="lab-card__title"><span class="lang-hi">HikariCP Connection Pool Exhaustion</span><span class="lang-en">HikariCP Connection Pool Exhaustion</span></h2>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--break"><span class="lang-hi">Kya toot-ta hai:</span><span class="lang-en">What breaks:</span></strong>
+          <p><span class="lang-hi">Pool size sirf 2 hai aur @Transactional method ke andar 1.8s ka slow wait connection daba kar baith jata hai — parallel requests 1200ms me SQLTransientConnectionException throw karti hain.</span><span class="lang-en">A 2-connection pool holds DB connections across a 1.8s wait inside @Transactional, causing concurrent requests to fail with SQLTransientConnectionException after 1200ms.</span></p>
+        </div>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--fix"><span class="lang-hi">Kya theek karna hai:</span><span class="lang-en">What to fix:</span></strong>
+          <p><span class="lang-hi">application.yml me maximum-pool-size: 20 aur connection-timeout: 5000 set karo (aur external calls ko @Transactional se bahar rakho).</span><span class="lang-en">Raise maximum-pool-size: 20 and connection-timeout: 5000 in application.yml (and keep slow external waits outside @Transactional).</span></p>
+        </div>
+        <div class="lab-card__actions">
+          <a class="btn" href="https://github.com/abhishek2k21/iwilllearn/tree/main/labs/hikaricp-pool-exhaustion" target="_blank" rel="noopener"><span class="lang-hi">GitHub lab kholo ↗</span><span class="lang-en">Open lab on GitHub ↗</span></a>
+          <a class="btn btn--ghost" href="../course/spring/h2-and-postgres/"><span class="lang-hi">Chapter: Spring: H2 &amp; Postgres</span><span class="lang-en">Chapter: Spring: H2 &amp; Postgres</span></a>
+        </div>
+      </article><article class="lab-card" data-glow>
+        <div class="lab-card__meta">
+          <span class="lab-card__num">#02</span>
+          <span class="lab-card__badge lab-card__badge--easy"><span class="lang-hi">Shuruat</span><span class="lang-en">Beginner</span></span>
+          <span class="lab-card__time">10 min</span>
+          <code class="lab-card__slug">labs/n-plus-one-queries</code>
+        </div>
+        <h2 class="lab-card__title"><span class="lang-hi">JPA N+1 Query Storm</span><span class="lang-en">JPA N+1 Query Storm</span></h2>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--break"><span class="lang-hi">Kya toot-ta hai:</span><span class="lang-en">What breaks:</span></strong>
+          <p><span class="lang-hi">10 orders load karne ke baad loop me lazy order.getItems() chalne se 1 ki jagah 1 + 10 = 11 SQL queries database par girte hain.</span><span class="lang-en">Iterating lazy order.getItems() across 10 orders triggers 1 + 10 = 11 separate SQL round-trips instead of one joined query.</span></p>
+        </div>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--fix"><span class="lang-hi">Kya theek karna hai:</span><span class="lang-en">What to fix:</span></strong>
+          <p><span class="lang-hi">OrderRepo.findAllOrders() par @EntityGraph(attributePaths = &quot;items&quot;) lagao taaki sab ek JOIN query me aaye.</span><span class="lang-en">Add @EntityGraph(attributePaths = &quot;items&quot;) on OrderRepo.findAllOrders() to fetch orders and items in a single SQL query.</span></p>
+        </div>
+        <div class="lab-card__actions">
+          <a class="btn" href="https://github.com/abhishek2k21/iwilllearn/tree/main/labs/n-plus-one-queries" target="_blank" rel="noopener"><span class="lang-hi">GitHub lab kholo ↗</span><span class="lang-en">Open lab on GitHub ↗</span></a>
+          <a class="btn btn--ghost" href="../course/spring/spring-data-jpa/"><span class="lang-hi">Chapter: Spring Data JPA</span><span class="lang-en">Chapter: Spring Data JPA</span></a>
+        </div>
+      </article><article class="lab-card" data-glow>
+        <div class="lab-card__meta">
+          <span class="lab-card__num">#03</span>
+          <span class="lab-card__badge lab-card__badge--mid"><span class="lang-hi">Madhyam</span><span class="lang-en">Intermediate</span></span>
+          <span class="lab-card__time">15 min</span>
+          <code class="lab-card__slug">labs/half-open-circuit-breaker</code>
+        </div>
+        <h2 class="lab-card__title"><span class="lang-hi">Stuck HALF_OPEN Circuit Breaker</span><span class="lang-en">Stuck HALF_OPEN Circuit Breaker</span></h2>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--break"><span class="lang-hi">Kya toot-ta hai:</span><span class="lang-en">What breaks:</span></strong>
+          <p><span class="lang-hi">HALF_OPEN probe call me exception aate hi halfOpenPermit.release() skip ho jata hai — permit hamesha 0 reh jata hai aur healthy hone ke baad bhi service 503 deti rehti hai.</span><span class="lang-en">An exception during a HALF_OPEN probe skips halfOpenPermit.release(), leaking the permit forever and locking the service in HTTP 503.</span></p>
+        </div>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--fix"><span class="lang-hi">Kya theek karna hai:</span><span class="lang-en">What to fix:</span></strong>
+          <p><span class="lang-hi">Probe execution ko try/finally me wrap karo taaki har outcome par halfOpenPermit.release() pakka chale.</span><span class="lang-en">Wrap the HALF_OPEN probe in try/finally so halfOpenPermit.release() always runs even when the downstream call throws.</span></p>
+        </div>
+        <div class="lab-card__actions">
+          <a class="btn" href="https://github.com/abhishek2k21/iwilllearn/tree/main/labs/half-open-circuit-breaker" target="_blank" rel="noopener"><span class="lang-hi">GitHub lab kholo ↗</span><span class="lang-en">Open lab on GitHub ↗</span></a>
+          <a class="btn btn--ghost" href="../course/system-design/circuit-breaker/"><span class="lang-hi">Chapter: Circuit Breaker</span><span class="lang-en">Chapter: Circuit Breaker</span></a>
+        </div>
+      </article><article class="lab-card" data-glow>
+        <div class="lab-card__meta">
+          <span class="lab-card__num">#04</span>
+          <span class="lab-card__badge lab-card__badge--mid"><span class="lang-hi">Madhyam</span><span class="lang-en">Intermediate</span></span>
+          <span class="lab-card__time">15 min</span>
+          <code class="lab-card__slug">labs/redis-cache-stampede</code>
+        </div>
+        <h2 class="lab-card__title"><span class="lang-hi">Redis Cache Stampede (Thundering Herd)</span><span class="lang-en">Redis Cache Stampede (Thundering Herd)</span></h2>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--break"><span class="lang-hi">Kya toot-ta hai:</span><span class="lang-en">What breaks:</span></strong>
+          <p><span class="lang-hi">Hot key expire hote hi 30 concurrent requests ek saath cache miss dekh kar slow DB query chala deti hain (dbHits ≈ 30).</span><span class="lang-en">When hot:product expires, 30 concurrent requests all see a cache miss simultaneously and hammer the slow DB loader (dbHits ≈ 30).</span></p>
+        </div>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--fix"><span class="lang-hi">Kya theek karna hai:</span><span class="lang-en">What to fix:</span></strong>
+          <p><span class="lang-hi">Redis SET NX short lock (setIfAbsent + finally delete) lagao taaki sirf ek thread DB se rebuild kare aur baaki cached value padhein.</span><span class="lang-en">Acquire a short Redis SET NX lock (setIfAbsent + finally delete) so one request rebuilds the cache while peers read the refreshed key.</span></p>
+        </div>
+        <div class="lab-card__actions">
+          <a class="btn" href="https://github.com/abhishek2k21/iwilllearn/tree/main/labs/redis-cache-stampede" target="_blank" rel="noopener"><span class="lang-hi">GitHub lab kholo ↗</span><span class="lang-en">Open lab on GitHub ↗</span></a>
+          <a class="btn btn--ghost" href="../course/system-design/caching/"><span class="lang-hi">Chapter: System Design: Caching</span><span class="lang-en">Chapter: System Design: Caching</span></a>
+        </div>
+      </article><article class="lab-card" data-glow>
+        <div class="lab-card__meta">
+          <span class="lab-card__num">#05</span>
+          <span class="lab-card__badge lab-card__badge--mid"><span class="lang-hi">Madhyam</span><span class="lang-en">Intermediate</span></span>
+          <span class="lab-card__time">15 min</span>
+          <code class="lab-card__slug">labs/thread-pool-queue-saturation</code>
+        </div>
+        <h2 class="lab-card__title"><span class="lang-hi">Unbounded Thread-Pool Queue Saturation</span><span class="lang-en">Unbounded Thread-Pool Queue Saturation</span></h2>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--break"><span class="lang-hi">Kya toot-ta hai:</span><span class="lang-en">What breaks:</span></strong>
+          <p><span class="lang-hi">2 worker threads ke pichhe unbounded LinkedBlockingQueue&lt;&gt;() saare 40 slow tasks chupchap jama kar leta hai — backpressure zero, latency aur heap sky-high.</span><span class="lang-en">An unbounded LinkedBlockingQueue&lt;&gt;() behind 2 threads silently queues 40 slow tasks (rejected=0), inflating tail latency and memory without backpressure.</span></p>
+        </div>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--fix"><span class="lang-hi">Kya theek karna hai:</span><span class="lang-en">What to fix:</span></strong>
+          <p><span class="lang-hi">Queue ko bound karo (new LinkedBlockingQueue&lt;&gt;(10)) aur ThreadPoolExecutor.AbortPolicy() se overload par turant fail-fast 503 do.</span><span class="lang-en">Bound the work queue with new LinkedBlockingQueue&lt;&gt;(10) and ThreadPoolExecutor.AbortPolicy() to fail fast under overload.</span></p>
+        </div>
+        <div class="lab-card__actions">
+          <a class="btn" href="https://github.com/abhishek2k21/iwilllearn/tree/main/labs/thread-pool-queue-saturation" target="_blank" rel="noopener"><span class="lang-hi">GitHub lab kholo ↗</span><span class="lang-en">Open lab on GitHub ↗</span></a>
+          <a class="btn btn--ghost" href="../course/java-concurrency/executor-service/"><span class="lang-hi">Chapter: ExecutorService &amp; Pools</span><span class="lang-en">Chapter: ExecutorService &amp; Pools</span></a>
+        </div>
+      </article><article class="lab-card" data-glow>
+        <div class="lab-card__meta">
+          <span class="lab-card__num">#06</span>
+          <span class="lab-card__badge lab-card__badge--hard"><span class="lang-hi">Gehra</span><span class="lang-en">Advanced</span></span>
+          <span class="lab-card__time">20 min</span>
+          <code class="lab-card__slug">labs/db-deadlock-lock-ordering</code>
+        </div>
+        <h2 class="lab-card__title"><span class="lang-hi">PostgreSQL Deadlock from Lock Ordering</span><span class="lang-en">PostgreSQL Deadlock from Lock Ordering</span></h2>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--break"><span class="lang-hi">Kya toot-ta hai:</span><span class="lang-en">What breaks:</span></strong>
+          <p><span class="lang-hi">Transfer 1→2 pehle row 1 phir row 2 lock karta hai, aur concurrent 2→1 ulte order me — PostgreSQL SQLSTATE 40P01 deadlock dekar transaction abort kar deta hai.</span><span class="lang-en">Concurrent transfers 1→2 and 2→1 run SELECT ... FOR UPDATE in opposite row order, triggering PostgreSQL deadlock 40P01.</span></p>
+        </div>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--fix"><span class="lang-hi">Kya theek karna hai:</span><span class="lang-en">What to fix:</span></strong>
+          <p><span class="lang-hi">SELECT ... FOR UPDATE se pehle account IDs ko ascending sort karo (ids.sort(Long::compareTo)) taaki har transaction same lock order follow kare.</span><span class="lang-en">Sort account IDs in canonical ascending order (ids.sort(Long::compareTo)) before acquiring SELECT ... FOR UPDATE row locks.</span></p>
+        </div>
+        <div class="lab-card__actions">
+          <a class="btn" href="https://github.com/abhishek2k21/iwilllearn/tree/main/labs/db-deadlock-lock-ordering" target="_blank" rel="noopener"><span class="lang-hi">GitHub lab kholo ↗</span><span class="lang-en">Open lab on GitHub ↗</span></a>
+          <a class="btn btn--ghost" href="../course/sql/transactions-acid/"><span class="lang-hi">Chapter: SQL: Transactions &amp; ACID</span><span class="lang-en">Chapter: SQL: Transactions &amp; ACID</span></a>
+        </div>
+      </article><article class="lab-card" data-glow>
+        <div class="lab-card__meta">
+          <span class="lab-card__num">#07</span>
+          <span class="lab-card__badge lab-card__badge--easy"><span class="lang-hi">Shuruat</span><span class="lang-en">Beginner</span></span>
+          <span class="lab-card__time">10 min</span>
+          <code class="lab-card__slug">labs/jwt-clock-skew</code>
+        </div>
+        <h2 class="lab-card__title"><span class="lang-hi">JWT 401 Outage from Clock Skew</span><span class="lang-en">JWT 401 Outage from Clock Skew</span></h2>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--break"><span class="lang-hi">Kya toot-ta hai:</span><span class="lang-en">What breaks:</span></strong>
+          <p><span class="lang-hi">Validator container ki ghadi auth issuer se +45s aage hai aur leeway 0s hai — bilkul fresh 30s TTL wale tokens turant 401 token expired ho jate hain.</span><span class="lang-en">A +45s clock drift on the validator node with zero leeway causes freshly minted 30s JWTs to fail immediately with HTTP 401 token expired.</span></p>
+        </div>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--fix"><span class="lang-hi">Kya theek karna hai:</span><span class="lang-en">What to fix:</span></strong>
+          <p><span class="lang-hi">Expiry check me bounded clock-skew leeway jodo (validatorNow &gt; exp + 60) taaki chhote NTP drift par valid tokens reject na hon.</span><span class="lang-en">Allow a bounded 60-second clock-skew leeway on expiry validation (validatorNow &gt; exp + LEEWAY_SECONDS).</span></p>
+        </div>
+        <div class="lab-card__actions">
+          <a class="btn" href="https://github.com/abhishek2k21/iwilllearn/tree/main/labs/jwt-clock-skew" target="_blank" rel="noopener"><span class="lang-hi">GitHub lab kholo ↗</span><span class="lang-en">Open lab on GitHub ↗</span></a>
+          <a class="btn btn--ghost" href="../course/spring/security-jwt/"><span class="lang-hi">Chapter: Spring Security &amp; JWT</span><span class="lang-en">Chapter: Spring Security &amp; JWT</span></a>
+        </div>
+      </article><article class="lab-card" data-glow>
+        <div class="lab-card__meta">
+          <span class="lab-card__num">#08</span>
+          <span class="lab-card__badge lab-card__badge--hard"><span class="lang-hi">Gehra</span><span class="lang-en">Advanced</span></span>
+          <span class="lab-card__time">20 min</span>
+          <code class="lab-card__slug">labs/kafka-consumer-rebalance</code>
+        </div>
+        <h2 class="lab-card__title"><span class="lang-hi">Kafka Consumer Rebalance Storm</span><span class="lang-en">Kafka Consumer Rebalance Storm</span></h2>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--break"><span class="lang-hi">Kya toot-ta hai:</span><span class="lang-en">What breaks:</span></strong>
+          <p><span class="lang-hi">Ek poll me 20 records × 400ms = 8s lagte hain jabki max.poll.interval.ms sirf 3000ms hai — broker consumer ko dead maan kar group se nikal deta hai aur offset kabhi commit nahi hota.</span><span class="lang-en">Processing 20 records × 400ms = 8s exceeds max.poll.interval.ms (3000ms), causing endless coordinator eviction/rebalance loops and zero committed offsets.</span></p>
+        </div>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--fix"><span class="lang-hi">Kya theek karna hai:</span><span class="lang-en">What to fix:</span></strong>
+          <p><span class="lang-hi">Batch chhota rakho (max-poll-records: 5) aur max.poll.interval.ms: 30000 badhao taaki poll budget hamesha worst-case batch se bada rahe.</span><span class="lang-en">Lower max-poll-records: 5 and raise max.poll.interval.ms: 30000 so worst-case batch time fits comfortably inside the poll budget.</span></p>
+        </div>
+        <div class="lab-card__actions">
+          <a class="btn" href="https://github.com/abhishek2k21/iwilllearn/tree/main/labs/kafka-consumer-rebalance" target="_blank" rel="noopener"><span class="lang-hi">GitHub lab kholo ↗</span><span class="lang-en">Open lab on GitHub ↗</span></a>
+          <a class="btn btn--ghost" href="../course/nosql-kafka/kafka-consumer-groups/"><span class="lang-hi">Chapter: Kafka Consumer Groups</span><span class="lang-en">Chapter: Kafka Consumer Groups</span></a>
+        </div>
+      </article></div>
+    </section>
+    <aside class="capture-box" data-capture-box>
+      <div class="capture-box__copy">
+        <p class="kicker"><span class="lang-hi">Doubts &amp; Discussion</span><span class="lang-en">Doubts &amp; Discussion</span></p>
+        <h3><span class="lang-hi">Kahin atak gaye? Seedha doubt poochho</span><span class="lang-en">Stuck on a concept or code snippet? Ask a doubt</span></h3>
+        <p class="muted"><span class="lang-hi">Prefilled form khulega jisme chapter link, tumhara doubt, aur tumne kya try kiya pehle se tayyar milega.</span><span class="lang-en">Opens a prefilled form with the page link, your doubt, and what you tried.</span></p>
+      </div>
+      <div class="capture-box__actions">
+        <a class="btn" data-doubt-link href="https://github.com/abhishek2k21/iwilllearn/issues/new?title=Doubt%3A%20Break%20%26%20Fix%20Labs&amp;body=Chapter%20link%3A%20https%3A%2F%2Fabhishek2k21.github.io%2Fiwilllearn%2Flabs%2F%0A%0AMy%20doubt%3A%0A%0A%0AWhat%20I%20tried%3A%0A%0A" target="_blank" rel="noopener"><span class="lang-hi">Doubt poochho</span><span class="lang-en">Ask a doubt</span></a>
+        <p class="capture-box__note muted"><span class="lang-hi">GitHub issue form khulega — GitHub login zaroori hai.</span><span class="lang-en">Opens GitHub issue form — GitHub login needed.</span></p>
+      </div>
+    </aside>
+    </main>
+  </div>
+  <footer class="foot">
+    <div class="foot__inner">
+      <div>
+        <p>Abhishek Kumar · Learn</p>
+        <p><span class="lang-hi">Roz ka blog aur Java backend notes simple Hinglish mein.</span><span class="lang-en">Daily blog and Java backend notes in plain English.</span></p>
+      </div>
+      <p><a href="../../">Portfolio</a> · <a href="../blog/feed.xml">RSS</a></p>
+    </div>
+  </footer>
+  <script src="../assets/site.js?v=dcdf23c7" defer></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="hi-Latn" data-title-hi="Kafka consumer busy dikhta hai, par offset zero par atka hai — Blog" data-title-en="A busy Kafka consumer making zero committed progress — Blog" data-desc-hi="Jab batch processing ka time max.poll.interval.ms se bada ho jaaye, consumer rebalance loop mein phans jaata hai." data-desc-en="When batch processing time exceeds max.poll.interval.ms, the consumer loops forever without committing offsets.">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("learn-theme"); } catch (error) { saved = null; }
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      else if (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+      var lang = null;
+      try { lang = localStorage.getItem("learn-lang"); } catch (error) { lang = null; }
+      var english = lang === "en";
+      if (english) document.documentElement.setAttribute("data-lang", "en");
+      document.documentElement.lang = english ? "en" : "hi-Latn";
+      if (document.documentElement.getAttribute("data-chapter") === "true") {
+        var side = null;
+        try { side = localStorage.getItem("learn-sidebar"); } catch (error) { side = null; }
+        if (side === "hidden") document.documentElement.classList.add("sidebar-hidden");
+      }
+    })();
+  </script>
+  <title>Kafka consumer busy dikhta hai, par offset zero par atka hai — Blog</title>
+  <meta name="description" content="Jab batch processing ka time max.poll.interval.ms se bada ho jaaye, consumer rebalance loop mein phans jaata hai.">
+  <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/blog/2026-12-29-kafka-poll-budget/">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta property="og:locale" content="hi_IN">
+  <meta property="og:locale:alternate" content="en_IN">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kafka consumer busy dikhta hai, par offset zero par atka hai — Blog">
+  <meta property="og:description" content="Jab batch processing ka time max.poll.interval.ms se bada ho jaaye, consumer rebalance loop mein phans jaata hai.">
+  <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/blog/2026-12-29-kafka-poll-budget/">
+  <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <meta property="og:site_name" content="Learn · Abhishek Kumar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kafka consumer busy dikhta hai, par offset zero par atka hai — Blog">
+  <meta name="twitter:description" content="Jab batch processing ka time max.poll.interval.ms se bada ho jaaye, consumer rebalance loop mein phans jaata hai.">
+  <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Kafka consumer busy dikhta hai, par offset zero par atka hai — Blog","description":"Jab batch processing ka time max.poll.interval.ms se bada ho jaaye, consumer rebalance loop mein phans jaata hai.","url":"https://abhishek2k21.github.io/iwilllearn/blog/2026-12-29-kafka-poll-budget/","mainEntityOfPage":"https://abhishek2k21.github.io/iwilllearn/blog/2026-12-29-kafka-poll-budget/","inLanguage":["hi-Latn","en"],"author":{"@type":"Person","name":"Abhishek Kumar"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://abhishek2k21.github.io/iwilllearn/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://abhishek2k21.github.io/iwilllearn/blog/"},{"@type":"ListItem","position":3,"name":"Kafka consumer busy dikhta hai, par offset zero par atka hai","item":"https://abhishek2k21.github.io/iwilllearn/blog/2026-12-29-kafka-poll-budget/"}]}]}</script>
+  <script>
+    (function () {
+      var english = document.documentElement.getAttribute("data-lang") === "en";
+      var title = document.documentElement.getAttribute(english ? "data-title-en" : "data-title-hi");
+      if (title) document.title = title;
+      var desc = document.querySelector('meta[name="description"]');
+      var descText = document.documentElement.getAttribute(english ? "data-desc-en" : "data-desc-hi");
+      if (desc && descText) desc.setAttribute("content", descText);
+      function setMeta(selector, value) {
+        var node = document.querySelector(selector);
+        if (node && value) node.setAttribute("content", value);
+      }
+      setMeta('meta[property="og:title"]', title);
+      setMeta('meta[property="og:description"]', descText);
+      setMeta('meta[name="twitter:title"]', title);
+      setMeta('meta[name="twitter:description"]', descText);
+    })();
+  </script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css?v=00e20132">
+  <link rel="alternate" type="application/rss+xml" title="Abhishek Kumar — Daily Blog" href="../feed.xml">
+</head>
+<body>
+  <a class="skip" href="#main"><span class="lang-hi">Seedha content pe</span><span class="lang-en">Skip to content</span></a>
+  <div class="backdrop" data-backdrop hidden></div>
+  <header class="top">
+    <div class="top__inner">
+      <a class="brand" href="../../">
+        <span class="brand__mark">AK</span>
+        <span>
+          <span class="brand__name">Learn</span>
+          <span class="brand__sub">Abhishek Kumar</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Learn"><a href="../../">Home</a><a href="../../blog/" aria-current="page">Blog</a><a href="../../course/">Course</a><a href="../../labs/">Labs</a><a href="../../cram/">Cram</a><a href="../../search/">Search</a></nav>
+      <div class="top__tools">
+        <form class="header-search" data-header-search data-index="../../search-index.json" data-root="../../" role="search">
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
+          <span class="header-search__field">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
+            <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
+          </span>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
+        </form>
+        <a class="tool portfolio-link" href="../../../">Portfolio</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
+        </div>
+        <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
+        <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <p class="side-label">Site</p>
+      <ul class="side-links"><li><a href="../../">Home</a></li><li><a href="../../blog/" aria-current="page">Blog</a></li><li><a href="../../course/">Course</a></li><li><a href="../../labs/">Labs</a></li><li><a href="../../cram/">Cram</a></li><li><a href="../../search/">Search</a></li></ul>
+      <p class="side-label"><span class="lang-hi">Path</span><span class="lang-en">Tracks</span></p><ul class="chapter-nav"><li><a href="../../#track-sde">SDE</a></li><li><a href="../../#track-sdet">SDET</a></li><li><a href="../../#track-frontend">Frontend</a></li><li><a href="../../#track-devops">DevOps</a></li><li><a href="../../#track-career">Career</a></li></ul>
+    </aside>
+    <main id="main" tabindex="-1">
+      <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
+      <article class="doc">
+      <p class="kicker">Blog</p>
+      <h1><span class="lang-hi">Kafka consumer busy dikhta hai, par offset zero par atka hai</span><span class="lang-en">A busy Kafka consumer making zero committed progress</span></h1>
+      <ul class="meta">
+        <li><time datetime="2026-12-29">29 December 2026</time></li>
+        <li>1 min read</li>
+        <li><a class="tag" href="../../search/?tag=kafka">kafka</a> <a class="tag" href="../../search/?tag=system-design">system-design</a></li>
+      </ul>
+      
+      
+      <div class="prose lang-hi"><p>Aaj ka hisaab <a href="../../course/nosql-kafka/kafka-consumer-groups/">Kafka Consumer Groups</a> se hai. Maan lo ek poll mein <code>max-poll-records: 20</code> aate hain aur har record <code>400 ms</code> leta hai. Poora batch khatam karne mein <code>20 × 400 ms = 8 second</code> lagenge.</p>
+<p>Agar <code>max.poll.interval.ms: 3000</code> (3 second) set hai, to 3 second baad broker coordinator sochta hai ki consumer mar gaya. Woh partition revoke karke rebalance chala deta hai. Jab listener 8 second baad batch khatam karke offset commit karne jaata hai, tab tak woh group se nikal chuka hota hai — commit fail, aur wahi 20 records dobara deliver hote hain.</p>
+<p>Logs mein consumer din bhar kaam karta dikhta hai, par committed offset ek kadam aage nahi badhta. Rule seedha hai: <code>max.poll.records × worst-case record latency</code> hamesha <code>max.poll.interval.ms</code> se kaafi chhota hona chahiye.</p></div>
+      <div class="prose lang-en"><p>Today's math comes from <a href="../../course/nosql-kafka/kafka-consumer-groups/">Kafka Consumer Groups</a>. Suppose one poll fetches <code>max-poll-records: 20</code> and each record takes <code>400 ms</code> against a slow downstream service. Finishing the batch takes <code>20 × 400 ms = 8 seconds</code>.</p>
+<p>If <code>max.poll.interval.ms</code> is <code>3000</code> (3 seconds), the group coordinator expels the consumer after 3 seconds and triggers a rebalance. By the time the listener finishes at 8 seconds, it no longer owns the partition — the batch offset never commits, and the exact same 20 records arrive again.</p>
+<p>In dashboards and logs the worker looks busy all day, yet lag never drops. Keep one invariant clear: <code>max.poll.records × worst-case per-record time</code> must fit comfortably inside <code>max.poll.interval.ms</code>.</p></div>
+      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../2026-12-30-integer-cache-200/"><span>Newer</span><strong>127 barabar hai, par 200 barabar kyun nahi?</strong></a><a class="pager__next" href="../2026-12-28-hikaricp-tx-boundary/"><span>Older</span><strong>@Transactional ke andar slow HTTP call pool kyun kha jaata hai</strong></a></nav>
+    </article>
+    </main>
+  </div>
+  <footer class="foot">
+    <div class="foot__inner">
+      <div>
+        <p>Abhishek Kumar · Learn</p>
+        <p><span class="lang-hi">Roz ka blog aur Java backend notes simple Hinglish mein.</span><span class="lang-en">Daily blog and Java backend notes in plain English.</span></p>
+      </div>
+      <p><a href="../../../">Portfolio</a> · <a href="../../blog/feed.xml">RSS</a></p>
+    </div>
+  </footer>
+  <script src="../../assets/site.js?v=dcdf23c7" defer></script>
+</body>
+</html>

@@ -18,7 +18,7 @@ import { checkFoodOrder, checkJava, checkJs, checkSql, checkSyntax, ensureH2, en
 import { DRAFT, ROOT, SKIP_JAVA, SRC } from "./tools/build/config.mjs";
 import { codeKindOf, duplicateCompanyCards, hasRunnableCode, validateChapter } from "./tools/build/content-lint.mjs";
 import { parseBlocks, parseFrontMatter } from "./tools/build/markdown.mjs";
-import { assignIds, cleanGenerated, courseStatus, headingsOf, loadChapter, loadPosts, loadSyllabus, missingSitemapFiles, oneTrackSidebar, plainText, renderBlogIndex, renderChapter, renderCourseIndex, renderCram, renderFeed, renderHome, renderPost, renderSearch, renderSection, renderSitemap, seoReport, sitemapPaths, trackNav, withSidebar, wordCount, writePage } from "./tools/build/renderer.mjs";
+import { assignIds, cleanGenerated, courseStatus, headingsOf, loadChapter, loadPosts, loadSyllabus, missingSitemapFiles, oneTrackSidebar, plainText, renderBlogIndex, renderChapter, renderCourseIndex, renderCram, renderFeed, renderHome, renderLabs, renderPost, renderSearch, renderSection, renderSitemap, seoReport, sitemapPaths, trackNav, withSidebar, wordCount, writePage } from "./tools/build/renderer.mjs";
 import { checkSearchRanking, generatedVisualErrors, localLinkErrors } from "./tools/build/search.mjs";
 
 async function main() {
@@ -355,6 +355,7 @@ async function main() {
   writePage("course/index.html", withSidebar(renderCourseIndex(sections), trackNav(sections, 1)));
   writePage("search/index.html", withSidebar(renderSearch(), trackNav(sections, 1)));
   writePage("cram/index.html", withSidebar(renderCram(), trackNav(sections, 1)));
+  writePage("labs/index.html", withSidebar(renderLabs(), trackNav(sections, 1)));
 
   for (const section of sections) {
     const page = withSidebar(renderSection(section), oneTrackSidebar(sections, 2, section.trackId, section.id, ""));

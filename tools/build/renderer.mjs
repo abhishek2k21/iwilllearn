@@ -847,8 +847,9 @@ export function layout({ title, description: rawDescription, titleEn, descriptio
     ["home", "Home", ""],
     ["blog", "Blog", "blog/"],
     ["course", "Course", "course/"],
-    ["search", "Search", "search/"],
+    ["labs", "Labs", "labs/"],
     ["cram", "Cram", "cram/"],
+    ["search", "Search", "search/"],
   ];
   const topLinks = nav
     .map(([id, label, href]) => {
@@ -983,7 +984,7 @@ export function writePage(relPath, html) {
 }
 
 export function sitemapPaths(sections, posts) {
-  const paths = ["", "course/", "blog/", "cram/"];
+  const paths = ["", "course/", "blog/", "cram/", "labs/"];
   for (const post of posts) paths.push(`blog/${post.slug}/`);
   for (const section of sections) {
     if (courseStatus(section) === "soon") continue;
@@ -1199,15 +1200,24 @@ export function analyticsTags() {
   return parts.length ? `\n  ${parts.join("\n  ")}` : "";
 }
 
-export function captureBanner(compact = false) {
+export function doubtIssueUrl({ pagePath = "", titleHint = "" } = {}) {
+  const pageUrl = `${SITE_URL}${pagePath}`;
+  const issueTitle = titleHint ? `Doubt: ${titleHint}` : "Doubt: ";
+  const issueBody = `Chapter link: ${pageUrl}\n\nMy doubt:\n\n\nWhat I tried:\n\n`;
+  return `${COMMUNITY_URL}/new?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(issueBody)}`;
+}
+
+export function captureBanner(compact = false, context = {}) {
+  const issueHref = doubtIssueUrl(context);
   return `<aside class="capture-box${compact ? " capture-box--compact" : ""}" data-capture-box>
       <div class="capture-box__copy">
-        <p class="kicker"><span class="lang-hi">Free Study Group & Cheat Sheets</span><span class="lang-en">Free Study Group & Cheat Sheets</span></p>
-        <h3><span class="lang-hi">Roz ke Java, System Design, aur Interview notes ek jagah</span><span class="lang-en">Daily Java, System Design, and Interview notes in one place</span></h3>
-        <p class="muted"><span class="lang-hi">Doubts poochho, weekly cheat sheets pao, aur peer group ke saath streak banao.</span><span class="lang-en">Ask doubts, grab weekly cheat sheets, and keep your study streak going with peers.</span></p>
+        <p class="kicker"><span class="lang-hi">Doubts &amp; Discussion</span><span class="lang-en">Doubts &amp; Discussion</span></p>
+        <h3><span class="lang-hi">Kahin atak gaye? Seedha doubt poochho</span><span class="lang-en">Stuck on a concept or code snippet? Ask a doubt</span></h3>
+        <p class="muted"><span class="lang-hi">Prefilled form khulega jisme chapter link, tumhara doubt, aur tumne kya try kiya pehle se tayyar milega.</span><span class="lang-en">Opens a prefilled form with the page link, your doubt, and what you tried.</span></p>
       </div>
       <div class="capture-box__actions">
-        <a class="btn" href="${esc(COMMUNITY_URL)}" target="_blank" rel="noopener"><span class="lang-hi">Doubt poochho</span><span class="lang-en">Ask a doubt</span></a>
+        <a class="btn" data-doubt-link href="${esc(issueHref)}" target="_blank" rel="noopener"><span class="lang-hi">Doubt poochho</span><span class="lang-en">Ask a doubt</span></a>
+        <p class="capture-box__note muted"><span class="lang-hi">GitHub issue form khulega — GitHub login zaroori hai.</span><span class="lang-en">Opens GitHub issue form — GitHub login needed.</span></p>
       </div>
     </aside>`;
 }
@@ -1310,7 +1320,7 @@ export function renderHome(sections, posts, stats = {}) {
     { label: "System Design", href: "course/system-design/" },
     { label: "Redis Rate Limiter", href: "course/system-design/rate-limiter-design/" },
     { label: "PostgreSQL & SQL", href: "course/sql/" },
-    { label: "Break & Fix Docker Labs", href: "https://github.com/abhishek2k21/iwilllearn/tree/main/labs", ext: true },
+    { label: "Break & Fix Docker Labs", href: "labs/" },
     { label: "30-Min Interview Cram", href: "cram/" },
     { label: "Docker & Compose", href: "course/docker/" },
     { label: "Kubernetes", href: "course/kubernetes/" },
@@ -1383,12 +1393,18 @@ export function renderHome(sections, posts, stats = {}) {
       return `<section${idAttr}><h3>${esc(trackLabel(track))}</h3><ul class="track-courses">${items}</ul></section>`;
     })
     .join("");
-  const latest = posts[0]
-    ? `<article class="block home-blog-card" data-glow data-reveal><h2><span class="lang-hi">Blog ka naya post</span><span class="lang-en">Latest from the blog</span></h2>
-        <ul class="post-list"><li><a href="blog/${esc(posts[0].slug)}/">
-          <time datetime="${esc(posts[0].date)}">${esc(formatDate(posts[0].date))}</time>
-          <span><strong><span class="lang-hi">${esc(posts[0].title)}</span><span class="lang-en">${esc(posts[0].enTitle || posts[0].title)}</span></strong><span><span class="lang-hi">${esc(posts[0].description)}</span><span class="lang-en">${esc(posts[0].enDescription || posts[0].description)}</span></span></span>
-        </a></li></ul></article>`
+  const latestPosts = posts.slice(0, 3);
+  const latest = latestPosts.length
+    ? `<section class="home-blog-section" data-reveal aria-label="Latest blog posts">
+        <div class="home-blog-head">
+          <div>
+            <p class="kicker">Blog</p>
+            <h2><span class="lang-hi">Blog ke naye posts</span><span class="lang-en">Latest from the blog</span></h2>
+          </div>
+          <a class="btn btn--ghost" href="blog/"><span class="lang-hi">Saare posts →</span><span class="lang-en">All posts →</span></a>
+        </div>
+        <div class="blog-grid">${latestPosts.map((post) => blogCardHtml(post, 0, "blog/")).join("")}</div>
+      </section>`
     : "";
   const diffCards = `<section class="diff-section" aria-label="Platform differentiators" data-reveal>
       <div class="diff-grid">
@@ -1407,10 +1423,10 @@ export function renderHome(sections, posts, stats = {}) {
           <strong>Interview Mode</strong>
           <span>${bi("90-second timer + Junior vs Senior phrasing.", "90-second senior prompt + Junior vs Senior reveal.")}</span>
         </a>
-        <a class="diff-card" data-glow href="https://github.com/abhishek2k21/iwilllearn/tree/main/labs" target="_blank" rel="noopener">
+        <a class="diff-card" data-glow href="labs/">
           <span class="diff-card__eyebrow">04 · Production Bugs</span>
           <strong>Break &amp; Fix Labs</strong>
-          <span>${bi("HikariCP, N+1, aur HALF_OPEN Docker labs.", "Reproduce & fix real HikariCP, N+1, and breaker bugs.")}</span>
+          <span>${bi("8 real production bugs Docker me reproduce aur fix karo.", "Reproduce & fix 8 real production bugs in Docker.")}</span>
         </a>
         <a class="diff-card" data-glow href="cram/">
           <span class="diff-card__eyebrow">05 · Personalized</span>
@@ -1462,7 +1478,7 @@ export function renderHome(sections, posts, stats = {}) {
       ${roadmap}
     </details>
     ${latest}
-    <div data-reveal>${captureBanner(false)}</div>`;
+    <div data-reveal>${captureBanner(false, { pagePath: "", titleHint: "" })}</div>`;
   const sidebar = trackNav(sections, 0);
   return withSidebar(
     layout({
@@ -1480,19 +1496,59 @@ export function renderHome(sections, posts, stats = {}) {
   );
 }
 
-export function renderBlogIndex(posts) {
-  const items = posts
-    .map((post) => `<li><a href="${esc(post.slug)}/">
+export function blogCardHtml(post, depth, hrefPrefix = "") {
+  const mins = readingTime(post.enWords || post.words);
+  const postHref = `${hrefPrefix}${post.slug}/`;
+  return `<article class="blog-card" data-glow>
+      <div class="blog-card__meta">
         <time datetime="${esc(post.date)}">${esc(formatDate(post.date))}</time>
-        <span><strong><span class="lang-hi">${esc(post.title)}</span><span class="lang-en">${esc(post.enTitle || post.title)}</span></strong><span><span class="lang-hi">${esc(post.description)}</span><span class="lang-en">${esc(post.enDescription || post.description)}</span> · ${readingTime(post.enWords || post.words)} min</span></span>
-      </a></li>`)
-    .join("");
-  const main = `<header class="page-head">
-      <p class="kicker">Blog</p>
-      <h1><span class="lang-hi">Roz ke notes</span><span class="lang-en">Daily notes</span></h1>
-      <p class="lede"><span class="lang-hi">Newest post pehle. Har post ek markdown file hai. RSS feed bhi hai.</span><span class="lang-en">Newest post first. Each post is one markdown file. There is an RSS feed too.</span></p>
+        <span aria-hidden="true">·</span>
+        <span>${bi(`${mins} min padhai`, `${mins} min read`)}</span>
+      </div>
+      <h3 class="blog-card__title"><a class="blog-card__link" href="${esc(postHref)}"><span class="lang-hi">${esc(post.title)}</span><span class="lang-en">${esc(post.enTitle || post.title)}</span></a></h3>
+      <p class="blog-card__desc"><span class="lang-hi">${esc(post.description)}</span><span class="lang-en">${esc(post.enDescription || post.description)}</span></p>
+      <div class="blog-card__tags">${tagsHtml(post.tags || [], depth)}</div>
+    </article>`;
+}
+
+export function renderBlogIndex(posts) {
+  const featured = posts[0];
+  const rest = posts.slice(1);
+  const featuredMins = featured ? readingTime(featured.enWords || featured.words) : 1;
+  const featuredHtml = featured
+    ? `<article class="blog-featured" data-glow>
+        <div class="blog-featured__top">
+          <span class="blog-featured__pill">${bi("Naya post", "Latest post")}</span>
+          <div class="blog-card__meta">
+            <time datetime="${esc(featured.date)}">${esc(formatDate(featured.date))}</time>
+            <span aria-hidden="true">·</span>
+            <span>${bi(`${featuredMins} min padhai`, `${featuredMins} min read`)}</span>
+          </div>
+        </div>
+        <h2 class="blog-featured__title"><a class="blog-featured__link" href="${esc(featured.slug)}/"><span class="lang-hi">${esc(featured.title)}</span><span class="lang-en">${esc(featured.enTitle || featured.title)}</span></a></h2>
+        <p class="blog-featured__desc"><span class="lang-hi">${esc(featured.description)}</span><span class="lang-en">${esc(featured.enDescription || featured.description)}</span></p>
+        <div class="blog-featured__foot">
+          <div class="blog-card__tags">${tagsHtml(featured.tags || [], 1)}</div>
+          <a class="btn" href="${esc(featured.slug)}/"><span class="lang-hi">Post padho →</span><span class="lang-en">Read post →</span></a>
+        </div>
+      </article>`
+    : "";
+  const gridHtml = rest.length
+    ? `<section class="blog-more" aria-label="Earlier blog posts">
+        <h2 class="blog-more__heading"><span class="lang-hi">Pichhle notes</span><span class="lang-en">Earlier notes</span></h2>
+        <div class="blog-grid">${rest.map((post) => blogCardHtml(post, 1, "")).join("")}</div>
+      </section>`
+    : "";
+  const main = `<header class="page-head blog-head-row">
+      <div>
+        <p class="kicker">Blog</p>
+        <h1><span class="lang-hi">Roz ke backend notes</span><span class="lang-en">Daily backend notes</span></h1>
+        <p class="lede"><span class="lang-hi">Ek chhota, seedha engineering note — Java, Spring Boot, SQL, Kafka, aur production bugs par.</span><span class="lang-en">Short, direct engineering notes on Java, Spring Boot, SQL, Kafka, and production bugs.</span></p>
+      </div>
+      <a class="tool" href="feed.xml">RSS Feed</a>
     </header>
-    <ul class="post-list">${items}</ul>`;
+    ${featuredHtml}
+    ${gridHtml}`;
   return layout({
     title: "Blog — Learn",
     description: "Abhishek Kumar ke roz ke learning posts.",
@@ -1799,7 +1855,12 @@ export function renderChapter(section, chapter, index) {
   const quizHtml = isOpen
     ? `<section class="quiz-box" data-chapter-quiz data-chapter-id="${esc(`${section.id}/${chapter.slug}`)}" aria-label="Chapter quick quiz" hidden></section>`
     : "";
-  const captureHtml = isOpen ? captureBanner(true) : "";
+  const captureHtml = isOpen
+    ? captureBanner(true, {
+        pagePath: `course/${section.id}/${chapter.slug}/`,
+        titleHint: `${section.title} — ${chapter.enTitle || chapter.title}`,
+      })
+    : "";
   const main = `<article class="doc">
       ${readingTools(section, chapter)}
       <h1><span class="lang-hi">${esc(chapter.title)}</span><span class="lang-en">${esc(chapter.enTitle || chapter.title)}</span></h1>
@@ -1875,10 +1936,227 @@ export function renderCram() {
   });
 }
 
+export const LABS_CATALOG = [
+  {
+    slug: "hikaricp-pool-exhaustion",
+    titleHi: "HikariCP Connection Pool Exhaustion",
+    titleEn: "HikariCP Connection Pool Exhaustion",
+    diffHi: "Madhyam",
+    diffEn: "Intermediate",
+    diffKey: "mid",
+    time: "15 min",
+    breaksHi: "Pool size sirf 2 hai aur @Transactional method ke andar 1.8s ka slow wait connection daba kar baith jata hai — parallel requests 1200ms me SQLTransientConnectionException throw karti hain.",
+    breaksEn: "A 2-connection pool holds DB connections across a 1.8s wait inside @Transactional, causing concurrent requests to fail with SQLTransientConnectionException after 1200ms.",
+    fixHi: "application.yml me maximum-pool-size: 20 aur connection-timeout: 5000 set karo (aur external calls ko @Transactional se bahar rakho).",
+    fixEn: "Raise maximum-pool-size: 20 and connection-timeout: 5000 in application.yml (and keep slow external waits outside @Transactional).",
+    chapter: "spring/h2-and-postgres",
+    chapterLabelHi: "Spring: H2 & Postgres",
+    chapterLabelEn: "Spring: H2 & Postgres",
+  },
+  {
+    slug: "n-plus-one-queries",
+    titleHi: "JPA N+1 Query Storm",
+    titleEn: "JPA N+1 Query Storm",
+    diffHi: "Shuruat",
+    diffEn: "Beginner",
+    diffKey: "easy",
+    time: "10 min",
+    breaksHi: "10 orders load karne ke baad loop me lazy order.getItems() chalne se 1 ki jagah 1 + 10 = 11 SQL queries database par girte hain.",
+    breaksEn: "Iterating lazy order.getItems() across 10 orders triggers 1 + 10 = 11 separate SQL round-trips instead of one joined query.",
+    fixHi: "OrderRepo.findAllOrders() par @EntityGraph(attributePaths = \"items\") lagao taaki sab ek JOIN query me aaye.",
+    fixEn: "Add @EntityGraph(attributePaths = \"items\") on OrderRepo.findAllOrders() to fetch orders and items in a single SQL query.",
+    chapter: "spring/spring-data-jpa",
+    chapterLabelHi: "Spring Data JPA",
+    chapterLabelEn: "Spring Data JPA",
+  },
+  {
+    slug: "half-open-circuit-breaker",
+    titleHi: "Stuck HALF_OPEN Circuit Breaker",
+    titleEn: "Stuck HALF_OPEN Circuit Breaker",
+    diffHi: "Madhyam",
+    diffEn: "Intermediate",
+    diffKey: "mid",
+    time: "15 min",
+    breaksHi: "HALF_OPEN probe call me exception aate hi halfOpenPermit.release() skip ho jata hai — permit hamesha 0 reh jata hai aur healthy hone ke baad bhi service 503 deti rehti hai.",
+    breaksEn: "An exception during a HALF_OPEN probe skips halfOpenPermit.release(), leaking the permit forever and locking the service in HTTP 503.",
+    fixHi: "Probe execution ko try/finally me wrap karo taaki har outcome par halfOpenPermit.release() pakka chale.",
+    fixEn: "Wrap the HALF_OPEN probe in try/finally so halfOpenPermit.release() always runs even when the downstream call throws.",
+    chapter: "system-design/circuit-breaker",
+    chapterLabelHi: "Circuit Breaker",
+    chapterLabelEn: "Circuit Breaker",
+  },
+  {
+    slug: "redis-cache-stampede",
+    titleHi: "Redis Cache Stampede (Thundering Herd)",
+    titleEn: "Redis Cache Stampede (Thundering Herd)",
+    diffHi: "Madhyam",
+    diffEn: "Intermediate",
+    diffKey: "mid",
+    time: "15 min",
+    breaksHi: "Hot key expire hote hi 30 concurrent requests ek saath cache miss dekh kar slow DB query chala deti hain (dbHits ≈ 30).",
+    breaksEn: "When hot:product expires, 30 concurrent requests all see a cache miss simultaneously and hammer the slow DB loader (dbHits ≈ 30).",
+    fixHi: "Redis SET NX short lock (setIfAbsent + finally delete) lagao taaki sirf ek thread DB se rebuild kare aur baaki cached value padhein.",
+    fixEn: "Acquire a short Redis SET NX lock (setIfAbsent + finally delete) so one request rebuilds the cache while peers read the refreshed key.",
+    chapter: "system-design/caching",
+    chapterLabelHi: "System Design: Caching",
+    chapterLabelEn: "System Design: Caching",
+  },
+  {
+    slug: "thread-pool-queue-saturation",
+    titleHi: "Unbounded Thread-Pool Queue Saturation",
+    titleEn: "Unbounded Thread-Pool Queue Saturation",
+    diffHi: "Madhyam",
+    diffEn: "Intermediate",
+    diffKey: "mid",
+    time: "15 min",
+    breaksHi: "2 worker threads ke pichhe unbounded LinkedBlockingQueue<>() saare 40 slow tasks chupchap jama kar leta hai — backpressure zero, latency aur heap sky-high.",
+    breaksEn: "An unbounded LinkedBlockingQueue<>() behind 2 threads silently queues 40 slow tasks (rejected=0), inflating tail latency and memory without backpressure.",
+    fixHi: "Queue ko bound karo (new LinkedBlockingQueue<>(10)) aur ThreadPoolExecutor.AbortPolicy() se overload par turant fail-fast 503 do.",
+    fixEn: "Bound the work queue with new LinkedBlockingQueue<>(10) and ThreadPoolExecutor.AbortPolicy() to fail fast under overload.",
+    chapter: "java-concurrency/executor-service",
+    chapterLabelHi: "ExecutorService & Pools",
+    chapterLabelEn: "ExecutorService & Pools",
+  },
+  {
+    slug: "db-deadlock-lock-ordering",
+    titleHi: "PostgreSQL Deadlock from Lock Ordering",
+    titleEn: "PostgreSQL Deadlock from Lock Ordering",
+    diffHi: "Gehra",
+    diffEn: "Advanced",
+    diffKey: "hard",
+    time: "20 min",
+    breaksHi: "Transfer 1→2 pehle row 1 phir row 2 lock karta hai, aur concurrent 2→1 ulte order me — PostgreSQL SQLSTATE 40P01 deadlock dekar transaction abort kar deta hai.",
+    breaksEn: "Concurrent transfers 1→2 and 2→1 run SELECT ... FOR UPDATE in opposite row order, triggering PostgreSQL deadlock 40P01.",
+    fixHi: "SELECT ... FOR UPDATE se pehle account IDs ko ascending sort karo (ids.sort(Long::compareTo)) taaki har transaction same lock order follow kare.",
+    fixEn: "Sort account IDs in canonical ascending order (ids.sort(Long::compareTo)) before acquiring SELECT ... FOR UPDATE row locks.",
+    chapter: "sql/transactions-acid",
+    chapterLabelHi: "SQL: Transactions & ACID",
+    chapterLabelEn: "SQL: Transactions & ACID",
+  },
+  {
+    slug: "jwt-clock-skew",
+    titleHi: "JWT 401 Outage from Clock Skew",
+    titleEn: "JWT 401 Outage from Clock Skew",
+    diffHi: "Shuruat",
+    diffEn: "Beginner",
+    diffKey: "easy",
+    time: "10 min",
+    breaksHi: "Validator container ki ghadi auth issuer se +45s aage hai aur leeway 0s hai — bilkul fresh 30s TTL wale tokens turant 401 token expired ho jate hain.",
+    breaksEn: "A +45s clock drift on the validator node with zero leeway causes freshly minted 30s JWTs to fail immediately with HTTP 401 token expired.",
+    fixHi: "Expiry check me bounded clock-skew leeway jodo (validatorNow > exp + 60) taaki chhote NTP drift par valid tokens reject na hon.",
+    fixEn: "Allow a bounded 60-second clock-skew leeway on expiry validation (validatorNow > exp + LEEWAY_SECONDS).",
+    chapter: "spring/security-jwt",
+    chapterLabelHi: "Spring Security & JWT",
+    chapterLabelEn: "Spring Security & JWT",
+  },
+  {
+    slug: "kafka-consumer-rebalance",
+    titleHi: "Kafka Consumer Rebalance Storm",
+    titleEn: "Kafka Consumer Rebalance Storm",
+    diffHi: "Gehra",
+    diffEn: "Advanced",
+    diffKey: "hard",
+    time: "20 min",
+    breaksHi: "Ek poll me 20 records × 400ms = 8s lagte hain jabki max.poll.interval.ms sirf 3000ms hai — broker consumer ko dead maan kar group se nikal deta hai aur offset kabhi commit nahi hota.",
+    breaksEn: "Processing 20 records × 400ms = 8s exceeds max.poll.interval.ms (3000ms), causing endless coordinator eviction/rebalance loops and zero committed offsets.",
+    fixHi: "Batch chhota rakho (max-poll-records: 5) aur max.poll.interval.ms: 30000 badhao taaki poll budget hamesha worst-case batch se bada rahe.",
+    fixEn: "Lower max-poll-records: 5 and raise max.poll.interval.ms: 30000 so worst-case batch time fits comfortably inside the poll budget.",
+    chapter: "nosql-kafka/kafka-consumer-groups",
+    chapterLabelHi: "Kafka Consumer Groups",
+    chapterLabelEn: "Kafka Consumer Groups",
+  },
+];
+
+export function renderLabs() {
+  const cards = LABS_CATALOG.map((lab, idx) => {
+    const num = String(idx + 1).padStart(2, "0");
+    const ghUrl = `https://github.com/abhishek2k21/iwilllearn/tree/main/labs/${lab.slug}`;
+    const chapUrl = `../course/${lab.chapter}/`;
+    return `<article class="lab-card" data-glow>
+        <div class="lab-card__meta">
+          <span class="lab-card__num">#${num}</span>
+          <span class="lab-card__badge lab-card__badge--${esc(lab.diffKey)}">${bi(lab.diffHi, lab.diffEn)}</span>
+          <span class="lab-card__time">${esc(lab.time)}</span>
+          <code class="lab-card__slug">labs/${esc(lab.slug)}</code>
+        </div>
+        <h2 class="lab-card__title"><span class="lang-hi">${esc(lab.titleHi)}</span><span class="lang-en">${esc(lab.titleEn)}</span></h2>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--break">${bi("Kya toot-ta hai:", "What breaks:")}</strong>
+          <p><span class="lang-hi">${esc(lab.breaksHi)}</span><span class="lang-en">${esc(lab.breaksEn)}</span></p>
+        </div>
+        <div class="lab-card__row">
+          <strong class="lab-card__label lab-card__label--fix">${bi("Kya theek karna hai:", "What to fix:")}</strong>
+          <p><span class="lang-hi">${esc(lab.fixHi)}</span><span class="lang-en">${esc(lab.fixEn)}</span></p>
+        </div>
+        <div class="lab-card__actions">
+          <a class="btn" href="${esc(ghUrl)}" target="_blank" rel="noopener"><span class="lang-hi">GitHub lab kholo ↗</span><span class="lang-en">Open lab on GitHub ↗</span></a>
+          <a class="btn btn--ghost" href="${esc(chapUrl)}"><span class="lang-hi">Chapter: ${esc(lab.chapterLabelHi)}</span><span class="lang-en">Chapter: ${esc(lab.chapterLabelEn)}</span></a>
+        </div>
+      </article>`;
+  }).join("");
+
+  const main = `<header class="page-head">
+      <p class="kicker">Break &amp; Fix Production Labs</p>
+      <h1><span class="lang-hi">Tooti service chalao. Logs dekho. 2 line me theek karo.</span><span class="lang-en">Run a broken service. Watch it fail. Fix it in 2 lines.</span></h1>
+      <p class="lede"><span class="lang-hi">8 asli backend production outages jinhe tum apne laptop par reproduce aur fix kar sakte ho — HikariCP pool timeout, N+1 queries, stuck circuit breaker, Redis stampede, thread-pool queue saturation, Postgres deadlock, JWT clock skew, aur Kafka rebalance loop.</span><span class="lang-en">8 real backend production failures you can reproduce and fix locally — HikariCP pool exhaustion, JPA N+1, stuck circuit breaker, Redis stampede, thread-pool saturation, Postgres deadlock, JWT clock skew, and Kafka rebalance loops.</span></p>
+    </header>
+    <aside class="labs-note" aria-label="Docker requirement">
+      <strong><span class="lang-hi">Chalane ke liye kya chahiye (Docker zaroori hai)</span><span class="lang-en">What you need locally (Docker required)</span></strong>
+      <p><span class="lang-hi">Ye labs asli Spring Boot 3, PostgreSQL 16, Redis 7, aur Kafka containers chalate hain — isliye laptop par <strong>Docker Desktop / Docker Engine</strong> (<code>docker compose</code>), <code>git</code>, aur <code>bash</code> + <code>curl</code> hona chahiye. Alag se Java/JDK install karne ki zaroorat nahi hai.</span><span class="lang-en">Each lab boots real Spring Boot 3, PostgreSQL 16, Redis 7, or Kafka containers — so you need <strong>Docker Desktop / Docker Engine</strong> (<code>docker compose</code>), <code>git</code>, and <code>bash</code> + <code>curl</code>. No local JDK installation is needed.</span></p>
+    </aside>
+    <section class="labs-guide" aria-label="How to run a lab">
+      <h2 class="labs-guide__heading"><span class="lang-hi">Har lab 4 step me kaise chalayein</span><span class="lang-en">How every lab works in 4 steps</span></h2>
+      <ol class="labs-steps">
+        <li class="labs-step">
+          <span class="labs-step__num">1</span>
+          <strong><span class="lang-hi">Clone karo aur lab chuno</span><span class="lang-en">Clone &amp; enter a lab</span></strong>
+          <p><span class="lang-hi">Repo clone karke kisi bhi <code>labs/&lt;slug&gt;</code> folder me jao.</span><span class="lang-en">Clone the repo and <code>cd</code> into any <code>labs/&lt;slug&gt;</code> directory.</span></p>
+          <code>cd iwilllearn/labs/n-plus-one-queries</code>
+        </li>
+        <li class="labs-step">
+          <span class="labs-step__num">2</span>
+          <strong><span class="lang-hi">Bug reproduce karo (FAIL)</span><span class="lang-en">Reproduce the bug (FAIL)</span></strong>
+          <p><span class="lang-hi">Container uthao aur verifier chalao — toote code par <code>FAIL</code> aur asli error dikhega.</span><span class="lang-en">Boot the stack and run the verifier — broken code exits with <code>FAIL</code> and real metrics/logs.</span></p>
+          <code>docker compose -f docker-compose.lab.yml up --build -d &amp;&amp; ./verify.sh</code>
+        </li>
+        <li class="labs-step">
+          <span class="labs-step__num">3</span>
+          <strong><span class="lang-hi">1–2 line ka fix lagao</span><span class="lang-en">Apply the 1–2 line fix</span></strong>
+          <p><span class="lang-hi">Logs padho, khud 2 line badlo (ya atakne par <code>README.md</code> hints / <code>fix.patch</code> dekho).</span><span class="lang-en">Inspect the logs, edit the 1–2 broken lines yourself (or peek at <code>README.md</code> hints / <code>fix.patch</code>).</span></p>
+          <code>git diff</code>
+        </li>
+        <li class="labs-step">
+          <span class="labs-step__num">4</span>
+          <strong><span class="lang-hi">PASS verify karo aur band karo</span><span class="lang-en">Verify PASS &amp; clean up</span></strong>
+          <p><span class="lang-hi">Rebuild karke <code>./verify.sh</code> se <code>PASS</code> dekho, phir volumes hata kar container band kar do.</span><span class="lang-en">Rebuild, confirm <code>./verify.sh</code> prints <code>PASS</code>, then tear down containers cleanly.</span></p>
+          <code>docker compose -f docker-compose.lab.yml up --build -d &amp;&amp; ./verify.sh &amp;&amp; docker compose -f docker-compose.lab.yml down -v</code>
+        </li>
+      </ol>
+    </section>
+    <section class="labs-catalog" aria-label="8 Break and Fix labs">
+      <div class="labs-grid">${cards}</div>
+    </section>
+    ${captureBanner(false, { pagePath: "labs/", titleHint: "Break & Fix Labs" })}`;
+
+  return layout({
+    title: "Break & Fix Labs — Learn",
+    description: "8 Docker Break & Fix production backend failure labs: HikariCP, N+1, circuit breaker, Redis stampede, thread pool, deadlock, JWT skew, Kafka.",
+    titleEn: "Break & Fix Labs — Learn",
+    descriptionEn: "8 hands-on Docker Break & Fix backend labs: HikariCP, JPA N+1, circuit breaker, Redis stampede, thread pool, deadlock, JWT skew, and Kafka.",
+    depth: 1,
+    active: "labs",
+    path: "labs/",
+    ogType: "website",
+    breadcrumbs: [{ name: "Home", path: "" }, { name: "Labs", path: "labs/" }],
+    main,
+  });
+}
+
 export function cleanGenerated() {
   for (const relPath of ["index.html", "search-index.json", "course", "blog", "search", "cram", "assets"]) {
     fs.rmSync(path.join(ROOT, relPath), { recursive: true, force: true });
   }
+  fs.rmSync(path.join(ROOT, "labs", "index.html"), { force: true });
 }
 
 export function loadSyllabus() {

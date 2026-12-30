@@ -4,7 +4,35 @@
     <title>Abhishek Kumar — Daily Blog</title>
     <link>https://abhishek2k21.github.io/iwilllearn/blog/</link>
     <description>Daily learning notes in simple Hinglish.</description>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>127 barabar hai, par 200 barabar kyun nahi?</title>
+      <link>https://abhishek2k21.github.io/iwilllearn/blog/2026-12-30-integer-cache-200/</link>
+      <guid>https://abhishek2k21.github.io/iwilllearn/blog/2026-12-30-integer-cache-200/</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Integer cache sirf -128 se 127 tak reference share karta hai; uske bahar == false deta hai.</description>
+      <category>java</category>
+      <category>jvm</category>
+    </item>
+    <item>
+      <title>Kafka consumer busy dikhta hai, par offset zero par atka hai</title>
+      <link>https://abhishek2k21.github.io/iwilllearn/blog/2026-12-29-kafka-poll-budget/</link>
+      <guid>https://abhishek2k21.github.io/iwilllearn/blog/2026-12-29-kafka-poll-budget/</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Jab batch processing ka time max.poll.interval.ms se bada ho jaaye, consumer rebalance loop mein phans jaata hai.</description>
+      <category>kafka</category>
+      <category>system-design</category>
+    </item>
+    <item>
+      <title>@Transactional ke andar slow HTTP call pool kyun kha jaata hai</title>
+      <link>https://abhishek2k21.github.io/iwilllearn/blog/2026-12-28-hikaricp-tx-boundary/</link>
+      <guid>https://abhishek2k21.github.io/iwilllearn/blog/2026-12-28-hikaricp-tx-boundary/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>SQL query 2 ms leti hai, par transaction ke andar 1.8 s payment wait HikariCP pool ko bhookha maar deta hai.</description>
+      <category>spring</category>
+      <category>postgres</category>
+      <category>hikaricp</category>
+    </item>
     <item>
       <title>Beech wala number 5 tha</title>
       <link>https://abhishek2k21.github.io/iwilllearn/blog/2026-12-07-mid-is-five/</link>
