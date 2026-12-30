@@ -169,6 +169,24 @@ It prints `Meera`. The pattern `value instanceof String name` checks the type an
 `Integer.valueOf(4)` is not a `String`, so the pattern fails and the `else` block prints `other`. `name` is out of scope in `else` because the check did not prove `value` is a `String`.
 :::
 
+:::fix
+Task: Fix the pattern `instanceof` flow-scoping bug so `name` is bound in the `if` branch and `MEERA` prints.
+Hint: Remove the `!` negation so `if (!(payload instanceof String name))` becomes `if (payload instanceof String name)`.
+Why: With `!(payload instanceof String name)`, the `if` body runs only when the type check failed, so `name` is out of scope and fails to compile.
+Expected: MEERA
+Code:
+public class FixPatternScope {
+  public static void main(String[] args) {
+    Object payload = "meera";
+    if (!(payload instanceof String name)) {
+      System.out.println(name.toUpperCase());
+    } else {
+      System.out.println("OTHER");
+    }
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

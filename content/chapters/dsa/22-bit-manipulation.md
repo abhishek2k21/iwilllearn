@@ -24,6 +24,14 @@ Doosri file do kaam karti hai: `13` ki bits `1101` hain isliye set bits (jo `1` 
 
 Bit ek `int` ke binary form mein `0` ya `1` hota hai. AND (`&`) bit tab rakhta hai jab dono sides par `1` ho, OR (`|`) tab rakhta hai jab kisi ek side par `1` ho, aur XOR (`^`) tab rakhta hai jab dono sides alag hon. `n & 1` aakhri bit deta hai, aur `n & (n - 1)` sabse neeche wali set bit hataata hai—jisse positive power of two ek hi baar mein `0` ban jaati hai. Chhota example `5 & 3` hai, jiska jawab `1` hai.
 
+:::check
+Q: Expression `n > 0 && (n & (n - 1)) == 0` positive power of two ko `O(1)` mein kaise pehchanta hai?
+- [x] Power of two mein sirf ek `1` bit hota hai, aur `n & (n - 1)` us akele lowest set bit ko clear karke `0` bana deta hai
+- [ ] `n - 1` har bit ko left shift karke double kar deta hai
+- [ ] `&` dono numbers ka decimal jod nikaalta hai
+Why: `n & (n - 1)` sabse daayen wale `1` bit ko `0` karta hai; positive number tabhi `0` banta hai jab usmein ek hi set bit ho.
+:::
+
 ## Example
 
 Brute force number ko binary string bana kar characters ginta hai. Better loop number ko right shift karta hai aur `n & 1` jodta hai, jo bina string banaye `O(bits)` mein chalta hai. Optimal power-of-two test ek `O(1)` expression hai: `n > 0 && (n & (n - 1)) == 0`. Yahi bit tricks parity, lowest set bit, ya XOR se missing number nikaalne mein loop ki jagah leti hain.
@@ -126,6 +134,14 @@ XOR alag columns rakhta hai, isliye `5 ^ 3` print `6` hai.
 `-1` mein two's complement ke saare `32` bits `1` hote hain; har step `n & 1` (`1`) jodta hai aur `n >>>= 1` left se `0` bharta hai, isliye `32` steps ke baad `n` zero hota hai aur `bits(-1)` `32` print karta hai.
 `8` hai `1000`, ek bit, isliye power test true print karta hai.
 `6` hai `110`, do bits, isliye test false print karta hai.
+
+:::check
+Q: Array `{7, 3, 5, 3, 7}` ke saare elements ko `0` ke saath XOR (`^`) karne par final result kya aata hai?
+- [ ] `0`
+- [ ] `25`
+- [x] `5`
+Why: `x ^ x = 0` se `7 ^ 7` aur `3 ^ 3` cancel hokar `0` ban jaate hain, aur `0 ^ 5 = 5` akela number bachta hai (`O(n)` time, `O(1)` space).
+:::
 
 ## Common mistakes
 

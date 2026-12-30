@@ -30,6 +30,14 @@ lane: i = 1 | 2 | 4 | j = 4
 lane: i = 2 | 4 | j = 4
 :::
 
+:::check
+Q: Sorted array par opposite-end pair sum mein jab `a[i] + a[j] < target` ho, to kaun sa pointer badalta hai aur kyun?
+- [x] `i++`, kyunki `a[i]` sabse bade bache hue partner `a[j]` ke saath bhi target se chhota pad gaya
+- [ ] `j--`, kyunki right side hamesha pehle chhoti hoti hai
+- [ ] Dono `i++` aur `j--` ek saath, palindrome ki tarah
+Why: Sorted order mein `a[j]` sabse bada available number hai, isliye `a[i]` kisi aur chhote partner ke saath target tak nahi pahunch sakta.
+:::
+
 ## Example
 
 Brute matlab pehla slow tarika—yahan nested loop se har pair check karna, jo `O(n²)` sums leta hai. Better matlab steps ginna: sorted order mein har step ek aisa end chhod deta hai jo jawab mein nahi ho sakta. Optimal matlab tight family ka naam bolna, jaise `O(n)` time aur `O(1)` extra space—aur palindrome check bhi bina extra string ke isi `O(n)` shape mein chalta hai.
@@ -163,6 +171,14 @@ public class RemoveDupesDemo {
 ## Dry run
 
 `{1, 2, 4, 7}` par target `6` ke liye `1 + 7 = 8`, `1 + 4 = 5`, aur `2 + 4 = 6` (`true`); `10` par `false`. `level` `true` aur `java` `false` deta hai, jabki `RemoveDupesDemo` `{1, 1, 2, 2, 3}` ki unique length `3` (`1, 2, 3`) lautaata hai.
+
+:::check
+Q: Sorted array `{1, 1, 2, 3, 3}` par `RemoveDupesDemo.removeDuplicates` kya length return karta hai?
+- [ ] `5`
+- [ ] `2`
+- [x] `3`
+Why: `slow` sirf tab likhta aur badhta hai jab `a[fast] != a[fast - 1]`, isliye aage `{1, 2, 3}` bante hain aur `slow = 3` laut-ta hai.
+:::
 
 ## Common mistakes
 

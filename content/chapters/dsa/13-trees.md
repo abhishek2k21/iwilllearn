@@ -35,6 +35,14 @@ node: 3 | 3 | 1
 node: 4 | 4 | 2
 :::
 
+:::check
+Q: `n` nodes aur height `h` wale binary tree par recursive DFS traversals (preorder, inorder, postorder) ki time aur call-stack space complexity kya hoti hai?
+- [x] `O(n)` time, `O(h)` stack space
+- [ ] `O(n log n)` time, `O(1)` stack space
+- [ ] `O(h)` time, `O(n)` stack space
+Why: Har node ek baar visit hota hai (`O(n)` time), aur call stack ek waqt par root se current leaf tak zyada se zyada `h` frames rakhta hai.
+:::
+
 ## Example
 
 Brute matlab seedha tarika jo sahi jawab deta hai chahe slow ho ya extra jagah le—yahan parent dhoondhne ke liye har node par poora tree scan karna. Better aur optimal teen depth-first orders aur level order hain, jahan har walk har node ko ek baar milta hai (`O(n)` time). Depth-first recursion `O(h)` stack space leti hai (`h` height hai), jabki level order queue use karta hai jo wide level par `O(n)` space le sakti hai.
@@ -234,6 +242,14 @@ public class TreeMetrics {
 Lesson tree mein root `1` hai, left `2`, right `3`, aur `2` ka left `4` hai. Preorder `1 2 4 3`, inorder `4 2 1 3`, aur postorder `4 2 3 1` print karta hai. `pre(n.left, sb)` jaise recursive calls missing child par `null` ke saath chalte hain aur base case `if (n == null) return;` unhe safely handle karta hai.
 
 Level order `1 2 3 4` print karta hai kyunki `1` ke dono children `3` se pehle queue mein lagte hain, aur `if (root == null) return "";` khali tree par `ArrayDeque` ko `NullPointerException` dene se bachata hai. Height `3` nodes aur diameter `3` edges (`4-2-1-3`) hai.
+
+:::check
+Q: Tree jahan root `1`, left `2`, right `3`, aur `2` ka right child `5` ho, uska inorder traversal kya print karega?
+- [ ] `1 2 5 3`
+- [ ] `5 2 3 1`
+- [x] `2 5 1 3`
+Why: Inorder (`left, node, right`) mein `2` ka left `null` hai, isliye pehle `2`, phir uska right `5`, phir root `1`, aur aakhir mein `3` aata hai.
+:::
 
 ## Common mistakes
 

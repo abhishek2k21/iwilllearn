@@ -157,6 +157,22 @@ Why: Zero-arg constructor bina input ke naya object deta hai, jo `Supplier.get()
 `Aman` aur uske baad `Meera`.
 :::
 
+:::fix
+Task: Method call syntax ko sahi method reference mein badlo taaki `"meera"` uppercase hokar `MEERA` print ho.
+Hint: Method reference mein dot aur parentheses nahi lagte; `String.toUpperCase()` ki jagah `String::toUpperCase` likho.
+Why: `String.toUpperCase()` turant method call karne ki koshish karta hai aur compile fail hota hai, jabki `String::toUpperCase` `Function<String, String>` reference deta hai.
+Expected: MEERA
+Code:
+import java.util.function.Function;
+
+public class FixMethodRef {
+  public static void main(String[] args) {
+    Function<String, String> shout = String.toUpperCase();
+    System.out.println(shout.apply("meera"));
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -184,6 +184,22 @@ Why: Java `record` automatically sabhi components ko compare karne wala `equals(
 `false`, phir `86`.
 :::
 
+:::fix
+Task: `Card` record par galat JavaBean getter call theek karo taaki `Meera:86` print ho.
+Hint: Record accessor mein `get` prefix nahi lagta; `card.getName()` ki jagah `card.name()` call karo.
+Why: `record Card(String name, int score)` component ke exact naam se `name()` aur `score()` generate karta hai, `getName()` nahi.
+Expected: Meera:86
+Code:
+public class FixRecordAccessor {
+  record Card(String name, int score) {}
+
+  public static void main(String[] args) {
+    Card card = new Card("Meera", 86);
+    System.out.println(card.getName() + ":" + card.score());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -209,6 +209,23 @@ Why: `ordinal()` returns the zero-based declaration position (`0` for the first 
 `40`. `main` cannot call `new Meal(10)` because enum constructors are private.
 :::
 
+:::fix
+Task: Fix the comparison between `String` `"PAID"` and enum constant `Status.PAID` so `true` prints.
+Hint: An enum constant never equals a `String`; use `Status.PAID == Status.valueOf(raw)` or `Status.PAID.name().equals(raw)`.
+Why: `Enum.equals` returns `false` for any non-`Status` argument because `Status` and `String` are distinct types; `valueOf(raw)` or `name()` compares matching types.
+Expected: true
+Code:
+public class FixEnumCompare {
+  enum Status { PENDING, PAID, CANCELLED }
+
+  public static void main(String[] args) {
+    String raw = "PAID";
+    boolean paid = Status.PAID.equals(raw);
+    System.out.println(paid);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

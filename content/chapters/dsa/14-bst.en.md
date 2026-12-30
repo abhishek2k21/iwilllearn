@@ -39,6 +39,14 @@ node: 6 | 6 | 3
 node: 14 | 14 | 10
 :::
 
+:::check
+Q: If sorted keys `1, 2, 3, 4, 5` are inserted one by one into an unbalanced BST, what does worst-case search time become?
+- [ ] `O(1)`
+- [x] `O(n)`
+- [ ] `O(log n)`
+Why: Each larger key attaches to the right, forming a skewed chain of height `h = n`, turning `O(h)` search into `O(n)`.
+:::
+
 ## Example
 
 Brute means scanning every node in `O(n)` while ignoring BST order. Better and optimal search, insert, and minimum follow comparisons in `O(h)` time—about `log n` on a balanced tree, or `n` on sorted inserts. Optimal delete fixes one node, whereas rebuilding the whole tree is brute repair.
@@ -328,6 +336,14 @@ true
 ## Dry run
 
 `5, 2, 8, 1` prints `1 2 5 8`, search `8` is `true`, and `3` is `false`. Minimum prints `1` then `7`. Delete prints `1 2 3 5 7 8 9`, `2 3 5 7 8 9`, `2 3 5 7 9`, and `3 5 7 9` twice. `BstExtras` builds `{5, 2, 8, 1, 3}`, confirms `isValid` is `true`, finds the `3`rd (`3`) and `1`st (`1`) smallest keys via `kthSmallest`, and finds `lca(root, 1, 3) = 2` (assuming both keys exist in the BST).
+
+:::check
+Q: Why does `BstExtras.isValid` pass `(min, max)` bounds down instead of only checking `left.value < n.value < right.value`?
+- [x] A node deeper inside the left subtree could beat its parent yet still illegally exceed an ancestor above it
+- [ ] Leaf nodes in a BST must always hold `0`
+- [ ] Inorder traversal visits the right subtree before the left subtree
+Why: The BST invariant is global across whole subtrees; `(min, max)` ancestor bounds catch deep violations that local parent-child checks miss.
+:::
 
 ## Common mistakes
 

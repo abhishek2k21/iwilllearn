@@ -918,17 +918,32 @@
     });
     document.querySelectorAll("[data-course-progress]").forEach(function (node) {
       var ids = (node.getAttribute("data-chapters") || "").split(",").filter(Boolean);
+      var total = ids.length;
       var count = ids.filter(function (id) { return done.indexOf(id) !== -1; }).length;
-      var hi = count + " / " + ids.length + " ho gaye";
-      var en = count + " / " + ids.length + " done";
-      node.innerHTML = english
-        ? '<span class="lang-en">' + en + "</span>"
-        : '<span class="lang-hi">' + hi + "</span>";
-      var meter = node.nextElementSibling && node.nextElementSibling.querySelector("[data-course-meter]");
+      var pct = total ? Math.round((count / total) * 100) : 0;
+      var hi = count + " / " + total + " ho gaye";
+      var en = count + " / " + total + " done";
+      var countEl = node.querySelector(".progress-count");
+      var pctEl = node.querySelector("[data-course-pct]");
+      if (countEl) {
+        countEl.innerHTML = '<span class="lang-hi">' + hi + '</span><span class="lang-en">' + en + "</span>";
+      } else {
+        node.innerHTML = english
+          ? '<span class="lang-en">' + en + " · " + pct + "%</span>"
+          : '<span class="lang-hi">' + hi + " · " + pct + "%</span>";
+      }
+      if (pctEl) {
+        pctEl.textContent = pct + "%";
+        pctEl.classList.toggle("is-active", count > 0);
+      }
+      var wrap = node.parentElement;
+      var meter = (wrap && wrap.querySelector("[data-course-meter]")) || (node.nextElementSibling && node.nextElementSibling.querySelector("[data-course-meter]"));
       if (meter) {
-        var pct = ids.length ? Math.round((count / ids.length) * 100) : 0;
         meter.style.width = pct + "%";
-        meter.parentElement.setAttribute("aria-valuenow", String(count));
+        if (meter.parentElement) {
+          meter.parentElement.setAttribute("aria-valuenow", String(count));
+          meter.parentElement.setAttribute("data-pct", String(pct));
+        }
       }
     });
     document.querySelectorAll("[data-continue-course]").forEach(function (cont) {

@@ -32,6 +32,14 @@ Across our 5 students, 3 courses, and 6 enrollments, four reports demonstrate ho
 3. **CTE + `ROW_NUMBER()`:** Finds each student's highest-fee course without collapsing ties unpredictably.
 4. **`LEFT JOIN` + `COUNT(col)`:** Counts enrollments per course safely (even if a course has zero enrollments, `COUNT(e.student_id)` returns `0` instead of `1`).
 
+:::check
+Q: What is required so foreign keys on `enroll` are actually enforced across both MySQL InnoDB and SQLite?
+- [x] Declare table-level `FOREIGN KEY (student_id) REFERENCES student(id)` (since MySQL silently ignores inline column-level `REFERENCES`) and run `PRAGMA foreign_keys = ON;` on each SQLite connection.
+- [ ] Use inline `student_id INT REFERENCES student(id)`, which both MySQL and SQLite enforce by default without extra configuration.
+- [ ] Replace foreign keys with `CHECK (student_id > 0)`.
+Why: MySQL parses and silently ignores inline column-level `REFERENCES` clauses, requiring table-level `FOREIGN KEY` on InnoDB, while SQLite requires `PRAGMA foreign_keys = ON;`.
+:::
+
 ## Example
 
 All four queries below run on 5 students, 3 courses, and these 6 `enroll` rows, using table-level `FOREIGN KEY` constraints so the DDL works cleanly across SQLite, PostgreSQL, and MySQL InnoDB:
@@ -220,6 +228,14 @@ In Query 2, Bengaluru (`Neha 60`) runs to `60`. Chennai orders `Meera 10`, `Arun
 In Query 3, Meera has two enrollments (`Java` at `40`, `SQL` at `10`). `ROW_NUMBER()` assigns `rn = 1` to `Java` (`40`), so the outer `WHERE rn = 1` keeps `Meera|Java|40`.
 
 In Query 4, `LEFT JOIN` + `COUNT(e.student_id)` counts non-null `student_id` matches per course, returning `2` seats for `DSA`, `Java`, and `SQL` (and `0` if a fourth course had no enrollments).
+
+:::check
+Q: If a fourth course `'OS'` has `0` enrollments, what do `COUNT(*)` versus `COUNT(e.student_id)` return for `'OS'` in `course c LEFT JOIN enroll e ON e.course_id = c.id GROUP BY c.id, c.title`?
+- [ ] Both return `0`.
+- [x] `COUNT(*)` returns `1`, whereas `COUNT(e.student_id)` returns `0`.
+- [ ] `COUNT(*)` returns `0`, whereas `COUNT(e.student_id)` returns `NULL`.
+Why: `LEFT JOIN` emits one `NULL`-padded row for unmatched `'OS'`; `COUNT(*)` counts that row as `1`, whereas `COUNT(e.student_id)` ignores `NULL` and returns `0`.
+:::
 
 ## Common mistakes
 

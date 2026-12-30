@@ -39,6 +39,14 @@ link: 0 | 2 | 4
 link: 2 | 3 | 1
 :::
 
+:::check
+Q: Why can Dijkstra produce a wrong shortest path when a graph contains negative edge weights?
+- [ ] Java's `PriorityQueue` cannot store negative numbers
+- [x] Dijkstra assumes the popped minimum `d` is final, whereas a later negative edge could reduce that total further
+- [ ] Dijkstra does not work on directed graphs
+Why: Non-negative edges never shrink a path total, whereas a negative edge discovered later can undercut an already-settled vertex.
+:::
+
 ## Example
 
 There are three ways. Brute means the direct way that still gives the right answer, even when it is slow or uses extra memory. Better means a cheaper step toward that same answer. Optimal means the cheapest correct way for this problem.
@@ -237,6 +245,14 @@ The same four vertices are here. Each unweighted edge is one hop. The BFS distan
 The weighted edges are `0` to `1` at cost `1`, `1` to `3` at cost `1`, `0` to `2` at cost `4`, and `2` to `3` at cost `1`. The cheap path to `3` is `0-1-3`, total `2`. `0-2-3` totals `5`, so `3` does not improve. The program prints `2` for vertex `3`. The second line is the distance `4` of vertex `2`.
 
 `BellmanFordPath` relaxes `{0->1 (4), 0->2 (5), 2->1 (-3)}` for `n - 1 = 2` passes: `dist[1]` starts at `4` via `0->1`, `dist[2]` becomes `5`, and `2->1 (-3)` lowers `dist[1]` to `2` (`parent[1] = 2`, `parent[2] = 0`). The extra negative-cycle pass finds no smaller edge, so it prints `2` and `[0, 2, 1]`.
+
+:::check
+Q: In `BellmanFordPath`, what does it mean if `dist[u] + w < dist[v]` still triggers on one extra pass after `n - 1` full passes?
+- [x] A negative-weight cycle is reachable from the source
+- [ ] The graph is unweighted and requires BFS instead
+- [ ] The target vertex is unreachable from the source
+Why: Every simple path uses at most `n - 1` edges, so any further decrease on pass `n` proves a negative cycle exists.
+:::
 
 ## Common mistakes
 

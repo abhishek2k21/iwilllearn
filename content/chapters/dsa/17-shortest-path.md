@@ -39,6 +39,14 @@ link: 0 | 2 | 4
 link: 2 | 3 | 1
 :::
 
+:::check
+Q: Negative weight wali edge hone par Dijkstra galat jawab kyun de sakta hai?
+- [ ] Priority queue negative integers store nahi kar sakti
+- [x] Dijkstra maan leta hai ki sabse chhote `d` par pop hua node final hai, jabki baad ki negative edge uska total aur ghata sakti hai
+- [ ] Directed graphs par Dijkstra kabhi nahi chalta
+Why: Non-negative weights mein aage koi edge cost ghata nahi sakti, par negative edge pehle se settled node tak sasta rasta bana sakti hai.
+:::
+
 ## Example
 
 Brute har path try karta hai aur sabse chhota sum rakhta hai, jisse path count jaldi badhta hai. Better unweighted jawab BFS hai, O(n + e). Optimal non-negative-weight (`w >= 0`) jawab Dijkstra hai, jo binary heap ke saath O((n + e) log n) leta hai. Negative weight hone par Bellman-Ford use hota hai, jo `O(n * e)` leta hai.
@@ -235,6 +243,14 @@ Wahi chaar vertices hain. Har unweighted edge ek hop hai. `0` se `3` tak BFS dis
 Weighted edges hain `0` se `1` cost `1`, `1` se `3` cost `1`, `0` se `2` cost `4`, aur `2` se `3` cost `1`. `3` tak sasta path `0-1-3` hai, total `2`. `0-2-3` total `5` hai, isliye `3` improve nahi hota. Program vertex `3` ke liye `2` print karta hai. Doosri line vertex `2` ki distance `4` hai.
 
 `BellmanFordPath` `{0->1 (4), 0->2 (5), 2->1 (-3)}` ko `n - 1 = 2` passes mein relax karta hai: `dist[1]` pehle `4` (`0->1`) aur `dist[2]` `5` banta hai, phir `2->1 (-3)` se `dist[1]` ghat kar `2` (`parent[1] = 2`, `parent[2] = 0`) ho jaata hai. Extra negative-cycle check mein koi edge kam nahi hota, isliye `2` aur `[0, 2, 1]` print hota hai.
+
+:::check
+Q: `BellmanFordPath` mein `n - 1` relaxation passes ke baad ek extra pass mein bhi agar `dist[u] + w < dist[v]` sach nikle, to iska kya matlab hai?
+- [x] Graph mein source se reachable ek negative-weight cycle maujood hai
+- [ ] Graph unweighted hai aur BFS chahiye tha
+- [ ] Target node source se unreachable hai
+Why: Koi bhi simple shortest path `n - 1` edges se lamba nahi hota; `n`-th pass mein cost ghatna negative cycle ka pakka saboot hai.
+:::
 
 ## Common mistakes
 

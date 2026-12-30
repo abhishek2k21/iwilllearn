@@ -12,15 +12,19 @@ interview:
 
 ## Why it matters
 
-Exam ke pehchane hue sawal yaad karo: naya paper, aur aap kehte ho yeh practice wala type hai, seedha uska tareeka lagate ho. Interview patterns wahi kala hai: clue dekho, purana type pehchano, tool uthao.
-
-Pattern us shape ka naam hai jo aap solve kar chuke ho, aur naya sawal aksar purani shape par baitha hota hai. Pehla kaam loop nahi—clue padhna aur tool ka naam lena hai.
-
-Is chapter mein nayi data structure nahi aati: ek file mein do sketches hain, doosri clue ko tool se map karti hai.
+Exam mein naya sawal dekhkar aap pehle type pehchante ho, phir uska tareeka lagate ho. Interview mein bhi pehla kaam loop nahi—input mein clue padho aur sahi tool chuno.
 
 ## Definition
 
-Interview pattern input ki shape hai, na ki pichhle problem ka costume. Sorted pair two pointers ki taraf ishaara karta hai, fixed-size segment sliding window ki taraf, word ka prefix trie ki taraf, aur unweighted graph par sabse kam hops breadth-first search ki taraf. Pehle shape ka naam lo, phir cost batao, aur phir code likho. Chhota example sorted `1, 2, 4, 7` aur target `6` hai, jahan pointers indexes `1` aur `2` par rukte hain.
+Interview pattern input ki shape hai: sorted pair two pointers maangta hai, fixed window sliding window, word prefix trie, aur unweighted shortest hops BFS. Pehle shape aur cost bolo, phir code likho—sorted `1, 2, 4, 7` par target `6` indexes `1` aur `2` par milta hai.
+
+:::check
+Q: Unweighted graph par sabse kam hops mein target tak pahunchne ka clue kaun sa tool maangta hai?
+- [x] BFS (`O(n + e)`)
+- [ ] Dijkstra (`O(e log n)`)
+- [ ] Backtracking (`O(2^n)`)
+Why: Unweighted edges mein BFS distance layers mein phailta hai, isliye pehli arrival sabse kam hops deti hai.
+:::
 
 ## Example
 
@@ -147,6 +151,14 @@ Wahi file `{2, 1, 5, 1, 3}` pe width `3` ka window sum chalati hai.
 Doosri line `sliding-window 9` hai.
 `PatternMap` 15-pattern table ke clues map karta hai: `sorted-pair` par two pointers (`ch07`), `stream-median` par do heaps (`ch15`), `topo-order` par topological sort, aur `dp-states` par dynamic programming (`ch20`).
 Agar munh koi aur tool bole, ruko aur clue phir padho.
+
+:::check
+Q: Running data stream se `O(1)` mein median padhne ke liye `PatternMap` kaun si technique batata hai?
+- [ ] Monotonic stack
+- [ ] Trie prefix tree
+- [x] Do heaps (lower half max-heap, upper half min-heap)
+Why: Balanced max-heap aur min-heap middle elements ko apne tops par `O(1)` mein taiyaar rakhte hain.
+:::
 
 ## Common mistakes
 

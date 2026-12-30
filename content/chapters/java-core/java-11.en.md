@@ -173,6 +173,26 @@ Why: `java.net.http.HttpClient` added standard HTTP/2 and async support to the J
 `meera` and `2`. In `"a\n"`, the trailing newline ends the first line without creating a second empty line, so `lines().count()` returns `1`.
 :::
 
+:::fix
+Task: Fix the Java 11 `String` validation bug so whitespace-only input `"   "` prints `REJECTED`.
+Hint: `name.isEmpty()` only checks for length `0`; replace it with `name.isBlank()` to reject whitespace-only strings.
+Why: `"   "` has length `3`, so `isEmpty()` returns `false`, whereas `isBlank()` returns `true` when every character is whitespace.
+Expected: REJECTED
+Code:
+public class FixBlankValidation {
+  static String validateName(String name) {
+    if (name == null || name.isEmpty()) {
+      return "REJECTED";
+    }
+    return "ACCEPTED";
+  }
+
+  public static void main(String[] args) {
+    System.out.println(validateName("   "));
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

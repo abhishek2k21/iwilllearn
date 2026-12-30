@@ -25,6 +25,14 @@ Asli kaam mein gate se lab tak ka sawal bhi do hisson mein aata hai: kitne alag 
 
 Yeh capstone do graph tools ko jodta hai: union-find batata hai ki kaun si buildings ek connected part mein hain, aur BFS unweighted hops ginta hai. Topological order tab lagta hai jab direction pehle-aur-baad dikhaye, jabki yahan hop graph undirected hai aur koi order nahi banata. Dono programs `2` print karte hain, par alag matlab ke saath.
 
+:::check
+Q: Chaar buildings (`0, 1, 2, 3`) aur undirected edges `0-1`, `1-3` wale campus map par connected parts aur `0` se `3` ke shortest hops nikaalne ke liye kaun se tools lagte hain?
+- [ ] Topological sort aur Bellman-Ford
+- [ ] Binary search aur sliding window
+- [x] Connected parts ke liye Union-Find aur unweighted hops ke liye BFS
+Why: Union-Find edges jodkar groups ginta hai (`O(α(n))` per op), jabki BFS unweighted graph par sabse kam hops (`O(n + e)`) deta hai.
+:::
+
 ## Example
 
 Brute force har building se har building tak poora graph scan karta hai. Better BFS ek baar mein distance likhta hai, aur union-find edges aate hi parts ghatata hai. Optimal tarika connectivity ke liye union-find aur hop count ke liye BFS ko alag rakhta hai. Dijkstra tab chahiye jab weights alag hon; yahan har edge ek hop hai, aur negative weights BFS ka case nahi hain.
@@ -139,6 +147,14 @@ Hop wala `2` parent array se nahi aaya.
 Woh `dist[0] + 1 + 1` se aaya.
 Dono hisaab alag rakhne se interview ka jawab saaf rehta hai.
 Pehle file ka naam bolo, phir unit, phir number.
+
+:::check
+Q: `CampusHops` mein `0` se BFS chalane ke baad isolated building `2` ke liye `dist[2]` ki value kya rehti hai?
+- [ ] `0`
+- [x] `-1`
+- [ ] `2`
+Why: Building `2` alag component mein hai aur kabhi queue mein nahi aati, isliye uska initial unvisited sentinel `-1` hi rehta hai.
+:::
 
 ## Common mistakes
 

@@ -184,6 +184,32 @@ Log ka size 4 hai. Unique ka size 3 hai. 170 hota 40 + 50 + 40 + 40, Rahul do ba
 true, phir false. Pehla add Rahul daalta hai. Doosra equal string dhoondh kar nahi daalta. GateRegister us false se unique.add chhodta hai. List ka add dono baar true deta hai. Set woh tool hai jo doosri swipe ko na banata hai.
 :::
 
+:::fix
+Task: Duplicate gate swipe ki double billing roko taaki unique visitors ka total `130` print ho.
+Hint: Fee jodne se pehle `if (seen.add(name))` check lagao taaki doosra `"Rahul"` skip ho jaye.
+Why: Bina `Set` check ke raw `swipes` list `"Rahul"` ko do baar bill karke `170` deti hai, jabki `seen.add(name)` repeat swipe par `false` dekar total `130` rakhta hai.
+Expected: 130
+Code:
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+public class FixGateBilling {
+  public static void main(String[] args) {
+    List<String> swipes = List.of("Rahul", "Meera", "Rahul", "Aman");
+    Map<String, Integer> fee = new HashMap<>(Map.of("Aman", 40, "Meera", 50, "Rahul", 40));
+    Set<String> seen = new HashSet<>();
+    int total = 0;
+    for (String name : swipes) {
+      total += fee.getOrDefault(name, 0);
+    }
+    System.out.println(total);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

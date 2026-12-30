@@ -35,6 +35,14 @@ Four more patterns matter in production JDBC apps:
 - **Batch updates:** Instead of 500 separate `executeUpdate()` round-trips, `ps.addBatch()` and `ps.executeBatch()` (with `setAutoCommit(false)`) send all writes in one batch.
 - **Generated keys:** Pass `Statement.RETURN_GENERATED_KEYS` to `prepareStatement` and call `ps.getGeneratedKeys()` to read auto-increment/identity IDs created by the database.
 
+:::check
+Q: On a JDBC `PreparedStatement` (`WHERE name = ?`), what happens when you call `ps.setString(0, "x' OR '1'='1")` versus `ps.setString(1, "x' OR '1'='1")`?
+- [ ] Index `0` returns `5` rows and index `1` throws an exception.
+- [ ] Index `1` splices the quote into SQL syntax and returns all `5` rows.
+- [x] Index `0` throws `SQLException` (JDBC parameters are 1-based), and index `1` binds the string as literal data returning `0` matches.
+Why: JDBC parameter indexes start at `1`, and `PreparedStatement` keeps bound values separate from SQL syntax.
+:::
+
 ## Example
 
 Concatenating user input directly into a SQL string is unsafe, and manual quote escaping still misses edge cases. The right approach is `PreparedStatement` with `?` placeholders and `setString`. Below are 4 worked examples: the first two run on SQLite with 5-row sample data (filtering and fixing N+1), and the next two show Java JDBC (`H2` in-memory, `// concept-model`) for injection safety, transactions, batch inserts, and generated keys.
@@ -210,6 +218,14 @@ key:5
 The `student` table holds 5 rows (`Asha`, `Rahul`, `Meera`, `Kabir`, `Sara`). The bad string is `x' OR '1'='1`. In the concatenated query the quote closes early, and `OR '1'='1'` keeps every row, so all 5 names print. Inside the prepared statement those same characters are bound as one literal name, which matches no row, so the count is `0`.
 
 In `JdbcTx`, `CREATE TABLE` runs while auto-commit is still on, then `setAutoCommit(false)` starts manual transactions. The batch `INSERT` adds 5 rows (`100`, `40`, `80`, `60`, `20`), `ps.getGeneratedKeys()` prints `key:1` through `key:5`, and `c.commit()` saves them. Next, `30` is subtracted from `id = 1` and added to `id = 2`, then `c.rollback()` undoes both `UPDATE`s. The final `SELECT` prints `100`, `40`, `80`, `60`, `20`. On MySQL and Postgres, the JDBC calls (`setAutoCommit(false)`, `getGeneratedKeys()`, `rollback()`) work in this same shape—just update the URL/driver class and adapt dialect-specific DDL (`INT AUTO_INCREMENT` becomes `GENERATED ALWAYS AS IDENTITY` on Postgres).
+
+:::check
+Q: On H2 or MySQL with `c.setAutoCommit(false)`, what happens if you run an uncommitted `UPDATE` followed immediately by `CREATE TABLE temp_log (id INT)`?
+- [x] The DDL (`CREATE TABLE`) triggers an implicit commit, permanently committing the prior `UPDATE` so `c.rollback()` can no longer undo it.
+- [ ] `c.rollback()` undoes both `CREATE TABLE` and the `UPDATE`.
+- [ ] JDBC throws a `SQLException` whenever DDL runs with `autoCommit` disabled.
+Why: Unlike PostgreSQL, H2 and MySQL issue an implicit commit on DDL, silently committing any pending DML in the open transaction.
+:::
 
 ## Common mistakes
 

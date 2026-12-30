@@ -242,6 +242,26 @@ Why: A `Stream` can only be consumed once; reuse requires creating a fresh strea
 `[Meera, Rahul]`.
 :::
 
+:::fix
+Task: Fix the `IllegalStateException` caused by reusing a consumed `Stream` so `2:Meera` prints.
+Hint: `count()` consumes `longNames`; open a fresh stream with `names.stream().filter(s -> s.length() > 3).findFirst().orElse("")`.
+Why: A `Stream` supports only one terminal operation; calling `findFirst()` after `count()` throws `IllegalStateException` unless you start a new pipeline from the source list.
+Expected: 2:Meera
+Code:
+import java.util.List;
+import java.util.stream.Stream;
+
+public class FixStreamReuse {
+  public static void main(String[] args) {
+    List<String> names = List.of("Meera", "Ram", "Rahul");
+    Stream<String> longNames = names.stream().filter(s -> s.length() > 3);
+    long count = longNames.count();
+    String first = longNames.findFirst().orElse("");
+    System.out.println(count + ":" + first);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

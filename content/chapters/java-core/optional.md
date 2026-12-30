@@ -207,6 +207,23 @@ Why: `orElse` ka argument eagerly evaluate hota hai, jabki `orElseGet` ka `Suppl
 Haan, supplier chalega aur `"guest"` print hoga.
 :::
 
+:::fix
+Task: Empty `Optional` par direct `get()` se aane wala `NoSuchElementException` theek karo taaki fallback value `guest` print ho.
+Hint: `user.get()` ko `user.orElse("guest")` se replace karo.
+Why: Empty `Optional` par `get()` call karne se `NoSuchElementException` throw hota hai, jabki `orElse("guest")` value na hone par safely default string deta hai.
+Expected: guest
+Code:
+import java.util.Optional;
+
+public class FixEmptyOptional {
+  public static void main(String[] args) {
+    Optional<String> user = Optional.empty();
+    String label = user.get();
+    System.out.println(label);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -27,6 +27,14 @@ This capstone joins three tools on one bill line. A hash count is the count of o
 
 The first slip is `40`, the second is `20`, the third is `40`, and the last is `10`. The counter counts `40` first, then checks neighbouring sums, and finally sorts the array in-place to search for a target pair.
 
+:::check
+Q: Why must `PairSum` call `Arrays.sort(a)` on `{40, 20, 40, 10}` before running opposite-end two pointers?
+- [x] Without sorting, the right end `10` is not the largest value, breaking the inward pointer-movement invariant
+- [ ] `Arrays.sort` automatically removes the duplicate `40`
+- [ ] Java does not allow `while (i < j)` on unsorted arrays
+Why: Opposite-end pair sum relies on sorted order so moving left raises the sum and moving right lowers it.
+:::
+
 ## Example
 
 Brute force compares every value with every other value using nested loops (`O(n²)`). A better approach runs a hash count in `O(n)`, a sliding window in `O(n)`, and sorts the array in-place (`O(n log n)`) before two pointers (`O(n)`), avoiding `O(n²)` nested loops without allocating a sorted copy (`Arrays.sort(int[])` uses `O(log n)` stack space). Note that for the pair-sum question alone, a hash-based pair check is `O(n)` optimal when extra space is allowed; we use sort + two pointers here to practice two pointers on a sorted array.
@@ -114,6 +122,14 @@ If the target were `100`, the largest pair `40 + 40 = 80` would still be short. 
 If the slips were `10, 10, 10, 10`, the count of `40` would be zero. The best adjacent sum would be `20`. The target `60` would not be found. The old `2`, `60`, and `1` are wrong on that input. Say the array first, then which tool answers which question.
 
 Use a hash when you need a count. Use a window when you need a neighbouring sum. Use two pointers when the line is sorted and the pair target is fixed. Show a nested loop only when you are explaining brute. The optimal pass is separate.
+
+:::check
+Q: In `MessBoard`, what are the time and extra space complexities of the `HashMap` count and the width-`2` sliding window over `n` slips?
+- [ ] Both take `O(n²)` time and `O(1)` space
+- [ ] The count takes `O(n log n)` time and the window takes `O(n²)` time
+- [x] The count takes `O(n)` time, `O(n)` space; the window takes `O(n)` time, `O(1)` space
+Why: One `HashMap` pass stores up to `n` distinct keys (`O(n)` space), while the fixed width-`2` window keeps only `win` and `best` (`O(1)` space).
+:::
 
 ## Common mistakes
 

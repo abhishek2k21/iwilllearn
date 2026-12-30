@@ -31,6 +31,14 @@ lane: low 1 | 3 | mid 4 | 7 | high 9
 lane: low 7 | high 9
 :::
 
+:::check
+Q: Why do we compute `mid` as `lo + (hi - lo) / 2` instead of `(lo + hi) / 2`?
+- [ ] It produces a floating-point midpoint
+- [ ] It allows binary search to work on unsorted arrays
+- [x] It prevents `lo + hi` integer overflow when `lo` and `hi` are large
+Why: For large indexes `lo + hi` can exceed `Integer.MAX_VALUE` and wrap negative, whereas `hi - lo` stays within range.
+:::
+
 ## Example
 
 Brute means the first slow approach—scanning the sorted row from the left until hitting the target in `O(n)` time. Better means counting the steps as each check discards half the window. Optimal means naming the tight family: `O(log n)` comparisons and `O(1)` extra space. The lower-bound loop sits in that same optimal family with a different stopping rule, returning the insertion index rather than only an exact hit.
@@ -180,6 +188,14 @@ public class UpperBoundDemo {
 ## Dry run
 
 On `{1, 3, 5, 7, 9}`, target `7` hits index `3` and `4` returns `-1`. On `{1, 2, 2, 4}`, lower bound gives `1` for `2` and `3` for `3`; on `{1, 2, 2, 2, 4}`, upper bound for `2` is `4`, first is `1`, and last is `3`.
+
+:::check
+Q: On `{1, 2, 2, 2, 4}` with target `2`, what do `lower(a, 2)` and `upper(a, 2)` return?
+- [ ] `1` and `3`
+- [x] `1` and `4`
+- [ ] `0` and `4`
+Why: The first index `>= 2` is `1` (`lower = 1`), and the first index `> 2` is `4` holding value `4` (`upper = 4`, giving `last = 3`).
+:::
 
 ## Common mistakes
 

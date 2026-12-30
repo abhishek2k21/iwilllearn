@@ -223,6 +223,24 @@ Why: Negative means `a` comes before `b`, `0` means equal in order, and positive
 `70` (`L20`), and `Card` did not change at all because `ByMarks` is an external `Comparator`.
 :::
 
+:::fix
+Task: Fix the reversed `Comparator` so marks sort in ascending order and print `[40, 70, 90]`.
+Hint: `b - a` sorts in descending order; replace it with `Integer.compare(a, b)` for safe ascending order.
+Why: Returning `b - a` puts larger numbers first and risks integer overflow, whereas `Integer.compare(a, b)` orders elements from smallest to largest.
+Expected: [40, 70, 90]
+Code:
+import java.util.ArrayList;
+import java.util.List;
+
+public class FixMarksSort {
+  public static void main(String[] args) {
+    List<Integer> marks = new ArrayList<>(List.of(70, 40, 90));
+    marks.sort((a, b) -> b - a);
+    System.out.println(marks);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

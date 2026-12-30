@@ -183,6 +183,21 @@ Why: `test` scope JUnit ya Mockito jaisi test libraries ko final production bund
 `mvn -B test` `package` se pehle `test` phase par ruk jaata hai (`-B` batch mode enable karta hai). Gradle mein `useJUnitPlatform()` `test` task ko purane JUnit 4 runner ke bajay JUnit 5 platform use karne ko kehta hai.
 :::
 
+:::fix
+Task: Dependency coordinate `"groupId:artifactId:version"` parser mein delimiter bug theek karo taaki `spring-boot-starter-web:3.4.1` print ho.
+Hint: `coord.split(".")` galat separator (aur regex wildcard) use kar raha hai; ise `coord.split(":")` mein badlo.
+Why: Maven aur Gradle coordinates colon `:` se `groupId`, `artifactId`, aur `version` alag karte hain, jabki `split(".")` regex mein har character match karke khaali array deta hai.
+Expected: spring-boot-starter-web:3.4.1
+Code:
+public class FixCoordinateParser {
+  public static void main(String[] args) {
+    String coord = "org.springframework.boot:spring-boot-starter-web:3.4.1";
+    String[] parts = coord.split(".");
+    System.out.println(parts[1] + ":" + parts[2]);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

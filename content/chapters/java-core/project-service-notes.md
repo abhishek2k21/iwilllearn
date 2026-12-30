@@ -215,6 +215,35 @@ Why: `Optional` missing result ko type system mein dikhata hai taaki caller `Nul
 `2`. Har call ek jodti hai, `synchronized` poore read-modify-write ke liye desk ka lock pakadta hai taaki updates khoye na jaayein, aur `join` ensure karta hai ki `main` dono threads ke baad hi print kare.
 :::
 
+:::fix
+Task: Background `saver` thread ke file likhne se pehle `main` ke padh lene wali race theek karo taaki `Meera,40` print ho.
+Hint: `saver.start();` ke turant baad `saver.join();` lagao taaki file read tabhi chale jab write poora ho jaaye.
+Why: `start()` sirf thread schedule karta hai; bina `join()` ke `main` aage badh kar khaali file padh leta hai.
+Expected: Meera,40
+Code:
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class FixServiceNotes {
+  record Note(String name, int fee) {}
+
+  public static void main(String[] args) throws Exception {
+    Path file = Files.createTempFile("notes-", ".txt");
+    Note note = new Note("Meera", 40);
+    Thread saver = new Thread(() -> {
+      try {
+        Thread.sleep(40);
+        Files.writeString(file, note.name() + "," + note.fee());
+      } catch (Exception ignored) {
+      }
+    });
+    saver.start();
+    System.out.println(Files.readString(file).strip());
+    Files.deleteIfExists(file);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -298,6 +298,26 @@ Pehle `main`, phir `Thread-0`. `run()` `main` par chalta hai, jabki `start()` `T
 `2`. `synchronized` us `Gate` par `inside` ka access serialize karta hai, aur `join()` ensure karta hai ki print se pehle dono increments poore hon.
 :::
 
+:::fix
+Task: `main` thread ko `worker` thread khatam hone ka intezaar karwao taaki `ready` ki updated value `1` print ho.
+Hint: `worker.start();` aur `System.out.println(ready);` ke beech `worker.join();` add karo.
+Why: Bina `join()` ke `main` thread turant aage badh kar `0` print kar deta hai jabki `worker` abhi chal raha hota hai; `worker.join()` `worker` ke poora hone tak wait karta hai.
+Expected: 1
+Code:
+public class FixMissingJoin {
+  static volatile int ready = 0;
+
+  public static void main(String[] args) throws Exception {
+    Thread worker = new Thread(() -> {
+      try { Thread.sleep(60); } catch (InterruptedException ignored) {}
+      ready = 1;
+    });
+    worker.start();
+    System.out.println(ready);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

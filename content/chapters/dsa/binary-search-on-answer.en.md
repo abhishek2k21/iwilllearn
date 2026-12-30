@@ -27,6 +27,14 @@ When the answer is yes, a smaller capacity may still work. You set high to mid. 
 
 Low starts at the max item (`4`) because a smaller capacity cannot even carry `4`, and high starts at the full sum (`10`) because one day can always carry the whole load. Searching outside those bounds is wasted.
 
+:::check
+Q: When binary-searching for the smallest ship capacity that delivers weights `w` in order within `D` days, what are the tight initial bounds `low` and `high`?
+- [ ] `low = 1`, `high = max(w)`
+- [x] `low = max(w)`, `high = sum(w)`
+- [ ] `low = 0`, `high = w.length`
+Why: Any valid ship must carry the heaviest single package `max(w)`, while `sum(w)` ships everything in `1` day.
+:::
+
 ## Example
 
 Brute force counts the days for every capacity from `4` through `10`, while better cuts that line in half. The optimal solution is binary search because the feasible side is monotonic: once a capacity works, every larger capacity also works. This takes O(log R) checks, where each check runs in O(n) time and O(1) extra space, with R being the range from `4` to `10`.
@@ -119,6 +127,14 @@ Capacity `3` cannot hold the item `4`. That is why low is `4`, not `1`. High is 
 At `6` the days are `2`. That is less than `3`, so it is feasible, but it is not the smallest capacity. The program prints `4`, then `3`.
 
 If the day limit were `2`, capacity `4` would fail, because it takes `3` days. The search would move toward `6`, where the days are `2`. Change the limit and the old `4` becomes wrong. In an interview, say the weights first, then the day limit, then low and high, then the days check at one mid.
+
+:::check
+Q: In `ShipDays`, when `days(w, mid) <= 3` succeeds (feasible), how does the search window update?
+- [x] `high = mid`, keeping `mid` as a valid candidate while searching left for a smaller capacity
+- [ ] `low = mid + 1`, moving right toward larger capacities
+- [ ] Return `mid + 1` immediately
+Why: Because we want the minimum feasible capacity, a passing `mid` stays in range as the upper bound (`high = mid`).
+:::
 
 ## Common mistakes
 

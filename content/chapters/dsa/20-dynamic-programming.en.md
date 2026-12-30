@@ -24,6 +24,14 @@ Where you'll see this in a real job: when a small total keeps coming back, compu
 
 Dynamic programming stores smaller answers so you do not recompute them. On the stairs, the last step is either one stair or two, so `ways(n) = ways(n - 1) + ways(n - 2)`. A 0-1 knapsack chooses skip or take for each item without taking an item twice. Memoization fills a table via recursion, tabulation fills it with a loop, and Kadane is the one-pass version of the best subarray sum. For example, `ways(4)` equals `5`.
 
+:::check
+Q: Why must the 1D `0/1` knapsack capacity loop run backward from `cap` down to `w[i]`?
+- [ ] To reduce array memory allocation
+- [x] So `dp[c - w[i]]` still holds the previous round's value and the current item is not taken multiple times
+- [ ] To support negative item weights
+Why: Walking capacity forward reads a `dp[c - w[i]]` already updated by item `i`, turning `0/1` knapsack into unbounded knapsack.
+:::
+
 ## Example
 
 Brute-force recursion for stairs recomputes the same `n` repeatedly, making the calls exponential. A better memoization approach stores each `n` the first time so every state is solved once, while the optimal loop keeps only the last two answers in `O(n)` time and `O(1)` extra space.
@@ -350,6 +358,14 @@ The memoized stairs print the same `5`.
 `bottomUp(5)` prints `8`.
 Kadane prints `6` on the classic row, and `-1` when every value is negative.
 For 2D DP, `LcsDemo` fills `dp[i][j]` for `"abcde"` and `"ace"`—matching `a`, `c`, and `e`—and returns `3`, while `EditDistanceDemo` turns `"horse"` into `"ros"` in `3` edits (replace `h` with `r`, delete `r`, delete `e`).
+
+:::check
+Q: What does `ClimbStairs.ways(5)` return, and what are the time and extra space complexities of its two-variable loop?
+- [x] `8`, in `O(n)` time and `O(1)` space
+- [ ] `5`, in `O(n)` time and `O(n)` space
+- [ ] `8`, in `O(2^n)` time and `O(1)` space
+Why: `ways(5) = ways(4) + ways(3) = 5 + 3 = 8`, and sliding `a` and `b` forward solves `n` steps in `O(n)` time and `O(1)` space.
+:::
 
 ## Common mistakes
 

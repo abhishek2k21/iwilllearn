@@ -162,6 +162,30 @@ Why: Subclass ko batana padta hai ki hierarchy yahin band (`final`), aage restri
 `40`, phir `0`.
 :::
 
+:::fix
+Task: `sealed interface Pass` ke permitted class `StudentPass` par missing modifier lagao taaki `Meera` print ho.
+Hint: `static class StudentPass implements Pass` ko `static final class StudentPass implements Pass` banao.
+Why: `sealed` type ki har permitted regular class ko `final`, `sealed`, ya `non-sealed` declare karna mandatory hota hai.
+Expected: Meera
+Code:
+public class FixSealedSubtype {
+  sealed interface Pass permits StudentPass {}
+
+  static class StudentPass implements Pass {
+    final String name;
+    StudentPass(String name) { this.name = name; }
+  }
+
+  public static void main(String[] args) {
+    Pass pass = new StudentPass("Meera");
+    String label = switch (pass) {
+      case StudentPass s -> s.name;
+    };
+    System.out.println(label);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

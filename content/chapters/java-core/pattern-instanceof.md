@@ -169,6 +169,24 @@ Yeh `Meera` print karta hai. Pattern `value instanceof String name` ek hi step m
 `Integer.valueOf(4)` `String` nahi hai, isliye pattern fail hota hai aur `else` block `other` print karta hai. `else` mein `name` scope ke bahar hai kyunki check ne `value` ka `String` hona prove nahi kiya.
 :::
 
+:::fix
+Task: Pattern `instanceof` flow-scoping bug theek karo taaki `name` `if` branch mein bind ho aur `MEERA` print ho.
+Hint: `if (!(payload instanceof String name))` se `!` negation hata kar `if (payload instanceof String name)` likho.
+Why: Negated `!(payload instanceof String name)` ke `if` block mein pattern match fail maana jaata hai, isliye wahan `name` scope mein nahi hota aur compile error aata hai.
+Expected: MEERA
+Code:
+public class FixPatternScope {
+  public static void main(String[] args) {
+    Object payload = "meera";
+    if (!(payload instanceof String name)) {
+      System.out.println(name.toUpperCase());
+    } else {
+      System.out.println("OTHER");
+    }
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

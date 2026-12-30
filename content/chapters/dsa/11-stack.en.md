@@ -40,6 +40,14 @@ lane: 2
 lane: bottom 1
 :::
 
+:::check
+Q: What does `ValidParens.ok("([)]")` return?
+- [ ] `true`, because both `(` and `[` eventually get closed
+- [x] `false`, because `)` sees `[` on top of the stack instead of `(`
+- [ ] `true`, because the stack ends empty
+Why: LIFO nesting requires the newest opener `[` to close first, so `)` against `[` immediately returns `false`.
+:::
+
 ## Example
 
 Brute means the direct approach that gets the right answer even if it is slow or uses extra memory—here, scanning right from every index in `O(n²)` time for next greater. Better and optimal use a stack to keep candidates in decreasing order: when the current value is larger, smaller candidates pop, so each index is pushed and popped at most once for `O(n)` time and `O(n)` extra space.
@@ -151,6 +159,14 @@ Think of a row of buildings: a taller building blocks every shorter building beh
 Walk `({[]})` with the stack: each opener pushes and each closer matches the top opener before popping, leaving the stack empty so the first line prints `true`, whereas `(]` fails the match check (`(` vs `]`) and `(()` ends with one `(` left, printing `false` and `false`.
 
 Next greater walks `2, 1, 3` from the right: `3` gets `-1`, `1` sees `3`, and before `2` is answered the smaller `1` pops so `3` becomes its answer as well, printing `3`, `3`, and `-1`. Note that popping an empty stack is a failure, not zero.
+
+:::check
+Q: Why does `NextGreater` run in `O(n)` total time across `n` elements despite having a nested `while` loop?
+- [x] Each element is pushed once and popped at most once across the entire scan
+- [ ] The `while` loop executes at most once during the whole program
+- [ ] The stack never holds more than one element at a time
+Why: Once a smaller candidate is popped it never returns, bounding total pushes and pops across all steps to `2n` (`O(n)`).
+:::
 
 ## Common mistakes
 

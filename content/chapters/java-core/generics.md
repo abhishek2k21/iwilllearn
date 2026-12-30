@@ -240,6 +240,26 @@ Why: Agar assign karne diya jata toh `List<Number>` mein `Double` add karke `Lis
 `55` aur `Aman`. `Integer` aur `String` dono `<T extends Comparable<T>>` satisfy karte hain, isliye `compareTo` ek hi shared method mein unhein compare karta hai.
 :::
 
+:::fix
+Task: Raw `List` ko `List<String>` banakar galat `Integer` entry ko `"86"` mein badlo taaki `ClassCastException` na aaye aur `Meera-86` print ho.
+Hint: `List<String> names = new ArrayList<>();` use karo aur `names.add(86)` ko `names.add("86")` karo.
+Why: Raw `List` bina compile error ke `Integer` `86` accept kar leti hai jo `String` cast par `ClassCastException` fekta hai, jabki `List<String>` type mismatch compile time par pakad leti hai.
+Expected: Meera-86
+Code:
+import java.util.ArrayList;
+import java.util.List;
+
+public class FixRawList {
+  public static void main(String[] args) {
+    List names = new ArrayList();
+    names.add("Meera");
+    names.add(86);
+    String second = (String) names.get(1);
+    System.out.println(names.get(0) + "-" + second);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

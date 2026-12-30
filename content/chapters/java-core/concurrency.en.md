@@ -309,6 +309,26 @@ Why: Concurrent writes to a plain `HashMap` can corrupt state, whereas `Concurre
 `2` and `60`. `ConcurrentHashMap` handles concurrent inserts safely, and joining both threads ensures both entries are visible before `get()`.
 :::
 
+:::fix
+Task: Unwrap the computed value from `Future<Integer>` instead of printing the `Future` handle itself so `42` prints.
+Hint: `System.out.println(future)` prints the `FutureTask` description; call `future.get()` inside `println` to retrieve the result.
+Why: `pool.submit(Callable)` returns a `Future` handle rather than the finished number; `future.get()` blocks until the task completes and returns `42`.
+Expected: 42
+Code:
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+public class FixFutureResult {
+  public static void main(String[] args) throws Exception {
+    ExecutorService pool = Executors.newSingleThreadExecutor();
+    Future<Integer> future = pool.submit(() -> 21 * 2);
+    pool.shutdown();
+    System.out.println(future);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

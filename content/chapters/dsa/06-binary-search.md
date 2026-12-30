@@ -31,6 +31,14 @@ lane: low 1 | 3 | mid 4 | 7 | high 9
 lane: low 7 | high 9
 :::
 
+:::check
+Q: Exact binary search mein `(lo + hi) / 2` ki jagah `lo + (hi - lo) / 2` kyun likhte hain?
+- [ ] Yeh floating-point decimal mid deta hai
+- [ ] Yeh unsorted array par bhi kaam kar leta hai
+- [x] Bade `lo` aur `hi` par `lo + hi` ke integer overflow se bachata hai
+Why: Bade indexes par `lo + hi` `Integer.MAX_VALUE` paar karke negative ho sakta hai, jabki `hi - lo` safe rehta hai.
+:::
+
 ## Example
 
 Brute matlab pehla slow tarika—yahan sorted row ko left se tab tak padhna jab tak target na mile, jo `O(n)` leta hai. Better matlab steps ginna jab har check aadhi window hata deta hai. Optimal matlab tight family ka naam bolna: `O(log n)` comparisons aur `O(1)` extra space. Lower-bound loop isi optimal family mein aata hai, bas stop alag hai—woh sirf exact hit nahi, balki insertion index lautaata hai.
@@ -187,6 +195,14 @@ Dono programs ko ek template mat bana lena, kyunki `hi` aur loop condition alag 
 ## Dry run
 
 `{1, 3, 5, 7, 9}` par `7` index `3` par milta hai aur `4` par `-1` aata hai. `{1, 2, 2, 4}` mein `2` ka lower bound `1` aur `3` ka `3` hai; `{1, 2, 2, 2, 4}` mein `2` ka upper bound `4`, first `1`, aur last `3` hai.
+
+:::check
+Q: Sorted array `{1, 2, 2, 2, 4}` par target `2` ke liye `lower(a, 2)` aur `upper(a, 2)` kya return karte hain?
+- [ ] `1` aur `3`
+- [x] `1` aur `4`
+- [ ] `0` aur `4`
+Why: Pehla `>= 2` index `1` hai (`lower = 1`) aur pehla `> 2` index `4` hai jahan `4` rakha hai (`upper = 4`, isliye `last = 4 - 1 = 3`).
+:::
 
 ## Common mistakes
 

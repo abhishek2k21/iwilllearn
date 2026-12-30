@@ -28,6 +28,14 @@ Darjanon queries mein wahi `price >= 100` filter ya multi-table aggregation baar
 - **MySQL:** `DELIMITER //`, `CREATE PROCEDURE name(IN ..., OUT ...)`, `BEGIN ... END`, aur `CALL name(...)` use karta hai.
 - **PostgreSQL:** `CREATE PROCEDURE name(...) LANGUAGE plpgsql AS $$ BEGIN ... END; $$;` aur `CALL name(...)` use karta hai (PostgreSQL 11+ se; purana code `SELECT` se chalne wala `CREATE FUNCTION` use karta tha).
 
+:::check
+Q: Multi-statement stored procedure mein beech ka ek `UPDATE` fail hone par MySQL (default autocommit on, bina explicit `START TRANSACTION` ke) aur PostgreSQL `CALL` mein kya farak hota hai?
+- [ ] Dono engines mein pehle wale statements rollback ho jaate hain.
+- [ ] PostgreSQL mein partial commit reh jaata hai, jabki MySQL poora procedure roll back karta hai.
+- [x] MySQL mein pehle wale statements commit reh jaate hain (partial commit), jabki PostgreSQL `CALL` by default single outer transaction mein poora roll back kar deta hai.
+Why: MySQL autocommit mode mein har statement alag commit hota hai jab tak `START TRANSACTION` / `ROLLBACK` na ho, jabki PostgreSQL `CALL` unhandled error par poora call roll back karta hai.
+:::
+
 ## Example
 
 Regular `VIEW` halke filters aur column hiding ko ek jagah rakhta hai, `MATERIALIZED VIEW` (PostgreSQL) bhaari dashboard aggregates ko disk par cache karta hai, aur stored procedure multi-step writes ko database ke andar pack karta hai (atomicity ke liye explicit transaction mein wrap karke).
@@ -163,6 +171,14 @@ Query 1 mein `costly` `price >= 100` filter karta hai, jisse `paneer` (`180`) au
 Query 2 mein `UPDATE dish` `dosa` ko `90` aur `vada` ko `110` karta hai. `costly` ko padhne par turant `paneer|180` aur `vada|110` milta hai, jo saabit karta hai ki view rows ki copy nahi balki query definition store karta hai.
 
 Query 3 mein `cat_summary` 6 dishes ko `north` (`2` items, avg `105`), `south` (`3` items, avg `70`), aur `drink` (`1` item, avg `25`) mein group karta hai. PostgreSQL mein `cat_summary` ko `MATERIALIZED VIEW` banane par yeh 3 summary rows disk par cache ho jaati hain jab tak `REFRESH MATERIALIZED VIEW` na chale.
+
+:::check
+Q: `CREATE VIEW costly AS SELECT name, price FROM dish WHERE price >= 100;` banane ke baad `dosa` (`120 -> 90`) aur `vada` (`50 -> 110`) update hue; regular view `costly` vs PostgreSQL `MATERIALIZED VIEW` ab kya lautaayenge (bina `REFRESH` ke)?
+- [x] Regular view live `vada|110` dikhayega (`dosa` gayab), jabki `MATERIALIZED VIEW` `REFRESH` chalne tak purana `dosa|120` dikhata rahega.
+- [ ] Dono turant `vada|110` dikhayenge kyunki materialized view har `UPDATE` par auto-refresh hota hai.
+- [ ] Regular view purana `dosa|120` dikhayega jab tak `ALTER VIEW` na chale.
+Why: Regular view har `SELECT` par live base-table query chalata hai, jabki PostgreSQL `MATERIALIZED VIEW` disk par snapshot rakhta hai jab tak `REFRESH MATERIALIZED VIEW` na chale.
+:::
 
 ## Common mistakes
 

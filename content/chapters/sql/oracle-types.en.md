@@ -55,6 +55,14 @@ On Oracle write `VARCHAR2` and check empty text with `IS NULL`, because `''` is 
 
 This page does not show this fact with a SQLite query, because SQLite does not turn an empty string into NULL.
 
+:::check
+Q: How do Oracle's default `VARCHAR2(40)` length unit and `DATE` precision differ from PostgreSQL and MySQL?
+- [ ] Oracle `VARCHAR2(40)` always counts 40 characters, and Oracle `DATE` stores no time component.
+- [ ] PostgreSQL `DATE` includes time to the second, whereas Oracle `DATE` stores only the calendar day.
+- [x] Oracle `VARCHAR2(40)` defaults to `40 BYTE` (use `VARCHAR2(40 CHAR)` for multi-byte UTF-8), and Oracle `DATE` stores both calendar date and time down to the second.
+Why: Under default `NLS_LENGTH_SEMANTICS`, `VARCHAR2(40)` measures `40 BYTE`, and unlike date-only `DATE` in Postgres/MySQL, Oracle `DATE` always includes hours, minutes, and seconds.
+:::
+
 ## Example
 
 Below are 3 worked examples on a 5-row `cards` sample table across Oracle, PostgreSQL/MySQL, and SQLite.
@@ -137,6 +145,14 @@ On Oracle, `''` was converted to `NULL` on insert, so both row `1` and row `4` a
 In Example 1, `DATE '2025-01-10'` is stored in Oracle's `DATE` column with midnight (`00:00:00`) because Oracle `DATE` always includes both date and time. `NUMBER(10, 2)` preserves exact decimal values like `500.00` and `300.00` (note: unformatted CLI clients like SQL*Plus may print `500` unless formatted with `TO_CHAR` or a column format). Because row `1`'s `''` is stored as `NULL`, `WHERE holder IS NULL` returns both row `1` and row `4`.
 
 In Example 2, PostgreSQL and MySQL keep `''` as a zero-length string, so `WHERE holder = ''` returns only row `1`. In Example 3 (SQLite), `WHERE holder <> ''` drops both row `1` (`''`) and row `4` (`NULL`, since `NULL <> ''` is `UNKNOWN`), leaving rows `2`, `3`, and `5`.
+
+:::check
+Q: In the 5-row `cards` table where row 1 was inserted with `holder = ''` and row 4 with `holder = NULL`, which rows do `WHERE holder = ''` and `WHERE holder IS NULL` return on Oracle?
+- [x] `WHERE holder = ''` returns `0` rows, and `WHERE holder IS NULL` returns both row `1` and row `4`.
+- [ ] `WHERE holder = ''` returns row `1`, and `WHERE holder IS NULL` returns only row `4`.
+- [ ] Both queries return row `1` and row `4`.
+Why: Oracle converts zero-length `VARCHAR2` (`''`) into `NULL` on write; `NULL = ''` evaluates to `UNKNOWN` (`0` rows), whereas `IS NULL` matches both row `1` and row `4`.
+:::
 
 ## Common mistakes
 

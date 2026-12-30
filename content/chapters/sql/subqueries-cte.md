@@ -27,6 +27,14 @@ CTE ko kitchen counter par rakhe ek prep bowl ki tarah samjhein: aap mehngi chee
 
 Aakhir mein, **`NOT IN` `NULL` trap** se bachein (jise filtering aur sorting chapter mein bhi dekha gaya hai). SQL ki three-valued logic (`TRUE`, `FALSE`, `UNKNOWN`) mein `id NOT IN (1, 4, NULL)` ka matlab hota hai `id != 1 AND id != 4 AND id != NULL`. Matching rows (`1`, `4`) ke liye `FALSE AND UNKNOWN = FALSE` aata hai, jabki non-matching rows ke liye `TRUE AND UNKNOWN = UNKNOWN`—isliye koi bhi row `TRUE` nahi hoti aur subquery mein ek bhi `NULL` hone par `NOT IN` **zero rows** lautaata hai. `NOT EXISTS` is trap se bachta hai kyunki woh `NULL` se compare karne ke bajay match hone wali row ki maujoodgi check karta hai.
 
+:::check
+Q: Agar `featured(dish_id)` mein values `(1, 4, NULL)` hain, to 5-row `dish` (`id` 1..5) par `SELECT name FROM dish WHERE id NOT IN (SELECT dish_id FROM featured);` aur `WHERE NOT EXISTS (SELECT 1 FROM featured f WHERE f.dish_id = dish.id)` kitni rows denge?
+- [ ] Dono queries `3` rows (`id` 2, 3, 5) dengi.
+- [ ] `NOT IN` `3` rows dega, jabki `NOT EXISTS` `0` rows dega.
+- [x] `NOT IN` `0` rows dega, jabki `NOT EXISTS` `3` rows (`id` 2, 3, 5) dega.
+Why: `NOT IN (1, 4, NULL)` mein `id != NULL` `UNKNOWN` ban kar har row ko drop kar deta hai, jabki `NOT EXISTS` mein `NULL = dish.id` match nahi hota aur 3 unmatched rows mil jaati hain.
+:::
+
 ## Example
 
 ### 1. `WITH` ke saath named CTE (Dialect: SQLite 3; PostgreSQL aur MySQL 8+ compatible)
@@ -174,6 +182,14 @@ Query 1 mein `costly` sirf `dosa` (`120`) aur `paneer` (`180`) rakhta hai, 100 s
 Query 2 mein `chai` ka price `25` hai aur uski category ka average bhi `25` hai, isliye `25 > 25` false ho kar `chai` bahar ho jaati hai. `dosa` (`120 > 70`) aur `paneer` (`180 > 105`) apni category average se upar hone ki wajah se pass ho jaate hain.
 
 Query 3 mein `featured` ke paas `(1, 4, NULL)` hai. `idli` (`id = 2`) ke liye SQL `2 != 1 AND 2 != 4 AND 2 != NULL` check karta hai, jo `TRUE AND TRUE AND UNKNOWN` ban kar `UNKNOWN` ho jaata hai. Kyunki `WHERE` sirf `TRUE` rows rakhta hai, zero rows lautti hain. Query 4 mein `NOT EXISTS` poochhta hai ki kya `f.dish_id = 2` wali koi row hai? `1`, `4`, ya `NULL` mein se koi `2` ke barabar nahi, isliye `NOT EXISTS` `TRUE` hota hai aur `idli`, `vada`, `chai` print hote hain.
+
+:::check
+Q: `drink` category mein sirf ek row `chai` (`price = 25`) hai; correlated subquery `WHERE d.price > (SELECT AVG(d2.price) FROM dish d2 WHERE d2.category = d.category)` mein `chai` ka kya hota hai?
+- [x] `chai` exclude ho jaata hai kyunki `drink` ka `AVG(price)` `25` hai aur `25 > 25` `FALSE` hota hai.
+- [ ] `chai` include hota hai kyunki single-row category mein `AVG` `0` return karta hai.
+- [ ] Query runtime error deti hai kyunki 1-row group par `AVG` nahi chalta.
+Why: `drink` group mein sirf `25` hai isliye inner `AVG(d2.price)` `25` deta hai, aur strict `>` comparison (`25 > 25`) `FALSE` evaluate hota hai.
+:::
 
 ## Common mistakes
 

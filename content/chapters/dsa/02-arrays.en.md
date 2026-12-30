@@ -30,6 +30,14 @@ caption: Five values share one array. Slot 0 holds 4. The length is 5, so the la
 lane: [0] 4 | [1] 7 | [2] 3 | [3] 8 | [4] 5
 :::
 
+:::check
+Q: Using prefix array `pre`, how do you compute the inclusive range sum from `L = 1` to `R = 3`?
+- [ ] `pre[3] - pre[1]`
+- [x] `pre[3] - pre[0]`
+- [ ] `pre[3] + pre[0]`
+Why: `pre[3]` totals indexes `0..3`, so you subtract the prefix just before the range, `pre[L - 1] = pre[0]`.
+:::
+
 ## Example
 
 Brute means the first slow approach—here, summing each range in a fresh loop so the row gets reread every time. Better means counting the steps: build the prefix once in `O(n)`, then answer each range in one subtraction. Optimal means naming that tight family, such as `O(1)` per query when the array does not change. Similarly, a second array gives a correct rotate using extra space, whereas the optimal in-place walk saves the last value and shifts from the end. Kadane's algorithm keeps the best contiguous stretch in a single pass.
@@ -204,6 +212,14 @@ public class KadaneDemo {
 ## Dry run
 
 `2, 1, 3, 4` builds prefix `2, 3, 6, 10`, printing `10` and `10 - 2 = 8` for `1..3`. Rotate turns `1, 2, 3, 4` into `4, 1, 2, 3` (printing `4, 1, 3`), `RotateByK` turns `{1, 2, 3, 4, 5}` into `[4, 5, 1, 2, 3]` for `k = 2` and `k = 7` and `[2, 3, 4, 5, 1]` for `k = -1`, and Kadane prints `6`, `-1`, and `0`.
+
+:::check
+Q: What does `KadaneDemo.maxSum` return on the all-negative array `{-3, -1, -2}`?
+- [x] `-1`
+- [ ] `0`
+- [ ] `-6`
+Why: `cur` and `best` start at `a[0] = -3`, and at index `1` `Math.max(-1, -3 + -1)` picks `-1`, the largest element.
+:::
 
 ## Common mistakes
 

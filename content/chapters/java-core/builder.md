@@ -248,6 +248,39 @@ Why: `.build()` ek single checkpoint deta hai jahan saare invariants check karke
 Dono parameters ka type `String` hai, isliye unhe swap karna type-valid rehta hai. Builder named methods (`size`, `cheese`) use karta hai taaki call site par har argument ka matlab saaf rahe.
 :::
 
+:::fix
+Task: `LabelBuilder.size(...)` mein fluent chaining bug theek karo taaki `NullPointerException` hate aur `medium cheese` print ho.
+Hint: `size(String size)` mein `return null;` ko `return this;` mein badlo taaki agli `.cheese(...)` call usi builder par chale.
+Why: Fluent builder setter ko current builder instance (`this`) return karna zaroori hai, warna chained call `null` par `NullPointerException` phenk deta hai.
+Expected: medium cheese
+Code:
+public class FixLabelBuilder {
+  static class LabelBuilder {
+    private String size;
+    private String cheese;
+
+    LabelBuilder size(String size) {
+      this.size = size;
+      return null;
+    }
+
+    LabelBuilder cheese(String cheese) {
+      this.cheese = cheese;
+      return this;
+    }
+
+    String build() {
+      return size + " " + cheese;
+    }
+  }
+
+  public static void main(String[] args) {
+    String line = new LabelBuilder().size("medium").cheese("cheese").build();
+    System.out.println(line);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

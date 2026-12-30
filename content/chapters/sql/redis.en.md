@@ -38,6 +38,14 @@ lane: app | users table | fill cache | return row
 
 The core commands are concise—`SET`, `GET`, `DEL`, `EXPIRE`, `HSET`, and `ZADD`—and the checked query in this chapter mirrors `GET` as a simple SQL lookup.
 
+:::check
+Q: In a cache-aside setup, if `user:7` is updated in the MySQL/Postgres `users` table without running `DEL user:7` or `SET` in Redis (before TTL expiry), what does the next `GET user:7` do?
+- [x] It hits Redis and returns the stale cached value without querying the database table.
+- [ ] Redis automatically queries Postgres/MySQL to fetch the updated row.
+- [ ] Redis throws a duplicate-key error until the cache is flushed.
+Why: Under cache-aside, the app checks Redis first; until the key is invalidated with `DEL`/`SET` or expires via `EXPIRE`, Redis continues serving the old value.
+:::
+
 ## Example
 
 Instead of hitting the database on every request or caching in a single-process variable (which other app servers cannot see), a shared in-memory Redis store gives every server the same fast copy. Below are 4 worked examples on 5-item menu and leaderboard data (SQLite and Redis CLI).
@@ -128,6 +136,14 @@ In Example 1, `cache` starts with 5 keys (`menu:1` through `menu:5`). `INSERT OR
 The app asks for `user:7` and the cache is empty, so that is a miss. The app reads the `users` table, stores the row in the cache, and returns the row. The next `GET` comes straight from the cache. If the name in the table changed in between and nobody ran `DEL`, `GET` returns the old name. After `EXPIRE`, the key is gone; the next `GET` is a miss, and the app goes back to the table.
 
 MySQL and Postgres are the `users` table you trust. Redis is their fast copy. SQLite runs the `cache` table in this build because there is no Redis server here.
+
+:::check
+Q: On a 5-row `cache(key PRIMARY KEY, value)` table where `menu:1` holds `'dosa'`, how does `INSERT INTO cache VALUES ('menu:1', 'masala-dosa')` compare with `INSERT OR REPLACE INTO cache VALUES ('menu:1', 'masala-dosa')` (mirroring Redis `SET`)?
+- [ ] Both append a second `menu:1` row, leaving `6` rows in the table.
+- [x] Plain `INSERT` fails on the duplicate primary key, whereas `INSERT OR REPLACE` (like Redis `SET`) overwrites `menu:1` in place to `'masala-dosa'` and keeps `5` rows.
+- [ ] `INSERT OR REPLACE` truncates the other keys and leaves only `1` row.
+Why: A primary key enforces one entry per key: plain `INSERT` errors on conflict, while `INSERT OR REPLACE` and Redis `SET` overwrite the value under that key.
+:::
 
 ## Common mistakes
 

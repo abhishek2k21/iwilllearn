@@ -23,6 +23,14 @@ Where you'll see this in a real job: two records join the same group while a thi
 
 Union-find groups items and checks whether two items share a group. Each item tracks a parent, and `find` follows parents until an item is its own parent—that item is the root. `unite` merges two roots: when the roots differ, the component count drops by one; when they match, the count stays the same. After three unions on four items, `1` component remains.
 
+:::check
+Q: When does `unite(a, b)` decrease the remaining component count `parts` by `1`?
+- [ ] On every `unite` call, even when `a` and `b` are already connected
+- [ ] Whenever `parent[a] != parent[b]` without calling `find`
+- [x] Only when `find(a) != find(b)` (their two roots belong to different components)
+Why: When `find(a) == find(b)`, both items already share a group, so `unite` returns `0` and leaves `parts` unchanged.
+:::
+
 ## Example
 
 Brute force scans the whole list on every query, while a better BFS can count components from an adjacency list. Union-find is optimal when you only need to join items and query connectivity without re-walking the graph. Note that this program omits path compression and rank: `find` walks straight up the parent chain, and the second root always points to the first.
@@ -146,6 +154,14 @@ Find on `3` now walks from `2` to `0`.
 The second line is `1`.
 `SameRoot` prints `0` on parent `[0, 0, 2, 3]`, because `2` is a different root.
 `UnionOptimized` runs the same three unions with `rank` starting at `[0, 0, 0, 0]`: `0-1` increments `rank[0]` to `1`, `2-3` increments `rank[2]` to `1`, and `1-2` attaches root `2` under `0` (making `rank[0] = 2`), printing `1` and `1` while path compression flattens `parent[3]` to `0` on `find(parent, 3)`.
+
+:::check
+Q: With both path compression and union by rank in `UnionOptimized`, what is the amortized time complexity per `find` or `unite`?
+- [ ] `O(n)`
+- [x] `O(α(n))` (effectively constant time)
+- [ ] `O(n log n)`
+Why: Union by rank bounds tree height while path compression flattens parent pointers directly to the root, achieving amortized `O(α(n))`.
+:::
 
 ## Common mistakes
 

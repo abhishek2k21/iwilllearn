@@ -41,6 +41,14 @@ lane: Secondary lookup | secondary index -> rowid/PK -> row
 lane: Covering lookup | secondary index has all columns -> done
 :::
 
+:::check
+Q: How does a non-covering secondary index locate the full row in MySQL InnoDB versus PostgreSQL?
+- [ ] Both engines store a direct byte offset into a clustered table file.
+- [ ] InnoDB stores a heap `ctid` pointer, whereas PostgreSQL stores the primary key value.
+- [x] InnoDB stores the `PRIMARY KEY` value and searches the clustered PK B-tree, whereas PostgreSQL stores a `ctid` pointer to the heap.
+Why: InnoDB clusters table rows inside the `PRIMARY KEY` B-tree, whereas PostgreSQL stores rows in an unordered heap pointed to by `(key, ctid)`.
+:::
+
 ## Example
 
 All four queries below use this 6-row `dish` table:
@@ -189,6 +197,14 @@ In Query 2, `CREATE INDEX idx_dish_cat ON dish(category)` creates a secondary B-
 In Query 3, `idx_dish_cat_price` stores `(category, price, rowid)`. Since the query filters on `(category, price)` and only selects `price`, all needed columns are already inside the index, so SQLite prints `USING COVERING INDEX`.
 
 In Query 4, `WHERE price = 40` omits `category`, violating the leftmost-prefix rule for `(category, price)`, so SQLite falls back to `SCAN dish`.
+
+:::check
+Q: With only `CREATE INDEX idx_dish_cat_price ON dish(category, price);` on `dish`, how are `SELECT price FROM dish WHERE category = 'south' AND price >= 50;` and `SELECT name FROM dish WHERE price = 40;` executed?
+- [x] The first uses a covering index lookup, whereas the second falls back to a full table scan (`SCAN dish`) because leading column `category` is missing.
+- [ ] Both queries use `USING COVERING INDEX idx_dish_cat_price` because `price` is part of the index.
+- [ ] The first scans the full table, whereas the second uses an index-only scan on `price`.
+Why: The first filters on the leftmost prefix `(category, price)` and projects only `price` (covered), while `WHERE price = 40` omits the leading column `category`.
+:::
 
 ## Common mistakes
 

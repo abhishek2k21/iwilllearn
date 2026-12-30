@@ -32,6 +32,14 @@ Hamare 5 students, 3 courses, aur 6 enrollments par chaar reports dikhati hain k
 3. **CTE + `ROW_NUMBER()`:** Har student ka sabse zyada fee wala course nikaalta hai.
 4. **`LEFT JOIN` + `COUNT(col)`:** Har course ke enrollments safely ginta hai (agar kisi course mein zero seats hon, to `COUNT(e.student_id)` `1` ki jagah `0` dega).
 
+:::check
+Q: `enroll` table mein MySQL InnoDB aur SQLite dono par foreign keys sahi se enforce karne ke liye kya zaroori hai?
+- [x] Table-level `FOREIGN KEY (student_id) REFERENCES student(id)` likhna (kyunki MySQL inline column-level `REFERENCES` ignore karta hai) aur SQLite mein har connection par `PRAGMA foreign_keys = ON;` chalana.
+- [ ] Inline `student_id INT REFERENCES student(id)` likhna, kyunki MySQL aur SQLite dono ise bina kisi extra setting ke enforce karte hain.
+- [ ] Foreign keys ki jagah sirf `CHECK (student_id > 0)` lagana.
+Why: MySQL inline column-level `REFERENCES` ko silently ignore kar deta hai isliye table-level `FOREIGN KEY` zaroori hai, aur SQLite mein `PRAGMA foreign_keys = ON;` chahiye.
+:::
+
 ## Example
 
 Neeche chaaron queries 5 students, 3 courses, aur in 6 `enroll` rows par chalti hain, aur table-level `FOREIGN KEY` constraints use karti hain taaki DDL SQLite, PostgreSQL, aur MySQL InnoDB teeno par sahi kaam kare:
@@ -220,6 +228,14 @@ Query 2 mein Bengaluru (`Neha 60`) `60` par rehta hai. Chennai `Meera 10`, `Arun
 Query 3 mein Meera ke do enrollments (`Java` `40`, `SQL` `10`) hain. `ROW_NUMBER()` `Java` (`40`) ko `rn = 1` deta hai, isliye outer `WHERE rn = 1` `Meera|Java|40` rakhta hai.
 
 Query 4 mein `LEFT JOIN` + `COUNT(e.student_id)` har course ke non-null `student_id` matches ginta hai, jisse `DSA`, `Java`, aur `SQL` teeno ko `2` seats milti hain (aur bina enrollment wale course ko `0` milta).
+
+:::check
+Q: Agar ek naya course `'OS'` add ho jisme `0` enrollments hain, to `course c LEFT JOIN enroll e ON e.course_id = c.id GROUP BY c.id, c.title` mein `COUNT(*)` vs `COUNT(e.student_id)` `'OS'` ke liye kya denge?
+- [ ] Dono `0` denge.
+- [x] `COUNT(*)` `1` dega, jabki `COUNT(e.student_id)` `0` dega.
+- [ ] `COUNT(*)` `0` dega, jabki `COUNT(e.student_id)` `NULL` dega.
+Why: `LEFT JOIN` unmatched `'OS'` course ke liye ek `NULL`-padded row laata hai; `COUNT(*)` us row ko `1` ginta hai jabki `COUNT(e.student_id)` `NULL` ko skip karke `0` deta hai.
+:::
 
 ## Common mistakes
 

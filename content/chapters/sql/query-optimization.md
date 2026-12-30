@@ -27,6 +27,14 @@ Query planner ko ek GPS route chooser ki tarah samjhein: woh table statistics (r
 - **MySQL `EXPLAIN` padhna:** `type` dekhein (`ALL` = full table scan; `const` = primary/unique key lookup; `ref` = non-unique index lookup; `range` = index range), `key` (kaun sa index chala), `rows` (estimated rows), aur `Extra` (`Using index` = covering index; `Using filesort` / `Using temporary` = extra sort/temp kaam).
 - **`SELECT *` aur functions se bachein:** `SELECT *` faltu columns disk aur network par bhejta hai. Indexed column par `LOWER(name) = 'dosa'` jaisa function lagane se plain `name` index skip ho jaata hai, jab tak aap `LOWER(name)` par expression index na banayein.
 
+:::check
+Q: Table `dish` ki planner statistics refresh karne ke liye PostgreSQL aur MySQL ka sahi syntax kya hai?
+- [ ] Dono engines mein sirf akela `ANALYZE;` chalta hai.
+- [x] PostgreSQL mein `ANALYZE dish;` (ya `ANALYZE;`) chalta hai, jabki MySQL mein `ANALYZE TABLE dish;` zaroori hai (akela `ANALYZE` syntax error deta hai).
+- [ ] Planner statistics refresh karne ke liye `EXPLAIN ANALYZE dish;` chalana padta hai.
+Why: PostgreSQL aur SQLite `ANALYZE` / `ANALYZE dish` accept karte hain, par MySQL ko `TABLE` keyword ke saath `ANALYZE TABLE dish;` chahiye hota hai.
+:::
+
 ## Example
 
 Pehle `EXPLAIN` / `EXPLAIN QUERY PLAN` padhne se pakka hota hai ki engine ne full `SCAN` chuna ya index `SEARCH`, jiske baad aap sahi ya expression indexes ke saath chhote column projections use kar sakte hain.
@@ -147,6 +155,14 @@ Query 2 mein `idx_dish_name` jodne se `WHERE name = 'dosa'` `SEARCH dish USING I
 Query 3 mein `idx_dish_lower_name ON dish(LOWER(name))` banane se index `WHERE` ke expression se match ho jaata hai aur plan wapas `SEARCH dish USING INDEX idx_dish_lower_name (<expr>=?)` dikhata hai.
 
 Section 4 mein PostgreSQL ka `EXPLAIN ANALYZE` `Index Scan` ke saath estimated `cost`/`rows` aur `actual time`/`rows=1` dono dikhata hai, jabki MySQL ka `EXPLAIN` `key: PRIMARY` par `type: const` aur `rows: 1` dikhata hai.
+
+:::check
+Q: `CREATE INDEX idx_dish_name ON dish(name);` hone ke bawajood `WHERE LOWER(name) = 'dosa'` full scan kyun karta hai, aur MySQL 8.0.13+ mein iska expression index kaise likhte hain?
+- [ ] Kyunki `LOWER()` `NULL` return karta hai; MySQL 8+ mein `CREATE INDEX idx ON dish(LOWER(name));` likhte hain.
+- [ ] Kyunki text columns par B-tree kaam nahi karta; MySQL 8+ mein expression index supported nahi hai.
+- [x] Kyunki B-tree raw `name` par sorted hai `LOWER(name)` par nahi; MySQL 8+ mein double parentheses `CREATE INDEX idx ON dish((LOWER(name)));` lagte hain.
+Why: Column par function lagane se plain B-tree order match nahi hota; MySQL 8.0.13+ expression index mein double parentheses `((LOWER(name)))` maangta hai (Postgres/SQLite single `(LOWER(name))` lete hain).
+:::
 
 ## Common mistakes
 

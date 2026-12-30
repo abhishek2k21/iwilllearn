@@ -248,6 +248,39 @@ Why: `.build()` acts as one final gate that enforces invariants before returning
 Both parameters have type `String`, so swapping them is still type-valid. A builder uses named methods (`size`, `cheese`) so each argument's meaning is explicit at the call site.
 :::
 
+:::fix
+Task: Fix the fluent chaining bug in `LabelBuilder.size(...)` so `medium cheese` prints instead of throwing `NullPointerException`.
+Hint: In `size(String size)`, change `return null;` to `return this;` so `.cheese(...)` chains on the same builder.
+Why: Every fluent builder setter must return `this`; returning `null` breaks method chaining on the very next call.
+Expected: medium cheese
+Code:
+public class FixLabelBuilder {
+  static class LabelBuilder {
+    private String size;
+    private String cheese;
+
+    LabelBuilder size(String size) {
+      this.size = size;
+      return null;
+    }
+
+    LabelBuilder cheese(String cheese) {
+      this.cheese = cheese;
+      return this;
+    }
+
+    String build() {
+      return size + " " + cheese;
+    }
+  }
+
+  public static void main(String[] args) {
+    String line = new LabelBuilder().size("medium").cheese("cheese").build();
+    System.out.println(line);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

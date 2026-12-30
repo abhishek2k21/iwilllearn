@@ -176,6 +176,29 @@ Yeh `done` print karta hai. `worker.join()` guarantee karta hai ki `main` ke pri
 Dono virtual threads atomically `addAndGet(1)` call karte hain aur `main` `count.get()` padhne se pehle dono `join()` ka wait karta hai. Plain `int` par dono threads ek saath `0` padh kar update kho sakti hain.
 :::
 
+:::fix
+Task: Virtual thread ke finish hone se pehle counter print hone wali race theek karo taaki `1` print ho.
+Hint: `System.out.println(done.get());` se theek pehle `vt.join();` call karo.
+Why: Virtual threads daemon hoti hain aur asynchronously chalti hain, isliye `vt.join()` ke bina `main` sleep poora hone se pehle hi `0` print karke exit ho jaata hai.
+Expected: 1
+Code:
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class FixVirtualJoin {
+  public static void main(String[] args) throws Exception {
+    AtomicInteger done = new AtomicInteger(0);
+    Thread vt = Thread.startVirtualThread(() -> {
+      try {
+        Thread.sleep(40);
+        done.incrementAndGet();
+      } catch (InterruptedException ignored) {
+      }
+    });
+    System.out.println(done.get());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

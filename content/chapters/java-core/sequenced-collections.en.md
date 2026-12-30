@@ -170,6 +170,22 @@ It prints `Meera`, `Asha`, and `Asha`. `reversed()` only returns a reverse-order
 In the reversed view (`["Asha", "Meera"]`), the last element is `Meera`. Because `reversed()` is a live view backed by `names`, calling `add` on it inserts into `names` at the opposite end.
 :::
 
+:::fix
+Task: Replace the off-by-one tail lookup with Java 21's `SequencedCollection` endpoint method so `SHIPPED` prints.
+Hint: Replace `events.get(events.size())` with `events.getLast()`.
+Why: Valid indices run from `0` to `size() - 1`, so `get(size())` throws `IndexOutOfBoundsException`, whereas `getLast()` reads the last element directly.
+Expected: SHIPPED
+Code:
+import java.util.List;
+
+public class FixGetLast {
+  public static void main(String[] args) {
+    List<String> events = List.of("CREATED", "PAID", "SHIPPED");
+    System.out.println(events.get(events.size()));
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

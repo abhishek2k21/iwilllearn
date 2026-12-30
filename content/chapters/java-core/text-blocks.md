@@ -148,6 +148,20 @@ Why: Closing `"""` ki position batati hai ki kitni common left padding compiler 
 `{"name":"Meera"}`. `{name}` replace nahi hota kyunki Java text blocks variable interpolation nahi karte.
 :::
 
+:::fix
+Task: Text block ke opening `"""` syntax error ko theek karo taaki `{"name":"Meera"}` print ho.
+Hint: Opening `"""` ke turant baad newline dena mandatory hai; `{"name":"Meera"}` ko agli line par le jao.
+Why: Java text block mein opening `"""` wali line par content likhna compile error deta hai kyunki delimiter ke baad line break zaroori hota hai.
+Expected: {"name":"Meera"}
+Code:
+public class FixTextBlock {
+  public static void main(String[] args) {
+    String json = """{"name":"Meera"}""";
+    System.out.println(json.strip());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

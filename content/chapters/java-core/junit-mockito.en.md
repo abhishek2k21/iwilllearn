@@ -224,6 +224,33 @@ Why: Passing `(expected, actual)` ensures failure messages accurately report `ex
 `mailer` is a Mockito `@Mock`, so `send("Meera")` only records the invocation for `verify()`. Without `when(mailer.fee()).thenReturn(40)`, Mockito returns the default `0` for `int`.
 :::
 
+:::fix
+Task: Fix the `String` equality bug in the mini test runner's `assertEquals` helper so the stubbed gateway check prints `PASS`.
+Hint: `if (expected != actual)` checks object identity; replace it with `if (!Objects.equals(expected, actual))`.
+Why: `!=` compares heap references and falsely fails on `new String("PAID:40")`, whereas `Objects.equals` compares string values safely.
+Expected: PASS
+Code:
+import java.util.Objects;
+
+public class FixMiniAssert {
+  interface Gateway {
+    String charge(int fee);
+  }
+
+  static void assertEquals(String expected, String actual) {
+    if (expected != actual) {
+      throw new AssertionError("expected " + expected + " but was " + actual);
+    }
+  }
+
+  public static void main(String[] args) {
+    Gateway stub = fee -> new String("PAID:" + fee);
+    assertEquals("PAID:40", stub.charge(40));
+    System.out.println("PASS");
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

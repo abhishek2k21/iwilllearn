@@ -26,6 +26,14 @@ Where you'll see this in a real job: try one character in a search, and remove i
 
 Backtracking tries a choice and then undoes it—the undo is the whole point. Subsets either skip or take the current value before moving to the next index, while permutations mark a value as used, recurse deeper, and clear the mark on return. The call stack holds the current path; on `{1, 2}`, the output is `-|2|1|1,2`.
 
+:::check
+Q: How many total subsets and total permutations exist for `n` distinct elements?
+- [x] `2^n` subsets and `n!` permutations
+- [ ] `n²` subsets and `2^n` permutations
+- [ ] `n!` subsets and `2^n` permutations
+Why: Subsets make `2` choices (skip or take) per element (`2^n`), while permutations fill `n` slots with `n * (n - 1) * ... * 1 = n!` orderings.
+:::
+
 ## Example
 
 Brute force can also be written as nested loops—one loop per position—but that works only when the length is fixed and tiny.
@@ -164,6 +172,14 @@ Permutations of `A` and `B` print `AB BA`.
 Each path adds a letter.
 The undo lets the other letter use that slot.
 If you forget the undo, the second permutation never starts.
+
+:::check
+Q: In `PermDemo`, what prints on `{'A', 'B'}` if you forget `used[i] = false` after the recursive `go(...)` call?
+- [ ] `AB BA AA BB`
+- [ ] Nothing prints at all
+- [x] Only `AB` prints, and `BA` is never formed
+Why: After `AB` finishes, both `used` flags stay `true`, blocking every remaining branch from reusing `'A'` or `'B'`.
+:::
 
 ## Common mistakes
 

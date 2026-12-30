@@ -12,15 +12,19 @@ interview:
 
 ## Why it matters
 
-Think of familiar exam questions: a new paper, and you say this is the type from practice, so you apply its method at once. Interview patterns are that skill: read the clue, recognise the old type, pick its tool.
-
-A pattern is the name of a shape you have already solved, and a new question often sits on an old shape. Your first job is not a loop—it is reading the clue and naming the tool.
-
-This chapter adds no new data structure: one file holds two sketches, a second maps a clue string to a tool name.
+On an exam, you recognize the problem type before writing equations. Interviews work the same way: your first job is not a loop, it is reading the input clue and naming the matching tool.
 
 ## Definition
 
-An interview pattern is the shape of the input, not a costume from the last problem. A sorted pair points to two pointers, a fixed segment points to a sliding window, a prefix points to a trie, and the fewest hops point to breadth-first search. Name the shape first, then the cost, then write the code. For example, on sorted `1, 2, 4, 7` with target `6`, the two pointers stop at indexes `1` and `2`.
+An interview pattern is the input shape: sorted pair points to two pointers, fixed segment to sliding window, word prefix to a trie, and fewest hops to BFS. Name the shape and cost before coding—on sorted `1, 2, 4, 7` with target `6`, pointers stop at `1` and `2`.
+
+:::check
+Q: Which tool matches the clue "fewest hops to a target in an unweighted graph"?
+- [x] BFS (`O(n + e)`)
+- [ ] Dijkstra (`O(e log n)`)
+- [ ] Backtracking (`O(2^n)`)
+Why: On unweighted edges BFS expands layer by layer, so the first visit uses the fewest hops.
+:::
 
 ## Example
 
@@ -145,6 +149,14 @@ The same file then runs a window of width `3` on `{2, 1, 5, 1, 3}`.
 The second line is `sliding-window 9`.
 `PatternMap` maps clues across the 15-pattern table: `sorted-pair` to two pointers (`ch07`), `stream-median` to two heaps (`ch15`), `topo-order` to topological sort, and `dp-states` to dynamic programming (`ch20`).
 If your mouth names a different tool, stop and read the clue again.
+
+:::check
+Q: Which technique reads the running median of a data stream in `O(1)` after `O(log n)` updates?
+- [ ] Monotonic stack
+- [ ] Trie prefix tree
+- [x] Two heaps (max-heap for lower half, min-heap for upper half)
+Why: Keeping the halves balanced in a max-heap and min-heap exposes the median at the heap tops.
+:::
 
 ## Common mistakes
 

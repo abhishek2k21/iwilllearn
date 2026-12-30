@@ -35,6 +35,14 @@ node: 4 | 4 | 1
 node: 5 | 5 | 3
 :::
 
+:::check
+Q: `n` numbers mein se top `K` largest nikaalne ke liye size `K` ke min-heap ki time aur extra space complexity kya hoti hai?
+- [ ] `O(n log n)` time, `O(n)` space
+- [ ] `O(n * K)` time, `O(1)` space
+- [x] `O(n log K)` time, `O(K)` space
+Why: Heap mein hamesha zyada se zyada `K + 1` elements rehte hain, isliye `n` elements par har `add`/`poll` `O(log K)` time aur `O(K)` space leta hai.
+:::
+
 ## Example
 
 Teen tarike hain. Brute matlab seedha tarika jo sahi jawab deta hai, chahe slow ho ya extra jagah le. Better matlab usi jawab ka sasta kadam. Optimal matlab sabse sasta sahi tarika.
@@ -177,6 +185,14 @@ Min-heap `5`, `1`, `3` offer karta hai. Pehli printed line `1` hai, sabse chhota
 Top K `4` print karta hai, phir `7`. `4` size K ke heap ki chhoti boundary hai. `1` tab gira jab `7` aaya. `3` tab gira jab `3` khud aaya. Khali `poll` `null` deta hai, zero nahi (isliye `TopK` unboxing se pehle `heap.size() < k` guard karta hai).
 
 `HeapArrayDemo` `{9, 4, 7, 1, 3}` par index `1` se `0` tak bottom-up `siftDown` chalakar root `0` par `1` aur uske children `3`, `7` rakhta hai (`1 3 7` print hota hai); phir `maxHeap` (`Collections.reverseOrder()`) `{3, 8, 2}` add karke `poll()` se `8` deta hai.
+
+:::check
+Q: Default `PriorityQueue<Integer>` mein `6`, `2`, `9`, `4` add karne ke baad pehle do `poll()` calls kya return karenge?
+- [ ] `9` phir `6`
+- [x] `2` phir `4`
+- [ ] `6` phir `2`
+Why: Java `PriorityQueue` default min-heap hai, isliye `poll()` arrival order ke bajaye sabse chhota element (`2`, phir `4`) pehle nikaalta hai.
+:::
 
 ## Common mistakes
 

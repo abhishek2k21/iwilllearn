@@ -27,6 +27,14 @@ Agar koi sale aisi dish ka naam le jo database mein maujood hi nahi hai, to woh 
 
 **DDL Portability Note:** `id INTEGER PRIMARY KEY` sirf **SQLite** mein auto-generate hota hai; **PostgreSQL** mein `GENERATED ALWAYS AS IDENTITY` aur **MySQL** mein `AUTO_INCREMENT` chahiye. SQLite mein `PRAGMA foreign_keys = ON` zaroori hai, jabki Postgres aur MySQL InnoDB by default foreign keys enforce karte hain.
 
+:::check
+Q: Agar kisi column par `price INTEGER CHECK (price > 0)` laga ho (bina `NOT NULL` ke), to `price = NULL` insert karne par PostgreSQL, MySQL, aur SQLite kya karenge?
+- [x] Insert allow karenge, kyunki `NULL > 0` `UNKNOWN` hota hai aur `CHECK` sirf `FALSE` ko reject karta hai.
+- [ ] Insert reject karenge, kyunki `CHECK` constraint apne aap `NOT NULL` enforce karta hai.
+- [ ] `NULL` ko `0` mein badal kar `CHECK (0 > 0)` fail kar denge.
+Why: SQL mein `CHECK` constraint tabhi fail hota hai jab expression `FALSE` ho; `NULL` par condition `UNKNOWN` hoti hai isliye missing values rokne ke liye explicit `NOT NULL` zaroori hai.
+:::
+
 ## Example
 
 Neeche 5-row `dish` aur 5-row `sale` tables hain jahan `UNIQUE`, `CHECK`, aur `ON DELETE CASCADE` lage hain:
@@ -211,6 +219,14 @@ combo_id|dish_id|qty
 Is repo ke `api/` backend ki asal Flyway migration neeche hai — PK, FK, CHECK aur UNIQUE constraints ek hi table par.
 
 :::code-ref api/src/main/resources/db/migration/V3__learning.sql#L17-L36 "UNIQUE (user_id"
+
+:::check
+Q: `dish(code TEXT UNIQUE)` mein do rows `code = NULL` ke saath insert karne aur `ON DELETE CASCADE` wale `dish.id = 4` ko delete karne par kya hota hai?
+- [ ] Doosra `NULL` `UNIQUE` error deta hai, aur `dish.id = 4` delete hone par child `sale` rows bachi rehti hain.
+- [x] Dono `NULL` rows insert hoti hain (`NULL != NULL`), aur `dish.id = 4` delete karne par uski child `sale` row bhi delete ho jaati hai.
+- [ ] Dono `NULL` rows insert hoti hain, par child `sale` row hone ki wajah se `DELETE FROM dish WHERE id = 4` fail ho jaata hai.
+Why: Postgres, MySQL, aur SQLite `UNIQUE` column mein multiple `NULL`s allow karte hain, aur `ON DELETE CASCADE` parent delete hone par matching child rows ko apne aap hata deta hai.
+:::
 
 ## Common mistakes
 

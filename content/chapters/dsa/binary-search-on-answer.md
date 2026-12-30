@@ -27,6 +27,14 @@ Haan ho to chhoti capacity abhi possible hai. Aap high ko mid kar dete ho. Naa h
 
 Low max item (`4`) par set hota hai kyunki usse chhoti capacity item `4` ko rakh hi nahi sakti, aur high poore sum (`10`) par hota hai kyunki ek din mein poora load hamesha bheja ja sakta hai. In dono ke bahar search karna bekaar hai.
 
+:::check
+Q: Weights array `w` ko order mein `D` dinon ke andar ship karne wali sabse chhoti capacity dhoondhne ke liye `low` aur `high` bounds kya hone chahiye?
+- [ ] `low = 1`, `high = max(w)`
+- [x] `low = max(w)`, `high = sum(w)`
+- [ ] `low = 0`, `high = w.length`
+Why: Truck kam se kam sabse bhaari box `max(w)` jitna bada hona chahiye, aur `sum(w)` capacity saara load `1` din mein bhej deti hai.
+:::
+
 ## Example
 
 Brute force `4` se `10` tak har capacity ke liye din ginta hai, jabki better usi line ko aadha karta hai. Optimal tarika binary search hai kyunki feasible side monotonic hai: agar ek capacity kaam kar gayi, to usse badi har capacity bhi kaam karegi. Ismein O(log R) checks lagte hain, jahan har check O(n) time aur O(1) extra space leta hai (R yahan `4` se `10` ki range hai).
@@ -119,6 +127,14 @@ Capacity `3` item `4` ko rakh hi nahi sakti. Isliye low `4` hai, `1` nahi. High 
 `6` pe din `2` hain. Woh `3` se kam hai, isliye feasible hai, lekin sabse chhoti capacity nahi. Program `4` print karta hai, phir `3`.
 
 Agar din ki limit `2` hoti to capacity `4` fail ho jaati, kyunki uspe `3` din lagte hain. Search `6` ki taraf badhti, jahan din `2` hain. Limit badlo to purana `4` galat ho jaata hai. Interview mein pehle weights bolo, phir din ki limit, phir low aur high, phir ek mid ka days check.
+
+:::check
+Q: `ShipDays` mein jab `days(w, mid) <= 3` sach (feasible) nikle, to agli range kya banti hai?
+- [x] `high = mid`, kyunki `mid` valid hai aur isse chhoti capacity left mein mil sakti hai
+- [ ] `low = mid + 1`, kyunki badi capacity aur tez ship karegi
+- [ ] Loop turant `mid + 1` return karke ruk jaata hai
+Why: Hum minimum feasible capacity dhoondh rahe hain, isliye `mid` ko candidate rakhkar `high = mid` se left half check karte hain.
+:::
 
 ## Common mistakes
 

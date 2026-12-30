@@ -289,6 +289,34 @@ Yeh `desk` print karta hai. Dono `Desk.get()` calls bilkul wahi `ONE` instance r
 Yeh do baar `desk` print karta hai. Ek object ki memory bachana na ke barabar hai aur `get()` ko tez nahi banata, jabki global mutable state test isolation ko nuksaan pahunchata hai.
 :::
 
+:::fix
+Task: `Desk.get()` mein singleton bug theek karo taaki har call wahi shared instance de aur `prod` print ho.
+Hint: `get()` ke andar `return new Desk();` ko `return ONE;` se replace karo.
+Why: Har call par `new Desk()` banane se singleton toot jaata hai aur pichli call mein set kiya gaya `"prod"` label naye instance mein kho jaata hai.
+Expected: prod
+Code:
+public class FixSingletonDesk {
+  static class Desk {
+    private static final Desk ONE = new Desk();
+    private String label = "unset";
+
+    private Desk() {}
+
+    static Desk get() {
+      return new Desk();
+    }
+
+    void setLabel(String label) { this.label = label; }
+    String label() { return label; }
+  }
+
+  public static void main(String[] args) {
+    Desk.get().setLabel("prod");
+    System.out.println(Desk.get().label());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -28,6 +28,14 @@ A **stored procedure** is a named block of SQL statements saved in the database 
 - **MySQL:** Uses `DELIMITER //`, `CREATE PROCEDURE name(IN ..., OUT ...)`, `BEGIN ... END`, and `CALL name(...)`.
 - **PostgreSQL:** Uses `CREATE PROCEDURE name(...) LANGUAGE plpgsql AS $$ BEGIN ... END; $$;` and `CALL name(...)` (supported since PostgreSQL 11; older code often uses `CREATE FUNCTION ... RETURNS ...` called via `SELECT`).
 
+:::check
+Q: When a middle `UPDATE` fails inside a multi-statement stored procedure, how does MySQL (default autocommit on, no explicit `START TRANSACTION`) differ from PostgreSQL `CALL`?
+- [ ] Both engines automatically roll back every earlier statement in the procedure.
+- [ ] PostgreSQL leaves earlier statements committed, whereas MySQL rolls back the entire procedure.
+- [x] MySQL leaves earlier statements committed (partial commit), whereas PostgreSQL `CALL` runs in a single outer transaction by default and rolls back completely.
+Why: Under autocommit, MySQL commits each statement individually unless wrapped in `START TRANSACTION` / `ROLLBACK`, while PostgreSQL rolls back the entire `CALL` on an unhandled error.
+:::
+
 ## Example
 
 Using a regular `VIEW` keeps lightweight filters and column hiding in one place, a `MATERIALIZED VIEW` (PostgreSQL) caches heavy dashboard aggregates on disk, and a stored procedure packages multi-step writes inside the database (wrapped in an explicit transaction when atomicity is needed).
@@ -163,6 +171,14 @@ In Query 1, `costly` filters `price >= 100`, keeping `paneer` (`180`) and `dosa`
 In Query 2, `UPDATE dish` changes `dosa` from `120` to `90` and `vada` from `50` to `110`. Reading `costly` immediately returns `paneer|180` and `vada|110`, proving the view stores the query definition rather than a frozen copy of the rows.
 
 In Query 3, `cat_summary` groups the 6 dishes into `north` (`2` items, avg `105`), `south` (`3` items, avg `70`), and `drink` (`1` item, avg `25`). In PostgreSQL, turning `cat_summary` into a `MATERIALIZED VIEW` caches those 3 summary rows on disk until `REFRESH MATERIALIZED VIEW` runs.
+
+:::check
+Q: After defining `CREATE VIEW costly AS SELECT name, price FROM dish WHERE price >= 100;` and updating `dosa` (`120 -> 90`) and `vada` (`50 -> 110`), what do regular view `costly` and an unrefreshed PostgreSQL `MATERIALIZED VIEW` return?
+- [x] Regular view `costly` immediately shows `vada|110` (dropping `dosa`), whereas the `MATERIALIZED VIEW` still shows stale `dosa|120` until `REFRESH MATERIALIZED VIEW` runs.
+- [ ] Both immediately show `vada|110` because materialized views auto-refresh on every base-table `UPDATE`.
+- [ ] Regular view `costly` still shows `dosa|120` until `ALTER VIEW` is executed.
+Why: A regular view re-executes its `SELECT` against live base-table rows on every read, whereas a PostgreSQL `MATERIALIZED VIEW` serves its stored disk snapshot until refreshed.
+:::
 
 ## Common mistakes
 

@@ -259,6 +259,36 @@ Why: `Object.toString()` defaults to the class name followed by `@` and the unsi
 toString. The parent method prints the class name, @, and an identity that changes every run. Write toString so it returns the id and the name, and println will show that text. Do not assert the default text in a test.
 :::
 
+:::fix
+Task: Complete the `equals`/`hashCode` contract on `Card` so `HashSet` deduplicates `"L18"` and prints `1`.
+Hint: Override `hashCode()` in `Card` with `@Override public int hashCode() { return Objects.hashCode(id); }`.
+Why: Without overriding `hashCode()`, two equal `Card` instances receive different identity hashes so `HashSet` stores both instead of recognizing the duplicate.
+Expected: 1
+Code:
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
+
+public class FixCardHash {
+  static class Card {
+    final String id;
+    Card(String id) { this.id = id; }
+
+    @Override
+    public boolean equals(Object o) {
+      return (o instanceof Card c) && Objects.equals(id, c.id);
+    }
+  }
+
+  public static void main(String[] args) {
+    Set<Card> cards = new HashSet<>();
+    cards.add(new Card("L18"));
+    cards.add(new Card("L18"));
+    System.out.println(cards.size());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

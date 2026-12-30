@@ -24,6 +24,14 @@ Time complexity describes how the work grows as the input grows, while space com
 
 As a quick example, one loop over `n` items takes `O(n)` time, a loop nested inside another over `n` items takes `O(n²)`, and a few fixed variables take `O(1)` extra space.
 
+:::check
+Q: What is the total time complexity of two separate sequential loops over `n` items (`O(n)` followed by `O(n)`)?
+- [x] `O(n)`
+- [ ] `O(n²)`
+- [ ] `O(1)`
+Why: `n + n = 2n` steps drop the constant `2` in Big O, so the growth stays linear `O(n)`.
+:::
+
 ## Example
 
 Brute means the first slow approach—here, assuming an idea is fine just because a small sample ran fast. Better means counting the actual steps, as `OpCount` does by setting one loop beside a nested square of loops. Optimal means naming the tight growth family, such as `O(n)`, after dropping constants and smaller terms. Common families are `O(1)`, `O(log n)`, `O(n)`, `O(n log n)`, and `O(n²)`, and you should pick a tool only when that name honestly fits.
@@ -157,6 +165,14 @@ public class SpaceDemo {
 ## Dry run
 
 At `n = 4`, the single loop prints `4` and the nested loops print `16`. `SpaceDemo` copies `{1, 2, 3}` (printing length `3`), then reverses in place to `{3, 2, 1}`, printing `3` and `1` while the middle stays `2`.
+
+:::check
+Q: In `OpCount`, if `n = 5`, what will `single` and `nested` print?
+- [ ] `5` and `10`
+- [ ] `10` and `25`
+- [x] `5` and `25`
+Why: The single loop runs `5` times while the nested loop runs `5` inner steps on each of the `5` outer passes (`5 * 5 = 25`).
+:::
 
 ## Common mistakes
 

@@ -186,6 +186,33 @@ Why: `Checkout` depends only on the strategy interface, so new strategies plug i
 It fails to compile because a `FlatDiscount` variable cannot hold a `NoDiscount`. Typing `rule` as `Discount` fixes it.
 :::
 
+:::fix
+Task: Fix `checkout` so it applies the passed `Discount` strategy instead of returning the raw `price`, printing `85`.
+Hint: Inside `checkout`, replace `return price;` with `return rule.apply(price);`.
+Why: In the Strategy pattern, the caller delegates calculation to the `Discount` interface via `rule.apply(price)` rather than bypassing the rule.
+Expected: 85
+Code:
+public class FixStrategyCheckout {
+  interface Discount {
+    int apply(int price);
+  }
+
+  static class FlatDiscount implements Discount {
+    public int apply(int price) {
+      return price - 15;
+    }
+  }
+
+  static int checkout(int price, Discount rule) {
+    return price;
+  }
+
+  public static void main(String[] args) {
+    System.out.println(checkout(100, new FlatDiscount()));
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

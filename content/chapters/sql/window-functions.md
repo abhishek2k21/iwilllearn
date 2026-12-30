@@ -28,6 +28,14 @@ Report card mein sirf apne marks nahi milte, saath mein class rank bhi likha hot
 
 PostgreSQL, MySQL 8+, aur SQLite 3.25+ yeh sab window functions support karte hain (purana MySQL 5.7 nahi karta).
 
+:::check
+Q: SQL mein `SELECT city, rep, qty FROM sale WHERE ROW_NUMBER() OVER (PARTITION BY city ORDER BY qty DESC) <= 2;` seedhe kyun fail hota hai?
+- [ ] Kyunki `ROW_NUMBER()` ke saath `PARTITION BY` allowed nahi hai.
+- [x] Kyunki SQL execution order mein `WHERE` window functions calculate hone se pehle chalta hai.
+- [ ] Kyunki `ROW_NUMBER()` integer ke bajay text return karta hai.
+Why: Window functions `WHERE` aur `GROUP BY` ke baad evaluate hote hain, isliye top-N per group ke liye pehle CTE/subquery mein rank nikaal kar outer `WHERE` mein filter karte hain.
+:::
+
 ## Example
 
 Neeche di gayi chaaron queries is 6-row `sale` table par chalti hain (Chennai mein Bala aur Chitra dono ki `qty = 3` par tie hai):
@@ -198,6 +206,14 @@ Query 2 mein Chennai mein Bala aur Chitra `qty = 3` par tie karte hain. `ROW_NUM
 Query 3 mein har city ke Day 1 par `LAG(qty)` ke paas us partition mein koi pichhli row nahi hoti, isliye woh `NULL` lautaata hai (Bengaluru se Chennai mein nahi jaata). Isi tarah aakhiri din par `LEAD(qty)` `NULL` deta hai.
 
 Query 4 mein CTE har city ko `qty DESC, day ASC` se rank karta hai. Chennai mein Deepa (`5`) rank `1` hai, aur Bala (`3`, day 2) Chitra (`3`, day 3) se aage rank `2` par hai. CTE ke bahar `WHERE rn <= 2` har city ke top 2 nikaalta hai.
+
+:::check
+Q: Ek partition mein `qty` values `2, 3, 3, 5` par `ORDER BY qty` lagane se chauthi row (`qty = 5`) ke liye `ROW_NUMBER()`, `RANK()`, aur `DENSE_RANK()` kya denge?
+- [ ] `4`, `3`, `3`
+- [ ] `3`, `4`, `3`
+- [x] `4`, `4`, `3`
+Why: Do rows `qty = 3` par rank `2` tie karti hain: `ROW_NUMBER` `1,2,3,4` deta hai, `RANK` `3` skip karke `1,2,2,4` deta hai, aur `DENSE_RANK` bina gap ke `1,2,2,3` deta hai.
+:::
 
 ## Common mistakes
 

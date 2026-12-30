@@ -6,8 +6,11 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 export const CONTENT = path.join(ROOT, "content");
 export const SRC = path.join(ROOT, "src");
 export const SITE_URL = "https://abhishek2k21.github.io/iwilllearn/";
-// Set either token/ID to enable free privacy-friendly analytics on rebuild.
+// Set token/ID/URL to configure privacy-friendly analytics on rebuild.
+// GoatCounter (cookieless, privacy-friendly) is enabled across all pages by default.
 export const ANALYTICS_CONFIG = {
+  goatCounterUrl: process.env.LEARN_GOATCOUNTER_URL || "https://iwilllearn.goatcounter.com/count",
+  plausibleDomain: process.env.LEARN_PLAUSIBLE_DOMAIN || "",
   cfBeaconToken: process.env.LEARN_CF_BEACON || "",
   gaMeasurementId: process.env.LEARN_GA_ID || "",
 };

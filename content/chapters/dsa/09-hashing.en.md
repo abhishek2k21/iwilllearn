@@ -35,6 +35,14 @@ lane: bucket 2 | java | jar
 lane: bucket 3 empty
 :::
 
+:::check
+Q: What are the expected time and extra space complexities of one-pass Two Sum using a `HashMap`?
+- [ ] `O(n log n)` time, `O(1)` space
+- [ ] `O(n²)` time, `O(n)` space
+- [x] `O(n)` time, `O(n)` space
+Why: Each index performs one expected `O(1)` lookup and insert (`O(n)` time), while the map stores up to `n` entries (`O(n)` space).
+:::
+
 ## Example
 
 Brute means the first slow approach—here, checking every pair in Two Sum for `O(n²)` time and `O(1)` extra space. Better means counting the steps by storing seen values in a map so each index does one lookup and one insert. Optimal means naming the tight family: expected `O(n)` time and `O(n)` extra space for the map, which is the price of skipping the second loop. First Unique Character makes the same trade—count in one pass, then scan for the first count of `1`.
@@ -197,6 +205,14 @@ true
 ## Dry run
 
 On `{2, 7, 11, 15}` with target `9`, index `0` stores `2`, and at index `1` the needed `2` is already in the map at index `0`, printing `0,1`. On `{1, 2, 3}` with target `7`, no partner is found, printing `none`. `FirstUnique` counts `"aabbc"` (`a:2, b:2, c:1`) and prints `c`. `CollisionDemo` models a separate-chaining bucket count (`3`), a separate open-addressing linear probe (`2`, not used by Java `HashMap`), and a `0.75` load-factor resize (`8`). `HashSetDemo` adds `3`, `7`, and duplicate `3`, printing size `2` and `true`.
+
+:::check
+Q: What does `TwoSum.find(new int[]{4, 2, 4}, 8)` return?
+- [ ] `0,0`
+- [x] `0,2`
+- [ ] `none`
+Why: Lookup-before-store prevents index `0` from pairing with itself, and when the second `4` arrives at index `2` it finds `4 -> 0`, returning `0,2`.
+:::
 
 ## Common mistakes
 

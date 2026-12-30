@@ -210,6 +210,39 @@ Yeh `veg` phir `egg` print karta hai. `new VegThali()` `main` mein nahi, `ThaliF
 `serve` instantiation `ThaliFactory.make(name)` ko delegate karta hai aur `Thali` interface par `kind()` call karta hai. `make("vegg")` `"veg"` return karta hai kyunki `"vegg"` `"egg"` se match nahi karta aur `new VegThali()` par jaata hai.
 :::
 
+:::fix
+Task: Factory method `make(String name)` mein `String` comparison bug theek karo taaki `"egg"` input par `egg` print ho.
+Hint: `if (name == "egg")` reference compare karta hai; value compare karne ke liye `if ("egg".equals(name))` likho.
+Why: Runtime par bane `new String("egg")` ka heap address string literal se alag hota hai, isliye `==` `false` deta hai jabki `"egg".equals(name)` content check karta hai.
+Expected: egg
+Code:
+public class FixThaliFactory {
+  interface Thali {
+    String kind();
+  }
+
+  static class VegThali implements Thali {
+    public String kind() { return "veg"; }
+  }
+
+  static class EggThali implements Thali {
+    public String kind() { return "egg"; }
+  }
+
+  static Thali make(String name) {
+    if (name == "egg") {
+      return new EggThali();
+    }
+    return new VegThali();
+  }
+
+  public static void main(String[] args) {
+    String input = new String("egg");
+    System.out.println(make(input).kind());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

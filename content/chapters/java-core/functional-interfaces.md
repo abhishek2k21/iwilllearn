@@ -209,6 +209,22 @@ Why: `@FunctionalInterface` compiler guard hai jo single-abstract-method contrac
 `5`.
 :::
 
+:::fix
+Task: `Predicate<Integer>` par galat functional method call ko theek karo taaki `true` print ho.
+Hint: `apply()` `Function` interface ka method hai; `Predicate` ke liye `isPass.test(86)` call karo.
+Why: `Predicate<T>` ka single abstract method `boolean test(T t)` hota hai, `apply()` nahi, isliye `isPass.apply(86)` compile nahi hota.
+Expected: true
+Code:
+import java.util.function.Predicate;
+
+public class FixPredicateCall {
+  public static void main(String[] args) {
+    Predicate<Integer> isPass = marks -> marks >= 40;
+    System.out.println(isPass.apply(86));
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -211,6 +211,24 @@ Why: Local variables stack par hote hain, isliye lambda unki effectively-final v
 `50`. `fee = 0;` likhne se captured local variables ka effectively-final rule toot jaata hai.
 :::
 
+:::fix
+Task: Lambda ke andar local variable `total` mutate karne se aane wala compile error theek karo taaki `90` print ho.
+Hint: Lambda captured local variable ko badal nahi sakta; `forEach` lambda ki jagah `for (int f : fees) { total += f; }` loop use karo.
+Why: Lambda mein capture hone wale local variables effectively final hone chahiye, isliye `total += f` compile error deta hai jabki normal for-each loop safely sum karta hai.
+Expected: 90
+Code:
+import java.util.List;
+
+public class FixLambdaCapture {
+  public static void main(String[] args) {
+    List<Integer> fees = List.of(20, 30, 40);
+    int total = 0;
+    fees.forEach(f -> total += f);
+    System.out.println(total);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

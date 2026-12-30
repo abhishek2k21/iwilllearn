@@ -23,6 +23,14 @@ Asli kaam mein do records ek group mein judte hain jabki teesra alag rehta hai j
 
 Union-find items ko groups mein rakhta hai aur batata hai ki do items ek hi group mein hain ya nahi. Har item ka ek parent hota hai, aur `find` tab tak parent ke peeche chalta hai jab tak item khud apna parent na mil jaaye—wahi root hota hai. `unite` do roots ko jodta hai: agar roots alag hon to component count ek ghat jaata hai, aur agar roots same hon to count nahi girta. Chaar items par teen unions ke baad `1` component bachta hai.
 
+:::check
+Q: Union-Find mein `unite(a, b)` component count (`parts`) ko kab `1` se ghatata hai?
+- [ ] Har `unite` call par, chahe `a` aur `b` pehle se jude hon
+- [ ] Jab `parent[a] != parent[b]` ho, bina `find` chalaye
+- [x] Sirf tab jab `find(a) != find(b)` ho (dono alag roots ke neeche hon)
+Why: Agar `find(a) == find(b)` hai to dono pehle se ek hi component mein hain, isliye `unite` `0` return karta hai aur `parts` nahi ghat-ta.
+:::
+
 ## Example
 
 Brute force har sawal par poori list scan karta hai, jabki better BFS adjacency list se components gin sakta hai. Jab sirf items ko jodna aur connectivity poochna ho, tab union-find optimal hai kyunki poora graph baar-baar ghoomna nahi padta. Is program mein path compression aur rank nahi hain: `find` seedha parent chain par chalta hai, aur doosra root hamesha pehle root ki taraf point karta hai.
@@ -146,6 +154,14 @@ Find `3` ab `2` se `0` tak chalta hai.
 Doosri line `1` hai.
 `SameRoot` parent `[0, 0, 2, 3]` pe `0` print karta hai, kyunki `2` alag root hai.
 `UnionOptimized` wahi teen unions `rank = [0, 0, 0, 0]` ke saath chalata hai: `0-1` se `rank[0]` `1` hota hai, `2-3` se `rank[2]` `1` hota hai, aur `1-2` par root `2` root `0` ke neeche lagta hai (`rank[0] = 2`), jisse `1` aur `1` print hota hai aur `find(parent, 3)` path compression se `parent[3]` ko seedha `0` kar deta hai.
+
+:::check
+Q: `UnionOptimized` mein path compression aur union by rank dono lagane par har `find` aur `unite` ki amortized time complexity kya hoti hai?
+- [ ] `O(n)`
+- [x] `O(α(n))` (lagbhag constant time)
+- [ ] `O(n log n)`
+Why: Union by rank tree ki height chhoti rakhta hai aur path compression nodes ko seedha root se jod kar amortized `O(α(n))` deta hai.
+:::
 
 ## Common mistakes
 

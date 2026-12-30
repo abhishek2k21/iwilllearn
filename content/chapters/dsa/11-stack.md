@@ -40,6 +40,14 @@ lane: 2
 lane: bottom 1
 :::
 
+:::check
+Q: `ValidParens.ok("([)]")` kya return karega?
+- [ ] `true`, kyunki `(` aur `[` dono ke closers maujood hain
+- [x] `false`, kyunki `)` aane par stack ke top par `[` milta hai
+- [ ] `true`, kyunki end mein stack khali ho jaata hai
+Why: LIFO nesting mein sabse naya opener `[` pehle close hona chahiye, isliye `)` aur `[` ka mismatch turant `false` deta hai.
+:::
+
 ## Example
 
 Brute matlab seedha tarika jo sahi jawab deta hai chahe slow ho ya extra jagah le—next greater ka brute har index se right ki taraf scan karta hai (`O(n²)`). Better aur optimal stack candidates ko decreasing order mein rakhta hai: current value badi ho to chhote candidates pop hote hain, isliye har index ek baar push aur ek baar pop hokar `O(n)` time aur `O(n)` extra space leta hai.
@@ -149,6 +157,14 @@ Buildings ki line socho: ek oonchi building apne peeche ki sab chhoti buildings 
 ## Dry run
 
 `({[]})` par har opener push aur closer match hokar pop hota hai, isliye `true` aata hai; `(]` match check par aur `(()` bache hue `(` par `false` deta hai. Next greater `2, 1, 3` par right se `3`, `3`, `-1` print karta hai. Khali stack par `pop` failure hai, zero nahi.
+
+:::check
+Q: Monotonic stack wale `NextGreater` ki `n` elements par kul time complexity `O(n)` kyun hoti hai, nested `while` loop hone ke bawajood?
+- [x] Har element stack par zyada se zyada ek baar push aur ek baar pop hota hai
+- [ ] `while` loop poore program mein sirf ek hi baar chalta hai
+- [ ] Stack mein ek waqt par sirf ek element rehta hai
+Why: Jo candidate ek baar pop ho gaya woh dubara push nahi hota, isliye saare iterations milakar kul pops `n` se zyada nahi ho sakte.
+:::
 
 ## Common mistakes
 

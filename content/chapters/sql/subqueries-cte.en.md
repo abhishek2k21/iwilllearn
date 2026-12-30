@@ -27,6 +27,14 @@ A **correlated subquery** works differently: instead of running once up front, i
 
 Finally, watch out for the **`NOT IN` `NULL` trap** (also covered in the filtering and sorting chapter). In SQL's three-valued logic (`TRUE`, `FALSE`, `UNKNOWN`), `id NOT IN (1, 4, NULL)` expands to `id != 1 AND id != 4 AND id != NULL`. Matching rows (`1`, `4`) evaluate to `FALSE AND UNKNOWN = FALSE`, whereas non-matching rows evaluate to `TRUE AND UNKNOWN = UNKNOWN`—so no row ever evaluates to `TRUE`, and `NOT IN` returns **zero rows** whenever the subquery yields even a single `NULL`. `NOT EXISTS` avoids this trap because it tests whether a matching row exists rather than comparing against `NULL`.
 
+:::check
+Q: When `featured(dish_id)` holds `(1, 4, NULL)`, how many rows do `SELECT name FROM dish WHERE id NOT IN (SELECT dish_id FROM featured);` and `WHERE NOT EXISTS (SELECT 1 FROM featured f WHERE f.dish_id = dish.id)` return on a 5-row `dish` table (`id` 1..5)?
+- [ ] Both queries return `3` rows (`id` 2, 3, 5).
+- [ ] `NOT IN` returns `3` rows, whereas `NOT EXISTS` returns `0` rows.
+- [x] `NOT IN` returns `0` rows, whereas `NOT EXISTS` returns `3` rows (`id` 2, 3, 5).
+Why: Inside `NOT IN (1, 4, NULL)`, `id != NULL` is `UNKNOWN` so zero rows pass `WHERE`, whereas `NOT EXISTS` treats `NULL = dish.id` as non-matching and returns the 3 unmatched rows.
+:::
+
 ## Example
 
 ### 1. Named CTE with `WITH` (Dialect: SQLite 3; compatible with PostgreSQL, MySQL 8+)
@@ -174,6 +182,14 @@ In Query 1, `costly` keeps `dosa` (`120`) and `paneer` (`180`), drops the four d
 In Query 2, `chai` has price `25` and its category average is `25`, so `25 > 25` is false and `chai` is excluded. `dosa` (`120 > 70`) and `paneer` (`180 > 105`) pass their respective category averages.
 
 In Query 3, `featured` holds `(1, 4, NULL)`. For `idli` (`id = 2`), SQL evaluates `2 != 1 AND 2 != 4 AND 2 != NULL`, which becomes `TRUE AND TRUE AND UNKNOWN`, yielding `UNKNOWN`. Since `WHERE` only keeps `TRUE`, zero rows are returned. In Query 4, `NOT EXISTS` asks "is there any row in `featured` where `f.dish_id = 2`?" None of `1`, `4`, or `NULL` equals `2`, so `NOT EXISTS` is `TRUE` and `idli`, `vada`, and `chai` are returned.
+
+:::check
+Q: When `chai` (`price = 25`) is the only row in category `drink`, what happens to `chai` in `WHERE d.price > (SELECT AVG(d2.price) FROM dish d2 WHERE d2.category = d.category)`?
+- [x] `chai` is excluded because the `drink` category's `AVG(price)` is `25` and `25 > 25` evaluates to `FALSE`.
+- [ ] `chai` is included because `AVG` returns `0` on a single-row group.
+- [ ] The query fails at runtime because `AVG` requires at least two rows per category.
+Why: With only `25` in the `drink` group, the correlated `AVG(d2.price)` returns `25`, so `25 > 25` is `FALSE`.
+:::
 
 ## Common mistakes
 

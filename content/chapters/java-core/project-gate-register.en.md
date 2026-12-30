@@ -184,6 +184,32 @@ The log size is 4. The unique size is 3. 170 would be 40 + 50 + 40 + 40, with Ra
 true, then false. The first add inserts Rahul. The second finds an equal string and does not insert. GateRegister skips unique.add on that false. add on a list returns true both times. The set is the tool that does not create the second swipe.
 :::
 
+:::fix
+Task: Stop billing duplicate gate swipes twice so the unique visitor total prints `130`.
+Hint: Guard the fee addition with `if (seen.add(name))` so the second `"Rahul"` swipe is skipped.
+Why: Summing over the raw `swipes` list charges `"Rahul"` twice for `170`, whereas `seen.add(name)` returns `false` on duplicates and keeps the total at `130`.
+Expected: 130
+Code:
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+public class FixGateBilling {
+  public static void main(String[] args) {
+    List<String> swipes = List.of("Rahul", "Meera", "Rahul", "Aman");
+    Map<String, Integer> fee = new HashMap<>(Map.of("Aman", 40, "Meera", 50, "Rahul", 40));
+    Set<String> seen = new HashSet<>();
+    int total = 0;
+    for (String name : swipes) {
+      total += fee.getOrDefault(name, 0);
+    }
+    System.out.println(total);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

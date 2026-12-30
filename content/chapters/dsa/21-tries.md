@@ -34,6 +34,14 @@ node: t | t | a
 node: r | r | a
 :::
 
+:::check
+Q: Sirf `"apple"` insert karne ke baad `search(root, "app")` aur `starts(root, "app")` kya return karenge?
+- [ ] `true` aur `true`
+- [ ] `false` aur `false`
+- [x] `false` aur `true`
+Why: `"app"` ke nodes maujood hain (`starts = true`), par teesre letter `'p'` par `end` flag `false` hai (`search = false`).
+:::
+
 ## Example
 
 Brute force har query ke liye words ki list scan karta hai, jiski cost har batch par `O(words * length)` hoti hai. Better structure trie hai: insert mein word ki length ek baar lagti hai aur `search` tatha `starts` mein sirf `O(length)` lagta hai, jo fixed dictionary par prefix sawaalon ke liye optimal hai. Poore words ka hash set exact search to bata deta hai, lekin bina scan ke "ca se kya shuru hota hai" nahi bata sakta. Memory mein har node ek `TrieNode[26]` reference array aur ek `boolean` rakhta hai, isliye kul memory `O(nodes * 26)` pointers hoti hai.
@@ -261,6 +269,14 @@ Yahi chaar printed lines hain.
 Prefix counter `ca` ke liye `2`, `d` ke liye `1`, aur `z` ke liye `0` print karta hai.
 `c-a-t` pe sirf `t` ko end mark karo, phir woh booleans padho.
 `TrieOpsDemo` mein `cat`, `car`, aur `cart` insert karne par `searchWildcard(root, "c.t", 0)` `true` print karta hai, `autocomplete(root, "ca")` `[car, cart, cat]` deta hai, aur `delete(root, "car", 0)` ke baad (jo shared nodes tode bina `r.end` clear karta hai) `autocomplete(root, "ca")` `[cart, cat]` print karta hai.
+
+:::check
+Q: `TrieOpsDemo` mein `"car"` aur `"cart"` dono maujood hone par `delete(root, "car", 0)` kya karta hai?
+- [ ] `"c"`, `"a"`, `"r"` nodes delete karke `"cart"` ko bhi mita deta hai
+- [x] Sirf `'r'` node par `end = false` karta hai aur `'t'` child hone ke kaaran shared path bacha rehta hai
+- [ ] Kuch nahi badalta kyunki `'r'` leaf node nahi hai
+Why: `'r'` ke neeche `'t'` child zinda hai (`hasChildren` true), isliye node prune nahi hota, sirf `r.end = false` hokar `"car"` hat-ta hai.
+:::
 
 ## Common mistakes
 

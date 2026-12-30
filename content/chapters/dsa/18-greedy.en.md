@@ -26,6 +26,14 @@ Where you'll see this in a real job: pick the task that frees a shared resource 
 
 Greedy picks the best local choice without backtracking—known as the greedy choice property. Activity selection walks in finishing-time order, where the next start may equal or follow the previous finish. On this coin set, the algorithm takes as many of the largest coin as possible; for amount `16`, one `10`, one `5`, and one `1` are enough.
 
+:::check
+Q: Which sorting order gives a safe greedy rule for selecting the maximum number of non-overlapping activities?
+- [ ] Earliest start time
+- [ ] Shortest duration (`end - start`)
+- [x] Earliest finish time
+Why: Picking the activity that finishes earliest frees the room soonest, leaving the maximum possible time for remaining activities.
+:::
+
 ## Example
 
 Brute force tries every subset of meetings or every combination of coins, which blows up on large inputs.
@@ -139,6 +147,14 @@ The count is `3`.
 Coins `{10, 5, 1}` for amount `16` take one `10`, one `5`, and one `1`.
 The program prints `3`.
 Then it prints the leftover `0`.
+
+:::check
+Q: On coin set `{4, 3, 1}` with target amount `6`, why does the largest-coin-first greedy rule fail?
+- [ ] Amount `6` cannot be formed at all from `{4, 3, 1}`
+- [x] Greedy picks `4 + 1 + 1` (`3` coins), missing the optimal `3 + 3` (`2` coins)
+- [ ] Greedy takes six `1` coins instead of using `4`
+Why: `{4, 3, 1}` is non-canonical; committing to `4` first blocks the `2`-coin solution `3 + 3`, so DP is required instead.
+:::
 
 ## Common mistakes
 

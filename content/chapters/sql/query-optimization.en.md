@@ -27,6 +27,14 @@ Think of a query planner like a GPS route chooser: it estimates the cost of each
 - **Reading MySQL `EXPLAIN`:** Look at `type` (`ALL` = full table scan; `const` = primary/unique key lookup; `ref` = non-unique index lookup; `range` = index range), `key` (chosen index), `rows` (estimated rows examined), and `Extra` (`Using index` = covering index; `Using filesort` / `Using temporary` = extra sort/temp work).
 - **Avoid `SELECT *` and index-breaking functions:** `SELECT *` pulls unneeded columns across disk and network. Wrapping an indexed column like `LOWER(name) = 'dosa'` skips a plain `name` index unless you create an expression index on `LOWER(name)`.
 
+:::check
+Q: What is the valid syntax to refresh planner statistics on table `dish` in PostgreSQL versus MySQL?
+- [ ] Bare `ANALYZE;` works identically in both PostgreSQL and MySQL.
+- [x] PostgreSQL accepts `ANALYZE dish;` (or bare `ANALYZE;`), whereas MySQL requires `ANALYZE TABLE dish;` and rejects bare `ANALYZE`.
+- [ ] Both engines refresh table statistics using `EXPLAIN ANALYZE dish;`.
+Why: PostgreSQL and SQLite accept `ANALYZE` or `ANALYZE dish`, while MySQL syntax requires `ANALYZE TABLE dish;`.
+:::
+
 ## Example
 
 Reading `EXPLAIN` / `EXPLAIN QUERY PLAN` first confirms whether the engine chose a full `SCAN` or an index `SEARCH`, so you can pair targeted or expression indexes with narrow column projections.
@@ -147,6 +155,14 @@ In Query 2, adding `idx_dish_name` turns `WHERE name = 'dosa'` into `SEARCH dish
 In Query 3, creating `idx_dish_lower_name ON dish(LOWER(name))` matches the expression in `WHERE`, turning the plan back into `SEARCH dish USING INDEX idx_dish_lower_name (<expr>=?)`.
 
 In Section 4, PostgreSQL's `EXPLAIN ANALYZE` shows `Index Scan` with both estimated `cost`/`rows` and `actual time`/`rows=1`, while MySQL's `EXPLAIN` shows `type: const` on `key: PRIMARY` with `rows: 1`.
+
+:::check
+Q: Why does `WHERE LOWER(name) = 'dosa'` skip `CREATE INDEX idx_dish_name ON dish(name);`, and how do you create the matching expression index in MySQL 8.0.13+?
+- [ ] Because `LOWER()` returns `NULL`; MySQL 8+ uses single parentheses `CREATE INDEX idx ON dish(LOWER(name));`.
+- [ ] Because B-trees cannot index text columns; MySQL 8+ does not support expression indexes.
+- [x] Because the B-tree is sorted by raw `name` rather than `LOWER(name)`; MySQL 8+ requires double parentheses `CREATE INDEX idx ON dish((LOWER(name)));`.
+Why: Wrapping the column in `LOWER()` bypasses the raw `name` sort order, and MySQL 8.0.13+ requires double parentheses `((LOWER(name)))` for functional key parts.
+:::
 
 ## Common mistakes
 

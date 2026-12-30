@@ -27,6 +27,14 @@ A **foreign key** points to a primary (or unique) key in another table (`sale.di
 
 **DDL Portability Note:** `id INTEGER PRIMARY KEY` auto-generates IDs only in **SQLite**; **PostgreSQL** requires `GENERATED ALWAYS AS IDENTITY` and **MySQL** requires `AUTO_INCREMENT`. SQLite also requires `PRAGMA foreign_keys = ON` per connection, whereas Postgres and MySQL InnoDB enforce foreign keys by default.
 
+:::check
+Q: If a column is defined as `price INTEGER CHECK (price > 0)` without `NOT NULL`, what do PostgreSQL, MySQL, and SQLite do when you insert `price = NULL`?
+- [x] They allow the insert because `NULL > 0` evaluates to `UNKNOWN`, and `CHECK` rejects only `FALSE`.
+- [ ] They reject the insert because every `CHECK` constraint automatically implies `NOT NULL`.
+- [ ] They convert `NULL` to `0` and reject the row because `0 > 0` is `FALSE`.
+Why: In SQL, a `CHECK` constraint fails only when its expression evaluates to `FALSE`; `NULL` yields `UNKNOWN`, so blocking `NULL` requires `NOT NULL`.
+:::
+
 ## Example
 
 Below are 5-row `dish` and 5-row `sale` tables demonstrating `UNIQUE`, `CHECK`, and `ON DELETE CASCADE`:
@@ -211,6 +219,14 @@ combo_id|dish_id|qty
 Below is a real Flyway migration from this repo's `api/` backend — PK, FK, CHECK, and UNIQUE constraints on one table.
 
 :::code-ref api/src/main/resources/db/migration/V3__learning.sql#L17-L36 "UNIQUE (user_id"
+
+:::check
+Q: What happens when you insert two `code = NULL` rows into `dish(code TEXT UNIQUE)` and then delete `dish.id = 4` referenced with `ON DELETE CASCADE`?
+- [ ] The second `NULL` fails the `UNIQUE` check, and deleting `dish.id = 4` leaves child `sale` rows untouched.
+- [x] Both `NULL` rows succeed (`NULL != NULL`), and deleting `dish.id = 4` automatically deletes its child `sale` row.
+- [ ] Both `NULL` rows succeed, but `DELETE FROM dish WHERE id = 4` fails because a child `sale` row exists.
+Why: PostgreSQL, MySQL, and SQLite allow multiple `NULL`s in a `UNIQUE` column, and `ON DELETE CASCADE` removes dependent child rows when the parent row is deleted.
+:::
 
 ## Common mistakes
 

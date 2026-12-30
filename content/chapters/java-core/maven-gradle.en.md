@@ -183,6 +183,21 @@ Why: `test` scope keeps test frameworks like JUnit and Mockito out of your runti
 `mvn -B test` stops after the `test` phase before `package` (`-B` enables batch mode). In Gradle, `useJUnitPlatform()` tells the `test` task to use the JUnit 5 platform rather than the older JUnit 4 runner.
 :::
 
+:::fix
+Task: Fix the delimiter bug in the `"groupId:artifactId:version"` coordinate parser so `spring-boot-starter-web:3.4.1` prints.
+Hint: `coord.split(".")` uses the wrong delimiter (and regex wildcard); change it to `coord.split(":")`.
+Why: Maven and Gradle coordinates separate `groupId`, `artifactId`, and `version` with `:`, while `split(".")` treats `.` as a regex matching every character and yields an empty array.
+Expected: spring-boot-starter-web:3.4.1
+Code:
+public class FixCoordinateParser {
+  public static void main(String[] args) {
+    String coord = "org.springframework.boot:spring-boot-starter-web:3.4.1";
+    String[] parts = coord.split(".");
+    System.out.println(parts[1] + ":" + parts[2]);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

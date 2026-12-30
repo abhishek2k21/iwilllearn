@@ -52,6 +52,14 @@ On Oracle take a new id from `sequence_name.NEXTVAL`, because the counter does n
 
 This page does not run these statements on SQLite.
 
+:::check
+Q: A fresh Oracle session has not called `card_seq.NEXTVAL` yet, while another concurrent session just received `5` from `NEXTVAL`; what happens if the fresh session reads `card_seq.CURRVAL`?
+- [ ] It returns `5` because `CURRVAL` reads the global latest sequence value across all sessions.
+- [x] Oracle raises an error because `CURRVAL` returns only the calling session's own last `NEXTVAL`, and none has been issued in this session yet.
+- [ ] It returns `0` or `NULL` without advancing the sequence.
+Why: `CURRVAL` is strictly session-scoped—it never exposes another session's generated number and requires `NEXTVAL` to be called first in the same session.
+:::
+
 ## Example
 
 Below are 3 worked examples on 5 rows (`Meera`, `Ravi`, `Asha`, `Kabir`, `Sara`) across Oracle, PostgreSQL, and MySQL.
@@ -138,6 +146,14 @@ Try it yourself. If the `Ravi` insert rolls back, why does the next `NEXTVAL` re
 ### Dry run
 
 In Example 1, `card_seq` starts at `1` and increments by `1` on each `card_seq.NEXTVAL`, assigning `1` through `5` to `Meera` through `Sara`. In Example 2, PostgreSQL uses the function call `nextval('card_seq')` to produce those same 5 IDs (while `GENERATED ALWAYS AS IDENTITY` backs a column with an internal sequence per the SQL standard). In Example 3, MySQL's `AUTO_INCREMENT` does not step backward when `id=2` (`Ravi`) rolls back, so the next committed row `Asha` receives `3`.
+
+:::check
+Q: How do Oracle and PostgreSQL fetch the next value from standalone sequence `card_seq`, and what number comes next if the insert for `id = 2` rolls back?
+- [ ] Both use `card_seq.NEXTVAL`, and after rollback the next call reissues `2`.
+- [ ] PostgreSQL has no sequences (only `AUTO_INCREMENT`), while Oracle issues `3`.
+- [x] Oracle uses `card_seq.NEXTVAL` and PostgreSQL uses `nextval('card_seq')`; even after `id = 2` rolls back, the next call returns `3`.
+Why: Oracle uses dot syntax (`card_seq.NEXTVAL`) while PostgreSQL uses `nextval('card_seq')` (plus `GENERATED ... AS IDENTITY`), and sequence counters never roll back consumed values.
+:::
 
 ## Common mistakes
 

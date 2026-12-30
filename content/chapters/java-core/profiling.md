@@ -190,6 +190,32 @@ Why: Naive timing loops ko JIT optimize ya delete kar sakta hai; JMH JVM benchma
 `Fee.add` sabse upar hai (sample ke waqt chal rahi thi) aur `Card.load` uski caller hai. Wide bar ka matlab hai ki kai samples `Fee.add` par hit hue—jo ek slow call ya kai tez calls se ho sakta hai.
 :::
 
+:::fix
+Task: Profiler stack-sample counter mein counter reset bug theek karo taaki `"Fee.add"` wale saare samples gin kar `Fee.add samples=3` print ho.
+Hint: `for` loop ke andar likhi `hits = 0;` line hatao taaki `hits++` pichle samples ka count accumulate kare.
+Why: Har iteration par `hits = 0;` karne se pichle stack samples ka count mit jaata hai, jabki flame-graph width poore run ke matching samples jodd kar banti hai.
+Expected: Fee.add samples=3
+Code:
+public class FixSampleCounter {
+  public static void main(String[] args) {
+    String[] samples = {
+      "main->Card.load->Fee.add",
+      "main->Card.load->Fee.add",
+      "main->Card.load->Fee.add",
+      "main->Card.flush"
+    };
+    int hits = 0;
+    for (String stack : samples) {
+      hits = 0;
+      if (stack.contains("Fee.add")) {
+        hits++;
+      }
+    }
+    System.out.println("Fee.add samples=" + hits);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

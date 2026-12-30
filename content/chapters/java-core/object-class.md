@@ -259,6 +259,36 @@ Why: `Object.toString()` default mein class ka naam aur hex hashCode print karta
 toString. Parent wali method class ka naam, @, aur identity print karti hai jo har run badalti hai. toString likho jo id aur naam return kare, aur println wahi text dikhayega. Default text ko test mein assert mat karo.
 :::
 
+:::fix
+Task: `Card` class ka `equals`/`hashCode` contract poora karo taaki `HashSet` duplicate `"L18"` card hata de aur `1` print ho.
+Hint: `Card` ke andar `@Override public int hashCode() { return Objects.hashCode(id); }` add karo.
+Why: `hashCode` override na karne par do equal `Card` objects ko alag identity hash milta hai aur `HashSet` dono rakh leta hai; `id` se `hashCode` dene par duplicate ruk jaata hai.
+Expected: 1
+Code:
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
+
+public class FixCardHash {
+  static class Card {
+    final String id;
+    Card(String id) { this.id = id; }
+
+    @Override
+    public boolean equals(Object o) {
+      return (o instanceof Card c) && Objects.equals(id, c.id);
+    }
+  }
+
+  public static void main(String[] args) {
+    Set<Card> cards = new HashSet<>();
+    cards.add(new Card("L18"));
+    cards.add(new Card("L18"));
+    System.out.println(cards.size());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

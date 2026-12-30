@@ -168,6 +168,28 @@ Why: `Files.readAllLines(path)` reads a text file into a `List<String>` in a sin
 `Meera` then `Rahul` (`\n` stripped). The `BufferedReader` closes automatically as soon as the `try` block exits.
 :::
 
+:::fix
+Task: Fix the unclosed `BufferedWriter` bug so the buffered text flushes to disk and `hello` prints.
+Hint: Wrap `BufferedWriter` in try-with-resources or call `writer.close();` before `Files.readString(note)`.
+Why: `BufferedWriter` holds small writes in an in-memory buffer until flushed or closed, so reading the file early sees zero bytes on disk.
+Expected: hello
+Code:
+import java.io.BufferedWriter;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class FixUnclosedWriter {
+  public static void main(String[] args) throws Exception {
+    Path note = Files.createTempFile("note", ".txt");
+    BufferedWriter writer = Files.newBufferedWriter(note);
+    writer.write("hello");
+    String text = Files.readString(note);
+    Files.deleteIfExists(note);
+    System.out.println(text);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -25,6 +25,14 @@ Where you'll see this in a real job: a build step with no remaining dependencies
 
 A topological order of a directed graph places the source of every edge before its target. Kahn's algorithm tracks each node's indegree—the number of incoming edges—and puts any node with indegree `0` into a queue. Removing a node decreases the indegree of each outgoing target, and on these four nodes, the result is `0 1 2 3`.
 
+:::check
+Q: Which vertices enter the initial queue at the start of Kahn's topological sort algorithm?
+- [ ] Vertices with zero outgoing edges (outdegree `0`)
+- [x] Vertices with zero incoming prerequisite edges (indegree `0`)
+- [ ] Always vertex `0`, regardless of its indegree
+Why: Indegree `0` means a vertex has no unmet prerequisites, making it immediately safe to schedule first.
+:::
+
 ## Example
 
 Brute force tries every permutation and checks the edges, which means `n!` orders on `n` nodes. A better DFS builds the order from finish times in `O(n + e)` time. The optimal choice here is Kahn's algorithm, because any node with indegree `0` is immediately safe to place, running in `O(n + e)` time and `O(n + e)` space (for the adjacency list, plus `O(n)` for indegrees and queue).
@@ -133,6 +141,14 @@ When `0` leaves, `1` and `2` enter.
 `2` leaves, the indegree of `3` becomes `0`, and `3` enters.
 The line is `0 1 2 3` and the count is `4`.
 On the cycle `0->1`, `1->0` there is no first removal, so the print is `0`.
+
+:::check
+Q: When Kahn's loop finishes on an `n`-vertex directed graph with `placed < n`, what does that prove?
+- [x] The graph contains a directed cycle, so no valid topological order exists
+- [ ] The graph is disconnected yet still a valid DAG
+- [ ] Multiple valid topological orders exist
+Why: Vertices locked inside a directed cycle never drop to indegree `0`, so they never enter the queue (`placed < n`).
+:::
 
 ## Common mistakes
 

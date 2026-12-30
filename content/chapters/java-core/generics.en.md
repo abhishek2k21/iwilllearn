@@ -240,6 +240,26 @@ Why: If it were allowed, someone could add a `Double` through the `List<Number>`
 `55` and `Aman`. Both `Integer` and `String` satisfy `<T extends Comparable<T>>`, so `compareTo` compares them in one shared method.
 :::
 
+:::fix
+Task: Parameterize the raw `List` as `List<String>` and fix the `Integer` entry to `"86"` so `ClassCastException` disappears and `Meera-86` prints.
+Hint: Use `List<String> names = new ArrayList<>();` and change `names.add(86)` to `names.add("86")`.
+Why: A raw `List` accepts `Integer` `86` silently and crashes with `ClassCastException` on the `String` cast, whereas `List<String>` enforces `String` elements at compile time.
+Expected: Meera-86
+Code:
+import java.util.ArrayList;
+import java.util.List;
+
+public class FixRawList {
+  public static void main(String[] args) {
+    List names = new ArrayList();
+    names.add("Meera");
+    names.add(86);
+    String second = (String) names.get(1);
+    System.out.println(names.get(0) + "-" + second);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

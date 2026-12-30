@@ -31,6 +31,14 @@ lane: [2 1 5] | 1 | 3
 lane: 2 | [1 5 1] | 3
 :::
 
+:::check
+Q: When a fixed sliding window of width `k` advances to index `i` (`i >= k`), which element leaves the running `sum`?
+- [ ] `a[i - k + 1]`
+- [x] `a[i - k]`
+- [ ] `a[0]`
+Why: The new window spans `i - k + 1` through `i`, so the slot one step earlier, `a[i - k]`, falls outside.
+:::
+
 ## Example
 
 Brute means the first slow approach—summing every `k`-length window from scratch for roughly `n * k` additions. Better means counting the steps by keeping a running sum and updating it in `O(1)` per step. Optimal means naming the tight family, `O(n)` time and `O(1)` extra space, and the unique-character window shares that optimal shape by jumping its left edge past the previous copy of a repeated letter rather than restarting at zero.
@@ -159,6 +167,14 @@ for (int right = 0; right < n; right++) {
 ## Dry run
 
 The row is `{2, 1, 5, 1, 3}` with `k = 3`: the first window `2 + 1 + 5` is `8`, dropping `2` and adding `1` gives `7`, and dropping `1` and adding `3` gives `9`, so `best` prints `9`. On `abca`, the window grows to `abc` (length `3`) before the second `a` pulls `start` forward; on `bbbb`, every repeat pulls `start` onto the current `b` (`1`); and on `abA`, `'a'` and `'A'` have distinct ASCII codes so all `3` characters stay unique, printing `3`, `1`, then `3`.
+
+:::check
+Q: In `UniqueWindow.longest("abba")`, when the second `'a'` (`last['a'] = 0`) arrives at index `3` while `start = 2`, what happens to `start`?
+- [x] It stays `2`, because `last['a'] < start` (`0 < 2`)
+- [ ] It moves backward to `1` (`last['a'] + 1`)
+- [ ] It resets to `0`
+Why: The guard `if (last[c] >= start)` ignores copies outside the active window (`0 < 2`), so `start` never moves backward.
+:::
 
 ## Common mistakes
 

@@ -201,6 +201,35 @@ Why: A consistent date format makes stored log lines reliable to parse and filte
 `"yes"`, then `"no"`. `"Mess"` equals the second line, so the method returns `"yes"`. `"Lab"` equals no line, so after the loop the method returns `"no"`. The reader closes on both paths, and a missing title does not throw.
 :::
 
+:::fix
+Task: Fix the `String` comparison bug in the reading log search so finding `"Mess"` prints `yes`.
+Hint: `readLine()` allocates a new `String` object; replace `line == "Mess"` with `line.equals("Mess")`.
+Why: The `==` operator compares object references rather than characters, so a freshly read line from `BufferedReader` never matches the literal `"Mess"` with `==`.
+Expected: yes
+Code:
+import java.io.BufferedReader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class FixTitleSearch {
+  public static void main(String[] args) throws Exception {
+    Path log = Files.createTempFile("books", ".txt");
+    Files.writeString(log, "Java\nMess\n");
+    String found = "no";
+    try (BufferedReader reader = Files.newBufferedReader(log)) {
+      String line;
+      while ((line = reader.readLine()) != null) {
+        if (line == "Mess") {
+          found = "yes";
+        }
+      }
+    }
+    Files.deleteIfExists(log);
+    System.out.println(found);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

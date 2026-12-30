@@ -473,18 +473,66 @@ main,
 .section-card p,
 .muted { color: var(--muted); }
 
+.course-prog {
+  display: block;
+  margin-top: 0.75rem;
+  min-width: 0;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 0.38rem;
+}
+
+.progress-count {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.progress-pct {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.1rem 0.48rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+
+.progress-pct.is-active {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+}
+
 .meter {
-  height: 6px;
-  background: var(--line);
+  display: block;
+  height: 8px;
+  background: color-mix(in srgb, var(--ink) 9%, var(--line));
   border-radius: 99px;
-  margin-top: 0.8rem;
+  margin-top: 0.25rem;
   overflow: hidden;
 }
 
-.meter span {
+.meter span,
+.meter__fill {
   display: block;
   height: 100%;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 78%, #06b6d4) 100%);
+  border-radius: 99px;
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chapter-nav .course-prog {
+  margin: 0.25rem 0.45rem 0.65rem;
 }
 
 .progress-label { margin: 0.9rem 0 0.4rem; color: var(--muted); }
@@ -769,8 +817,29 @@ main,
   color: var(--muted);
   font-size: 0.9rem;
 }
-.tick::before { content: ""; }
-a.is-done .tick::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+.tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: 0 0 1.2rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  color: transparent;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  align-self: center;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.tick::before { content: "✓"; }
+a.is-done .tick {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
 .continue-row { margin: 0.8rem 0 0; }
 .roadmap { margin-top: 1.4rem; }
 .roadmap summary { cursor: pointer; font-weight: 650; min-height: 44px; }

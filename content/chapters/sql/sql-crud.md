@@ -27,6 +27,14 @@ CRUD ek row par hone wale chaar basic operations ko kehte hain: **Create** (`INS
 
 `DELETE` ek-ek row hatata hai (filterable with `WHERE`, aur explicit `BEGIN ... ROLLBACK` transaction ke andar roll back ho sakta hai—halanki MySQL, SQLite, aur `psql` ke default autocommit mode mein commit ho chuka `DELETE` roll back nahi hota), `TRUNCATE` poori table tez se khaali karta hai aur table structure rakhta hai (SQLite mein `TRUNCATE` nahi hota, wahan `DELETE FROM table` use hota hai), aur `DROP TABLE` poori table aur uska data dono hamesha ke liye mita deta hai. Rollback ke mamle mein `TRUNCATE` PostgreSQL mein transactional hai (transaction ke andar roll back ho sakta hai), jabki MySQL mein yeh implicit commit karta hai aur roll back nahi hota.
 
+:::check
+Q: Explicit `BEGIN ... ROLLBACK` transaction ke andar `TRUNCATE TABLE dish;` chalane par PostgreSQL aur MySQL mein kya farak aata hai?
+- [x] PostgreSQL mein `TRUNCATE` roll back ho jaata hai, jabki MySQL mein yeh implicit commit karta hai aur roll back nahi hota.
+- [ ] Dono engines mein `TRUNCATE` roll back ho jaata hai kyunki yeh DML command hai.
+- [ ] PostgreSQL mein `TRUNCATE` table ka structure bhi delete kar deta hai, jabki MySQL structure rakhta hai.
+Why: PostgreSQL transactional DDL support karta hai isliye `TRUNCATE` roll back ho sakta hai, par MySQL mein `TRUNCATE` implicit commit trigger karta hai.
+:::
+
 ## Example
 
 Neeche 5-row ka sample `dish` table hai jisse hum saare CRUD aur UPSERT operations chalayenge:
@@ -176,6 +184,14 @@ Note: Postgres aur SQLite `INSERT`/`UPDATE`/`DELETE` ke saath `RETURNING` suppor
 2. `UPDATE dish SET price = 50 WHERE id = 2` sirf `idli` ki price 40 se 50 karta hai; `dosa` (120) aur `vada` (50) untouched rehte hain.
 3. `UPSERT` do rows laata hai: `id = 2` pehle se maujood hai isliye `ON CONFLICT(id) DO UPDATE` `idli` ko 55 kar deta hai, aur `id = 7` (`upma`) nayi row ban kar insert hota hai.
 4. `DELETE FROM dish WHERE id = 4` poori `poha` row ko hata deta hai—bina `WHERE` ke yeh saari 7 rows uda deta.
+
+:::check
+Q: Agar `dish` mein `id = 2` (`idli`, price `50`) pehle se hai aur total 6 rows hain, to `INSERT INTO dish VALUES (2, 'idli', 55), (7, 'upma', 60) ON CONFLICT(id) DO UPDATE SET price = excluded.price;` ke baad kitni rows hongi aur `id = 2` ka price kya hoga?
+- [ ] 8 rows hongi aur `id = 2` ki do rows (`50` aur `55`) ban jaayengi.
+- [x] 7 rows hongi aur `id = 2` ka price `55` ho jaayega.
+- [ ] Primary key conflict ki wajah se poora statement fail hoga aur 6 rows hi rahengi.
+Why: `id = 2` conflict trigger karke existing row ko `excluded.price` (`55`) par update karta hai, jabki `id = 7` nayi 7th row ke roop mein insert hota hai.
+:::
 
 ## Common mistakes
 

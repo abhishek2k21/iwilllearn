@@ -25,6 +25,14 @@ Where you'll see this in a real job: a gate-to-lab query often splits into two s
 
 This capstone combines two graph tools: union-find tells which buildings share a connected component, while BFS counts unweighted hops. Topological order applies only when directed edges mean before-and-after, whereas the hop graph here is undirected and has no ordering. Both outputs print `2`, with completely different meanings.
 
+:::check
+Q: On four buildings (`0, 1, 2, 3`) with undirected footpaths `0-1` and `1-3`, which pair of tools answers connected parts and shortest hops from `0` to `3`?
+- [ ] Topological sort and Bellman-Ford
+- [ ] Binary search and sliding window
+- [x] Union-Find for connected components and BFS for unweighted hops
+Why: Union-Find tracks merged groups (`O(α(n))` per operation), while BFS guarantees fewest hops on unweighted edges in `O(n + e)`.
+:::
+
 ## Example
 
 There are three ways to solve graph problems like this: brute force checks every pair directly even when it is slow, a better approach avoids repeated scans, and the optimal split uses the right tool for each question. Brute force scans the whole graph from every building to every other building. Better BFS records distances in one pass, and union-find shrinks the component count as edges arrive. The optimal split uses union-find for connectivity and BFS for hop count. Dijkstra is only needed when edge weights differ; here every edge is one hop, and negative weights do not apply to BFS.
@@ -133,6 +141,14 @@ Edge `0-1` gives building `1` distance `1`.
 Edge `1-3` gives building `3` distance `2`.
 Building `2` never enters this queue.
 The print is `2`, and that number is hops.
+
+:::check
+Q: After `CampusHops` finishes BFS from building `0`, what value remains in `dist[2]` for isolated building `2`?
+- [ ] `0`
+- [x] `-1`
+- [ ] `2`
+Why: Building `2` sits in a separate component and never enters the queue, leaving its initial unvisited sentinel `-1` untouched.
+:::
 
 ## Common mistakes
 

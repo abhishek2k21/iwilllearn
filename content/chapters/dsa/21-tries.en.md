@@ -34,6 +34,14 @@ node: t | t | a
 node: r | r | a
 :::
 
+:::check
+Q: After inserting only `"apple"`, what do `search(root, "app")` and `starts(root, "app")` return?
+- [ ] `true` and `true`
+- [ ] `false` and `false`
+- [x] `false` and `true`
+Why: The prefix path `"app"` exists (`starts = true`), while the `end` flag on the second `'p'` is still `false` (`search = false`).
+:::
+
 ## Example
 
 Brute force scans the word list for every query, costing `O(words * length)` per batch. A trie is better: insert pays the word length once, and both `search` and `starts` run in `O(length)` time, which is optimal for many prefix queries on a fixed dictionary. While a hash set of full words answers exact searches, it cannot answer "what starts with ca" without a full scan. For memory, each node allocates a `TrieNode[26]` reference array plus a `boolean`, so space is `O(nodes * 26)` pointers.
@@ -261,6 +269,14 @@ Those are the four printed lines.
 The prefix counter prints `2` for `ca`, `1` for `d`, and `0` for `z`.
 Mark only `t` as an end on `c-a-t`, then read those booleans.
 In `TrieOpsDemo`, inserting `cat`, `car`, and `cart` lets `searchWildcard(root, "c.t", 0)` branch across `a`'s children and print `true`, `autocomplete(root, "ca")` print `[car, cart, cat]`, and after `delete(root, "car", 0)` clears `r.end` without pruning shared nodes, `autocomplete(root, "ca")` prints `[cart, cat]`.
+
+:::check
+Q: When a trie holds both `"car"` and `"cart"`, what does `delete(root, "car", 0)` do in `TrieOpsDemo`?
+- [ ] Removes the `'c'`, `'a'`, and `'r'` nodes, deleting `"cart"` as well
+- [x] Clears `end = false` on `'r'` while keeping the shared path intact because child `'t'` still exists
+- [ ] Refuses to delete `"car"` because `'r'` is not a leaf
+Why: Because `'r'` still has child `'t'` (`hasChildren` is true), no shared nodes are pruned—clearing `r.end = false` removes `"car"` cleanly.
+:::
 
 ## Common mistakes
 

@@ -224,6 +224,33 @@ Why: Pehle expected aur baad mein actual dene par fail hone wale test ka error m
 `mailer` ek Mockito `@Mock` hai, isliye `send("Meera")` sirf `verify()` ke liye invocation record karta hai. `when(mailer.fee()).thenReturn(40)` ke bina Mockito `int` ke liye default `0` return karta hai.
 :::
 
+:::fix
+Task: Mini test runner ke `assertEquals` helper mein `String` comparison bug theek karo taaki stubbed gateway test `PASS` print kare.
+Hint: `if (expected != actual)` reference check karta hai; value equality ke liye `if (!Objects.equals(expected, actual))` likho.
+Why: `!=` heap references compare karta hai isliye `new String("PAID:40")` par jhootha `AssertionError` phenkta hai, jabki `Objects.equals` null-safe value equality check karta hai.
+Expected: PASS
+Code:
+import java.util.Objects;
+
+public class FixMiniAssert {
+  interface Gateway {
+    String charge(int fee);
+  }
+
+  static void assertEquals(String expected, String actual) {
+    if (expected != actual) {
+      throw new AssertionError("expected " + expected + " but was " + actual);
+    }
+  }
+
+  public static void main(String[] args) {
+    Gateway stub = fee -> new String("PAID:" + fee);
+    assertEquals("PAID:40", stub.charge(40));
+    System.out.println("PASS");
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

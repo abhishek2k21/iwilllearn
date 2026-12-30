@@ -31,6 +31,14 @@ MySQL, Postgres aur SQLite is baat par agree karte hain ki table rows aur column
 
 Isolation alag se transactions chapter ka topic hai, isliye yahan ek basic rule jaan lena kaafi hai. Postgres default taur par `READ COMMITTED` use karta hai aur `READ UNCOMMITTED` ko bhi `READ COMMITTED` ki tarah treat karta hai, isliye koi query aisi row nahi dekhti jo abhi commit nahi hui hai. MySQL InnoDB default `REPEATABLE READ` use karta hai, isliye kisi doosre engine ke uncommitted read behavior ko Postgres ka result maan kar mat chaliye.
 
+:::check
+Q: PostgreSQL aur MySQL mein `CREATE SCHEMA billing;` ka behavior kaise alag hota hai?
+- [ ] Dono engines mein yeh sirf `billing` naam ka khaali table definition banata hai.
+- [x] PostgreSQL mein yeh current database ke andar ek namespace banata hai, jabki MySQL mein yeh naya `DATABASE` banata hai.
+- [ ] PostgreSQL ise reject karta hai kyunki schema sirf MySQL mein supported hai.
+Why: PostgreSQL mein schema ek database ke andar tables aur views ka namespace hota hai, jabki MySQL mein `SCHEMA` aur `DATABASE` synonyms hain.
+:::
+
 ## Example
 
 Neeche 5-row ka sample `dish` table hai jo query chalane se pehle database mein maujood hai:
@@ -161,6 +169,14 @@ Script ko upar se padho. `CREATE TABLE dish` chaar columns ke saath khaali table
 ## Dry run
 
 Shuru mein koi row nahi hai. `INSERT` 5 rows (`dosa`, `idli`, `vada`, `poha`, `paratha`) daalta hai. Query 1 mein `WHERE` nahi hai, isliye sabhi 5 rows `id` 1 se 5 tak print hoti hain. Query 2 mein `price >= 50` filter lagta hai jisse `idli` (40) aur `poha` (45) bahar ho jaate hain, aur `ORDER BY price DESC` bachi hui 3 rows ko 120, 90, 50 ke order mein rakhta hai. Query 3 `category = 'South Indian'` se pehli teen rows chhaant-ti hai. Query 4 poori table ko ek summary row mein summarize karti hai: 5 dishes, minimum 40, maximum 120.
+
+:::check
+Q: 5-row `dish` table (`120, 40, 50, 45, 90`) par `SELECT name, price FROM dish WHERE price >= 50 ORDER BY price DESC;` ka pehla aur aakhri output row kya hoga?
+- [ ] Pehla `vada|50` aur aakhri `dosa|120` (total 3 rows)
+- [ ] Pehla `dosa|120` aur aakhri `poha|45` (total 4 rows)
+- [x] Pehla `dosa|120` aur aakhri `vada|50` (total 3 rows)
+Why: `price >= 50` sirf `120`, `50`, aur `90` ko pass karta hai (`40` aur `45` drop ho jaate hain), aur `ORDER BY price DESC` unhe `120, 90, 50` ke order mein laata hai.
+:::
 
 ## Common mistakes
 

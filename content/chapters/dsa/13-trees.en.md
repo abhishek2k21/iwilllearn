@@ -35,6 +35,14 @@ node: 3 | 3 | 1
 node: 4 | 4 | 2
 :::
 
+:::check
+Q: For a binary tree with `n` nodes and height `h`, what are the time and call-stack space complexities of recursive DFS traversals (preorder, inorder, postorder)?
+- [x] `O(n)` time, `O(h)` stack space
+- [ ] `O(n log n)` time, `O(1)` stack space
+- [ ] `O(h)` time, `O(n)` stack space
+Why: Every node is visited once (`O(n)` time), while the recursion stack holds at most one root-to-leaf path of height `h`.
+:::
+
 ## Example
 
 Brute means the direct approach that gets the right answer even if it is slow or uses extra memory—here, scanning every node to find a parent. Better and optimal are the three depth-first traversals and level order: each visits every node once in `O(n)` time. Depth-first recursion uses `O(h)` stack space (where `h` is height), while level order uses a queue that can take `O(n)` space on a wide level.
@@ -234,6 +242,14 @@ public class TreeMetrics {
 The lesson tree has root `1`, left `2`, right `3`, and `2`'s left `4`. Preorder prints `1 2 4 3`, inorder prints `4 2 1 3`, and postorder prints `4 2 3 1`. Recursive methods like `pre(n.left, sb)` are called with `null` at missing children and handled by the base case `if (n == null) return;`.
 
 Level order prints `1 2 3 4`: both children of `1` enter the queue before `3` is processed, and `if (root == null) return "";` prevents `ArrayDeque` from throwing `NullPointerException` on an empty tree. Height is `3` nodes and diameter is `3` edges (`4-2-1-3`).
+
+:::check
+Q: On a tree with root `1`, left child `2`, right child `3`, and `2`'s right child `5`, what does inorder traversal print?
+- [ ] `1 2 5 3`
+- [ ] `5 2 3 1`
+- [x] `2 5 1 3`
+Why: Inorder visits `left, node, right`: `2` has no left child so `2` prints first, then its right child `5`, then root `1`, and finally `3`.
+:::
 
 ## Common mistakes
 

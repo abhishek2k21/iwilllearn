@@ -230,6 +230,28 @@ Why: `static` nested class bina `Outer` instance ke seedha `new Outer.Inner()` s
 `Meera`. Kyunki `Slip` `static` hai, uske paas koi implicit `Desk` reference nahi hota, isliye woh khud se `Desk` ke instance fields nahi padh sakta. Agar `Desk` object pass kiya jaye, to us reference se woh `private` fields bhi padh sakta hai.
 :::
 
+:::fix
+Task: `static main` ke andar non-static inner class `Counter` ka object sahi tarah banao taaki `3` print ho.
+Hint: Non-static inner class ko outer object chahiye; `new Counter()` ko `new FixInnerClass().new Counter()` se badlo.
+Why: `Counter` outer instance field `cups` padhta hai, isliye `static main` se use outer `FixInnerClass` instance ke bina instantiate nahi kar sakte.
+Expected: 3
+Code:
+public class FixInnerClass {
+  private final int cups = 3;
+
+  class Counter {
+    int count() {
+      return cups;
+    }
+  }
+
+  public static void main(String[] args) {
+    Counter c = new Counter();
+    System.out.println(c.count());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

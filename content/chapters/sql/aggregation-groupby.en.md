@@ -27,6 +27,14 @@ An aggregate function computes a single summary value across multiple rows:
 
 **Functional Dependency (`GROUP BY` Primary Key):** Postgres and MySQL (`ONLY_FULL_GROUP_BY` enabled) reject arbitrary ungrouped columns in `SELECT`. **However**, when you `GROUP BY` a table's **primary key** (such as `GROUP BY d.id`), functionally dependent columns from that table (`d.name`, `d.price`) are allowed without being listed in `GROUP BY` or an aggregate.
 
+:::check
+Q: Why is `SELECT d.id, d.name, COUNT(s.id) FROM dish d LEFT JOIN sale s ON s.dish_name = d.name GROUP BY d.id;` valid in PostgreSQL and MySQL (`ONLY_FULL_GROUP_BY`)?
+- [ ] Because `LEFT JOIN` disables ungrouped-column validation in `GROUP BY`.
+- [x] Because `d.id` is the primary key of `dish`, making `d.name` functionally dependent on `d.id`.
+- [ ] It is invalid; both PostgreSQL and MySQL throw an error unless `d.name` is added to `GROUP BY`.
+Why: Grouping by a table's primary key (`d.id`) uniquely determines every other column of that table (`d.name`) via functional dependency.
+:::
+
 ## Example
 
 Below is a 6-row sample `sale` table where one row (`id = 3`) has `qty = NULL`:
@@ -179,6 +187,14 @@ id|name|price|order_count
 2. In Query 2, `WHERE dish_name = 'dosa'` filters to dosa rows first (Bengaluru 4, Chennai 2 + NULL), and `HAVING SUM(qty) >= 2` keeps both groups. Notice that `WHERE` runs before any grouping happens, while `HAVING` runs only after `SUM(qty)` is computed for each group.
 3. Query 3 shows Chennai has 3 orders (`COUNT(dish_name) = 3`) across only 2 unique dishes (`COUNT(DISTINCT dish_name) = 2`, which are `dosa` and `idli`). Using `SUM(DISTINCT qty)` by mistake would drop legitimate repeat orders that happen to share the same quantity.
 4. Query 4 groups by `dish.id`; because `d.name` and `d.price` are functionally dependent on `d.id`, this query is also valid in Postgres and MySQL (`ONLY_FULL_GROUP_BY`). You do not need to list `d.name` or `d.price` in `GROUP BY` when the primary key of that table is already in `GROUP BY`.
+
+:::check
+Q: For Chennai's 3 rows with `qty` values `2`, `3`, and `NULL`, what does `SELECT COUNT(*), COUNT(qty), AVG(qty)` return?
+- [ ] `3 | 3 | 1.67`
+- [ ] `2 | 2 | 2.5`
+- [x] `3 | 2 | 2.5`
+Why: `COUNT(*)` counts all 3 rows, whereas `COUNT(qty)` and `AVG(qty)` ignore `NULL` (`2` non-null rows, average `(2 + 3) / 2 = 2.5`).
+:::
 
 ## Common mistakes
 

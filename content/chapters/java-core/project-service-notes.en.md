@@ -215,6 +215,35 @@ Why: `Optional` forces callers to handle absence cleanly instead of risking a `N
 `2`. Each call adds one, `synchronized` holds the desk's lock for the entire read-modify-write so updates aren't lost, and `join` ensures `main` prints only after both threads finish.
 :::
 
+:::fix
+Task: Fix the race where `main` reads the note file before the `saver` thread finishes writing so `Meera,40` prints.
+Hint: Call `saver.join();` right after `saver.start();` so `main` waits until the write completes.
+Why: `start()` only schedules the worker thread; without `join()`, `main` reads the empty temp file before `writeString` runs.
+Expected: Meera,40
+Code:
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class FixServiceNotes {
+  record Note(String name, int fee) {}
+
+  public static void main(String[] args) throws Exception {
+    Path file = Files.createTempFile("notes-", ".txt");
+    Note note = new Note("Meera", 40);
+    Thread saver = new Thread(() -> {
+      try {
+        Thread.sleep(40);
+        Files.writeString(file, note.name() + "," + note.fee());
+      } catch (Exception ignored) {
+      }
+    });
+    saver.start();
+    System.out.println(Files.readString(file).strip());
+    Files.deleteIfExists(file);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

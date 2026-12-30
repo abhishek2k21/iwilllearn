@@ -24,6 +24,14 @@ Sorting puts values into order. Bubble sort swaps neighbours until a pass makes 
 
 As a quick example, bubble sort swaps `4` and `1` in `{4, 1}` to leave `{1, 4}`, while `Arrays.sort` is the library sort to use when a problem does not ask you to implement a particular algorithm.
 
+:::check
+Q: What are the worst-case time and extra buffer space complexities of merge sort?
+- [ ] `O(n²)` time, `O(1)` space
+- [x] `O(n log n)` time, `O(n)` space
+- [ ] `O(n log n)` time, `O(1)` space
+Why: Merge sort splits across `log n` levels and merges `n` items per level using an `O(n)` `tmp` buffer.
+:::
+
 ## Example
 
 Brute means the first slow approach—here, bubble sort with repeated neighbour swaps and `O(n²)` comparisons. Better means counting the steps: merge sort guarantees `O(n log n)` time at the cost of `O(n)` extra buffer space. Optimal means naming the tight family, `O(n log n)`, which in everyday Java is `Arrays.sort` unless an interviewer asks for the partition story. Quick sort tells that story: its average is `O(n log n)`, though a bad pivot on an already sorted row can degrade toward `O(n²)`.
@@ -281,6 +289,14 @@ public class SelectionInsertionDemo {
 ## Dry run
 
 Bubble sort turns `{4, 1, 3, 2}` into `{1, 2, 3, 4}` (printing `1, 2, 4`); merge sort prints `1` and `5` for `{5, 1, 4, 2}`; `Arrays.sort` prints `2` and `9` for `{9, 2, 7}`; quick sort prints `1 4 8` followed by comparison counts `6` and `4`; and `SelectionInsertionDemo` sorts `{4, 1, 3, 2}` into `[1, 2, 3, 4]` with both algorithms.
+
+:::check
+Q: Why does `QuickSortDemo` (picking the last element as pivot) hit its `O(n²)` worst case on the already sorted array `{1, 2, 3, 4}`?
+- [x] Every pivot settles at the right edge, splitting the range into `n - 1` and `0` elements
+- [ ] Every partition splits the array into two equal halves
+- [ ] The `tmp` buffer is copied twice on each level
+Why: On sorted input, a last-element pivot shrinks the problem by only `1` item per step, causing `3 + 2 + 1 = 6` (`O(n²)`) comparisons.
+:::
 
 ## Common mistakes
 

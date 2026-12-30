@@ -32,6 +32,14 @@ caption: enqueue A, then B, then C. dequeue returns A. B is the new front. C is 
 lane: front A | B | C back
 :::
 
+:::check
+Q: Why does the sliding-window-maximum deque store indexes instead of raw values?
+- [ ] Indexes use less memory than integer values
+- [ ] `ArrayDeque` cannot store negative values
+- [x] So the front can be checked against `i - k` to detect when it slides out of the window
+Why: A raw value hides its position, whereas storing indexes lets `dq.peekFirst() <= i - k` expire stale fronts in `O(1)`.
+:::
+
 ## Example
 
 Brute means the direct approach that gets the right answer even if it is slow or uses extra memory—here, scanning every window for its maximum in roughly `n * k` comparisons. Better and optimal use a deque of candidate indexes, doing three things per step: drop indexes that fell off the left of the window, drop back indexes whose values are smaller than or equal to the new value, and push the new index. Each index enters and leaves once for `O(n)` time, while the deque holds at most `k` indexes.
@@ -182,6 +190,14 @@ true
 ## Dry run
 
 The queue receives `10` and `20`, prints `10`, then `30` joins at the back and `20`, `30` print. For window max, `1` drops when `3` arrives, and `5` dominates the last two windows, printing `3 5 5`. In `RingQueue`, `dequeue()` guards `if (size == 0) return -1;` so `size` never goes negative, and checking size before `removeFirst` keeps `ArrayDeque` from throwing.
+
+:::check
+Q: On `{5, 4, 3, 2}` with `k = 2`, what does `WindowMax` print and in what time complexity?
+- [ ] `4 3 2` in `O(n * k)` time
+- [x] `5 4 3` in `O(n)` time
+- [ ] `5 5 5` in `O(n)` time
+Why: Each front expires as the window moves across `{5,4}`, `{4,3}`, `{3,2}` (`5 4 3`), and every index enters and leaves the deque at most once (`O(n)`).
+:::
 
 ## Common mistakes
 

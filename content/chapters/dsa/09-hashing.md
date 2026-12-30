@@ -35,6 +35,14 @@ lane: bucket 2 | java | jar
 lane: bucket 3 empty
 :::
 
+:::check
+Q: Unsorted array par `HashMap` se Two Sum ki expected time aur extra space complexity kya hoti hai?
+- [ ] `O(n log n)` time, `O(1)` space
+- [ ] `O(n²)` time, `O(n)` space
+- [x] `O(n)` time, `O(n)` space
+Why: Har index par ek `O(1)` expected lookup aur ek `put` hota hai (`O(n)` time), aur map mein `n` tak entries aa sakti hain (`O(n)` space).
+:::
+
 ## Example
 
 Brute matlab pehla slow tarika—yahan Two Sum ke liye har pair check karna, jo `O(n²)` time aur `O(1)` extra space leta hai. Better matlab steps ginna: seen values ko map mein rakho taaki har index ek lookup aur ek insert kare. Optimal matlab tight family ka naam bolna, jaise expected `O(n)` time aur map ke liye `O(n)` extra space—yahi doosre loop ko chhodne ki keemat hai. First Unique Character mein bhi yahi trade hai: ek pass mein count karo, phir pehli count `1` ke liye scan karo.
@@ -195,6 +203,14 @@ true
 ## Dry run
 
 `{2, 7, 11, 15}` aur target `9` par index `0` par `2` store hota hai, aur index `1` par need `2` index `0` par mil jaati hai, isliye `0,1` print hota hai. `{1, 2, 3}` aur target `7` par `none` aata hai. `FirstUnique` `"aabbc"` count karke `c` print karta hai. `CollisionDemo` separate-chaining bucket count (`3`), alag open-addressing linear probe (`2`, jo Java `HashMap` use nahi karta), aur `0.75` load-factor resize (`8`) print karta hai. `HashSetDemo` `2` aur `true` print karta hai.
+
+:::check
+Q: `TwoSum.find(new int[]{4, 2, 4}, 8)` kya return karta hai?
+- [ ] `0,0`
+- [x] `0,2`
+- [ ] `none`
+Why: Lookup-before-store ke kaaran index `0` ka `4` khud se pair nahi hota, aur index `2` par doosra `4` aane par map mein `4 -> 0` milkar `0,2` deta hai.
+:::
 
 ## Common mistakes
 

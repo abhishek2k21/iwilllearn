@@ -223,6 +223,24 @@ Why: Negative return ka matlab `a < b`, `0` ka matlab barabar, aur positive ka m
 `70` (`L20`), aur `Card` bilkul nahi badli kyunki `ByMarks` ek external `Comparator` hai.
 :::
 
+:::fix
+Task: Reversed `Comparator` ko theek karo taaki marks ascending order mein sort hokar `[40, 70, 90]` print hon.
+Hint: `b - a` descending order deta hai; safe ascending sort ke liye `Integer.compare(a, b)` use karo.
+Why: `Comparator` mein `b - a` bada number pehle rakhta hai aur overflow ka risk bhi deta hai, jabki `Integer.compare(a, b)` chhote se bade order mein sort karta hai.
+Expected: [40, 70, 90]
+Code:
+import java.util.ArrayList;
+import java.util.List;
+
+public class FixMarksSort {
+  public static void main(String[] args) {
+    List<Integer> marks = new ArrayList<>(List.of(70, 40, 90));
+    marks.sort((a, b) -> b - a);
+    System.out.println(marks);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

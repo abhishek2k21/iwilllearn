@@ -289,6 +289,34 @@ It prints `desk`. Both `Desk.get()` calls return the exact same `ONE` instance, 
 It prints `desk` twice. Saving one object's memory is negligible and doesn't make `get()` faster, whereas global mutable state hurts test isolation.
 :::
 
+:::fix
+Task: Fix the singleton bug in `Desk.get()` so every call returns the shared instance and `prod` prints.
+Hint: Inside `get()`, replace `return new Desk();` with `return ONE;`.
+Why: Allocating `new Desk()` on every call creates separate objects instead of returning `ONE`, losing the `"prod"` label set on the first call.
+Expected: prod
+Code:
+public class FixSingletonDesk {
+  static class Desk {
+    private static final Desk ONE = new Desk();
+    private String label = "unset";
+
+    private Desk() {}
+
+    static Desk get() {
+      return new Desk();
+    }
+
+    void setLabel(String label) { this.label = label; }
+    String label() { return label; }
+  }
+
+  public static void main(String[] args) {
+    Desk.get().setLabel("prod");
+    System.out.println(Desk.get().label());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

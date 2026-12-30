@@ -252,6 +252,25 @@ Why: `getOrDefault` returns the provided default value (`0`) when the key is abs
 `get("api-v1")` returns `35` (the third `put` overwrote `10`), and `size()` is `2` (`"api-v1"` and `"api-v2"`).
 :::
 
+:::fix
+Task: Fix the `NullPointerException` when looking up missing key `"Meera"` so the program prints `80`.
+Hint: `scores.get("Meera")` returns `null`; replace it with `scores.getOrDefault("Meera", 0)`.
+Why: Unboxing a `null` `Integer` from `get()` into a primitive `int` throws `NullPointerException`, whereas `getOrDefault("Meera", 0)` safely returns `0`.
+Expected: 80
+Code:
+import java.util.HashMap;
+import java.util.Map;
+
+public class FixMapLookup {
+  public static void main(String[] args) {
+    Map<String, Integer> scores = new HashMap<>();
+    scores.put("Aman", 80);
+    int bonus = scores.get("Meera");
+    System.out.println(scores.get("Aman") + bonus);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

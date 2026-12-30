@@ -252,6 +252,25 @@ Why: `getOrDefault` key na milne par `null` ki jagah diya gaya fallback (`0`) re
 `get("api-v1")` `35` return karega (teesre `put` ne `10` ko replace kar diya), aur `size()` `2` hoga (`"api-v1"` aur `"api-v2"`).
 :::
 
+:::fix
+Task: Missing key `"Meera"` lookup par hone wala `NullPointerException` theek karo taaki `80` print ho.
+Hint: `scores.get("Meera")` `null` return karta hai; default `0` ke liye `scores.getOrDefault("Meera", 0)` use karo.
+Why: Missing key ke liye `get()` `null` deta hai aur primitive `int` mein unbox hote waqt `NullPointerException` aata hai, jabki `getOrDefault("Meera", 0)` safely `0` deta hai.
+Expected: 80
+Code:
+import java.util.HashMap;
+import java.util.Map;
+
+public class FixMapLookup {
+  public static void main(String[] args) {
+    Map<String, Integer> scores = new HashMap<>();
+    scores.put("Aman", 80);
+    int bonus = scores.get("Meera");
+    System.out.println(scores.get("Aman") + bonus);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

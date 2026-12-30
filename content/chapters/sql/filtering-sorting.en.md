@@ -25,6 +25,14 @@ Missing values use `NULL`, which is not a regular value—so `= NULL` always eva
 
 Across engines, text pattern matching (`LIKE`, where `%` matches zero or more characters and `_` matches one character) also differs: SQLite ASCII `LIKE` and MySQL's default `utf8mb4` collation are case-insensitive, whereas PostgreSQL `LIKE` is case-sensitive (`ILIKE` is case-insensitive). Plain `=` is case-sensitive in SQLite and PostgreSQL, but follows column collation in MySQL.
 
+:::check
+Q: On the 6-row `dish` table (`Bengaluru, Chennai, Chennai, Pune, Delhi, NULL`), how many rows does `SELECT name FROM dish WHERE city NOT IN ('Chennai', NULL);` return?
+- [ ] 4 rows (the `Bengaluru`, `Pune`, `Delhi`, and `NULL` rows)
+- [ ] 3 rows (the `Bengaluru`, `Pune`, and `Delhi` rows)
+- [x] 0 rows
+Why: `city NOT IN ('Chennai', NULL)` expands to `city != 'Chennai' AND city != NULL`; because `city != NULL` is always `UNKNOWN`, no row evaluates to `TRUE`.
+:::
+
 ## Example
 
 Below is a 6-row sample `dish` table where one row (`upma`) has a missing (`NULL`) `city`:
@@ -170,6 +178,14 @@ name
 2. Query 2 uses `city IS NULL` to return `upma` (`id = 6`); writing `city = NULL` would return 0 rows.
 3. Query 3 filters `city IS NOT NULL` and applies `DISTINCT city`, so `'Chennai'` appears once even though two rows have it.
 4. Query 4 evaluates `NOT IN ('Chennai', NULL)` as `FALSE AND UNKNOWN = FALSE` for `'Chennai'` rows and `TRUE AND UNKNOWN = UNKNOWN` for all other rows, so no row evaluates to `TRUE` and 0 rows are returned.
+
+:::check
+Q: Given Chennai (`idli` 40, `vada` 30) and Pune (`poha` 45), why is `vada` missing from `WHERE city IN ('Chennai', 'Pune') AND price BETWEEN 30 AND 45 ORDER BY price DESC, name LIMIT 2`?
+- [x] `vada` passes `WHERE` (`BETWEEN` is inclusive), but ranks third under `ORDER BY price DESC` and is cut off by `LIMIT 2`.
+- [ ] SQL `BETWEEN 30 AND 45` excludes both endpoints, so `price = 30` is rejected by `WHERE`.
+- [ ] `IN ('Chennai', 'Pune')` keeps only the single highest-priced row per city.
+Why: `BETWEEN 30 AND 45` includes `30` and `45`, so all three rows (`45, 40, 30`) pass `WHERE` before `LIMIT 2` keeps only `45` and `40`.
+:::
 
 ## Common mistakes
 

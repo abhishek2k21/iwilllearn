@@ -184,6 +184,22 @@ Why: Records automatically generate value-based `equals()` and `hashCode()` comp
 `false`, then `86`.
 :::
 
+:::fix
+Task: Fix the broken JavaBean getter call on the `Card` record so `Meera:86` prints.
+Hint: Record accessors omit the `get` prefix; replace `card.getName()` with `card.name()`.
+Why: `record Card(String name, int score)` generates component-named accessors `name()` and `score()`, not `getName()`.
+Expected: Meera:86
+Code:
+public class FixRecordAccessor {
+  record Card(String name, int score) {}
+
+  public static void main(String[] args) {
+    Card card = new Card("Meera", 86);
+    System.out.println(card.getName() + ":" + card.score());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -25,6 +25,14 @@ Asli kaam mein build steps bhi isi tarah chalti hain: jo step kisi par depend na
 
 Topological order kisi directed graph ka aisa order hai jahan har edge ka source apne target se pehle aata hai. Kahn ka algorithm har node ki indegree—yani us par aane wali edges ki ginti—rakhta hai aur jis node ki indegree `0` ho use queue mein daalta hai. Queue se node nikaalte hi usse nikalne wali edges ke targets ki indegree ghatti hai; in chaar nodes par output `0 1 2 3` aata hai.
 
+:::check
+Q: Kahn ke topological sort algorithm mein shuruaati queue mein kaun se nodes daale jaate hain?
+- [ ] Jin nodes se koi outgoing edge na nikalti ho (outdegree `0`)
+- [x] Jin nodes par koi incoming prerequisite edge na aati ho (indegree `0`)
+- [ ] Sirf node `0`, chahe uski indegree kuch bhi ho
+Why: Indegree `0` ka matlab hai us task ki koi dependency baaki nahi hai, isliye use sabse pehle safely schedule kiya ja sakta hai.
+:::
+
 ## Example
 
 Brute force har order try karke edges check karta hai, jo `n` nodes par `n!` orders banata hai. Better DFS finish time se `O(n + e)` mein order bana sakta hai. Yahan optimal tarika Kahn hai kyunki indegree `0` wala node turant safe hota hai; iska time `O(n + e)` aur space `O(n + e)` (adjacency list ke liye, saath mein `O(n)` indegree aur queue ke liye) hai.
@@ -133,6 +141,14 @@ Queue mein sirf `0` hai.
 `2` nikalta hai, tab `3` ki indegree `0` hoti hai aur `3` aata hai.
 Ant mein line `0 1 2 3` hai aur count `4` hai.
 Cycle `0->1`, `1->0` pe pehli nikaasi bhi nahi hoti, isliye print `0` hai.
+
+:::check
+Q: `n` vertices wale directed graph par Kahn ka loop khatam hone ke baad agar `placed < n` ho, to iska kya matlab hai?
+- [x] Graph mein directed cycle hai aur koi valid topological order maujood nahi hai
+- [ ] Graph disconnected hai par acyclic (DAG) hai
+- [ ] Topological order unique nahi hai
+Why: Directed cycle ke kisi bhi node ki indegree kabhi `0` tak nahi girti, isliye woh nodes queue mein kabhi nahi aa paate (`placed < n`).
+:::
 
 ## Common mistakes
 

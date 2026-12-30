@@ -25,6 +25,14 @@ Missing values ke liye `NULL` hota hai, jo koi normal value nahi hai—isliye `=
 
 Engines ke beech text pattern matching (`LIKE`, jahan `%` zero ya zyada characters match karta hai aur `_` ek single character match karta hai) bhi alag hai: SQLite ka ASCII `LIKE` aur MySQL ki default `utf8mb4` collation case-insensitive hain, jabki PostgreSQL `LIKE` case-sensitive hai (`ILIKE` case-insensitive hai). Seedha `=` SQLite aur PostgreSQL mein case-sensitive hai, par MySQL mein column collation follow karta hai.
 
+:::check
+Q: 6-row `dish` table (`Bengaluru, Chennai, Chennai, Pune, Delhi, NULL`) par `SELECT name FROM dish WHERE city NOT IN ('Chennai', NULL);` kitni rows lautaata hai?
+- [ ] 4 rows (`Bengaluru`, `Pune`, `Delhi`, aur `NULL` wali rows)
+- [ ] 3 rows (`Bengaluru`, `Pune`, aur `Delhi` wali rows)
+- [x] 0 rows
+Why: `city NOT IN ('Chennai', NULL)` ka matlab `city != 'Chennai' AND city != NULL` hai; `city != NULL` hamesha `UNKNOWN` hota hai, isliye koi bhi row `TRUE` nahi hoti.
+:::
+
 ## Example
 
 Neeche 6-row ka sample `dish` table hai jisme ek row (`upma`) ki `city` missing (`NULL`) hai:
@@ -170,6 +178,14 @@ name
 2. Query 2 `city IS NULL` se `upma` (`id = 6`) nikaalta hai; agar `city = NULL` likhte to 0 rows miltin.
 3. Query 3 `city IS NOT NULL` ke baad `DISTINCT city` chalata hai, isliye `'Chennai'` do baar hone ke bawajood sirf ek baar print hota hai.
 4. Query 4 `NOT IN ('Chennai', NULL)` ko `'Chennai'` rows ke liye `FALSE AND UNKNOWN = FALSE` aur baaki rows ke liye `TRUE AND UNKNOWN = UNKNOWN` evaluate karta hai, isliye koi row `TRUE` nahi hoti aur 0 rows print hoti hain.
+
+:::check
+Q: `dish` table mein Chennai (`idli` 40, `vada` 30) aur Pune (`poha` 45) rows hain; `WHERE city IN ('Chennai', 'Pune') AND price BETWEEN 30 AND 45 ORDER BY price DESC, name LIMIT 2` mein `vada` kyun nahi aata?
+- [x] `vada` `WHERE` pass karta hai (`BETWEEN` inclusive hai), par `ORDER BY price DESC` mein teesre sthaan par aane se `LIMIT 2` use hata deta hai.
+- [ ] SQL mein `BETWEEN 30 AND 45` endpoints exclude karta hai, isliye `price = 30` `WHERE` mein hi drop ho jaata hai.
+- [ ] `IN ('Chennai', 'Pune')` har city se sirf ek sabse mehngi row rakhta hai.
+Why: `BETWEEN 30 AND 45` mein `30` aur `45` dono shamil hain; teeno rows (`45, 40, 30`) filter pass karti hain aur `LIMIT 2` sirf top 2 (`45, 40`) rakhta hai.
+:::
 
 ## Common mistakes
 

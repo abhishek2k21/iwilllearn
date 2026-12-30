@@ -35,6 +35,14 @@ node: 4 | 4 | 1
 node: 5 | 5 | 3
 :::
 
+:::check
+Q: What are the time and extra space complexities of finding the top `K` largest of `n` numbers using a min-heap capped at size `K`?
+- [ ] `O(n log n)` time, `O(n)` space
+- [ ] `O(n * K)` time, `O(1)` space
+- [x] `O(n log K)` time, `O(K)` space
+Why: Keeping the heap capped around `K` items makes each of the `n` insert/evict steps `O(log K)` while storing only `O(K)` elements.
+:::
+
 ## Example
 
 There are three ways. Brute means the direct way that still gives the right answer, even when it is slow or uses extra memory. Better means a cheaper step toward that same answer. Optimal means the cheapest correct way for this problem.
@@ -177,6 +185,14 @@ The min-heap offers `5`, `1`, and `3`. The first printed line is `1`, the smalle
 Top K prints `4`, then `7`. `4` is the smaller boundary of the size-K heap. `1` fell when `7` arrived. `3` fell when `3` itself arrived. An empty `poll` returns `null`, not zero (so `TopK` guards `heap.size() < k` before unboxing).
 
 `HeapArrayDemo` runs bottom-up `siftDown` on `{9, 4, 7, 1, 3}` from index `1` down to `0`, placing `1` at root `0` with children `3` and `7`, printing `1 3 7`; then `maxHeap` (`Collections.reverseOrder()`) adds `{3, 8, 2}` and `poll()` returns `8`.
+
+:::check
+Q: After adding `6`, `2`, `9`, and `4` to a default `PriorityQueue<Integer>`, what do the first two `poll()` calls return?
+- [ ] `9` then `6`
+- [x] `2` then `4`
+- [ ] `6` then `2`
+Why: Java's default `PriorityQueue` is a min-heap, so `poll()` removes the smallest remaining element each time (`2`, then `4`).
+:::
 
 ## Common mistakes
 

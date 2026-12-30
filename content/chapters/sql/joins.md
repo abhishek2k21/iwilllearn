@@ -28,6 +28,14 @@ Join left table ki ek row aur right table ki ek row ko milakar result row banata
 - **Anti-Join:** Aisi rows dhoondhna jinka right table mein koi match na ho (`LEFT JOIN ... WHERE right.id IS NULL`).
 - **Fan-out Double-Count Trap:** Jab aap ek 1-to-many table (`orders`) ko child table (`order_item`) se join karte hain, to parent row har child ke liye duplicate hoti hai—isliye `SUM(o.total)` galat aur zyada total deta hai.
 
+:::check
+Q: 5-row `dish` aur 5-row `sale` tables par MySQL ya SQLite mein `SELECT * FROM dish INNER JOIN sale;` (bina `ON` clause ke) chalane par kya hoga?
+- [x] Query bina error ke chalegi aur Cartesian product (`CROSS JOIN`) banakar `25` rows lautaayegi.
+- [ ] Engine syntax error dega kyunki `INNER JOIN` ke saath `ON` har dialect mein mandatory hai.
+- [ ] Engine dono tables ke `id` column par apne aap match karke `5` rows lautaayega.
+Why: MySQL aur SQLite mein `INNER JOIN` bina `ON` ke valid SQL hai aur `CROSS JOIN` (`5 × 5 = 25` rows) ki tarah chalta hai (jabki Postgres mein `ON`/`USING` zaroori hai).
+:::
+
 ## Example
 
 Neeche 5-row `dish` aur 5-row `sale` tables hain:
@@ -211,6 +219,14 @@ wrong_fanout_sum
 3. Query 3 mein 2 main dishes × 2 side dishes = 4 pairs bante hain (`CROSS JOIN`).
 4. Query 4 `staff` table ko khud se `e` aur `m` aliases se join karta hai; `Asha` ka `manager_id` `NULL` hai isliye `LEFT JOIN` uska manager `NULL` dikhata hai.
 5. Query 5 mein order 1 (`200`) ke 3 items hain, isliye join ke baad `200` teen baar gina jaata hai (`200 × 3 + 150 = 750`, na ki `350`).
+
+:::check
+Q: Agar `dish LEFT JOIN sale ON sale.dish_id = dish.id` ke baad aap `WHERE sale.qty >= 1` laga dein, to unsold `paratha` row ke saath kya hoga?
+- [ ] `paratha` result mein `paratha|0` ban kar dikhega.
+- [x] `paratha` drop ho jaayega aur `LEFT JOIN` effectively `INNER JOIN` ban jaayega.
+- [ ] `paratha` result mein `paratha|NULL` ban kar rahega kyunki `LEFT JOIN` `WHERE` ke baad chalta hai.
+Why: `LEFT JOIN` unmatched `paratha` ke liye `sale.qty = NULL` rakhta hai, aur `WHERE NULL >= 1` `UNKNOWN` hone ki wajah se us row ko filter out kar deta hai.
+:::
 
 ## Common mistakes
 

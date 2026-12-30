@@ -211,6 +211,25 @@ Why: `unmodifiableList` view ke zariye list ko modify karne par runtime par `Uns
 `max` `90`, `min` `40`, aur `reverse` list ko `[40, 90, 71]` bana deta hai.
 :::
 
+:::fix
+Task: `Collections.binarySearch` se pehle missing step jodo taaki sorted list mein `"Aman"` ka index `0` print ho.
+Hint: `binarySearch` sirf sorted list par sahi chalta hai; search se pehle `Collections.sort(names);` call karo.
+Why: Unsorted list par `binarySearch` galat half mein chala jaata hai aur `-1` deta hai, jabki `Collections.sort(names)` ke baad `"Aman"` index `0` par milta hai.
+Expected: 0
+Code:
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class FixBinarySearch {
+  public static void main(String[] args) {
+    List<String> names = new ArrayList<>(List.of("Rahul", "Meera", "Aman"));
+    int index = Collections.binarySearch(names, "Aman");
+    System.out.println(index);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

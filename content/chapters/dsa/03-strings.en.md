@@ -24,6 +24,14 @@ Here a string is an indexed row of characters, much like an array, and a frequen
 
 As a quick example, in `aab`, `a` appears twice and `b` once: `aba` is an anagram, whereas `abc` is not because `c` is extra. This chapter's table has `26` slots, one per lowercase English letter.
 
+:::check
+Q: For lowercase (`a` to `z`) strings of length `n`, what are the time and extra space complexities of the `26`-slot anagram check?
+- [ ] `O(n log n)` time, `O(n)` space
+- [ ] `O(n)` time, `O(n)` space
+- [x] `O(n)` time, `O(1)` space
+Why: A single pass takes `O(n)` time and the `26`-slot array stays fixed at `O(1)` as `n` grows.
+:::
+
 ## Example
 
 Brute means the first slow approach—here, sorting both strings and comparing them, which works but pays the cost of a sort. Better means counting the steps by adding one string and subtracting the other in a 26-slot table. Optimal means naming the tight family, `O(n)` for a single pass where every slot ends at zero, skipping the extra space of a sorted copy.
@@ -159,6 +167,14 @@ asd
 ## Dry run
 
 The word `aabbc` increments slot `0` twice, slot `1` twice, and slot `2` once, so `CharFreq` prints `2`, `2`, and `1`. `listen` and `silent` share the exact same letter counts, so `AnagramCheck` prints `true`, while `rat` and `car` leave non-zero slots and print `false`. Finally, `StringBuildDemo` appends `"dsa"` from back to front into a `StringBuilder` and prints `asd`. Notice that the frequency table never stores the words themselves, only their counts.
+
+:::check
+Q: Why should a loop appending `n` characters use `StringBuilder.append` instead of `res = res + ch`?
+- [ ] `String` is mutable and overwrites earlier characters
+- [x] `String` is immutable so `+` copies every step in `O(n²)` time, whereas `StringBuilder` runs in `O(n)`
+- [ ] `StringBuilder` automatically sorts characters as they arrive
+Why: Repeated `+` on an immutable `String` copies the growing prefix each step (`O(n²)`), while `StringBuilder` appends in `O(n)` total time.
+:::
 
 ## Common mistakes
 

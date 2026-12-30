@@ -41,6 +41,14 @@ lane: Secondary lookup | secondary index -> rowid/PK -> row
 lane: Covering lookup | secondary index has all columns -> done
 :::
 
+:::check
+Q: MySQL InnoDB aur PostgreSQL mein non-covering secondary index table row tak kaise pahunchta hai?
+- [ ] Dono engines mein secondary index seedhe physical disk byte offset store karta hai.
+- [ ] InnoDB heap `ctid` pointer store karta hai, jabki PostgreSQL primary key value store karta hai.
+- [x] InnoDB secondary index mein `PRIMARY KEY` value store karke clustered PK B-tree lookup karta hai, jabki PostgreSQL heap `ctid` pointer store karta hai.
+Why: InnoDB mein table rows clustered `PRIMARY KEY` B-tree mein rehti hain, jabki PostgreSQL unordered heap use karta hai jahan har index `(key, ctid)` rakhta hai.
+:::
+
 ## Example
 
 Neeche chaaron queries is 6-row `dish` table par chalti hain:
@@ -189,6 +197,14 @@ Query 2 mein `CREATE INDEX idx_dish_cat ON dish(category)` ek secondary B-tree b
 Query 3 mein `idx_dish_cat_price` `(category, price, rowid)` store karta hai. Kyunki query `(category, price)` par filter karti hai aur sirf `price` maangti hai, saare columns index mein hi mil jaate hain aur SQLite `USING COVERING INDEX` print karta hai.
 
 Query 4 mein `WHERE price = 40` `category` ko chhod deta hai, jo `(category, price)` ke leftmost-prefix rule ko todta hai, isliye SQLite `SCAN dish` par aa jaata hai.
+
+:::check
+Q: Table `dish` par sirf `CREATE INDEX idx_dish_cat_price ON dish(category, price);` bana hai; `SELECT price FROM dish WHERE category = 'south' AND price >= 50;` aur `SELECT name FROM dish WHERE price = 40;` ke query plans kya honge?
+- [x] Pehli query covering index scan use karegi, jabki doosri query leading column `category` na hone se full table scan (`SCAN dish`) karegi.
+- [ ] Dono queries `USING COVERING INDEX idx_dish_cat_price` use karengi kyunki `price` index mein maujood hai.
+- [ ] Pehli query main table lookup karegi, aur doosri query index-only scan karegi.
+Why: Pehli query leftmost column `category` se filter karti hai aur sirf `price` maangti hai (covering), jabki doosri query leftmost `category` chhod kar `WHERE price = 40` lagati hai.
+:::
 
 ## Common mistakes
 

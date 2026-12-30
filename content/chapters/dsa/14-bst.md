@@ -39,6 +39,14 @@ node: 6 | 6 | 3
 node: 14 | 14 | 10
 :::
 
+:::check
+Q: Sorted array `1, 2, 3, 4, 5` ko ek-ek karke bina balancing wale BST mein insert karne par search ki worst-case time complexity kya ho jaati hai?
+- [ ] `O(1)`
+- [x] `O(n)`
+- [ ] `O(log n)`
+Why: Har agla number pichhle ke right mein judkar height `h = n` ki seedhi chain bana deta hai, isliye `O(h)` search `O(n)` ban jaati hai.
+:::
+
 ## Example
 
 Brute matlab order ignore karke har node scan karna (`O(n)`). Better aur optimal search, insert, aur minimum `O(h)` time mein chalte hain: balanced tree par `h` lagbhag `log n` aur sorted insert par `n` hota hai. Optimal delete ek node theek karta hai, jabki poora tree dubara banana brute repair hai.
@@ -328,6 +336,14 @@ true
 ## Dry run
 
 `5, 2, 8, 1` par `1 2 5 8`, search `8` par `true`, aur `3` par `false` aata hai. Minimum `1` aur `7` print karta hai. Delete `1 2 3 5 7 8 9`, `2 3 5 7 8 9`, `2 3 5 7 9`, aur do baar `3 5 7 9` print karta hai. `BstExtras` `{5, 2, 8, 1, 3}` banakar `isValid` se `true`, `kthSmallest` se `3`rd (`3`) aur `1`st (`1`) smallest, aur `lca(root, 1, 3) = 2` nikalta hai (yeh maankar ki dono keys BST mein hain).
+
+:::check
+Q: `BstExtras.isValid` mein sirf `left.value < n.value < right.value` check karne ke bajaye `(min, max)` bounds neeche kyun bhejte hain?
+- [x] Kyunki left subtree ke andar gehraai mein koi node apne parent se bada hokar root se bhi bada nikal sakta hai
+- [ ] Kyunki BST mein leaf nodes ki value hamesha `0` hoti hai
+- [ ] Kyunki inorder traversal right subtree se shuru hota hai
+Why: BST invariant poore subtree par laagu hota hai; ancestor bounds `(min, max)` woh violation pakad lete hain jo sirf parent-child check chhod deta hai.
+:::
 
 ## Common mistakes
 

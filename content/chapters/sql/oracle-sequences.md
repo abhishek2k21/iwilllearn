@@ -52,6 +52,14 @@ Oracle par naya id `sequence_name.NEXTVAL` se lo, kyunki counter row ke andar na
 
 Yeh page in statements ko SQLite par nahi chalati.
 
+:::check
+Q: Ek naye Oracle database session mein abhi tak `card_seq.NEXTVAL` call nahi hua hai, jabki doosre session ne abhi `NEXTVAL` se `5` liya hai; is naye session mein `card_seq.CURRVAL` padhne par kya hoga?
+- [ ] Yeh `5` lautaayega kyunki `CURRVAL` global latest sequence value dikhata hai.
+- [x] Oracle error dega, kyunki `CURRVAL` sirf usi session ka pichhla `NEXTVAL` dikhata hai aur is session ne abhi `NEXTVAL` call nahi kiya hai.
+- [ ] Yeh `0` ya `NULL` lautaayega bina sequence aage badhaye.
+Why: `CURRVAL` session-scoped hota hai—woh kabhi doosre session ka ID nahi dikhata aur usi session mein pehle `NEXTVAL` call hona zaroori hai.
+:::
+
 ## Example
 
 Neeche 5-row sample data (`Meera`, `Ravi`, `Asha`, `Kabir`, `Sara`) par 3 worked examples hain—Oracle, PostgreSQL, aur MySQL ke exact dialects ke saath.
@@ -138,6 +146,14 @@ Khud try karo. `Ravi` wala insert roll back ho jaaye to agla `NEXTVAL` `3` kyun 
 ### Dry run
 
 Example 1 mein `card_seq` `1` se shuru hokar har `card_seq.NEXTVAL` par `1` badhta hai, isliye `Meera` se `Sara` tak 5 rows ko `1` se `5` IDs milte hain. Example 2 mein PostgreSQL `nextval('card_seq')` function call se wahi 5 IDs deta hai (aur `GENERATED ALWAYS AS IDENTITY` column par SQL standard ke hisaab se internal sequence chalata hai). Example 3 mein MySQL ka `AUTO_INCREMENT` `id=2` (`Ravi`) ke `ROLLBACK` hone par counter ko peeche nahi karta, isliye agli committed row `Asha` ko `3` milta hai.
+
+:::check
+Q: Standalone sequence `card_seq` se agla ID lene ka syntax Oracle vs PostgreSQL mein kya hai, aur agar `id = 2` wala insert `ROLLBACK` ho jaaye to agli call kya degi?
+- [ ] Dono mein `card_seq.NEXTVAL` chalta hai, aur rollback ke baad agli call wapas `2` deti hai.
+- [ ] PostgreSQL mein sequences nahi hote (sirf `AUTO_INCREMENT` hota hai), aur Oracle agli call par `3` deta hai.
+- [x] Oracle `card_seq.NEXTVAL` aur PostgreSQL `nextval('card_seq')` use karta hai; `id = 2` rollback hone par bhi agli call `3` degi kyunki sequence peeche nahi jaata.
+Why: Oracle dot-notation (`card_seq.NEXTVAL`) aur Postgres function syntax (`nextval('card_seq')`) use karta hai, aur dono mein consumed sequence value rollback par wapas nahi aati.
+:::
 
 ## Common mistakes
 

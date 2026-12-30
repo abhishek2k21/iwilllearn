@@ -199,6 +199,39 @@ A 25, B 40, C 15, then 80. `compareTo` orders the ids, and the amounts are added
 40 and 0. `B` is present, while `Z` is missing—`get("Z")` would return `null`, whereas `getOrDefault` returns `0` without risking an unboxing crash.
 :::
 
+:::fix
+Task: Fix `Order.compareTo` to sort by `id` instead of `rupees` so the book prints `[A:40, B:40]`.
+Hint: Replace `Integer.compare(this.rupees, other.rupees)` with `this.id.compareTo(other.id)` inside `compareTo`.
+Why: Comparing `rupees` treats same-priced orders `B` and `A` as equal (`0`) and leaves `B` first, whereas `id.compareTo` orders tickets alphabetically by ID.
+Expected: [A:40, B:40]
+Code:
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class FixOrderCompare {
+  static class Order implements Comparable<Order> {
+    final String id;
+    final int rupees;
+    Order(String id, int rupees) { this.id = id; this.rupees = rupees; }
+
+    @Override
+    public int compareTo(Order other) {
+      return Integer.compare(this.rupees, other.rupees);
+    }
+
+    @Override
+    public String toString() { return id + ":" + rupees; }
+  }
+
+  public static void main(String[] args) {
+    List<Order> book = new ArrayList<>(List.of(new Order("B", 40), new Order("A", 40)));
+    Collections.sort(book);
+    System.out.println(book);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

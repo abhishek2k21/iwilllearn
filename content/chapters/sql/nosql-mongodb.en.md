@@ -31,6 +31,14 @@ Choose a relational table when you filter on `price`, join to `city`, and need `
 
 Core MongoDB (`mongosh`) operations work like a recipe-card box: `insertOne(...)` adds a card, `find({ ... })` queries matching cards, `updateOne({ ... }, { $set: { ... } })` updates fields in place, `createIndex({ category: 1, price: 1 })` avoids full collection scans (`COLLSCAN`), and the **aggregation pipeline** (`aggregate([ { $match }, { $group }, { $sort } ])`) transforms documents stage by stage like an assembly line.
 
+:::check
+Q: What is MongoDB's behavior regarding foreign keys, write atomicity, and server-side schema validation?
+- [ ] MongoDB enforces foreign keys automatically, while single-document writes are non-atomic.
+- [x] MongoDB does not enforce foreign keys by default, guarantees atomic single-document writes, and supports server-side `$jsonSchema` collection validators.
+- [ ] MongoDB forbids any server-side validation and runs multi-document transactions with zero locking cost.
+Why: MongoDB collections do not enforce foreign keys, guarantee atomicity on single-document writes, and allow optional `$jsonSchema` validation rules on the server.
+:::
+
 ## Example
 
 Choosing the right store depends on the access pattern: use a document when you load whole objects by ID, and use a relational table when you need joins and strict foreign keys. Below are 4 worked examples on 5 dishes (`dosa`, `idli`, `vada`, `thali`, `upma`): the first runs on SQLite, and the next three show MongoDB (`mongosh`).
@@ -126,6 +134,14 @@ The `dish` table has 5 rows (`dosa`, `idli`, `vada`, `thali`, `upma`). The `SELE
 In MongoDB, Example 2 creates the collection with `$jsonSchema` (`["int", "double"]`) and a compound index, and Example 3 inserts all 5 documents (`insertOne` for `dosa` plus `insertMany` for the other 4), so `find` returns those same 2 matching documents (`dosa` and `idli`). In Example 4, `$match` (`price >= 70`) keeps `thali` (`220`) and the 3 `south` dishes (`120`, `80`, `70`), giving `avgPrice: 90` for `south`.
 
 If a city name must change and it was copied into ten documents, that is ten edits. A reference keeps one city document, and each menu item keeps its id, so one edit is enough. There is no MongoDB server in this CI, so the pipe table is the verified SQLite result.
+
+:::check
+Q: Across the 5 dishes (`dosa` south 120, `idli` south 80, `vada` snack 60, `thali` meal 220, `upma` south 70), what does `aggregate([{ $match: { price: { $gte: 70 } } }, { $group: { _id: "$category", totalDishes: { $sum: 1 }, avgPrice: { $avg: "$price" } } }])` produce for `south`?
+- [ ] `totalDishes: 2, avgPrice: 100`
+- [ ] `totalDishes: 4, avgPrice: 82.5`
+- [x] `totalDishes: 3, avgPrice: 90`
+Why: `$match` (`price >= 70`) keeps all 3 `south` dishes (`120`, `80`, `70`) while dropping `vada` (`60`), yielding count `3` and average `(120 + 80 + 70) / 3 = 90`.
+:::
 
 ## Common mistakes
 

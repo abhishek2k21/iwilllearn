@@ -157,6 +157,22 @@ Why: A no-arg constructor takes no input and produces a new object, matching `Su
 `Aman` followed by `Meera`.
 :::
 
+:::fix
+Task: Replace the broken method call syntax with a valid method reference so `MEERA` prints.
+Hint: Method references use `::` without parentheses; change `String.toUpperCase()` to `String::toUpperCase`.
+Why: `String.toUpperCase()` tries to invoke an instance method immediately on the class and fails to compile, whereas `String::toUpperCase` passes the method as a `Function`.
+Expected: MEERA
+Code:
+import java.util.function.Function;
+
+public class FixMethodRef {
+  public static void main(String[] args) {
+    Function<String, String> shout = String.toUpperCase();
+    System.out.println(shout.apply("meera"));
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

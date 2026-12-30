@@ -201,6 +201,35 @@ Why: Consistent date format hone se logs ko baad mein parse aur filter karna aas
 `"yes"`, phir `"no"`. `"Mess"` doosri line se equal hai, isliye method `"yes"` return karta hai. `"Lab"` kisi line se match nahi karta, isliye loop ke baad `"no"` return hota hai. Dono paths par reader close hota hai aur missing title throw nahi karta.
 :::
 
+:::fix
+Task: Reading log mein title match karne ka `String` comparison bug theek karo taaki `"Mess"` milne par `yes` print ho.
+Hint: `readLine()` naya `String` object banata hai; `line == "Mess"` ki jagah `line.equals("Mess")` use karo.
+Why: `==` object references compare karta hai jo file se padhi gayi nayi `String` aur literal `"Mess"` ke liye `false` hota hai, jabki `equals()` characters compare karta hai.
+Expected: yes
+Code:
+import java.io.BufferedReader;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class FixTitleSearch {
+  public static void main(String[] args) throws Exception {
+    Path log = Files.createTempFile("books", ".txt");
+    Files.writeString(log, "Java\nMess\n");
+    String found = "no";
+    try (BufferedReader reader = Files.newBufferedReader(log)) {
+      String line;
+      while ((line = reader.readLine()) != null) {
+        if (line == "Mess") {
+          found = "yes";
+        }
+      }
+    }
+    Files.deleteIfExists(log);
+    System.out.println(found);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

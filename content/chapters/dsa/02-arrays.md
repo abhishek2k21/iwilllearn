@@ -30,6 +30,14 @@ caption: Paanch values ek array mein hain. Slot 0 mein 4 hai. Length 5 hai, isli
 lane: [0] 4 | [1] 7 | [2] 3 | [3] 8 | [4] 5
 :::
 
+:::check
+Q: Prefix array `pre` mein range `L = 1` se `R = 3` (inclusive) ka sum kaise nikalta hai?
+- [ ] `pre[3] - pre[1]`
+- [x] `pre[3] - pre[0]`
+- [ ] `pre[3] + pre[0]`
+Why: `pre[3]` index `0..3` jodta hai, isliye range se pehle wala hissa `pre[L - 1] = pre[0]` ghataya jaata hai.
+:::
+
 ## Example
 
 Brute matlab pehla slow tarika—yahan har range ko naye loop se jodna, jisse line baar baar padhni padti hai. Better matlab steps ginna: prefix ek baar `O(n)` mein banao, phir har range ek subtraction hai. Optimal matlab tight family ka naam bolna, jaise `O(1)` per query jab array badalta nahi. Isi tarah doosra array banana sahi rotate hai par extra space leta hai, jabki optimal in-place walk last value bacha ke end se chalta hai. Kadane ek hi pass mein best stretch rakhta hai.
@@ -203,6 +211,14 @@ public class KadaneDemo {
 ## Dry run
 
 `2, 1, 3, 4` ka prefix `2, 3, 6, 10` banta hai, isliye `10` aur range `1..3` (`10 - 2 = 8`) print hote hain. Rotate `1, 2, 3, 4` ko `4, 1, 2, 3` banata hai (`4, 1, 3` print), `RotateByK` `{1, 2, 3, 4, 5}` ko `k = 2` aur `k = 7` par `[4, 5, 1, 2, 3]` aur `k = -1` par `[2, 3, 4, 5, 1]` banata hai, aur Kadane `6`, `-1`, aur `0` deta hai.
+
+:::check
+Q: All-negative array `{-3, -1, -2}` par `KadaneDemo.maxSum` kya return karta hai?
+- [x] `-1`
+- [ ] `0`
+- [ ] `-6`
+Why: `cur` aur `best` `a[0] = -3` se shuru hote hain, aur index `1` par `Math.max(-1, -3 + -1)` `-1` chunta hai jo sabse bada element hai.
+:::
 
 ## Common mistakes
 

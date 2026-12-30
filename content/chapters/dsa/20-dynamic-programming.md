@@ -26,6 +26,14 @@ Asli kaam mein jo chhota hisaab baar-baar aaye, use ek baar nikaal kar table mei
 
 Dynamic programming chhote jawab store karta hai taaki unhein dobara compute na karna pade. Stairs mein aakhri kadam ek ya do seedhi ka hota hai, isliye `ways(n) = ways(n - 1) + ways(n - 2)`. 0-1 knapsack har item ke liye skip ya take chunta hai aur kisi item ko do baar nahi leta. Memoization table ko recursion se bharta hai, tabulation loop se bharta hai, aur Kadane best subarray sum ka one-pass tarika hai. Chhota example `ways(4)` hai, jiska jawab `5` hai.
 
+:::check
+Q: 1D `0/1` knapsack mein capacity loop `c = cap` se `w[i]` tak peeche (right-to-left) kyun chalaya jaata hai?
+- [ ] Memory bachane ke liye
+- [x] Taaki `dp[c - w[i]]` pichhle round ki value padhe aur ek hi item usi round mein do baar na jud jaaye
+- [ ] Negative weights handle karne ke liye
+Why: Forward loop chalane par `dp[c - w[i]]` usi item se pehle hi update ho chuka hota hai, jisse woh unbounded knapsack ban jaata hai.
+:::
+
 ## Example
 
 Stairs ki brute-force recursion wahi `n` baar-baar ginti hai, jisse calls exponential ho jaati hain. Better memo har `n` ko pehli baar store karta hai taaki har state ek hi baar solve ho, jabki optimal loop sirf aakhri do jawab rakhta hai aur `O(n)` time tatha `O(1)` extra space mein chalta hai.
@@ -352,6 +360,14 @@ Memoized stairs wahi `5` print karti hain.
 `bottomUp(5)` `8` print karta hai.
 Kadane classic row pe `6` print karta hai, aur jab har value negative ho to `-1`.
 2D DP mein `LcsDemo` `"abcde"` aur `"ace"` ke liye `dp[i][j]` bhar kar `3` (`a`, `c`, `e`) deta hai, aur `EditDistanceDemo` `"horse"` ko `"ros"` mein `3` edits (`h` ko `r` se replace, `r` delete, `e` delete) mein badalta hai.
+
+:::check
+Q: `ClimbStairs.ways(5)` kya return karega, aur two-variable loop ki time aur extra space complexity kya hai?
+- [x] `8`, in `O(n)` time aur `O(1)` space
+- [ ] `5`, in `O(n)` time aur `O(n)` space
+- [ ] `8`, in `O(2^n)` time aur `O(1)` space
+Why: `ways(5) = ways(4) + ways(3) = 5 + 3 = 8`, aur sirf `a` tatha `b` rakhne se `O(n)` pass `O(1)` extra space mein chalta hai.
+:::
 
 ## Common mistakes
 

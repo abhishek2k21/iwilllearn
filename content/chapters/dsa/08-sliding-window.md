@@ -31,6 +31,14 @@ lane: [2 1 5] | 1 | 3
 lane: 2 | [1 5 1] | 3
 :::
 
+:::check
+Q: Width `k` ki fixed sliding window jab index `i` (`i >= k`) par right badhti hai, to running `sum` se kaun sa purana element ghatta hai?
+- [ ] `a[i - k + 1]`
+- [x] `a[i - k]`
+- [ ] `a[0]`
+Why: Nayi window `i - k + 1` se `i` tak hoti hai, isliye usse ek kadam pehle wala `a[i - k]` bahar nikal jaata hai.
+:::
+
 ## Example
 
 Brute matlab pehla slow tarika—yahan har `k`-length window ko shuru se jodna, jo lagbhag `n * k` additions leta hai. Better matlab steps ginna: fixed window ek running sum rakhta hai aur har step par `O(1)` mein update karta hai. Optimal matlab tight family ka naam bolna, jaise `O(n)` time aur `O(1)` extra space—aur unique-character window bhi isi optimal family mein aata hai jahan left edge zero par restart kiye bina pichhli copy ke turant baad kudta hai.
@@ -159,6 +167,14 @@ for (int right = 0; right < n; right++) {
 ## Dry run
 
 Row `{2, 1, 5, 1, 3}` par `k = 3` ke saath pehli window `2 + 1 + 5 = 8` banti hai; `2` ghatakar `1` jodne par `7` aur `1` ghatakar `3` jodne par `9` milta hai, isliye `best` `9` print hota hai. `abca` par window `abc` (length `3`) tak badhti hai phir doosra `a` start ko aage kheenchta hai; `bbbb` par har repeat start ko current `b` par le aata hai (`1`); aur `abA` mein `'a'` aur `'A'` ke ASCII codes alag hone se teeno unique rehte hain—program `3`, `1`, phir `3` print karta hai.
+
+:::check
+Q: `UniqueWindow.longest("abba")` mein jab index `3` par doosra `'a'` (`last['a'] = 0`) aata hai aur `start = 2` hai, to `start` kya rehta hai?
+- [x] `2` hi rehta hai, kyunki `last['a'] < start` hai (`0 < 2`)
+- [ ] `1` par peeche chala jaata hai (`last['a'] + 1`)
+- [ ] `0` par reset ho jaata hai
+Why: Guard `if (last[c] >= start)` purane `'a'` ko ignore karta hai jo current window ke bahar (`0 < 2`) hai, isliye `start` kabhi peeche nahi jaata.
+:::
 
 ## Common mistakes
 

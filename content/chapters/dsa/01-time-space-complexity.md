@@ -24,6 +24,14 @@ Time complexity batati hai ki input badhne par kaam kaise badhta hai, jabki spac
 
 Ek chhota example dekho: `n` items par ek loop `n` steps leta hai, jise `O(n)` kehte hain, loop ke andar loop `O(n²)` hota hai, aur kuch fixed variables `O(1)` extra space lete hain.
 
+:::check
+Q: `n` items par do alag-alag sequential loops (`O(n)` ke baad `O(n)`) ki kul time complexity kya hoti hai?
+- [x] `O(n)`
+- [ ] `O(n²)`
+- [ ] `O(1)`
+Why: `n + n = 2n` steps hote hain, aur Big O mein constant `2` drop ho jaata hai isliye growth linear `O(n)` rehti hai.
+:::
+
 ## Example
 
 Brute matlab yeh maan lena ki chhota sample tez chala to idea theek hoga. Better matlab steps ginna, jaise `OpCount` ek loop ko nested loop ke saath dikhata hai. Optimal matlab tight family ka naam bolna (`O(1)`, `O(log n)`, `O(n)`, `O(n log n)`, ya `O(n²)`), constants aur chhote terms hatane ke baad.
@@ -157,6 +165,14 @@ public class SpaceDemo {
 ## Dry run
 
 `n = 4` par single loop `4` aur nested loops `4 * 4 = 16` print karte hain. `SpaceDemo` `{1, 2, 3}` ki copy banakar length `3` print karta hai, phir in-place reverse `{3, 2, 1}` banakar `3` aur `1` print karta hai (beech ka `2` wahin rehta hai).
+
+:::check
+Q: `OpCount` mein agar `n = 5` ho, to `single` aur `nested` kya print karenge?
+- [ ] `5` aur `10`
+- [ ] `10` aur `25`
+- [x] `5` aur `25`
+Why: Single loop `5` baar chalta hai aur nested loop `5` outer passes mein har baar `5` inner steps (`5 * 5 = 25`) chalata hai.
+:::
 
 ## Common mistakes
 

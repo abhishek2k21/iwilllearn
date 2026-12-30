@@ -1128,8 +1128,9 @@ export function oneTrackSidebar(sections, depth, trackId, currentSectionId, curr
       if (courseStatus(section) === "soon") {
         return `<li><span class="soon"><span class="nav-title">${esc(section.title)}</span><span class="badge">${bi("Abhi nahi", "Coming soon")}</span></span></li>`;
       }
+      const sideProg = open ? compactProgressBar(section) : "";
       const chapters = open
-        ? `<ol class="chapter-nav">${section.chapters
+        ? `${sideProg}<ol class="chapter-nav">${section.chapters
             .map((chapter, index) => {
               const num = String(index + 1).padStart(2, "0");
               const label = `<span class="nav-title">${bi(chapter.title, chapter.enTitle || chapter.title)}</span>`;
@@ -1163,7 +1164,9 @@ export function chapterSidebar(sections, depth, current) {
             return `<li><span class="soon"><span class="num">${num}</span>${label}<span class="badge">${bi("Abhi nahi", "Coming soon")}</span></span></li>`;
           }
           const currentAttr = here ? ' aria-current="page"' : "";
-          return `<li><a href="${esc(rel(depth, chapter.url))}"${currentAttr}><span class="num">${num}</span>${label}</a></li>`;
+          const mark = ` data-chapter-link="${esc(`${section.id}/${chapter.slug}`)}"`;
+          const tick = `<span class="tick" aria-hidden="true"></span>`;
+          return `<li><a href="${esc(rel(depth, chapter.url))}"${currentAttr}${mark}><span class="num">${num}</span>${label}${tick}</a></li>`;
         })
         .join("");
       return `<p class="side-label">${esc(section.title)}</p><ol class="chapter-nav">${items}</ol>`;
@@ -1181,15 +1184,32 @@ export function writtenPath(section, hrefFor) {
   }));
 }
 
+export function progressBarMarkup(ids, total) {
+  return `<span class="course-prog"><span class="progress-row" data-course-progress data-chapters="${esc(ids)}"><span class="progress-count">${bi(`0 / ${total} ho gaye`, `0 / ${total} done`)}</span><strong class="progress-pct" data-course-pct>0%</strong></span><span class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="0" aria-label="Chapters you marked done"><span class="meter__fill" data-course-meter style="width:0%"></span></span></span>`;
+}
+
+export function compactProgressBar(section) {
+  const written = section.chapters.filter((chapter) => chapter.written);
+  if (!written.length) return "";
+  const ids = written.map((chapter) => `${section.id}/${chapter.slug}`).join(",");
+  return progressBarMarkup(ids, written.length);
+}
+
 export function progressWidgets(section, hrefFor) {
   const path = writtenPath(section, hrefFor);
   if (!path.length) return "";
   const ids = path.map((item) => item.id).join(",");
-  return `<p class="progress-label" data-course-progress data-chapters="${esc(ids)}">${bi(`0 / ${path.length} ho gaye`, `0 / ${path.length} done`)}</p><div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${path.length}" aria-valuenow="0" aria-label="Chapters you marked done"><span data-course-meter style="width:0"></span></div><p class="continue-row"><a class="btn btn--ghost" data-continue-course="${esc(section.id)}" href="${esc(path[0].href)}">${bi("Aage", "Continue")}</a></p><script type="application/json" data-course-path="${esc(section.id)}">${JSON.stringify(path)}</script>`;
+  return `${progressBarMarkup(ids, path.length)}<p class="continue-row"><a class="btn btn--ghost" data-continue-course="${esc(section.id)}" href="${esc(path[0].href)}">${bi("Aage", "Continue")}</a></p><script type="application/json" data-course-path="${esc(section.id)}">${JSON.stringify(path)}</script>`;
 }
 
 export function analyticsTags() {
   const parts = [];
+  if (ANALYTICS_CONFIG.goatCounterUrl) {
+    parts.push(`<script data-goatcounter="${esc(ANALYTICS_CONFIG.goatCounterUrl)}" async src="https://gc.zgo.at/count.js"></script>`);
+  }
+  if (ANALYTICS_CONFIG.plausibleDomain) {
+    parts.push(`<script defer data-domain="${esc(ANALYTICS_CONFIG.plausibleDomain)}" src="https://plausible.io/js/script.js"></script>`);
+  }
   if (ANALYTICS_CONFIG.cfBeaconToken) {
     parts.push(`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${esc(JSON.stringify({ token: ANALYTICS_CONFIG.cfBeaconToken }))}'></script>`);
   }
@@ -1645,10 +1665,11 @@ export function renderCourseIndex(sections) {
           const kicker = status === "featured"
             ? bi("Mukhya course", "Featured course")
             : bi("Khola hai", "Also open");
-          return `<a class="section-card${status === "featured" ? " section-card--featured" : ""}" href="${esc(section.id)}/">
+          return `<a class="section-card${status === "featured" ? " section-card--featured" : ""}" data-glow href="${esc(section.id)}/">
         <p class="kicker">${index + 1}. ${kicker}</p>
         <h2>${esc(section.title)}</h2>
         ${blurb}
+        ${compactProgressBar(section)}
       </a>`;
         })
         .join("");
@@ -1726,15 +1747,11 @@ export function renderSection(section, depth = 2) {
         ? bi(`${ready} / ${total} chapters poori standard pe hain.`, `${ready} / ${total} chapters meet the full standard.`)
         : bi("Yeh course khula hai. Ready chapters abhi nahi hain.", "This course is open. It has no Ready chapters yet.");
   const personal = courseStatus(section) === "soon" ? "" : progressWidgets(section, (chapter) => `${chapter.slug}/`);
-  const meter = status === "featured"
-    ? `<div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${pct}%"><span style="width:${pct}%"></span></div>`
-    : "";
   const main = `<header class="page-head">
       ${track}
       <h1>${esc(section.title)}</h1>
       <p class="lede"><span class="lang-hi">${esc(section.blurb)}</span><span class="lang-en">${esc(section.blurbEn || section.blurb)}</span></p>
       <p class="progress-label">${progress}</p>
-      ${meter}
       ${personal}
     </header>
     ${lists}`;

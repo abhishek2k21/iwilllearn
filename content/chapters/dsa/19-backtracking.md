@@ -26,6 +26,14 @@ Asli kaam mein search aise hi chalti hai: ek letter try karo, aur raasta band ho
 
 Backtracking ek choice try karta hai aur phir use undo karta hai—yahi undo sabse zaroori hai. Subsets current value ko ya chhodte hain ya lete hain aur phir agle index par jaate hain, jabki permutations kisi value ko used mark karke gehrai mein jaati hain aur lautne par mark hata deti hain. Call stack path ko pakde rehta hai; `{1, 2}` par output `-|2|1|1,2` aata hai.
 
+:::check
+Q: `n` distinct elements ke saare subsets aur saare permutations ki kul sankhya (leaves) kitni hoti hai?
+- [x] `2^n` subsets aur `n!` permutations
+- [ ] `n²` subsets aur `2^n` permutations
+- [ ] `n!` subsets aur `2^n` permutations
+Why: Subsets mein har element ke paas `2` choices (skip ya take) hoti hain (`2^n`), jabki permutations `n * (n - 1) * ... * 1 = n!` orders banati hain.
+:::
+
 ## Example
 
 Brute force ko nested loops ki tarah bhi likha ja sakta hai—har position par ek loop—lekin yeh tabhi chalta hai jab length fixed aur chhoti ho.
@@ -162,6 +170,14 @@ Phir woh jo `1` ke baad `2` leti hai.
 Har path ek letter jodta hai.
 Undo doosre letter ko woh slot deta hai.
 Undo bhool gaye to doosra permutation shuru hi nahi hota.
+
+:::check
+Q: `PermDemo` mein recursive call `go(...)` ke turant baad `used[i] = false` likhna bhool jaayein to `{ 'A', 'B' }` par kya output aayega?
+- [ ] `AB BA AA BB`
+- [ ] Kuch bhi print nahi hoga
+- [x] Sirf `AB` print hoga aur `BA` kabhi nahi banega
+Why: Pehli branch `AB` ke baad `A` aur `B` dono `true` reh jaate hain, isliye agli outer iteration mein koi letter free nahi milta.
+:::
 
 ## Common mistakes
 

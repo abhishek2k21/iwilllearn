@@ -31,6 +31,14 @@ MySQL, Postgres, and SQLite agree on the core table model, but they differ on se
 
 Transaction isolation is covered in its own chapter, so one key rule is enough for now: Postgres uses `READ COMMITTED` by default and treats `READ UNCOMMITTED` the same way, meaning a query never sees uncommitted rows from another transaction. MySQL InnoDB defaults to `REPEATABLE READ`, so never assume another engine's uncommitted read behavior applies to Postgres.
 
+:::check
+Q: How does `CREATE SCHEMA billing;` behave differently in PostgreSQL versus MySQL?
+- [ ] In both engines it creates an empty table definition named `billing`.
+- [x] In PostgreSQL it creates a namespace inside the current database, whereas in MySQL it creates a new `DATABASE`.
+- [ ] PostgreSQL rejects it because schemas are supported only in MySQL.
+Why: In PostgreSQL a schema is a namespace inside a database, while in MySQL `SCHEMA` is a synonym for `DATABASE`.
+:::
+
 ## Example
 
 Below is the 5-row sample `dish` table before running our queries:
@@ -161,6 +169,14 @@ Read the script from the top. `CREATE TABLE dish` builds an empty table with fou
 ## Dry run
 
 Start with an empty table. `INSERT` writes 5 rows (`dosa`, `idli`, `vada`, `poha`, `paratha`). Query 1 has no `WHERE` clause, so all 5 rows return in `id` order 1 through 5. Query 2 filters with `price >= 50`, excluding `idli` (40) and `poha` (45), and `ORDER BY price DESC` orders the remaining 3 rows as 120, 90, 50. Query 3 filters `category = 'South Indian'` to return the first three rows. Query 4 summarizes the entire table into one row: 5 dishes, min 40, max 120.
+
+:::check
+Q: On the 5-row `dish` table (`120, 40, 50, 45, 90`), what are the first and last rows returned by `SELECT name, price FROM dish WHERE price >= 50 ORDER BY price DESC;`?
+- [ ] First `vada|50` and last `dosa|120` (3 rows total)
+- [ ] First `dosa|120` and last `poha|45` (4 rows total)
+- [x] First `dosa|120` and last `vada|50` (3 rows total)
+Why: `price >= 50` keeps `120`, `50`, and `90` (dropping `40` and `45`), and `ORDER BY price DESC` sorts them as `120, 90, 50`.
+:::
 
 ## Common mistakes
 

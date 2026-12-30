@@ -173,6 +173,26 @@ Why: GC unreachability check karta hai; jab kisi object ka koi live reference na
 `40`, `try`, aur `finally`. `final` `pass` ko `40` par lock karta hai, aur `finally` `try` se nikalte waqt chalta hai (jab tak `System.exit(...)` na chale ya JVM crash na ho).
 :::
 
+:::fix
+Task: Stack pass-by-value bug theek karo taaki `addBonus` ka updated result `main` mein save ho aur `50` print ho.
+Hint: `addBonus(score);` sirf apni local stack copy badalta hai; returned value pakadne ke liye `score = addBonus(score);` likho.
+Why: Primitive `int` value se pass hota hai, isliye helper method ke stack frame mein kiya gaya reassignment `main` ke local `score` ko tabhi badalta hai jab returned value wapas assign ho.
+Expected: 50
+Code:
+public class FixStackCopy {
+  static int addBonus(int score) {
+    score = score + 10;
+    return score;
+  }
+
+  public static void main(String[] args) {
+    int score = 40;
+    addBonus(score);
+    System.out.println(score);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

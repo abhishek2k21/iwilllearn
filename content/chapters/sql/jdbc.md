@@ -35,6 +35,14 @@ Production apps mein chaar aur patterns bahut zaroori hain:
 - **Batch updates:** 500 rows insert karne ke liye 500 baar `executeUpdate()` chalane ke bajay `ps.addBatch()` aur `ps.executeBatch()` (with `setAutoCommit(false)`) ek hi network trip mein saari rows bhej dete hain.
 - **Generated keys:** Auto-increment/identity ID wapas paane ke liye `c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)` chalakar `ps.getGeneratedKeys()` se naya ID padhte hain.
 
+:::check
+Q: JDBC `PreparedStatement` (`WHERE name = ?`) mein `ps.setString(0, "x' OR '1'='1")` aur `ps.setString(1, "x' OR '1'='1")` chalane par kya hota hai?
+- [ ] Index `0` `5` rows deta hai aur index `1` error deta hai.
+- [ ] Index `1` quote ko SQL syntax bana kar `5` rows lautaata hai.
+- [x] Index `0` `SQLException` deta hai (JDBC 1-based hai), aur index `1` string ko literal data baandh kar `0` matches deta hai.
+Why: JDBC placeholders `1` se shuru hote hain, aur `PreparedStatement` bound parameter ko SQL command nahi banne deta.
+:::
+
 ## Example
 
 SQL string mein user input seedhe `+` se jodna unsafe hai, aur quotes ko haath se escape karna bhi adhura rehta hai. Sahi tarika hai `PreparedStatement` with `?` placeholders aur `setString`. Neeche 4 worked examples hain: pehle 2 SQLite par 5-row sample data dikhate hain (N+1 fix aur batch/filter), aur agle 2 Java JDBC (`H2` in-memory, `// concept-model`) par injection safety, transactions, batch updates, aur generated keys dikhate hain.
@@ -210,6 +218,14 @@ key:5
 `student` table mein 5 rows hain (`Asha`, `Rahul`, `Meera`, `Kabir`, `Sara`). Buri string `x' OR '1'='1` hai. Jodi hui query mein quote jaldi band hota hai, aur `OR '1'='1'` har row ko rakh leta hai, isliye paanchon naam print hote hain. Prepared statement mein wahi characters ek literal naam hain, jo kisi row se match nahi hota, isliye COUNT `0` aata hai.
 
 `JdbcTx` mein `CREATE TABLE` auto-commit on rehte hue chalta hai, phir `setAutoCommit(false)` manual transactions shuru karta hai. Batch `INSERT` 5 rows (`100`, `40`, `80`, `60`, `20`) daalta hai, `ps.getGeneratedKeys()` `key:1` se `key:5` print karta hai, aur `c.commit()` unhe save karta hai. Uske baad `id = 1` se `30` ghatakar `id = 2` mein joda jaata hai, aur `c.rollback()` dono `UPDATE`s ko hata deta hai. Aakhiri `SELECT` `100`, `40`, `80`, `60`, `20` print karta hai. MySQL aur Postgres pe bhi JDBC calls (`setAutoCommit(false)`, `getGeneratedKeys()`, `rollback()`) isi shape mein chalenge—bas URL/driver class ke saath SQL dialect (`INT AUTO_INCREMENT` ki jagah Postgres mein `GENERATED ALWAYS AS IDENTITY`) badalna padega.
+
+:::check
+Q: H2 ya MySQL par `c.setAutoCommit(false)` ke baad agar aap uncommitted `UPDATE` chalayein aur turant `CREATE TABLE temp_log (id INT)` chala dein, to kya hoga?
+- [x] DDL (`CREATE TABLE`) open transaction ko implicitly commit kar dega, jisse pichhla uncommitted `UPDATE` bhi commit ho jaayega aur `rollback()` use hata nahi paayega.
+- [ ] `c.rollback()` `CREATE TABLE` aur `UPDATE` dono ko undo kar dega.
+- [ ] JDBC `setAutoCommit(false)` mode mein har DDL par `SQLException` phenkta hai.
+Why: H2 aur MySQL mein DDL implicit commit trigger karta hai (PostgreSQL ke transactional DDL ke ulta), isliye pehle ki uncommitted DML silently commit ho jaati hai.
+:::
 
 ## Common mistakes
 

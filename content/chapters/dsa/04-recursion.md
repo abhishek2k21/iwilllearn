@@ -26,6 +26,14 @@ Recursive method khud ko chhote input par call karta hai aur base case par ruk j
 
 Chhota example: `fact(3)` hai `3 * fact(2)`, `fact(2)` hai `2 * fact(1)`, aur `fact(1)` seedha `1` hai—wapas aate hue yeh `2` aur phir `6` ban jaata hai.
 
+:::check
+Q: Recursive `fact(n)` (`n > 1`) ki time aur call-stack space complexity kya hoti hai?
+- [x] `O(n)` time aur `O(n)` stack space
+- [ ] `O(n)` time aur `O(1)` stack space
+- [ ] `O(2^n)` time aur `O(n)` stack space
+Why: `fact(n)` se `fact(1)` tak `n` calls ek saath call stack par wait karti hain, aur Java mein TCO nahi hota.
+:::
+
 ## Example
 
 Brute matlab pehla slow tarika—yahan ya to plain loop, ya aisi recursion jo chhoti hi na ho aur kabhi return na kare. Better matlab steps ginna: pehle base case tay karo, phir chhote call lagao. Optimal matlab tight family ka naam bolna: `fact(n)` `O(n)` calls aur `O(n)` stack frames leta hai, jabki `d` digits wale number `n` par digit sum `O(log10 n)` calls aur `O(d)` (`O(log10 n)`) call-stack space leta hai—bina kisi loop ke bhi recursion apna stack frame banati hai. Memoization baad ka chapter hai; yahan jeet woh saaf base case hai jise aap dikha sako.
@@ -180,6 +188,14 @@ Kuch languages mein agar recursive call method ka bilkul aakhri kaam ho (tail re
 ## Dry run
 
 `fact(5)` `fact(1)` tak wait karta hai aur wapas aate hue `2, 6, 24, 120` banata hai, `fact(1)` seedha `1` deta hai, aur `fact(-1)` `IllegalArgumentException` throw karta hai jise `main` catch karke `n must be >= 0` print karta hai. `sum(123)` `3 + sum(12)`, `2 + sum(1)`, `1 + sum(0)` se `6` aur `sum(9)` `9` print karta hai, jabki `fib(6)` `25` calls mein `8` deta hai.
+
+:::check
+Q: `DigitSum.sum(405)` return hone tak kaun sa hisaab banata hai?
+- [ ] `4 + 5 = 45`
+- [ ] `4 * 0 * 5 = 0`
+- [x] `5 + 0 + 4 + 0 = 9`
+Why: Har call `n % 10` jodkar `n / 10` bhejti hai (`405 -> 40 -> 4 -> 0`), isliye `5 + 0 + 4 + 0 = 9` milta hai.
+:::
 
 ## Common mistakes
 

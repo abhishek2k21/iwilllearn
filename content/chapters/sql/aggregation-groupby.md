@@ -27,6 +27,14 @@ Aggregate function kai rows ko milakar ek summary value lautaata hai:
 
 **Functional Dependency (`GROUP BY` Primary Key):** Postgres aur MySQL (`ONLY_FULL_GROUP_BY` on hone par) kisi arbitrary ungrouped column ko reject karte hain, **lekin** agar aap table ki **primary key** par `GROUP BY` karein (jaise `GROUP BY d.id`), to us table ke functionally dependent columns (`d.name`, `d.price`) `SELECT` mein bina aggregate ke bhi allowed hote hain!
 
+:::check
+Q: PostgreSQL aur MySQL (`ONLY_FULL_GROUP_BY`) mein `SELECT d.id, d.name, COUNT(s.id) FROM dish d LEFT JOIN sale s ON s.dish_name = d.name GROUP BY d.id;` kyun valid hai?
+- [ ] Kyunki `LEFT JOIN` ke saath `GROUP BY` ungrouped columns ki checking band kar deta hai.
+- [x] Kyunki `d.id` `dish` ki primary key hai, isliye `d.name` us par functionally dependent hai.
+- [ ] Yeh valid nahi hai; Postgres aur MySQL dono `GROUP BY d.id, d.name` ke bina syntax error dete hain.
+Why: Jab aap kisi table ki primary key (`d.id`) par `GROUP BY` karte hain, to us table ke baaki columns (`d.name`) har `d.id` ke liye unique hote hain (functional dependency).
+:::
+
 ## Example
 
 Neeche 6-row ka sample `sale` table hai jisme ek row (`id = 3`) ki `qty` `NULL` hai:
@@ -179,6 +187,14 @@ id|name|price|order_count
 2. Query 2 mein `WHERE dish_name = 'dosa'` pehle sirf dosa rows rakhta hai (Bengaluru 4, Chennai 2 + NULL), aur `HAVING SUM(qty) >= 2` dono groups ko pass karta hai.
 3. Query 3 dikhata hai ki Chennai mein 3 orders hain par `COUNT(DISTINCT dish_name)` 2 hai (`dosa`, `idli`).
 4. Query 4 `dish.id` par group karta hai; kyunki `d.name` aur `d.price` `d.id` par functionally dependent hain, yeh query Postgres aur MySQL (`ONLY_FULL_GROUP_BY`) mein bhi valid hai.
+
+:::check
+Q: Chennai group ki 3 rows mein `qty` values `2`, `3`, aur `NULL` hain; `SELECT COUNT(*), COUNT(qty), AVG(qty)` kya return karega?
+- [ ] `3 | 3 | 1.67`
+- [ ] `2 | 2 | 2.5`
+- [x] `3 | 2 | 2.5`
+Why: `COUNT(*)` teeno rows ginta hai (`3`), jabki `COUNT(qty)` aur `AVG(qty)` `NULL` ko skip karte hain (`2` rows, average `(2 + 3) / 2 = 2.5`).
+:::
 
 ## Common mistakes
 

@@ -31,6 +31,14 @@ Relational table tab chunein jab aapko `price` par filter karna ho, `city` se jo
 
 Core MongoDB (`mongosh`) operations ek menu-card box ki tarah kaam karte hain: `insertOne(...)` ek naya card daalta hai, `find({ ... })` matching cards nikaalta hai, `updateOne({ ... }, { $set: { ... } })` ek card badalta hai, `createIndex({ category: 1, price: 1 })` bina poori collection scan kiye (`COLLSCAN`) tez lookup deta hai, aur **aggregation pipeline** (`aggregate([ { $match }, { $group }, { $sort } ])`) ek assembly line ki tarah documents ko stage-by-stage filter aur summarize karti hai.
 
+:::check
+Q: MongoDB collection mein foreign keys, atomicity, aur server-side validation ka default behavior kya hai?
+- [ ] MongoDB foreign keys apne aap enforce karta hai, par single-document write atomic nahi hota.
+- [x] MongoDB foreign keys apne aap enforce nahi karta, ek single document ka write atomic hota hai, aur server-side field/type rules `$jsonSchema` validator se lagaye ja sakte hain.
+- [ ] MongoDB mein server-side validation impossible hai aur har multi-document write bina locking overhead ke chalta hai.
+Why: MongoDB foreign keys enforce nahi karta, har single-document write atomic rakhta hai, aur collection par `$jsonSchema` validator se server-side schema rules enforce kar sakta hai.
+:::
+
 ## Example
 
 Sahi store chunnane ka matlab hai workload dekhna: poora object ID se chahiye to document, aur join ya strict foreign-key constraint chahiye to relational table. Neeche 5 dishes (`dosa`, `idli`, `vada`, `thali`, `upma`) par 4 worked examples hain: pehla SQLite par aur agle teen MongoDB (`mongosh`) par.
@@ -126,6 +134,14 @@ Postgres `jsonb` mein yahi object rakh sakta hai, aur price ko alag column bhi r
 MongoDB mein Example 2 collection ko `$jsonSchema` validator (`["int", "double"]`) aur compound index ke saath banata hai, Example 3 paanchon documents insert karta hai (`dosa` ke liye `insertOne` aur baaki 4 ke liye `insertMany`), isliye `find` wahi 2 matching documents (`dosa` aur `idli`) lautaata hai. Example 4 mein `$match` (`price >= 70`) `thali` (`220`) aur 3 `south` dishes (`120`, `80`, `70`) rakhta hai, jisse `south` ka `avgPrice` `90` aata hai.
 
 Agar city ka naam badalna ho aur woh das documents mein copy ho, to das edits karne padenge. Reference ek city document rakhta hai, aur har menu item uski id rakhta hai, isliye ek edit kaafi hai. MongoDB server is CI mein nahi hai, isliye pipe table verified SQLite result hai.
+
+:::check
+Q: 5 dishes (`dosa` south 120, `idli` south 80, `vada` snack 60, `thali` meal 220, `upma` south 70) par `aggregate([{ $match: { price: { $gte: 70 } } }, { $group: { _id: "$category", totalDishes: { $sum: 1 }, avgPrice: { $avg: "$price" } } }])` mein `south` group ka result kya aayega?
+- [ ] `totalDishes: 2, avgPrice: 100`
+- [ ] `totalDishes: 4, avgPrice: 82.5`
+- [x] `totalDishes: 3, avgPrice: 90`
+Why: `$match` (`price >= 70`) teeno `south` dishes (`120`, `80`, `70`) ko pass karta hai (`vada` `60` drop hota hai), isliye `south` ka count `3` aur average `(120 + 80 + 70) / 3 = 90` aata hai.
+:::
 
 ## Common mistakes
 

@@ -162,6 +162,30 @@ Why: Every permitted subtype must explicitly state whether inheritance stops (`f
 `40`, then `0`.
 :::
 
+:::fix
+Task: Add the missing inheritance modifier on `StudentPass` implementing `sealed interface Pass` so `Meera` prints.
+Hint: Change `static class StudentPass implements Pass` to `static final class StudentPass implements Pass`.
+Why: Every permitted regular class of a `sealed` type must explicitly declare `final`, `sealed`, or `non-sealed`.
+Expected: Meera
+Code:
+public class FixSealedSubtype {
+  sealed interface Pass permits StudentPass {}
+
+  static class StudentPass implements Pass {
+    final String name;
+    StudentPass(String name) { this.name = name; }
+  }
+
+  public static void main(String[] args) {
+    Pass pass = new StudentPass("Meera");
+    String label = switch (pass) {
+      case StudentPass s -> s.name;
+    };
+    System.out.println(label);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

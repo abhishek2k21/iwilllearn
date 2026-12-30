@@ -42,6 +42,14 @@ node: D | D | B
 link: C | D
 :::
 
+:::check
+Q: During BFS, when should a neighbour vertex `v` be marked `seen[v] = true`?
+- [x] Immediately when `v` is first discovered and enqueued with `addLast(v)`
+- [ ] Only after `v` is popped and all of its own neighbours finish
+- [ ] Only on vertices that have zero outgoing edges
+Why: Marking on enqueue prevents multiple neighbours in the current layer from pushing duplicate copies of `v` into the queue.
+:::
+
 ## Example
 
 There are three ways. Brute means the direct way that still gives the right answer, even when it is slow or uses extra memory. Better means a cheaper step toward that same answer. Optimal means the cheapest correct way for this problem.
@@ -225,6 +233,14 @@ public class GridAndComponents {
 ## Dry run
 
 The vertices are `0`, `1`, `2`, and `3`. The edges are `0-1`, `0-2`, `1-3`, and `2-3`. DFS from `0` prints `0 1 3 2`. It walks `0 -> 1 -> 3 -> 2` (visiting `2` from `3`), then backtracks through `3`, `1`, and `0` (where `2` is already seen). BFS prints `0 1 2 3`. It finishes both neighbours of `0`, and then `3` is found. If `3` is not marked visited, the two paths can meet it twice.
+
+:::check
+Q: What is the time complexity of a full BFS or DFS over a graph with `n` vertices and `e` edges stored in an adjacency list?
+- [ ] `O(n²)`
+- [ ] `O(n * e)`
+- [x] `O(n + e)`
+Why: With `seen` guarding repeats, each vertex is visited once and each adjacency entry is scanned a constant number of times (`O(n + e)`).
+:::
 
 ## Common mistakes
 

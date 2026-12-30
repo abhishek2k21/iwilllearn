@@ -190,6 +190,32 @@ Copy the live Java process ID from `jps` output into `<pid>`. Hardcoding a PID i
 `Fee.add` is on top (executing at the sample moment) and `Card.load` is its caller. A wide bar means many samples hit `Fee.add`—which could be one slow call or many rapid calls.
 :::
 
+:::fix
+Task: Fix the counter reset bug in the stack-sample tally so all `"Fee.add"` samples accumulate and `Fee.add samples=3` prints.
+Hint: Remove `hits = 0;` from inside the `for` loop so `hits++` keeps accumulating across every stack sample.
+Why: Resetting `hits = 0;` on each loop iteration wipes out earlier matches, whereas flame-graph sample counts sum every matching stack across the recording.
+Expected: Fee.add samples=3
+Code:
+public class FixSampleCounter {
+  public static void main(String[] args) {
+    String[] samples = {
+      "main->Card.load->Fee.add",
+      "main->Card.load->Fee.add",
+      "main->Card.load->Fee.add",
+      "main->Card.flush"
+    };
+    int hits = 0;
+    for (String stack : samples) {
+      hits = 0;
+      if (stack.contains("Fee.add")) {
+        hits++;
+      }
+    }
+    System.out.println("Fee.add samples=" + hits);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

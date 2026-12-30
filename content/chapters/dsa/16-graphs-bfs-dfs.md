@@ -42,6 +42,14 @@ node: D | D | B
 link: C | D
 :::
 
+:::check
+Q: BFS mein kisi neighbour `v` ko `seen[v] = true` kab mark karna chahiye?
+- [x] Queue mein `addLast(v)` karte waqt hi, pehli baar milne par
+- [ ] Queue se `removeFirst()` karne ke baad, saare neighbours dekhne ke ant mein
+- [ ] Sirf leaf vertices par jinke koi neighbours na hon
+Why: Enqueue karte waqt mark na karne par alag-alag padosi usi vertex `v` ko queue mein baar-baar daal dete hain.
+:::
+
 ## Example
 
 Teen tarike hain. Brute matlab seedha tarika jo sahi jawab deta hai, chahe slow ho ya extra jagah le. Better matlab usi jawab ka sasta kadam. Optimal matlab sabse sasta sahi tarika.
@@ -225,6 +233,14 @@ public class GridAndComponents {
 ## Dry run
 
 Vertices `0`, `1`, `2`, `3` aur edges `0-1`, `0-2`, `1-3`, `2-3` par DFS `0` se `1`, `3`, `2` chalkar `0 1 3 2` print karta hai, aur BFS queue se `0 1 2 3` print karta hai; bina `seen` ke cycle `0-1-3-2-0` kabhi nahi rukta.
+
+:::check
+Q: Adjacency list wale graph (`n` vertices, `e` edges) par poora BFS ya DFS chalane ki time complexity kya hoti hai?
+- [ ] `O(n²)`
+- [ ] `O(n * e)`
+- [x] `O(n + e)`
+Why: `seen` array ke kaaran har vertex ek baar visit hota hai aur har adjacency-list entry constant baar scan hoti hai (`O(n + e)`).
+:::
 
 ## Common mistakes
 

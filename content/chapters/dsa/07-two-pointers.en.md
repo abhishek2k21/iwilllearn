@@ -30,6 +30,14 @@ lane: i = 1 | 2 | 4 | j = 4
 lane: i = 2 | 4 | j = 4
 :::
 
+:::check
+Q: In opposite-end pair sum on a sorted array, which pointer moves when `a[i] + a[j] < target`, and why?
+- [x] `i++`, because `a[i]` fell short even when paired with the largest remaining partner `a[j]`
+- [ ] `j--`, because the right end always shrinks first
+- [ ] Both `i++` and `j--` together, just like a palindrome check
+Why: In sorted order `a[j]` is the largest available value, so `a[i]` cannot reach the target with any smaller partner.
+:::
+
 ## Example
 
 Brute means the first slow approach—here, checking every pair in a nested loop for `O(n²)` sums. Better means counting the steps: in sorted order, each step discards an end that cannot be part of the answer. Optimal means naming the tight family, `O(n)` time and `O(1)` extra space, and the palindrome check shares that same optimal shape with `O(n)` character comparisons and no extra string.
@@ -165,6 +173,14 @@ public class RemoveDupesDemo {
 ## Dry run
 
 On `{1, 2, 4, 7}`, target `6` walks `1 + 7 = 8`, `1 + 4 = 5`, `2 + 4 = 6` (`true`), while `10` returns `false`. `level` prints `true`, `java` prints `false`, and `RemoveDupesDemo` returns length `3` (`1, 2, 3`) for `{1, 1, 2, 2, 3}`.
+
+:::check
+Q: What length does `RemoveDupesDemo.removeDuplicates` return on `{1, 1, 2, 3, 3}`?
+- [ ] `5`
+- [ ] `2`
+- [x] `3`
+Why: `slow` writes and advances only when `a[fast] != a[fast - 1]`, placing `{1, 2, 3}` at the front and returning `3`.
+:::
 
 ## Common mistakes
 

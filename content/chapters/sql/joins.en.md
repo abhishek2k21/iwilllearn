@@ -28,6 +28,14 @@ A join pairs a row from the left table with a row from the right table whenever 
 - **Anti-Join:** Finding rows in the left table with no match in the right table (`LEFT JOIN ... WHERE right.id IS NULL`).
 - **Fan-out Double-Count Trap:** Joining a 1-to-many parent table (`orders`) to a child table (`order_item`) duplicates each parent row once per child, causing `SUM(o.total)` to overcount.
 
+:::check
+Q: On a 5-row `dish` table and a 5-row `sale` table, what happens in MySQL or SQLite when you run `SELECT * FROM dish INNER JOIN sale;` without an `ON` clause?
+- [x] It runs without error as a Cartesian product (`CROSS JOIN`) and returns `25` rows.
+- [ ] It throws a syntax error because `ON` is mandatory on `INNER JOIN` in every SQL dialect.
+- [ ] It automatically joins on matching `id` column names and returns `5` rows.
+Why: MySQL and SQLite allow `INNER JOIN` without `ON` and execute it as a `CROSS JOIN` (`5 × 5 = 25` rows), unlike PostgreSQL which requires `ON` or `USING`.
+:::
+
 ## Example
 
 Below are 5-row `dish` and 5-row `sale` tables:
@@ -211,6 +219,14 @@ wrong_fanout_sum
 3. In Query 3, 2 main dishes × 2 side dishes produce 4 pairs (`CROSS JOIN`).
 4. Query 4 joins `staff` to itself using aliases `e` and `m`; `Asha` has `manager_id = NULL`, so `LEFT JOIN` keeps her with `manager = NULL`.
 5. In Query 5, order 1 (`200`) has 3 items, so the join repeats `200` three times (`200 × 3 + 150 = 750`, instead of `350`).
+
+:::check
+Q: If you add `WHERE sale.qty >= 1` after `dish LEFT JOIN sale ON sale.dish_id = dish.id`, what happens to the unsold `paratha` row?
+- [ ] `paratha` remains in the output as `paratha|0`.
+- [x] `paratha` is dropped, turning the `LEFT JOIN` into an `INNER JOIN`.
+- [ ] `paratha` remains as `paratha|NULL` because `LEFT JOIN` runs after `WHERE`.
+Why: `LEFT JOIN` sets `sale.qty = NULL` for unmatched `paratha`, and `WHERE NULL >= 1` evaluates to `UNKNOWN`, filtering out the row.
+:::
 
 ## Common mistakes
 

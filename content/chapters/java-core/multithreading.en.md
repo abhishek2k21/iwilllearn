@@ -298,6 +298,26 @@ Why: `count++` is a non-atomic read-modify-write sequence, so concurrent threads
 `2`. `synchronized` serializes access to `inside` on that `Gate`, and `join()` ensures both increments finish before printing.
 :::
 
+:::fix
+Task: Make the `main` thread wait for `worker` to finish before printing so `ready` prints `1`.
+Hint: Add `worker.join();` between `worker.start();` and `System.out.println(ready);`.
+Why: Without `join()`, `main` races ahead and prints `0` while `worker` is still sleeping, whereas `worker.join()` blocks until `worker` finishes setting `ready` to `1`.
+Expected: 1
+Code:
+public class FixMissingJoin {
+  static volatile int ready = 0;
+
+  public static void main(String[] args) throws Exception {
+    Thread worker = new Thread(() -> {
+      try { Thread.sleep(60); } catch (InterruptedException ignored) {}
+      ready = 1;
+    });
+    worker.start();
+    System.out.println(ready);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

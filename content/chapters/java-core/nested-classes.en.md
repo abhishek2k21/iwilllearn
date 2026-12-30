@@ -230,6 +230,28 @@ Why: Only a `static` nested class can be instantiated without an `Outer` instanc
 `Meera`. Because `Slip` is `static`, it has no implicit `Desk` reference, so it cannot read `Desk`'s instance fields on its own. If a `Desk` object is passed in, `Slip` can read even its `private` fields through that reference.
 :::
 
+:::fix
+Task: Instantiate the non-static inner class `Counter` properly inside `static main` so `3` prints.
+Hint: A non-static inner class requires an outer instance; change `new Counter()` to `new FixInnerClass().new Counter()`.
+Why: `Counter` reads the outer instance field `cups`, so it must be constructed through an enclosing `FixInnerClass` instance rather than standalone from `static main`.
+Expected: 3
+Code:
+public class FixInnerClass {
+  private final int cups = 3;
+
+  class Counter {
+    int count() {
+      return cups;
+    }
+  }
+
+  public static void main(String[] args) {
+    Counter c = new Counter();
+    System.out.println(c.count());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

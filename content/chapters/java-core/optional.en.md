@@ -207,6 +207,23 @@ Why: Arguments to `orElse` are evaluated eagerly before the call, while `orElseG
 Yes, the supplier runs and `"guest"` is printed.
 :::
 
+:::fix
+Task: Fix the `NoSuchElementException` from calling `get()` on an empty `Optional` so the fallback `guest` prints.
+Hint: Replace `user.get()` with `user.orElse("guest")`.
+Why: Calling `get()` on `Optional.empty()` throws `NoSuchElementException`, whereas `orElse("guest")` safely returns the fallback value when empty.
+Expected: guest
+Code:
+import java.util.Optional;
+
+public class FixEmptyOptional {
+  public static void main(String[] args) {
+    Optional<String> user = Optional.empty();
+    String label = user.get();
+    System.out.println(label);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

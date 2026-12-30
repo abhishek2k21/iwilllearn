@@ -209,6 +209,23 @@ Why: `ordinal()` zero-based index (`0`, `1`, ...) return karta hai jismein const
 `40`. `main` `new Meal(10)` call nahi kar sakta kyunki enum constructors private hote hain.
 :::
 
+:::fix
+Task: String `"PAID"` ko `Status.PAID` enum se sahi tarah match karo taaki `true` print ho.
+Hint: Enum object `String` ke equal kabhi nahi hota; `Status.PAID == Status.valueOf(raw)` ya `Status.PAID.name().equals(raw)` likho.
+Why: `Enum.equals(Object)` type mismatch par hamesha `false` deta hai kyunki `Status` aur `String` alag types hain; `valueOf(raw)` ya `name()` dono ko ek hi type mein compare karta hai.
+Expected: true
+Code:
+public class FixEnumCompare {
+  enum Status { PENDING, PAID, CANCELLED }
+
+  public static void main(String[] args) {
+    String raw = "PAID";
+    boolean paid = Status.PAID.equals(raw);
+    System.out.println(paid);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

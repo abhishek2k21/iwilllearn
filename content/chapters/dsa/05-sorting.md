@@ -24,6 +24,14 @@ Sorting values ko order mein rakhta hai: bubble sort padosiyon ko tab tak swap k
 
 Chhota example: `{4, 1}` par bubble sort `4` aur `1` ko badalkar `{1, 4}` bana deta hai, jabki `Arrays.sort` woh library sort hai jise tab use karte hain jab problem kisi khaas algorithm ko dikhane ko na kahe.
 
+:::check
+Q: Merge sort ki worst-case time aur extra buffer space complexity kya hai?
+- [ ] `O(n²)` time, `O(1)` space
+- [x] `O(n log n)` time, `O(n)` space
+- [ ] `O(n log n)` time, `O(1)` space
+Why: Merge sort `log n` levels tak aadha todta hai aur har level par `O(n)` `tmp` buffer se merge karta hai.
+:::
+
 ## Example
 
 Brute matlab pehla slow tarika—yahan bubble sort, jisme baar-baar padosi swaps aur `O(n²)` comparisons hote hain. Better matlab steps ginna: merge sort `O(n log n)` time deta hai aur buffer par `O(n)` extra space kharch karta hai. Optimal matlab tight family ka naam bolna, jaise `O(n log n)`, jo aam Java code mein `Arrays.sort` hai jab tak interviewer partition ki kahani na maange. Quick sort wahi kahani hai: iska average `O(n log n)` hai, par pehle se sorted row par bura pivot `O(n²)` ki taraf gir sakta hai.
@@ -279,6 +287,14 @@ public class SelectionInsertionDemo {
 ## Dry run
 
 Bubble sort `{4, 1, 3, 2}` ko `{1, 2, 3, 4}` banakar `1, 2, 4` print karta hai; merge sort `{5, 1, 4, 2}` par `1` aur `5`; `Arrays.sort` `{9, 2, 7}` par `2` aur `9`; quick sort `1 4 8` ke saath comparison counts `6` aur `4` print karta hai; aur `SelectionInsertionDemo` dono sorts se `[1, 2, 3, 4]` deta hai.
+
+:::check
+Q: Last element ko pivot lene wale `QuickSortDemo` ko pehle se sorted array `{1, 2, 3, 4}` dene par worst case `O(n²)` kyun aata hai?
+- [x] Pivot har baar sabse bada nikalkar kinare par rukta hai aur partition `n - 1` aur `0` mein toot-ta hai
+- [ ] Array har step par bilkul barabar aadha toot-ta hai
+- [ ] `tmp` buffer har pass mein do baar copy hota hai
+Why: Sorted input par last-element pivot har step mein sirf `1` element kam karta hai, isliye `3 + 2 + 1 = 6` (`O(n²)`) comparisons lagte hain.
+:::
 
 ## Common mistakes
 

@@ -24,6 +24,14 @@ The second file does two jobs: `13` in binary is `1101` so it has `3` set bits (
 
 A bit is a `0` or `1` in the binary form of an `int`. AND (`&`) keeps a bit only when both sides have `1`, OR (`|`) keeps a bit when either side has `1`, and XOR (`^`) keeps a bit when the sides differ. `n & 1` extracts the last bit, while `n & (n - 1)` clears the lowest set bit—turning a positive power of two into `0` in one step. For example, `5 & 3` equals `1`.
 
+:::check
+Q: Why does `n > 0 && (n & (n - 1)) == 0` identify powers of two in `O(1)` time?
+- [x] A power of two has exactly one set bit, and `n & (n - 1)` clears that lowest set bit to `0`
+- [ ] `n - 1` shifts all bits left by one position
+- [ ] `&` adds the decimal digits of `n` and `n - 1`
+Why: `n & (n - 1)` strips the rightmost `1` bit, so a positive integer becomes `0` if and only if it had a single `1` bit.
+:::
+
 ## Example
 
 Brute force converts the number into a binary string and counts characters. A better loop shifts the number right and adds `n & 1` in `O(bits)` time without allocating a string. The optimal power-of-two test is a single `O(1)` expression: `n > 0 && (n & (n - 1)) == 0`. Similar bit tricks replace loops for parity, the lowest set bit, or finding a missing number via XOR cancellation.
@@ -126,6 +134,14 @@ XOR keeps the columns that differ, so `5 ^ 3` prints `6`.
 For `-1`, all `32` bits are `1` in two's complement; each iteration adds `n & 1` (`1`) and `n >>>= 1` shifts `0` in from the left, so after `32` steps `n` reaches `0` and `bits(-1)` prints `32`.
 `8` is `1000`, a single bit, so the power test prints true.
 `6` is `110`, two bits, so the test prints false.
+
+:::check
+Q: What is the final value after XORing (`^`) every element of `{7, 3, 5, 3, 7}` starting from `0`?
+- [ ] `0`
+- [ ] `25`
+- [x] `5`
+Why: Duplicate pairs cancel via `x ^ x = 0` (`7 ^ 7 = 0`, `3 ^ 3 = 0`), leaving `0 ^ 5 = 5` in `O(n)` time and `O(1)` space.
+:::
 
 ## Common mistakes
 

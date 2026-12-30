@@ -173,6 +173,26 @@ Why: The GC reclaims objects that have no remaining reachable reference chain fr
 `40`, `try`, and `finally`. `final` locks `pass` to `40`, and `finally` runs when leaving `try` (unless `System.exit(...)` is called or the JVM crashes).
 :::
 
+:::fix
+Task: Fix the stack pass-by-value bug so the updated score from `addBonus` is saved in `main` and `50` prints.
+Hint: `addBonus(score);` only mutates its own stack copy; assign the returned value with `score = addBonus(score);`.
+Why: Primitive `int` values pass by value into a separate stack frame, so reassigning the parameter inside `addBonus` never changes `main`'s local `score` unless the return value is assigned.
+Expected: 50
+Code:
+public class FixStackCopy {
+  static int addBonus(int score) {
+    score = score + 10;
+    return score;
+  }
+
+  public static void main(String[] args) {
+    int score = 40;
+    addBonus(score);
+    System.out.println(score);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

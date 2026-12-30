@@ -210,6 +210,39 @@ It prints `veg` then `egg`. `new VegThali()` is isolated inside `ThaliFactory.ma
 `serve` delegates instantiation to `ThaliFactory.make(name)` and calls `kind()` on the `Thali` interface. `make("vegg")` returns `"veg"` because `"vegg"` does not match `"egg"` and falls through to `new VegThali()`.
 :::
 
+:::fix
+Task: Fix the `String` comparison bug in the factory method `make(String name)` so `"egg"` input prints `egg`.
+Hint: `if (name == "egg")` compares object references; replace it with `if ("egg".equals(name))`.
+Why: `new String("egg")` allocates a distinct heap object, so `==` returns `false` while `"egg".equals(name)` compares character content safely.
+Expected: egg
+Code:
+public class FixThaliFactory {
+  interface Thali {
+    String kind();
+  }
+
+  static class VegThali implements Thali {
+    public String kind() { return "veg"; }
+  }
+
+  static class EggThali implements Thali {
+    public String kind() { return "egg"; }
+  }
+
+  static Thali make(String name) {
+    if (name == "egg") {
+      return new EggThali();
+    }
+    return new VegThali();
+  }
+
+  public static void main(String[] args) {
+    String input = new String("egg");
+    System.out.println(make(input).kind());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

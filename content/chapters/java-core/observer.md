@@ -291,6 +291,45 @@ Why: Subject ki list strong reference rakhti hai, isliye unused listeners ko det
 `SmsBox` pehle join hua, isliye `drop()` use pehle notify karta hai. Plain `for` loop mein pehle `onDrop()` ki uncaught exception loop se bahar nikal jaati hai aur baaki subscribers skip ho jaate hain.
 :::
 
+:::fix
+Task: `Desk.join(...)` mein missing registration line jodo taaki `drop()` dono subscribers ko notify kare aur `2` print ho.
+Hint: `join(Subscriber box)` ke andar `boxes.add(box);` likho taaki subscriber list mein save ho.
+Why: Jab tak `join` subscriber ko `boxes` list mein add nahi karta, `drop()` khaali list par loop chala kar `0` print karta hai.
+Expected: 2
+Code:
+import java.util.ArrayList;
+import java.util.List;
+
+public class FixObserverJoin {
+  interface Subscriber {
+    void onDrop();
+  }
+
+  static class Desk {
+    private final List<Subscriber> boxes = new ArrayList<>();
+
+    void join(Subscriber box) {
+      // register the subscriber
+    }
+
+    void drop() {
+      for (Subscriber box : boxes) {
+        box.onDrop();
+      }
+    }
+  }
+
+  public static void main(String[] args) {
+    int[] alerts = {0};
+    Desk desk = new Desk();
+    desk.join(() -> alerts[0]++);
+    desk.join(() -> alerts[0]++);
+    desk.drop();
+    System.out.println(alerts[0]);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

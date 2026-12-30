@@ -209,6 +209,22 @@ Why: `@FunctionalInterface` is a compile-time safeguard ensuring the interface k
 `5`.
 :::
 
+:::fix
+Task: Call the right functional method on `Predicate<Integer>` so the program compiles and prints `true`.
+Hint: `apply()` belongs to `Function`; call `isPass.test(86)` on a `Predicate`.
+Why: `Predicate<T>` defines `boolean test(T t)` as its single abstract method rather than `apply()`, so `isPass.apply(86)` fails to compile.
+Expected: true
+Code:
+import java.util.function.Predicate;
+
+public class FixPredicateCall {
+  public static void main(String[] args) {
+    Predicate<Integer> isPass = marks -> marks >= 40;
+    System.out.println(isPass.apply(86));
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -149,6 +149,21 @@ Why: `var` is restricted to local variable declarations that have an initializer
 `Meera`. Class fields form part of the class's public/binary contract and may be initialized in constructors, so their types must be explicit.
 :::
 
+:::fix
+Task: Fix the illegal `var` declaration on the class field so the program compiles and prints `Meera`.
+Hint: `var` is only allowed on local variables; change `static var name = "Meera";` to `static String name = "Meera";`.
+Why: `var` performs local variable type inference only and fails to compile on class fields, which require explicit types.
+Expected: Meera
+Code:
+public class FixVarScope {
+  static var name = "Meera";
+
+  public static void main(String[] args) {
+    System.out.println(name);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

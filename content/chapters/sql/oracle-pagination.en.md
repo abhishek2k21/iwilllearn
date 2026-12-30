@@ -58,6 +58,14 @@ On Oracle 12c and later choose `FETCH FIRST`, because `ORDER BY` and the page st
 
 This page does not run these statements on SQLite.
 
+:::check
+Q: On Oracle, what goes wrong with `SELECT id, holder FROM cards WHERE ROWNUM <= 2 ORDER BY id;` and `SELECT id, holder FROM cards WHERE ROWNUM = 2;`?
+- [x] The first grabs `2` arbitrary rows before `ORDER BY` runs and sorts only those two, while the second returns `0` rows because `ROWNUM` never advances to `2` when row `1` is rejected.
+- [ ] The first sorts the full table before slicing `2` rows, and the second returns the second row.
+- [ ] Both fail with a syntax error on Oracle 12c+.
+Why: At the same query level, `ROWNUM` is assigned before `ORDER BY`, and `ROWNUM` starts at `1` and increments only when a row passes `WHERE` (`FETCH FIRST` avoids both traps).
+:::
+
 ## Example
 
 Below are 4 worked examples on a 5-row `cards` table across Oracle 12c+, Legacy Oracle, SQLite/PostgreSQL/MySQL, and `DUAL`.
@@ -151,6 +159,14 @@ Without an order, the two rows storage returns first can arrive. The next time a
 ### Dry run
 
 In Example 1, `ORDER BY id` sorts `cards` (`1` through `5`) and `FETCH FIRST 2 ROWS ONLY` slices the first two rows (`1|Meera`, `2|Ravi`). In Example 2, pre-12c Oracle sorts inside the inner subquery first so the outer `WHERE ROWNUM <= 2` keeps those same two rows. In Example 3 (SQLite/PostgreSQL/MySQL), keyset filtering (`WHERE id > 2`) jumps straight to Page 2 (`3|Asha`, `4|Kabir`), and Example 4 shows `SELECT 1 AS n FROM DUAL` working in both Oracle and MySQL while PostgreSQL uses `SELECT 1 AS n`.
+
+:::check
+Q: How do `SELECT 1 AS n FROM DUAL;` and a keyset Page-2 query (2 rows after `id = 2`) behave across Oracle 12c+, MySQL, and PostgreSQL?
+- [ ] `FROM DUAL` works in all three engines, and all three require `FETCH FIRST 2 ROWS ONLY`.
+- [x] `FROM DUAL` works in both Oracle and MySQL while failing in PostgreSQL (use `SELECT 1`); keyset Page 2 is `WHERE id > 2 ORDER BY id FETCH FIRST 2 ROWS ONLY` on Oracle 12c+ and `WHERE id > 2 ORDER BY id LIMIT 2` on Postgres/MySQL.
+- [ ] `FROM DUAL` works only in Oracle (failing in MySQL), and keyset pagination still requires `OFFSET 2`.
+Why: `DUAL` is a built-in dummy table in both Oracle and MySQL (not PostgreSQL), and `WHERE id > 2` jumps directly via index without scanning `OFFSET` rows.
+:::
 
 ## Common mistakes
 

@@ -46,6 +46,14 @@ lane: READ COMMITTED | sees 100 | dirty read blocked
 
 **Deadlocks:** Sochiye do log ek table par ek-ek chopstick utha kar doosre ki chopstick ka intezar kar rahe hain—koi bhi khana nahi kha sakta. SQL mein agar Transaction A row 1 lock karke row 2 maange aur Transaction B row 2 lock karke row 1 maange, to dono atak jaate hain. Database is cycle ko pakad kar ek transaction ko abort (rollback) kar deta hai taaki doosra poora ho sake. Deadlock se bachne ke liye rows ko hamesha ek fix order mein lock karein (jaise chhoti `id` pehle).
 
+:::check
+Q: PostgreSQL aur MySQL InnoDB ke default isolation levels kya hain, aur PostgreSQL `READ UNCOMMITTED` ke saath kya karta hai?
+- [ ] Dono ka default `READ COMMITTED` hai, aur PostgreSQL `READ UNCOMMITTED` mein dirty reads allow karta hai.
+- [x] PostgreSQL ka default `READ COMMITTED` hai (aur woh `READ UNCOMMITTED` ko bhi `READ COMMITTED` ki tarah treat karke dirty reads rokta hai), jabki InnoDB ka default `REPEATABLE READ` hai.
+- [ ] PostgreSQL ka default `SERIALIZABLE` hai, jabki MySQL InnoDB ka default `READ UNCOMMITTED` hai.
+Why: PostgreSQL default taur par `READ COMMITTED` chalata hai aur `READ UNCOMMITTED` mein bhi dirty reads kabhi allow nahi karta; MySQL InnoDB `REPEATABLE READ` default rakhta hai.
+:::
+
 ## Example
 
 Neeche teeno SQLite scripts is 5-row `acc` table par chalti hain jisme `CHECK (bal >= 0)` hai:
@@ -277,6 +285,14 @@ public class Balances {
 Query 1 mein `ROLLBACK` `-30` aur `+30` dono ko hata kar Asha ko `100` aur Bala ko `40` par wapas laata hai. Query 2 mein `COMMIT` transfer ko save karta hai jisse Asha `70` aur Bala `70` ho jaate hain. Query 3 mein Chitra ka `+50` `SAVEPOINT sp1` se pehle chalta hai, jabki Esha ka `-10` `sp1` ke baad; `ROLLBACK TO sp1` Esha ka update (`15`) hata deta hai par Chitra ka (`300`) rakhta hai, aur `COMMIT` `300` save karta hai.
 
 `IsoLesson.java` mein H2 chaar concurrency anomalies dikhata hai: dirty read (`40` phir `100`), non-repeatable read (`100` phir `70`), phantom read (`1` phir `2`), aur lost update (`100` overwrite hokar `90`, jab do transactions `FOR UPDATE` ya atomic `bal = bal - 10` ke bina purani read se naya balance likh dete hain).
+
+:::check
+Q: Chitra (`bal = 250`) aur Esha (`bal = 15`) par `BEGIN; UPDATE acc SET bal = bal + 50 WHERE id = 3; SAVEPOINT sp1; UPDATE acc SET bal = bal - 10 WHERE id = 5; ROLLBACK TO sp1; COMMIT;` ke baad balances kya honge?
+- [ ] Chitra `250`, Esha `15`
+- [ ] Chitra `300`, Esha `5`
+- [x] Chitra `300`, Esha `15`
+Why: `ROLLBACK TO sp1` sirf `sp1` ke baad wala Esha ka `-10` undo karta hai, aur `COMMIT` `sp1` se pehle wala Chitra ka `+50` (`300`) save kar deta hai.
+:::
 
 ## Common mistakes
 

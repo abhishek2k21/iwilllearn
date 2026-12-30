@@ -200,6 +200,23 @@ Why: Purane `java.util.Date` ke ulat, `java.time` mein months 1-based (`1` = Jan
 `2`. Tests ko `now()` nahi call karna chahiye kyunki woh live system clock padhta hai jisse output roz badlega; `of(...)` ya fixed `Clock` use karo.
 :::
 
+:::fix
+Task: `LocalDate` mein 5 din jodne ke baad bhi purani date print hone ka bug theek karo taaki `2026-03-15` print ho.
+Hint: `LocalDate` immutable hota hai; nayi date rakhne ke liye `due = due.plusDays(5);` assign karo.
+Why: `plusDays(5)` existing `LocalDate` object ko mutate nahi karta balki naya instance return karta hai, jise assign na karne par result kho jaata hai.
+Expected: 2026-03-15
+Code:
+import java.time.LocalDate;
+
+public class FixImmutableDate {
+  public static void main(String[] args) {
+    LocalDate due = LocalDate.of(2026, 3, 10);
+    due.plusDays(5);
+    System.out.println(due);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

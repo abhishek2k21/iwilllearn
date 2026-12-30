@@ -26,6 +26,14 @@ The factorial of `n` is `n` times the factorial of `n - 1` (with `1` or `0` retu
 
 As a quick example, `fact(3)` is `3 * fact(2)`, `fact(2)` is `2 * fact(1)`, and `fact(1)` is directly `1`, so on the way back the answers become `2` and then `6`.
 
+:::check
+Q: What are the time and call-stack space complexities of recursive `fact(n)` for `n > 1`?
+- [x] `O(n)` time and `O(n)` stack space
+- [ ] `O(n)` time and `O(1)` stack space
+- [ ] `O(2^n)` time and `O(n)` stack space
+Why: `n` frames from `fact(n)` down to `fact(1)` wait on the call stack at once, and Java has no tail-call optimization.
+:::
+
 ## Example
 
 Brute means the first slow approach—here, either a plain loop or a recursion that forgets to shrink and never returns. Better means counting the steps by naming the base case first and making smaller calls. Optimal means naming the tight family: `fact(n)` takes `O(n)` calls and `O(n)` stack frames, while digit sum on a `d`-digit number `n` takes `O(log10 n)` calls and `O(d)` (`O(log10 n)`) call-stack space—even without a loop, recursion still allocates its own stack frames. Memoization comes in a later chapter; the win here is a base case you can point to clearly.
@@ -178,6 +186,14 @@ Some languages reuse the current stack frame when the recursive call is the very
 ## Dry run
 
 `fact(5)` calls `fact(4)`, `fact(3)`, `fact(2)`, and `fact(1)`, then unwinds `1 * 2 * 3 * 4 * 5 = 120`, `fact(1)` returns `1` immediately, and `fact(-1)` throws `IllegalArgumentException` caught in `main` (`n must be >= 0`). `sum(123)` computes `3 + sum(12)`, `2 + sum(1)`, and `1 + sum(0)` to return `6`, `sum(9)` returns `9`, and `fib(6)` makes `25` calls to return `8`.
+
+:::check
+Q: What value does `DigitSum.sum(405)` return as the recursive calls unwind?
+- [ ] `45`
+- [ ] `0`
+- [x] `9`
+Why: Each call adds `n % 10` and passes `n / 10` (`405 -> 40 -> 4 -> 0`), summing `5 + 0 + 4 + 0 = 9`.
+:::
 
 ## Common mistakes
 

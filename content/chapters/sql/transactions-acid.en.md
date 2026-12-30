@@ -46,6 +46,14 @@ lane: READ COMMITTED | sees 100 | dirty read blocked
 
 **Deadlocks:** Imagine two diners at a table where each picks up one chopstick and waits for the other's chopstick—neither can finish. In SQL, if Transaction A locks row 1 and requests row 2 while Transaction B locks row 2 and requests row 1, neither can proceed. The database detects the cycle and aborts one transaction (rolling it back with a deadlock error) so the other can finish. Always lock rows in a consistent order (e.g., lowest `id` first) to prevent deadlocks.
 
+:::check
+Q: What are the default isolation levels in PostgreSQL and MySQL InnoDB, and how does PostgreSQL handle `READ UNCOMMITTED`?
+- [ ] Both default to `READ COMMITTED`, and PostgreSQL permits dirty reads under `READ UNCOMMITTED`.
+- [x] PostgreSQL defaults to `READ COMMITTED` (and treats `READ UNCOMMITTED` as `READ COMMITTED`, blocking dirty reads), whereas InnoDB defaults to `REPEATABLE READ`.
+- [ ] PostgreSQL defaults to `SERIALIZABLE`, whereas MySQL InnoDB defaults to `READ UNCOMMITTED`.
+Why: PostgreSQL defaults to `READ COMMITTED` and never permits dirty reads even at `READ UNCOMMITTED`, while MySQL InnoDB defaults to `REPEATABLE READ`.
+:::
+
 ## Example
 
 All three SQLite scripts below share this 5-row `acc` table with a `CHECK (bal >= 0)` constraint:
@@ -277,6 +285,14 @@ public class Balances {
 In Query 1, `ROLLBACK` discards both `-30` and `+30`, restoring Asha to `100` and Bala to `40`. In Query 2, `COMMIT` persists the transfer so Asha becomes `70` and Bala becomes `70`. In Query 3, Chitra's `+50` happens before `SAVEPOINT sp1`, while Esha's `-10` happens after `sp1`; `ROLLBACK TO sp1` undoes Esha's update (`15`) while keeping Chitra's (`300`), and `COMMIT` saves `300`.
 
 In `IsoLesson.java`, H2 demonstrates four concurrency anomalies: dirty read (`40` then `100`), non-repeatable read (`100` then `70`), phantom read (`1` then `2`), and lost update (`100` overwritten to `90` when two transactions compute new balances from stale reads without `FOR UPDATE` or atomic `bal = bal - 10`).
+
+:::check
+Q: Starting with Chitra (`bal = 250`) and Esha (`bal = 15`), what are their balances after `BEGIN; UPDATE acc SET bal = bal + 50 WHERE id = 3; SAVEPOINT sp1; UPDATE acc SET bal = bal - 10 WHERE id = 5; ROLLBACK TO sp1; COMMIT;`?
+- [ ] Chitra `250`, Esha `15`
+- [ ] Chitra `300`, Esha `5`
+- [x] Chitra `300`, Esha `15`
+Why: `ROLLBACK TO sp1` undoes only Esha's `-10` after `sp1`, and `COMMIT` persists Chitra's `+50` (`300`) from before `sp1`.
+:::
 
 ## Common mistakes
 

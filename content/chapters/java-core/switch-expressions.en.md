@@ -154,6 +154,24 @@ Why: An expression must always produce a value, so the compiler enforces exhaust
 `dal`. Every `Day` constant is listed, so the compiler verifies exhaustiveness without `default`.
 :::
 
+:::fix
+Task: Make the non-exhaustive `switch` expression complete so unmatched scores produce `C` and `C` prints.
+Hint: Add `default -> "C";` after `case 8 -> "B";` to cover every remaining `int` value.
+Why: A switch expression over `int` must produce a value on every path, so omitting `default` fails to compile.
+Expected: C
+Code:
+public class FixSwitchExhaustive {
+  public static void main(String[] args) {
+    int marks = 72;
+    String grade = switch (marks / 10) {
+      case 10, 9 -> "A";
+      case 8 -> "B";
+    };
+    System.out.println(grade);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

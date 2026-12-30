@@ -168,6 +168,28 @@ Why: `Files.readAllLines(path)` UTF-8 mein poori file ko line-by-line `List<Stri
 `Meera` phir `Rahul` (`\n` hat kar). `try` block exit hote hi `BufferedReader` apne aap close ho jaata hai.
 :::
 
+:::fix
+Task: File padhne se pehle `BufferedWriter` close na hone ki wajah se khali output aane ka bug theek karo taaki `hello` print ho.
+Hint: `BufferedWriter` ko try-with-resources mein kholo ya `readString` se pehle `writer.close();` call karo taaki buffer disk par flush ho jaye.
+Why: `BufferedWriter` chhote text ko memory buffer mein rakhta hai; close ya flush kiye bina file padhne par disk par khali content milta hai.
+Expected: hello
+Code:
+import java.io.BufferedWriter;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class FixUnclosedWriter {
+  public static void main(String[] args) throws Exception {
+    Path note = Files.createTempFile("note", ".txt");
+    BufferedWriter writer = Files.newBufferedWriter(note);
+    writer.write("hello");
+    String text = Files.readString(note);
+    Files.deleteIfExists(note);
+    System.out.println(text);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

@@ -148,6 +148,20 @@ Why: Shifting the closing `"""` controls how much shared left indentation the co
 `{"name":"Meera"}`. `{name}` is not replaced because Java text blocks do not perform variable interpolation.
 :::
 
+:::fix
+Task: Fix the opening `"""` text block syntax error so `{"name":"Meera"}` prints.
+Hint: Put a newline immediately after the opening `"""` so `{"name":"Meera"}` starts on the next line.
+Why: Java requires a line terminator right after the opening `"""` delimiter, so content on the opening line fails to compile.
+Expected: {"name":"Meera"}
+Code:
+public class FixTextBlock {
+  public static void main(String[] args) {
+    String json = """{"name":"Meera"}""";
+    System.out.println(json.strip());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

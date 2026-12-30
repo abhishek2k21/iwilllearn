@@ -24,6 +24,14 @@ String yahan indexes ke saath characters ki ek line hai (array ki tarah), aur fr
 
 Chhota example: `aab` mein `a` do baar aur `b` ek baar hai, isliye `aba` anagram hai jabki `abc` nahi kyunki `c` extra hai. Is chapter ki table mein `26` slots hain, har lowercase English letter ke liye ek.
 
+:::check
+Q: Fixed lowercase (`a` se `z`) strings ki length `n` par `26`-slot array se anagram check ki time aur extra space complexity kya hai?
+- [ ] `O(n log n)` time, `O(n)` space
+- [ ] `O(n)` time, `O(n)` space
+- [x] `O(n)` time, `O(1)` space
+Why: Ek single pass `O(n)` time leta hai aur `26` slots ka array `n` badhne par bhi fixed `O(1)` rehta hai.
+:::
+
 ## Example
 
 Brute matlab pehla slow tarika—yahan dono strings ko sort karke compare karna, jo sahi hai par sort ka kharcha leta hai. Better matlab steps ginna: ek string ko `26` slots mein jodo aur doosri ko ghatao. Optimal matlab tight family ka naam bolna, jaise ek pass mein `O(n)` jab har slot zero par khatam ho, bina nayi sorted copy ki extra space liye.
@@ -153,6 +161,14 @@ asd
 ## Dry run
 
 `aabbc` slot `0` ko do baar, slot `1` ko do baar, aur slot `2` ko ek baar bharta hai, isliye `CharFreq` `2`, `2`, aur `1` print karta hai. `listen` aur `silent` mein same letters hain isliye `AnagramCheck` `true` deta hai, jabki `rat` aur `car` mein slots zero nahi hote isliye `false` aata hai. Ant mein `StringBuildDemo` `"dsa"` ko peeche se `StringBuilder` mein append karke `asd` print karta hai. Table words ko store nahi karti, sirf counts rakhti hai.
+
+:::check
+Q: Loop mein `n` characters ko `res = res + ch` se jodne ke bajaye `StringBuilder.append` kyun use karte hain?
+- [ ] `String` mutable hoti hai aur characters overwrite kar deti hai
+- [x] `String` immutable hone se `+` har step par copy banakar `O(n²)` leta hai, jabki `StringBuilder` `O(n)` leta hai
+- [ ] `StringBuilder` characters ko automatically sort kar deta hai
+Why: Immutable `String` par loop mein `+` har baar nayi copy banata hai (`O(n²)`), jabki `StringBuilder` end mein `O(1)` amortized append karta hai (`O(n)`).
+:::
 
 ## Common mistakes
 

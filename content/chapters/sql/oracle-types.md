@@ -55,6 +55,14 @@ Oracle par `VARCHAR2` likho aur khali text ko `IS NULL` se check karo, kyunki `'
 
 Yeh page is fact ko SQLite query se nahi dikhati, kyunki SQLite khali string ko NULL nahi banati.
 
+:::check
+Q: Oracle vs PostgreSQL/MySQL mein `VARCHAR2(40)` ki default length unit aur `DATE` type ki precision mein kya farak hai?
+- [ ] Oracle `VARCHAR2(40)` hamesha 40 characters ginta hai aur Oracle `DATE` mein time component nahi hota.
+- [ ] PostgreSQL `DATE` mein seconds tak time hota hai, jabki Oracle `DATE` sirf calendar day rakhta hai.
+- [x] Oracle mein `VARCHAR2(40)` default `40 BYTE` hota hai (multi-byte UTF-8 ke liye `40 CHAR` likhte hain), aur Oracle `DATE` mein date ke saath seconds tak time bhi store hota hai.
+Why: Default `NLS_LENGTH_SEMANTICS` par `VARCHAR2(40)` `40 BYTE` maanta hai, aur Postgres/MySQL ke date-only `DATE` ke ulta Oracle `DATE` date + time (seconds tak) rakhta hai.
+:::
+
 ## Example
 
 Neeche 5-row `cards` sample table par 3 worked examples hain (Oracle, PostgreSQL/MySQL, aur SQLite).
@@ -137,6 +145,14 @@ Oracle par `''` save hote hi `NULL` ban chuka hai, isliye row `1` aur row `4` do
 Example 1 mein `DATE '2025-01-10'` Oracle ke `DATE` column mein midnight (`00:00:00`) ke saath save hota hai kyunki Oracle `DATE` hamesha date aur time dono rakhta hai. `NUMBER(10, 2)` `500.00` aur `300.00` ki exact decimal value rakhta hai (note: Oracle SQL*Plus default formatting ke bina `500` print kar sakta hai, isliye fixed `.00` display ke liye `TO_CHAR` ya column format use hota hai). Row `1` (`''`) Oracle mein `NULL` ban jaati hai, isliye `WHERE holder IS NULL` row `1` aur row `4` dono lautaata hai.
 
 Example 2 mein PostgreSQL aur MySQL `''` ko length `0` ki string rakhte hain, isliye `WHERE holder = ''` sirf row `1` lautaata hai. Example 3 (SQLite) mein `WHERE holder <> ''` row `1` (`''`) aur row `4` (`NULL`, kyunki `NULL <> ''` `UNKNOWN` hai) dono ko chhod kar sirf `2`, `3`, aur `5` dikhata hai.
+
+:::check
+Q: 5-row `cards` table mein row 1 `holder = ''` aur row 4 `holder = NULL` insert kiye gaye; Oracle par `WHERE holder = ''` aur `WHERE holder IS NULL` kaun si rows lautaayenge?
+- [x] `WHERE holder = ''` `0` rows lautaayega, aur `WHERE holder IS NULL` row `1` aur row `4` dono lautaayega.
+- [ ] `WHERE holder = ''` row `1` lautaayega, aur `WHERE holder IS NULL` sirf row `4` lautaayega.
+- [ ] Dono queries row `1` aur row `4` lautaayengi.
+Why: Oracle `VARCHAR2` mein `''` save hote hi `NULL` ban jaata hai; `NULL = ''` `UNKNOWN` hokar `0` rows deta hai, jabki `IS NULL` row `1` aur row `4` dono ko match karta hai.
+:::
 
 ## Common mistakes
 

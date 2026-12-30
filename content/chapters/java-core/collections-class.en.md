@@ -211,6 +211,25 @@ Why: Unmodifiable wrappers block mutating operations at runtime by throwing `Uns
 `max` is `90`, `min` is `40`, and `reverse` turns the list into `[40, 90, 71]`.
 :::
 
+:::fix
+Task: Add the missing step before `Collections.binarySearch` so `"Aman"` is found at sorted index `0`.
+Hint: `binarySearch` requires a sorted list; call `Collections.sort(names);` right before searching.
+Why: Running `binarySearch` on an unsorted list looks in the wrong half and returns `-1`, whereas sorting first places `"Aman"` at index `0`.
+Expected: 0
+Code:
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class FixBinarySearch {
+  public static void main(String[] args) {
+    List<String> names = new ArrayList<>(List.of("Rahul", "Meera", "Aman"));
+    int index = Collections.binarySearch(names, "Aman");
+    System.out.println(index);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

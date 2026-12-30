@@ -211,6 +211,24 @@ Why: Lambdas capture local variable values, so captured locals cannot be reassig
 `50`. Adding `fee = 0;` breaks the effectively-final requirement on captured local variables.
 :::
 
+:::fix
+Task: Fix the compile error caused by mutating local variable `total` inside a lambda so `90` prints.
+Hint: Lambdas cannot reassign captured local variables; replace `fees.forEach(...)` with a plain `for (int f : fees) { total += f; }` loop.
+Why: Local variables referenced by a lambda must be effectively final, so `total += f` fails to compile whereas a regular enhanced-for loop mutates `total` safely.
+Expected: 90
+Code:
+import java.util.List;
+
+public class FixLambdaCapture {
+  public static void main(String[] args) {
+    List<Integer> fees = List.of(20, 30, 40);
+    int total = 0;
+    fees.forEach(f -> total += f);
+    System.out.println(total);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

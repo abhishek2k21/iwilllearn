@@ -32,6 +32,14 @@ Normal Forms step-by-step inhe theek karte hain:
 
 Practical SQL design mein har normalized table par ek explicit `PRIMARY KEY` (aur agar table mein koi extra determinant ho to us par `UNIQUE` constraint) rakha jaata hai taaki duplicate rows na aayein aur foreign keys point kar sakein; relational theory mein formally kisi bhi candidate key ka hona aur duplicate tuples ka na hona zaroori hota hai.
 
+:::check
+Q: `menu(dish, city, price)` mein composite key `(dish, city)` hai par `price` sirf `dish` par depend karta hai; yeh kis normal form ko todta hai?
+- [x] 2NF ko, kyunki non-key column `price` composite key ke sirf ek hisse (`dish`) par partially dependent hai.
+- [ ] 1NF ko, kyunki `price` integer hai aur `city` text hai.
+- [ ] Sirf BCNF ko, kyunki yeh table pehle se 2NF aur 3NF dono mein hai.
+Why: Composite key `(dish, city)` ke sirf ek part `dish` par `price` ka depend hona partial dependency hai, jise 2NF `dish` aur `served` mein todkar theek karta hai.
+:::
+
 ## Example
 
 ### 1) 2NF Decomposition: Menu Split (`dish` + `served`)
@@ -281,6 +289,14 @@ student_id|subject|mentor
 1. **2NF Split:** `dish` har dish ki price ek baar rakhta hai (`id` PK), aur `served` `(dish_id, city)` composite PK rakhta hai taaki duplicate pairs na aayein. Query 2 mein `dish` 1 ko 130 karne par Bengaluru aur Chennai dono turant 130 dikhate hain.
 2. **3NF Split:** `student` mein sirf `dept_id` foreign key hai, aur `head_name` `department` table mein ek baar rehta hai. Query 4 mein `department` 1 ka head `'Dr. Sen'` karne par Asha aur Ravi dono ke liye naya head dikhta hai.
 3. **BCNF:** Agar kisi table mein ek non-superkey column kisi candidate key ke hisse ko determine kare, to BCNF us dependency ko alag table mein tod deta hai.
+
+:::check
+Q: `student_flat(id, name, dept_name, head_name)` mein `id -> dept_name` aur `dept_name -> head_name` hai; 3NF decomposition aur BCNF vs 3NF dependency preservation ka sahi rule kya hai?
+- [ ] `head_name` ko `student` mein rakhna 3NF hai, aur BCNF hamesha 100% dependencies ek table mein preserve karta hai.
+- [x] `department(id, dept_name, head_name)` alag karna transitive dependency hatakar 3NF laata hai; 3NF hamesha dependency-preserving hota hai jabki BCNF kabhi-kabhi dependency preservation kho sakta hai.
+- [ ] Yeh partial dependency hai isliye 2NF split hai, aur 3NF lossless-join nahi hota.
+Why: `id -> dept_name -> head_name` transitive dependency hai jise 3NF todta hai; 3NF lossless aur dependency-preserving dono hai, jabki BCNF lossless hai par dependency preservation kho sakta hai.
+:::
 
 ## Common mistakes
 

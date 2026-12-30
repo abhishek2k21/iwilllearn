@@ -27,6 +27,14 @@ The `WHERE` clause picks which rows to modify (`WHERE id = 2`). Omitting `WHERE`
 
 `DELETE` removes rows one by one (supports `WHERE`, and can be rolled back inside an explicit `BEGIN ... ROLLBACK` transaction—though under autocommit, the default in MySQL, SQLite, and `psql`, an already-committed `DELETE` cannot be rolled back), `TRUNCATE` empties an entire table quickly while keeping its structure (SQLite has no `TRUNCATE` and uses `DELETE FROM table`), and `DROP TABLE` permanently deletes both the table structure and its data. On rollback, `TRUNCATE` is transactional in PostgreSQL (it can be rolled back inside a transaction) whereas in MySQL it triggers an implicit commit and cannot be rolled back.
 
+:::check
+Q: Inside an explicit `BEGIN ... ROLLBACK` transaction, how does `TRUNCATE TABLE dish;` differ between PostgreSQL and MySQL?
+- [x] PostgreSQL rolls back the `TRUNCATE`, whereas MySQL triggers an implicit commit and cannot roll it back.
+- [ ] Both engines roll back `TRUNCATE` because it is a row-level DML command.
+- [ ] PostgreSQL drops the table structure on `TRUNCATE`, whereas MySQL keeps the structure.
+Why: PostgreSQL supports transactional `TRUNCATE`, while MySQL issues an implicit commit that prevents rollback.
+:::
+
 ## Example
 
 Below is our 5-row sample `dish` table for running all CRUD and UPSERT queries:
@@ -176,6 +184,14 @@ Note: Postgres and SQLite support `RETURNING` on `INSERT`/`UPDATE`/`DELETE`, whi
 2. `UPDATE dish SET price = 50 WHERE id = 2` updates only `idli` from 40 to 50, leaving `dosa` (120) and `vada` (50) untouched.
 3. The `UPSERT` supplies two rows: `id = 2` already exists so `ON CONFLICT(id) DO UPDATE` updates `idli` to 55, while `id = 7` (`upma`) is inserted as a new row.
 4. `DELETE FROM dish WHERE id = 4` removes the entire `poha` row—without `WHERE`, it would wipe all 7 rows.
+
+:::check
+Q: When `dish` has 6 rows including `id = 2` (`idli`, price `50`), how many rows exist and what is `id = 2`'s price after `INSERT INTO dish VALUES (2, 'idli', 55), (7, 'upma', 60) ON CONFLICT(id) DO UPDATE SET price = excluded.price;`?
+- [ ] 8 rows total, with two rows for `id = 2` (`50` and `55`).
+- [x] 7 rows total, and `id = 2` has price `55`.
+- [ ] The statement fails on the primary key conflict and leaves all 6 rows unchanged.
+Why: `id = 2` conflicts and updates in place to `excluded.price` (`55`), while `id = 7` inserts as the 7th row.
+:::
 
 ## Common mistakes
 

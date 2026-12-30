@@ -27,6 +27,14 @@ Yeh capstone teen tools ko ek bill line pe jodta hai. Hash count ek value ki gin
 
 Pehli slip `40`, doosri `20`, teesri `40`, aur aakhri `10` hai. Counter pehle `40` ginta hai, phir padosi slips ka jod dekhta hai, aur aakhir mein array ko in-place sort karke pair dhoondhta hai.
 
+:::check
+Q: `PairSum` mein slips `{40, 20, 40, 10}` par opposite-end two pointers chalane se pehle `Arrays.sort(a)` kyun zaroori hai?
+- [x] Kyunki unsorted array mein right end `10` sabse bada number nahi hai, jisse pointer move rule toot jaata hai
+- [ ] Kyunki `Arrays.sort` duplicate `40` ko delete kar deta hai
+- [ ] Kyunki Java mein bina sort kiye `while (i < j)` compile nahi hota
+Why: Opposite-end pair sum is bharose par chalta hai ki left sabse chhota aur right sabse bada bacha hua number hai.
+:::
+
 ## Example
 
 Teen tarike hain: brute force seedha tarika hai jo har case check karke sahi jawab deta hai bhale hi slow ho, better usi jawab ka sasta kadam hai, aur optimal is problem ke liye sabse sasta sahi tarika hai.
@@ -116,6 +124,14 @@ Agar target `100` hota to sabse bada pair `40 + 40 = 80` bhi kam padta. `i` aur 
 Agar slips `10, 10, 10, 10` hoti to `40` ki ginti zero hoti. Adjacent best `20` hota. Target `60` nahi milta. Purane `2`, `60`, aur `1` us input pe galat hain. Pehle array bolo, phir kaun sa tool kis sawal pe hai.
 
 Hash tab jab ginti chahiye. Window tab jab padosi ka sum chahiye. Two pointers tab jab line sorted ho aur pair ka target fixed ho. Nested loop sirf tab dikhao jab aap brute samjha rahe ho. Optimal pass alag hai. `2` baar hai. `60` padosi sum hai. `1` pair ka flag hai.
+
+:::check
+Q: `MessBoard` mein `HashMap` frequency count aur width-`2` sliding window ki `n` slips par time aur extra space complexity kya hai?
+- [ ] Dono `O(n²)` time aur `O(1)` space lete hain
+- [ ] Count `O(n log n)` time leta hai aur window `O(n²)` time leti hai
+- [x] Count `O(n)` time, `O(n)` space leta hai; window `O(n)` time, `O(1)` space leti hai
+Why: `HashMap` ek pass mein distinct bills store karta hai (`O(n)` space), jabki width-`2` window sirf `win` aur `best` variables (`O(1)` space) rakhti hai.
+:::
 
 ## Common mistakes
 

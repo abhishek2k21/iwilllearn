@@ -34,6 +34,14 @@ caption: head names the first node, which stores 10. Each next field names the f
 lane: head | 10 | 20 | 30 | null
 :::
 
+:::check
+Q: After reversing a singly linked list in place with `prev`, `cur`, and `nxt`, which reference points to the new head?
+- [x] `prev`
+- [ ] `cur`
+- [ ] The original `head`
+Why: The loop ends when `cur` becomes `null`, leaving `prev` on the last reversed node—the new front of the list.
+:::
+
 ## Example
 
 Brute means the direct approach that gets the right answer even if it is slow or uses extra memory—here, copying values into an array, reversing it, and building a new list in `O(n)` extra space. Better and optimal reverse uses `prev`, `cur`, and `nxt` in-place for `O(n)` time and `O(1)` extra space. Similarly, the brute middle counts the length in an extra pass, while the optimal slow-and-fast pair finds the middle in one pass.
@@ -289,6 +297,14 @@ public class MergeSortedLists {
 ## Dry run
 
 Reverse walks `1-2-3` using `prev`, `cur`, and `nxt`, printing `3`, `2`, `1` from `rev`. Middle walks `1-2-3-4-5` with `slow` (`1` step) and `fast` (`2` steps), stopping at `3`. Cycle detection checks `slow == fast`, and `merge` zips `1->3` and `2->4` into `1 2 3 4` using a `dummy` node.
+
+:::check
+Q: On the even-length list `1 -> 2 -> 3 -> 4`, where does `slow.value` stop after `while (fast != null && fast.next != null)`?
+- [ ] `2`
+- [ ] `4`
+- [x] `3`
+Why: Starting at `1`, step 1 moves `(slow, fast)` to `(2, 3)` and step 2 moves them to `(3, null)`, stopping the loop at `3`.
+:::
 
 ## Common mistakes
 

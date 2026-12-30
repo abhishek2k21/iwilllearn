@@ -154,6 +154,24 @@ Why: Expression ko har haal mein ek value deni hoti hai, isliye compiler exhaust
 `dal`. Har `Day` constant list kiya gaya hai, isliye compiler `default` ke bina exhaustiveness verify karta hai.
 :::
 
+:::fix
+Task: Non-exhaustive `switch` expression ko theek karo taaki baaki scores ke liye `C` return ho aur `C` print ho.
+Hint: `case 8 -> "B";` ke neeche `default -> "C";` branch jodo taaki har `int` input cover ho jaaye.
+Why: `int` par switch expression ko har possible value ke liye result dena zaroori hai, isliye `default` branch ke bina compiler error deta hai.
+Expected: C
+Code:
+public class FixSwitchExhaustive {
+  public static void main(String[] args) {
+    int marks = 72;
+    String grade = switch (marks / 10) {
+      case 10, 9 -> "A";
+      case 8 -> "B";
+    };
+    System.out.println(grade);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

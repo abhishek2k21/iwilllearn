@@ -176,6 +176,29 @@ It prints `done`. Calling `worker.join()` guarantees the virtual thread finishes
 Both virtual threads call `addAndGet(1)` atomically and `main` waits for both `join()` calls before reading `count.get()`. A plain `int` could lose an update if both threads read `0` at the same time.
 :::
 
+:::fix
+Task: Wait for the virtual thread to finish before reading the counter so `1` prints instead of `0`.
+Hint: Add `vt.join();` right before `System.out.println(done.get());`.
+Why: Virtual threads run asynchronously as daemon threads, so without `vt.join()` the `main` thread prints `0` and exits before `vt` wakes from `Thread.sleep`.
+Expected: 1
+Code:
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class FixVirtualJoin {
+  public static void main(String[] args) throws Exception {
+    AtomicInteger done = new AtomicInteger(0);
+    Thread vt = Thread.startVirtualThread(() -> {
+      try {
+        Thread.sleep(40);
+        done.incrementAndGet();
+      } catch (InterruptedException ignored) {
+      }
+    });
+    System.out.println(done.get());
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

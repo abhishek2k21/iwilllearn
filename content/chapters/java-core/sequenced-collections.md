@@ -170,6 +170,22 @@ Yeh `Meera`, `Asha`, aur `Asha` print karta hai. `reversed()` sirf ek reverse-or
 Reversed view (`["Asha", "Meera"]`) ka aakhri element `Meera` hai. Kyunki `reversed()` `names` par bana live view hai, is par `add` karne se `names` ke opposite end par element jud jaata hai.
 :::
 
+:::fix
+Task: List ka aakhri element nikaalne wala off-by-one bug Java 21 `SequencedCollection` method se theek karo taaki `SHIPPED` print ho.
+Hint: `events.get(events.size())` ko `events.getLast()` se replace karo.
+Why: `0`-based list mein valid indices `0` se `size() - 1` tak hote hain isliye `get(size())` `IndexOutOfBoundsException` deta hai, jabki `getLast()` seedha tail element return karta hai.
+Expected: SHIPPED
+Code:
+import java.util.List;
+
+public class FixGetLast {
+  public static void main(String[] args) {
+    List<String> events = List.of("CREATED", "PAID", "SHIPPED");
+    System.out.println(events.get(events.size()));
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

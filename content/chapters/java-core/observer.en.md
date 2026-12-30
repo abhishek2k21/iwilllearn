@@ -291,6 +291,45 @@ Why: Long-lived subjects keep strong references to registered observers until th
 `SmsBox` was joined first, so `drop()` notifies it first. In a plain `for` loop, an uncaught exception in the first `onDrop()` exits the loop and skips remaining subscribers.
 :::
 
+:::fix
+Task: Add the missing registration step in `Desk.join(...)` so `drop()` notifies both subscribers and `2` prints.
+Hint: Inside `join(Subscriber box)`, add `boxes.add(box);` to store the subscriber in the list.
+Why: Without adding `box` to `boxes`, `drop()` iterates over an empty list and fires zero notifications.
+Expected: 2
+Code:
+import java.util.ArrayList;
+import java.util.List;
+
+public class FixObserverJoin {
+  interface Subscriber {
+    void onDrop();
+  }
+
+  static class Desk {
+    private final List<Subscriber> boxes = new ArrayList<>();
+
+    void join(Subscriber box) {
+      // register the subscriber
+    }
+
+    void drop() {
+      for (Subscriber box : boxes) {
+        box.onDrop();
+      }
+    }
+  }
+
+  public static void main(String[] args) {
+    int[] alerts = {0};
+    Desk desk = new Desk();
+    desk.join(() -> alerts[0]++);
+    desk.join(() -> alerts[0]++);
+    desk.drop();
+    System.out.println(alerts[0]);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

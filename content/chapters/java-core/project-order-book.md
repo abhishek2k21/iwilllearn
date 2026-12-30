@@ -199,6 +199,39 @@ A 25, B 40, C 15, phir 80. `compareTo` ids order karta hai aur amounts ek-ek baa
 40 aur 0. `B` maujood hai, jabki `Z` missing hai—`get("Z")` `null` deta, jabki `getOrDefault` bina unboxing crash ke `0` return karta hai.
 :::
 
+:::fix
+Task: `Order.compareTo` ko `rupees` ke bajay `id` par compare karne ke liye theek karo taaki `[A:40, B:40]` print ho.
+Hint: `compareTo` ke andar `Integer.compare(this.rupees, other.rupees)` ki jagah `this.id.compareTo(other.id)` return karo.
+Why: `rupees` compare karne par same price ke `B` aur `A` equal (`0`) maane jaate hain aur `B` pehle reh jaata hai, jabki `id.compareTo` unhein ID order mein sort karta hai.
+Expected: [A:40, B:40]
+Code:
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class FixOrderCompare {
+  static class Order implements Comparable<Order> {
+    final String id;
+    final int rupees;
+    Order(String id, int rupees) { this.id = id; this.rupees = rupees; }
+
+    @Override
+    public int compareTo(Order other) {
+      return Integer.compare(this.rupees, other.rupees);
+    }
+
+    @Override
+    public String toString() { return id + ":" + rupees; }
+  }
+
+  public static void main(String[] args) {
+    List<Order> book = new ArrayList<>(List.of(new Order("B", 40), new Order("A", 40)));
+    Collections.sort(book);
+    System.out.println(book);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

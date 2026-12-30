@@ -28,6 +28,14 @@ Think of a **window** like a sliding glass frame over a spreadsheet: each row lo
 
 PostgreSQL, MySQL 8+, and SQLite 3.25+ all support these window functions (older MySQL 5.7 does not).
 
+:::check
+Q: Why does `SELECT city, rep, qty FROM sale WHERE ROW_NUMBER() OVER (PARTITION BY city ORDER BY qty DESC) <= 2;` fail in SQL?
+- [ ] Because `ROW_NUMBER()` cannot be combined with `PARTITION BY`.
+- [x] Because SQL evaluates `WHERE` before window functions are computed.
+- [ ] Because `ROW_NUMBER()` returns text rather than an integer.
+Why: Window functions run after `WHERE` and `GROUP BY`, so top-N-per-group filtering requires computing the rank in a CTE or subquery first.
+:::
+
 ## Example
 
 All four queries below share this 6-row `sale` table (note the tie in Chennai where Bala and Chitra both have `qty = 3`):
@@ -198,6 +206,14 @@ In Query 2, Bala and Chitra tie at `qty = 3` in Chennai. `ROW_NUMBER` assigns `2
 In Query 3, `LAG(qty)` on Day 1 of each city has no previous row in that partition, so it returns `NULL` (it never crosses into Bengaluru from Chennai). Similarly, `LEAD(qty)` on the last day of each city returns `NULL`.
 
 In Query 4, the CTE ranks each city by `qty DESC, day ASC`. In Chennai, Deepa (`5`) is `1`, and Bala (`3`, day 2) beats Chitra (`3`, day 3) for `2`. Filtering `WHERE rn <= 2` outside the CTE returns the top 2 per city.
+
+:::check
+Q: Within a partition ordered by `qty` with values `2, 3, 3, 5`, what do `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()` return on the fourth row (`qty = 5`)?
+- [ ] `4`, `3`, `3`
+- [ ] `3`, `4`, `3`
+- [x] `4`, `4`, `3`
+Why: Two rows tie at rank `2` (`qty = 3`): `ROW_NUMBER` yields `1,2,3,4`, `RANK` skips `3` to yield `1,2,2,4`, and `DENSE_RANK` leaves no gap to yield `1,2,2,3`.
+:::
 
 ## Common mistakes
 

@@ -200,6 +200,23 @@ Why: Unlike legacy `java.util.Date`, `java.time` uses 1-based months (`1` = Janu
 `2`. Tests shouldn't call `now()` because it reads the live system clock, making test output change daily; use `of(...)` or a fixed `Clock`.
 :::
 
+:::fix
+Task: Fix the ignored return value on immutable `LocalDate` so adding 5 days prints `2026-03-15`.
+Hint: `LocalDate` is immutable; assign the returned value back with `due = due.plusDays(5);`.
+Why: `plusDays(5)` returns a new `LocalDate` instance instead of mutating `due` in place, so discarding the return value leaves `due` at `2026-03-10`.
+Expected: 2026-03-15
+Code:
+import java.time.LocalDate;
+
+public class FixImmutableDate {
+  public static void main(String[] args) {
+    LocalDate due = LocalDate.of(2026, 3, 10);
+    due.plusDays(5);
+    System.out.println(due);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

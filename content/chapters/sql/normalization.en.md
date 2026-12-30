@@ -32,6 +32,14 @@ The Normal Forms fix these step by step:
 
 As a practical SQL rule, every normalized table gets an explicit `PRIMARY KEY` (plus `UNIQUE` on any extra determinant) so duplicate rows cannot slip in and foreign keys have a target; in formal relational theory, what is required is at least one candidate key and no duplicate tuples.
 
+:::check
+Q: In `menu(dish, city, price)` with composite key `(dish, city)`, `price` depends only on `dish`; which normal form does this violate first?
+- [x] 2NF, because non-key column `price` has a partial dependency on part of the composite key (`dish`).
+- [ ] 1NF, because `price` is an integer while `city` is text.
+- [ ] Only BCNF, because the table already satisfies both 2NF and 3NF.
+Why: When `price` depends on `dish` alone rather than the full composite key `(dish, city)`, that partial dependency violates 2NF.
+:::
+
 ## Example
 
 ### 1) 2NF Decomposition: Menu Split (`dish` + `served`)
@@ -281,6 +289,14 @@ student_id|subject|mentor
 1. **2NF Split:** `dish` stores each dish's price once (`id` PK), and `served` uses a composite PK `(dish_id, city)` so duplicate pairs are rejected. In Query 2, updating `dish` 1 to 130 immediately updates both Bengaluru and Chennai to 130 without touching `served`.
 2. **3NF Split:** `student` stores only the `dept_id` foreign key, while `head_name` lives once on `department`. In Query 4, updating `department` 1's head to `'Dr. Sen'` updates the joined output for both Asha and Ravi in a single write.
 3. **BCNF:** If a non-superkey column determines part of a candidate key, BCNF splits that dependency into its own table so every determinant is a superkey.
+
+:::check
+Q: Given `student_flat(id, name, dept_name, head_name)` where `id -> dept_name` and `dept_name -> head_name`, which statement accurately describes 3NF and BCNF?
+- [ ] Keeping `head_name` on `student` satisfies 3NF, and BCNF always preserves every functional dependency inside one table.
+- [x] Splitting out `department(id, dept_name, head_name)` removes the transitive dependency for 3NF; 3NF is always dependency-preserving whereas BCNF can lose dependency preservation.
+- [ ] This is a partial dependency fixed by 2NF, and 3NF is not lossless-join.
+Why: `id -> dept_name -> head_name` is a transitive dependency fixed by 3NF; both 3NF and BCNF are lossless-join, while BCNF is not always dependency-preserving.
+:::
 
 ## Common mistakes
 

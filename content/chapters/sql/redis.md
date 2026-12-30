@@ -38,6 +38,14 @@ lane: app | users table | fill cache | return row
 
 Redis ke core commands seedhe hain—`SET`, `GET`, `DEL`, `EXPIRE`, `HSET`, aur `ZADD`—aur checked query `GET` ko SQL lookup ki tarah dikhati hai.
 
+:::check
+Q: Cache-aside pattern mein agar MySQL/Postgres `users` table mein `user:7` update ho jaaye par Redis mein `DEL user:7` ya naya `SET` na chale (aur TTL baaki ho), to agla `GET user:7` kya karega?
+- [x] Redis mein hit hokar purani (stale) value lauta dega aur database table ko query nahi karega.
+- [ ] Redis apne aap Postgres/MySQL table check karke nayi value laayega.
+- [ ] Duplicate key conflict error dekar connection band kar dega.
+Why: Cache-aside mein app pehle Redis padhti hai; jab tak key `DEL`/`SET` se invalidate na ho ya `EXPIRE` TTL khatam na ho, Redis purani cached value hi serve karta hai.
+:::
+
 ## Example
 
 Har request par DB padhne ya ek hi process ke local variable mein data rakhne (jo doosre server ko nahi dikhta) ke bajay shared in-memory Redis store sabhi app servers ko ek hi tez copy deta hai. Neeche 5-item menu/leaderboard data par 4 worked examples hain (SQLite aur Redis CLI).
@@ -128,6 +136,14 @@ Example 1 mein `cache` table 5 keys (`menu:1` se `menu:5`) se shuru hoti hai. `I
 App `user:7` maange aur cache khaali ho, to miss hai. App `users` table padhti hai, row cache mein rakhti hai, aur row lautaati hai. Agla `GET` seedha cache se aata hai. Beech mein table ka naam badla aur `DEL` nahi hua, to `GET` purana naam dega. `EXPIRE` ke baad key gayab hai; agla `GET` miss hai, aur app table pe wapas jaati hai.
 
 MySQL aur Postgres woh `users` table hain jin par aap bharosa karte ho. Redis unki tez copy hai. SQLite is build mein `cache` table chalata hai kyunki Redis server yahan nahi hai.
+
+:::check
+Q: 5-row `cache(key PRIMARY KEY, value)` table mein `menu:1` pehle se `'dosa'` hai; `INSERT INTO cache VALUES ('menu:1', 'masala-dosa')` vs `INSERT OR REPLACE INTO cache VALUES ('menu:1', 'masala-dosa')` (Redis `SET`) mein kya farak hai?
+- [ ] Dono commands table mein `menu:1` ki doosri row jod kar total `6` rows bana dete hain.
+- [x] Plain `INSERT` duplicate primary key error par fail hota hai, jabki `INSERT OR REPLACE` (Redis `SET` ki tarah) existing key ko `'masala-dosa'` se overwrite karke total `5` rows rakhta hai.
+- [ ] `INSERT OR REPLACE` poori table khaali karke sirf `1` row bachaata hai.
+Why: Primary key har key ke liye ek hi entry rakhti hai: plain `INSERT` conflict par error deta hai, jabki `INSERT OR REPLACE` aur Redis `SET` usi key ki value overwrite karte hain.
+:::
 
 ## Common mistakes
 

@@ -34,6 +34,14 @@ caption: head pehle node ko naam deta hai, jisme 10 hai. Har next agle node ko n
 lane: head | 10 | 20 | 30 | null
 :::
 
+:::check
+Q: Singly linked list ko `prev`, `cur`, aur `nxt` se in-place reverse karne ke baad naya head kaun sa reference hota hai?
+- [x] `prev`
+- [ ] `cur`
+- [ ] Purana `head`
+Why: Loop tab rukta hai jab `cur` `null` ho jaaye, us waqt `prev` aakhri palte hue node (naye head) par khada hota hai.
+:::
+
 ## Example
 
 Brute matlab seedha tarika jo sahi jawab deta hai, chahe slow ho ya extra jagah le—reverse ka brute values ko array mein copy karke ulta karta hai aur `O(n)` extra space mein nayi list banata hai. Better aur optimal reverse `prev`, `cur`, aur `nxt` se in-place `O(n)` time aur `O(1)` extra space mein chalta hai. Isi tarah middle ka brute pehle length ginta hai, jabki optimal slow aur fast ek hi pass mein middle nikalte hain.
@@ -289,6 +297,14 @@ public class MergeSortedLists {
 ## Dry run
 
 Reverse `1-2-3` par `prev`, `cur`, aur `nxt` se `3, 2, 1` print karta hai. Middle `1-2-3-4-5` par `slow` (`1` step) aur `fast` (`2` steps) se `3` par rukta hai. Cycle `slow == fast` check karta hai, aur `merge` `1->3` aur `2->4` ko `1 2 3 4` banata hai.
+
+:::check
+Q: Even-length list `1 -> 2 -> 3 -> 4` par `while (fast != null && fast.next != null)` chalane ke baad `slow.value` kya hogi?
+- [ ] `2`
+- [ ] `4`
+- [x] `3`
+Why: `slow` aur `fast` `1` se chalte hain: step 1 par `(2, 3)` aur step 2 par `(3, null)` aata hai, jahan `fast == null` par loop rukta hai.
+:::
 
 ## Common mistakes
 

@@ -24,6 +24,14 @@ Asli kaam mein shared slot par jo kaam pehle khatam ho use lo, aur baad mein swa
 
 Greedy bina backtrack kiye best local choice leta hai, jise greedy choice kehte hain. Activity selection finishing time ke hisaab se chalta hai, jahan agla start pichhle finish ke barabar ya uske baad ho sakta hai. Is coin set par algorithm sabse bade coin ki jitni copies ban sakein utni leta hai; `16` ke liye ek `10`, ek `5`, aur ek `1` kaafi hain.
 
+:::check
+Q: Maximum non-overlapping meetings chunne ke liye intervals ko kis hisaab se sort karna safe greedy rule hai?
+- [ ] Sabse pehle shuru hone wali meeting (earliest start time)
+- [ ] Sabse chhoti duration wali meeting (`end - start`)
+- [x] Sabse pehle khatam hone wali meeting (earliest finish time)
+Why: Jo meeting sabse pehle khatam hoti hai woh room sabse jaldi khali karke bachi hui meetings ke liye sabse zyada waqt chhodti hai.
+:::
+
 ## Example
 
 Brute force har subset try karta hai—chahe woh meetings ke subsets hon ya coins ke combinations—jo bade input par bahut slow ho jaata hai.
@@ -135,6 +143,14 @@ Count `3` hai.
 Coins `{10, 5, 1}` amount `16` ke liye ek `10`, ek `5`, aur ek `1` lete hain.
 Program `3` print karta hai.
 Phir bacha hua `0` print karta hai.
+
+:::check
+Q: Coins `{4, 3, 1}` se amount `6` banane par largest-coin-first greedy rule kyun fail ho jaata hai?
+- [ ] Amount `6` in coins se ban hi nahi sakta
+- [x] Greedy `4 + 1 + 1` (`3` coins) chunta hai, jabki optimal jawab `3 + 3` (`2` coins) hai
+- [ ] Greedy hamesha sabse chhota coin `1` chhe baar le leta hai
+Why: `{4, 3, 1}` canonical coin set nahi hai; pehle `4` lock kar lene se `3 + 3` wala `2`-coin optimal pair chhoot jaata hai.
+:::
 
 ## Common mistakes
 

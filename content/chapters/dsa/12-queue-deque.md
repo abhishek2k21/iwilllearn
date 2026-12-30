@@ -32,6 +32,14 @@ caption: enqueue A, phir B, phir C. dequeue A lautata hai. B naya front hai. C a
 lane: front A | B | C back
 :::
 
+:::check
+Q: Sliding window maximum ki deque mein raw values ke bajaye indexes kyun rakhe jaate hain?
+- [ ] Indexes values se kam memory lete hain
+- [ ] `ArrayDeque` negative values store nahi kar sakta
+- [x] Taaki front element `i - k` se compare hokar pata chale ki woh abhi window ke andar hai ya bahar nikal gaya
+Why: Sirf value se uski position nahi milti, jabki `dq.peekFirst() <= i - k` se expired front turant hatt jaata hai.
+:::
+
 ## Example
 
 Brute matlab seedha tarika jo sahi jawab deta hai chahe slow ho ya extra jagah le—window maximum ka brute har window ka max scan karta hai, jo lagbhag `n * k` comparisons leta hai. Better aur optimal candidates ki deque use karte hain aur har step par teen kaam karte hain: window ke left se bahar gire indexes hatao, back se naye value se chhote ya barabar indexes hatao, aur naya index push karo. Har index ek baar aata aur ek baar jaata hai, isliye time `O(n)` hai aur deque mein zyada se zyada `k` indexes rehte hain.
@@ -182,6 +190,14 @@ true
 ## Dry run
 
 Queue `10` aur `20` leti hai, `10` print karti hai, phir `30` peeche judta hai aur `20`, `30` print hote hain. Window max mein `3` aane par `1` girta hai aur `5` aakhri do windows ka max banta hai, isliye `3 5 5` print hota hai. `RingQueue` mein `dequeue()` `if (size == 0) return -1;` guard karta hai taaki `size` kabhi negative na ho, aur `ArrayDeque` par `removeFirst` se pehle size dekho.
+
+:::check
+Q: Array `{5, 4, 3, 2}` aur `k = 2` par `WindowMax` kya print karega aur `n` elements par iski time complexity kya hai?
+- [ ] `4 3 2` in `O(n * k)` time
+- [x] `5 4 3` in `O(n)` time
+- [ ] `5 5 5` in `O(n)` time
+Why: Windows `{5,4}`, `{4,3}`, `{3,2}` ke front indexes expire hote jaate hain (`5 4 3`), aur har index ek baar enter/exit karke `O(n)` time leta hai.
+:::
 
 ## Common mistakes
 

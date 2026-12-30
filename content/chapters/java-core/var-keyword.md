@@ -149,6 +149,21 @@ Why: `var` sirf local variables ke liye allowed hai jahan turant initializer val
 `Meera`. Class fields class ke public/binary contract ka hissa hote hain aur constructors mein initialize ho sakte hain, isliye unke types explicit hone chahiye.
 :::
 
+:::fix
+Task: Class field par illegal `var` declaration ko theek karo taaki code compile ho aur `Meera` print ho.
+Hint: `var` sirf local variables par allowed hai; `static var name = "Meera";` ko `static String name = "Meera";` mein badlo.
+Why: `var` local variable type inference ke liye hai aur class fields par compile error deta hai kyunki field types explicit class contract ka hissa hote hain.
+Expected: Meera
+Code:
+public class FixVarScope {
+  static var name = "Meera";
+
+  public static void main(String[] args) {
+    System.out.println(name);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

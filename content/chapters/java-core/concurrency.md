@@ -309,6 +309,26 @@ Why: Bina synchronization ke concurrent `HashMap` writes data corrupt kar sakti 
 `2` aur `60`. `ConcurrentHashMap` concurrent inserts safely handle karta hai, aur dono threads ko join karne se `get()` se pehle dono entries visible hoti hain.
 :::
 
+:::fix
+Task: `Future<Integer>` object print karne ke bajay uske andar ka computed result unwrap karke `42` print karo.
+Hint: `System.out.println(future)` `FutureTask` reference print karta hai; result paane ke liye `future.get()` print karo.
+Why: `pool.submit(Callable)` ek `Future` wrapper lautaata hai; `future.get()` worker task ke poora hone tak wait karke actual `Integer` `42` deta hai.
+Expected: 42
+Code:
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+public class FixFutureResult {
+  public static void main(String[] args) throws Exception {
+    ExecutorService pool = Executors.newSingleThreadExecutor();
+    Future<Integer> future = pool.submit(() -> 21 * 2);
+    pool.shutdown();
+    System.out.println(future);
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa

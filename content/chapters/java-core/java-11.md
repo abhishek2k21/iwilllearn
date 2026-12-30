@@ -173,6 +173,26 @@ Why: `java.net.http.HttpClient` HTTP/2 aur async `CompletableFuture` support ke 
 `meera` aur `2`. `"a\n"` mein trailing newline doosri empty line banaye bina pehli line ko khatam karti hai, isliye `lines().count()` `1` return karta hai.
 :::
 
+:::fix
+Task: Whitespace-only `"   "` input ko pakadne ke liye Java 11 `String` validation bug theek karo taaki `REJECTED` print ho.
+Hint: `name.isEmpty()` sirf `0` length dekhta hai; spaces pakadne ke liye use `name.isBlank()` se replace karo.
+Why: `"   "` ki length `3` hoti hai isliye `isEmpty()` `false` deta hai, jabki `isBlank()` whitespace-only strings par `true` return karta hai.
+Expected: REJECTED
+Code:
+public class FixBlankValidation {
+  static String validateName(String name) {
+    if (name == null || name.isEmpty()) {
+      return "REJECTED";
+    }
+    return "ACCEPTED";
+  }
+
+  public static void main(String[] args) {
+    System.out.println(validateName("   "));
+  }
+}
+:::
+
 ## Interview Q&A
 
 :::qa
