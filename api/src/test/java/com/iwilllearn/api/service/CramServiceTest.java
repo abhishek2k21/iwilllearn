@@ -6,6 +6,7 @@ import com.iwilllearn.api.domain.User;
 import com.iwilllearn.api.domain.UserProgress;
 import com.iwilllearn.api.repository.QuizAttemptRepository;
 import com.iwilllearn.api.repository.UserProgressRepository;
+import com.iwilllearn.api.web.dto.CramItemResponse;
 import com.iwilllearn.api.web.dto.CramPlanResponse;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -39,57 +40,6 @@ class CramServiceTest {
     private final Instant now = Instant.parse("2026-12-28T12:00:00Z");
     private final Clock fixedClock = Clock.fixed(now, ZoneOffset.UTC);
 
-    @Test
-    void ranksQuizMistakesAboveIncompleteAndExcludesMasteredChapters() {
-        CramService service = new CramService(quizAttemptRepository, userProgressRepository, fixedClock);
-        UUID userId = UUID.randomUUID();
-        User user = new User("abhishek@example.com", "Abhishek", null);
-        ReflectionTestUtils.setField(user, "id", userId);
-
-        QuizAttempt weakQuiz = new QuizAttempt(user, "system-design", "caching", 1, 5, "{}");
-        QuizAttempt perfectQuiz = new QuizAttempt(user, "java-core", "arrays", 5, 5, "{}");
-
-        UserProgress inProgress = new UserProgress(user, "spring", "transactions");
-        inProgress.setStatus(ProgressStatus.IN_PROGRESS);
-        ReflectionTestUtils.setField(inProgress, "updatedAt", now.minus(10, ChronoUnit.DAYS));
-
-        UserProgress mastered = new UserProgress(user, "java-core", "arrays");
-        mastered.setStatus(ProgressStatus.DONE);
-        ReflectionTestUtils.setField(mastered, "updatedAt", now.minus(1, ChronoUnit.DAYS));
-
-        when(quizAttemptRepository.findByUserIdOrderByCreatedAtDesc(eq(userId), any(Pageable.class)))
-                .thenReturn(new PageImpl<>(List.of(weakQuiz, perfectQuiz)));
-        when(userProgressRepository.findByUserId(eq(userId), any(Pageable.class)))
-                .thenReturn(new PageImpl<>(List.of(inProgress, mastered)));
-
-        CramPlanResponse plan = service.generatePlan(userId);
-
-        assertThat(plan.source()).isEqualTo("api");
-        assertThat(plan.totalMinutes()).isLessThanOrEqualTo(30);
-        assertThat(plan.items()).hasSize(2);
-        assertThat(plan.items().get(0).chapterSlug()).isEqualTo("caching");
-        assertThat(plan.items().get(1).chapterSlug()).isEqualTo("transactions");
-        assertThat(plan.items()).noneMatch(i -> i.chapterSlug().equals("arrays"));
-    }
-
-    @Test
-    void returnsStarterPlanSummedTo30MinutesWhenNoHistoryExists() {
-        CramService service = new CramService(quizAttemptRepository, userProgressRepository, fixedClock);
-        UUID userId = UUID.randomUUID();
-
-        when(quizAttemptRepository.findByUserIdOrderByCreatedAtDesc(eq(userId), any(Pageable.class)))
-                .thenReturn(new PageImpl<>(List.of()));
-        when(userProgressRepository.findByUserId(eq(userId), any(Pageable.class)))
-                .thenReturn(new PageImpl<>(List.of()));
-
-        CramPlanResponse plan = service.generatePlan(userId);
-
-        assertThat(plan.totalMinutes()).isEqualTo(30);
-        assertThat(plan.items()).hasSize(5);
-    }
-
-    // ---- Edge cases added in the coverage expansion ----
-
     private User testUser(UUID userId) {
         User user = new User("abhishek@example.com", "Abhishek", null);
         ReflectionTestUtils.setField(user, "id", userId);
@@ -112,7 +62,65 @@ class CramServiceTest {
     }
 
     @Test
-    void rankingOrderFollowsPriorityScores() {
+    void ordersWeakSpotThenReviewDueThenIncompleteThenFillsUnstartedToExact30() {
+        CramService service = new CramService(quizAttemptRepository, userProgressRepository, fixedClock);
+        UUID userId = UUID.randomUUID();
+        User user = testUser(userId);
+
+        QuizAttempt weakQuiz = new QuizAttempt(user, "system-design", "caching", 1, 5, "{}");
+        QuizAttempt perfectQuiz = new QuizAttempt(user, "java-core", "what-is-java", 5, 5, "{}");
+
+        UserProgress reviewDue = progress(user, "sql", "indexes", ProgressStatus.DONE, 14);
+        UserProgress incomplete = progress(user, "spring", "transactions", ProgressStatus.IN_PROGRESS, 2);
+        UserProgress mastered = progress(user, "java-core", "what-is-java", ProgressStatus.DONE, 1);
+
+        stub(userId, List.of(weakQuiz, perfectQuiz), List.of(reviewDue, incomplete, mastered));
+
+        CramPlanResponse plan = service.generatePlan(userId);
+
+        assertThat(plan.source()).isEqualTo("api");
+        assertThat(plan.targetMinutes()).isEqualTo(30);
+        assertThat(plan.totalMinutes()).isEqualTo(30);
+        assertThat(plan.items().stream().mapToInt(CramItemResponse::estimatedMinutes).sum()).isEqualTo(30);
+
+        // Priority order: weak spot (caching) -> review due (indexes) -> incomplete (transactions) -> unstarted fillers
+        assertThat(plan.items().get(0).chapterSlug()).isEqualTo("caching");
+        assertThat(plan.items().get(0).reason()).isEqualTo("Weak spot (1/5 in quiz)");
+        assertThat(plan.items().get(0).reasonHi()).isEqualTo("Weak spot (quiz me 1/5)");
+
+        assertThat(plan.items().get(1).chapterSlug()).isEqualTo("indexes");
+        assertThat(plan.items().get(1).reason()).isEqualTo("Review due");
+        assertThat(plan.items().get(1).reasonHi()).isEqualTo("Revision baaki hai");
+
+        assertThat(plan.items().get(2).chapterSlug()).isEqualTo("transactions");
+        assertThat(plan.items().get(2).reason()).isEqualTo("Incomplete chapter");
+        assertThat(plan.items().get(2).reasonHi()).isEqualTo("Adhura chapter");
+
+        // Mastered what-is-java is skipped; next unstarted chapter is setup-hello-world
+        assertThat(plan.items()).noneMatch(i -> i.chapterSlug().equals("what-is-java"));
+        assertThat(plan.items().get(3).chapterSlug()).isEqualTo("setup-hello-world");
+        assertThat(plan.items().get(3).reason()).isEqualTo("Next unstarted chapter");
+        assertThat(plan.items().get(3).reasonHi()).isEqualTo("Agla naya chapter");
+    }
+
+    @Test
+    void returnsUnstartedPlanSummedToExact30MinutesWhenNoHistoryExists() {
+        CramService service = new CramService(quizAttemptRepository, userProgressRepository, fixedClock);
+        UUID userId = UUID.randomUUID();
+
+        stub(userId, List.of(), List.of());
+
+        CramPlanResponse plan = service.generatePlan(userId);
+
+        assertThat(plan.totalMinutes()).isEqualTo(30);
+        assertThat(plan.items()).hasSize(5);
+        assertThat(plan.items().get(0).chapterSlug()).isEqualTo("what-is-java");
+        assertThat(plan.items()).allMatch(i -> i.reason().equals("Next unstarted chapter")
+                && i.reasonHi().equals("Agla naya chapter"));
+    }
+
+    @Test
+    void rankingOrderFollowsPriorityScoresAndFillsRemainderToExact30() {
         CramService service = new CramService(quizAttemptRepository, userProgressRepository, fixedClock);
         UUID userId = UUID.randomUUID();
         User user = testUser(userId);
@@ -125,17 +133,19 @@ class CramServiceTest {
         stub(userId,
                 List.of(halfWrong, mostlyRight),
                 List.of(
+                        progress(user, "sql", "indexes", ProgressStatus.DONE, 10),
                         progress(user, "docker", "images", ProgressStatus.IN_PROGRESS, 10),
                         progress(user, "aws", "ec2", ProgressStatus.NOT_STARTED, 0)));
 
         CramPlanResponse plan = service.generatePlan(userId);
 
-        // Stale in-progress = 45, not-started = 25; order must follow score.
-        assertThat(plan.items()).extracting(i -> i.chapterSlug())
-                .containsExactly("transactions", "joins", "images", "ec2");
-        assertThat(plan.items()).extracting(i -> i.priorityScore())
-                .containsExactly(85, 70, 45, 25);
-        assertThat(plan.totalMinutes()).isEqualTo(8 + 6 + 6 + 6);
+        // 8 + 6 + 5 + 6 = 25m from ranked items (ec2's 6m would be 31 > 30 so skipped),
+        // then 5m unstarted filler brings total to exact 30!
+        assertThat(plan.totalMinutes()).isEqualTo(30);
+        assertThat(plan.items()).extracting(CramItemResponse::chapterSlug)
+                .startsWith("transactions", "joins", "indexes", "images");
+        assertThat(plan.items()).extracting(CramItemResponse::priorityScore)
+                .startsWith(85, 70, 50, 40, 10);
     }
 
     @Test
@@ -144,9 +154,8 @@ class CramServiceTest {
         UUID userId = UUID.randomUUID();
         User user = testUser(userId);
 
-        // Four all-wrong quizzes: score 100, 8 min each. Only three fit
-        // (24 min); the fourth (32 total) must be skipped, and the smaller
-        // 6-minute in-progress chapter then fills the plan to exactly 30.
+        // Four all-wrong quizzes: score 100, 8 min each. Only three fit (24 min);
+        // fourth (32 total) skipped, and 6-minute in-progress chapter fills to exact 30.
         List<QuizAttempt> attempts = List.of(
                 new QuizAttempt(user, "java-core", "a-streams", 0, 5, "{}"),
                 new QuizAttempt(user, "java-core", "b-generics", 0, 5, "{}"),
@@ -161,19 +170,17 @@ class CramServiceTest {
 
         assertThat(plan.totalMinutes()).isEqualTo(30);
         assertThat(plan.items()).hasSize(4);
-        assertThat(plan.items()).extracting(i -> i.chapterSlug())
+        assertThat(plan.items()).extracting(CramItemResponse::chapterSlug)
                 .containsExactly("a-streams", "b-generics", "c-threads", "security-jwt");
         assertThat(plan.items()).noneMatch(i -> i.chapterSlug().equals("d-exceptions"));
     }
 
     @Test
-    void latestAttemptWinsSoRecoveredChapterDropsOut() {
+    void latestAttemptWinsSoRecoveredChapterDropsOutAndPlanStillFills30() {
         CramService service = new CramService(quizAttemptRepository, userProgressRepository, fixedClock);
         UUID userId = UUID.randomUUID();
         User user = testUser(userId);
 
-        // Repository returns newest first: perfect retry, then the old weak
-        // attempt for the same chapter. Weakness must follow the latest.
         stub(userId,
                 List.of(
                         new QuizAttempt(user, "dsa", "graphs", 5, 5, "{}"),
@@ -182,19 +189,17 @@ class CramServiceTest {
 
         CramPlanResponse plan = service.generatePlan(userId);
 
-        // No weak spots left -> starter plan, and graphs is not in it.
         assertThat(plan.items()).noneMatch(i -> i.chapterSlug().equals("graphs"));
         assertThat(plan.totalMinutes()).isEqualTo(30);
         assertThat(plan.items()).allMatch(i -> i.priorityScore() == 10);
     }
 
     @Test
-    void quizWeaknessPlusInProgressMergesAndCapsAt100() {
+    void quizWeaknessPlusInProgressMergesCapsAt100AndFillsRemainderToExact30() {
         CramService service = new CramService(quizAttemptRepository, userProgressRepository, fixedClock);
         UUID userId = UUID.randomUUID();
         User user = testUser(userId);
 
-        // All-wrong quiz (100) + stale in-progress (45) would be 145 uncapped.
         stub(userId,
                 List.of(new QuizAttempt(user, "system-design", "sharding", 0, 4, "{}")),
                 List.of(progress(user, "system-design", "sharding",
@@ -202,15 +207,16 @@ class CramServiceTest {
 
         CramPlanResponse plan = service.generatePlan(userId);
 
-        assertThat(plan.items()).hasSize(1);
+        assertThat(plan.totalMinutes()).isEqualTo(30);
+        assertThat(plan.items().get(0).chapterSlug()).isEqualTo("sharding");
         assertThat(plan.items().get(0).priorityScore()).isEqualTo(100);
-        assertThat(plan.items().get(0).reason())
-                .contains("Quiz weak spot").contains("stale");
+        assertThat(plan.items().get(0).reason()).contains("Weak spot").contains("Incomplete chapter");
+        assertThat(plan.items().get(0).reasonHi()).contains("Weak spot").contains("Adhura chapter");
         assertThat(plan.items().get(0).estimatedMinutes()).isEqualTo(8);
     }
 
     @Test
-    void staleDoneChapterReturnsAsRefreshButRecentDoneDoesNot() {
+    void staleDoneChapterReturnsAsReviewDueAndPlanFillsToExact30() {
         CramService service = new CramService(quizAttemptRepository, userProgressRepository, fixedClock);
         UUID userId = UUID.randomUUID();
         User user = testUser(userId);
@@ -221,9 +227,11 @@ class CramServiceTest {
 
         CramPlanResponse plan = service.generatePlan(userId);
 
-        assertThat(plan.items()).extracting(i -> i.chapterSlug())
-                .containsExactly("indexes");
-        assertThat(plan.items().get(0).priorityScore()).isEqualTo(15);
-        assertThat(plan.items().get(0).reason()).contains("refresh");
+        assertThat(plan.totalMinutes()).isEqualTo(30);
+        assertThat(plan.items().get(0).chapterSlug()).isEqualTo("indexes");
+        assertThat(plan.items().get(0).priorityScore()).isEqualTo(50);
+        assertThat(plan.items().get(0).reason()).isEqualTo("Review due");
+        assertThat(plan.items().get(0).reasonHi()).isEqualTo("Revision baaki hai");
+        assertThat(plan.items()).noneMatch(i -> i.chapterSlug().equals("joins"));
     }
 }

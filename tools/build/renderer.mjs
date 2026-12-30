@@ -1260,7 +1260,7 @@ export function renderHome(sections, posts, stats = {}) {
     '    String stack = "Java 21 · Spring Boot · SQL";',
     `    int chapters = ${totalChapters};`,
     '    System.out.println("Namaste! " + stack);',
-    '    System.out.println("Live across " + chapters + " chapters");',
+    '    System.out.println(chapters + " chapters ready");',
     "  }",
     "}",
   ].join("\n");
@@ -1855,12 +1855,12 @@ export function renderCram() {
   const main = `<header class="page-head">
       <p class="kicker">30-Min Interview Cram</p>
       <h1><span class="lang-hi">30-minute interview cram plan</span><span class="lang-en">30-minute interview cram plan</span></h1>
-      <p class="lede"><span class="lang-hi">Aapke quiz weak spots aur adhure chapters se 30 minute ka focused plan. API na ho to local browser storage se chalta hai.</span><span class="lang-en">A focused 30-minute plan ranked from your quiz weak spots and incomplete chapters, with automatic local browser fallback.</span></p>
+      <p class="lede"><span class="lang-hi">Weak spots → revision baaki → adhure chapters pehle, phir agle naye chapters se poora 30 / 30 minute plan.</span><span class="lang-en">Weak spots → review due → incomplete chapters first, then next unstarted chapters to fill the full 30 / 30 minutes.</span></p>
     </header>
     <div class="cram-box" data-cram data-index="../search-index.json" data-root="../">
-      <p class="muted" data-cram-source>Source: checking...</p>
-      <p class="muted" data-cram-summary></p>
-      <ul class="results" data-cram-list></ul>
+      <p class="muted" data-cram-source><span class="lang-hi">Source: check ho raha hai...</span><span class="lang-en">Source: checking...</span></p>
+      <p class="cram-summary" data-cram-summary></p>
+      <ul class="results cram-list" data-cram-list></ul>
     </div>`;
   return layout({
     title: "30-Min Cram — Learn",

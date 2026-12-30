@@ -2629,6 +2629,108 @@ code[data-hero-code].is-typing::after {
 }
 
 /* Scroll-Reveal Progressive Enhancement */
+.cram-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+  color: var(--ink);
+  font-size: 0.96rem;
+}
+
+.cram-summary__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  background: color-mix(in srgb, var(--accent) 15%, var(--bg-raise));
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  color: var(--accent);
+}
+
+.cram-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.7rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cram-item {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg-raise);
+  box-shadow: var(--shadow);
+  transition: border-color 150ms ease, transform 150ms ease;
+  min-width: 0;
+}
+
+.cram-item:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.cram-item__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.9rem 1rem;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.cram-item__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.cram-item__top strong {
+  font-size: 1.02rem;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.cram-item__mins {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.cram-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  min-width: 0;
+}
+
+.cram-item__reason {
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.cram-item__meta code {
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
 html.js-reveal [data-reveal] {
   opacity: 0;
   transform: translateY(18px);

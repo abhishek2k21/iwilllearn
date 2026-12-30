@@ -16,15 +16,17 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
- * Builds a ~30-minute interview cram plan from a user's quiz mistakes and
- * stale/incomplete chapters, falling back to high-yield backend topics when
- * no history exists yet.
+ * Builds an exact 30-minute interview cram plan ranked by:
+ * weak spot -> review due -> incomplete first, then fills any remaining
+ * minutes with the next unstarted chapters in syllabus order.
  */
 @Service
 public class CramService {
@@ -32,12 +34,33 @@ public class CramService {
     static final int TARGET_MINUTES = 30;
     private static final int STALE_DAYS = 7;
 
-    private static final List<StarterTopic> STARTER_TOPICS = List.of(
-            new StarterTopic("system-design", "caching", "Caching & Stampede Prevention", 6),
-            new StarterTopic("system-design", "consistent-hashing", "Consistent Hashing", 6),
-            new StarterTopic("spring", "h2-and-postgres", "HikariCP & Postgres Migrations", 6),
-            new StarterTopic("spring", "transactions", "Spring @Transactional Boundaries", 6),
-            new StarterTopic("system-design", "circuit-breaker", "Circuit Breakers & HALF_OPEN", 6)
+    private static final List<CatalogChapter> UNSTARTED_CATALOG = List.of(
+            new CatalogChapter("java-core", "what-is-java", "What Java Is"),
+            new CatalogChapter("java-core", "setup-hello-world", "Setup and Hello World"),
+            new CatalogChapter("java-core", "jdk-jre-jvm", "JDK, JRE, and the JVM"),
+            new CatalogChapter("java-core", "program-anatomy", "The Shape of a Program"),
+            new CatalogChapter("java-core", "variables", "Variables and Types"),
+            new CatalogChapter("java-core", "operators", "Operators"),
+            new CatalogChapter("java-core", "reading-input", "Reading Input"),
+            new CatalogChapter("java-core", "conditionals", "Conditionals"),
+            new CatalogChapter("java-core", "loops", "Loops"),
+            new CatalogChapter("java-core", "arrays", "Arrays"),
+            new CatalogChapter("java-core", "strings", "Strings"),
+            new CatalogChapter("java-core", "methods", "Methods"),
+            new CatalogChapter("java-core", "classes-and-objects", "Classes and Objects"),
+            new CatalogChapter("java-core", "lists", "Lists"),
+            new CatalogChapter("java-core", "maps", "Maps"),
+            new CatalogChapter("java-core", "streams", "Streams"),
+            new CatalogChapter("dsa", "arrays", "Arrays & Prefix Sums"),
+            new CatalogChapter("dsa", "two-pointers", "Two Pointers"),
+            new CatalogChapter("sql", "joins", "SQL Joins"),
+            new CatalogChapter("spring", "ioc-and-di", "IoC and Dependency Injection"),
+            new CatalogChapter("spring", "h2-and-postgres", "HikariCP & Postgres Migrations"),
+            new CatalogChapter("spring", "transactions", "Spring @Transactional Boundaries"),
+            new CatalogChapter("spring", "security-jwt", "Spring Security & JWT Rotation"),
+            new CatalogChapter("system-design", "caching", "Caching & Stampede Prevention"),
+            new CatalogChapter("system-design", "consistent-hashing", "Consistent Hashing"),
+            new CatalogChapter("system-design", "circuit-breaker", "Circuit Breakers & HALF_OPEN")
     );
 
     private final QuizAttemptRepository quizAttemptRepository;
@@ -62,50 +85,55 @@ public class CramService {
                 .getContent();
 
         Map<String, Candidate> candidates = new LinkedHashMap<>();
+        Set<String> touchedKeys = new HashSet<>();
         Instant now = clock.instant();
 
-        // Latest attempt per chapter determines quiz weakness.
+        // 1) Weak spots: latest quiz attempt per chapter determines quiz weakness (score 60..100).
         for (QuizAttempt attempt : attempts) {
             String key = key(attempt.getCourseSlug(), attempt.getChapterSlug());
+            touchedKeys.add(key);
             candidates.computeIfAbsent(key, k -> {
                 int wrong = Math.max(0, attempt.getTotal() - attempt.getScore());
                 if (wrong == 0) {
-                    return new Candidate(attempt.getCourseSlug(), attempt.getChapterSlug(), 0, 5, null);
+                    return new Candidate(attempt.getCourseSlug(), attempt.getChapterSlug(), 0, 5, null, null);
                 }
                 int wrongPct = (int) Math.round((wrong * 100.0) / Math.max(1, attempt.getTotal()));
                 int score = 60 + Math.min(40, wrongPct / 2);
                 int mins = wrongPct >= 50 ? 8 : 6;
-                String reason = String.format("Quiz weak spot (%d/%d correct)", attempt.getScore(), attempt.getTotal());
-                return new Candidate(attempt.getCourseSlug(), attempt.getChapterSlug(), score, mins, reason);
+                String reasonEn = String.format("Weak spot (%d/%d in quiz)", attempt.getScore(), attempt.getTotal());
+                String reasonHi = String.format("Weak spot (quiz me %d/%d)", attempt.getScore(), attempt.getTotal());
+                return new Candidate(attempt.getCourseSlug(), attempt.getChapterSlug(), score, mins, reasonEn, reasonHi);
             });
         }
 
+        // 2) Review due (score 50) -> 3) Incomplete (score 35..40) -> explicit NOT_STARTED (score 20).
         for (UserProgress row : progress) {
             String key = key(row.getCourseSlug(), row.getChapterSlug());
             Candidate existing = candidates.get(key);
             long ageDays = row.getUpdatedAt() == null ? 0 : Duration.between(row.getUpdatedAt(), now).toDays();
 
-            if (row.getStatus() == ProgressStatus.IN_PROGRESS) {
-                int boost = ageDays >= STALE_DAYS ? 45 : 35;
-                String reason = ageDays >= STALE_DAYS
-                        ? String.format("In-progress and stale (%d days ago)", ageDays)
-                        : "In-progress chapter";
+            if (row.getStatus() == ProgressStatus.DONE) {
+                touchedKeys.add(key);
+                if (ageDays >= STALE_DAYS) {
+                    candidates.merge(key,
+                            new Candidate(row.getCourseSlug(), row.getChapterSlug(),
+                                    50, 5, "Review due", "Revision baaki hai"),
+                            CramService::mergeCandidate);
+                } else if (existing != null && existing.score == 0) {
+                    candidates.put(key, existing);
+                }
+            } else if (row.getStatus() == ProgressStatus.IN_PROGRESS) {
+                touchedKeys.add(key);
+                int boost = ageDays >= STALE_DAYS ? 40 : 35;
                 candidates.merge(key,
-                        new Candidate(row.getCourseSlug(), row.getChapterSlug(), boost, 6, reason),
+                        new Candidate(row.getCourseSlug(), row.getChapterSlug(),
+                                boost, 6, "Incomplete chapter", "Adhura chapter"),
                         CramService::mergeCandidate);
             } else if (row.getStatus() == ProgressStatus.NOT_STARTED) {
                 candidates.merge(key,
-                        new Candidate(row.getCourseSlug(), row.getChapterSlug(), 25, 6, "Not started yet"),
+                        new Candidate(row.getCourseSlug(), row.getChapterSlug(),
+                                20, 6, "Next unstarted chapter", "Agla naya chapter"),
                         CramService::mergeCandidate);
-            } else if (row.getStatus() == ProgressStatus.DONE && ageDays >= STALE_DAYS) {
-                // Only revisit DONE chapters if they are stale (>7 days).
-                String reason = String.format("Completed %d days ago (refresh)", ageDays);
-                candidates.merge(key,
-                        new Candidate(row.getCourseSlug(), row.getChapterSlug(), 15, 5, reason),
-                        CramService::mergeCandidate);
-            } else if (existing != null && existing.score == 0) {
-                // DONE + recent + 100% quiz -> keep score 0 so it's excluded.
-                candidates.put(key, existing);
             }
         }
 
@@ -119,15 +147,18 @@ public class CramService {
                         humanizeSlug(c.chapterSlug),
                         c.estimatedMinutes,
                         c.score,
-                        c.reason))
+                        c.reasonEn,
+                        c.reasonHi))
                 .toList();
 
         List<CramItemResponse> selected = new ArrayList<>();
+        Set<String> selectedKeys = new HashSet<>();
         int totalMinutes = 0;
 
         for (CramItemResponse item : ranked) {
             if (totalMinutes + item.estimatedMinutes() <= TARGET_MINUTES) {
                 selected.add(item);
+                selectedKeys.add(key(item.courseSlug(), item.chapterSlug()));
                 totalMinutes += item.estimatedMinutes();
             }
             if (totalMinutes == TARGET_MINUTES) {
@@ -135,31 +166,54 @@ public class CramService {
             }
         }
 
-        if (selected.isEmpty()) {
-            for (StarterTopic topic : STARTER_TOPICS) {
-                if (totalMinutes + topic.minutes <= TARGET_MINUTES) {
-                    selected.add(new CramItemResponse(
-                            topic.courseSlug,
-                            topic.chapterSlug,
-                            topic.title,
-                            topic.minutes,
-                            10,
-                            "High-yield core topic (no weak spots recorded yet)"));
-                    totalMinutes += topic.minutes;
-                }
+        // 4) Fill remaining minutes up to 30/30 with the next unstarted chapters.
+        for (CatalogChapter topic : UNSTARTED_CATALOG) {
+            if (totalMinutes >= TARGET_MINUTES) {
+                break;
             }
+            String key = key(topic.courseSlug, topic.chapterSlug);
+            if (selectedKeys.contains(key) || touchedKeys.contains(key)) {
+                continue;
+            }
+            int mins = nextFillerMinutes(TARGET_MINUTES - totalMinutes);
+            selected.add(new CramItemResponse(
+                    topic.courseSlug,
+                    topic.chapterSlug,
+                    topic.title,
+                    mins,
+                    10,
+                    "Next unstarted chapter",
+                    "Agla naya chapter"));
+            selectedKeys.add(key);
+            totalMinutes += mins;
         }
 
         return new CramPlanResponse("api", TARGET_MINUTES, totalMinutes, selected);
     }
 
+    static int nextFillerMinutes(int remaining) {
+        if (remaining <= 6) {
+            return remaining;
+        }
+        if (remaining - 6 < 3) {
+            return remaining - 3;
+        }
+        return 6;
+    }
+
     private static Candidate mergeCandidate(Candidate a, Candidate b) {
         int combined = Math.min(100, a.score + b.score);
-        String reason = a.reason != null && b.reason != null
-                ? a.reason + " + " + b.reason
-                : (a.reason != null ? a.reason : b.reason);
+        String reasonEn = joinReason(a.reasonEn, b.reasonEn);
+        String reasonHi = joinReason(a.reasonHi, b.reasonHi);
         int mins = Math.max(a.estimatedMinutes, b.estimatedMinutes);
-        return new Candidate(a.courseSlug, a.chapterSlug, combined, mins, reason);
+        return new Candidate(a.courseSlug, a.chapterSlug, combined, mins, reasonEn, reasonHi);
+    }
+
+    private static String joinReason(String first, String second) {
+        if (first != null && second != null) {
+            return first.equals(second) ? first : first + " · " + second;
+        }
+        return first != null ? first : second;
     }
 
     private static String key(String courseSlug, String chapterSlug) {
@@ -183,8 +237,9 @@ public class CramService {
             String chapterSlug,
             int score,
             int estimatedMinutes,
-            String reason
+            String reasonEn,
+            String reasonHi
     ) {}
 
-    private record StarterTopic(String courseSlug, String chapterSlug, String title, int minutes) {}
+    private record CatalogChapter(String courseSlug, String chapterSlug, String title) {}
 }

@@ -1978,17 +1978,54 @@
     var rootPrefix = cramRoot.getAttribute("data-root") || "../";
     var indexUrl = cramRoot.getAttribute("data-index") || "../search-index.json";
 
-    function renderCramPlan(plan, sourceLabel) {
-      if (sourceEl) sourceEl.textContent = "Source: " + sourceLabel;
+    function reasonHiFromEn(reasonEn) {
+      var text = String(reasonEn || "");
+      if (!text) return "";
+      return text
+        .replace(/Weak spot \((\d+\/\d+) in quiz\)/g, "Weak spot (quiz me $1)")
+        .replace(/Review due/g, "Revision baaki hai")
+        .replace(/Incomplete chapter/g, "Adhura chapter")
+        .replace(/Next unstarted chapter/g, "Agla naya chapter");
+    }
+
+    function nextCramFillerMinutes(remaining) {
+      if (remaining <= 6) return remaining;
+      if (remaining - 6 < 3) return remaining - 3;
+      return 6;
+    }
+
+    function renderCramPlan(plan, sourceEn, sourceHi) {
+      var target = plan.targetMinutes || 30;
+      var total = plan.totalMinutes || 0;
+      var count = plan.items ? plan.items.length : 0;
+      if (sourceEl) {
+        sourceEl.innerHTML = '<span class="lang-hi">Source: ' + esc(sourceHi || sourceEn) +
+          '</span><span class="lang-en">Source: ' + esc(sourceEn) + "</span>";
+      }
       if (summaryEl) {
-        summaryEl.textContent = "Planned " + plan.totalMinutes + " / " + (plan.targetMinutes || 30) + " min (" + plan.items.length + " topic" + (plan.items.length === 1 ? "" : "s") + ")";
+        summaryEl.innerHTML = '<strong class="cram-summary__pill">' + esc(String(total)) + " / " + esc(String(target)) + " min</strong> " +
+          '<span class="lang-hi">ka poora plan (' + esc(String(count)) + " chapter" + (count === 1 ? "" : "s") + ')</span>' +
+          '<span class="lang-en">planned (' + esc(String(count)) + " topic" + (count === 1 ? "" : "s") + ")</span>";
       }
       if (!listEl) return;
-      listEl.innerHTML = plan.items.map(function (item) {
+      listEl.innerHTML = (plan.items || []).map(function (item) {
         var href = rootPrefix + "course/" + encodeURIComponent(item.courseSlug) + "/" + encodeURIComponent(item.chapterSlug) + "/";
-        return '<li><a href="' + esc(href) + '"><strong>' + esc(item.title) + "</strong></a> — " +
-          esc(String(item.estimatedMinutes)) + " min · <code>" + esc(item.courseSlug) + "/" + esc(item.chapterSlug) + "</code><br>" +
-          '<span class="muted">' + esc(item.reason || "") + "</span></li>";
+        var titleEn = item.title || item.chapterSlug;
+        var titleHi = item.titleHi || titleEn;
+        var rEn = item.reason || "Next unstarted chapter";
+        var rHi = item.reasonHi || reasonHiFromEn(rEn);
+        return '<li class="cram-item" data-glow>' +
+          '<a class="cram-item__link" href="' + esc(href) + '">' +
+            '<span class="cram-item__top">' +
+              '<strong><span class="lang-hi">' + esc(titleHi) + '</span><span class="lang-en">' + esc(titleEn) + "</span></strong>" +
+              '<span class="cram-item__mins">' + esc(String(item.estimatedMinutes)) + " min</span>" +
+            "</span>" +
+            '<span class="cram-item__meta">' +
+              '<span class="cram-item__reason"><span class="lang-hi">' + esc(rHi) + '</span><span class="lang-en">' + esc(rEn) + "</span></span>" +
+              '<code>' + esc(item.courseSlug + "/" + item.chapterSlug) + "</code>" +
+            "</span>" +
+          "</a>" +
+        "</li>";
       }).join("");
     }
 
@@ -1999,7 +2036,6 @@
     //   learn-done:          ["course/slug", ...]
     //   learn-sr:            { "course/slug": { stage, lastAt, dueAt } }  (1-3-7d review)
     //   learn-progress:      { key: { courseSlug, chapterSlug, status, title? } }
-    //                        (nothing writes this today; read if present for forward compat)
     function computeLocalPlan(indexItems) {
       function readLocal(key, fallback) {
         try {
@@ -2010,15 +2046,58 @@
         }
       }
 
-      var titles = {};
+      var titlesEn = {};
+      var titlesHi = {};
+      var catalog = [];
+      var seenCatalog = {};
       if (Array.isArray(indexItems)) {
         indexItems.forEach(function (item) {
-          if (item && item.url) titles[item.url] = item.titleEn || item.title || "";
+          if (!item || typeof item.url !== "string") return;
+          titlesEn[item.url] = item.titleEn || item.title || "";
+          titlesHi[item.url] = item.title || item.titleEn || "";
+          var m = item.url.match(/^course\/([^/]+)\/([^/]+)\/$/);
+          if (m) {
+            var cKey = m[1] + "/" + m[2];
+            if (!seenCatalog[cKey]) {
+              seenCatalog[cKey] = true;
+              catalog.push({
+                courseSlug: m[1],
+                chapterSlug: m[2],
+                title: item.titleEn || item.title || m[2],
+                titleHi: item.title || item.titleEn || m[2]
+              });
+            }
+          }
         });
       }
-      function titleFor(courseSlug, chapterSlug, fallbackTitle) {
-        return titles["course/" + courseSlug + "/" + chapterSlug + "/"] ||
+
+      var fallbackCatalog = [
+        { courseSlug: "java-core", chapterSlug: "what-is-java", title: "What Java Is", titleHi: "Java kya hai" },
+        { courseSlug: "java-core", chapterSlug: "setup-hello-world", title: "Setup and Hello World", titleHi: "Setup aur Hello World" },
+        { courseSlug: "java-core", chapterSlug: "jdk-jre-jvm", title: "JDK, JRE, and the JVM", titleHi: "JDK, JRE, aur JVM" },
+        { courseSlug: "java-core", chapterSlug: "program-anatomy", title: "The Shape of a Program", titleHi: "Program ka Structure" },
+        { courseSlug: "java-core", chapterSlug: "variables", title: "Variables and Types", titleHi: "Variables aur Types" },
+        { courseSlug: "java-core", chapterSlug: "operators", title: "Operators", titleHi: "Operators" },
+        { courseSlug: "system-design", chapterSlug: "caching", title: "Caching & Stampede Prevention", titleHi: "Caching aur Stampede" },
+        { courseSlug: "spring", chapterSlug: "transactions", title: "Spring @Transactional", titleHi: "Spring @Transactional" },
+        { courseSlug: "sql", chapterSlug: "joins", title: "SQL Joins", titleHi: "SQL Joins" },
+        { courseSlug: "dsa", chapterSlug: "arrays", title: "Arrays", titleHi: "Arrays" }
+      ];
+      fallbackCatalog.forEach(function (fc) {
+        var cKey = fc.courseSlug + "/" + fc.chapterSlug;
+        if (!seenCatalog[cKey]) {
+          seenCatalog[cKey] = true;
+          catalog.push(fc);
+        }
+      });
+
+      function titleForEn(courseSlug, chapterSlug, fallbackTitle) {
+        return titlesEn["course/" + courseSlug + "/" + chapterSlug + "/"] ||
           fallbackTitle || chapterSlug.replace(/-/g, " ");
+      }
+      function titleForHi(courseSlug, chapterSlug, fallbackTitle) {
+        return titlesHi["course/" + courseSlug + "/" + chapterSlug + "/"] ||
+          fallbackTitle || titleForEn(courseSlug, chapterSlug);
       }
       function splitId(id) {
         if (typeof id !== "string") return null;
@@ -2028,36 +2107,57 @@
       }
 
       var done = {};
-      readDone().forEach(function (id) { done[id] = true; });
+      var touched = {};
+      readDone().forEach(function (id) {
+        done[id] = true;
+        touched[id] = true;
+      });
 
       var candidates = {};
-      function addCandidate(courseSlug, chapterSlug, fields) {
+      function mergeCandidate(courseSlug, chapterSlug, fields) {
         if (!courseSlug || !chapterSlug) return;
         var key = courseSlug + "/" + chapterSlug;
         var prev = candidates[key];
-        if (prev && prev.priorityScore >= fields.priorityScore) return;
+        if (!prev) {
+          candidates[key] = {
+            courseSlug: courseSlug,
+            chapterSlug: chapterSlug,
+            title: titleForEn(courseSlug, chapterSlug, fields.title),
+            titleHi: titleForHi(courseSlug, chapterSlug, fields.titleHi || fields.title),
+            estimatedMinutes: fields.estimatedMinutes,
+            priorityScore: fields.priorityScore,
+            reason: fields.reason,
+            reasonHi: fields.reasonHi
+          };
+          return;
+        }
+        var combined = Math.min(100, prev.priorityScore + fields.priorityScore);
         candidates[key] = {
           courseSlug: courseSlug,
           chapterSlug: chapterSlug,
-          title: titleFor(courseSlug, chapterSlug, fields.title),
-          estimatedMinutes: fields.estimatedMinutes,
-          priorityScore: fields.priorityScore,
-          reason: fields.reason
+          title: prev.title,
+          titleHi: prev.titleHi,
+          estimatedMinutes: Math.max(prev.estimatedMinutes, fields.estimatedMinutes),
+          priorityScore: combined,
+          reason: prev.reason === fields.reason ? prev.reason : prev.reason + " · " + fields.reason,
+          reasonHi: prev.reasonHi === fields.reasonHi ? prev.reasonHi : prev.reasonHi + " · " + fields.reasonHi
         };
       }
       function addWeak(courseSlug, chapterSlug, score, total, title) {
         var wrong = Math.max(0, total - score);
+        touched[courseSlug + "/" + chapterSlug] = true;
         if (!wrong || total <= 0) return;
         var wrongPct = Math.round((wrong * 100) / total);
-        addCandidate(courseSlug, chapterSlug, {
+        mergeCandidate(courseSlug, chapterSlug, {
           title: title,
           estimatedMinutes: wrongPct >= 50 ? 8 : 6,
           priorityScore: 60 + Math.min(40, Math.floor(wrongPct / 2)),
-          reason: "Local quiz weak spot (" + score + "/" + total + " correct)"
+          reason: "Weak spot (" + score + "/" + total + " in quiz)",
+          reasonHi: "Weak spot (quiz me " + score + "/" + total + ")"
         });
       }
 
-      // Quiz attempts: current object format, plus legacy array format.
+      // 1) Weak spots (score 60..100)
       var attempts = readLocal("learn-quiz-attempts", {});
       var scores = readLocal("learn-quiz-scores", {});
       if (Array.isArray(attempts)) {
@@ -2078,6 +2178,7 @@
           if (!parts || !attempt || !attempt.answered || typeof attempt.answered !== "object") return;
           var answeredIdx = Object.keys(attempt.answered);
           if (!answeredIdx.length) return;
+          touched[id] = true;
           var correct = answeredIdx.filter(function (idx) {
             return attempt.answered[idx] && attempt.answered[idx].ok === true;
           }).length;
@@ -2086,32 +2187,33 @@
           if (correct < total) {
             addWeak(parts.courseSlug, parts.chapterSlug, correct, total);
           } else if (!done[id] && answeredIdx.length >= (recordedTotal || 3)) {
-            // Quiz fully passed but chapter not ticked done: finish it off.
-            addCandidate(parts.courseSlug, parts.chapterSlug, {
+            mergeCandidate(parts.courseSlug, parts.chapterSlug, {
               estimatedMinutes: 6,
               priorityScore: 35,
-              reason: "Quiz passed locally, chapter not marked done"
+              reason: "Incomplete chapter",
+              reasonHi: "Adhura chapter"
             });
           }
         });
       }
 
-      // Spaced-repetition reviews that are due (1-3-7d plan). Applies even to
-      // done chapters: review is the point. Weak spots above outrank it.
+      // 2) Review due (spaced-repetition 1-3-7d dueAt <= now, score 50)
       var sr = readSr();
       var now = Date.now();
       Object.keys(sr).forEach(function (id) {
         var parts = splitId(id);
         var entry = sr[id];
         if (!parts || !entry || typeof entry.dueAt !== "number" || entry.dueAt > now) return;
-        addCandidate(parts.courseSlug, parts.chapterSlug, {
-          estimatedMinutes: 6,
+        touched[id] = true;
+        mergeCandidate(parts.courseSlug, parts.chapterSlug, {
+          estimatedMinutes: 5,
           priorityScore: 50,
-          reason: "1-3-7d spaced review due"
+          reason: "Review due",
+          reasonHi: "Revision baaki hai"
         });
       });
 
-      // learn-progress, if anything ever writes it. Done chapters excluded.
+      // 3) Incomplete / Not started from learn-progress (score 35 / 20)
       var localProgress = readLocal("learn-progress", {});
       if (localProgress && typeof localProgress === "object" && !Array.isArray(localProgress)) {
         Object.keys(localProgress).forEach(function (key) {
@@ -2120,43 +2222,68 @@
           var parts = entry.courseSlug && entry.chapterSlug
             ? { courseSlug: entry.courseSlug, chapterSlug: entry.chapterSlug }
             : splitId(key);
-          if (!parts || done[parts.courseSlug + "/" + parts.chapterSlug]) return;
-          if (entry.status === "IN_PROGRESS" || entry.status === "NOT_STARTED") {
-            addCandidate(parts.courseSlug, parts.chapterSlug, {
+          if (!parts) return;
+          var fullId = parts.courseSlug + "/" + parts.chapterSlug;
+          if (entry.status === "DONE" || done[fullId]) {
+            touched[fullId] = true;
+            return;
+          }
+          if (entry.status === "IN_PROGRESS") {
+            touched[fullId] = true;
+            mergeCandidate(parts.courseSlug, parts.chapterSlug, {
               title: entry.title,
               estimatedMinutes: 6,
-              priorityScore: entry.status === "IN_PROGRESS" ? 35 : 25,
-              reason: entry.status === "IN_PROGRESS" ? "In-progress locally" : "Not started yet"
+              priorityScore: 35,
+              reason: "Incomplete chapter",
+              reasonHi: "Adhura chapter"
+            });
+          } else if (entry.status === "NOT_STARTED") {
+            mergeCandidate(parts.courseSlug, parts.chapterSlug, {
+              title: entry.title,
+              estimatedMinutes: 6,
+              priorityScore: 20,
+              reason: "Next unstarted chapter",
+              reasonHi: "Agla naya chapter"
             });
           }
         });
       }
 
       var ranked = Object.keys(candidates).map(function (k) { return candidates[k]; })
-        .sort(function (a, b) { return b.priorityScore - a.priorityScore; });
+        .sort(function (a, b) {
+          if (b.priorityScore !== a.priorityScore) return b.priorityScore - a.priorityScore;
+          return a.chapterSlug.localeCompare(b.chapterSlug);
+        });
 
       var selected = [];
+      var selectedKeys = {};
       var totalMinutes = 0;
       ranked.forEach(function (item) {
         if (totalMinutes + item.estimatedMinutes <= 30) {
           selected.push(item);
+          selectedKeys[item.courseSlug + "/" + item.chapterSlug] = true;
           totalMinutes += item.estimatedMinutes;
         }
       });
 
-      if (!selected.length) {
-        var defaults = [
-          { courseSlug: "system-design", chapterSlug: "caching", title: "Caching & Stampede Prevention", estimatedMinutes: 6, reason: "High-yield core topic (no local weak spots yet)" },
-          { courseSlug: "system-design", chapterSlug: "consistent-hashing", title: "Consistent Hashing", estimatedMinutes: 6, reason: "High-yield core topic (no local weak spots yet)" },
-          { courseSlug: "spring", chapterSlug: "h2-and-postgres", title: "HikariCP & Postgres Migrations", estimatedMinutes: 6, reason: "High-yield core topic (no local weak spots yet)" },
-          { courseSlug: "spring", chapterSlug: "transactions", title: "Spring @Transactional Boundaries", estimatedMinutes: 6, reason: "High-yield core topic (no local weak spots yet)" },
-          { courseSlug: "system-design", chapterSlug: "circuit-breaker", title: "Circuit Breakers & HALF_OPEN", estimatedMinutes: 6, reason: "High-yield core topic (no local weak spots yet)" }
-        ];
-        defaults.forEach(function (d) {
-          d.title = titleFor(d.courseSlug, d.chapterSlug, d.title);
+      // 4) Fill remaining minutes to exact 30 / 30 with next unstarted chapters in syllabus order
+      for (var ci = 0; ci < catalog.length && totalMinutes < 30; ci++) {
+        var ch = catalog[ci];
+        var chKey = ch.courseSlug + "/" + ch.chapterSlug;
+        if (selectedKeys[chKey] || touched[chKey]) continue;
+        var mins = nextCramFillerMinutes(30 - totalMinutes);
+        selected.push({
+          courseSlug: ch.courseSlug,
+          chapterSlug: ch.chapterSlug,
+          title: ch.title,
+          titleHi: ch.titleHi,
+          estimatedMinutes: mins,
+          priorityScore: 10,
+          reason: "Next unstarted chapter",
+          reasonHi: "Agla naya chapter"
         });
-        selected = defaults;
-        totalMinutes = 30;
+        selectedKeys[chKey] = true;
+        totalMinutes += mins;
       }
 
       return { source: "local", targetMinutes: 30, totalMinutes: totalMinutes, items: selected };
@@ -2168,12 +2295,12 @@
       token = localStorage.getItem("iwilllearn-token") || "";
     } catch (_e) {}
 
-    function fallbackLocal(reasonLabel) {
+    function fallbackLocal(reasonEn, reasonHi) {
       fetch(indexUrl)
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; })
         .then(function (items) {
-          renderCramPlan(computeLocalPlan(items), reasonLabel);
+          renderCramPlan(computeLocalPlan(items), reasonEn, reasonHi);
         });
     }
 
@@ -2186,13 +2313,13 @@
           return res.json();
         })
         .then(function (plan) {
-          renderCramPlan(plan, "Live API (/api/v1/cram)");
+          renderCramPlan(plan, "Live API (/api/v1/cram)", "Live API (/api/v1/cram)");
         })
         .catch(function () {
-          fallbackLocal("Local Browser Storage (API unreachable — offline fallback)");
+          fallbackLocal("Local Browser Storage (API unreachable)", "Local Browser Storage (API uplabdh nahi)");
         });
     } else {
-      fallbackLocal("Local Browser Storage (offline fallback)");
+      fallbackLocal("Local Browser Storage", "Local Browser Storage");
     }
   }
 
