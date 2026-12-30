@@ -19,6 +19,15 @@ spring:
     active: ${SPRING_PROFILES_ACTIVE:local}
   lifecycle:
     timeout-per-shutdown-phase: 30s
+  mvc:
+    async:
+      request-timeout: ${API_REQUEST_TIMEOUT:15s}
+  transaction:
+    default-timeout: ${TX_DEFAULT_TIMEOUT:10s}
+  http:
+    client:
+      connect-timeout: ${HTTP_CLIENT_CONNECT_TIMEOUT:5s}
+      read-timeout: ${HTTP_CLIENT_READ_TIMEOUT:10s}
 
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/iwilllearn}
@@ -29,6 +38,9 @@ spring:
       maximum-pool-size: ${DB_POOL_SIZE:10}
       minimum-idle: 2
       connection-timeout: 10000
+      validation-timeout: 3000
+      idle-timeout: 300000
+      max-lifetime: 1800000
       pool-name: iwilllearn-hikari
 
   jpa:
@@ -38,6 +50,10 @@ spring:
     open-in-view: false
     show-sql: false
     properties:
+      jakarta:
+        persistence:
+          query:
+            timeout: ${DB_QUERY_TIMEOUT_MS:5000}
       hibernate:
         format_sql: false
         jdbc:
@@ -54,7 +70,8 @@ spring:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}
       password: ${REDIS_PASSWORD:}
-      timeout: 2s
+      connect-timeout: ${REDIS_CONNECT_TIMEOUT:2s}
+      timeout: ${REDIS_TIMEOUT:2s}
       lettuce:
         pool:
           max-active: 16
@@ -96,6 +113,13 @@ server:
   port: ${SERVER_PORT:8080}
   shutdown: graceful
   forward-headers-strategy: framework
+  tomcat:
+    connection-timeout: ${SERVER_CONNECTION_TIMEOUT:5s}
+    keep-alive-timeout: ${SERVER_KEEP_ALIVE_TIMEOUT:20s}
+    max-swallow-size: 2MB
+    threads:
+      max: ${SERVER_TOMCAT_MAX_THREADS:50}
+      min-spare: 4
   compression:
     enabled: true
   error:
@@ -118,6 +142,13 @@ management:
   metrics:
     tags:
       application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      percentiles:
+        http.server.requests: 0.5,0.95,0.99
+      slo:
+        http.server.requests: 25ms,50ms,100ms,250ms,500ms,1s,2s,5s
 
 info:
   app:
@@ -145,6 +176,11 @@ app:
   auth:
     cookie-secure: ${AUTH_COOKIE_SECURE:true}     # false only for plain-http local dev
     cookie-same-site: ${AUTH_COOKIE_SAME_SITE:Lax} # None only if frontend is cross-site (+ CSRF defense, see SecurityConfig)
+    argon2:
+      # OWASP Argon2id baseline tuned for 1 GB VM limits (19 MiB, t=2, p=1).
+      memory-kb: ${ARGON2_MEMORY_KB:19456}
+      iterations: ${ARGON2_ITERATIONS:2}
+      parallelism: ${ARGON2_PARALLELISM:1}
   jwt:
     # MUST be overridden in prod. HS256 needs >= 32 bytes of key material.
     # Generate: openssl rand -base64 48

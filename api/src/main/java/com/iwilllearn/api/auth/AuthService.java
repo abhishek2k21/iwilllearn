@@ -24,19 +24,16 @@ import java.util.UUID;
 @Service
 public class AuthService {
 
-    /**
-     * A real BCrypt hash of a throwaway password. Login attempts for
-     * unknown / OAuth-only accounts still run one BCrypt comparison
-     * against it, so response timing does not reveal whether the email
-     * is registered.
-     */
-    private static final String DUMMY_PASSWORD_HASH =
-            "$2b$12$ChxRB5SusA/Rv1KBDKn8ouOEQVHWSz9di9jAWnodp1WNDfxpueyMu";
-
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final RefreshTokenService refreshTokenService;
+    /**
+     * Real encoded hash generated at startup with the active PasswordEncoder
+     * (Argon2id) so unknown-email / OAuth-only login attempts spend identical
+     * CPU/memory work and do not leak account existence via response timing.
+     */
+    private final String dummyPasswordHash;
 
     public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder,
                        JwtService jwtService, RefreshTokenService refreshTokenService) {
@@ -44,6 +41,7 @@ public class AuthService {
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
         this.refreshTokenService = refreshTokenService;
+        this.dummyPasswordHash = passwordEncoder.encode("timing-guard-do-not-use-iwilllearn");
     }
 
     /** Tokens for one authenticated session; raw refresh token goes only into the cookie. */
@@ -77,12 +75,26 @@ public class AuthService {
         User user = userRepository.findByEmailIgnoreCase(email).orElse(null);
         String hashToCheck = user != null && user.getPasswordHash() != null
                 ? user.getPasswordHash()
-                : DUMMY_PASSWORD_HASH;
+                : dummyPasswordHash;
         boolean passwordMatches = passwordEncoder.matches(request.password(), hashToCheck);
         if (user == null || user.getPasswordHash() == null || !passwordMatches || !user.isEnabled()) {
             throw new InvalidCredentialsException();
         }
+        if (needsPasswordUpgrade(user.getPasswordHash())) {
+            user.setPasswordHash(passwordEncoder.encode(request.password()));
+            userRepository.save(user);
+        }
         return startSession(user);
+    }
+
+    private boolean needsPasswordUpgrade(String encodedPassword) {
+        if (encodedPassword == null) {
+            return false;
+        }
+        if (!encodedPassword.startsWith("{argon2id}") && !encodedPassword.startsWith("{argon2}")) {
+            return true;
+        }
+        return passwordEncoder.upgradeEncoding(encodedPassword);
     }
 
     /**

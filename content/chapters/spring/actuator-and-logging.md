@@ -99,11 +99,11 @@ Poora `pom.xml` yeh hai — copy karke is chapter ka code chalega. Parent Boot 4
 
 Is repo ke `api/` backend mein exposure list asal mein aisi dikhti hai — health ke saath info, metrics, prometheus, aur details band.
 
-:::code-ref api/src/main/resources/application.yml#L105-L118 "include: health"
+:::code-ref api/src/main/resources/application.yml#L129-L150 "include: health"
 
 Aur security config mein health/info public hain, baaki saare actuator endpoints sirf ADMIN ke liye.
 
-:::code-ref api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L124-L131 "/actuator/**"
+:::code-ref api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L145-L152 "/actuator/**"
 
 Health body ka version farq yaad rakho. Course Boot 4.2.0 mein body hai `{"groups":["liveness","readiness"],"status":"UP"}` — details band hon tab bhi probe groups dikhte hain. Interview baseline Boot 3.x mein aam body sirf `{"status":"UP"}` hoti hai; groups tab aate hain jab probes enable hon. Isliye test mein poori string lock mat karo, `status` field assert karo — version badalte hi string badal jaayegi. `liveness` matlab process zinda hai, `readiness` matlab ab traffic le sakta hai.
 

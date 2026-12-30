@@ -1091,7 +1091,18 @@
       var tokens = expandSearchTokens(query).filter(function (word) {
         return word.length > 1;
       });
+      var trimmedQ = query.trim();
       if (!tokens.length) {
+        if (trimmedQ.length >= 2) {
+          headerResults.innerHTML =
+            '<p class="header-results__empty">' +
+            '<span class="lang-hi">"' + esc(trimmedQ) + '" ke liye koi note nahi mila — <code>HashMap</code>, <code>JWT</code>, ya <code>SQL</code> try karo.</span>' +
+            '<span class="lang-en">No notes found for "' + esc(trimmedQ) + '" — try <code>HashMap</code>, <code>JWT</code>, or <code>SQL</code>.</span>' +
+            "</p>";
+          headerResults.hidden = false;
+          headerInput.setAttribute("aria-expanded", "true");
+          return;
+        }
         closeHeaderResults();
         return;
       }
@@ -1105,7 +1116,8 @@
       if (!ranked.length) {
         headerResults.innerHTML =
           '<p class="header-results__empty">' +
-          esc(english ? 'No results for "' + query.trim() + '"' : 'Koi result nahi mila: "' + query.trim() + '"') +
+          '<span class="lang-hi">"' + esc(trimmedQ) + '" ke liye koi note nahi mila — <code>HashMap</code>, <code>JWT</code>, ya <code>SQL</code> try karo.</span>' +
+          '<span class="lang-en">No notes found for "' + esc(trimmedQ) + '" — try <code>HashMap</code>, <code>JWT</code>, or <code>SQL</code>.</span>' +
           "</p>";
         headerResults.hidden = false;
         headerInput.setAttribute("aria-expanded", "true");
@@ -1138,8 +1150,16 @@
         .catch(function () { headerLoading = false; });
     }
 
+    var SEARCH_DEBOUNCE_MS = 120;
+    var headerDebounceTimer = null;
+
     headerSearch.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (headerDebounceTimer) {
+        window.clearTimeout(headerDebounceTimer);
+        headerDebounceTimer = null;
+      }
+      showHeader(headerInput.value || "");
       var opts = headerResults.querySelectorAll("a[role='option']");
       var target = activeIdx >= 0 && opts[activeIdx] ? opts[activeIdx] : opts[0];
       if (target && target.href) {
@@ -1153,8 +1173,18 @@
 
     headerInput.addEventListener("focus", loadHeader);
     headerInput.addEventListener("input", function () {
+      var val = headerInput.value || "";
+      if (headerClear) headerClear.hidden = !val;
       loadHeader();
-      showHeader(headerInput.value || "");
+      if (headerDebounceTimer) window.clearTimeout(headerDebounceTimer);
+      if (!val.trim()) {
+        closeHeaderResults();
+        return;
+      }
+      headerDebounceTimer = window.setTimeout(function () {
+        headerDebounceTimer = null;
+        showHeader(headerInput.value || "");
+      }, SEARCH_DEBOUNCE_MS);
     });
     headerInput.addEventListener("keydown", function (event) {
       var opts = headerResults.querySelectorAll("a[role='option']");
@@ -1167,6 +1197,10 @@
         activeIdx = activeIdx <= 0 ? opts.length - 1 : activeIdx - 1;
         paintActiveOption();
       } else if (event.key === "Escape") {
+        if (headerDebounceTimer) {
+          window.clearTimeout(headerDebounceTimer);
+          headerDebounceTimer = null;
+        }
         closeHeaderResults();
         headerSearch.classList.remove("is-open");
         if (headerToggle) headerToggle.setAttribute("aria-expanded", "false");
@@ -1175,6 +1209,10 @@
     });
     if (headerClear) {
       headerClear.addEventListener("click", function () {
+        if (headerDebounceTimer) {
+          window.clearTimeout(headerDebounceTimer);
+          headerDebounceTimer = null;
+        }
         headerInput.value = "";
         closeHeaderResults();
         headerClear.hidden = true;
@@ -1292,6 +1330,25 @@
         return;
       }
 
+      if (!matched.length) {
+        var displayQ = query.trim();
+        status.textContent = english
+          ? '0 results for "' + displayQ + '"'
+          : '"' + displayQ + '" ke liye 0 nateeje';
+        var suggestions = ["HashMap", "Spring Boot", "Binary Search", "SQL Joins", "System Design", "tag:jvm"];
+        var chips = suggestions.map(function (term) {
+          return '<button type="button" class="search-empty__chip" data-search-suggest="' + esc(term) + '">' + esc(term) + "</button>";
+        }).join("");
+        results.innerHTML =
+          '<li class="search-empty">' +
+          '<strong class="search-empty__title"><span class="lang-hi">"' + esc(displayQ) + '" ke liye koi note nahi mila</span><span class="lang-en">No notes found for "' + esc(displayQ) + '"</span></strong>' +
+          '<p class="search-empty__sub muted"><span class="lang-hi">Spelling check karo, chhota keyword likho, ya in topics se shuru karo:</span><span class="lang-en">Check the spelling, try a shorter keyword, or start with one of these topics:</span></p>' +
+          '<div class="search-empty__chips">' + chips + "</div>" +
+          '<p class="search-empty__more"><a class="btn btn--ghost" href="' + esc(rootUrl + "course/") + '"><span class="lang-hi">Saare courses dekho →</span><span class="lang-en">Browse all courses →</span></a></p>' +
+          "</li>";
+        return;
+      }
+
       status.textContent = english
         ? matched.length + (matched.length === 1 ? " result" : " results")
         : matched.length + " nateeje";
@@ -1339,13 +1396,35 @@
       render(input ? input.value : "");
     };
 
+    var searchPageDebounceTimer = null;
+    if (results) {
+      results.addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-search-suggest]");
+        if (!btn || !input) return;
+        if (searchPageDebounceTimer) {
+          window.clearTimeout(searchPageDebounceTimer);
+          searchPageDebounceTimer = null;
+        }
+        input.value = btn.getAttribute("data-search-suggest") || "";
+        render(input.value);
+        input.focus();
+      });
+    }
     if (input) {
       input.addEventListener("input", function () {
-        render(input.value);
+        if (searchPageDebounceTimer) window.clearTimeout(searchPageDebounceTimer);
+        searchPageDebounceTimer = window.setTimeout(function () {
+          searchPageDebounceTimer = null;
+          render(input.value);
+        }, 120);
       });
     }
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (searchPageDebounceTimer) {
+        window.clearTimeout(searchPageDebounceTimer);
+        searchPageDebounceTimer = null;
+      }
       if (input) render(input.value);
     });
   }

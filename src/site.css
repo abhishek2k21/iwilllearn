@@ -816,6 +816,56 @@ main,
   padding: 0.65rem 0.75rem;
   color: var(--muted);
   font-size: 0.9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.search-empty {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 1.2rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-raise);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.search-empty__title {
+  display: block;
+  font-size: 1.05rem;
+  margin: 0 0 0.35rem;
+  overflow-wrap: anywhere;
+}
+.search-empty__sub {
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.search-empty__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.95rem;
+}
+.search-empty__chip {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.search-empty__chip:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+}
+.search-empty__more {
+  margin: 0;
 }
 .tick {
   display: inline-flex;

@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=9b7f5966">
+  <link rel="stylesheet" href="../../../assets/site.css?v=19f9566c">
   
 </head>
 <body>
@@ -219,7 +219,7 @@
 <h3 id="hi-sirf-health-kholo"><a href="#hi-sirf-health-kholo" tabindex="-1">Sirf health kholo</a></h3>
 <p><code>management.endpoints.web.exposure.include=health</code> ka matlab HTTP par sirf health khula hai. Classpath par hone se endpoint khul nahi jaata; include list mein na ho toh URL <code>404</code> deta hai. <code>show-details=never</code> andar ki details chhupata hai.</p>
 <p>Is repo ke <code>api/</code> backend mein exposure list asal mein aisi dikhti hai — health ke saath info, metrics, prometheus, aur details band.</p>
-<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/resources/application.yml#L105-L118">api/src/main/resources/application.yml:L105–L118</a><span class="code__lang">YAML</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>management:
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/resources/application.yml#L129-L150">api/src/main/resources/application.yml:L129–L150</a><span class="code__lang">YAML</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>management:
   endpoints:
     web:
       exposure:
@@ -232,9 +232,17 @@
   info:
     env:
       enabled: true
-  metrics:</code></pre></figure>
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      percentiles:
+        http.server.requests: 0.5,0.95,0.99
+      slo:</code></pre></figure>
 <p>Aur security config mein health/info public hain, baaki saare actuator endpoints sirf ADMIN ke liye.</p>
-<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L124-L131">api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java:L124–L131</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>                .authorizeHttpRequests(authorize -&gt; authorize
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L145-L152">api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java:L145–L152</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>                .authorizeHttpRequests(authorize -&gt; authorize
                         <span class="tok-c">// Liveness/readiness + build info: public.</span>
                         .requestMatchers(<span class="tok-s">&quot;/actuator/health&quot;</span>, <span class="tok-s">&quot;/actuator/health/**&quot;</span>,
                                 <span class="tok-s">&quot;/actuator/info&quot;</span>).permitAll()
@@ -620,7 +628,7 @@ Meera
 <h3 id="en-expose-only-health"><a href="#en-expose-only-health" tabindex="-1">Expose only health</a></h3>
 <p><code>management.endpoints.web.exposure.include=health</code> means only health is open over HTTP. Being on the classpath does not open an endpoint; if it is not in the include list, the URL returns <code>404</code>. <code>show-details=never</code> hides the inner details.</p>
 <p>In this repo's <code>api/</code> backend the exposure list really looks like this — health plus info, metrics, prometheus, with details off.</p>
-<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/resources/application.yml#L105-L118">api/src/main/resources/application.yml:L105–L118</a><span class="code__lang">YAML</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>management:
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/resources/application.yml#L129-L150">api/src/main/resources/application.yml:L129–L150</a><span class="code__lang">YAML</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>management:
   endpoints:
     web:
       exposure:
@@ -633,9 +641,17 @@ Meera
   info:
     env:
       enabled: true
-  metrics:</code></pre></figure>
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      percentiles:
+        http.server.requests: 0.5,0.95,0.99
+      slo:</code></pre></figure>
 <p>And in the security config, health/info are public while every other actuator endpoint is ADMIN only.</p>
-<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L124-L131">api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java:L124–L131</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>                .authorizeHttpRequests(authorize -&gt; authorize
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L145-L152">api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java:L145–L152</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>                .authorizeHttpRequests(authorize -&gt; authorize
                         <span class="tok-c">// Liveness/readiness + build info: public.</span>
                         .requestMatchers(<span class="tok-s">&quot;/actuator/health&quot;</span>, <span class="tok-s">&quot;/actuator/health/**&quot;</span>,
                                 <span class="tok-s">&quot;/actuator/info&quot;</span>).permitAll()
@@ -945,6 +961,6 @@ Meera
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=3dc7a5e3" defer></script>
+  <script src="../../../assets/site.js?v=98d0d028" defer></script>
 </body>
 </html>

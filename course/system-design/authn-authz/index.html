@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=9b7f5966">
+  <link rel="stylesheet" href="../../../assets/site.css?v=19f9566c">
   
 </head>
 <body>
@@ -269,7 +269,7 @@ reuse of r1 detected=true, r2 still live=false</code></pre></figure>
 <p>Pehla program: expired token identity par fail, toh <code>401</code>, chahe role refund allow karta. Clerk valid hai par <code>order:refund</code> nahi hai, toh <code>403</code>. Manager ke paas permission hai par order tenant <code>t2</code> ka hai, toh ownership <code>403</code> deta hai — IDOR case jo akela RBAC allow kar deta. Sirf apne tenant par manager <code>200</code> tak pahunchta hai.</p>
 <p>Doosra program: unexpired, unlisted token allowed hai; <code>jti</code> denylist mein jaate hi wahi token refused. Refresh <code>r1</code> se <code>r2</code> rotate hota hai; mara <code>r1</code> dobara aate hi reuse detection family saaf kar deta hai, toh sahi <code>r2</code> bhi marta hai aur user dobara login karta hai — replay ko theft manne ki keemat.</p>
 <p>Is repo ke <code>api/</code> backend ke asal authorization rules neeche hain — public health aur sandboxed <code>/api/v1/run</code>, ADMIN-only actuator, baaki sab authenticated.</p>
-<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L124-L146">api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java:L124–L146</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>                .authorizeHttpRequests(authorize -&gt; authorize
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L145-L169">api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java:L145–L169</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>                .authorizeHttpRequests(authorize -&gt; authorize
                         <span class="tok-c">// Liveness/readiness + build info: public.</span>
                         .requestMatchers(<span class="tok-s">&quot;/actuator/health&quot;</span>, <span class="tok-s">&quot;/actuator/health/**&quot;</span>,
                                 <span class="tok-s">&quot;/actuator/info&quot;</span>).permitAll()
@@ -291,7 +291,9 @@ reuse of r1 detected=true, r2 still live=false</code></pre></figure>
                         .requestMatchers(<span class="tok-s">&quot;/api/v1/auth/**&quot;</span>).permitAll()
                         <span class="tok-c">// Public sandboxed Java 21 code runner (rate-limited per IP).</span>
                         .requestMatchers(HttpMethod.POST, <span class="tok-s">&quot;/api/v1/run&quot;</span>).permitAll()
-                        .anyRequest().authenticated())</code></pre></figure>
+                        .anyRequest().authenticated())
+                .oauth2Login(oauth2 -&gt; oauth2
+                        .authorizationEndpoint(endpoint -&gt; endpoint</code></pre></figure>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li>Expired token par <code>403</code>, ya permission na hone par <code>401</code> — dono failures ko alag client behaviour chahiye.</li><li>Dinon jeene wale JWT bina rotation ya denylist ke, toh leak revoke nahi hota.</li><li>JWT claims mein secrets ya sensitive personal data; signed token uske holder ke liye readable hai.</li><li>Role check karke owner ya tenant check na karna — IDOR ka chhed.</li><li>OAuth access token ko login saboot banana, ya audience validation chhodna.</li><li>Fast password hashes, ya SMS aur passkeys ko barabar mazboot manna.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
@@ -469,7 +471,7 @@ reuse of r1 detected=true, r2 still live=false</code></pre></figure>
 <p>First program: the expired token fails identity, so <code>401</code> even though the role would allow the refund. The clerk is valid but lacks <code>order:refund</code>, so <code>403</code>. The manager has the permission but the order is tenant <code>t2</code>'s, so ownership gives <code>403</code> — the IDOR case RBAC alone would allow. Only the manager on their own tenant reaches <code>200</code>.</p>
 <p>Second program: the unexpired, unlisted token is allowed; once its <code>jti</code> is denylisted, the same token is refused. Refresh <code>r1</code> rotates to <code>r2</code>; when dead <code>r1</code> reappears, reuse detection clears the family, so even legitimate <code>r2</code> dies and the user logs in again — the price of treating replay as theft.</p>
 <p>Below are the real authorization rules from this repo's <code>api/</code> backend — public health and sandboxed <code>/api/v1/run</code>, ADMIN-only actuator, everything else authenticated.</p>
-<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L124-L146">api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java:L124–L146</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>                .authorizeHttpRequests(authorize -&gt; authorize
+<figure class="code code--ref"><figcaption><a class="code__ref" href="https://github.com/abhishek2k21/iwilllearn/blob/main/api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L145-L169">api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java:L145–L169</a><span class="code__lang">Java</span><span class="code__concept">Live code</span><button type="button" data-copy>Copy</button></figcaption><pre><code>                .authorizeHttpRequests(authorize -&gt; authorize
                         <span class="tok-c">// Liveness/readiness + build info: public.</span>
                         .requestMatchers(<span class="tok-s">&quot;/actuator/health&quot;</span>, <span class="tok-s">&quot;/actuator/health/**&quot;</span>,
                                 <span class="tok-s">&quot;/actuator/info&quot;</span>).permitAll()
@@ -491,7 +493,9 @@ reuse of r1 detected=true, r2 still live=false</code></pre></figure>
                         .requestMatchers(<span class="tok-s">&quot;/api/v1/auth/**&quot;</span>).permitAll()
                         <span class="tok-c">// Public sandboxed Java 21 code runner (rate-limited per IP).</span>
                         .requestMatchers(HttpMethod.POST, <span class="tok-s">&quot;/api/v1/run&quot;</span>).permitAll()
-                        .anyRequest().authenticated())</code></pre></figure>
+                        .anyRequest().authenticated())
+                .oauth2Login(oauth2 -&gt; oauth2
+                        .authorizationEndpoint(endpoint -&gt; endpoint</code></pre></figure>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
 <ul><li><code>403</code> for an expired token, or <code>401</code> for missing permission — the two failures need different client behaviour.</li><li>JWTs that live for days with no rotation or denylist, so a leak cannot be revoked.</li><li>Secrets or sensitive personal data in JWT claims; a signed token is readable by its holder.</li><li>Checking role but not owner or tenant — the IDOR hole.</li><li>An OAuth access token used as login proof, or audience validation skipped.</li><li>Fast password hashes, or SMS and passkeys treated as equally strong.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
@@ -543,6 +547,6 @@ reuse of r1 detected=true, r2 still live=false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=3dc7a5e3" defer></script>
+  <script src="../../../assets/site.js?v=98d0d028" defer></script>
 </body>
 </html>

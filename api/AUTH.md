@@ -74,6 +74,12 @@ frontend must call the API with `credentials: "include"` for refresh/logout.
 - **Concurrent rotation race**: two simultaneous refreshes of one token can
   both succeed. Add a `@Lock(PESSIMISTIC_WRITE)` finder to
   `RefreshTokenRepository` to close it.
+- **Password hashing**: `DelegatingPasswordEncoder` defaulting to **Argon2id**
+  (`{argon2id}$argon2id$v=19$m=19456,t=2,p=1$…` — OWASP 19 MiB / 2 iterations /
+  parallelism 1, safe within 1 GB VM memory limits vs Spring's 64 MiB default).
+  Legacy `{bcrypt}` and unprefixed `$2a$/$2b$` BCrypt hashes continue to verify
+  via `BCryptPasswordEncoder(12)` and are transparently upgraded to Argon2id on
+  the user's next login.
 - **Rate limiting**: `RateLimitFilter` is wired after JWT auth (per-user
   bucket, per-IP when anonymous, so login/register/refresh are IP-limited).
   Add a stricter per-IP+email bucket for `/login` if brute force appears.

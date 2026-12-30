@@ -16,7 +16,9 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -26,6 +28,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.time.Clock;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Stateless bearer-token security for the API.
@@ -56,10 +59,28 @@ public class SecurityConfig {
     }
 
     @Bean
-    public PasswordEncoder passwordEncoder() {
-        // Strength 12: ~250ms per hash on typical hardware — slow enough
-        // against offline cracking, fast enough for login UX.
-        return new BCryptPasswordEncoder(12);
+    public PasswordEncoder passwordEncoder(AppProperties appProperties) {
+        return buildDelegatingPasswordEncoder(appProperties.auth().argon2());
+    }
+
+    /**
+     * Delegating Argon2id encoder (OWASP 19 MiB / t=2 / p=1 default — safe on
+     * a 1 GB VM while resisting GPU cracking) that still verifies both
+     * {@code {bcrypt}$2a$...} and legacy unprefixed {@code $2a$/$2b$} BCrypt hashes.
+     */
+    public static PasswordEncoder buildDelegatingPasswordEncoder(AppProperties.Argon2 cfg) {
+        AppProperties.Argon2 resolved = cfg != null ? cfg : new AppProperties.Argon2(null, null, null);
+        Argon2PasswordEncoder argon2 = new Argon2PasswordEncoder(
+                16, 32, resolved.parallelism(), resolved.memoryKb(), resolved.iterations());
+        BCryptPasswordEncoder bcrypt = new BCryptPasswordEncoder(12);
+        Map<String, PasswordEncoder> encoders = Map.of(
+                "argon2id", argon2,
+                "argon2", argon2,
+                "bcrypt", bcrypt
+        );
+        DelegatingPasswordEncoder delegating = new DelegatingPasswordEncoder("argon2id", encoders);
+        delegating.setDefaultPasswordEncoderForMatches(bcrypt);
+        return delegating;
     }
 
     @Bean

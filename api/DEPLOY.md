@@ -163,9 +163,25 @@ otherwise clients can spoof `X-Forwarded-*`.
   `docker compose down -v` **destroys the database** — never run it in
   prod. Redis loss is survivable (cache + rate-limit state; refresh
   tokens are in Postgres), Postgres loss is not.
-- **Backup:** schedule `pg_dump` from the container, e.g.
-  `docker compose exec -T postgres pg_dump -U iwilllearn iwilllearn | gzip > backup-$(date +%F).sql.gz`,
-  copy it off-host, and test a restore before you need it.
+- **Backup (`ops/backup-db.sh`, daily cron + 14-day retention):**
+  1. Run one manual backup and verify integrity:
+     ```sh
+     chmod +x ~/iwilllearn/ops/backup-db.sh
+     BACKUP_DIR=/home/ubuntu/backups/iwilllearn RETENTION_DAYS=14 ~/iwilllearn/ops/backup-db.sh
+     ls -lh /home/ubuntu/backups/iwilllearn/
+     gzip -t /home/ubuntu/backups/iwilllearn/iwilllearn-*.sql.gz
+     ```
+  2. Install the daily `02:15 UTC` cron job (14-day automatic pruning):
+     ```sh
+     (crontab -l 2>/dev/null | grep -v 'ops/backup-db.sh'; \
+       echo '15 2 * * * BACKUP_DIR=/home/ubuntu/backups/iwilllearn RETENTION_DAYS=14 /home/ubuntu/iwilllearn/ops/backup-db.sh >> /home/ubuntu/backups/iwilllearn/backup.log 2>&1') | crontab -
+     crontab -l
+     ```
+  3. Restore drill (test before relying on backups; copy archives off-host periodically):
+     ```sh
+     gzip -dc /home/ubuntu/backups/iwilllearn/iwilllearn-<timestamp>.sql.gz \
+       | docker compose -f ~/iwilllearn/docker-compose.yml exec -T postgres psql -U iwilllearn -d iwilllearn
+     ```
 - **Flyway** owns the schema (`ddl-auto: validate`,
   `validate-on-migrate: true`, `baseline-on-migrate: false`). Rules:
   never edit an applied migration (checksum mismatch = failed startup);

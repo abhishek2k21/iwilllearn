@@ -176,6 +176,7 @@ try {
     return status && !/Loading/.test(status.textContent || "");
   });
   await flow.fill("input[name='q']", "HashMap");
+  await flow.waitForTimeout(160);
   const results = await flow.locator("[data-results] a").count();
   if (!results) failures.push("search for HashMap returned nothing");
   await flow.goto(`${base}/course/java-core/setup-hello-world/`, { waitUntil: "load" });

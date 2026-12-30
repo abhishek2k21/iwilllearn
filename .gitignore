@@ -11,6 +11,8 @@ Thumbs.db
 .kilo/
 .vscode/
 
-# Secrets / build output — never commit
+# Secrets / build output / DB dumps — never commit
 .env
 api/target/
+backups/
+*.sql.gz

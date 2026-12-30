@@ -203,7 +203,7 @@ Second program: the unexpired, unlisted token is allowed; once its `jti` is deny
 
 Below are the real authorization rules from this repo's `api/` backend — public health and sandboxed `/api/v1/run`, ADMIN-only actuator, everything else authenticated.
 
-:::code-ref api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L124-L146 "authorizeHttpRequests"
+:::code-ref api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L145-L169 "authorizeHttpRequests"
 
 ## Common mistakes
 

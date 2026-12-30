@@ -203,7 +203,7 @@ Doosra program: unexpired, unlisted token allowed hai; `jti` denylist mein jaate
 
 Is repo ke `api/` backend ke asal authorization rules neeche hain — public health aur sandboxed `/api/v1/run`, ADMIN-only actuator, baaki sab authenticated.
 
-:::code-ref api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L124-L146 "authorizeHttpRequests"
+:::code-ref api/src/main/java/com/iwilllearn/api/config/SecurityConfig.java#L145-L169 "authorizeHttpRequests"
 
 ## Common mistakes
 
