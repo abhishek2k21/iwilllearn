@@ -952,7 +952,7 @@ export function layout({ title, description: rawDescription, titleEn, descriptio
       </div>
     </div>
   </header>
-  <div class="shell${active === "home" ? " shell--home" : ""}">
+  <div class="shell${active === "home" || active === "visual" || active === "tournament" || active === "gd" || active === "labs" || active === "cram" || active === "blog" ? " shell--home" : ""}">
     <aside class="sidebar" id="sidebar" aria-label="Course navigation">
       <p class="side-label">Site</p>
       <ul class="side-links">${sideLinks}</ul>
@@ -2267,7 +2267,11 @@ export function renderVisualPage(v, index) {
         </p>
       </section>
 
-      <section class="visual-player" data-visual-player data-slug="${esc(v.slug)}">
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p>${bi("Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.", "Pick your guess above first — the step-by-step animation and Java code unlock right after.")}</p>
+      </section>
+
+      <section class="visual-player" data-visual-player data-slug="${esc(v.slug)}" hidden>
         <div class="visual-player__head">
           <div class="visual-player__legend" aria-label="Color legend">
             <span class="visual-legend__item"><i class="visual-dot visual-dot--active"></i>${bi("Active / Compare", "Active / Compare")}</span>
@@ -2333,10 +2337,10 @@ export function renderTournament() {
       <p class="lede"><span class="lang-hi">Java, DSA, aur SQL ke 10 sawal, har sawal par 15 second ka timer. Galat jawab ke baad seedha chapter link se revise karo.</span><span class="lang-en">10 Java, DSA, and SQL questions with a 15-second timer per question. Review wrong answers with direct chapter links.</span></p>
     </header>
     <section class="tourney" data-tournament data-bank="../tournament-bank.json" data-root="../">
-      <div class="tourney__stats" data-tourney-stats>
-        <div class="tourney__stat"><span class="muted">${bi("Streak", "Daily streak")}</span><strong data-tourney-streak>0d</strong></div>
+      <div class="tourney__stats" data-tourney-stats hidden>
+        <div class="tourney__stat"><span class="muted">${bi("Din lagatar", "Daily streak")}</span><strong data-tourney-streak>0</strong></div>
         <div class="tourney__stat"><span class="muted">${bi("Best score", "Personal best")}</span><strong data-tourney-best>0 / 10</strong></div>
-        <div class="tourney__stat"><span class="muted">${bi("Matches", "Matches played")}</span><strong data-tourney-played>0</strong></div>
+        <div class="tourney__stat"><span class="muted">${bi("Khele gaye match", "Matches played")}</span><strong data-tourney-played>0</strong></div>
       </div>
 
       <div class="tourney__lobby" data-tourney-lobby>
@@ -2399,7 +2403,7 @@ export function renderTournament() {
       </div>
 
       <section class="tourney__lb" data-tourney-lb>
-        <h2>${bi("Top Scores", "Top Scores")}</h2>
+        <h2>${bi("Aapka Best Score", "Your Best Scores")}</h2>
         <div class="tourney__lb-list" data-tourney-lb-list><p class="muted">${bi("Pehla match khelte hi score yahan dikhega.", "Finish your first match to record your best score.")}</p></div>
       </section>
     </section>`;
@@ -2427,7 +2431,21 @@ export function renderGd() {
     </header>
     <section class="gd" data-gd data-root="../">
       <div class="gd__setup" data-gd-setup>
-        <div class="gd__today" data-gd-today></div>
+        <div class="gd__start-bar">
+          <div class="gd__selected-box">
+            <span class="kicker">${bi("Chuna hua topic", "Selected topic")}</span>
+            <strong data-gd-selected-title></strong>
+          </div>
+          <div class="gd__start-actions">
+            <div class="gd__duration" role="group" aria-label="Duration">
+              <button type="button" class="goal-pill" data-gd-mins="5" aria-pressed="true">5 min</button>
+              <button type="button" class="goal-pill" data-gd-mins="10" aria-pressed="false">10 min</button>
+            </div>
+            <button type="button" class="btn btn--hero" data-gd-start>${bi("GD shuru karo →", "Start GD session →")}</button>
+          </div>
+        </div>
+        <p class="muted" data-gd-limit-note></p>
+        <button type="button" class="gd__today" data-gd-today></button>
         <div class="gd__controls-row">
           <div class="gd__cats" role="group" aria-label="Topic category">
             <button type="button" class="goal-pill" data-gd-cat="ALL" aria-pressed="true">${bi("Sab (50)", "All (50)")}</button>
@@ -2435,16 +2453,8 @@ export function renderGd() {
             <button type="button" class="goal-pill" data-gd-cat="Society" aria-pressed="false">Society</button>
             <button type="button" class="goal-pill" data-gd-cat="Workplace" aria-pressed="false">Workplace</button>
           </div>
-          <div class="gd__duration" role="group" aria-label="Duration">
-            <button type="button" class="goal-pill" data-gd-mins="5" aria-pressed="true">5 min</button>
-            <button type="button" class="goal-pill" data-gd-mins="10" aria-pressed="false">10 min</button>
-          </div>
         </div>
         <div class="gd__topic-grid" data-gd-topics></div>
-        <div class="actions">
-          <button type="button" class="btn btn--hero" data-gd-start>${bi("GD shuru karo →", "Start GD session →")}</button>
-        </div>
-        <p class="muted" data-gd-limit-note></p>
       </div>
 
       <div class="gd__room" data-gd-room hidden>
@@ -2456,7 +2466,7 @@ export function renderGd() {
           <div class="gd__room-tools">
             <strong class="tourney__timer" data-gd-timer>05:00</strong>
             <button type="button" class="tool" data-gd-hint-btn aria-expanded="false">${bi("💡 Hint (Points)", "💡 Hint (Points)")}</button>
-            <button type="button" class="btn btn--ghost" data-gd-finish>${bi("Finish &amp; Score", "Finish &amp; Score")}</button>
+            <button type="button" class="btn btn--ghost" data-gd-finish>${bi("Finish & Score", "Finish & Score")}</button>
           </div>
         </div>
         <aside class="gd__hints" data-gd-hints hidden></aside>
@@ -2470,7 +2480,7 @@ export function renderGd() {
       <div class="gd__report" data-gd-report hidden></div>
 
       <section class="gd__history">
-        <h2>${bi("Purane GD &amp; Sudhaar", "Past GD Sessions")}</h2>
+        <h2>${bi("Purane GD & Sudhaar", "Past GD Sessions")}</h2>
         <div data-gd-history-list><p class="muted">${bi("Abhi koi GD record nahi hai.", "No completed GD sessions yet.")}</p></div>
       </section>
       <script type="application/json" data-gd-topics-json>${topicsPayload}</script>

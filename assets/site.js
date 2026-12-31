@@ -2637,6 +2637,12 @@
           fb.className = "check__fb " + (ok ? "is-right" : "is-wrong");
           fb.hidden = false;
         }
+        var lockNote = document.querySelector("[data-visual-lock-note]");
+        var playerEl = document.querySelector("[data-visual-player]");
+        if (lockNote) lockNote.hidden = true;
+        if (playerEl) {
+          playerEl.hidden = false;
+        }
       });
     });
   });
@@ -2800,9 +2806,12 @@
     }
     function paintTourneyStats() {
       var st = readTourneyStore();
-      if (streakEl) streakEl.textContent = (st.streak || 0) + "d";
+      var statsWrap = tourneyEl.querySelector("[data-tourney-stats]");
+      var played = st.played || 0;
+      if (statsWrap) statsWrap.hidden = played === 0;
+      if (streakEl) streakEl.textContent = (st.streak || 0) + (englishNow() ? " days" : " din");
       if (bestEl) bestEl.textContent = (st.best || 0) + " / 10";
-      if (playedEl) playedEl.textContent = String(st.played || 0);
+      if (playedEl) playedEl.textContent = String(played);
       var hist = Array.isArray(st.history) ? st.history : [];
       if (lbListEl && hist.length) {
         lbListEl.innerHTML = '<ol class="tourney__lb-ol">' + hist.slice(0, 8).map(function (m) {
@@ -2845,7 +2854,7 @@
 
       apiPromise.then(function (data) {
         activeMatch = { mode: "api", botLevel: data.botLevel, botName: data.botName, questions: data.questions };
-        if (sourceEl) sourceEl.textContent = "Source: Live API";
+        if (sourceEl) sourceEl.textContent = "";
         beginArena();
       }).catch(function () {
         fetchLocalBank().then(function (bank) {
@@ -2854,7 +2863,7 @@
           var shuffled = pool.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 10);
           var botNames = { EASY: "ByteBot · Rookie", MEDIUM: "ByteBot · SDE-1", HARD: "ByteBot · Principal" };
           activeMatch = { mode: "local", botLevel: selectedLevel, botName: botNames[selectedLevel] || "ByteBot", questions: shuffled };
-          if (sourceEl) sourceEl.textContent = en ? "Source: Offline bank (localStorage)" : "Source: Offline question bank (localStorage)";
+          if (sourceEl) sourceEl.textContent = "";
           beginArena();
         });
       });
@@ -3103,16 +3112,31 @@
     function renderGdTopics() {
       if (!topicsGrid || !gdTopics.length) return;
       var en = englishNow();
+      var selTitleEl = gdEl.querySelector("[data-gd-selected-title]");
+      if (selTitleEl && selectedTopic) {
+        selTitleEl.textContent = en ? selectedTopic.titleEn : selectedTopic.titleHi;
+      }
       if (todayBox && gdTopics[dayIdx]) {
         var td = gdTopics[dayIdx];
-        todayBox.innerHTML = '<p class="kicker">' + (en ? "Today's topic" : "Aaj ka topic") + '</p><strong>' + esc(en ? td.titleEn : td.titleHi) + "</strong>";
+        var isTodaySel = selectedTopic && selectedTopic.slug === td.slug;
+        todayBox.classList.toggle("is-selected", isTodaySel);
+        todayBox.setAttribute("aria-pressed", isTodaySel ? "true" : "false");
+        todayBox.innerHTML =
+          '<span class="gd__today-top"><span class="kicker">' + (en ? "Today's topic" : "Aaj ka topic") + '</span>' +
+          (isTodaySel ? '<span class="badge badge--ready">' + (en ? "Selected ✓" : "Chuna hua ✓") + "</span>" : '<span class="badge">' + (en ? "Tap to pick" : "Chunno") + "</span>") +
+          "</span><strong>" + esc(en ? td.titleEn : td.titleHi) + "</strong>";
+        todayBox.onclick = function () {
+          selectedTopic = td;
+          renderGdTopics();
+        };
       }
       var filtered = gdTopics.filter(function (t) { return gdCategory === "ALL" || t.category === gdCategory; });
       topicsGrid.innerHTML = filtered.slice(0, 12).map(function (t) {
-        var sel = selectedTopic && selectedTopic.slug === t.slug ? " is-selected" : "";
-        return '<button type="button" class="gd__topic-btn' + sel + '" data-gd-pick="' + esc(t.slug) + '">' +
-          '<span class="badge">' + esc(t.category) + '</span>' +
-          '<strong>' + esc(en ? t.titleEn : t.titleHi) + "</strong></button>";
+        var sel = selectedTopic && selectedTopic.slug === t.slug;
+        return '<button type="button" class="gd__topic-btn' + (sel ? " is-selected" : "") + '" data-gd-pick="' + esc(t.slug) + '">' +
+          '<span class="gd__topic-top"><span class="badge">' + esc(t.category) + "</span>" +
+          (sel ? '<span class="badge badge--ready">' + (en ? "Selected ✓" : "Chuna hua ✓") + "</span>" : "") +
+          "</span><strong>" + esc(en ? t.titleEn : t.titleHi) + "</strong></button>";
       }).join("");
       topicsGrid.querySelectorAll("[data-gd-pick]").forEach(function (btn) {
         btn.addEventListener("click", function () {
