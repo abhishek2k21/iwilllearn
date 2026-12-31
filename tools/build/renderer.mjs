@@ -5,6 +5,8 @@ import crypto from "node:crypto";
 import { ANALYTICS_CONFIG, COMMUNITY_URL, CONTENT, JAVA_KEYWORDS, MONTHS, ROOT, SITE_URL, SRC } from "./config.mjs";
 import { esc, parseBlocks, parseFrontMatter } from "./markdown.mjs";
 import { resolveCodeRef } from "./code-ref.mjs";
+import { VISUALS } from "./visuals.mjs";
+import { GD_TOPICS } from "./gd-topics.mjs";
 
 export function safeHref(href) {
   const value = href.trim();
@@ -847,6 +849,9 @@ export function layout({ title, description: rawDescription, titleEn, descriptio
     ["home", "Home", ""],
     ["blog", "Blog", "blog/"],
     ["course", "Course", "course/"],
+    ["visual", "Visual", "visual/"],
+    ["tournament", "Tournament", "tournament/"],
+    ["gd", "GD", "gd/"],
     ["labs", "Labs", "labs/"],
     ["cram", "Cram", "cram/"],
     ["search", "Search", "search/"],
@@ -984,7 +989,8 @@ export function writePage(relPath, html) {
 }
 
 export function sitemapPaths(sections, posts) {
-  const paths = ["", "course/", "blog/", "cram/", "labs/"];
+  const paths = ["", "course/", "blog/", "cram/", "labs/", "visual/", "tournament/", "gd/"];
+  for (const v of VISUALS) paths.push(`visual/${v.slug}/`);
   for (const post of posts) paths.push(`blog/${post.slug}/`);
   for (const section of sections) {
     if (courseStatus(section) === "soon") continue;
@@ -1340,6 +1346,9 @@ export function renderHome(sections, posts, stats = {}) {
     { label: "System Design", href: "course/system-design/" },
     { label: "Redis Rate Limiter", href: "course/system-design/rate-limiter-design/" },
     { label: "PostgreSQL & SQL", href: "course/sql/" },
+    { label: "Visual Algorithm", href: "visual/" },
+    { label: "1-to-1 Tournament", href: "tournament/" },
+    { label: "AI Group Discussion", href: "gd/" },
     { label: "Break & Fix Docker Labs", href: "labs/" },
     { label: "30-Min Interview Cram", href: "cram/" },
     { label: "Docker & Compose", href: "course/docker/" },
@@ -1869,6 +1878,12 @@ export function readingTools(section, chapter) {
 
 export function renderChapter(section, chapter, index) {
   const isOpen = courseStatus(section) !== "soon" && chapterIsReady(chapter);
+  const visualLink = section.id === "dsa"
+    ? VISUALS.find((v) => v.chapter === chapter.slug)
+    : null;
+  const visualBanner = isOpen && visualLink
+    ? `<aside class="visual-link-banner"><span class="visual-link-banner__copy"><strong>${bi("Visual Algorithm:", "Visual Algorithm:")}</strong> ${bi(visualLink.titleHi + " ko step-by-step hilta hua dekho", "Watch " + visualLink.titleEn + " animated step-by-step")}</span><a class="btn" href="../../../visual/${esc(visualLink.slug)}/">${bi("Visual kholo →", "Open Visual →")}</a></aside>`
+    : "";
   const quizHtml = isOpen
     ? `<section class="quiz-box" data-chapter-quiz data-chapter-id="${esc(`${section.id}/${chapter.slug}`)}" aria-label="Chapter quick quiz" hidden></section>`
     : "";
@@ -1881,6 +1896,7 @@ export function renderChapter(section, chapter, index) {
   const main = `<article class="doc">
       ${readingTools(section, chapter)}
       <h1><span class="lang-hi">${esc(chapter.title)}</span><span class="lang-en">${esc(chapter.enTitle || chapter.title)}</span></h1>
+      ${visualBanner}
       ${chapterView(section, chapter, index, "hi")}
       ${chapterView(section, chapter, index, "en")}
       ${quizHtml}
@@ -2169,8 +2185,313 @@ export function renderLabs() {
   });
 }
 
+export function renderVisualIndex() {
+  const cards = VISUALS.map((v) => {
+    const num = String(v.order).padStart(2, "0");
+    return `<article class="visual-card" data-glow data-visual-card="${esc(v.slug)}">
+        <div class="visual-card__meta">
+          <span class="lab-card__num">#${num}</span>
+          <span class="badge">${esc(v.topic)}</span>
+          <span class="visual-card__done" data-visual-badge="${esc(v.slug)}" hidden>${bi("Dekh liya ✓", "Watched ✓")}</span>
+        </div>
+        <h2><a class="blog-card__link" href="${esc(v.slug)}/">${bi(v.titleHi, v.titleEn)}</a></h2>
+        <p class="muted">${bi(v.summaryHi, v.summaryEn)}</p>
+        <div class="visual-card__actions">
+          <a class="btn" href="${esc(v.slug)}/">${bi("Animation chalao →", "Run animation →")}</a>
+          <a class="btn btn--ghost" href="../course/dsa/${esc(v.chapter)}/">${bi(v.chapterLabelHi, v.chapterLabelEn)}</a>
+        </div>
+      </article>`;
+  }).join("");
+
+  const main = `<header class="page-head">
+      <p class="kicker">Visual Algorithm</p>
+      <h1><span class="lang-hi">Algorithm ko hilta hua dekho. Samajh aur interview dono pakke.</span><span class="lang-en">Watch algorithms move step-by-step. Remember them in interviews.</span></h1>
+      <p class="lede"><span class="lang-hi">Pehle guess karo agle step me kya hoga, phir 2-rang (orange = active, green = done) animation aur Java code line highlight ek saath dekho.</span><span class="lang-en">Guess what happens next first, then watch the 2-color (orange = active, green = done) animation synced with highlighted Java code lines.</span></p>
+      <p class="progress-row" data-visual-progress-summary><span class="progress-count">${bi(`0 / ${VISUALS.length} visuals dekhe`, `0 / ${VISUALS.length} visuals watched`)}</span><strong class="progress-pct" data-visual-pct>0%</strong></p>
+    </header>
+    <div class="visual-grid">${cards}</div>
+    ${captureBanner(false, { pagePath: "visual/", titleHint: "Visual Algorithms" })}`;
+
+  return layout({
+    title: "Visual Algorithms — Learn",
+    description: "8 interactive DSA algorithm animations with guess questions, synchronized Java code line highlighting, and interview scripts.",
+    titleEn: "Visual Algorithms — Learn",
+    descriptionEn: "8 interactive DSA algorithm animations with guess questions, synchronized Java code line highlighting, and interview scripts.",
+    depth: 1,
+    active: "visual",
+    path: "visual/",
+    ogType: "website",
+    breadcrumbs: [{ name: "Home", path: "" }, { name: "Visual", path: "visual/" }],
+    main,
+  });
+}
+
+export function renderVisualPage(v, index) {
+  const prev = VISUALS[index - 1];
+  const next = VISUALS[index + 1];
+  const codeLines = v.code.split("\n").map((line, i) =>
+    `<span class="visual-code__line" data-code-line="${i + 1}"><span class="visual-code__ln">${i + 1}</span><code>${highlightJava(line)}</code></span>`
+  ).join("\n");
+
+  const guessOptsHi = v.guess.optionsHi.map((opt, idx) =>
+    `<button type="button" class="check__opt" data-visual-guess-opt="${idx}" data-correct="${idx === v.guess.correct ? "1" : "0"}">${esc(opt)}</button>`
+  ).join("");
+  const guessOptsEn = v.guess.optionsEn.map((opt, idx) =>
+    `<button type="button" class="check__opt" data-visual-guess-opt="${idx}" data-correct="${idx === v.guess.correct ? "1" : "0"}">${esc(opt)}</button>`
+  ).join("");
+
+  const specPayload = JSON.stringify({
+    slug: v.slug,
+    kind: v.kind,
+    steps: v.steps,
+  }).replace(/</g, "\\u003c");
+
+  const main = `<article class="doc visual-doc">
+      <p class="kicker"><a href="../">${bi("Visual Algorithms", "Visual Algorithms")}</a> · #${String(v.order).padStart(2, "0")} · ${esc(v.topic)}</p>
+      <h1>${bi(v.titleHi, v.titleEn)}</h1>
+      <p class="lede">${bi(v.summaryHi, v.summaryEn)}</p>
+      <div class="visual-top-actions">
+        <a class="btn btn--ghost" href="../../course/dsa/${esc(v.chapter)}/">${bi("Chapter padho: " + v.chapterLabelHi, "Read chapter: " + v.chapterLabelEn)}</a>
+        <span class="visual-card__done" data-visual-badge="${esc(v.slug)}" hidden>${bi("Dekh liya ✓", "Watched ✓")}</span>
+      </div>
+
+      <section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker">${bi("Step 1 · Pehle guess karo", "Step 1 · Guess first")}</p>
+        <p class="check__q"><span class="lang-hi">${esc(v.guess.qHi)}</span><span class="lang-en">${esc(v.guess.qEn)}</span></p>
+        <div class="check__opts lang-hi">${guessOptsHi}</div>
+        <div class="check__opts lang-en">${guessOptsEn}</div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">${esc(v.guess.whyHi)}</span>
+          <span class="lang-en">${esc(v.guess.whyEn)}</span>
+        </p>
+      </section>
+
+      <section class="visual-player" data-visual-player data-slug="${esc(v.slug)}">
+        <div class="visual-player__head">
+          <div class="visual-player__legend" aria-label="Color legend">
+            <span class="visual-legend__item"><i class="visual-dot visual-dot--active"></i>${bi("Active / Compare", "Active / Compare")}</span>
+            <span class="visual-legend__item"><i class="visual-dot visual-dot--done"></i>${bi("Found / Sorted", "Found / Sorted")}</span>
+          </div>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / ${v.steps.length}</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play>${bi("▶ Play", "▶ Play")}</button>
+          <button type="button" class="tool" data-visual-prev>${bi("← Pichhla", "← Prev")}</button>
+          <button type="button" class="tool" data-visual-next>${bi("Agla →", "Next →")}</button>
+          <button type="button" class="tool" data-visual-reset>${bi("↺ Reset", "↺ Reset")}</button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Algorithm.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre">${codeLines}</pre>
+        </div>
+        <script type="application/json" data-visual-spec>${specPayload}</script>
+      </section>
+
+      <section class="visual-interview">
+        <h2>${bi("Interview me kaise bolo (3 lines)", "How to explain in an interview (3 lines)")}</h2>
+        <ol class="lang-hi">${v.interviewHi.map((line) => `<li>${esc(line)}</li>`).join("")}</ol>
+        <ol class="lang-en">${v.interviewEn.map((line) => `<li>${esc(line)}</li>`).join("")}</ol>
+      </section>
+
+      <section class="visual-practice">
+        <h2>${bi("Ek practice sawal", "One practice check")}</h2>
+        <p><span class="lang-hi">${esc(v.practice.qHi)}</span><span class="lang-en">${esc(v.practice.qEn)}</span></p>
+        <details class="note answer">
+          <summary><span class="lang-hi">Jawab dikhao</span><span class="lang-en">Show answer</span></summary>
+          <div class="answer__body prose"><p><span class="lang-hi">${esc(v.practice.aHi)}</span><span class="lang-en">${esc(v.practice.aEn)}</span></p></div>
+        </details>
+      </section>
+
+      ${pager(
+        prev ? { href: `../${prev.slug}/`, label: "Previous", title: prev.titleEn } : null,
+        next ? { href: `../${next.slug}/`, label: "Next", title: next.titleEn } : null,
+      )}
+    </article>`;
+
+  return layout({
+    title: `${v.titleHi} — Visual Algorithm`,
+    description: v.summaryHi,
+    titleEn: `${v.titleEn} — Visual Algorithm`,
+    descriptionEn: v.summaryEn,
+    depth: 2,
+    active: "visual",
+    path: `visual/${v.slug}/`,
+    ogType: "article",
+    breadcrumbs: [{ name: "Home", path: "" }, { name: "Visual", path: "visual/" }, { name: v.titleEn, path: `visual/${v.slug}/` }],
+    main,
+  });
+}
+
+export function renderTournament() {
+  const main = `<header class="page-head">
+      <p class="kicker">1-to-1 Tournament</p>
+      <h1><span class="lang-hi">Bot ke saath 10-sawal interview match</span><span class="lang-en">10-question timed match vs ByteBot</span></h1>
+      <p class="lede"><span class="lang-hi">Java, DSA, aur SQL ke 10 sawal, har sawal par 15 second ka timer. Galat jawab ke baad seedha chapter link se revise karo.</span><span class="lang-en">10 Java, DSA, and SQL questions with a 15-second timer per question. Review wrong answers with direct chapter links.</span></p>
+    </header>
+    <section class="tourney" data-tournament data-bank="../tournament-bank.json" data-root="../">
+      <div class="tourney__stats" data-tourney-stats>
+        <div class="tourney__stat"><span class="muted">${bi("Streak", "Daily streak")}</span><strong data-tourney-streak>0d</strong></div>
+        <div class="tourney__stat"><span class="muted">${bi("Best score", "Personal best")}</span><strong data-tourney-best>0 / 10</strong></div>
+        <div class="tourney__stat"><span class="muted">${bi("Matches", "Matches played")}</span><strong data-tourney-played>0</strong></div>
+      </div>
+
+      <div class="tourney__lobby" data-tourney-lobby>
+        <h2>${bi("Bot level chuno", "Choose opponent level")}</h2>
+        <div class="tourney__levels">
+          <button type="button" class="tourney__level is-selected" data-tourney-level="EASY" aria-pressed="true">
+            <strong>ByteBot · Rookie</strong>
+            <span class="badge">Easy · ~55%</span>
+            <span class="muted">${bi("Shuruat aur basics ke liye", "Warmup & core fundamentals")}</span>
+          </button>
+          <button type="button" class="tourney__level" data-tourney-level="MEDIUM" aria-pressed="false">
+            <strong>ByteBot · SDE-1</strong>
+            <span class="badge">Medium · ~72%</span>
+            <span class="muted">${bi("Interview pressure practice", "Real interview speed drill")}</span>
+          </button>
+          <button type="button" class="tourney__level" data-tourney-level="HARD" aria-pressed="false">
+            <strong>ByteBot · Principal</strong>
+            <span class="badge">Hard · ~85%</span>
+            <span class="muted">${bi("Tez aur edge-case focus", "Fast edge-case challenge")}</span>
+          </button>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn--hero" data-tourney-start>${bi("Match shuru karo →", "Start 10-question match →")}</button>
+        </div>
+        <p class="muted tourney__source" data-tourney-source></p>
+      </div>
+
+      <div class="tourney__arena" data-tourney-arena hidden>
+        <div class="tourney__scoreboard">
+          <div class="tourney__player">
+            <span>${bi("Aap", "You")}</span>
+            <strong data-tourney-you-score>0</strong>
+            <div class="meter"><span data-tourney-you-bar style="width:0%"></span></div>
+          </div>
+          <div class="tourney__timer-wrap">
+            <span data-tourney-progress>1 / 10</span>
+            <strong class="tourney__timer" data-tourney-timer>15s</strong>
+          </div>
+          <div class="tourney__player tourney__player--bot">
+            <span data-tourney-bot-name>ByteBot</span>
+            <strong data-tourney-bot-score>0</strong>
+            <div class="meter"><span data-tourney-bot-bar style="width:0%"></span></div>
+          </div>
+        </div>
+        <p class="tourney__bot-pulse muted" data-tourney-bot-status aria-live="polite"></p>
+        <div class="tourney__qbox">
+          <p class="kicker" data-tourney-qmeta></p>
+          <h2 class="tourney__q" data-tourney-q></h2>
+          <div class="quiz-opts" data-tourney-opts></div>
+        </div>
+      </div>
+
+      <div class="tourney__result" data-tourney-result hidden>
+        <div class="tourney__banner" data-tourney-banner></div>
+        <div class="actions">
+          <button type="button" class="btn" data-tourney-again>${bi("Naya match khelo", "Play again")}</button>
+        </div>
+        <h3>${bi("Galat sawal aur chapter review", "Answer review & chapter links")}</h3>
+        <ul class="tourney__review" data-tourney-review></ul>
+      </div>
+
+      <section class="tourney__lb" data-tourney-lb>
+        <h2>${bi("Top Scores", "Top Scores")}</h2>
+        <div class="tourney__lb-list" data-tourney-lb-list><p class="muted">${bi("Pehla match khelte hi score yahan dikhega.", "Finish your first match to record your best score.")}</p></div>
+      </section>
+    </section>`;
+
+  return layout({
+    title: "1-to-1 Tournament — Learn",
+    description: "Timed 10-question Java, DSA, and SQL tournament against ByteBot with instant chapter revision links.",
+    titleEn: "1-to-1 Tournament — Learn",
+    descriptionEn: "Timed 10-question Java, DSA, and SQL tournament against ByteBot with instant chapter revision links.",
+    depth: 1,
+    active: "tournament",
+    path: "tournament/",
+    ogType: "website",
+    breadcrumbs: [{ name: "Home", path: "" }, { name: "Tournament", path: "tournament/" }],
+    main,
+  });
+}
+
+export function renderGd() {
+  const topicsPayload = JSON.stringify(GD_TOPICS).replace(/</g, "\\u003c");
+  const main = `<header class="page-head">
+      <p class="kicker">AI Group Discussion</p>
+      <h1><span class="lang-hi">English bolne aur GD round ki roz practice</span><span class="lang-en">Daily Group Discussion &amp; English clarity practice</span></h1>
+      <p class="lede"><span class="lang-hi">TCS, Infosys, aur product interviews ke liye: topic chuno, 3 AI participants ke saath likh kar debate karo, aur points + English galtiyon par feedback pao.</span><span class="lang-en">Pick a topic, debate with 3 AI participants in a timed chat, and get actionable points + English clarity feedback.</span></p>
+    </header>
+    <section class="gd" data-gd data-root="../">
+      <div class="gd__setup" data-gd-setup>
+        <div class="gd__today" data-gd-today></div>
+        <div class="gd__controls-row">
+          <div class="gd__cats" role="group" aria-label="Topic category">
+            <button type="button" class="goal-pill" data-gd-cat="ALL" aria-pressed="true">${bi("Sab (50)", "All (50)")}</button>
+            <button type="button" class="goal-pill" data-gd-cat="Technology" aria-pressed="false">Technology</button>
+            <button type="button" class="goal-pill" data-gd-cat="Society" aria-pressed="false">Society</button>
+            <button type="button" class="goal-pill" data-gd-cat="Workplace" aria-pressed="false">Workplace</button>
+          </div>
+          <div class="gd__duration" role="group" aria-label="Duration">
+            <button type="button" class="goal-pill" data-gd-mins="5" aria-pressed="true">5 min</button>
+            <button type="button" class="goal-pill" data-gd-mins="10" aria-pressed="false">10 min</button>
+          </div>
+        </div>
+        <div class="gd__topic-grid" data-gd-topics></div>
+        <div class="actions">
+          <button type="button" class="btn btn--hero" data-gd-start>${bi("GD shuru karo →", "Start GD session →")}</button>
+        </div>
+        <p class="muted" data-gd-limit-note></p>
+      </div>
+
+      <div class="gd__room" data-gd-room hidden>
+        <div class="gd__room-head">
+          <div>
+            <p class="kicker" data-gd-room-cat></p>
+            <h2 data-gd-room-title></h2>
+          </div>
+          <div class="gd__room-tools">
+            <strong class="tourney__timer" data-gd-timer>05:00</strong>
+            <button type="button" class="tool" data-gd-hint-btn aria-expanded="false">${bi("💡 Hint (Points)", "💡 Hint (Points)")}</button>
+            <button type="button" class="btn btn--ghost" data-gd-finish>${bi("Finish &amp; Score", "Finish &amp; Score")}</button>
+          </div>
+        </div>
+        <aside class="gd__hints" data-gd-hints hidden></aside>
+        <div class="gd__chat" data-gd-chat aria-live="polite"></div>
+        <form class="gd__form" data-gd-form>
+          <textarea data-gd-input rows="2" placeholder="Write your point in clear English (e.g., I agree with Aarav because...)..." data-placeholder-hi="Apna point saaf English me likho (jaise: In my view, for example...)..." data-placeholder-en="Write your point in clear English (e.g., In my view, for example...)..." required></textarea>
+          <button type="submit" class="btn">${bi("Bolo / Send", "Send")}</button>
+        </form>
+      </div>
+
+      <div class="gd__report" data-gd-report hidden></div>
+
+      <section class="gd__history">
+        <h2>${bi("Purane GD &amp; Sudhaar", "Past GD Sessions")}</h2>
+        <div data-gd-history-list><p class="muted">${bi("Abhi koi GD record nahi hai.", "No completed GD sessions yet.")}</p></div>
+      </section>
+      <script type="application/json" data-gd-topics-json>${topicsPayload}</script>
+    </section>`;
+
+  return layout({
+    title: "AI Group Discussion — Learn",
+    description: "50-topic AI Group Discussion practice room with multi-persona debate, hints, English corrections, and score history.",
+    titleEn: "AI Group Discussion — Learn",
+    descriptionEn: "50-topic AI Group Discussion practice room with multi-persona debate, hints, English corrections, and score history.",
+    depth: 1,
+    active: "gd",
+    path: "gd/",
+    ogType: "website",
+    breadcrumbs: [{ name: "Home", path: "" }, { name: "GD", path: "gd/" }],
+    main,
+  });
+}
+
 export function cleanGenerated() {
-  for (const relPath of ["index.html", "search-index.json", "course", "blog", "search", "cram", "assets"]) {
+  for (const relPath of ["index.html", "search-index.json", "tournament-bank.json", "course", "blog", "search", "cram", "visual", "tournament", "gd", "assets"]) {
     fs.rmSync(path.join(ROOT, relPath), { recursive: true, force: true });
   }
   fs.rmSync(path.join(ROOT, "labs", "index.html"), { force: true });

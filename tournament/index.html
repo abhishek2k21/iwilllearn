@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="hi-Latn" data-title-hi="1-to-1 Tournament — Learn" data-title-en="1-to-1 Tournament — Learn" data-desc-hi="Timed 10-question Java, DSA, and SQL tournament against ByteBot with instant chapter revision links." data-desc-en="Timed 10-question Java, DSA, and SQL tournament against ByteBot with instant chapter revision links.">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("learn-theme"); } catch (error) { saved = null; }
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      else if (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+      var lang = null;
+      try { lang = localStorage.getItem("learn-lang"); } catch (error) { lang = null; }
+      var english = lang === "en";
+      if (english) document.documentElement.setAttribute("data-lang", "en");
+      document.documentElement.lang = english ? "en" : "hi-Latn";
+      if (document.documentElement.getAttribute("data-chapter") === "true") {
+        var side = null;
+        try { side = localStorage.getItem("learn-sidebar"); } catch (error) { side = null; }
+        if (side === "hidden") document.documentElement.classList.add("sidebar-hidden");
+      }
+    })();
+  </script>
+  <title>1-to-1 Tournament — Learn</title>
+  <meta name="description" content="Timed 10-question Java, DSA, and SQL tournament against ByteBot with instant chapter revision links.">
+  <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/tournament/">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta property="og:locale" content="hi_IN">
+  <meta property="og:locale:alternate" content="en_IN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="1-to-1 Tournament — Learn">
+  <meta property="og:description" content="Timed 10-question Java, DSA, and SQL tournament against ByteBot with instant chapter revision links.">
+  <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/tournament/">
+  <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <meta property="og:site_name" content="Learn · Abhishek Kumar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="1-to-1 Tournament — Learn">
+  <meta name="twitter:description" content="Timed 10-question Java, DSA, and SQL tournament against ByteBot with instant chapter revision links.">
+  <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://abhishek2k21.github.io/iwilllearn/"},{"@type":"ListItem","position":2,"name":"Tournament","item":"https://abhishek2k21.github.io/iwilllearn/tournament/"}]}]}</script>
+  <script data-goatcounter="https://iwilllearn.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script>
+    (function () {
+      var english = document.documentElement.getAttribute("data-lang") === "en";
+      var title = document.documentElement.getAttribute(english ? "data-title-en" : "data-title-hi");
+      if (title) document.title = title;
+      var desc = document.querySelector('meta[name="description"]');
+      var descText = document.documentElement.getAttribute(english ? "data-desc-en" : "data-desc-hi");
+      if (desc && descText) desc.setAttribute("content", descText);
+      function setMeta(selector, value) {
+        var node = document.querySelector(selector);
+        if (node && value) node.setAttribute("content", value);
+      }
+      setMeta('meta[property="og:title"]', title);
+      setMeta('meta[property="og:description"]', descText);
+      setMeta('meta[name="twitter:title"]', title);
+      setMeta('meta[name="twitter:description"]', descText);
+    })();
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=7c482900">
+  
+</head>
+<body>
+  <a class="skip" href="#main"><span class="lang-hi">Seedha content pe</span><span class="lang-en">Skip to content</span></a>
+  <div class="backdrop" data-backdrop hidden></div>
+  <header class="top">
+    <div class="top__inner">
+      <a class="brand" href="../">
+        <span class="brand__mark">AK</span>
+        <span>
+          <span class="brand__name">Learn</span>
+          <span class="brand__sub">Abhishek Kumar</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Learn"><a href="../">Home</a><a href="../blog/">Blog</a><a href="../course/">Course</a><a href="../visual/">Visual</a><a href="../tournament/" aria-current="page">Tournament</a><a href="../gd/">GD</a><a href="../labs/">Labs</a><a href="../cram/">Cram</a><a href="../search/">Search</a></nav>
+      <div class="top__tools">
+        <form class="header-search" data-header-search data-index="../search-index.json" data-root="../" role="search">
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
+          <span class="header-search__field">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
+            <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
+          </span>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
+        </form>
+        <a class="tool portfolio-link" href="../../">Portfolio</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
+        </div>
+        <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
+        <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <p class="side-label">Site</p>
+      <ul class="side-links"><li><a href="../">Home</a></li><li><a href="../blog/">Blog</a></li><li><a href="../course/">Course</a></li><li><a href="../visual/">Visual</a></li><li><a href="../tournament/" aria-current="page">Tournament</a></li><li><a href="../gd/">GD</a></li><li><a href="../labs/">Labs</a></li><li><a href="../cram/">Cram</a></li><li><a href="../search/">Search</a></li></ul>
+      <p class="side-label"><span class="lang-hi">Path</span><span class="lang-en">Tracks</span></p><ul class="chapter-nav"><li><a href="../#track-sde">SDE</a></li><li><a href="../#track-sdet">SDET</a></li><li><a href="../#track-frontend">Frontend</a></li><li><a href="../#track-devops">DevOps</a></li><li><a href="../#track-career">Career</a></li></ul>
+    </aside>
+    <main id="main" tabindex="-1">
+      <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
+      <header class="page-head">
+      <p class="kicker">1-to-1 Tournament</p>
+      <h1><span class="lang-hi">Bot ke saath 10-sawal interview match</span><span class="lang-en">10-question timed match vs ByteBot</span></h1>
+      <p class="lede"><span class="lang-hi">Java, DSA, aur SQL ke 10 sawal, har sawal par 15 second ka timer. Galat jawab ke baad seedha chapter link se revise karo.</span><span class="lang-en">10 Java, DSA, and SQL questions with a 15-second timer per question. Review wrong answers with direct chapter links.</span></p>
+    </header>
+    <section class="tourney" data-tournament data-bank="../tournament-bank.json" data-root="../">
+      <div class="tourney__stats" data-tourney-stats>
+        <div class="tourney__stat"><span class="muted"><span class="lang-hi">Streak</span><span class="lang-en">Daily streak</span></span><strong data-tourney-streak>0d</strong></div>
+        <div class="tourney__stat"><span class="muted"><span class="lang-hi">Best score</span><span class="lang-en">Personal best</span></span><strong data-tourney-best>0 / 10</strong></div>
+        <div class="tourney__stat"><span class="muted"><span class="lang-hi">Matches</span><span class="lang-en">Matches played</span></span><strong data-tourney-played>0</strong></div>
+      </div>
+
+      <div class="tourney__lobby" data-tourney-lobby>
+        <h2><span class="lang-hi">Bot level chuno</span><span class="lang-en">Choose opponent level</span></h2>
+        <div class="tourney__levels">
+          <button type="button" class="tourney__level is-selected" data-tourney-level="EASY" aria-pressed="true">
+            <strong>ByteBot · Rookie</strong>
+            <span class="badge">Easy · ~55%</span>
+            <span class="muted"><span class="lang-hi">Shuruat aur basics ke liye</span><span class="lang-en">Warmup &amp; core fundamentals</span></span>
+          </button>
+          <button type="button" class="tourney__level" data-tourney-level="MEDIUM" aria-pressed="false">
+            <strong>ByteBot · SDE-1</strong>
+            <span class="badge">Medium · ~72%</span>
+            <span class="muted"><span class="lang-hi">Interview pressure practice</span><span class="lang-en">Real interview speed drill</span></span>
+          </button>
+          <button type="button" class="tourney__level" data-tourney-level="HARD" aria-pressed="false">
+            <strong>ByteBot · Principal</strong>
+            <span class="badge">Hard · ~85%</span>
+            <span class="muted"><span class="lang-hi">Tez aur edge-case focus</span><span class="lang-en">Fast edge-case challenge</span></span>
+          </button>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn--hero" data-tourney-start><span class="lang-hi">Match shuru karo →</span><span class="lang-en">Start 10-question match →</span></button>
+        </div>
+        <p class="muted tourney__source" data-tourney-source></p>
+      </div>
+
+      <div class="tourney__arena" data-tourney-arena hidden>
+        <div class="tourney__scoreboard">
+          <div class="tourney__player">
+            <span><span class="lang-hi">Aap</span><span class="lang-en">You</span></span>
+            <strong data-tourney-you-score>0</strong>
+            <div class="meter"><span data-tourney-you-bar style="width:0%"></span></div>
+          </div>
+          <div class="tourney__timer-wrap">
+            <span data-tourney-progress>1 / 10</span>
+            <strong class="tourney__timer" data-tourney-timer>15s</strong>
+          </div>
+          <div class="tourney__player tourney__player--bot">
+            <span data-tourney-bot-name>ByteBot</span>
+            <strong data-tourney-bot-score>0</strong>
+            <div class="meter"><span data-tourney-bot-bar style="width:0%"></span></div>
+          </div>
+        </div>
+        <p class="tourney__bot-pulse muted" data-tourney-bot-status aria-live="polite"></p>
+        <div class="tourney__qbox">
+          <p class="kicker" data-tourney-qmeta></p>
+          <h2 class="tourney__q" data-tourney-q></h2>
+          <div class="quiz-opts" data-tourney-opts></div>
+        </div>
+      </div>
+
+      <div class="tourney__result" data-tourney-result hidden>
+        <div class="tourney__banner" data-tourney-banner></div>
+        <div class="actions">
+          <button type="button" class="btn" data-tourney-again><span class="lang-hi">Naya match khelo</span><span class="lang-en">Play again</span></button>
+        </div>
+        <h3><span class="lang-hi">Galat sawal aur chapter review</span><span class="lang-en">Answer review &amp; chapter links</span></h3>
+        <ul class="tourney__review" data-tourney-review></ul>
+      </div>
+
+      <section class="tourney__lb" data-tourney-lb>
+        <h2><span class="lang-hi">Top Scores</span><span class="lang-en">Top Scores</span></h2>
+        <div class="tourney__lb-list" data-tourney-lb-list><p class="muted"><span class="lang-hi">Pehla match khelte hi score yahan dikhega.</span><span class="lang-en">Finish your first match to record your best score.</span></p></div>
+      </section>
+    </section>
+    </main>
+  </div>
+  <footer class="foot">
+    <div class="foot__inner">
+      <div>
+        <p>Abhishek Kumar · Learn</p>
+        <p><span class="lang-hi">Roz ka blog aur Java backend notes simple Hinglish mein.</span><span class="lang-en">Daily blog and Java backend notes in plain English.</span></p>
+      </div>
+      <p><a href="../../">Portfolio</a> · <a href="../blog/feed.xml">RSS</a></p>
+    </div>
+  </footer>
+  <script src="../assets/site.js?v=008d2f47" defer></script>
+</body>
+</html>

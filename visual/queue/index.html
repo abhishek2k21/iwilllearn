@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="hi-Latn" data-title-hi="Queue (FIFO Line) — Visual Algorithm" data-title-en="Queue (FIFO Line) — Visual Algorithm" data-desc-hi="FIFO (First In, First Out): jo request pehle aayi, wahi front se pehle process hogi." data-desc-en="FIFO (First In, First Out): elements enter at the rear (offer) and leave from the front (poll).">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("learn-theme"); } catch (error) { saved = null; }
+      if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      else if (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+      var lang = null;
+      try { lang = localStorage.getItem("learn-lang"); } catch (error) { lang = null; }
+      var english = lang === "en";
+      if (english) document.documentElement.setAttribute("data-lang", "en");
+      document.documentElement.lang = english ? "en" : "hi-Latn";
+      if (document.documentElement.getAttribute("data-chapter") === "true") {
+        var side = null;
+        try { side = localStorage.getItem("learn-sidebar"); } catch (error) { side = null; }
+        if (side === "hidden") document.documentElement.classList.add("sidebar-hidden");
+      }
+    })();
+  </script>
+  <title>Queue (FIFO Line) — Visual Algorithm</title>
+  <meta name="description" content="FIFO (First In, First Out): jo request pehle aayi, wahi front se pehle process hogi.">
+  <link rel="canonical" href="https://abhishek2k21.github.io/iwilllearn/visual/queue/">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta property="og:locale" content="hi_IN">
+  <meta property="og:locale:alternate" content="en_IN">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Queue (FIFO Line) — Visual Algorithm">
+  <meta property="og:description" content="FIFO (First In, First Out): jo request pehle aayi, wahi front se pehle process hogi.">
+  <meta property="og:url" content="https://abhishek2k21.github.io/iwilllearn/visual/queue/">
+  <meta property="og:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <meta property="og:site_name" content="Learn · Abhishek Kumar">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Queue (FIFO Line) — Visual Algorithm">
+  <meta name="twitter:description" content="FIFO (First In, First Out): jo request pehle aayi, wahi front se pehle process hogi.">
+  <meta name="twitter:image" content="https://abhishek2k21.github.io/iwilllearn/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Queue (FIFO Line) — Visual Algorithm","description":"FIFO (First In, First Out): jo request pehle aayi, wahi front se pehle process hogi.","url":"https://abhishek2k21.github.io/iwilllearn/visual/queue/","mainEntityOfPage":"https://abhishek2k21.github.io/iwilllearn/visual/queue/","inLanguage":["hi-Latn","en"],"author":{"@type":"Person","name":"Abhishek Kumar"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://abhishek2k21.github.io/iwilllearn/"},{"@type":"ListItem","position":2,"name":"Visual","item":"https://abhishek2k21.github.io/iwilllearn/visual/"},{"@type":"ListItem","position":3,"name":"Queue (FIFO Line)","item":"https://abhishek2k21.github.io/iwilllearn/visual/queue/"}]}]}</script>
+  <script data-goatcounter="https://iwilllearn.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script>
+    (function () {
+      var english = document.documentElement.getAttribute("data-lang") === "en";
+      var title = document.documentElement.getAttribute(english ? "data-title-en" : "data-title-hi");
+      if (title) document.title = title;
+      var desc = document.querySelector('meta[name="description"]');
+      var descText = document.documentElement.getAttribute(english ? "data-desc-en" : "data-desc-hi");
+      if (desc && descText) desc.setAttribute("content", descText);
+      function setMeta(selector, value) {
+        var node = document.querySelector(selector);
+        if (node && value) node.setAttribute("content", value);
+      }
+      setMeta('meta[property="og:title"]', title);
+      setMeta('meta[property="og:description"]', descText);
+      setMeta('meta[name="twitter:title"]', title);
+      setMeta('meta[name="twitter:description"]', descText);
+    })();
+  </script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css?v=7c482900">
+  
+</head>
+<body>
+  <a class="skip" href="#main"><span class="lang-hi">Seedha content pe</span><span class="lang-en">Skip to content</span></a>
+  <div class="backdrop" data-backdrop hidden></div>
+  <header class="top">
+    <div class="top__inner">
+      <a class="brand" href="../../">
+        <span class="brand__mark">AK</span>
+        <span>
+          <span class="brand__name">Learn</span>
+          <span class="brand__sub">Abhishek Kumar</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Learn"><a href="../../">Home</a><a href="../../blog/">Blog</a><a href="../../course/">Course</a><a href="../../visual/" aria-current="page">Visual</a><a href="../../tournament/">Tournament</a><a href="../../gd/">GD</a><a href="../../labs/">Labs</a><a href="../../cram/">Cram</a><a href="../../search/">Search</a></nav>
+      <div class="top__tools">
+        <form class="header-search" data-header-search data-index="../../search-index.json" data-root="../../" role="search">
+          <button type="button" class="header-search__toggle" data-header-search-toggle aria-expanded="false" aria-label="Open search"><span aria-hidden="true">🔍</span></button>
+          <span class="header-search__field">
+            <input type="search" data-header-q aria-label="Search notes" placeholder="Search" autocomplete="off" aria-expanded="false" aria-controls="header-results">
+            <button type="button" class="header-search__clear" data-header-clear aria-label="Clear search" hidden>×</button>
+          </span>
+          <div class="header-results" id="header-results" data-header-results role="region" aria-label="Search results" aria-live="polite" hidden></div>
+        </form>
+        <a class="tool portfolio-link" href="../../../">Portfolio</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-set="hi" aria-pressed="true">Hinglish</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">English</button>
+        </div>
+        <button class="tool" type="button" data-theme-toggle data-hi-off="Andhera" data-en-off="Dark mode" data-hi-on="Roshni" data-en-on="Light mode" aria-label="Switch to dark mode">Dark mode</button>
+        <button class="menu-btn" type="button" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><span class="lang-hi">Menu</span><span class="lang-en">Menu</span></button>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <p class="side-label">Site</p>
+      <ul class="side-links"><li><a href="../../">Home</a></li><li><a href="../../blog/">Blog</a></li><li><a href="../../course/">Course</a></li><li><a href="../../visual/" aria-current="page">Visual</a></li><li><a href="../../tournament/">Tournament</a></li><li><a href="../../gd/">GD</a></li><li><a href="../../labs/">Labs</a></li><li><a href="../../cram/">Cram</a></li><li><a href="../../search/">Search</a></li></ul>
+      <p class="side-label"><span class="lang-hi">Path</span><span class="lang-en">Tracks</span></p><ul class="chapter-nav"><li><a href="../../#track-sde">SDE</a></li><li><a href="../../#track-sdet">SDET</a></li><li><a href="../../#track-frontend">Frontend</a></li><li><a href="../../#track-devops">DevOps</a></li><li><a href="../../#track-career">Career</a></li></ul>
+    </aside>
+    <main id="main" tabindex="-1">
+      <noscript><p class="note">JavaScript off hai — Hinglish notes poori tarah padhe ja sakte hain; search, quiz aur language toggle ke liye JS chalu karein.</p></noscript>
+      <article class="doc visual-doc">
+      <p class="kicker"><a href="../"><span class="lang-hi">Visual Algorithms</span><span class="lang-en">Visual Algorithms</span></a> · #07 · Linear DS</p>
+      <h1><span class="lang-hi">Queue (FIFO Line)</span><span class="lang-en">Queue (FIFO Line)</span></h1>
+      <p class="lede"><span class="lang-hi">FIFO (First In, First Out): jo request pehle aayi, wahi front se pehle process hogi.</span><span class="lang-en">FIFO (First In, First Out): elements enter at the rear (offer) and leave from the front (poll).</span></p>
+      <div class="visual-top-actions">
+        <a class="btn btn--ghost" href="../../course/dsa/queue-deque/"><span class="lang-hi">Chapter padho: DSA: Queue &amp; Deque</span><span class="lang-en">Read chapter: DSA: Queue &amp; Deque</span></a>
+        <span class="visual-card__done" data-visual-badge="queue" hidden><span class="lang-hi">Dekh liya ✓</span><span class="lang-en">Watched ✓</span></span>
+      </div>
+
+      <section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">Queue me A, B, C offer karne ke baad ek baar poll() chalayein toh front par kaun bachega?</span><span class="lang-en">After enqueueing A, B, C into a Queue and calling poll() once, which item is at the front?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">A</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">B</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">C</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">A</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">B</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">C</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">FIFO rule se pehle aaya A bahar nikal jayega, isliye B naya front ban jayega.</span>
+          <span class="lang-en">FIFO removes the earliest item A, leaving B at the front of the queue.</span>
+        </p>
+      </section>
+
+      <section class="visual-player" data-visual-player data-slug="queue">
+        <div class="visual-player__head">
+          <div class="visual-player__legend" aria-label="Color legend">
+            <span class="visual-legend__item"><i class="visual-dot visual-dot--active"></i><span class="lang-hi">Active / Compare</span><span class="lang-en">Active / Compare</span></span>
+            <span class="visual-legend__item"><i class="visual-dot visual-dot--done"></i><span class="lang-hi">Found / Sorted</span><span class="lang-en">Found / Sorted</span></span>
+          </div>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Algorithm.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code><span class="tok-k">void</span> processJobs() {</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>  Queue&lt;String&gt; q = <span class="tok-k">new</span> ArrayDeque&lt;&gt;();</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>  q.offer(<span class="tok-s">&quot;Job-1&quot;</span>);</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>  q.offer(<span class="tok-s">&quot;Job-2&quot;</span>);</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>  q.offer(<span class="tok-s">&quot;Job-3&quot;</span>);</code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code>  String first = q.poll();</code></span>
+<span class="visual-code__line" data-code-line="7"><span class="visual-code__ln">7</span><code>  q.offer(<span class="tok-s">&quot;Job-4&quot;</span>);</code></span>
+<span class="visual-code__line" data-code-line="8"><span class="visual-code__ln">8</span><code>  System.out.println(first + <span class="tok-s">&quot; | next=&quot;</span> + q.peek());</code></span>
+<span class="visual-code__line" data-code-line="9"><span class="visual-code__ln">9</span><code>}</code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"queue","kind":"queue","steps":[{"line":3,"items":["Job-1"],"active":[0],"done":[],"dim":[],"pointers":{"0":"FRONT/REAR"},"hi":"q.offer(\"Job-1\") -> Queue me pehla job aaya.","en":"q.offer(\"Job-1\") -> First job enters the queue."},{"line":4,"items":["Job-1","Job-2"],"active":[1],"done":[0],"dim":[],"pointers":{"0":"FRONT","1":"REAR"},"hi":"q.offer(\"Job-2\") -> Job-2 rear me laga; Job-1 front par hai.","en":"q.offer(\"Job-2\") -> Job-2 joins at the rear; Job-1 stays at front."},{"line":5,"items":["Job-1","Job-2","Job-3"],"active":[2],"done":[0],"dim":[],"pointers":{"0":"FRONT","2":"REAR"},"hi":"q.offer(\"Job-3\") -> Line [Job-1, Job-2, Job-3] ban gayi.","en":"q.offer(\"Job-3\") -> Queue is now [Job-1, Job-2, Job-3]."},{"line":6,"items":["Job-2","Job-3"],"active":[0],"done":[],"dim":[],"pointers":{"0":"FRONT","1":"REAR"},"hi":"q.poll() ne Job-1 ko front se nikala! Ab Job-2 front par hai.","en":"q.poll() removes Job-1 from the front! Job-2 becomes the new front."},{"line":7,"items":["Job-2","Job-3","Job-4"],"active":[2],"done":[0],"dim":[],"pointers":{"0":"FRONT","2":"REAR"},"hi":"q.offer(\"Job-4\") -> Job-4 rear me laga. q.peek() bina hataye Job-2 dikhata hai.","en":"q.offer(\"Job-4\") appends at rear. q.peek() inspects Job-2 without removing it."}]}</script>
+      </section>
+
+      <section class="visual-interview">
+        <h2><span class="lang-hi">Interview me kaise bolo (3 lines)</span><span class="lang-en">How to explain in an interview (3 lines)</span></h2>
+        <ol class="lang-hi"><li>Queue FIFO structure hai: BFS, level-order tree traversal, aur task schedulers me use hota hai.</li><li>Java Queue me offer/poll/peek empty hone par null/false dete hain, jabki add/remove/element exception throw karte hain.</li><li>ArrayDeque O(1) amortized circular buffer hai aur LinkedList se kam memory use karta hai.</li></ol>
+        <ol class="lang-en"><li>Queue is FIFO: essential for BFS, level-order tree walks, and task buffering.</li><li>Prefer offer/poll/peek (returns false/null on empty/full) over add/remove/element (throws exceptions).</li><li>ArrayDeque uses a circular array with O(1) amortized ops and lower GC overhead than LinkedList.</li></ol>
+      </section>
+
+      <section class="visual-practice">
+        <h2><span class="lang-hi">Ek practice sawal</span><span class="lang-en">One practice check</span></h2>
+        <p><span class="lang-hi">BFS shortest path (unweighted graph) me Stack ke bajay Queue kyun use hoti hai?</span><span class="lang-en">Why does unweighted shortest-path BFS use a Queue instead of a Stack?</span></p>
+        <details class="note answer">
+          <summary><span class="lang-hi">Jawab dikhao</span><span class="lang-en">Show answer</span></summary>
+          <div class="answer__body prose"><p><span class="lang-hi">Queue FIFO order se pehle 1-hop, phir 2-hop neighbors visit karti hai, isliye pehli baar pahunchne par shortest distance pakki hoti hai.</span><span class="lang-en">A Queue's FIFO order explores all 1-hop nodes before 2-hop nodes, guaranteeing the first visit is the shortest path.</span></p></div>
+        </details>
+      </section>
+
+      <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../stack/"><span>Previous</span><strong>Stack (Valid Brackets)</strong></a><a class="pager__next" href="../linked-list/"><span>Next</span><strong>Linked List Reverse</strong></a></nav>
+    </article>
+    </main>
+  </div>
+  <footer class="foot">
+    <div class="foot__inner">
+      <div>
+        <p>Abhishek Kumar · Learn</p>
+        <p><span class="lang-hi">Roz ka blog aur Java backend notes simple Hinglish mein.</span><span class="lang-en">Daily blog and Java backend notes in plain English.</span></p>
+      </div>
+      <p><a href="../../../">Portfolio</a> · <a href="../../blog/feed.xml">RSS</a></p>
+    </div>
+  </footer>
+  <script src="../../assets/site.js?v=008d2f47" defer></script>
+</body>
+</html>

@@ -2578,4 +2578,775 @@
       }, { passive: true });
     });
   }
+
+  // 6) Visual Algorithm Player + Guess + localStorage Progress
+  var VISUALS_KEY = "learn-visuals";
+  function readVisuals() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(VISUALS_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_e) { return []; }
+  }
+  function markVisualDone(slug) {
+    if (!slug) return;
+    var list = readVisuals();
+    if (list.indexOf(slug) === -1) {
+      list.push(slug);
+      try { localStorage.setItem(VISUALS_KEY, JSON.stringify(list)); } catch (_e) {}
+    }
+    paintVisualBadges();
+  }
+  function paintVisualBadges() {
+    var done = readVisuals();
+    document.querySelectorAll("[data-visual-badge]").forEach(function (badge) {
+      badge.hidden = done.indexOf(badge.getAttribute("data-visual-badge")) === -1;
+    });
+    var summary = document.querySelector("[data-visual-progress-summary]");
+    if (summary) {
+      var total = document.querySelectorAll("[data-visual-card]").length || 8;
+      var count = done.length;
+      var pct = total ? Math.round((count / total) * 100) : 0;
+      var countEl = summary.querySelector(".progress-count");
+      var pctEl = summary.querySelector("[data-visual-pct]");
+      if (countEl) {
+        countEl.innerHTML = '<span class="lang-hi">' + count + " / " + total + ' visuals dekhe</span><span class="lang-en">' + count + " / " + total + " visuals watched</span>";
+      }
+      if (pctEl) {
+        pctEl.textContent = pct + "%";
+        pctEl.classList.toggle("is-active", count > 0);
+      }
+    }
+  }
+  paintVisualBadges();
+
+  document.querySelectorAll("[data-visual-guess]").forEach(function (box) {
+    box.querySelectorAll("[data-visual-guess-opt]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var english = englishNow();
+        var ok = btn.getAttribute("data-correct") === "1";
+        box.querySelectorAll("[data-visual-guess-opt]").forEach(function (b) {
+          b.classList.remove("is-selected", "is-right", "is-wrong");
+          b.setAttribute("aria-pressed", "false");
+        });
+        btn.classList.add("is-selected", ok ? "is-right" : "is-wrong");
+        btn.setAttribute("aria-pressed", "true");
+        var fb = box.querySelector("[data-visual-guess-fb]");
+        var v = box.querySelector("[data-visual-guess-verdict]");
+        if (v) v.textContent = ok ? (english ? "Correct!" : "Sahi jawab!") : (english ? "Good try!" : "Koi baat nahi!");
+        if (fb) {
+          fb.className = "check__fb " + (ok ? "is-right" : "is-wrong");
+          fb.hidden = false;
+        }
+      });
+    });
+  });
+
+  var visualPlayer = document.querySelector("[data-visual-player]");
+  if (visualPlayer) {
+    var specNode = visualPlayer.querySelector("[data-visual-spec]");
+    var spec = null;
+    try { spec = JSON.parse(specNode ? specNode.textContent : "null"); } catch (_e) { spec = null; }
+    if (spec && Array.isArray(spec.steps) && spec.steps.length) {
+      var stage = visualPlayer.querySelector("[data-visual-stage]");
+      var captionEl = visualPlayer.querySelector("[data-visual-caption]");
+      var stepLabel = visualPlayer.querySelector("[data-visual-step-label]");
+      var playBtn = visualPlayer.querySelector("[data-visual-play]");
+      var prevBtn = visualPlayer.querySelector("[data-visual-prev]");
+      var nextBtn = visualPlayer.querySelector("[data-visual-next]");
+      var resetBtn = visualPlayer.querySelector("[data-visual-reset]");
+      var speedBtn = visualPlayer.querySelector("[data-visual-speed]");
+      var curStep = 0;
+      var timerId = null;
+      var speedMs = 1400;
+
+      function stopVisualTimer() {
+        if (timerId) { window.clearInterval(timerId); timerId = null; }
+        if (playBtn) playBtn.textContent = "▶ Play";
+      }
+
+      function renderVisualStep(idx) {
+        curStep = Math.max(0, Math.min(spec.steps.length - 1, idx));
+        var st = spec.steps[curStep];
+        var en = englishNow();
+        if (stepLabel) stepLabel.textContent = "Step " + (curStep + 1) + " / " + spec.steps.length;
+        if (captionEl) captionEl.textContent = en ? st.en : st.hi;
+        if (prevBtn) prevBtn.disabled = curStep === 0;
+        if (nextBtn) nextBtn.disabled = curStep === spec.steps.length - 1;
+
+        visualPlayer.querySelectorAll("[data-code-line]").forEach(function (lineEl) {
+          var ln = parseInt(lineEl.getAttribute("data-code-line") || "0", 10);
+          lineEl.classList.toggle("is-active", ln === st.line);
+        });
+
+        if (stage) {
+          var items = st.items || [];
+          if (!items.length) {
+            stage.innerHTML = '<div class="visual-empty">' + esc(en ? "(Stack is empty)" : "(Stack khali hai)") + "</div>";
+          } else {
+            var cls = "visual-cells visual-cells--" + esc(spec.kind || "array");
+            stage.innerHTML = '<div class="' + cls + '">' + items.map(function (val, i) {
+              var state = (st.done || []).indexOf(i) !== -1 ? "is-done"
+                : (st.active || []).indexOf(i) !== -1 ? "is-active"
+                : (st.dim || []).indexOf(i) !== -1 ? "is-dim" : "";
+              var ptr = st.pointers && st.pointers[String(i)] ? '<span class="visual-ptr">' + esc(st.pointers[String(i)]) + "</span>" : "";
+              var arrow = spec.kind === "list" && st.dir && st.dir[i] ? '<span class="visual-arrow">' + esc(st.dir[i]) + "</span>" : "";
+              return '<div class="visual-node">' + ptr + '<div class="visual-cell ' + state + '"><strong>' + esc(val) + '</strong><span class="visual-idx">' + i + "</span></div>" + arrow + "</div>";
+            }).join("") + "</div>";
+          }
+        }
+        if (curStep === spec.steps.length - 1) {
+          markVisualDone(spec.slug);
+          stopVisualTimer();
+        }
+      }
+
+      if (playBtn) {
+        playBtn.addEventListener("click", function () {
+          if (timerId) {
+            stopVisualTimer();
+            return;
+          }
+          if (curStep >= spec.steps.length - 1) curStep = 0;
+          renderVisualStep(curStep);
+          playBtn.textContent = englishNow() ? "⏸ Pause" : "⏸ Ruko";
+          timerId = window.setInterval(function () {
+            if (curStep < spec.steps.length - 1) {
+              renderVisualStep(curStep + 1);
+            } else {
+              stopVisualTimer();
+            }
+          }, speedMs);
+        });
+      }
+      if (prevBtn) prevBtn.addEventListener("click", function () { stopVisualTimer(); renderVisualStep(curStep - 1); });
+      if (nextBtn) nextBtn.addEventListener("click", function () { stopVisualTimer(); renderVisualStep(curStep + 1); });
+      if (resetBtn) resetBtn.addEventListener("click", function () { stopVisualTimer(); renderVisualStep(0); });
+      if (speedBtn) {
+        speedBtn.addEventListener("click", function () {
+          speedMs = speedMs === 1400 ? 900 : 1400;
+          speedBtn.textContent = speedMs === 900 ? "1.5×" : "1×";
+          speedBtn.setAttribute("aria-pressed", speedMs === 900 ? "true" : "false");
+          if (timerId) {
+            stopVisualTimer();
+            if (playBtn) playBtn.click();
+          }
+        });
+      }
+      document.querySelectorAll("[data-lang-set]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          window.setTimeout(function () { renderVisualStep(curStep); paintVisualBadges(); }, 0);
+        });
+      });
+      renderVisualStep(0);
+    }
+  }
+
+  // 7) 1-to-1 Tournament (API primary + localStorage/bank fallback)
+  var tourneyEl = document.querySelector("[data-tournament]");
+  if (tourneyEl) {
+    var TOURNEY_KEY = "learn-tournament";
+    var bankUrl = tourneyEl.getAttribute("data-bank") || "../tournament-bank.json";
+    var tRoot = tourneyEl.getAttribute("data-root") || "../";
+    var lobbyEl = tourneyEl.querySelector("[data-tourney-lobby]");
+    var arenaEl = tourneyEl.querySelector("[data-tourney-arena]");
+    var resultEl = tourneyEl.querySelector("[data-tourney-result]");
+    var sourceEl = tourneyEl.querySelector("[data-tourney-source]");
+    var lbListEl = tourneyEl.querySelector("[data-tourney-lb-list]");
+    var streakEl = tourneyEl.querySelector("[data-tourney-streak]");
+    var bestEl = tourneyEl.querySelector("[data-tourney-best]");
+    var playedEl = tourneyEl.querySelector("[data-tourney-played]");
+
+    var selectedLevel = "EASY";
+    var localBank = null;
+    var activeMatch = null;
+    var qIndex = 0;
+    var userAnswers = [];
+    var localUserScore = 0;
+    var localBotScore = 0;
+    var qStartMs = 0;
+    var qTimerId = null;
+    var secLeft = 15;
+
+    function readTourneyStore() {
+      try {
+        var d = JSON.parse(localStorage.getItem(TOURNEY_KEY) || "{}");
+        return d && typeof d === "object" ? d : {};
+      } catch (_e) { return {}; }
+    }
+    function saveTourneyStore(st) {
+      try { localStorage.setItem(TOURNEY_KEY, JSON.stringify(st)); } catch (_e) {}
+    }
+    function todayStr() {
+      return new Date().toISOString().slice(0, 10);
+    }
+    function recordLocalMatch(summary) {
+      var st = readTourneyStore();
+      var today = todayStr();
+      var prevDay = st.lastDay || "";
+      if (prevDay !== today) {
+        var yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        st.streak = prevDay === yesterday ? (st.streak || 0) + 1 : 1;
+        st.lastDay = today;
+      } else if (!st.streak) {
+        st.streak = 1;
+      }
+      st.best = Math.max(st.best || 0, summary.userScore || 0);
+      st.played = (st.played || 0) + 1;
+      var hist = Array.isArray(st.history) ? st.history : [];
+      hist.unshift(summary);
+      st.history = hist.slice(0, 15);
+      saveTourneyStore(st);
+      paintTourneyStats();
+    }
+    function paintTourneyStats() {
+      var st = readTourneyStore();
+      if (streakEl) streakEl.textContent = (st.streak || 0) + "d";
+      if (bestEl) bestEl.textContent = (st.best || 0) + " / 10";
+      if (playedEl) playedEl.textContent = String(st.played || 0);
+      var hist = Array.isArray(st.history) ? st.history : [];
+      if (lbListEl && hist.length) {
+        lbListEl.innerHTML = '<ol class="tourney__lb-ol">' + hist.slice(0, 8).map(function (m) {
+          return '<li><span><strong>' + esc(m.result) + '</strong> · ' + esc(m.botName) + '</span><span>' + m.userScore + ' vs ' + m.botScore + ' (' + Math.round((m.userTimeMs || 0) / 1000) + 's)</span></li>';
+        }).join("") + "</ol>";
+      }
+    }
+    paintTourneyStats();
+
+    tourneyEl.querySelectorAll("[data-tourney-level]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        selectedLevel = btn.getAttribute("data-tourney-level") || "MEDIUM";
+        tourneyEl.querySelectorAll("[data-tourney-level]").forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle("is-selected", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      });
+    });
+
+    function fetchLocalBank() {
+      if (localBank) return Promise.resolve(localBank);
+      return fetch(bankUrl).then(function (r) { return r.json(); }).then(function (d) {
+        localBank = Array.isArray(d) ? d : [];
+        return localBank;
+      });
+    }
+
+    function startTourneyMatch() {
+      var apiBase = resolveApiBase();
+      var en = englishNow();
+      if (sourceEl) sourceEl.textContent = en ? "Starting match..." : "Match shuru ho raha hai...";
+      var apiPromise = apiBase
+        ? fetch(apiBase + "/api/v1/tournament/start", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ difficulty: selectedLevel })
+          }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        : Promise.reject(new Error("no api"));
+
+      apiPromise.then(function (data) {
+        activeMatch = { mode: "api", botLevel: data.botLevel, botName: data.botName, questions: data.questions };
+        if (sourceEl) sourceEl.textContent = "Source: Live API";
+        beginArena();
+      }).catch(function () {
+        fetchLocalBank().then(function (bank) {
+          var pool = bank.filter(function (q) { return q.difficulty === selectedLevel; });
+          if (pool.length < 10) pool = bank.slice();
+          var shuffled = pool.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 10);
+          var botNames = { EASY: "ByteBot · Rookie", MEDIUM: "ByteBot · SDE-1", HARD: "ByteBot · Principal" };
+          activeMatch = { mode: "local", botLevel: selectedLevel, botName: botNames[selectedLevel] || "ByteBot", questions: shuffled };
+          if (sourceEl) sourceEl.textContent = en ? "Source: Offline bank (localStorage)" : "Source: Offline question bank (localStorage)";
+          beginArena();
+        });
+      });
+    }
+
+    function beginArena() {
+      qIndex = 0;
+      userAnswers = [];
+      localUserScore = 0;
+      localBotScore = 0;
+      if (lobbyEl) lobbyEl.hidden = true;
+      if (resultEl) resultEl.hidden = true;
+      if (arenaEl) arenaEl.hidden = false;
+      var botNameEl = tourneyEl.querySelector("[data-tourney-bot-name]");
+      if (botNameEl) botNameEl.textContent = activeMatch.botName;
+      renderTourneyQuestion();
+    }
+
+    function renderTourneyQuestion() {
+      if (qTimerId) { window.clearInterval(qTimerId); qTimerId = null; }
+      if (!activeMatch || qIndex >= activeMatch.questions.length) {
+        finishTourneyMatch();
+        return;
+      }
+      var q = activeMatch.questions[qIndex];
+      var en = englishNow();
+      var total = activeMatch.questions.length;
+      var prog = tourneyEl.querySelector("[data-tourney-progress]");
+      var timerEl = tourneyEl.querySelector("[data-tourney-timer]");
+      var metaEl = tourneyEl.querySelector("[data-tourney-qmeta]");
+      var qEl = tourneyEl.querySelector("[data-tourney-q]");
+      var optsEl = tourneyEl.querySelector("[data-tourney-opts]");
+      var botStatus = tourneyEl.querySelector("[data-tourney-bot-status]");
+      var youScoreEl = tourneyEl.querySelector("[data-tourney-you-score]");
+      var botScoreEl = tourneyEl.querySelector("[data-tourney-bot-score]");
+      var youBar = tourneyEl.querySelector("[data-tourney-you-bar]");
+      var botBar = tourneyEl.querySelector("[data-tourney-bot-bar]");
+
+      if (prog) prog.textContent = (qIndex + 1) + " / " + total;
+      if (metaEl) metaEl.textContent = q.topic + " · " + q.difficulty;
+      if (qEl) qEl.textContent = en ? (q.questionEn || q.questionHi) : (q.questionHi || q.questionEn);
+      if (youScoreEl) youScoreEl.textContent = String(localUserScore);
+      if (botScoreEl) botScoreEl.textContent = String(localBotScore);
+      if (youBar) youBar.style.width = Math.round((localUserScore / total) * 100) + "%";
+      if (botBar) botBar.style.width = Math.round((localBotScore / total) * 100) + "%";
+      if (botStatus) botStatus.textContent = activeMatch.botName + (en ? " is reading..." : " soch raha hai...");
+
+      secLeft = 15;
+      if (timerEl) timerEl.textContent = secLeft + "s";
+      qStartMs = Date.now();
+
+      var botDelaySec = activeMatch.botLevel === "HARD" ? 4 : (activeMatch.botLevel === "EASY" ? 9 : 6);
+      var botAcc = activeMatch.botLevel === "HARD" ? 0.85 : (activeMatch.botLevel === "EASY" ? 0.55 : 0.72);
+      var botAnsweredThis = false;
+
+      var opts = en ? (q.optionsEn || q.optionsHi) : (q.optionsHi || q.optionsEn);
+      if (optsEl) {
+        optsEl.innerHTML = opts.map(function (opt, idx) {
+          return '<button type="button" class="quiz-opt" data-tourney-opt="' + idx + '">' + esc(opt) + "</button>";
+        }).join("");
+        optsEl.querySelectorAll("[data-tourney-opt]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var chosen = parseInt(btn.getAttribute("data-tourney-opt") || "-1", 10);
+            recordStepAnswer(q, chosen, botAnsweredThis, botAcc);
+          });
+        });
+      }
+
+      qTimerId = window.setInterval(function () {
+        secLeft -= 1;
+        if (timerEl) timerEl.textContent = Math.max(0, secLeft) + "s";
+        if (!botAnsweredThis && (15 - secLeft) >= botDelaySec) {
+          botAnsweredThis = true;
+          if (Math.random() < botAcc) localBotScore += 1;
+          if (botScoreEl) botScoreEl.textContent = String(localBotScore);
+          if (botBar) botBar.style.width = Math.round((localBotScore / total) * 100) + "%";
+          if (botStatus) botStatus.textContent = activeMatch.botName + (en ? " locked an answer!" : " ne jawab lock kar diya!");
+        }
+        if (secLeft <= 0) {
+          recordStepAnswer(q, -1, botAnsweredThis, botAcc);
+        }
+      }, 1000);
+    }
+
+    function recordStepAnswer(q, chosen, botAlreadyMoved, botAcc) {
+      if (qTimerId) { window.clearInterval(qTimerId); qTimerId = null; }
+      var elapsed = Date.now() - qStartMs;
+      if (!botAlreadyMoved && Math.random() < botAcc) localBotScore += 1;
+      if (typeof q.correctIndex === "number" && chosen === q.correctIndex) localUserScore += 1;
+      userAnswers.push({ questionId: q.id, selectedIndex: chosen, timeMs: elapsed, q: q });
+      qIndex += 1;
+      renderTourneyQuestion();
+    }
+
+    function finishTourneyMatch() {
+      var apiBase = resolveApiBase();
+      var payload = {
+        botLevel: activeMatch.botLevel,
+        answers: userAnswers.map(function (a) {
+          return { questionId: a.questionId, selectedIndex: a.selectedIndex, timeMs: a.timeMs };
+        })
+      };
+
+      var finalize = function (res) {
+        if (arenaEl) arenaEl.hidden = true;
+        if (resultEl) resultEl.hidden = false;
+        recordLocalMatch({
+          botName: res.botName,
+          botLevel: res.botLevel,
+          userScore: res.userScore,
+          botScore: res.botScore,
+          userTimeMs: res.userTimeMs,
+          result: res.result
+        });
+        var en = englishNow();
+        var banner = tourneyEl.querySelector("[data-tourney-banner]");
+        var revEl = tourneyEl.querySelector("[data-tourney-review]");
+        var verdictTxt = res.result === "WIN"
+          ? (en ? "You won!" : "Aap jeet gaye!")
+          : res.result === "LOSS"
+            ? (en ? "ByteBot won this round" : "ByteBot aage nikal gaya")
+            : (en ? "Match drawn!" : "Match barabar raha!");
+        if (banner) {
+          banner.className = "tourney__banner tourney__banner--" + res.result.toLowerCase();
+          banner.innerHTML = '<h2>' + esc(verdictTxt) + '</h2><p><strong>' + res.userScore + ' / ' + res.totalQuestions + '</strong> vs ' + esc(res.botName) + ' (<strong>' + res.botScore + ' / ' + res.totalQuestions + '</strong>) · ' + Math.round(res.userTimeMs / 1000) + 's</p>';
+        }
+        if (revEl) {
+          revEl.innerHTML = (res.review || []).map(function (r, idx) {
+            var qObj = activeMatch.questions[idx] || {};
+            var qTitle = en ? (qObj.questionEn || qObj.questionHi || r.questionId) : (qObj.questionHi || qObj.questionEn || r.questionId);
+            var opts = en ? (qObj.optionsEn || []) : (qObj.optionsHi || []);
+            var rightTxt = opts[r.correctIndex] || ("Option " + (r.correctIndex + 1));
+            var why = en ? (r.whyEn || "") : (r.whyHi || "");
+            return '<li class="tourney__rev-item ' + (r.correct ? "is-ok" : "is-bad") + '">' +
+              '<p><strong>' + (idx + 1) + '. ' + esc(qTitle) + '</strong> <span class="badge">' + (r.correct ? "✓" : "✗") + '</span></p>' +
+              (!r.correct ? '<p class="muted">' + (en ? "Correct: " : "Sahi jawab: ") + '<strong>' + esc(rightTxt) + '</strong>' + (why ? " — " + esc(why) : "") + "</p>" : "") +
+              (r.chapterLink ? '<a href="' + esc(tRoot + r.chapterLink) + '">' + (en ? "Revise chapter →" : "Chapter padho →") + "</a>" : "") +
+              "</li>";
+          }).join("");
+        }
+      };
+
+      if (activeMatch.mode === "api" && apiBase) {
+        fetch(apiBase + "/api/v1/tournament/finish", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(finalize)
+          .catch(function () { finalize(computeLocalTourneyResult()); });
+      } else {
+        finalize(computeLocalTourneyResult());
+      }
+    }
+
+    function computeLocalTourneyResult() {
+      var uScore = 0;
+      var uTime = 0;
+      var rev = userAnswers.map(function (a) {
+        var ok = a.selectedIndex === a.q.correctIndex;
+        if (ok) uScore += 1;
+        uTime += Math.min(30000, Math.max(500, a.timeMs || 5000));
+        return {
+          questionId: a.questionId,
+          selectedIndex: a.selectedIndex,
+          correctIndex: a.q.correctIndex,
+          correct: ok,
+          chapterLink: a.q.chapterLink,
+          whyHi: a.q.whyHi,
+          whyEn: a.q.whyEn
+        };
+      });
+      var bScore = Math.min(rev.length, localBotScore);
+      var bTime = rev.length * 5000;
+      var res = (uScore > bScore || (uScore === bScore && uTime < bTime)) ? "WIN"
+        : (uScore < bScore || (uScore === bScore && uTime > bTime)) ? "LOSS" : "DRAW";
+      return {
+        botLevel: activeMatch.botLevel,
+        botName: activeMatch.botName,
+        userScore: uScore,
+        botScore: bScore,
+        totalQuestions: rev.length,
+        userTimeMs: uTime,
+        botTimeMs: bTime,
+        result: res,
+        review: rev
+      };
+    }
+
+    var startBtn = tourneyEl.querySelector("[data-tourney-start]");
+    var againBtn = tourneyEl.querySelector("[data-tourney-again]");
+    if (startBtn) startBtn.addEventListener("click", startTourneyMatch);
+    if (againBtn) againBtn.addEventListener("click", function () {
+      if (resultEl) resultEl.hidden = true;
+      if (lobbyEl) lobbyEl.hidden = false;
+    });
+  }
+
+  // 8) AI Group Discussion (GD) Room
+  var gdEl = document.querySelector("[data-gd]");
+  if (gdEl) {
+    var GD_KEY = "learn-gd";
+    var topicsNode = gdEl.querySelector("[data-gd-topics-json]");
+    var gdTopics = [];
+    try { gdTopics = JSON.parse(topicsNode ? topicsNode.textContent : "[]"); } catch (_e) { gdTopics = []; }
+    var setupEl = gdEl.querySelector("[data-gd-setup]");
+    var roomEl = gdEl.querySelector("[data-gd-room]");
+    var reportEl = gdEl.querySelector("[data-gd-report]");
+    var topicsGrid = gdEl.querySelector("[data-gd-topics]");
+    var todayBox = gdEl.querySelector("[data-gd-today]");
+    var limitNote = gdEl.querySelector("[data-gd-limit-note]");
+    var historyEl = gdEl.querySelector("[data-gd-history-list]");
+    var chatEl = gdEl.querySelector("[data-gd-chat]");
+    var hintsEl = gdEl.querySelector("[data-gd-hints]");
+    var hintBtn = gdEl.querySelector("[data-gd-hint-btn]");
+    var gdForm = gdEl.querySelector("[data-gd-form]");
+    var gdInput = gdEl.querySelector("[data-gd-input]");
+    var gdTimerEl = gdEl.querySelector("[data-gd-timer]");
+
+    var gdCategory = "ALL";
+    var gdDuration = 5;
+    var dayIdx = gdTopics.length ? Math.floor(Date.now() / 86400000) % gdTopics.length : 0;
+    var selectedTopic = gdTopics[dayIdx] || gdTopics[0] || null;
+    var activeGd = null;
+    var gdTimerId = null;
+    var gdSecLeft = 300;
+
+    function readGdStore() {
+      try {
+        var d = JSON.parse(localStorage.getItem(GD_KEY) || "{}");
+        return d && typeof d === "object" ? d : {};
+      } catch (_e) { return {}; }
+    }
+    function saveGdStore(st) {
+      try { localStorage.setItem(GD_KEY, JSON.stringify(st)); } catch (_e) {}
+    }
+    function paintGdHistory() {
+      var st = readGdStore();
+      var list = Array.isArray(st.history) ? st.history : [];
+      if (historyEl && list.length) {
+        historyEl.innerHTML = '<ol class="tourney__lb-ol">' + list.slice(0, 10).map(function (h) {
+          return '<li><span><strong>' + esc(h.topicTitle) + '</strong></span><span>' + h.overallScore + '/10 · ' + esc((h.date || "").slice(0, 10)) + "</span></li>";
+        }).join("") + "</ol>";
+      }
+    }
+    function renderGdTopics() {
+      if (!topicsGrid || !gdTopics.length) return;
+      var en = englishNow();
+      if (todayBox && gdTopics[dayIdx]) {
+        var td = gdTopics[dayIdx];
+        todayBox.innerHTML = '<p class="kicker">' + (en ? "Today's topic" : "Aaj ka topic") + '</p><strong>' + esc(en ? td.titleEn : td.titleHi) + "</strong>";
+      }
+      var filtered = gdTopics.filter(function (t) { return gdCategory === "ALL" || t.category === gdCategory; });
+      topicsGrid.innerHTML = filtered.slice(0, 12).map(function (t) {
+        var sel = selectedTopic && selectedTopic.slug === t.slug ? " is-selected" : "";
+        return '<button type="button" class="gd__topic-btn' + sel + '" data-gd-pick="' + esc(t.slug) + '">' +
+          '<span class="badge">' + esc(t.category) + '</span>' +
+          '<strong>' + esc(en ? t.titleEn : t.titleHi) + "</strong></button>";
+      }).join("");
+      topicsGrid.querySelectorAll("[data-gd-pick]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var slug = btn.getAttribute("data-gd-pick");
+          selectedTopic = gdTopics.find(function (x) { return x.slug === slug; }) || selectedTopic;
+          renderGdTopics();
+        });
+      });
+    }
+    paintGdHistory();
+    renderGdTopics();
+
+    gdEl.querySelectorAll("[data-gd-cat]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        gdCategory = btn.getAttribute("data-gd-cat") || "ALL";
+        gdEl.querySelectorAll("[data-gd-cat]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        renderGdTopics();
+      });
+    });
+    gdEl.querySelectorAll("[data-gd-mins]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        gdDuration = parseInt(btn.getAttribute("data-gd-mins") || "5", 10);
+        gdEl.querySelectorAll("[data-gd-mins]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+      });
+    });
+
+    function appendGdTurns(turns) {
+      if (!chatEl || !Array.isArray(turns)) return;
+      turns.forEach(function (t) {
+        var isMe = t.role === "Candidate";
+        var item = document.createElement("div");
+        item.className = "gd__msg " + (isMe ? "gd__msg--me" : "gd__msg--ai");
+        item.innerHTML = '<div class="gd__msg-head"><strong>' + esc(t.speaker) + '</strong><span class="badge">' + esc(t.role) + "</span></div><p>" + esc(t.text) + "</p>";
+        chatEl.appendChild(item);
+      });
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    function startGdSession() {
+      if (!selectedTopic) return;
+      var en = englishNow();
+      var today = new Date().toISOString().slice(0, 10);
+      var st = readGdStore();
+      if (st.lastGdDate === today) {
+        if (limitNote) limitNote.textContent = en ? "Daily limit: 1 free GD/day completed today. Come back tomorrow!" : "Daily limit: Aaj ka 1 free GD poora ho gaya. Kal phir aao!";
+        return;
+      }
+      var apiBase = resolveApiBase();
+      var reqBody = { topicSlug: selectedTopic.slug, topicTitle: selectedTopic.titleEn, durationMinutes: gdDuration };
+      var apiCall = apiBase
+        ? fetch(apiBase + "/api/v1/gd/start", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(reqBody)
+          }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        : Promise.reject(new Error("no api"));
+
+      apiCall.then(function (res) {
+        openGdRoom({ mode: "api", sessionId: res.sessionId, topic: selectedTopic, turns: res.turns });
+      }).catch(function () {
+        var localTurns = [
+          { speaker: "Rohan", role: "Moderator", text: "Welcome! Today's topic is: \"" + selectedTopic.titleEn + "\". Share a clear point with one example." },
+          { speaker: "Aarav", role: "Supporter", text: selectedTopic.forPoints[0] || "Clear structure and measurable outcomes make the biggest difference here." }
+        ];
+        openGdRoom({ mode: "local", sessionId: "local-" + Date.now(), topic: selectedTopic, turns: localTurns });
+      });
+    }
+
+    function openGdRoom(session) {
+      activeGd = session;
+      if (setupEl) setupEl.hidden = true;
+      if (reportEl) reportEl.hidden = true;
+      if (roomEl) roomEl.hidden = false;
+      var catEl = gdEl.querySelector("[data-gd-room-cat]");
+      var titleEl = gdEl.querySelector("[data-gd-room-title]");
+      if (catEl) catEl.textContent = session.topic.category;
+      if (titleEl) titleEl.textContent = englishNow() ? session.topic.titleEn : session.topic.titleHi;
+      if (hintsEl) {
+        hintsEl.hidden = true;
+        hintsEl.innerHTML = '<div><strong>For:</strong><ul>' + session.topic.forPoints.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") +
+          '</ul></div><div><strong>Against:</strong><ul>' + session.topic.againstPoints.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>";
+      }
+      if (chatEl) chatEl.innerHTML = "";
+      appendGdTurns(session.turns);
+      if (gdTimerId) window.clearInterval(gdTimerId);
+      gdSecLeft = gdDuration * 60;
+      paintGdTimer();
+      gdTimerId = window.setInterval(function () {
+        gdSecLeft -= 1;
+        paintGdTimer();
+        if (gdSecLeft <= 0) finishGdSession();
+      }, 1000);
+    }
+
+    function paintGdTimer() {
+      if (!gdTimerEl) return;
+      var m = Math.floor(Math.max(0, gdSecLeft) / 60);
+      var s = Math.max(0, gdSecLeft) % 60;
+      gdTimerEl.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    if (hintBtn && hintsEl) {
+      hintBtn.addEventListener("click", function () {
+        var open = hintsEl.hidden;
+        hintsEl.hidden = !open;
+        hintBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+
+    if (gdForm && gdInput) {
+      gdForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var msg = (gdInput.value || "").trim();
+        if (!msg || !activeGd) return;
+        gdInput.value = "";
+        var myTurn = { speaker: "You", role: "Candidate", text: msg };
+        activeGd.turns.push(myTurn);
+        appendGdTurns([myTurn]);
+
+        var apiBase = resolveApiBase();
+        if (activeGd.mode === "api" && apiBase) {
+          fetch(apiBase + "/api/v1/gd/reply", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sessionId: activeGd.sessionId, message: msg })
+          }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+            .then(function (res) {
+              activeGd.turns = activeGd.turns.concat(res.newTurns || []);
+              appendGdTurns(res.newTurns || []);
+            }).catch(function () { appendLocalGdReply(msg); });
+        } else {
+          appendLocalGdReply(msg);
+        }
+      });
+    }
+
+    function appendLocalGdReply(msg) {
+      var turnCount = activeGd.turns.filter(function (t) { return t.role === "Candidate"; }).length;
+      var snippet = msg.length > 55 ? msg.slice(0, 52) + "..." : msg;
+      var replies = turnCount % 2 === 1
+        ? [
+            { speaker: "Meera", role: "Challenger", text: "Interesting point on \"" + snippet + "\", though what about edge cases like scale or strict deadlines?" },
+            { speaker: "Rohan", role: "Moderator", text: "Good counter, Meera. Can you back your stance with one concrete example?" }
+          ]
+        : [
+            { speaker: "Aarav", role: "Supporter", text: "I agree with \"" + snippet + "\" — that makes the argument far more practical." },
+            { speaker: "Meera", role: "Challenger", text: "Before wrapping up, what one metric proves this works?" }
+          ];
+      activeGd.turns = activeGd.turns.concat(replies);
+      appendGdTurns(replies);
+    }
+
+    function finishGdSession() {
+      if (gdTimerId) { window.clearInterval(gdTimerId); gdTimerId = null; }
+      if (!activeGd) return;
+      var showReport = function (rep) {
+        if (roomEl) roomEl.hidden = true;
+        if (reportEl) reportEl.hidden = false;
+        var st = readGdStore();
+        st.lastGdDate = new Date().toISOString().slice(0, 10);
+        var hist = Array.isArray(st.history) ? st.history : [];
+        hist.unshift({ topicTitle: rep.topicTitle, overallScore: rep.overallScore, date: new Date().toISOString() });
+        st.history = hist.slice(0, 15);
+        saveGdStore(st);
+        paintGdHistory();
+        var en = englishNow();
+        if (reportEl) {
+          reportEl.innerHTML =
+            '<div class="gd__score-grid">' +
+            '<div class="tourney__stat"><span>' + (en ? "Points" : "Points") + '</span><strong>' + rep.pointsScore + '/10</strong></div>' +
+            '<div class="tourney__stat"><span>' + (en ? "Clarity" : "Saaf baat") + '</span><strong>' + rep.clarityScore + '/10</strong></div>' +
+            '<div class="tourney__stat"><span>English</span><strong>' + rep.englishScore + '/10</strong></div>' +
+            '<div class="tourney__stat"><span>Overall</span><strong>' + rep.overallScore + '/10</strong></div>' +
+            "</div>" +
+            '<h3>' + (en ? "English & Clarity Fixes" : "Sudhaar aur English tips") + "</h3>" +
+            "<ul>" + (rep.corrections || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" +
+            '<p><strong>' + (en ? "Next time say:" : "Agli baar ye bolo:") + '</strong> ' + esc(rep.nextTimeSay) + "</p>" +
+            '<div class="note"><strong>' + (en ? "Model 60s summary:" : "Model 60s jawab:") + '</strong><p>' + esc(rep.modelAnswer) + "</p></div>" +
+            '<div class="actions"><button type="button" class="btn" data-gd-back>' + (en ? "Back to topics" : "Topics par wapas") + "</button></div>";
+          var backBtn = reportEl.querySelector("[data-gd-back]");
+          if (backBtn) backBtn.addEventListener("click", function () {
+            reportEl.hidden = true;
+            if (setupEl) setupEl.hidden = false;
+          });
+        }
+      };
+
+      var apiBase = resolveApiBase();
+      if (activeGd.mode === "api" && apiBase) {
+        fetch(apiBase + "/api/v1/gd/finish", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionId: activeGd.sessionId })
+        }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(showReport)
+          .catch(function () { showReport(computeLocalGdReport()); });
+      } else {
+        showReport(computeLocalGdReport());
+      }
+    }
+
+    function computeLocalGdReport() {
+      var texts = activeGd.turns.filter(function (t) { return t.role === "Candidate"; }).map(function (t) { return t.text; });
+      var joined = texts.join(" ").trim();
+      var words = joined ? joined.split(/\s+/).length : 0;
+      var hasEx = /\b(for example|for instance|like|because|such as)\b/i.test(joined);
+      var points = Math.min(10, Math.max(2, texts.length * 2 + (hasEx ? 2 : 0) + (words >= 40 ? 2 : 0)));
+      var clarity = Math.min(10, Math.max(3, texts.length >= 2 ? 7 : 4));
+      var corrs = [];
+      if (/myself /i.test(joined)) corrs.push('Avoid "myself <Name>" — say "I am <Name>".');
+      if (/revert back/i.test(joined)) corrs.push('Use "reply" instead of "revert back".');
+      if (!hasEx) corrs.push('Add one concrete example ("For example, in a backend team...") to strengthen your stance.');
+      if (words < 25) corrs.push("Write 2–3 complete sentences per turn (35+ words) so your argument feels complete.");
+      if (!corrs.length) corrs.push("Clean phrasing! Next step: acknowledge one counter-point before stating your conclusion.");
+      var eng = Math.min(10, Math.max(5, 9 - Math.max(0, corrs.length - 1)));
+      return {
+        topicTitle: activeGd.topic.titleEn,
+        pointsScore: points,
+        clarityScore: clarity,
+        englishScore: eng,
+        overallScore: Math.round((points + clarity + eng) / 3),
+        corrections: corrs,
+        nextTimeSay: "I see Aarav's point; however, we must balance speed with long-term reliability. For example, clear metrics help teams stay aligned.",
+        modelAnswer: "On \"" + activeGd.topic.titleEn + "\", there is a clear trade-off between speed and structure. A balanced approach with measurable outcomes works best."
+      };
+    }
+
+    var gdStartBtn = gdEl.querySelector("[data-gd-start]");
+    var gdFinishBtn = gdEl.querySelector("[data-gd-finish]");
+    if (gdStartBtn) gdStartBtn.addEventListener("click", startGdSession);
+    if (gdFinishBtn) gdFinishBtn.addEventListener("click", finishGdSession);
+  }
 })();

@@ -164,6 +164,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         // Public sandboxed Java 21 code runner (rate-limited per IP).
                         .requestMatchers(HttpMethod.POST, "/api/v1/run").permitAll()
+                        // Bot-backed 1-to-1 Tournament & AI GD (rate-limited, optional auth).
+                        .requestMatchers("/api/v1/tournament/**", "/api/v1/gd/**").permitAll()
                         .anyRequest().authenticated())
                 .oauth2Login(oauth2 -> oauth2
                         .authorizationEndpoint(endpoint -> endpoint
