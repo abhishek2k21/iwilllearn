@@ -63,7 +63,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -126,17 +126,12 @@
           <span class="lang-en">Insertion Sort's inner while loop skips immediately when the left neighbor is smaller, giving O(n) best-case time.</span>
         </p>
       </section>
-
       <section class="visual-lock-note" data-visual-lock-note>
         <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
       </section>
-
-      <section class="visual-player" data-visual-player data-slug="selection-insertion-sort" hidden>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="selection-insertion-sort" hidden>
         <div class="visual-player__head">
-          <div class="visual-player__legend" aria-label="Color legend">
-            <span class="visual-legend__item"><i class="visual-dot visual-dot--active"></i><span class="lang-hi">Active / Compare</span><span class="lang-en">Active / Compare</span></span>
-            <span class="visual-legend__item"><i class="visual-dot visual-dot--done"></i><span class="lang-hi">Found / Sorted</span><span class="lang-en">Found / Sorted</span></span>
-          </div>
+          <span class="visual-player__title"><span class="lang-hi">Selection &amp; Insertion Sort</span><span class="lang-en">Selection &amp; Insertion Sort</span></span>
           <span class="visual-player__step" data-visual-step-label>Step 1 / 6</span>
         </div>
         <div class="visual-stage" data-visual-stage aria-live="polite"></div>
@@ -148,8 +143,9 @@
           <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
           <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
         </div>
+        
         <div class="visual-code" aria-label="Synchronized Java code">
-          <div class="visual-code__head"><span>Algorithm.java</span><span>Java 21</span></div>
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
           <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code><span class="tok-k">void</span> insertionSort(<span class="tok-k">int</span>[] a) {</code></span>
 <span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>  <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">1</span>; i &lt; a.length; i++) {</code></span>
 <span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>    <span class="tok-k">int</span> key = a[i];</code></span>
@@ -162,7 +158,7 @@
 <span class="visual-code__line" data-code-line="10"><span class="visual-code__ln">10</span><code>  }</code></span>
 <span class="visual-code__line" data-code-line="11"><span class="visual-code__ln">11</span><code>}</code></span></pre>
         </div>
-        <script type="application/json" data-visual-spec>{"slug":"selection-insertion-sort","kind":"array","steps":[{"line":3,"items":[8,3,5,2],"active":[1],"done":[0],"dim":[],"pointers":{"0":"sorted","1":"key=3"},"hi":"Index 0 ([8]) sorted maana. Ab i=1 par key = 3 ko sahi jagah insert karna hai.","en":"Index 0 ([8]) starts sorted. Pick key = 3 at i = 1 to insert left."},{"line":9,"items":[3,8,5,2],"active":[0],"done":[0,1],"dim":[],"pointers":{"0":"inserted"},"hi":"8 > 3 tha, isliye 8 right shift hua aur 3 index 0 par aa gaya: [3, 8].","en":"8 > 3 so 8 shifts right and key 3 lands at index 0: [3, 8]."},{"line":3,"items":[3,8,5,2],"active":[2],"done":[0,1],"dim":[],"pointers":{"2":"key=5"},"hi":"Ab i=2 par key = 5. 8 > 5 hai, par 3 \u003c 5 hai.","en":"Next i = 2, key = 5. 8 > 5 (shift), while 3 \u003c 5 (stop)."},{"line":9,"items":[3,5,8,2],"active":[1],"done":[0,1,2],"dim":[],"pointers":{"1":"inserted"},"hi":"8 shift hua aur 5 beech me index 1 par baith gaya: [3, 5, 8].","en":"8 shifts right and 5 slots into index 1: [3, 5, 8]."},{"line":6,"items":[3,5,8,2],"active":[3],"done":[0,1,2],"dim":[],"pointers":{"3":"key=2"},"hi":"i=3 par key = 2 sabse chhota hai — 8, 5, aur 3 teeno ek-ek step right shift honge.","en":"i = 3, key = 2 is smallest — 8, 5, and 3 all shift right by one slot."},{"line":9,"items":[2,3,5,8],"active":[],"done":[0,1,2,3],"dim":[],"pointers":{},"hi":"key = 2 index 0 par insert hua -> [2, 3, 5, 8] poora sorted!","en":"key = 2 lands at index 0 -> [2, 3, 5, 8] is fully sorted!"}]}</script>
+        <script type="application/json" data-visual-spec>{"slug":"selection-insertion-sort","kind":"array","steps":[{"line":3,"items":[8,3,5,2],"active":[1],"done":[0],"dim":[],"pointers":{"0":"sorted","1":"key=3"},"hi":"Index 0 ([8]) sorted maana. Ab i=1 par key = 3 ko sahi jagah insert karna hai.","en":"Index 0 ([8]) starts sorted. Pick key = 3 at i = 1 to insert left."},{"line":9,"items":[3,8,5,2],"active":[0],"done":[0,1],"dim":[],"pointers":{"0":"inserted"},"hi":"8 > 3 tha, isliye 8 right shift hua aur 3 index 0 par aa gaya: [3, 8].","en":"8 > 3 so 8 shifts right and key 3 lands at index 0: [3, 8]."},{"line":3,"items":[3,8,5,2],"active":[2],"done":[0,1],"dim":[],"pointers":{"2":"key=5"},"hi":"Ab i=2 par key = 5. 8 > 5 hai, par 3 \u003c 5 hai.","en":"Next i = 2, key = 5. 8 > 5 (shift), while 3 \u003c 5 (stop)."},{"line":9,"items":[3,5,8,2],"active":[1],"done":[0,1,2],"dim":[],"pointers":{"1":"inserted"},"hi":"8 shift hua aur 5 beech me index 1 par baith gaya: [3, 5, 8].","en":"8 shifts right and 5 slots into index 1: [3, 5, 8]."},{"line":6,"items":[3,5,8,2],"active":[3],"done":[0,1,2],"dim":[],"pointers":{"3":"key=2"},"hi":"i=3 par key = 2 sabse chhota hai — 8, 5, aur 3 teeno ek-ek step right shift honge.","en":"i = 3, key = 2 is smallest — 8, 5, and 3 all shift right by one slot."},{"line":9,"items":[2,3,5,8],"active":[],"done":[0,1,2,3],"dim":[],"pointers":{},"hi":"key = 2 index 0 par insert hua -> [2, 3, 5, 8] poora sorted!","en":"key = 2 lands at index 0 -> [2, 3, 5, 8] is fully sorted!"}],"custom":""}</script>
       </section>
 
       <section class="visual-interview">
@@ -193,6 +189,6 @@
       <p><a href="../../../">Portfolio</a> · <a href="../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

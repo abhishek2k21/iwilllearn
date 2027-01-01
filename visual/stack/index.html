@@ -63,7 +63,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -126,17 +126,12 @@
           <span class="lang-en">We pushed '(', '{', then '[' — by LIFO, '[' sits on top and matches ']'.</span>
         </p>
       </section>
-
       <section class="visual-lock-note" data-visual-lock-note>
         <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
       </section>
-
-      <section class="visual-player" data-visual-player data-slug="stack" hidden>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="stack" hidden>
         <div class="visual-player__head">
-          <div class="visual-player__legend" aria-label="Color legend">
-            <span class="visual-legend__item"><i class="visual-dot visual-dot--active"></i><span class="lang-hi">Active / Compare</span><span class="lang-en">Active / Compare</span></span>
-            <span class="visual-legend__item"><i class="visual-dot visual-dot--done"></i><span class="lang-hi">Found / Sorted</span><span class="lang-en">Found / Sorted</span></span>
-          </div>
+          <span class="visual-player__title"><span class="lang-hi">Stack (Valid Brackets)</span><span class="lang-en">Stack (Valid Brackets)</span></span>
           <span class="visual-player__step" data-visual-step-label>Step 1 / 6</span>
         </div>
         <div class="visual-stage" data-visual-stage aria-live="polite"></div>
@@ -148,8 +143,9 @@
           <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
           <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
         </div>
+        
         <div class="visual-code" aria-label="Synchronized Java code">
-          <div class="visual-code__head"><span>Algorithm.java</span><span>Java 21</span></div>
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
           <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code><span class="tok-k">boolean</span> isValid(String s) {</code></span>
 <span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>  Deque&lt;Character&gt; st = <span class="tok-k">new</span> ArrayDeque&lt;&gt;();</code></span>
 <span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>  <span class="tok-k">for</span> (<span class="tok-k">char</span> c : s.toCharArray()) {</code></span>
@@ -164,7 +160,7 @@
 <span class="visual-code__line" data-code-line="12"><span class="visual-code__ln">12</span><code>  <span class="tok-k">return</span> st.isEmpty();</code></span>
 <span class="visual-code__line" data-code-line="13"><span class="visual-code__ln">13</span><code>}</code></span></pre>
         </div>
-        <script type="application/json" data-visual-spec>{"slug":"stack","kind":"stack","steps":[{"line":5,"items":["("],"active":[0],"done":[],"dim":[],"pointers":{"0":"TOP"},"hi":"Char '(' padha -> opening bracket hai, stack par push('(').","en":"Read '(' -> opening bracket, push '(' onto stack."},{"line":5,"items":["(","{"],"active":[1],"done":[],"dim":[],"pointers":{"1":"TOP"},"hi":"Char '{' padha -> push('{'). Ab stack bottom se top: ['(', '{'].","en":"Read '{' -> push '{'. Stack is now ['(', '{']."},{"line":5,"items":["(","{","["],"active":[2],"done":[],"dim":[],"pointers":{"2":"TOP"},"hi":"Char '[' padha -> push('['). Top par '[' hai.","en":"Read '[' -> push '['. '[' is now on top."},{"line":8,"items":["(","{"],"active":[],"done":[1],"dim":[],"pointers":{"1":"TOP"},"hi":"Char ']' aaya -> top '[' pop hua aur ']' se match ho gaya!","en":"Read ']' -> popped '[' matches ']'!"},{"line":8,"items":["("],"active":[],"done":[0],"dim":[],"pointers":{"0":"TOP"},"hi":"Char '}' aaya -> top '{' pop hua aur '}' se match ho gaya!","en":"Read '}' -> popped '{' matches '}'!"},{"line":12,"items":[],"active":[],"done":[],"dim":[],"pointers":{},"hi":"Char ')' ne '(' pop kiya. Loop ke baad st.isEmpty() true -> Valid!","en":"Read ')' -> pops '('. Stack is empty at the end -> return true!"}]}</script>
+        <script type="application/json" data-visual-spec>{"slug":"stack","kind":"stack","steps":[{"line":5,"items":["("],"active":[0],"done":[],"dim":[],"pointers":{"0":"TOP"},"hi":"Char '(' padha -> opening bracket hai, stack par push('(').","en":"Read '(' -> opening bracket, push '(' onto stack."},{"line":5,"items":["(","{"],"active":[1],"done":[],"dim":[],"pointers":{"1":"TOP"},"hi":"Char '{' padha -> push('{'). Ab stack bottom se top: ['(', '{'].","en":"Read '{' -> push '{'. Stack is now ['(', '{']."},{"line":5,"items":["(","{","["],"active":[2],"done":[],"dim":[],"pointers":{"2":"TOP"},"hi":"Char '[' padha -> push('['). Top par '[' hai.","en":"Read '[' -> push '['. '[' is now on top."},{"line":8,"items":["(","{"],"active":[],"done":[1],"dim":[],"pointers":{"1":"TOP"},"hi":"Char ']' aaya -> top '[' pop hua aur ']' se match ho gaya!","en":"Read ']' -> popped '[' matches ']'!"},{"line":8,"items":["("],"active":[],"done":[0],"dim":[],"pointers":{"0":"TOP"},"hi":"Char '}' aaya -> top '{' pop hua aur '}' se match ho gaya!","en":"Read '}' -> popped '{' matches '}'!"},{"line":12,"items":[],"active":[],"done":[],"dim":[],"pointers":{},"hi":"Char ')' ne '(' pop kiya. Loop ke baad st.isEmpty() true -> Valid!","en":"Read ')' -> pops '('. Stack is empty at the end -> return true!"}],"custom":""}</script>
       </section>
 
       <section class="visual-interview">
@@ -195,6 +191,6 @@
       <p><a href="../../../">Portfolio</a> · <a href="../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>
