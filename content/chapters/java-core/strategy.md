@@ -14,44 +14,29 @@ interview:
 
 ## Why it matters
 
-Ek hi sheher jaane ke liye kabhi bus, kabhi train, kabhi cab chun sakte ho; manzil wahi rehti hai, raasta badal jaata hai. Strategy pattern bhi waisa hi hai: kaam karne ka tareeka alag object mein rakha jaata hai, taaki use bina main code chhede badla ja sake.
+Discount ke rule badhte jayein to ek hi method me `if-else` ki lambi line ban jati hai. Har naya rule usi chalte code ko khol kar badalna padta hai. Strategy me har rule alag class me rehta hai, main code chhuta hi nahi.
 
-Socho aap ek checkout method likh rahe ho jahan aaj sirf ek rule hai: flat 15 off. Kal marketing wale festival discount maangenge, phir student discount, phir loyalty tier. Agar aap ek hi method mein `if (type.equals("FLAT")) ... else if (type.equals("FESTIVAL")) ...` bharte jaoge, to har naye offer par aapko wahi chalta hua production code dubara kholna aur edit karna padega.
+### Pehle ye 3 baatein
 
-Iska simple solution yeh hai: checkout ko yeh jaanne ki zaroorat hi kyun hai ki discount *kaise* calculate hota hai? Use bas itna poochna hai, "Bhai, final price bata de." Ek baar aapne *kya* karna hai ko *kaun sa rule* karega se alag kar diya, to dasva discount jodne par bhi caller ko haath nahi lagana padta.
+- Interface kaam ki list hai. Class use `implements` karke woh kaam karti hai.
+- Object ka reference matlab woh naam jisse object ko bulate hain.
+- Lambda chhota method hai, jaise `price -> price - 20`.
 
 ## Definition
 
-**Strategy** pattern har interchangeable algorithm ya rule ko apni alag class mein rakhta hai, aur sabko ek shared interface implement karwata hai.
-
-Ek hi method mein type strings par `if-else` lagane ke bajay, caller bas ek interface reference (`Discount rule`) rakhta hai aur `rule.apply(price)` call karta hai. Behavior badalna ho? Bas `rule` mein naya object daal do—`rule.apply(price)` wali line bilkul nahi badalti. Yeh plain Java interfaces se bana code-organization pattern hai, koi library ya speed trick nahi.
+Strategy pattern me ek kaam karne ke alag-alag tareeke alag class me rakhe jate hain. Sab class ek hi interface follow karti hain. Main code interface ko bulata hai, asal class ko nahi. Tareeka badalna ho to sirf reference badal do.
 
 ## How it works
 
-### Caller ko rule se alag rakhna
+Yahan `Discount` interface hai. Usme ek method hai: `apply(price)`. `FlatDiscount` `15` kam karta hai. `PercentDiscount` dasva hissa kam karta hai. Dono `Discount` hain.
 
-`Discount` ko wall ke plug socket ki tarah samjho, aur `FlatDiscount` ya `NoDiscount` ko alag-alag chargers. Socket ko farak nahi padta kaun sa charger laga hai, bas interface fit hona chahiye:
+`Checkout` ko sirf `Discount` pata hai. Use nahi pata ki andar kaunsi class hai. `total` me woh `rule.apply(price)` bulata hai. Jo class rakhi hai, usi ka rule chalega.
 
-```java
-Discount rule = new FlatDiscount();
-int total = rule.apply(100); // 85
+Naya rule chahiye to nayi class banao aur pass kar do. `Checkout` ko kholna hi nahi padega. Ise Open-Closed Principle kehte hain: naya jodne ke liye khula, purana badalne ke liye band.
 
-rule = new NoDiscount();
-total = rule.apply(100);     // 100 — wahi call, swapped reference
-```
+Interface me ek hi method ho to lambda bhi chalega: `Discount student = price -> price - 20;`. Chhote rule ke liye alag class ki zaroorat nahi.
 
-Yahan do baatein pakki yaad rakho. Pehli, variable ka type hamesha interface (`Discount rule`) rakho, concrete class (`FlatDiscount rule`) nahi—warna baad mein `rule = new NoDiscount()` likhte hi compiler error dega. Doosri, math (`price - 15`) ko `FlatDiscount.apply` ke andar hi rakho; `main` mein leak mat karo aur na hi ek rule class ke andar phir se `if-else` bhar do.
-
-### Kab Strategy aur kab plain `if-else`
-
-| | Strategy | Method mein `if-else` chain |
-| --- | --- | --- |
-| Kya hai | Interface ke peeche ek class per rule | Ek hi method mein branches |
-| Syntax | `Discount rule` + `rule.apply(100)` | `if (type.equals("FLAT")) ...` |
-| Naya rule jodna | Nayi class jodein; caller untouched | Pricing method khol kar edit karein |
-| Common pitfall | Variable ko `FlatDiscount` type dena ya ek fixed rule ko over-engineer karna | Har naye rule par wahi method edit karna |
-
-Jab rules waqt ke saath badalte ya badhte rahein—jaise payment gateways, tax rules, ya retry policies—tab **Strategy** lagao. Agar sirf ek chhota fixed rule hai jo kabhi nahi badlega, to seedha `if` likho; bina wajah 4 classes mat banao.
+Strategy tab kaam ka hai jab rule teen se zyada hon ya baar-baar badlein. Do pakke `if-else` ke liye yeh zyada hai. Wahan seedha `if-else` saaf rahega. Rule wali class me badalne wala data mat rakho, taaki ek object sab jagah surakshit chale.
 
 :::check
 Q: Strategy pattern kab use karna chahiye?
@@ -61,93 +46,82 @@ Q: Strategy pattern kab use karna chahiye?
 Why: Strategy har algorithm ko alag class/lambda mein rakhkar `if-else` ke bade chains ko hatata hai.
 :::
 
+|  | Strategy | Seedha `if-else` |
+| --- | --- | --- |
+| Naya rule | Nayi class banao, main code wahi rehta hai | `if-else` me nayi line jodo |
+| Main code | Sirf interface ko bulata hai | Har rule ko khud jaanta hai |
+| Rule badalna | Object badal do, jaise `setRule(...)` | Code badal kar phir chalao |
+| Kab theek hai | Teen se zyada ya badalte rule hon | Do pakke rule hon |
+
 ## Example
 
-Pehle `100` par do alag `Discount` implementations (`FlatDiscount` aur `NoDiscount`) lagao.
+Ab poora program dekho. Pehle flat rule se `85` aaya, phir rule badla aur `90` aaya. `Checkout` ka code ek baar bhi nahi badla.
 
-```java PriceRule.java run
-public class PriceRule {
+```java StrategyDemo.java run
+public class StrategyDemo {
+    interface Discount {
+        int apply(int price);
+    }
+
+    static class FlatDiscount implements Discount {
+        public int apply(int price) {
+            return price - 15;
+        }
+    }
+
+    static class PercentDiscount implements Discount {
+        public int apply(int price) {
+            return price - price / 10;
+        }
+    }
+
+    static class Checkout {
+        private Discount rule;
+
+        Checkout(Discount rule) {
+            this.rule = rule;
+        }
+
+        void setRule(Discount rule) {
+            this.rule = rule;
+        }
+
+        int total(int price) {
+            return rule.apply(price);
+        }
+    }
+
     public static void main(String[] args) {
-        // price 100, flat subtracts 15, none returns 100
-        Discount flat = new FlatDiscount();
-        Discount none = new NoDiscount();
-        System.out.println(flat.apply(100));
-        System.out.println(none.apply(100));
-    }
-}
-
-interface Discount {
-    int apply(int price);
-}
-
-class FlatDiscount implements Discount {
-    public int apply(int price) {
-        return price - 15;
-    }
-}
-
-class NoDiscount implements Discount {
-    public int apply(int price) {
-        return price;
+        // ek Checkout, do alag discount rule
+        Checkout checkout = new Checkout(new FlatDiscount());
+        System.out.println(checkout.total(100));
+        checkout.setRule(new PercentDiscount());
+        System.out.println(checkout.total(100));
     }
 }
 ```
-
-**Expected output**
 
 ```output
 85
-100
+90
 ```
 
-Yahan `FlatDiscount` `15` ghata kar `85` deta hai, aur `NoDiscount` `100` wapas karta hai.
+Har line ka matlab:
 
-Ab dekho, hum wahi `rule` variable reuse karke sirf uska object reference swap karte hain—`rule.apply(100)` bilkul same rehta hai.
-
-```java SwapRule.java run
-public class SwapRule {
-    public static void main(String[] args) {
-        // the same apply call; only the reference changes
-        Discount rule = new FlatDiscount();
-        System.out.println(rule.apply(100));
-        rule = new NoDiscount();
-        System.out.println(rule.apply(100));
-    }
-}
-
-interface Discount {
-    int apply(int price);
-}
-
-class FlatDiscount implements Discount {
-    public int apply(int price) {
-        return price - 15;
-    }
-}
-
-class NoDiscount implements Discount {
-    public int apply(int price) {
-        return price;
-    }
-}
-```
-
-**Expected output**
-
-```output
-85
-100
-```
-
-`rule` ko `FlatDiscount` se `NoDiscount` badalne par `rule.apply(100)` ko chhede bina output `85` se `100` ho jaata hai.
-
-### Khud try karo
-
-Agar aap pehle `NoDiscount` aur phir `FlatDiscount` assign karo, to dono printed lines kya hongi?
-
-:::answer
-Pehle `100` phir `85`. `rule.apply(100)` call wahi rehti hai; sirf `Discount` reference badalta hai.
-:::
+- `interface Discount { int apply(int price); }` — rule ka vaada: price lo, nayi price do.
+- `static class FlatDiscount implements Discount {` — pehla rule.
+- `return price - 15;` — `15` kam. `100` par `85`.
+- `static class PercentDiscount implements Discount {` — dusra rule.
+- `return price - price / 10;` — dasva hissa kam. `100` par `100 - 10 = 90`.
+- `static class Checkout {` — bill banane wali class.
+- `private Discount rule;` — rule interface type ka hai, kisi ek class ka nahi.
+- `Checkout(Discount rule) { this.rule = rule; }` — banate time rule mila.
+- `void setRule(Discount rule) { this.rule = rule; }` — rule baad me badal sakte hain.
+- `int total(int price) { return rule.apply(price); }` — `Checkout` khud hisaab nahi karta, rule ko bulata hai.
+- `Checkout checkout = new Checkout(new FlatDiscount());` — flat rule ke saath checkout bana.
+- `System.out.println(checkout.total(100));` — `85` print hua.
+- `checkout.setRule(new PercentDiscount());` — rule badal gaya. `Checkout` ka code nahi badla.
+- `System.out.println(checkout.total(100));` — ab `90` print hua.
 
 :::check
 Q: Agar nayi `UpiDiscount` strategy add karni ho, toh existing `Checkout` class ko edit karna padega kya?
@@ -159,31 +133,43 @@ Why: `Checkout` interface par depend karta hai, isliye nayi strategy bina `Check
 
 ## Common mistakes
 
-- `FlatDiscount rule = new FlatDiscount();` likhna—jaise hi aap `rule = new NoDiscount();` karte ho, code compile hi nahi hota kyunki `NoDiscount` `FlatDiscount` nahi hai. Hamesha `Discount` interface par type karo.
-- Ek hi strategy class ke andar `if-else` chain daalna, jisse pattern ka poora fayda khatam ho jaata hai.
-- Yeh maan lena ki Strategy code ko zyada tez banata hai; dynamic dispatch normal method call hai aur har rule ke liye ek chhota object banta hai. Asli fayda clean extensibility hai, speed nahi.
-- Jab rule ek hi ho aur kabhi na badle tab bhi Strategy lagana, jabki wahan plain `if` zyada simple hai.
+- `Checkout` ke andar `if-else` se rule chunna. Phir strategy ka fayda khatam.
+- Rule wali class me badalne wala data rakhna. Ek object kai jagah chale to gadbad hogi.
+- Do pakke rule ke liye bhi strategy banana. Wahan `if-else` saaf hai.
+- Interface ki jagah asal class ka type likhna. Phir rule badalna mushkil hoga.
 
 ## Summary
 
-- Strategy har interchangeable rule ko shared interface (`Discount`) ke peeche apni class mein rakhta hai.
-- `Discount` reference reassign karne se `rule.apply(100)` edit kiye bina behavior (`100` par `85` phir `100`) swap hota hai.
-- Variables ko `FlatDiscount` ke bajay `Discount` type dene se koi bhi implementation usi slot mein fit hoti hai.
-- Har rule apna logic encapsulate karta hai (`price - 15` `FlatDiscount` ke andar rehta hai).
-- Strategy runtime speed ke bajay clean extensibility ke liye per rule ek chhota object trade karta hai.
+- Har rule alag class me, sab ek interface ke peeche.
+- Main code interface ko bulata hai, asal class ko nahi.
+- Rule badalna matlab reference badalna. Main code nahi badalta.
+- Naya rule matlab nayi class. Purana code band rehta hai.
+- Chhote rule ke liye lambda chalega.
 
 ## Practice
 
-1. `100` price par pehle `FlatDiscount` aur phir `NoDiscount` chalta hai. Kya print hoga, aur subtraction kahan likha hai?
+1. Khud try karo: lambda se student discount banao jo `20` kam kare. `100` par lagakar print karo.
 
 :::answer
-`85` phir `100`. Subtraction (`price - 15`) `main` mein nahi, `FlatDiscount.apply` ke andar likha hai.
-:::
+```java MyStrategy.java run
+public class MyStrategy {
+    interface Discount {
+        int apply(int price);
+    }
 
-2. Agar `main` `FlatDiscount rule = new FlatDiscount();` aur phir `rule = new NoDiscount();` likhe, to kya hoga?
+    public static void main(String[] args) {
+        // khud try: lambda bhi ek Discount rule hai
+        Discount student = price -> price - 20;
+        System.out.println(student.apply(100));
+    }
+}
+```
 
-:::answer
-Yeh compile nahi hoga kyunki `FlatDiscount` variable `NoDiscount` hold nahi kar sakta. `rule` ko `Discount` type dene se yeh fix ho jaata hai.
+```output
+80
+```
+
+`100 - 20 = 80` print hua. Ek method wale interface par lambda chalta hai.
 :::
 
 :::fix
@@ -216,31 +202,19 @@ public class FixStrategyCheckout {
 ## Interview Q&A
 
 :::qa
-Strategy ek library hai ya code organization pattern?
+Strategy pattern kya hai?
 ---
-Strategy standard Java interfaces aur classes se bana ek design pattern hai—koi external library nahi. Yeh team ko ek interface ke peeche interchangeable algorithms swap karne ka shared structure deta hai.
+Ek kaam ke alag tareeke alag class me rakhna, sab ek interface ke peeche. Main code interface ko bulata hai.
 :::
 
 :::qa
-Strategy mein kya badalta hai, aur caller ek jaisa kyun rehta hai?
+Naya rule jodne par kya badalna padta hai?
 ---
-Sirf object reference (`Discount rule`) badalta hai; caller `rule.apply(100)` hi call karta rehta hai. `Discount` interface par type karne se caller concrete rules se decoupled rehta hai.
+Sirf nayi class banani padti hai. `Checkout` jaisa main code nahi badalta. Nayi class ko pass kar do, purana code chhune ki zaroorat nahi padti.
 :::
 
 :::qa
-Kya Strategy if-else chain se tez hai?
+Strategy kab zyada hai?
 ---
-Nahi. Dynamic method dispatch ki normal call cost hoti hai aur yeh ek chhota rule object allocate karta hai. Aap Strategy maintainability aur open/closed extensibility ke liye use karte hain, performance ke liye nahi.
+Jab sirf do pakke rule hon. Wahan seedha `if-else` saaf rehta hai. Pattern ka extra code wahan kaam nahi aata, sirf padhna mushkil hota hai.
 :::
-
-:::qa
-Agar ek strategy class mein kai if branches aa jayein to kya hota hai?
----
-Yeh pattern ko tod deta hai aur monolithic `if-else` problem wapas laata hai. Har rule strategy interface implement karne wali apni alag class mein hona chahiye.
-:::
-
-### Interview me ye bolo:
-
-- "Strategy pattern badalne wale rules ya algorithms ko ek interface ke peeche alag objects mein rakhta hai taaki lambi `if/else` chains hat jaayein."
-- "Agar Strategy interface mein ek hi method ho, to bina extra class banaye seedha lambda bhi pass kar sakte hain."
-- "Naya discount ya tax rule jodne ke liye purane service code ko chhede bina bas ek nayi Strategy implementation add karni hoti hai."

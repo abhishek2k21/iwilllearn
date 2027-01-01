@@ -14,318 +14,206 @@ interview:
 
 ## Why it matters
 
-Akhbaar ki subscription le lo to roz subah akhbaar ghar aa jaata hai; band karna ho to subscription rok do, akhbaar wale ko har ghar jaakar poochhna nahi padta. Observer pattern bhi waisa hi hai: jo sunna chahta hai woh register karta hai, aur khabar aate hi sabko mil jaati hai.
+Ek jagah khabar aaye aur kai jagah woh khabar jani ho, to khabar wali class ko har jagah ka naam jaanna padega. Kal ek nayi jagah judegi to woh class phir kholni padegi. Observer pattern me khabar wali class sirf ek list rakhti hai. Jo sunna chahta hai, woh list me jud jata hai.
 
-Socho ek `Desk` hai jo news updates drop karta hai. Agar aapne `drop()` ke andar seedha `mail()` aur `sms()` hardcode kar diya, to kal jab Slack alert, push notification, ya audit log aayega tab har baar aapko `Desk` khol kar `drop()` edit karna padega.
+### Pehle ye 3 baatein
 
-Ab soch ko ulta karo: `Desk` ko yeh jaanne ki zaroorat hi kyun hai ki *kaun-kaun* sun raha hai? `Desk` ko bas itna bolna hai, "Bhai, naya update aaya hai!" aur apni subscribers list ko notify kar dena hai. Koi bhi naya channel shared `Subscriber` interface ke zariye khud list mein jud jaata hai, aur `Desk` ko kabhi haath nahi lagana padta.
+- `interface` sirf method ke naam deta hai. Asli kaam class likhti hai.
+- `List` me cheezein ek ke baad ek judti hain. `add` jodta hai.
+- For-each loop list ki har cheez ek-ek karke deta hai.
 
 ## Definition
 
-**Observer** pattern ek event source (subject, yahan `Desk`) ko subscribers (`Subscriber`) ki list rakhne aur event hone par sabko notify karne deta hai.
-
-Bahar ka wiring code (yahan `main`) `desk.join(subscriber)` call karke subscribers register karta hai—aur `desk.leave(subscriber)` se unsubscribe bhi kar sakta hai taaki purane listeners memory leak na karein. Jab `desk.drop()` chalta hai, to woh us list par loop chala kar har registered subscriber par `onDrop()` call karta hai. Kyunki `Desk` sirf `Subscriber` interface jaanta hai, use `MailBox` ya `SmsBox` jaisi concrete classes ka bilkul pata nahi hota.
+Observer pattern me do hisse hote hain. Ek subject hai, jiske paas khabar aati hai. Dusre observers hain, jo khabar sunna chahte hain. Observer matlab sunne wala. Subject observers ki list rakhta hai. Khabar aane par subject list ke har observer ko bula deta hai.
 
 ## How it works
 
-### Registration order aur loose coupling
+Subject sirf `interface` ko jaanta hai, asli class ko nahi. Isi liye mail, SMS, ya kal ko push — teeno chal sakte hain, bina `Desk` badle. Naya channel jodna ho to nayi class banao aur `join()` se jod do. `drop()` ko chhoona hi nahi padta. Ise loose coupling kehte hain: hisse ek dusre se kas kar bandhe nahi hain.
 
-Memory mein trace karo jab do subscribers `Desk` par join karte hain:
+Order bhi pakka hai: jis order me `join()` hua, usi order me khabar jati hai, kyunki list wahi order rakhti hai. Ek baat dhyan do: object banana aur `join()` karna do alag kaam hain. `new MailBox()` banaya par `join()` nahi kiya, to use khabar nahi milegi.
 
-```java
-Desk desk = new Desk();
-desk.join(new MailBox()); // list mein 1st
-desk.join(new SmsBox());  // list mein 2nd
-desk.drop();              // pehle "mail" phir "sms" print karta hai
-```
+Agar ek observer error phenk de, to bina `try-catch` ke loop wahi ruk jayega aur baaki observers ko khabar nahi milegi. Isliye har `onDrop()` ko alag `try-catch` me rakho. Aur jo observer ab sunna nahi chahta, use list se hatao, warna woh list me pada rahega, memory lega, aur purani khabar bhi payega. Ise unsubscribe kehte hain.
 
-Kyunki `boxes` ek `ArrayList<Subscriber>` hai, `drop()` bilkul `join()` ke order mein notify karta hai—pehle `MailBox`, phir `SmsBox`. Agar aap dono `join()` lines ulta kar do, to `Desk` ki ek line badle bina output `sms` phir `mail` ho jaata hai.
+Farak ek nazar me:
 
-Production ke liye ek zaroori baat dhyan rakho: plain `for` loop mein agar pehle subscriber ka `onDrop()` uncaught exception throw kar de, to loop wahin toot jaata hai aur baaki subscribers ko notification milta hi nahi. Real apps mein har `onDrop()` ko `try-catch` mein wrap karo taaki ek broken listener baakiyon ko na roke.
-
-### Observer list vs direct calls
-
-| | Observer (`List<Subscriber>`) | `drop()` mein direct calls |
-| --- | --- | --- |
-| Kya hai | Dynamically registered subscribers par loop | `drop()` mein `mail()` aur `sms()` hardcode |
-| Naya channel jodna | Class banayein + `join()` call; `drop()` untouched | `drop()` khol kar edit karein |
-| Empty behavior | Zero subscribers -> loop 0 baar chalta hai | Hamesha hardcoded methods call karta hai |
-| Common pitfall | Uncaught exception se loop rukna | Har channel se tight coupling |
-
-Jab listeners alag se add, remove, ya grow ho sakte hon—jaise domain events (`orderPlaced`, `paymentFailed`) par email, SMS, aur webhooks chalana—tab **Observer** lagao. Direct calls sirf tab rakho jab chhota, fixed flow ho jo kabhi nahi badlega.
+| Kaam | Seedha call, bina observer | Observer pattern |
+|---|---|---|
+| Naya channel jodna | Subject class khol kar naya call likhna padta hai | Nayi class bana kar `join()` kar do, subject nahi badalta |
+| Subject kya jaanta hai | Har channel ki asli class ka naam | Sirf `interface`, asli class nahi |
+| Ek channel fail ho | Aage ke call ruk sakte hain | Har `onDrop()` alag `try-catch` me rakho, baaki ko khabar milegi |
 
 :::check
-Q: Observer pattern mein jab subject ka state badalta hai, toh kya hota hai?
-- [ ] Subject khud har subscriber ki internal class badalta hai
-- [x] Subject sabhi registered observers ko event/notification bhejta hai
-- [ ] Observers har millisecond polling karte hain
-Why: Observer push-based notification deta hai jisse subject aur subscribers loosely coupled rehte hain.
+Q: Subject ka state badalne par observer pattern me kya hota hai?
+- [ ] Har observer ko khud check karna padta hai
+- [x] Subject list ke har observer ko bula deta hai
+- [ ] Sirf pehle observer ko khabar milti hai
+Why: Subject apni list par loop chala kar har registered observer ka method bulata hai.
 :::
 
 ## Example
 
-Pehle `Desk` par `MailBox` aur phir `SmsBox` register karo aur `drop()` trigger karo.
+Ab poora program dekho. `Desk` ko mail aur SMS ka naam nahi pata, phir bhi dono ko khabar gayi.
 
-```java DropNews.java run
+```java ObserverDemo.java run
 import java.util.ArrayList;
 import java.util.List;
 
-public class DropNews {
+interface Subscriber {
+    void onDrop(String message);
+}
+
+class MailBox implements Subscriber {
+    public void onDrop(String message) {
+        System.out.println("mail: " + message);
+    }
+}
+
+class SmsBox implements Subscriber {
+    public void onDrop(String message) {
+        System.out.println("sms: " + message);
+    }
+}
+
+class Desk {
+    private final List<Subscriber> subscribers = new ArrayList<>();
+    void join(Subscriber s) { subscribers.add(s); }
+    void drop(String message) {
+        for (Subscriber s : subscribers) {
+            try {
+                s.onDrop(message);
+            } catch (RuntimeException e) {
+                System.out.println("failed: " + e.getMessage());
+            }
+        }
+    }
+}
+
+public class ObserverDemo {
     public static void main(String[] args) {
-        // one drop tells both subscribers, in the order they joined
+        // chhota program, output neeche hai
         Desk desk = new Desk();
         desk.join(new MailBox());
         desk.join(new SmsBox());
-        desk.drop();
-    }
-}
-
-interface Subscriber {
-    void onDrop();
-}
-
-class MailBox implements Subscriber {
-    public void onDrop() {
-        System.out.println("mail");
-    }
-}
-
-class SmsBox implements Subscriber {
-    public void onDrop() {
-        System.out.println("sms");
-    }
-}
-
-class Desk {
-    private final List<Subscriber> boxes = new ArrayList<>();
-
-    void join(Subscriber box) {
-        boxes.add(box);
-    }
-
-    void leave(Subscriber box) {
-        boxes.remove(box);
-    }
-
-    void drop() {
-        for (Subscriber box : boxes) {
-            box.onDrop();
-        }
+        desk.drop("price dropped");
     }
 }
 ```
-
-**Expected output**
 
 ```output
-mail
-sms
+mail: price dropped
+sms: price dropped
 ```
 
-`Desk.drop()` `"mail"` ya `"sms"` ko jaane bina dono subscribers ko registration order mein notify karta hai.
+Har line ka matlab:
 
-Ab bilkul wahi `Desk` code rakhte hue `join()` order ulta karo (`SmsBox` pehle, `MailBox` baad mein).
-
-```java SmsFirst.java run
-import java.util.ArrayList;
-import java.util.List;
-
-public class SmsFirst {
-    public static void main(String[] args) {
-        // join order is the print order; drop does not name the words
-        Desk desk = new Desk();
-        desk.join(new SmsBox());
-        desk.join(new MailBox());
-        desk.drop();
-    }
-}
-
-interface Subscriber {
-    void onDrop();
-}
-
-class MailBox implements Subscriber {
-    public void onDrop() {
-        System.out.println("mail");
-    }
-}
-
-class SmsBox implements Subscriber {
-    public void onDrop() {
-        System.out.println("sms");
-    }
-}
-
-class Desk {
-    private final List<Subscriber> boxes = new ArrayList<>();
-
-    void join(Subscriber box) {
-        boxes.add(box);
-    }
-
-    void leave(Subscriber box) {
-        boxes.remove(box);
-    }
-
-    void drop() {
-        for (Subscriber box : boxes) {
-            box.onDrop();
-        }
-    }
-}
-```
-
-**Expected output**
-
-```output
-sms
-mail
-```
-
-Notification order `join()` order (`sms` phir `mail`) ko mirror karta hai.
-
-Aakhir mein, subscriber reference ko ek variable mein save karein taaki `desk.leave(sms)` `drop()` se pehle us exact listener ko detach kar sake.
-
-```java LeaveDesk.java run
-import java.util.ArrayList;
-import java.util.List;
-
-public class LeaveDesk {
-    public static void main(String[] args) {
-        // save the subscriber reference so leave() can detach that exact instance
-        Desk desk = new Desk();
-        Subscriber mail = new MailBox();
-        Subscriber sms = new SmsBox();
-        desk.join(mail);
-        desk.join(sms);
-        desk.leave(sms);
-        desk.drop();
-    }
-}
-
-interface Subscriber {
-    void onDrop();
-}
-
-class MailBox implements Subscriber {
-    public void onDrop() {
-        System.out.println("mail");
-    }
-}
-
-class SmsBox implements Subscriber {
-    public void onDrop() {
-        System.out.println("sms");
-    }
-}
-
-class Desk {
-    private final List<Subscriber> boxes = new ArrayList<>();
-
-    void join(Subscriber box) {
-        boxes.add(box);
-    }
-
-    void leave(Subscriber box) {
-        boxes.remove(box);
-    }
-
-    void drop() {
-        for (Subscriber box : boxes) {
-            box.onDrop();
-        }
-    }
-}
-```
-
-**Expected output**
-
-```output
-mail
-```
-
-Kyunki `sms` ko ek variable mein save karke `desk.leave(sms)` mein pass kiya gaya, `boxes.remove(sms)` use dhoondh kar hata deta hai aur sirf `mail` bachta hai.
-
-### Khud try karo
-
-Agar sirf `MailBox` `Desk` se join ho, to `drop()` kya print karega, aur agar koi subscriber registered na ho to kya hoga?
-
-:::answer
-Sirf `MailBox` join hone par `drop()` `mail` print karega. Agar list khaali ho, to loop zero baar chalta hai aur kuch print nahi hota.
-:::
+- `import java.util.ArrayList;` aur `import java.util.List;` — list wali class mangayi.
+- `interface Subscriber { void onDrop(String message); }` — sunne wale ka rule: uske paas `onDrop` method hoga.
+- `class MailBox implements Subscriber` — mail wala observer. Uska `onDrop` `mail: ` ke saath message print karta hai.
+- `class SmsBox implements Subscriber` — SMS wala observer. Uska `onDrop` `sms: ` ke saath print karta hai.
+- `private final List<Subscriber> subscribers = new ArrayList<>();` — `Desk` ke paas observers ki khali list hai.
+- `void join(Subscriber s) { subscribers.add(s); }` — judne wala list me jud gaya.
+- `void drop(String message)` — khabar bhejne wala method shuru hua.
+- `for (Subscriber s : subscribers)` — list ka har observer ek-ek karke aaya, judne wale order me.
+- `try { s.onDrop(message); } catch (RuntimeException e) { ... }` — ek observer fail ho to bhi loop aage badhta hai. Error par `failed: ` print hota hai.
+- `Desk desk = new Desk();` — khabar wali desk bani.
+- `desk.join(new MailBox());` — mail wala jud gaya. Sirf banana kaafi nahi, `join()` zaroori hai.
+- `desk.join(new SmsBox());` — SMS wala bhi jud gaya.
+- `desk.drop("price dropped");` — khabar gayi. Pehle mail, phir SMS print hua.
 
 :::check
-Q: Agar ek observer ab events nahi sunna chahta lekin use `unsubscribe` nahi kiya gaya, toh kya risk hota hai?
-- [ ] Compile error
-- [x] Memory leak — subject ke listener list mein reference atka rehta hai aur GC use collect nahi kar pata
-- [ ] Thread crash ho jata hai
-Why: Subject ki list strong reference rakhti hai, isliye unused listeners ko detach karna zaroori hai.
+Q: Observer sunna band karna chahta hai par use list se nahi hataya gaya. Kya risk hai?
+- [ ] Koi risk nahi
+- [x] Woh list me pada memory lega aur khabar pata rahega
+- [ ] Program compile nahi hoga
+Why: List me pada observer kabhi saaf nahi hota; yeh memory leak hai aur use khabar bhi milti rehti hai.
 :::
 
 ## Common mistakes
 
-- `drop()` ke andar channels hardcode kar dena, jisse har naye channel par `Desk` edit karna padta hai.
-- `Subscriber` class bana kar `desk.join(...)` call karna bhool jaana, jisse woh chupchap baithi rehti hai aur use kabhi `onDrop()` nahi milta.
-- Ek subscriber ki uncaught exception ko loop se bahar nikalne dena—agar `MailBox` throw kare to `try-catch` ke bina `SmsBox` skip ho jaata hai.
-- Observer ko direct calls se tez samajhna; list iterate karne mein thoda overhead lagta hai, jo hum loose coupling ke liye pay karte hain.
+- `drop()` ke andar mail aur SMS ko seedha naam se bulana. Naya channel aane par `Desk` phir badalna padega.
+- Observer banana par `join()` bhool jana. Object hai, par list me nahi hai, isliye khabar nahi milegi.
+- Ek observer ke error se poora loop ruk jana. Har `onDrop()` ko alag `try-catch` me rakho.
+- Sunna band karne wale ko list se na hatana. Memory leak hoga.
 
 ## Summary
 
-- `Desk` `List<Subscriber>` maintain karta hai aur `drop()` ke dauran har registered subscriber par `onDrop()` call karta hai.
-- Notification order `join()` registration order se match karta hai (`DropNews`: `mail`, `sms`; `SmsFirst`: `sms`, `mail`).
-- `Desk` sirf `Subscriber` interface jaanta hai, isliye naye channels jodne par `drop()` kabhi modify nahi hota.
-- Khaali subscriber list loop ko zero baar chalaati hai; ek `onDrop()` mein uncaught exception baad ke subscribers ko rok deti hai jab tak catch na ho.
-- Observer event sources aur listeners ke beech loose coupling ke liye ek chhoti list trade karta hai.
+- Subject observers ki list rakhta hai; khabar par sabko bulata hai.
+- Subject sirf `interface` jaanta hai, asli class nahi. Naya channel bina `Desk` badle judta hai.
+- Khabar judne wale order me jati hai.
+- Har observer ko alag `try-catch` me rakho, taaki ek fail ho to baaki na rukein.
+- Jo sunna band kare, use list se hatao.
 
 ## Practice
 
-1. `DropNews` kya print karta hai, aur `drop()` mein `"mail"` ya `"sms"` ka zikr kyun nahi hai?
+1. Khud try karo: `PushBox` observer banao jo `push: ` ke saath message print kare. Use `Desk` me `join()` karo aur `drop("sale started")` chalao.
 
 :::answer
-`mail` phir `sms`. `drop()` sirf `boxes` ke har `Subscriber` par `onDrop()` call karta hai, jisse channel details `MailBox` aur `SmsBox` ke andar rehti hain.
-:::
+```java PushDemo.java run
+import java.util.ArrayList;
+import java.util.List;
 
-2. `SmsFirst` pehle `sms` kyun print karta hai, aur ek subscriber ki exception baakiyon par kya asar daal sakti hai?
+interface Subscriber {
+    void onDrop(String message);
+}
 
-:::answer
-`SmsBox` pehle join hua, isliye `drop()` use pehle notify karta hai. Plain `for` loop mein pehle `onDrop()` ki uncaught exception loop se bahar nikal jaati hai aur baaki subscribers skip ho jaate hain.
+class PushBox implements Subscriber {
+    public void onDrop(String message) {
+        System.out.println("push: " + message);
+    }
+}
+
+class Desk {
+    private final List<Subscriber> subscribers = new ArrayList<>();
+    void join(Subscriber s) { subscribers.add(s); }
+    void drop(String message) {
+        for (Subscriber s : subscribers) {
+            s.onDrop(message);
+        }
+    }
+}
+
+public class PushDemo {
+    public static void main(String[] args) {
+        // khud try wala program
+        Desk desk = new Desk();
+        desk.join(new PushBox());
+        desk.drop("sale started");
+    }
+}
+```
+
+```output
+push: sale started
+```
+
+`PushBox` list me juda tha, isliye `drop()` ne uska `onDrop` bulaya aur `push: sale started` print hua. `Desk` ka code badalna nahi pada.
 :::
 
 :::fix
-Task: `Desk.join(...)` mein missing registration line jodo taaki `drop()` dono subscribers ko notify kare aur `2` print ho.
-Hint: `join(Subscriber box)` ke andar `boxes.add(box);` likho taaki subscriber list mein save ho.
-Why: Jab tak `join` subscriber ko `boxes` list mein add nahi karta, `drop()` khaali list par loop chala kar `0` print karta hai.
+Task: `Desk.join(...)` me missing line jodo taaki `drop()` dono subscribers ko bulaye aur `2` print ho.
+Hint: `join` ke andar `subscribers.add(s);` likho.
+Why: Bina `add` ke list khali rehti hai, isliye `drop()` kisi ko nahi bulata aur count `0` rehta hai.
 Expected: 2
 Code:
 import java.util.ArrayList;
 import java.util.List;
 
-public class FixObserverJoin {
-  interface Subscriber {
-    void onDrop();
-  }
-
+public class FixObserver {
+  interface Subscriber { void onDrop(String m); }
   static class Desk {
-    private final List<Subscriber> boxes = new ArrayList<>();
-
-    void join(Subscriber box) {
-      // register the subscriber
-    }
-
-    void drop() {
-      for (Subscriber box : boxes) {
-        box.onDrop();
-      }
+    private final List<Subscriber> subscribers = new ArrayList<>();
+    void join(Subscriber s) { }
+    int drop(String m) {
+      int count = 0;
+      for (Subscriber s : subscribers) { s.onDrop(m); count++; }
+      return count;
     }
   }
-
   public static void main(String[] args) {
-    int[] alerts = {0};
     Desk desk = new Desk();
-    desk.join(() -> alerts[0]++);
-    desk.join(() -> alerts[0]++);
-    desk.drop();
-    System.out.println(alerts[0]);
+    desk.join(m -> { });
+    desk.join(m -> { });
+    System.out.println(desk.drop("hi"));
   }
 }
 :::
@@ -333,31 +221,19 @@ public class FixObserverJoin {
 ## Interview Q&A
 
 :::qa
-Observer mein Desk ko concrete subscriber behavior kyun nahi pata hota?
+Observer pattern kya hai?
 ---
-`Desk` sirf `Subscriber` interface (`onDrop()`) par depend karta hai. Channel implementations (`MailBox`, `SmsBox`) `join()` se register hoti hain, jisse naye channels jodne par `Desk` edit-free rehta hai.
+Subject observers ki list rakhta hai. Khabar aane par woh list ke har observer ko bula deta hai.
 :::
 
 :::qa
-Is Observer implementation mein notification order kaun tay karta hai?
+Naya channel jodne par `Desk` kyun nahi badalna padta?
 ---
-`join()` ka registration order (`ArrayList` insertion order). Agar koi subscriber join na kare, to `drop()` zero baar chalta hai.
+`Desk` sirf `Subscriber` interface jaanta hai. Nayi class banao, `join()` karo, bas. `drop()` waisa hi rehta hai.
 :::
 
 :::qa
-Kya Observer direct method calls se tez hai?
+Ek observer error phenk de to kya karoge?
 ---
-Nahi—`List<Subscriber>` iterate karne mein direct calls ke muqable thoda list/loop overhead lagta hai. Observer decoupling aur extensibility ke liye chuna jaata hai, speed ke liye nahi.
+Har `onDrop()` ko alag `try-catch` me rakhunga, taaki ek fail ho to baaki observers ko khabar milti rahe.
 :::
-
-:::qa
-Agar ek subscriber onDrop() mein exception throw kare to kya hota hai?
----
-Uncaught exception `for` loop ko rok deti hai aur aage ke subscribers notify nahi hote. Production mein loop ke andar har subscriber ke liye exceptions catch aur log karein.
-:::
-
-### Interview me ye bolo:
-
-- "Observer pattern mein publisher sirf listener interface ko call karta hai, jisse bina publisher badle naye subscribers jud sakte hain."
-- "Subscribe ke saath `unsubscribe` dena zaroori hai, warna long-lived publisher purane listeners ko memory mein rok kar leak kar deta hai."
-- "Constructor ke andar half-built `this` leak karne ke bajay bahar ke wiring code (`main` ya DI) se listener register karna safe hota hai."

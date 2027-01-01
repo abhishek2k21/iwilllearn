@@ -14,48 +14,29 @@ interview:
 
 ## Why it matters
 
-Juice wale ko aap bas "aam ka" bolte ho; kaun sa glass, kitni barf, yeh woh khud tay karke bana deta hai, aap dukaan ke andar nahi ghuste. Factory bhi waisi hi hai: aap naam dete ho, aur object banane ka kaam factory ke andar hota hai.
+`new VegThali()` aur `new EggThali()` har jagah likho to nayi thali judne par har jagah badalna padega. Factory me object banana ek jagah rehta hai. Baaki code sirf naam deta hai aur interface se kaam karta hai.
 
-Socho aapne poore codebase mein 20 alag jagah `new VegThali()` likh diya. Agle mahine kitchen mein `EggThali` ya `PaneerThali` add hoti hai—ab aap 20 files dhoondh-dhoondh kar `if-else` aur `new` calls edit karne baithe ho.
+### Pehle ye 3 baatein
 
-Order desk ko yeh jaanne ki zaroorat hi kya hai ki `VegThali` kaise banti hai? Desk ko bas itna chahiye: "Is naam ki ek `Thali` de do." Jab aap saare `new` calls ek method mein ikattha karke shared `Thali` interface return karte ho, to baaki code ko kabhi kisi concrete class ka naam lena hi nahi padta.
+- Interface kaam ki list hai. Class use `implements` karke woh kaam karti hai.
+- `new` se object banta hai, jaise `new VegThali()`.
+- Switch expression value ke hisaab se ek jawab deta hai.
 
 ## Definition
 
-**Simple Factory** `new` calls ko ek alag factory class ke static helper method (jaise `ThaliFactory.make(name)`) ke andar centralize karta hai aur shared interface type ka object return karta hai.
-
-Caller seedha `new VegThali()` ya `new EggThali()` likhne ke bajay `ThaliFactory.make(name)` ko ek key (jaise `"egg"`) deta hai aur badle mein ek `Thali` paata hai. Caller ko na concrete class dikhti hai aur na hi use cast karne ki zaroorat padti hai. Kal koi nayi `Thali` aaye to sirf `make()` update hota hai, aur saare callers bilkul untouched rehte hain.
+Factory woh method ya class hai jo object bana kar deti hai. Caller naam deta hai, jaise `create("veg")`. Andar kaunsi class bani, caller ko nahi pata. Jawab interface type ka milta hai, jaise `Thali`.
 
 ## How it works
 
-### Shared interface ke peeche `new` ko chhupana
+`create` method naam dekh kar sahi class banata hai. `"veg"` par `VegThali`, `"egg"` par `EggThali`. Caller ko sirf `Thali` interface pata hai. Woh `kind()` bulata hai.
 
-Trace karo jab caller factory se plate maangta hai tab kya hota hai:
+Galat naam aaye, jaise `"vegg"`, to error feko. Chupchaap default thali mat do. Default dene se bug chhup jayega aur galat khana chala jayega. Turant error aane ko fail-fast kehte hain. Fail-fast matlab galti turant saamne aaye.
 
-```java
-Thali plate = ThaliFactory.make("egg"); // Thali type mein EggThali return karta hai
-String kind = plate.kind();             // "egg" — caller EggThali ka naam nahi leta
-```
+Jawab ko wapas asal class me badalna, jaise `(EggThali) thali`, galat hai. Isse caller phir asal class se jud jata hai. Jo kaam chahiye woh interface me rakho.
 
-`ThaliFactory.make` ke andar `"egg".equals(name)` check hota hai aur `new EggThali()` return hota hai; warna `new VegThali()`. Dhyan do ki `make` ka return type `Thali` hai, `EggThali` ya `VegThali` nahi. Isi ek baat se `serve(String name)` poori tarah decoupled rehta hai—woh bas `ThaliFactory.make(name).kind()` call karta hai.
+Yeh simple factory hai: ek method, naam se object. `List.of(...)` jaisi static factory method isse alag hai, woh apni hi class ka object deti hai. GoF Factory Method bhi alag hai, wahan subclass tay karti hai ki kaunsa object banega.
 
-Ek practical baat yaad rakho: is chhote example mein `"egg"` ke alawa kuch bhi aaye to `new VegThali()` mil jaata hai. Production code mein aisa silent fallback `"vegg"` jaise typos chhupa deta hai, isliye wahan unknown key par `IllegalArgumentException` throw karna chahiye.
-
-In teen related terms ko alag rakhein:
-- **Simple Factory** (`ThaliFactory.make(...)`): ek alag factory class jiska static method input par switch karke shared interface (`Thali`) return karta hai.
-- **Static factory method** (`List.of(...)`, `LocalDate.of(...)`, `Optional.of(...)`): khud usi type par ek static method jo constructor ke bajaye instance return karta hai.
-- **GoF Factory Method**: ek abstract creator method (jaise `abstract Thali createThali()`) define karta hai aur instantiation ka faisla subclasses par chhodta hai.
-
-### Simple Factory vs Static Factory Method vs GoF Factory Method
-
-| | Simple Factory (`ThaliFactory.make`) | Static Factory Method (`List.of`, `LocalDate.of`) | GoF Factory Method |
-| --- | --- | --- | --- |
-| Kahan rehta hai | Alag factory class mein | Khud returned type par | Abstract creator + subclasses |
-| Kaise chunta hai | Input par switch (`"egg"`) | Constructor ka named alternative | Subclass `create...()` override kare |
-| Direct `new` se farak | Callers se `new VegThali()` chhupata hai | Class par creation ko naam/cache deta hai | Base edit kiye bina extend hota hai |
-| Common pitfall | Silent fallback se typos chhupna (`"vegg"`) | Ise GoF Factory Method samajh lena | Jab ek `make()` kaafi ho tab over-engineering |
-
-Jab multiple implementations hon ya aage chal kar badhne wali hon—jaise config se payment gateway ya notification sender chunna—tab **factory** lagao. Agar sirf ek simple class hai jiske koi variants nahi hain, to seedha `new` likho.
+Factory bahut badi ho jaye, naam ki list lambi ho jaye, to wohi jagah rukawat ban jati hai. Tab naam ke saath banane wala method rakhne wali registry use hoti hai. Registry matlab naam aur banane wale kaam ki list.
 
 :::check
 Q: Factory method pattern caller ko kis cheez se bachata hai?
@@ -65,113 +46,74 @@ Q: Factory method pattern caller ko kis cheez se bachata hai?
 Why: Factory object creation ko ek jagah centralize karti hai aur common interface return karti hai.
 :::
 
+|  | Factory | Seedha `new` |
+| --- | --- | --- |
+| Object kaun banata hai | `create(...)` method | Caller khud banata hai |
+| Caller kya jaanta hai | Sirf interface, jaise `Thali` | Asal class ka naam bhi |
+| Nayi class jodna | Factory me ek case jodo | Har caller wali jagah badlo |
+| Kab theek hai | Naam se object banana ho | Ek pakki class ho, seedha `new` chalega |
+
 ## Example
 
-Pehle, `ThaliOrder` `new VegThali()` call kiye bina `ThaliFactory.make` se `"veg"` aur `"egg"` plates maangta hai.
+Ab poora program dekho. Caller ne sirf naam diya, class factory ne chuni.
 
-```java ThaliOrder.java run
-public class ThaliOrder {
-    public static void main(String[] args) {
-        // the factory picks the class; main never calls new VegThali
-        Thali veg = ThaliFactory.make("veg");
-        Thali egg = ThaliFactory.make("egg");
-        System.out.println(veg.kind());
-        System.out.println(egg.kind());
+```java FactoryDemo.java run
+public class FactoryDemo {
+    interface Thali {
+        String kind();
     }
-}
 
-interface Thali {
-    String kind();
-}
-
-class VegThali implements Thali {
-    public String kind() {
-        return "veg";
-    }
-}
-
-class EggThali implements Thali {
-    public String kind() {
-        return "egg";
-    }
-}
-
-class ThaliFactory {
-    static Thali make(String name) {
-        if ("egg".equals(name)) {
-            return new EggThali();
+    static class VegThali implements Thali {
+        public String kind() {
+            return "veg";
         }
-        return new VegThali();
+    }
+
+    static class EggThali implements Thali {
+        public String kind() {
+            return "egg";
+        }
+    }
+
+    static Thali create(String name) {
+        return switch (name) {
+            case "veg" -> new VegThali();
+            case "egg" -> new EggThali();
+            default -> throw new IllegalArgumentException("unknown thali: " + name);
+        };
+    }
+
+    public static void main(String[] args) {
+        // create naam dekh kar sahi Thali deta hai
+        Thali first = create("veg");
+        Thali second = create("egg");
+        System.out.println(first.kind());
+        System.out.println(second.kind());
     }
 }
 ```
-
-**Expected output**
 
 ```output
 veg
 egg
 ```
 
-`ThaliFactory.make` dono `new VegThali()` aur `new EggThali()` ko apne andar rakhta hai, isliye `main` sirf `Thali` se kaam chalata hai.
+Har line ka matlab:
 
-Ab dekho `serve` kisi concrete class ka naam liye bina creation `ThaliFactory` ko kaise delegate karta hai.
-
-```java EggPlate.java run
-public class EggPlate {
-    public static void main(String[] args) {
-        // serve asks the factory; this method does not name VegThali
-        System.out.println(serve("egg"));
-        System.out.println(serve("veg"));
-    }
-
-    static String serve(String name) {
-        return ThaliFactory.make(name).kind();
-    }
-}
-
-interface Thali {
-    String kind();
-}
-
-class VegThali implements Thali {
-    public String kind() {
-        return "veg";
-    }
-}
-
-class EggThali implements Thali {
-    public String kind() {
-        return "egg";
-    }
-}
-
-class ThaliFactory {
-    static Thali make(String name) {
-        if ("egg".equals(name)) {
-            return new EggThali();
-        }
-        return new VegThali();
-    }
-}
-```
-
-**Expected output**
-
-```output
-egg
-veg
-```
-
-`serve` sirf `ThaliFactory.make(name)` aur `Thali.kind()` ke zariye kaam karta hai.
-
-### Khud try karo
-
-`ThaliFactory.make("vegg")` kis class ko instantiate karta hai, aur `kind()` kya return karta hai?
-
-:::answer
-`"vegg"` `"egg"` ke barabar nahi hai, isliye `make` `new VegThali()` par jaata hai aur `kind()` `"veg"` return karta hai. Production mein unknown keys par `IllegalArgumentException` throw karein.
-:::
+- `interface Thali { String kind(); }` — har thali apna type batayegi.
+- `static class VegThali implements Thali {` — veg thali ki class.
+- `return "veg";` — iska type `veg` hai.
+- `static class EggThali implements Thali {` — egg thali ki class.
+- `return "egg";` — iska type `egg` hai.
+- `static Thali create(String name) {` — factory method. Jawab `Thali` type ka milega.
+- `return switch (name) {` — naam ke hisaab se jawab chuna jayega.
+- `case "veg" -> new VegThali();` — naam `veg` ho to veg thali bani.
+- `case "egg" -> new EggThali();` — naam `egg` ho to egg thali bani.
+- `default -> throw new IllegalArgumentException(...)` — galat naam par turant error. Default thali nahi milegi.
+- `Thali first = create("veg");` — caller ne naam diya, thali mili. Class ka naam caller ne nahi likha.
+- `Thali second = create("egg");` — egg thali mili.
+- `System.out.println(first.kind());` — `veg` print hua.
+- `System.out.println(second.kind());` — `egg` print hua.
 
 :::check
 Q: Agar factory `create("unknown")` par `IllegalArgumentException` throw kare, toh iska kya fayda hai?
@@ -183,31 +125,55 @@ Why: Unsupported type par fail-fast exception bug ko turant pakad leta hai.
 
 ## Common mistakes
 
-- Caller mein phir se `new VegThali()` likh dena, jisse caller concrete class se jud jaata hai aur factory ka fayda khatam ho jaata hai.
-- Mile hue `Thali` ko wapas `(EggThali)` mein cast karna, jo caller ko dubara concrete type se couple kar deta hai.
-- Real apps mein unknown key par silent default chhod dena—agar kisi ne `"vegg"` bheja to galat thali dene ke bajay turant `IllegalArgumentException` throw hona chahiye.
-- Factory ko Strategy se confuse karna: Factory object *banata* hai, jabki Strategy kisi call par behavior rule *swap* karta hai, aur factory `new` se tez nahi hoti.
+- Galat naam par default object dena. Bug chhup jayega. Error feko.
+- Jawab ko `(EggThali)` me badalna. Caller phir asal class se jud jayega. Kaam interface me rakho.
+- Naam ko `==` se milana. Text ki value `equals` ya switch se milao.
+- Har chhoti class ke liye factory banana. Ek hi class ho to seedha `new` saaf hai.
 
 ## Summary
 
-- **Simple Factory** (`ThaliFactory.make(...)`) ek factory class mein `new` calls ko shared interface (`Thali`) ke peeche rakhta hai; **static factory method** (`List.of(...)`, `LocalDate.of(...)`) khud type par hota hai; aur **GoF Factory Method** abstract creator method se creation subclasses par chhodta hai.
-- `ThaliOrder` kabhi `new VegThali()` likhe bina `veg` phir `egg` print karta hai.
-- `serve(name)` kabhi concrete classes ka naam nahi leta, isliye naya `Thali` type jodne par sirf `make()` update hota hai.
-- Is simple factory mein `"egg"` ke alawa koi bhi input `VegThali` par default hota hai (strict production code mein unknown keys par throw karein).
-- Factories decoupling ke liye ek extra method call trade karti hain—yeh `new` se tez ya sasti nahi hotin.
+- Factory object banana ek jagah rakhti hai.
+- Caller naam deta hai, jawab interface type ka milta hai.
+- Galat naam par turant error feko. Default mat do.
+- Jawab ko asal class me mat badlo. Kaam interface me rakho.
+- Nayi type judne par sirf factory badlegi, caller nahi.
 
 ## Practice
 
-1. `ThaliOrder` kya print karta hai, aur `new VegThali()` kahan rakha hai?
+1. Khud try karo: `Thali` interface aur `VegThali` class banao. `create("veg")` se thali lekar `kind()` print karo. Naam `"veg".equals(name)` se milao.
 
 :::answer
-Yeh `veg` phir `egg` print karta hai. `new VegThali()` `main` mein nahi, `ThaliFactory.make` ke andar isolated hai.
-:::
+```java MyFactory.java run
+public class MyFactory {
+    interface Thali {
+        String kind();
+    }
 
-2. `serve` ke andar `VegThali` ka naam kyun nahi liya gaya, aur `make("vegg")` kya return karta hai?
+    static class VegThali implements Thali {
+        public String kind() {
+            return "veg";
+        }
+    }
 
-:::answer
-`serve` instantiation `ThaliFactory.make(name)` ko delegate karta hai aur `Thali` interface par `kind()` call karta hai. `make("vegg")` `"veg"` return karta hai kyunki `"vegg"` `"egg"` se match nahi karta aur `new VegThali()` par jaata hai.
+    static Thali create(String name) {
+        if ("veg".equals(name)) {
+            return new VegThali();
+        }
+        throw new IllegalArgumentException("unknown thali: " + name);
+    }
+
+    public static void main(String[] args) {
+        // khud try: create("veg") se VegThali milega
+        System.out.println(create("veg").kind());
+    }
+}
+```
+
+```output
+veg
+```
+
+`veg` print hua. Naam value se mila, isliye sahi class bani.
 :::
 
 :::fix
@@ -246,31 +212,19 @@ public class FixThaliFactory {
 ## Interview Q&A
 
 :::qa
-Simple Factory, static factory method, aur GoF Factory Method mein kya farak hai?
+Factory kya karti hai?
 ---
-**Simple Factory** (`ThaliFactory.make(...)`) ek alag factory class hai jo input par switch karke shared interface (`Thali`) return karti hai. **Static factory method** (`List.of(...)`, `LocalDate.of(...)`) khud us type par ek static method hota hai jo constructor ke bajaye instance deta hai. **GoF Factory Method** ek abstract creator method define karta hai aur concrete product chunne ka kaam subclasses par chhodta hai.
+Object banana ek jagah rakhti hai. Caller naam deta hai aur interface type ka object milta hai.
 :::
 
 :::qa
-ThaliFactory.make EggThali aur VegThali mein kaise chunta hai?
+Galat naam par kya karna chahiye?
 ---
-Yeh `"egg".equals(name)` check karke `new EggThali()` return karta hai, aur baaki inputs ko `new VegThali()` par default karta hai. Yeh branch `make` ke andar rakhne se naye types jodne par callers edit nahi karne padte.
+Turant `IllegalArgumentException` feko. Default object dene se bug chhup jata hai.
 :::
 
 :::qa
-Factory Strategy se kaise alag hai?
+Jawab ko asal class me kyu nahi badalna chahiye?
 ---
-Factory *object creation* centralize karta hai (key/config dekar naya instance paana), jabki Strategy ek interface ke peeche *interchangeable behavior* encapsulate karta hai taaki caller rules swap kar sake.
+Caller phir asal class se jud jayega. Jo kaam chahiye woh interface me rakho. Phir factory ka fayda khatam ho jata hai, kyunki caller ko asal class phir se jaanna padta hai.
 :::
-
-:::qa
-Kya factory seedhe new call karne se tez hai?
----
-Nahi—yeh bilkul wahi object allocate karta hai aur ek extra method call jodta hai. Iska fayda callers ko concrete implementations se decouple karna hai.
-:::
-
-### Interview me ye bolo:
-
-- "`ThaliFactory.make(...)` ek Simple Factory hai (ek factory class jo input par switch karti hai); static factory method (`List.of(...)`, `LocalDate.of(...)`) khud type par hota hai; aur GoF Factory Method mein creation subclass override se hoti hai."
-- "Factory se concrete class ke bajay interface type return karne par caller implementation changes se decoupled rehta hai."
-- "JDK mein `List.of`, `Optional.of`, aur `Integer.valueOf` static factory methods ke best real examples hain."

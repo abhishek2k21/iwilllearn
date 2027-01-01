@@ -13,49 +13,40 @@ interview:
 
 ## Why it matters
 
-Traffic light mein sirf teen rang hote hain: laal, peeli, hari. Chaarva rang koi bana hi nahi sakta, isliye galti ki gunjaish hi nahi. Enum bhi waisa hi hai: values ki ek fixed list, jiske bahar ki koi value program mein aa hi nahi sakti.
+Order ka status `String` me rakho toh spelling ki galti chup chaap ghus jati hai, jaise `PAID` ki jagah `piad`. Program galti pakadta hi nahi. Enum me status pehle se tay hote hain. Galat naam likho toh compile error aata hai.
 
-Agar aap day ya meal type ko `String` mein rakhte ho, to `"Lunch"` ya `"lnch"` jaisi typo bina kisi warning ke compile ho jaati hai aur baad mein production mein check miss kar deti hai. `int` codes (`1`, `2`) typos to rok dete hain, par logs mein bina matlab ke numbers chhodte hain aur koi bhi galti se `99` pass kar sakta hai.
+### Pehle ye 3 baatein
 
-`enum` dono problems ek saath khatam karta hai—yeh valid values ko compile time par lock kar deta hai, aur Java mein har constant ek asli object hota hai jo apna data aur methods rakh sakta hai.
+- `String` letters ka text hai. `"PAID"` aur `"piad"` Java ke liye do alag text hain.
+- Class me field, constructor aur method hote hain.
+- `==` check karta hai ki dono ek hi object hain ya nahi.
 
 ## Definition
 
-**`enum`** Java ki ek khaas class hai jo named singleton instances ka ek fixed, compile-time set define karti hai.
-
-Har constant enum class initialize hote waqt sirf ek baar banta hai, isliye bahar se koi `new` karke naye values nahi bana sakta. Har constant ko `name()`/`toString()` (declared naam ke liye), `ordinal()` (zero-based position ke liye), aur `valueOf("MON")` (exact naam se lookup ke liye) built-in milte hain. Constants `private` constructor ko arguments pass karke `final` fields bhi rakh sakte hain, jaise `LUNCH(40)`.
+Enum tay naam wale constants ka set hai. Constant matlab na badalne wali value. Jaise order status sirf `PENDING`, `PAID` ya `CANCELLED` ho sakta hai, iske alawa kuch nahi. Har constant ek hi object hota hai, jo field aur method bhi rakh sakta hai.
 
 ## How it works
 
-### `==` safe kyun hai aur `ordinal()` ek trap kyun hai
+Enum class jaisa hi hai, bas uske object pehle se tay hain:
 
-Jab `enum Day { MON, TUE }` class initialize hoti hai (class initialization par, sirf class loading par nahi), to us classloader ke andar `Day.MON` ka sirf ek object aur `Day.TUE` ka sirf ek object banta hai (yaani har classloader par ek instance; normal app mein ek hi classloader hota hai). Hand-written singleton class ke ulat, Java `enum` reflection (`Constructor.newInstance` `IllegalArgumentException` throw karta hai) aur serialization (deserialize karne par wahi existing constant milta hai) se duplicate instances banne se bhi bachata hai. Is singleton guarantee se aapko do bade fayde milte hain:
+- `enum Status { PENDING, PAID, CANCELLED }` — teen constants tay ho gaye. Bahar se `new Status()` nahi bana sakte. Constructor hamesha `private` hota hai.
+- Har constant ke saath data rakh sakte ho. `PAID(1)` likhne se constructor ko `1` milta hai, jo field me rakha jata hai.
+- `Status.values()` saare constants ki list deta hai, likhe gaye order me.
+- `Status.valueOf("PAID")` naam se constant deta hai. Naam galat ho, jaise `"piad"`, toh `IllegalArgumentException` aata hai. Galti chhupti nahi, saamne aati hai.
+- `name()` constant ka naam deta hai, jaise `"PAID"`. `ordinal()` uska number deta hai: pehla `0`, dusra `1`.
+- Enum ko `==` se compare karna safe hai. Har constant ka ek hi object hai, isliye `status == Status.PAID` sahi chalta hai. `status` `null` ho tab bhi `==` error nahi deta.
 
-- **`==` se compare karo:** `today == Day.TUE` fast, saaf, aur `null`-safe hai—agar `today` `null` hua to `today == Day.TUE` `false` dega, jabki `today.equals(Day.TUE)` `NullPointerException` se crash ho jayega.
-- **Exact `valueOf()`:** `Day.valueOf("MON")` `Day.MON` deta hai, jabki `Day.valueOf("mon")` case mismatch ki wajah se `IllegalArgumentException` throw karta hai.
+Ek trap: `ordinal()` ko database me save mat karo. Beech me naya constant joda toh baad wale number badal jayenge aur purana data galat padha jayega. `name()` save karo, ya apna tay code rakho jaise `PAID(1)` wala `1`.
 
-Ab us trap ki baat jo lagbhag har developer ko ek baar pakadta hai: **`ordinal()`**. `MON.ordinal()` `0` deta hai aur `TUE.ordinal()` `1`, sirf declaration order ke hisab se. Agar aapne database mein `ordinal()` save kar diya aur chhe mahine baad kisi ne `MON` se pehle `SUN` jod diya, to saare purane numbers ek step shift ho jayenge aur data silently corrupt ho jayega. Hamesha `name()` ya ek explicit immutable ID field store karo.
+### Comparison: enum vs int/String constants
 
-### Fields, private constructors, aur inheritance ke rules
-
-`enum` sirf naamo ki list nahi hai—`LUNCH(40)` enum class initialize hote waqt `LUNCH` ke liye ek baar `Meal(int price)` chalata hai. Enum constructors implicitly `private` hote hain (bahar se `new Meal(10)` nahi chalega), aur jab constants ke baad fields ya methods aayein, to constant list ke aakhir mein semicolon `;` lagana zaroori hai.
-
-Inheritance ka ek rule yaad rakho: har `enum` implicitly `java.lang.Enum` ko extend karta hai, aur Java mein sirf single class inheritance chalti hai, isliye `enum` kisi aur class ko `extends` nahi kar sakta. Haan, yeh ek ya kai interfaces implement zaroor kar sakta hai.
-
-### `values()` se loop aur `switch` ke saath branching
-
-Har enum ko compiler apne-aap ek static **`values()`** method deta hai jo saare constants ka array unke exact declaration order mein lautaata hai (`for (Status s : Status.values())`). Har call par `values()` ek naya array copy deta hai taaki enum ki internal list safe rahe.
-
-Enums **`switch`** ke saath bhi kamaal ki jodi banate hain. Kyunki compiler ko saare valid constants pehle se pata hote hain, enum `switch` expression (`case OPEN -> ...`; ye ch53 me detail me hai, abhi sirf naam yaad rakho) compile time par **exhaustiveness** check karta hai: agar aap bina `default` lagaye saare constants likhte ho aur baad mein koi naya constant judta hai, to `javac` turant bata deta hai ki kaun-kaun sa `switch` update karna baaki hai.
-
-| | `enum` | `int` code | `String` |
+| Baat | `enum` | `int` constants | `String` constants |
 | --- | --- | --- | --- |
-| Kya hai | Singleton objects ka fixed set | Raw number | Khula text |
-| Type safety | Compile-time checked | Koi bhi `int` compile hota hai | Koi bhi typo compile hoti hai |
-| Logs | Readable constant name | Opaque number | Readable, par typo-prone |
-| Common pitfall | `ordinal()` ko DB ID rakhna | Code mein magic numbers | Case ya spelling mismatches |
-
-Kisi bhi closed domain list ke liye `enum` use karo, aur bahar se aane wale `int` ya `String` inputs ko API boundary par hi `enum` mein badal lo.
+| Galat value | Compile time par rukti hai | Koi bhi number ghus sakta hai | Typo compile ho jata hai |
+| Example | `Status.PAID` | `int PAID = 1;` | `String PAID = "PAID";` |
+| Data saath rakhna | Haan, field aur constructor se | Nahi, alag se rakhna padega | Nahi, alag se rakhna padega |
+| Saare options ki list | `Status.values()` se milti hai | Khud banani padti hai | Khud banani padti hai |
+| `switch` me use | Haan, saaf aur safe | Haan, par galat number bhi chalega | Haan, par typo runtime par milega |
 
 :::check
 Q: `enum` ke constructor ko `public` kyun nahi banaya ja sakta?
@@ -67,109 +58,64 @@ Why: `enum` ke saare instances class load par fix hote hain, isliye uska constru
 
 ## Example
 
-Pehle, `DayNote` enum constant ka naam, `ordinal()`, aur `valueOf()` lookup print karta hai.
+Ab poora program dekho. Har status ke saath uska code bhi rakha hai.
 
-```java DayNote.java run
-public class DayNote {
-    public static void main(String[] args) {
-        // the name is the constant; ordinal is the position
-        Day today = Day.TUE;
-        System.out.println(today);
-        System.out.println(today.ordinal());
-        System.out.println(Day.valueOf("MON"));
-    }
-}
-
-enum Day {
-    MON, TUE
-}
-```
-
-**Expected output**
-
-```output
-TUE
-1
-MON
-```
-
-`MON` position `0` par aur `TUE` `1` par hai, jabki `Day.valueOf("MON")` exact constant name match karta hai.
-
-Agle example mein har `Meal` constant private constructor ke zariye apna `final int price` field rakhta hai.
-
-```java MessFee.java run
-public class MessFee {
-    public static void main(String[] args) {
-        // the enum carries the number
-        System.out.println(Meal.LUNCH.price());
-        System.out.println(Meal.DINNER.price());
-    }
-}
-
-enum Meal {
-    LUNCH(40),
-    DINNER(50);
-
-    private final int price;
-
-    Meal(int price) {
-        this.price = price;
-    }
-
-    int price() {
-        return price;
-    }
-}
-```
-
-**Expected output**
-
-```output
-40
-50
-```
-
-`DINNER(50)` ke turant baad lage semicolon `;` par dhyan do—isike bina compiler neeche wale `private final int price` field ko reject kar dega.
-
-Aakhiri example mein `values()` se saare constants par loop chalayein aur `switch` expression se har status ka action nikalein.
-
-```java TicketFlow.java run
-public class TicketFlow {
-    public static void main(String[] args) {
-        // values() iterates in declaration order; switch branches on each constant
-        for (Status status : Status.values()) {
-            String action = switch (status) {
-                case OPEN -> "Assign engineer";
-                case IN_PROGRESS -> "Work underway";
-                case CLOSED -> "Archive ticket";
-            };
-            System.out.println(status + ": " + action);
-        }
-    }
-}
-
+```java EnumDemo.java run
 enum Status {
-    OPEN, IN_PROGRESS, CLOSED
+    PENDING(0),
+    PAID(1),
+    CANCELLED(2);
+
+    private final int code;
+
+    Status(int code) {
+        this.code = code;
+    }
+
+    int getCode() {
+        return code;
+    }
+}
+
+public class EnumDemo {
+    public static void main(String[] args) {
+        // chhota program, output neeche hai
+        Status status = Status.PAID;
+        System.out.println(status);
+        System.out.println(status.getCode());
+        System.out.println(status == Status.PAID);
+        for (Status s : Status.values()) {
+            System.out.println(s.name() + ":" + s.getCode());
+        }
+        System.out.println(Status.valueOf("PENDING"));
+    }
 }
 ```
 
-**Expected output**
-
 ```output
-OPEN: Assign engineer
-IN_PROGRESS: Work underway
-CLOSED: Archive ticket
+PAID
+1
+true
+PENDING:0
+PAID:1
+CANCELLED:2
+PENDING
 ```
 
-`Status.values()` ne `OPEN`, `IN_PROGRESS`, aur `CLOSED` ko declaration order mein diya, aur `switch` expression ne bina `default` ke har constant ko handle kiya.
+Har line ka matlab:
 
-### Khud try karo
-
-`Day.valueOf("TUE").ordinal()` kya return karega?
-
-:::answer
-Yeh `1` return karega. `Day.valueOf("TUE")` `Day.TUE` deta hai, jo zero-based index `1` par hai (`MON` `0` par hai).
-:::
+- `enum Status {` — `Status` enum shuru hua.
+- `PENDING(0), PAID(1), CANCELLED(2);` — teen constants tay hue. Har ek ke saath ek code gaya: `0`, `1`, `2`.
+- `private final int code;` — har constant apna code rakhega. `final` hai, badlega nahi.
+- `Status(int code) { this.code = code; }` — constructor code ko field me rakhta hai. Yeh constructor `private` hi hota hai, bahar se naya status nahi ban sakta.
+- `int getCode() { return code; }` — constant ka code deta hai.
+- `Status status = Status.PAID;` — `status` me `PAID` constant aaya.
+- `System.out.println(status);` — `PAID` print hua.
+- `System.out.println(status.getCode());` — `PAID` ka code `1` print hua.
+- `System.out.println(status == Status.PAID);` — dono ek hi object hain, isliye `true` print hua. Enum me `==` safe hai.
+- `for (Status s : Status.values()) {` — saare constants ek-ek karke `s` me aayenge, likhe gaye order me.
+- `System.out.println(s.name() + ":" + s.getCode());` — `PENDING:0`, phir `PAID:1`, phir `CANCELLED:2` print hua.
+- `System.out.println(Status.valueOf("PENDING"));` — naam `"PENDING"` se constant mila, `PENDING` print hua.
 
 :::check
 Q: `Day.MONDAY.ordinal()` kya return karta hai agar `MONDAY` `enum Day { MONDAY, TUESDAY }` mein pehla constant hai?
@@ -181,32 +127,50 @@ Why: `ordinal()` zero-based index (`0`, `1`, ...) return karta hai jismein const
 
 ## Common mistakes
 
-- Database ya file mein `ordinal()` save karna—constants reorder ya insert karne par baad ke ordinals shift hote hain aur purana data silently corrupt hota hai.
-- `valueOf("mon")` mein lowercase ya galat spelling dena, jo runtime par `IllegalArgumentException` throw karta hai.
-- Jab enum mein fields ya methods hon, tab constant list ke baad `;` lagana bhool jaana.
-- Bahar se `new Meal(10)` call karne ki koshish karna, jo fail hota hai kyunki enum constructors private hote hain.
-- Enum `switch` expression mein bina zaroorat `default` branch laga dena jab har constant alag handle hona chahiye—isse naya constant judne par compiler ki compile-time warning chhup jaati hai.
+- Status ko `String` me rakhna. Spelling ki galti chup chaap ghus jati hai. Enum me galat naam compile error deta hai.
+- `ordinal()` ko database me save karna. Beech me constant juda toh number badal jayenge aur purana data galat hoga.
+- Enum ko `String` se `equals` karna, jaise `Status.PAID.equals("PAID")`. Yeh hamesha `false` dega. `valueOf` ya `name()` use karo.
+- `valueOf` ko galat naam dena aur error ke liye taiyaar na rehna. Naam pakka na ho toh pehle check karo.
 
 ## Summary
 
-- `enum` singleton constants ka ek closed, type-safe set define karta hai jise runtime par badhaya nahi ja sakta.
-- Enum constants ko `==` se compare karna fast, accurate, aur `null`-safe hai.
-- `values()` saare constants declaration order mein deta hai, aur enum `switch` expressions compile time par verify karte hain ki koi constant chhoota nahi.
-- `valueOf(String)` exact constant naam match karta hai, jabki `ordinal()` persist karna khatarnak hai—hamesha `name()` ya explicit ID store karo.
-- Enum constants private constructor ke zariye `final` fields rakh sakte hain aur interfaces implement kar sakte hain, par kisi class ko extend nahi kar sakte.
+- Enum tay constants ka set hai. Galat naam compile time par rukta hai.
+- Har constant ek hi object hai, isliye `==` safe hai.
+- Constant ke saath field aur method rakh sakte ho.
+- `values()` saare constants, `valueOf` naam se constant deta hai.
+- `ordinal()` save mat karo. `name()` ya apna code save karo.
 
 ## Practice
 
-1. `Day` mein `MON, TUE` declared hai. `Day.TUE` aur `Day.TUE.ordinal()` kya print karenge?
+1. Khud try karo: `enum Day { MONDAY, TUESDAY, WEDNESDAY }` banao. `values()` par loop chalakar saare din print karo. Phir `Day.TUESDAY.ordinal()` print karo.
 
 :::answer
-`TUE` aur `1`. `toString()` constant name print karta hai, aur `ordinal()` zero-based position deta hai (`MON` `0` hai).
-:::
+```java MyEnum.java run
+enum Day {
+    MONDAY,
+    TUESDAY,
+    WEDNESDAY
+}
 
-2. `Meal.LUNCH` `LUNCH(40)` ke roop mein declared hai. `Meal.LUNCH.price()` kya return karega, aur kya `main` `new Meal(10)` call kar sakta hai?
+public class MyEnum {
+    public static void main(String[] args) {
+        // khud try wala program
+        for (Day day : Day.values()) {
+            System.out.println(day);
+        }
+        System.out.println(Day.TUESDAY.ordinal());
+    }
+}
+```
 
-:::answer
-`40`. `main` `new Meal(10)` call nahi kar sakta kyunki enum constructors private hote hain.
+```output
+MONDAY
+TUESDAY
+WEDNESDAY
+1
+```
+
+Din likhe gaye order me print hue. `TUESDAY` dusra constant hai, isliye uska `ordinal()` `1` hai. Ginti `0` se shuru hoti hai.
 :::
 
 :::fix
@@ -229,37 +193,19 @@ public class FixEnumCompare {
 ## Interview Q&A
 
 :::qa
-`String` ya `int` constants ke bajay `enum` kyun use karein?
+Status ke liye `String` ki jagah enum kyun?
 ---
-`enum` compile-time type safety deta hai (typos aur out-of-range numbers rokta hai), logs readable banata hai, aur har constant ke saath fields wa methods jodne deta hai.
+`String` me spelling ki galti chup chaap ghus jati hai. Enum me sirf tay constants hain, galat naam likhne par compile error aata hai.
 :::
 
 :::qa
-Kya `enum` values compare karne ke liye `==` safe hai?
+Enum ko `==` se compare karna safe kyun hai?
 ---
-Haan. Har enum constant ek classloader ke andar sirf ek instance hota hai (normal app mein ek hi classloader), aur Java ki reflection wa serialization bhi is singleton guarantee ko todne nahi deti, isliye `==` exact reference compare karta hai aur `null`-safe hai (jabki `null` variable par `.equals()` crash karega).
+Har constant ka ek hi object hota hai. Isliye `status == Status.PAID` sahi chalta hai, aur `status` `null` ho tab bhi error nahi aata.
 :::
 
 :::qa
-Database mein `enum.ordinal()` kabhi store kyun nahi karna chahiye?
+`ordinal()` save karna kyun galat hai?
 ---
-`ordinal()` sirf zero-based declaration order hai. Constants jodne ya reorder karne par baad ke ordinals shift ho jaate hain aur purana persisted data silently corrupt ho jaata hai. `name()` ya explicit ID field store karo.
+Beech me naya constant jodne se baad wale number badal jate hain. Purana save kiya data galat constant padhega. `name()` ya apna tay code save karo.
 :::
-
-:::qa
-Kya `enum` kisi class ko extend ya interface implement kar sakta hai?
----
-`enum` implicitly `java.lang.Enum` extend karta hai, isliye woh kisi aur class ko extend nahi kar sakta. Lekin woh ek ya kai interfaces implement kar sakta hai.
-:::
-
-:::qa
-`enum` par `values()` kya karta hai, aur enums ko `switch` expression ke saath kyun use karte hain?
----
-`EnumType.values()` compiler-generated static method hai jo saare constants ka naya array declaration order mein deta hai. Enum ke saath `switch` expression use karne par bina `default` ke compile-time exhaustiveness check milta hai, jisse naya constant judte hi compiler har adhure `switch` par error dikha deta hai.
-:::
-
-### Interview me ye bolo:
-
-- "Java `enum` sirf integer constants nahi balki fixed instances wali poori class hai jismein private constructor, fields, aur methods ho sakte hain."
-- "Har enum constant har classloader par sirf ek baar banta hai, isliye enum par `==` lagana null-safe bhi hai aur galat type compile time par hi pakad leta hai."
-- "`values()` saare constants declaration order mein deta hai, aur enum `switch` expression mein har case cover karne par `default` nahi likhna padta."

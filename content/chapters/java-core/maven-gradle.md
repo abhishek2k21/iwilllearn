@@ -14,185 +14,134 @@ interview:
 
 ## Why it matters
 
-Samajhdar bawarchi recipe ke saath saaman ki list bhi rakhta hai: kya chahiye, kitna chahiye, aur banane ke steps kis order mein honge. Maven aur Gradle bhi wahi list hain: woh libraries khud laate hain aur compile, test, package ke steps har baar ek jaise chalate hain.
+Asli project me ek file nahi hoti. Darjanon library lagti hain, aur har library ki apni library bhi. Haath se jar file download karke chalana naye laptop par toot jata hai. Build tool yeh kaam sambhalta hai: woh library laata hai, code compile karta hai, test chalata hai, har baar ek jaise.
 
-Ek `Main.java` file par haath se `javac` chalana aasaan hai, par asli backend service mein Jackson, JUnit, SLF4J, aur Spring jaisi darjanon libraries lagti hain—aur har library ki apni sub-dependencies hoti hain. Agar aap `.jar` files manually download karke `-cp` flags lagayenge, to naye teammate ke laptop ya CI server par build turant toot jayega.
+### Pehle ye 3 baatein
 
-Build tools iska seedha hal dete hain: aap Git mein ek chhoti si recipe file (`pom.xml` ya `build.gradle`) commit karte ho, aur koi bhi ek command chalakar bilkul same tareeke se code compile, test, aur package kar sakta hai.
+- Library dusro ka likha taiyaar code hai jo hum apne program me use karte hain.
+- Compile matlab Java code ko chalane layak banana.
+- Jar Java ki band file hai jisme compiled code rehta hai.
 
 ## Definition
 
-**Build tool** ek committed config file (**Maven** ke liye `pom.xml`, **Gradle** ke liye `build.gradle`) se dependency resolution, compilation, testing, aur packaging automate karta hai.
-
-Har library ki pehchaan uske teen-part **coordinate** se hoti hai: `groupId:artifactId:version` (jaise `com.example:desk:1.0`). Build chalane par tool ek baar local cache (`~/.m2` ya `~/.gradle`) mein JARs download karta hai, `src/main/java` compile karta hai, aur `src/test/java` ke tests chalaata hai.
+Maven aur Gradle Java ke do build tool hain. Build matlab code ko compile karke, test chala kar, taiyaar file banana. Dono ek config file padhte hain: Maven ki `pom.xml`, Gradle ki `build.gradle`. Config file me likha hota hai kaun si library chahiye aur kaun sa version. Version matlab library ka number wala roop, jaise `3.4.1`.
 
 ## How it works
 
-### Coordinates, test scopes, aur build wrappers ko samjhein
+Har library ka ek coordinate hota hai: `groupId:artifactId:version`. `groupId` banane wale ka naam hai, `artifactId` library ka naam, aur `version` uska number. Neeche wala program yahi coordinate tod kar dikhata hai. Asli project me yeh coordinate `pom.xml` ya `build.gradle` me likha jata hai, aur tool use internet ke bhandar se laata hai. Us bhandar ko repository kehte hain, jaise Maven Central.
 
-Coordinate kisi library ka exact version lock karta hai taaki do machines par alag version na aa jaaye: `com.example` organization (`groupId`), `desk` project (`artifactId`), aur `1.0` release (`version`).
+Scope batata hai library kab chahiye. Scope matlab dayra. `<scope>test</scope>` wali library sirf test me chalegi, asli program me nahi jayegi. JUnit aisi hi library hai. Bina scope wali library compile aur run dono me rehti hai.
 
-Utna hi zaroori hai **scope**: Maven mein `<scope>test</scope>` ya Gradle mein `testImplementation` lagane ka matlab hai ki `junit-jupiter` *sirf* `src/test/java` compile aur run karte waqt classpath par rahega. Yeh baat bilkul saaf rakhein ki `<scope>test</scope>` hatane se kya hota hai: JUnit aapke main compile aur runtime classpath par aa jaata hai (`src/main/java` mein `@Test` import ho sakta hai), par woh plain Maven JAR ke andar **nahi** jaata—`maven-jar-plugin` sirf aapke project ka apna output pack karta hai (compiled `.class` files plus `src/main/resources` ki files, jaise `application.properties`), aur dependencies sirf tab uber/fat JAR mein bundle hoti hain jab aap `maven-shade-plugin` ya Spring Boot ka `repackage` use karein.
+Wrapper ek chhoti script hai: Maven ke liye `mvnw`, Gradle ke liye `gradlew`. Yeh project ke saath rehti hai aur tool ka pakka version khud laati hai. Naye laptop par Maven install na ho, tab bhi `./mvnw test` chalega, aur sabke paas ek hi version rahega.
 
-Asli projects Git mein **wrapper scripts** bhi commit karte hain—Maven ke liye `mvnw` (Windows par `mvnw.cmd`) aur Gradle ke liye `gradlew` (`gradlew.bat`). `./mvnw -B test` ya `./gradlew test` chalane par `.mvn/wrapper/` ya `gradle/wrapper/` mein pinned exact version apne aap download hokar chalta hai, isliye teammates ya CI par global install ki zaroorat nahi padti.
+Maven ka lifecycle pakka hota hai: `compile`, phir `test`, phir `package`. Lifecycle matlab steps ka pakka order. `mvn test` sirf test tak jata hai, jar nahi banata. Jar chahiye to `mvn package` chalao. Gradle task graph chalata hai: kaam chhote task me bante hain aur ek dusre par nirbhar hote hain. Gradle tez aur lachila hai, par galti bhi aasan hai. Gradle me repository khud likhna padta hai, jaise `mavenCentral()`, warna library milegi hi nahi. Aur JUnit 5 ke liye `useJUnitPlatform()` likhna padta hai, warna test chup-chaap skip ho jayenge aur build hari dikhegi.
 
-### Maven ka fixed lifecycle vs Gradle ka task graph
+Farak ek nazar me:
 
-**Maven (`pom.xml`)** ko ek seedhi assembly line samjho—iske default lifecycle mein total **23 phases** hain (`process-resources`, `test-compile` jaise helper phases bhi), jinmein se 7 commonly used phases yahan dikhaye gaye hain: `validate` -> `compile` -> `test` -> `package` -> `verify` -> `install` -> `deploy`. Kisi bhi phase ko chalane par usse pehle ke saare phases kram se chalte hain: `validate` project structure check karta hai, `compile` `src/main/java` compile karta hai, `test` **Surefire** (`3.5.2`) se unit tests chalaata hai, `package` `target/*.jar` banata hai, `verify` packaged artifact aur `integration-test` phase ke results check karta hai (Failsafe ke saath), `install` artifact ko local `~/.m2` cache mein rakhta hai, aur `deploy` remote repository par publish karta hai. Isi wajah se `mvn -B test` (`-B` CI batch mode hai) `package` se *pehle* ruk jaata hai aur JAR nahi banta; JAR ke liye `mvn -B package` chalana padta hai. Maven Central pehle se Maven ke super POM mein juda hota hai.
-
-**Gradle (`build.gradle`)** kaam ko ek **directed task graph** mein rakhta hai aur check karta hai ki pichli baar ke baad inputs/outputs badle ya nahi. Agar source files nahi badlin, to Gradle tasks skip (`UP-TO-DATE`) karke bahut tez incremental builds deta hai. Lekin Maven ke ulta, Gradle default mein Maven Central ya JUnit 5 nahi lagata—aapko khud `repositories { mavenCentral() }` aur `test { useJUnitPlatform() }` likhna padta hai, warna dependencies nahi milengi ya JUnit 5 `@Test` methods chupchap skip ho jayenge.
-
-| | Maven | Gradle |
-| --- | --- | --- |
-| Config & wrapper | `pom.xml` + `./mvnw` | `build.gradle` + `./gradlew` |
-| Execution model | Fixed 23-phase default lifecycle (commonly used: `validate` -> `compile` -> `test` -> `package` -> `verify` -> `install` -> `deploy`) | Directed task graph + incremental caching |
-| Default repo | Maven Central default enabled | `mavenCentral()` likhna zaroori |
-| JUnit 5 setup | `maven-surefire-plugin` (`3.5.2`) pin karein | `test { useJUnitPlatform() }` add karein |
-| Common pitfall | `mvn -B test` se JAR banne ki ummeed | `useJUnitPlatform()` bhoolna (JUnit 5 skip) |
-
-Jo teams strict conventions aur kam setup chahti hain woh **Maven** leti hain; bade multi-module repos ya custom build logic ke liye **Gradle** apni incremental speed ke kaaran pasand kiya jaata hai.
+| Baat | Maven | Gradle |
+|---|---|---|
+| Config file | `pom.xml` | `build.gradle` |
+| Kaam ka order | Pakka lifecycle: `compile`, phir `test`, phir `package` | Task graph: chhote task ek dusre par nirbhar hote hain |
+| Jar kab banta hai | `mvn package` par, `mvn test` par nahi | Package wala task chalane par |
+| Repository | Maven Central pehle se milta hai | `mavenCentral()` khud likhna padta hai, warna library nahi milegi |
+| Wrapper | `mvnw` | `gradlew` |
 
 :::check
-Q: Team ke sabhi developers ke machine par bina alag se Maven/Gradle install kiye exact same build tool version chalane ke liye kya use karte hain?
-- [ ] Global `mvn` binary
-- [x] Wrapper (`./mvnw` ya `./gradlew`)
-- [ ] `javac` directly
-Why: Wrapper scripts repo ke andar pinned version download karke chalati hain, jisse "works on my machine" build bugs nahi aate.
+Q: Sabke laptop par bina install kiye ek hi build tool version chalane ke liye kya use hota hai?
+- [x] Wrapper, jaise `mvnw` ya `gradlew`
+- [ ] Jar file haath se bhejna
+- [ ] `pom.xml` delete karna
+Why: Wrapper project ke saath rehta hai aur pakka version khud laata hai.
 :::
 
 ## Example
 
-Pehle `pom.xml` `com.example:desk:1.0` declare karta hai, Java 21 target karta hai, `junit-jupiter` `5.11.4` ko `test` scope deta hai, aur Surefire `3.5.2` pin karta hai.
+Ab chhota program dekho. Yeh ek coordinate ko tod kar uske teen hisse print karta hai. Asli build me yahi coordinate config file me likha jata hai.
 
-```xml
-<project xmlns="http://maven.apache.org/POM/4.0.0">
-  <modelVersion>4.0.0</modelVersion>
-  <groupId>com.example</groupId>
-  <artifactId>desk</artifactId>
-  <version>1.0</version>
-  <properties>
-    <maven.compiler.release>21</maven.compiler.release>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-  </properties>
-  <dependencies>
-    <dependency>
-      <groupId>org.junit.jupiter</groupId>
-      <artifactId>junit-jupiter</artifactId>
-      <version>5.11.4</version>
-      <scope>test</scope>
-    </dependency>
-  </dependencies>
-  <build>
-    <plugins>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.5.2</version>
-      </plugin>
-    </plugins>
-  </build>
-</project>
-```
-
-Ab wahi `build.gradle` `java` plugin lagata hai, Java 21 toolchain declare karta hai (pom ke `maven.compiler.release` 21 se match karne ke liye), `mavenCentral()` add karta hai, aur `useJUnitPlatform()` wire karta hai.
-
-```groovy
-plugins {
-    id "java"
-}
-
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+```java CoordinateDemo.java run
+public class CoordinateDemo {
+    public static void main(String[] args) {
+        // chhota program, output neeche hai
+        String coordinate = "org.springframework.boot:spring-boot-starter-web:3.4.1";
+        String[] parts = coordinate.split(":");
+        System.out.println(parts[0]);
+        System.out.println(parts[1]);
+        System.out.println(parts[2]);
     }
 }
-
-repositories {
-    mavenCentral()
-}
-
-dependencies {
-    testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
-}
-
-test {
-    useJUnitPlatform()
-}
 ```
-
-CI ya local par committed `./mvnw` aur `./gradlew` wrappers se tests chalayein (taaki build tool version pinned rahe):
-
-```sh
-./mvnw -B test
-```
-
-```sh
-./gradlew test
-```
-
-**Expected output**
 
 ```output
-BUILD SUCCESS
+org.springframework.boot
+spring-boot-starter-web
+3.4.1
 ```
 
-Compilation aur saare tests pass hone par Maven `BUILD SUCCESS` (aur Gradle `BUILD SUCCESSFUL`) print karta hai.
+Har line ka matlab:
 
-### Khud try karo
-
-Agar Maven mein `<scope>test</scope>` hata dein to `junit-jupiter` par kya asar hoga, aur Gradle mein `useJUnitPlatform()` hatane par JUnit 5 `@Test` methods skip kyun hote hain?
-
-:::answer
-`<scope>test</scope>` hatane par `junit-jupiter` main compile aur runtime classpath par aa jaata hai (woh plain Maven JAR ke andar pack **nahi** hota kyunki `maven-jar-plugin` sirf aapki apni compiled classes aur `src/main/resources` files pack karta hai—dependencies sirf `maven-shade-plugin` ya Spring Boot `repackage` se fat/uber JAR mein bundle hoti hain). `useJUnitPlatform()` ke bina Gradle ka `test` task JUnit 5 `@Test` methods ko ignore kar deta hai.
-:::
+- `String coordinate = "org.springframework.boot:spring-boot-starter-web:3.4.1";` — ek library ka poora coordinate hai.
+- `String[] parts = coordinate.split(":");` — `:` par todne se teen hisse bane.
+- `System.out.println(parts[0]);` — pehla hissa `groupId` hai: `org.springframework.boot` print hua.
+- `System.out.println(parts[1]);` — dusra hissa `artifactId` hai: `spring-boot-starter-web` print hua.
+- `System.out.println(parts[2]);` — teesra hissa `version` hai: `3.4.1` print hua.
 
 :::check
-Q: Maven mein `pom.xml` ke andar `<scope>test</scope>` lagane ka kya matlab hota hai?
-- [ ] Dependency production JAR mein include hoti hai
-- [x] Dependency sirf test compile/run ke liye available rehti hai, production artifact mein pack nahi hoti
-- [ ] Dependency disable ho jati hai
-Why: `test` scope JUnit ya Mockito jaisi test libraries ko final production bundle se bahar rakhta hai.
+Q: Maven me `<scope>test</scope>` ka kya matlab hai?
+- [x] Library sirf test me chalegi, asli program me nahi jayegi
+- [ ] Library do baar download hogi
+- [ ] Test skip ho jayenge
+Why: Test scope wali library, jaise JUnit, sirf test compile aur test run me rehti hai.
 :::
 
 ## Common mistakes
 
-- `mvn -B test` se `.jar` file banne ki ummeed karna—yeh `test` phase par ruk jaata hai, isliye JAR ke liye `mvn -B package` chalana padta hai.
-- `build.gradle` mein `repositories { mavenCentral() }` chhod dena, jisse dependencies resolve hi nahi hotin kyunki Gradle ka koi default repo nahi hota.
-- `build.gradle` mein `test { useJUnitPlatform() }` bhool jaana, jisse JUnit 5 `@Test` methods bina error ke skip ho jaate hain.
-- `pom.xml` ya `build.gradle` ke bajay `.jar` files Git mein commit kar dena, jo repo ko bhari aur builds ko unreliable banata hai.
+- Jar file haath se download karke project me rakhna. Naye laptop par build tootega.
+- `mvn test` se jar ki ummeed karna. Jar ke liye `mvn package` chalao.
+- Gradle me `mavenCentral()` bhool jana. Library milegi hi nahi.
+- Gradle me `useJUnitPlatform()` bhool jana. JUnit 5 test skip honge aur build hari dikhegi.
+- Wrapper ki jagah apne laptop wala Maven use karna. Sabke version alag ho jayenge.
 
 ## Summary
 
-- Build tools committed `pom.xml` ya `build.gradle` padhte hain—aur `./mvnw` ya `./gradlew` wrappers bina global install ke exact build-tool version pin karte hain.
-- Coordinates (`groupId:artifactId:version`, jaise `com.example:desk:1.0`) har machine par exact library versions pin karte hain.
-- `<scope>test</scope>` aur `testImplementation` `junit-jupiter` (`5.11.4`) ko main compile/runtime classpath se bahar rakhte hain (plain Maven JAR mein sirf aapki classes aur resources hote hain; fat JAR ke liye `maven-shade-plugin` ya Spring Boot `repackage` lagta hai).
-- Maven ke default lifecycle mein 23 phases hain; commonly used phases `validate` -> `compile` -> `test` -> `package` -> `verify` -> `install` -> `deploy` chalte hain, isliye `./mvnw -B test` `package` se pehle ruk jaata hai.
-- `build.gradle` mein `mavenCentral()` aur `test { useJUnitPlatform() }` zaroori hai, aur yeh fast incremental builds ke liye task outputs cache karta hai.
+- Maven `pom.xml` aur Gradle `build.gradle` padh kar build karta hai.
+- Library ka coordinate `groupId:artifactId:version` hota hai.
+- Test scope wali library sirf test me rehti hai.
+- Wrapper (`mvnw`, `gradlew`) sabke paas ek hi tool version rakhta hai.
+- Maven ka lifecycle pakka hai: `mvn package` jar banata hai. Gradle task graph chalata hai; wahan `mavenCentral()` aur `useJUnitPlatform()` khud likhna padta hai.
 
 ## Practice
 
-1. `com.example:desk:1.0` mein `desk` kya hai, aur `<scope>test</scope>` hatane par kya hota hai?
+1. Khud try karo: coordinate `"org.junit.jupiter:junit-jupiter:5.11.0"` ko `:` par todo aur `artifactId:version` print karo.
 
 :::answer
-`desk` `artifactId` hai (`com.example` `groupId` aur `1.0` `version` hai). `<scope>test</scope>` hatane se `junit-jupiter` main compile/runtime classpath par aa jaata hai (plain Maven JAR mein ab bhi sirf aapke project ki apni classes aur `src/main/resources` files rehti hain jab tak `maven-shade-plugin` ya Spring Boot `repackage` jaisa fat-JAR plugin na laga ho).
-:::
+```java CoordinateParse.java run
+public class CoordinateParse {
+    public static void main(String[] args) {
+        // khud try wala program
+        String coordinate = "org.junit.jupiter:junit-jupiter:5.11.0";
+        String[] parts = coordinate.split(":");
+        System.out.println(parts[1] + ":" + parts[2]);
+    }
+}
+```
 
-2. `mvn -B test` JAR kyun nahi banata, aur Gradle ko `useJUnitPlatform()` kyun chahiye?
+```output
+junit-jupiter:5.11.0
+```
 
-:::answer
-`mvn -B test` `package` se pehle `test` phase par ruk jaata hai (`-B` batch mode enable karta hai). Gradle mein `useJUnitPlatform()` `test` task ko purane JUnit 4 runner ke bajay JUnit 5 platform use karne ko kehta hai.
+Todne par dusra hissa `junit-jupiter` aur teesra `5.11.0` aaya, isliye `junit-jupiter:5.11.0` print hua.
 :::
 
 :::fix
-Task: Dependency coordinate `"groupId:artifactId:version"` parser mein delimiter bug theek karo taaki `spring-boot-starter-web:3.4.1` print ho.
-Hint: `coord.split(".")` galat separator (aur regex wildcard) use kar raha hai; ise `coord.split(":")` mein badlo.
-Why: Maven aur Gradle coordinates colon `:` se `groupId`, `artifactId`, aur `version` alag karte hain, jabki `split(".")` regex mein har character match karke khaali array deta hai.
+Task: Coordinate parser ka delimiter bug theek karo taaki `spring-boot-starter-web:3.4.1` print ho.
+Hint: `split(";")` ki jagah `split(":")` likho.
+Why: Coordinate me hisse `:` se jude hain, `;` se nahi. Galat delimiter par ek hi hissa banta hai aur `parts[1]` par error aata hai.
 Expected: spring-boot-starter-web:3.4.1
 Code:
-public class FixCoordinateParser {
+public class FixCoordinate {
   public static void main(String[] args) {
-    String coord = "org.springframework.boot:spring-boot-starter-web:3.4.1";
-    String[] parts = coord.split(".");
+    String coordinate = "org.springframework.boot:spring-boot-starter-web:3.4.1";
+    String[] parts = coordinate.split(";");
     System.out.println(parts[1] + ":" + parts[2]);
   }
 }
@@ -201,31 +150,19 @@ public class FixCoordinateParser {
 ## Interview Q&A
 
 :::qa
-Maven aur Gradle kaun si problem solve karte hain?
+Library ka coordinate kya hota hai?
 ---
-Yeh version-controlled build file (`pom.xml` ya `build.gradle`) se dependency resolution, compilation, testing, aur packaging automate karte hain, jisse har developer laptop aur CI runner par ek jaisa build milta hai.
+`groupId:artifactId:version` — banane wala, library ka naam, aur version. Tool isi se library laata hai.
 :::
 
 :::qa
-mvn -B test JAR kyun nahi banata, aur Maven ke standard lifecycle phases kaun se hain?
+Wrapper kyun use karte hain?
 ---
-Maven ke default lifecycle mein 23 phases hain; commonly used phases kram se `validate` -> `compile` -> `test` -> `package` -> `verify` -> `install` -> `deploy` chalte hain. `mvn -B test` `test` ke turant baad ruk jaata hai; JAR banane ke liye `mvn -B package` (ya aage ka phase) chalana padta hai.
+`mvnw` ya `gradlew` project ke saath rehta hai aur pakka tool version khud laata hai. Naye laptop par bhi build ek jaisa chalta hai.
 :::
 
 :::qa
-Gradle mein mavenCentral() aur useJUnitPlatform() dono kyun chahiye?
+`mvn test` jar kyun nahi banata?
 ---
-Gradle default mein Maven Central assume nahi karta, isliye libraries download karne ke liye `repositories { mavenCentral() }` chahiye. `test { useJUnitPlatform() }` JUnit 5 test engine enable karta hai taaki `@Test` methods skip na hon.
+Maven lifecycle me `test` step `package` se pehle hai. `mvn test` wahi ruk jata hai; jar ke liye `mvn package` chalana padta hai.
 :::
-
-:::qa
-Test scope aur mvnw / gradlew wrappers ka kya kaam hai?
----
-Test scope (`<scope>test</scope>` / `testImplementation`) dependency ko test compile/runtime classpath tak seemit rakhta hai (plain Maven JAR mein sirf aapki apni classes aur resources hote hain; fat JAR ke liye `maven-shade-plugin` ya Spring Boot `repackage` chahiye). `mvnw` aur `gradlew` repo ke andar exact Maven ya Gradle version pin karte hain taaki bina global install ke har machine par same build chale.
-:::
-
-### Interview me ye bolo:
-
-- "`./mvnw` aur `./gradlew` wrappers project ka exact build tool version lock rakhte hain taaki har laptop aur CI par same build chale."
-- "Maven ke default lifecycle mein 23 phases hain jo kram se chalti hain (commonly used: `validate` -> `compile` -> `test` -> `package` -> `verify` -> `install` -> `deploy`)—`package` chalane par usse pehle `compile` aur `test` apne aap run hote hain."
-- "Plain Maven JAR mein sirf aapki compiled classes aur `src/main/resources` files hoti hain, external dependencies bundle nahi hotin; fat JAR banane ke liye Spring Boot `repackage` ya `maven-shade-plugin` lagta hai."

@@ -13,42 +13,27 @@ interview:
 
 ## Why it matters
 
-Press a button on a vending machine and exactly the chosen item comes out; the items in between do not fall. A switch expression is that machine: one case runs, its value is the result, and there is no falling through into the next case.
+In the old `switch`, if you forget `break`, the code falls into the next case. No error comes either; the value quietly becomes wrong. The new switch expression gives one value and does not fall into the next case at all.
 
-In a classic colon `switch`, forgetting a single `break` doesn't cause a compile error—instead, execution silently falls straight into the next `case` and overwrites your variable. On top of that, you had to declare a mutable temporary variable *before* the `switch` and assign it inside every branch. Java 14's switch expressions fix both problems: arrow arms (`->`) run one branch and exit immediately, and the `switch` itself evaluates to a value you can assign directly.
+### First, these 3 things
+
+- `switch` matches one value with many cases. The case that matches, that one runs.
+- In `if-else`, a condition is checked and one path runs.
+- Enum means a fixed list of values, like `MONDAY`, `TUESDAY`.
 
 ## Definition
 
-A **switch expression** evaluates a selector and returns a single value using `case X -> ...` arms.
-
-Unlike the old colon `switch` statement, each `->` arm executes only its own right-hand side and exits immediately—there is **no fall-through** and no `break` needed. If a branch needs multiple statements inside `{ ... }`, you hand back the branch's result with `yield` (whereas `return` inside a switch expression block is legal when you want to exit the enclosing method early). Because a switch expression must produce a value in every scenario, the compiler enforces **exhaustiveness**: every possible input must be handled—with `default` (for `int` or `String`), by listing every constant of an `enum`, or by covering all cases of a `boolean`, `sealed` hierarchy, or total pattern.
+A switch expression is that `switch` which returns one value. Return means giving a value back. In it, `->` is put after every case. The case that matches, only that runs. Falling into the next case, which is called fall-through, does not happen in it at all.
 
 ## How it works
 
-### Arrow arms, `yield`, and how `javac` checks completeness
+`case 10, 9 -> "A";` means: if the value is `10` or `9`, the answer is `"A"`. Many values can be written together in one case.
 
-Let's trace how the compiler handles an arrow switch. First, you can group multiple matching labels on one line with commas (`case 10, 9 -> "A";`). Next, the entire `switch` sits on the right-hand side of `=`, ending with a semicolon `;` after the closing brace.
+Sometimes, if more than one line has to run in a case, make a `{ }` block. Inside the block, the answer is given with `yield`. `yield "B";` means: the answer of this switch is `"B"`. Note, `yield` works only inside a switch block. To come out of a method, `return` is still there.
 
-```java
-String grade = switch (marks / 10) {
-    case 10, 9 -> "A";
-    case 8 -> "B";
-    default -> { yield "C"; } // yield returns the switch value, not return
-};
-```
+A switch expression has to give a value in every case. So all cases should be covered. This is called exhaustiveness. On an `int`, `default` has to be put, because there are very many numbers. On an enum, if you write all enum values, there is no need for `default`. Tomorrow, if a new enum value is added, the compiler will give an error and you will have to write a new case. This is a good thing; the bug does not hide.
 
-Wait—why does Java have `yield` instead of reusing `return`? Because `return` is legal inside a switch block arm, but it exits the *enclosing method* altogether, whereas `yield` only hands a value back from the `switch` block so the method keeps running. In Java 21+, you can also write `case null ->` (or `case null, default ->`) to handle a `null` selector inside the `switch` instead of throwing a `NullPointerException`. Also watch out for two rules: never mix `:` and `->` inside the same `switch`, and remember that `86 / 10` is integer division, so `javac` emits an `idiv` instruction that truncates `8.6` to `8` and jumps to `case 8`.
-
-### Classic `switch` vs. arrow `switch` vs. `yield`
-
-| | Arrow switch (`->`) | Classic switch (`:`) | `yield` block |
-| --- | --- | --- | --- |
-| What it is | Single-arm value expression | Statement with fall-through | Multi-line expression arm |
-| Syntax | `case 8 -> "B"` | `case 8: ... break;` | `default -> { yield "C"; }` |
-| Fall-through | Never | Yes, if `break` is missing | Never |
-| Common pitfall | Missing `default` on `int` | Forgetting `break` | Using `return` when you meant `yield` |
-
-Here's a huge win with `enum`s: when you list every constant in an `enum` switch, deliberately **leave out `default`**. Why? Because if a teammate adds a new constant like `WED` to `enum Day` six months from now, `javac` will immediately fail the build at every exhaustive `switch (day)` that omits `default` until you explicitly decide what `WED` should return.
+In one switch, the old `:` style and the new `->` style cannot be mixed. Choose one style.
 
 :::check
 Q: Why don't arrow cases (`case 1 -> "One";`) in a `switch` expression need `break;`?
@@ -58,64 +43,51 @@ Q: Why don't arrow cases (`case 1 -> "One";`) in a `switch` expression need `bre
 Why: The `->` syntax executes only the matching branch, eliminating accidental fall-through.
 :::
 
+|  | Old switch | Switch expression |
+| --- | --- | --- |
+| Gives a value | No, it only runs code | Yes, the answer goes into a variable |
+| `break` | It has to be written in every case | Not needed in a `->` case |
+| Fall-through | Happens on forgetting `break` | Does not happen in a `->` case |
+| All cases | The compiler does not check | An answer for every value is necessary |
+
 ## Example
 
-First, map `marks` to a letter grade using an arrow switch expression and `yield`.
+Now look at the full program. From `marks / 10`, `8` was made, so `case 8` ran and `yield` gave `"B"`.
 
-```java GradeSwitch.java run
-public class GradeSwitch {
+```java SwitchDemo.java run
+public class SwitchDemo {
     public static void main(String[] args) {
-        // the arrow form returns one value
+        // switch expression grade ki value deta hai
         int marks = 86;
         String grade = switch (marks / 10) {
             case 10, 9 -> "A";
-            case 8 -> "B";
-            default -> {
-                yield "C";
+            case 8 -> {
+                System.out.println("grade ban raha hai");
+                yield "B";
             }
+            default -> "C";
         };
         System.out.println(grade);
     }
 }
 ```
 
-**Expected output**
-
 ```output
+grade ban raha hai
 B
 ```
 
-Next, switch exhaustively over all constants of `enum Day` without a `default` branch.
+What each line means:
 
-```java DaySwitch.java run
-public class DaySwitch {
-    public static void main(String[] args) {
-        // every constant is named, so there is no default
-        Day day = Day.TUE;
-        String meal = switch (day) {
-            case MON -> "rice";
-            case TUE -> "dal";
-        };
-        System.out.println(meal);
-    }
-}
-
-enum Day { MON, TUE }
-```
-
-**Expected output**
-
-```output
-dal
-```
-
-### Try it yourself
-
-`marks` is `86`. What does `marks / 10` select, and what is printed?
-
-:::answer
-It selects `8` (integer division truncates `86 / 10` to `8`) and prints `B`, without falling through to `default`.
-:::
+- `int marks = 86;` — marks are kept.
+- `String grade = switch (marks / 10) {` — from `86 / 10`, `8` was made. The switch will match this `8` with the cases. The answer will go into `grade`.
+- `case 10, 9 -> "A";` — if the value were `10` or `9`, the answer would be `"A"`. Here the value is `8`, so this case did not run.
+- `case 8 -> {` — the value `8` matched; this block ran.
+- `System.out.println("grade ban raha hai");` — first this line printed.
+- `yield "B";` — the answer of the switch was decided as `"B"`. `"B"` went into `grade`.
+- `default -> "C";` — if no case matched, the answer would be `"C"`. Here it was not needed.
+- `};` — the switch closed. Note, there is a `;` at the end, because this is an expression.
+- `System.out.println(grade);` — `B` printed.
 
 :::check
 Q: When using `switch` as an expression that returns a value, what does the compiler require?
@@ -127,31 +99,43 @@ Why: An expression must always produce a value, so the compiler enforces exhaust
 
 ## Common mistakes
 
-- Forgetting `break` in a classic `:` switch, which silently falls through into the next case and corrupts the result.
-- Mixing `:` and `->` labels inside the same `switch`, which the compiler rejects immediately.
-- Confusing `return` with `yield` inside a `{ ... }` switch arm—`return` is legal in a switch block arm, but it exits the enclosing method instead of producing a value for the `switch` expression.
-- Leaving out `default` when switching over `int` or `String` as an expression; `default` can be omitted only when every possible value of the selector is covered (such as all `enum` constants, both `boolean` values, all `sealed` subtypes, or a total pattern).
+- Forgetting the `;` at the end of a switch expression. After `}`, put `;` for sure.
+- Writing `return` in place of `yield` in a block case. The answer of a block is got from `yield`.
+- Not putting `default` in an `int` switch. Every value should be covered, otherwise a compile error.
+- Mixing the old `:` and the new `->` in one switch.
 
 ## Summary
 
-- Arrow switch expressions (`case 8 -> "B"`) return a value directly and never fall through.
-- Comma-separated labels (`case 10, 9 -> "A"`) match multiple constants in one arm.
-- Use `yield` to return a value from a multi-statement `{ ... }` block arm.
-- Exhaustive `enum` switches can omit `default` so new constants are caught at compile time.
-- Integer division (`86 / 10`) truncates to `8`, matching `case 8` rather than `case 9`.
+- A switch expression returns one value.
+- In a `->` case, fall-through does not happen. There is no need for `break`.
+- Many values can be written in one case: `case 10, 9 ->`.
+- In a block case, give the answer with `yield`.
+- Cover all cases. On an `int`, put `default`.
 
 ## Practice
 
-1. `marks` is `86` and the switch tests `marks / 10` with `case 8 -> "B"`. What is printed, and does `default` run?
+1. Try it yourself: keep `day = 6`. With a switch, give `"weekend"` on `6` or `7`, otherwise `"weekday"`. Print the answer.
 
 :::answer
-`B`. `default` does not run because arrow arms never fall through.
-:::
+```java MySwitch.java run
+public class MySwitch {
+    public static void main(String[] args) {
+        // khud try: day 6 hai, isliye weekend aayega
+        int day = 6;
+        String type = switch (day) {
+            case 6, 7 -> "weekend";
+            default -> "weekday";
+        };
+        System.out.println(type);
+    }
+}
+```
 
-2. `Day.TUE` switches to `"rice"` on `MON` and `"dal"` on `TUE`, with no `default` branch. What is printed, and why is `default` optional?
+```output
+weekend
+```
 
-:::answer
-`dal`. Every `Day` constant is listed, so the compiler verifies exhaustiveness without `default`.
+The value of `day` is `6`, so `case 6, 7` ran and `weekend` printed.
 :::
 
 :::fix
@@ -175,31 +159,19 @@ public class FixSwitchExhaustive {
 ## Interview Q&A
 
 :::qa
-Why does the arrow form not need break?
+How is a switch expression different from the old switch?
 ---
-Each `->` arm executes only its own expression or block and immediately exits the `switch`, eliminating classic fall-through bugs.
+It returns one value and in a `->` case fall-through does not happen, so the bug of forgetting `break` does not come.
 :::
 
 :::qa
-What is yield used for?
+When is `yield` used?
 ---
-`yield` returns a value from a multi-statement `{ ... }` block inside a switch expression arm. Unlike `return`, which exits the enclosing method, `yield` produces the result of the `switch`.
+When there is a `{ }` block in a case. Inside the block, the answer of the switch is given with `yield`.
 :::
 
 :::qa
-When can you omit default in a switch expression?
+What is exhaustiveness?
 ---
-When every possible value of the selector type is covered—such as listing all constants of an `enum`, both `boolean` values, a total pattern, or all permitted subtypes of a `sealed` type (sealed types are covered in detail in ch55—just recognize the name for now).
+There should be an answer for every possible value. On an `int`, `default` is put. If all enum values are written, `default` is not needed.
 :::
-
-:::qa
-Why does 86 produce grade B instead of A?
----
-`86 / 10` performs integer division, which truncates the remainder to `8` and matches `case 8 -> "B"`.
-:::
-
-### Say this in the interview:
-
-- "A `switch` expression produces a value, uses `case X ->` arrows without fall-through, and must be exhaustive across all inputs."
-- "Inside a multi-line `{ ... }` arrow block, `yield` produces the switch expression's value, whereas `return` exits the enclosing method altogether."
-- "Java 21 switch supports `case null ->` directly instead of throwing `NullPointerException` before entering the switch."

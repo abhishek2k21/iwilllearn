@@ -13,233 +13,138 @@ interview:
 
 ## Why it matters
 
-Factory ki belt par cheezein ek-ek karke aage badhti hain: kharab wali alag, achhi wali par label, phir dabbe mein band. Stream bhi wahi belt hai: data filter hota hai, badalta hai, aur aakhir mein result banta hai, jabki asal list waisi ki waisi rehti hai.
+List par aksar teen kaam hote hain: kuch value chhanto, bachi hui ko badlo, phir result banao. Loop se yeh lamba hota hai. Stream yahi kaam chhoti line me karta hai. Asal list nahi badalti.
 
-Socho jab aap ek normal `for` loop se list process karte ho: ek temporary list banao, `if` lagao, value badlo, aur accumulator mein jodo—sab kuch ek hi block mein uljha rehta hai. Chhah mahine baad koi woh loop padhe, to har line trace karni padti hai yeh samajhne ke liye ki code kar kya raha hai, aur ek galti se laga `.remove()` original list ko bhi bigaad deta hai.
+### Pehle ye 3 baatein
 
-`Stream` iska ulta approach deta hai: aap har step ko ek saaf pipeline ki tarah likhte ho (`filter`, phir `map`, phir `reduce`), aur Java stateless operations ko ek hi pass mein chala deta hai bina original collection ko mutate kiye (jab tak aap lambda mein khud side-effect na likhein, jo ek anti-pattern hai; stateful operations jaise `sorted`, `distinct`, ya `groupingBy` pehle elements buffer karte hain).
+- `List.of(80, 35)` ek list banata hai. `list.stream()` us list se stream shuru karta hai.
+- Lambda chhota method hai, jaise `m -> m >= 40`.
+- `Predicate` check karta hai, `Function` value badalta hai.
 
 ## Definition
 
-**`Stream<T>`** kisi source (jaise `List`, `Set`, ya `Arrays.stream(arr)`) par chalne wali ek single-use data-processing pipeline hai. Yeh koi data structure nahi hai jo elements store kare; yeh sirf source se values lekar operations ki chain se guzarta hai.
-
-Har stream pipeline mein do tarah ke operations hote hain:
-- **Intermediate operations** (`filter`, `map`, `sorted`) **lazy** hote hain—woh ek nayi `Stream` return karte hain aur tab tak kuch nahi chalate jab tak pipeline ka end na aa jaye.
-- **Terminal operations** (`reduce`, `collect`, `count`, `forEach`) poori pipeline se data kheench kar final result banate hain aur stream ko band kar dete hain.
+Stream value ko ek-ek karke aage bhejne ka tareeka hai. Har value par chhote kaam lagte hain: chhantna, badalna, ginna. Stream khud data nahi rakhta. Data asal list me hi rehta hai.
 
 ## How it works
 
-### Lazy evaluation aur single-use rule ko trace karna
+Stream ke kaam do type ke hain:
 
-Maan lo `names` mein `["Meera", "Ram", "Rahul"]` hai, aur tumne yeh likha:
+| Type | Example | Kya hota hai |
+| --- | --- | --- |
+| Beech wala (intermediate) | `filter`, `map`, `sorted` | Nayi stream milti hai, kaam abhi nahi chalta |
+| Aakhri (terminal) | `toList`, `count`, `reduce` | Kaam chalta hai, result milta hai |
 
-```java
-int total = names.stream()
-    .filter(n -> n.length() > 3)   // intermediate (lazy)
-    .map(String::length)           // intermediate (lazy)
-    .reduce(0, Integer::sum);      // terminal (execution trigger karta hai)
-```
+Beech wale kaam lazy hote hain. Lazy matlab: sirf plan banta hai, kaam nahi chalta. Kaam tab chalta hai jab aakhri wala kaam bulaya jata hai. Isiliye sirf `filter` likh kar chhod dene se kuch print nahi hota.
 
-Agar aap `.map(String::length)` par hi ruk jao aur `.reduce(...)` na lagao, to kuch bhi execute nahi hoga—Java ne sirf recipe note ki hai. Jaise hi `.reduce(0, Integer::sum)` chalta hai, har element ek-ek karke pipeline se guzarta hai:
-- `"Meera"` `length() > 3` pass karta hai, `5` mein map hota hai, aur `0` mein judta hai (`0 + 5 = 5`).
-- `"Ram"` `length() > 3` (`3 > 3` `false`) par fail hota hai, isliye woh wahin ruk jata hai aur `map` tak pahunchta hi nahi.
-- `"Rahul"` pass hota hai, `5` mein map hota hai, aur `5` mein judta hai (`5 + 5 = 10`).
+- `filter` sirf woh value aage bhejta hai jiske liye check `true` ho.
+- `map` har value ko dusri value me badalta hai.
+- `sorted` value ko chhote se bade order me rakhta hai.
+- `toList()` bachi value ki nayi list banata hai.
+- `reduce(0, Integer::sum)` saari value jod kar ek number deta hai. `0` shuruaat ki value hai.
 
-Yahan do baatein pakki samajh lo. Pehli, `names` list mein ab bhi teeno strings maujood hain (`names.size()` `3` hai). Doosri, ek baar `.reduce(...)` khatam ho gaya to woh `Stream` consume ho chuki—agar usi `Stream` variable par dubara `.count()` call karoge to `IllegalStateException` aayega. Nayi pipeline ke liye bas dubara `names.stream()` call karo.
+Ek stream sirf ek baar chalti hai. Aakhri kaam ke baad woh band ho jati hai. Dobara chahiye to list se nayi stream banao.
 
-### `flatMap` se nested lists flatten karna aur short-circuiting
-
-Agar aapka data nested ho—jaise alag-alag batches ke students wali `List<List<String>>`—to `.map(List::stream)` har chhoti list ko stream banakar `Stream<Stream<String>>` de dega. **`flatMap(List::stream)`** un saari andar wali streams ko kholkar ek seedhi, flat `Stream<String>` bana deta hai taaki aage ke steps ko ek-ek naam seedha mile.
-
-Kyunki stream elements ko lazily ek-ek karke kheenchti hai, **short-circuit operations** kaam poora hote hi baaki list padhe bina wahin ruk jaate hain:
-- **`limit(n)`** (intermediate): `n` elements milte hi aage ke upstream items maangna band kar deta hai.
-- **`anyMatch(predicate)`** (terminal): pehla matching item milte hi turant `true` lauta deta hai.
-- **`findFirst()`** (terminal): pipeline mein us tak pahunchne wala pehla element `Optional<T>` (jo ch44 me detail me hai) mein dekar baaki sab skip kar deta hai.
-
-### Core stream operations ek nazar mein
-
-| | filter | map | reduce | groupingBy |
-| --- | --- | --- | --- | --- |
-| Kya hai | Matching elements rakhta hai | Har element transform karta hai | Ek value mein fold karta hai | `Map<K, List<V>>` mein group karta hai |
-| Syntax | `filter(n -> n.length() > 3)` | `map(String::length)` | `reduce(0, Integer::sum)` | `collect(Collectors.groupingBy(...))` |
-| Phase | Intermediate (lazy) | Intermediate (lazy) | Terminal | Terminal |
-| Common pitfall | Terminal op bhoolna | `Map` type se confuse hona | Identity value chhodna | `HashMap` se sorted keys expect karna |
-
-Ek chhota sa point `Collectors.groupingBy(...)` ke baare mein: yeh default mein `HashMap` banata hai, jisme keys ka koi fixed order nahi hota. Agar aapko fixed order mein output chahiye, to nikali hui lists ya keys ko baad mein sort kar lo.
+`anyMatch` aur `findFirst` jaldi ruk jate hain. Pehli match milte hi aage nahi dekhte. Badi list me yeh tez hai.
 
 :::check
-Q: Agar stream pipeline mein `filter(...)` aur `map(...)` likhein lekin end mein `toList()` ya `forEach(...)` jaisa terminal operation na lagayein, toh kya hoga?
-- [ ] Sabhi elements process ho jayenge
-- [x] Kuch bhi execute nahi hoga kyunki intermediate operations lazy hote hain
-- [ ] Compile error aayega
-Why: Streams lazy hote hain; jab tak terminal operation call na ho, pipeline start hi nahi hoti.
+Q: `list.stream().filter(m -> m >= 40);` likha, par koi aakhri kaam nahi bulaya. Kya hoga?
+- [ ] List print hogi
+- [x] Kuch nahi hoga, kaam lazy hai
+- [ ] Compile error
+Why: `filter` beech wala kaam hai. Bina aakhri kaam ke plan sirf banta hai, chalta nahi.
 :::
 
 ## Example
 
-Pehle 3 se lambe naamon ko filter karein, `reduce` se unki lengths sum karein, verify karein ki `names.size()` nahi badla, aur length ke hisaab se group karein.
+Ab poora program dekho. Pass marks me 5 number jode, phir sort kiya.
 
-```java MarkStream.java run
-import java.util.ArrayList;
-import java.util.Collections;
+```java StreamDemo.java run
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
-public class MarkStream {
+public class StreamDemo {
     public static void main(String[] args) {
-        // the source list is not edited
-        ArrayList<String> names = new ArrayList<String>();
-        names.add("Meera");
-        names.add("Ram");
-        names.add("Rahul");
-        int letters = names.stream()
-                .filter(name -> name.length() > 3)
-                .map(String::length)
-                .reduce(0, Integer::sum);
-        System.out.println(letters);
-        System.out.println(names.size());
-        Map<Integer, List<String>> by = names.stream()
-                .collect(Collectors.groupingBy(String::length));
-        ArrayList<String> five = new ArrayList<String>(by.get(5));
-        Collections.sort(five);
-        System.out.println(five);
+        // chhota program, output neeche hai
+        List<Integer> marks = List.of(80, 35, 90, 40);
+        List<Integer> result = marks.stream()
+                .filter(m -> m >= 40)
+                .map(m -> m + 5)
+                .sorted()
+                .toList();
+        System.out.println(result);
+        System.out.println(marks);
+        int total = marks.stream().reduce(0, Integer::sum);
+        System.out.println(total);
     }
 }
 ```
 
-**Expected output**
-
 ```output
-10
-3
-[Meera, Rahul]
+[45, 85, 95]
+[80, 35, 90, 40]
+245
 ```
 
-- `"Ram"` (length `3`) sum se filter ho gaya (`5 + 5 = 10`), lekin `names.size()` `3` hi raha.
+Har line ka matlab:
 
-Agla, terminal operation ke roop mein `count()` use karein.
-
-```java LongNames.java run
-import java.util.ArrayList;
-
-public class LongNames {
-    public static void main(String[] args) {
-        // count is terminal, the list is unchanged
-        ArrayList<String> names = new ArrayList<String>();
-        names.add("Meera");
-        names.add("Ram");
-        names.add("Rahul");
-        long count = names.stream().filter(name -> name.length() > 3).count();
-        System.out.println(count);
-        System.out.println(names.size());
-    }
-}
-```
-
-**Expected output**
-
-```output
-2
-3
-```
-
-Aakhiri example mein `flatMap` se `List<List<String>>` ko flatten karein aur dekhein kaise `limit`, `anyMatch`, aur `findFirst` beech mein hi short-circuit hokar ruk jaate hain.
-
-```java FlatShortStream.java run
-import java.util.List;
-import java.util.stream.Collectors;
-
-public class FlatShortStream {
-    public static void main(String[] args) {
-        // flatMap flattens nested lists; limit short-circuits upstream work
-        List<List<String>> batches = List.of(
-                List.of("Meera", "Ram"),
-                List.of("Rahul", "Asha", "Dev")
-        );
-
-        List<String> topTwoLong = batches.stream()
-                .flatMap(List::stream)
-                .filter(name -> {
-                    System.out.println("checking " + name);
-                    return name.length() >= 4;
-                })
-                .limit(2)
-                .collect(Collectors.toList());
-        System.out.println(topTwoLong);
-
-        boolean hasThreeLetter = batches.stream()
-                .flatMap(List::stream)
-                .anyMatch(name -> name.length() == 3);
-        System.out.println(hasThreeLetter);
-
-        String firstA = batches.stream()
-                .flatMap(List::stream)
-                .filter(name -> name.startsWith("A"))
-                .findFirst()
-                .orElse("none");
-        System.out.println(firstA);
-    }
-}
-```
-
-**Expected output**
-
-```output
-checking Meera
-checking Ram
-checking Rahul
-[Meera, Rahul]
-true
-Asha
-```
-
-Trace lines par gaur karo: jaise hi `"Rahul"` par `limit(2)` ko doosra match mila, pipeline wahin ruk gayi—`"Asha"` aur `"Dev"` check bhi nahi hue.
-
-### Khud try karo
-
-Unhi teen naamon aur `name.length() > 3` ke saath lengths ka sum kya hoga, aur kya `"Ram"` ab bhi `names` mein hai?
-
-:::answer
-`10`, aur haan, `"Ram"` ab bhi `names` mein hai kyunki stream operations khud apne source collection ko mutate nahi kartin (haan, `forEach` ya `map` ke andar likha lambda external ya source state badal *sakta* hai, jo ek anti-pattern hai aur usse bachna chahiye).
-:::
+- `import java.util.List;` — `List` mangaya.
+- `List<Integer> marks = List.of(80, 35, 90, 40);` — chaar marks ki list bani.
+- `marks.stream()` — list se stream shuru hui.
+- `.filter(m -> m >= 40)` — sirf 40 ya zyada wale aage gaye: 80, 90, 40. 35 ruk gaya.
+- `.map(m -> m + 5)` — har value me 5 juda: 85, 95, 45.
+- `.sorted()` — chhote se bada order hua: 45, 85, 95.
+- `.toList();` — yeh aakhri kaam hai. Ab asal kaam chala aur nayi list bani.
+- `System.out.println(result);` — `[45, 85, 95]` print hua.
+- `System.out.println(marks);` — asal list waisi ki waisi hai: `[80, 35, 90, 40]`.
+- `int total = marks.stream().reduce(0, Integer::sum);` — nayi stream bani. Saare marks jude: 80 + 35 + 90 + 40 = 245.
+- `System.out.println(total);` — `245` print hua.
 
 :::check
-Q: Ek `Stream<String>` ko ek baar `toList()` se consume karne ke baad kya usi stream par dobara `count()` call kar sakte hain?
-- [ ] Haan, jitni baar chahe
-- [x] Nahi, runtime par `IllegalStateException` aayegi
-- [ ] `0` return hoga
-Why: Ek `Stream` sirf ek baar consume ho sakta hai; dobara chalane ke liye source collection se naya stream banana padta hai.
+Q: Stream chalne ke baad asal list `marks` ka kya hota hai?
+- [ ] Woh sort ho jati hai
+- [x] Woh waisi ki waisi rehti hai
+- [ ] Woh khali ho jati hai
+Why: Stream nayi value banata hai. Asal list ko woh nahi badalta.
 :::
 
 ## Common mistakes
 
-- Terminal operation (`collect`, `reduce`, `count`, ya `forEach`) lagana bhool jana; iske bina intermediate steps kabhi execute nahi hote.
-- Terminal operation chalne ke baad usi `Stream` ko dubara use karna, jisse `IllegalStateException` aata hai—nayi pipeline ke liye hamesha `.stream()` dubara call karein.
-- Yeh sochna ki `filter(...)` original `List` se elements delete kar dega; stream operations khud source ko mutate nahi kartin, isliye filtered copy ke liye `collect(Collectors.toList())` use karein.
-- `forEach(...)` ke andar bahar ki kisi list ya counter ko mutate karna, jo streams ke stateless design ko todta hai aur parallel hone par bugs laata hai.
-- Nested lists par `flatMap(List::stream)` ke bajay `map(List::stream)` laga dena, jisse flat elements ke bajay `Stream<Stream<T>>` ban jaati hai.
+- Aakhri kaam bhool jana. Sirf `filter` aur `map` se kuch nahi chalta.
+- Ek hi stream ko do baar chalana. Dusri baar `IllegalStateException` aata hai. Nayi stream banao.
+- Lambda ke andar bahar ki list badalna. Lambda me sirf check ya badlaav rakho, side ka kaam nahi.
 
 ## Summary
 
-- `Stream` lazy intermediate operations (`filter`, `map`, `flatMap`, `limit`) ko chain karta hai aur ek terminal operation (`reduce`, `collect`, `count`, `findFirst`) par khatam hota hai.
-- Stream operations source collection ko mutate nahi kartin (`names.size()` filtering ke baad bhi `3` rehta hai); lambdas ke andar external ya source state mutate karne se bachein.
-- Har `Stream` single-use hoti hai; doosri pipeline ke liye dubara `.stream()` call karein.
-- `flatMap` nested collections ko ek flat stream mein kholta hai, aur short-circuit ops (`limit`, `anyMatch`, `findFirst`) jawaab milte hi aage ke elements padhna rok dete hain.
-- `reduce(0, Integer::sum)` elements ko ek value mein fold karta hai, aur `Collectors.groupingBy(...)` ek `Map<K, List<V>>` banata hai.
+- Stream value ko ek-ek karke aage bhejta hai.
+- `filter` chhanta hai, `map` badalta hai, `sorted` order karta hai.
+- Beech wale kaam lazy hain. Aakhri kaam par asal kaam chalta hai.
+- Ek stream sirf ek baar chalti hai.
+- Asal list nahi badalti.
 
 ## Practice
 
-1. `Meera`, `Ram`, aur `Rahul` ke saath aap `length() > 3` filter karte hain, `String::length` par map karte hain, aur `0` tatha `Integer::sum` se reduce karte hain. Result kya hoga, aur baad mein `names.size()` kya rahega?
+1. Khud try karo: `List.of("Ram", "Meera", "Jo")` se stream banao. `filter` se sirf woh naam rakho jinki length 3 se zyada hai. `toList()` karke print karo.
 
 :::answer
-`10`, aur `names.size()` `3` rahega.
-:::
+```java MyStream.java run
+import java.util.List;
 
-2. Unhi naamon par `groupingBy(String::length)` chalakar key `5` ki list nikalte hain aur sort karte hain. Kya print hoga?
+public class MyStream {
+    public static void main(String[] args) {
+        // khud try wala program
+        List<String> names = List.of("Ram", "Meera", "Jo");
+        List<String> result = names.stream()
+                .filter(s -> s.length() > 3)
+                .toList();
+        System.out.println(result);
+    }
+}
+```
 
-:::answer
-`[Meera, Rahul]`.
+```output
+[Meera]
+```
+
+`"Ram"` ki length 3 hai, zyada nahi, isliye ruk gaya. `"Meera"` ki length 5 hai, isliye raha. `"Jo"` ki length 2 hai, ruk gaya.
 :::
 
 :::fix
@@ -265,37 +170,19 @@ public class FixStreamReuse {
 ## Interview Q&A
 
 :::qa
-Intermediate aur terminal operations mein kya farak hai?
+Stream me lazy ka matlab kya hai?
 ---
-Intermediate operations (`filter`, `map`) lazy hote hain aur ek nayi `Stream` return karte hain. Terminal operations (`reduce`, `collect`, `count`) pipeline par execution trigger karte hain aur final value ya side effect dekar stream ko consume kar dete hain.
+`filter` aur `map` jaise beech wale kaam sirf plan banate hain. Asal kaam aakhri kaam, jaise `toList()` ya `count()`, bulane par chalta hai.
 :::
 
 :::qa
-Filtering ke baad names.size() 3 kyun raha?
+Ek stream do baar kyu nahi chalti?
 ---
-Stream operations by default apne underlying source ko modify nahi kartin (haan, `forEach` ya `map` ke andar likha lambda external ya source state badal sakta hai, jo ek anti-pattern hai). `filter` sirf pipeline ke andar non-matching elements ko skip karta hai; chhoti list ke liye `collect` se nayi list banayein.
+Aakhri kaam ke baad stream band ho jati hai. Dobara use karne par `IllegalStateException` aata hai. List se nayi stream banani padti hai.
 :::
 
 :::qa
-reduce(0, Integer::sum) kya karta hai?
+Badi list me pehli match dhoondhne ke liye kya use karoge?
 ---
-Yeh identity value `0` se shuru karta hai aur `Integer.sum` use karke har element ko combine karta hai. Agar stream khali ho, to yeh safely `0` return karta hai.
+`anyMatch` ya `findFirst`. Yeh pehli match milte hi ruk jate hain, poori list nahi dekhte.
 :::
-
-:::qa
-Terminal operation ke baad Stream reuse kyun nahi kar sakte?
----
-`Stream` ek one-shot pipeline hai, data structure nahi. Ek baar terminal operation chalne ke baad usi `Stream` ko dubara use karne par `IllegalStateException` throw hota hai.
-:::
-
-:::qa
-map aur flatMap mein kya farak hai, aur short-circuit operations kya karte hain?
----
-`map` har element ko ek output value mein badalta hai (1-to-1), jabki `flatMap` har element ki inner `Stream` ko kholkar ek single flat stream mein jod deta hai (1-to-many, jaise `List<List<String>>` se `Stream<String>`). `limit`, `anyMatch`, aur `findFirst` jaise short-circuit operations condition poori hote hi upstream elements kheenchana band kar dete hain.
-:::
-
-### Interview me ye bolo:
-
-- "Stream mein `filter`, `map`, aur `flatMap` lazy hote hain—jab tak `toList()` ya `findFirst()` jaisa terminal operation na chale tab tak kuch execute nahi hota."
-- "`flatMap` nested lists ko ek single stream mein flatten karta hai, aur `anyMatch`, `findFirst`, `limit` short-circuit hokar jaldi ruk jaate hain."
-- "Ek `Stream` sirf ek baar consume ho sakti hai; dobara terminal operation chalane par `IllegalStateException` aata hai."

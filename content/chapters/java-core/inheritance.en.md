@@ -13,47 +13,27 @@ interview:
 
 ## Why it matters
 
-Children inherit the family's old recipe notebook; they add their own pages to it instead of rewriting every old recipe. Inheritance works the same way: a subclass receives the parent class's methods and fields, and can add its own extra behaviour on top.
+A dog has a name and it also eats. A cat also has a name and it also eats. Writing the same code in both classes is double work. With inheritance, common code stays in one class and the other class takes it.
 
-Suppose you have `StudentCard` and `StaffCard`, and both need a `label()` method that returns the cardholder's name. If you copy-paste `label()` into both classes, every formatting change later has to be made twice—and sooner or later the two versions drift out of sync.
+### First, these 3 things
 
-You want one shared parent (`MessCard`) holding the common behavior, while `StaffCard` inherits that behavior and adds only what makes it different, like a `desk`. That is what **inheritance** gives you.
+- A class is a design, an object is the real thing made from it. Fields and methods are inside a class.
+- A constructor runs as soon as the object is made and sets the starting field values.
+- `this` means this very object. `this.name` is the field of this object.
 
 ## Definition
 
-**Inheritance** lets a child class (`extends`) specialize a parent class—reusing the parent's `public` and `protected` methods and fields (plus package-private members if the child is in the same package; package-private members are **not** inherited by a subclass in another package) while adding its own specific fields and behavior.
-
-Wait—two things are **not** inherited: `private` fields (the child still has to go through parent methods like `label()`) and **constructors**. When the parent has an accessible no-arg constructor, omitting the child constructor lets `javac` generate a default no-arg constructor with an implicit `super()` call, and omitting `super()` inside a written child constructor lets `javac` insert `super()` on line 1. You only have to call `super(args)` explicitly on line 1 when the parent has no accessible no-arg constructor.
+Inheritance means: one class takes the things of another class. `class Dog extends Animal` means Dog is taking the fields and methods of Animal. `extends` is the word that makes this join. Animal is called the parent class and Dog is called the child class. The child has the parent things and also its own separate things.
 
 ## How it works
 
-### Why `super(...)` must be line 1 and what happens if you omit it
+In the `Dog` class, the `name` field is not written, yet `d.name` works, because `name` came from Animal. The `eat()` method also came from Animal. `bark()` is the own method of Dog, which is not in Animal.
 
-Think about what happens in memory when you write `new StaffCard("Meera", "gate")`. Even though `StaffCard` is the child, the `MessCard` part of that object—specifically `MessCard`'s `private String name`—must be initialized *before* `StaffCard` can safely set `this.desk` or call `label()`.
+There is a special thing in the constructor. The Dog constructor writes `super(name);` in the first line. `super` means the parent class. `super(name)` runs the parent constructor, which sets the `name` field. This line must be the very first line of the constructor.
 
-```java
-class StaffCard extends MessCard {
-    String desk;
+If the parent constructor takes a value, the child must write `super(...)`. Without writing it, an error will come.
 
-    StaffCard(String name, String desk) {
-        super(name);       // must be line 1; runs MessCard(String) first
-        this.desk = desk;
-    }
-}
-```
-
-If you forget to write `super(...)`, the Java compiler silently inserts `super()` (a zero-argument call) on line 1. That works only if the parent has a zero-argument constructor; if `MessCard` only defines `MessCard(String name)`, omitting `super(name)` fails to compile. Also, a constructor can put either `this(...)` or `super(...)` on line 1—never both—and `MessCard.name` stays `private`, so `StaffCard` reads it via `label()` rather than `this.name`.
-
-### `is-a` vs `has-a`: when to extend and when to use a field
-
-Beginners often reach for `extends` whenever they want to borrow a single helper method from another class. Do not do that—use `extends` only for a genuine **is-a** relationship (`StaffCard` *is a* `MessCard`). For a **has-a** attribute (`StaffCard` *has a* `desk`), simply store a field (`String desk;`) inside the class. Also remember that inheriting fields does **not** make them shared like `static`: every `new StaffCard(...)` still gets its own separate `name` and `desk` in memory.
-
-| | `extends` (Inheritance) | Field (Composition) |
-| --- | --- | --- |
-| Relationship | **Is-a** (`StaffCard` is a `MessCard`) | **Has-a** (`StaffCard` has a `desk`) |
-| Syntax | `class StaffCard extends MessCard` | `String desk;` inside the class |
-| Best used when | Child must work anywhere parent works | Object just holds a value or helper |
-| Common pitfall | Extending just to reuse one utility method | Forgetting `super(...)` when parent has no empty constructor |
+One class can `extends` only one class. Dog cannot take Animal and something else both together.
 
 :::check
 Q: How many classes can a Java class directly `extends` at the same time?
@@ -63,146 +43,71 @@ Q: How many classes can a Java class directly `extends` at the same time?
 Why: Java allows single class inheritance to avoid multiple-inheritance ambiguity.
 :::
 
+|  | Parent class | Child class |
+| --- | --- | --- |
+| Example | `Animal` | `Dog` |
+| What it gets | Its own fields and methods | The parent things and its own things |
+| Word | Nothing | We write `extends` |
+
 ## Example
 
-First, `StaffCard` inherits `label()` from `MessCard` and adds its own `desk` field and `full()` method.
+Now look at the full program. The Dog object runs the parent method and also its own.
 
-```java StaffDesk.java run
-public class StaffDesk {
-    public static void main(String[] args) {
-        // the child keeps its own desk and uses the parent's label
-        StaffCard card = new StaffCard("Meera", "gate");
-        System.out.println(card.label());
-        System.out.println(card.desk);
-        System.out.println(card.full());
-    }
-}
+```java InheritanceDemo.java run
+class Animal {
+    String name;
 
-class MessCard {
-    private String name;
-
-    MessCard(String name) {
+    Animal(String name) {
         this.name = name;
     }
 
-    String label() {
-        return name;
+    void eat() {
+        System.out.println(name + " is eating");
     }
 }
 
-class StaffCard extends MessCard {
-    String desk;
-
-    StaffCard(String name, String desk) {
+class Dog extends Animal {
+    Dog(String name) {
         super(name);
-        this.desk = desk;
     }
 
-    String full() {
-        return label() + " " + desk;
+    void bark() {
+        System.out.println(name + " is barking");
     }
 }
-```
 
-**Expected output**
-
-```output
-Meera
-gate
-Meera gate
-```
-
-Trace `new StaffCard("Meera", "gate")`: `super(name)` runs `MessCard("Meera")` to set the `private` `name` field, then `this.desk = "gate"` runs, and later `full()` calls the inherited `label()` method.
-
-Next, two `StaffCard` instances each keep their own separate `name` and `desk` values.
-
-```java TwoStaff.java run
-public class TwoStaff {
+public class InheritanceDemo {
     public static void main(String[] args) {
-        // each child object has its own inherited name
-        StaffCard a = new StaffCard("Meera", "north");
-        StaffCard b = new StaffCard("Aman", "south");
-        System.out.println(a.label());
-        System.out.println(b.desk);
-    }
-}
-
-class MessCard {
-    private String name;
-
-    MessCard(String name) {
-        this.name = name;
-    }
-
-    String label() {
-        return name;
-    }
-}
-
-class StaffCard extends MessCard {
-    String desk;
-
-    StaffCard(String name, String desk) {
-        super(name);
-        this.desk = desk;
+        // chhota program, output neeche hai
+        Dog d = new Dog("Sheru");
+        d.eat();
+        d.bark();
+        System.out.println(d.name);
     }
 }
 ```
-
-**Expected output**
 
 ```output
-Meera
-south
+Sheru is eating
+Sheru is barking
+Sheru
 ```
 
-`a` and `b` share the `label()` method code from `MessCard`, but each `new StaffCard(...)` allocates its own `name` and `desk` slots on the heap.
+What each line means:
 
-Finally, even a child class with no new fields (`Junior`) must declare a constructor calling `super(name)` when the parent has no zero-argument constructor.
-
-```java JuniorDesk.java run
-public class JuniorDesk {
-    public static void main(String[] args) {
-        // the child constructor must call super
-        Junior card = new Junior("Rahul");
-        System.out.println(card.label());
-    }
-}
-
-class MessCard {
-    private String name;
-
-    MessCard(String name) {
-        this.name = name;
-    }
-
-    String label() {
-        return name;
-    }
-}
-
-class Junior extends MessCard {
-    Junior(String name) {
-        super(name);
-    }
-}
-```
-
-**Expected output**
-
-```output
-Rahul
-```
-
-Notice that `new Junior()` would fail to compile because `MessCard` has no zero-argument constructor and constructors are not inherited.
-
-### Try it yourself
-
-If `StaffCard` only defines `StaffCard(String name, String desk)`, what happens on `new StaffCard("Meera")`, and what is the smallest constructor you can add to default `desk` to `"gate"`?
-
-:::answer
-`new StaffCard("Meera")` fails to compile because `StaffCard` has no one-argument constructor. Add `StaffCard(String name) { super(name); this.desk = "gate"; }` (or `this(name, "gate");`), keeping `super(name)` or `this(...)` on line 1.
-:::
+- `class Animal {` — the parent class starts.
+- `String name;` — the name field. Dog will also get this.
+- `Animal(String name) {` — the parent constructor, which takes the name.
+- `this.name = name;` — the name is set in the field.
+- `void eat() {` — the eating method. Dog will also get this.
+- `class Dog extends Animal {` — the Dog class is made and takes the things of Animal.
+- `Dog(String name) {` — the Dog constructor.
+- `super(name);` — the parent constructor runs and the name is set. This is the first line.
+- `void bark() {` — the own method of Dog. This is not in Animal.
+- `Dog d = new Dog("Sheru");` — the Dog object is made, name `Sheru`.
+- `d.eat();` — the method that came from the parent runs. `Sheru is eating` prints.
+- `d.bark();` — the own method of Dog runs. `Sheru is barking` prints.
+- `System.out.println(d.name);` — the field that came from the parent prints: `Sheru`.
 
 :::check
 Q: What does `super(...)` do inside a subclass constructor?
@@ -214,32 +119,56 @@ Why: The parent part of the object must be initialized first, which `super(...)`
 
 ## Common mistakes
 
-- Expecting `new StaffCard("Meera")` to compile automatically just because the parent `MessCard(String)` exists—constructors are never inherited.
-- Omitting `super(name)` when the parent has no zero-argument constructor; the compiler inserts an implicit `super()`, which immediately fails to compile.
-- Writing any statement—even a print line—above `super(...)` in a child constructor.
-- Trying to read the parent's `private` field directly inside the child class instead of calling an inherited method like `label()`.
-- Using `extends` for a "has-a" relationship just to borrow a helper method, which tightly couples unrelated classes instead of using a field.
+- Forgetting `super(...)` in the child constructor, when the parent constructor takes a value. An error will come.
+- Not keeping `super(...)` as the first line. It must be the very first line of the constructor.
+- Using the `private` field of the parent directly in the child. A `private` thing does not come directly even to the child.
 
 ## Summary
 
-- `extends` creates an **is-a** child class that inherits the parent's `public` and `protected` members (and package-private members only in the same package; package-private members are **not** inherited across packages).
-- Constructors are not inherited; if you write no constructors at all, `javac` generates a default no-arg constructor calling `super()`, and if you write a constructor without `super(...)`, `javac` inserts `super()` on line 1—so when the parent lacks an accessible no-arg constructor, you must call `super(args)` explicitly.
-- A parent's `private` fields stay hidden from subclasses and must be accessed through parent methods.
-- Use `extends` for **is-a** subtypes and fields (composition) for **has-a** attributes like `desk`.
-- Inheriting fields shares the class structure, not the memory—each child object still holds its own separate copy of instance fields.
+- With `extends`, the child class takes the fields and methods of the parent.
+- The child has both the parent things and its own things.
+- `super(...)` runs the parent constructor and is the first line.
+- One class can `extends` only one class.
+- The `private` thing of the parent does not come directly to the child.
 
 ## Practice
 
-1. `MessCard` defines only `MessCard(String name)`, and `Junior` calls `super(name)`. What does `new Junior("Rahul").label()` print, and why does `new Junior()` fail to compile?
+1. Try it yourself: make a `Vehicle` class with a `String brand` field and a `start()` method that prints `brand + " started"`. Make `Car extends Vehicle`. Make `new Car("Tata")` and run `start()`.
 
 :::answer
-`label()` prints `Rahul`. `new Junior()` fails to compile because constructors are not inherited and `Junior` has no zero-argument constructor.
-:::
+```java MyCar.java run
+class Vehicle {
+    String brand;
 
-2. Should `StaffCard` extend `MessCard`, or should `MessCard` hold a `String desk`? `StaffCard` must answer `label()` like any `MessCard` and also store a `desk`.
+    Vehicle(String brand) {
+        this.brand = brand;
+    }
 
-:::answer
-Make `StaffCard extends MessCard` (**is-a**) and keep `String desk` as a field on `StaffCard` (**has-a**).
+    void start() {
+        System.out.println(brand + " started");
+    }
+}
+
+class Car extends Vehicle {
+    Car(String brand) {
+        super(brand);
+    }
+}
+
+public class MyCar {
+    public static void main(String[] args) {
+        // khud try wala program
+        Car c = new Car("Tata");
+        c.start();
+    }
+}
+```
+
+```output
+Tata started
+```
+
+Car got `brand` and `start()` from Vehicle, so `Tata started` printed.
 :::
 
 :::fix
@@ -272,31 +201,19 @@ class Manager extends Employee {
 ## Interview Q&A
 
 :::qa
-What does `extends` inherit, and what does it not inherit?
+What is inheritance?
 ---
-A subclass inherits `public` and `protected` methods and fields from its parent (and package-private members only when in the same package; package-private members are **not** inherited by a subclass in another package). It does **not** inherit constructors (it chains via `super(...)`—implicitly if the parent has an accessible no-arg constructor, or explicitly otherwise) and cannot directly access the parent's `private` members.
+One class takes the fields and methods of another class. In `class Dog extends Animal`, Dog gets the things of Animal.
 :::
 
 :::qa
-Why must `super(...)` be the first statement in a child constructor?
+How many classes can one class `extend`?
 ---
-The parent class must initialize its own state before the child constructor runs any logic or sets child fields. Putting any statement before `super(...)` fails to compile.
+Only one class. In Java, one class can take things from only one parent. If more work is needed, we use interfaces.
 :::
 
 :::qa
-When should you prefer composition (a field) over inheritance (`extends`)?
+What does `super(...)` do?
 ---
-Use inheritance only for a true **is-a** relationship where the child must be substitutable for the parent. Use composition (**has-a**) whenever a class just needs to hold or delegate to another object, avoiding tight coupling to a parent class.
+`super(...)` runs the constructor of the parent. It is the very first line of the child constructor.
 :::
-
-:::qa
-Do two child objects share a parent's instance fields?
----
-No. They share the parent's method definitions, but each `new` call allocates its own instance fields in memory (unless a field is `static`).
-:::
-
-### Say this in the interview:
-
-- "Use `extends` only for genuine `is-a` relationships; prefer composition (`has-a`) whenever you simply want to reuse helper code."
-- "Constructors are never inherited—every child constructor chains to a parent constructor via `super(...)` (explicitly or implicitly when a no-arg parent constructor exists)."
-- "A subclass inherits accessible behavior, while `private` fields of the parent remain encapsulated inside the parent."

@@ -13,40 +13,33 @@ interview:
 
 ## Why it matters
 
-Writing on a whiteboard can be erased and rewritten, but changing a printed poster means printing a whole new one. `StringBuilder` is the whiteboard, where text keeps being added and removed, while a `String` is the poster that never changes once made.
+Sometimes text is made in pieces: first a name, then a sign, then a number. If text is joined again and again in a loop, `String` makes new text every time. `StringBuilder` keeps changing text in one place, so it is fast and clean.
 
-Suppose you join 1,000 names inside a `for` loop with `plus = plus + name`. Because `String` is immutable, Java cannot append in place. On every pass it allocates a new `String`, copies all old characters, adds the new name, and drops the old object for GC.
+### First, these 3 things
 
-That turns a tiny loop into `1 + 2 + ... + N` copies—O(n²) work and lots of garbage. `StringBuilder` fixes this with one resizable buffer you edit in place.
+- `String` is immutable: old text does not change, work like `trim()` gives new text.
+- A method is a ready-made piece of work that runs with a name and brackets, like `name.length()`.
+- Text and number join with `+`, like `"Total: " + total`.
 
 ## Definition
 
-**`StringBuilder`** is a mutable character sequence in Java that lets you modify text in place using methods like `append`, `insert`, `delete`, and `reverse` without creating a new object on every edit. Once you finish assembling the text, calling `.toString()` snapshots the buffer into a standard immutable `String`.
+`StringBuilder` is a changing place for making text. `append(...)` joins text at the end. `insert(...)` puts text in the middle. `delete(...)` removes one part. When the work is done, `toString()` gives the final `String`. Opposite to `String`, here the old text itself changes; new text is not made.
 
 ## How it works
 
-### One mutable buffer instead of loop copies
+To make a `StringBuilder`, write `new StringBuilder()`. `new` means: make a new thing. Empty brackets mean the text is empty at the start. If you want starting text, write `new StringBuilder("Java")`.
 
-Think of `StringBuilder` like a whiteboard with extra blank space on the right, whereas `String` is a printed page. When you call `box.append(name)`, `StringBuilder` simply writes the new characters into the spare slots at the end of its internal array. It only allocates a larger array and copies when those spare slots run out.
+| Work | What it does |
+| --- | --- |
+| `append("Rahul")` | Joins `Rahul` at the end |
+| `append(90)` | Joins the number `90` at the end |
+| `insert(0, "Name: ")` | Puts text at index `0`, that is, at the very start |
+| `delete(0, 6)` | Removes letters from index `0` to `5` |
+| `reverse()` | Turns all letters around |
+| `length()` | Gives how many letters there are now |
+| `toString()` | Gives the final text as a `String` |
 
-### Tracking `length()` vs `capacity()`
-
-It is easy to mix these two up, so keep them distinct:
-- `length()` tells you how many characters are **currently stored** in the buffer.
-- `capacity()` tells you the **total allocated slots** in the internal array before a resize is needed.
-
-By default, `new StringBuilder()` allocates `16` slots. If you pass an initial string like `new StringBuilder("idli")`, Java allocates `4 + 16 = 20` slots. Whenever an `append` pushes `length()` past `capacity()`, OpenJDK's `StringBuilder` typically grows the buffer to `(oldCapacity * 2) + 2` (an implementation detail, so `16` jumps to `34`)—or directly to at least the new required length when a single large append needs more (for example, appending 100 characters into a 16-slot buffer jumps capacity to `>= 100`, not `34`). Calling `.toString()` copies only the `length()` active characters into a `String` and leaves the `StringBuilder` intact.
-
-### Comparing `String`, `StringBuilder`, and `StringBuffer`
-
-| | `String` | `StringBuilder` | `StringBuffer` |
-| --- | --- | --- | --- |
-| Mutability | Immutable | Mutable, unsynchronized | Mutable, `synchronized` |
-| Best fit | Constants, keys, fixed text | Loops and dynamic text on one thread | Buffer shared across threads |
-| Overhead | New object per concatenation | Fast in-place edits | Lock overhead on every call |
-| Common pitfall | Using `+` inside a loop | Forgetting `.toString()` | Using it on one thread out of habit |
-
-Use `String` for fixed text. Default to `StringBuilder` whenever you build text in loops or multiple steps. Save `StringBuffer` for rare cases where two threads share one buffer. Also remember: `StringBuilder` does **not** override `Object.equals()`, so `sb1.equals(sb2)` checks object identity (`==`) rather than text content—convert with `.toString().equals(...)` first.
+In `delete(0, 6)` also, the end index is not included, just like `substring`. In all, 6 letters from index `0` to `5` are removed.
 
 :::check
 Q: Why use `StringBuilder` instead of `String +` when joining text 10,000 times inside a loop?
@@ -58,138 +51,49 @@ Why: `String +` allocates a new object each iteration (`O(n^2)`), while `StringB
 
 ## Example
 
-First, compare `+` against `StringBuilder` when joining an array of names.
+Now look at the full program. First the name and marks are joined, then `Name: ` is put at the start, then that same part is removed.
 
-```java JoinNames.java run
-public class JoinNames {
+```java BuildText.java run
+public class BuildText {
     public static void main(String[] args) {
-        // + builds a new String each pass; append keeps one buffer
-        String[] names = {"Meera", "Rahul", "Aman"};
-        String plus = "";
-        for (int i = 0; i < names.length; i++) {
-            if (i > 0) {
-                plus = plus + ", ";
-            }
-            plus = plus + names[i];
-        }
-        StringBuilder box = new StringBuilder();
-        for (int i = 0; i < names.length; i++) {
-            if (i > 0) {
-                box.append(", ");
-            }
-            box.append(names[i]);
-        }
-        System.out.println(plus);
-        System.out.println(box.toString());
-        System.out.println(plus.equals(box.toString()));
+        // chhota program, output neeche hai
+        StringBuilder sb = new StringBuilder();
+        sb.append("Rahul");
+        sb.append(" - ");
+        sb.append(90);
+        System.out.println(sb.toString());
+        sb.insert(0, "Name: ");
+        System.out.println(sb.toString());
+        sb.delete(0, 6);
+        System.out.println(sb.length());
+        StringBuilder word = new StringBuilder("Java");
+        word.reverse();
+        System.out.println(word.toString());
     }
 }
 ```
 
-**Expected output**
-
 ```output
-Meera, Rahul, Aman
-Meera, Rahul, Aman
-true
+Rahul - 90
+Name: Rahul - 90
+10
+avaJ
 ```
 
-Both produce `"Meera, Rahul, Aman"`, and `plus.equals(box.toString())` is `true`, but `box` reused one internal buffer instead of throwing away intermediate `String` objects on every pass.
+What each line means:
 
-Next, watch how `insert`, `delete`, `append`, and `reverse` mutate the same buffer directly.
-
-```java EditSlip.java run
-public class EditSlip {
-    public static void main(String[] args) {
-        // insert, delete, and reverse edit this buffer
-        StringBuilder slip = new StringBuilder("paneer");
-        slip.insert(0, "extra ");
-        System.out.println(slip.toString());
-        slip.delete(0, 6);
-        slip.append(" roll");
-        System.out.println(slip.toString());
-        slip.reverse();
-        System.out.println(slip.toString());
-    }
-}
-```
-
-**Expected output**
-
-```output
-extra paneer
-paneer roll
-llor reenap
-```
-
-Notice `slip.delete(0, 6)` removes indexes `0` through `5` (`"extra "`), leaving `"paneer"`—just like `substring`, the end index is exclusive. And unlike `String` methods, you do not need to write `slip = slip.reverse();` because `slip` itself is mutated in place.
-
-Finally, watch `length()` and `capacity()` as the buffer crosses `16`, along with a `StringBuffer` example.
-
-```java CapacityNote.java run
-public class CapacityNote {
-    public static void main(String[] args) {
-        // capacity is the room; length is how much text sits in it
-        StringBuilder box = new StringBuilder();
-        System.out.println(box.capacity());
-        box.append("samosa");
-        System.out.println(box.length());
-        System.out.println(box.capacity());
-        box.append("0123456789!");
-        System.out.println(box.length());
-        System.out.println(box.capacity());
-        StringBuilder named = new StringBuilder("idli");
-        System.out.println(named.capacity());
-        StringBuffer twin = new StringBuffer();
-        twin.append("gate");
-        twin.append(" A");
-        System.out.println(twin.toString());
-    }
-}
-```
-
-**Expected output**
-
-```output
-16
-6
-16
-17
-34
-20
-gate A
-```
-
-Trace the numbers: `"samosa"` uses `6` of the `16` slots, so `capacity()` stays `16`. Appending `"0123456789!"` (11 characters) brings `length()` to `17`, which overflows `16` and triggers OpenJDK's resize formula `(16 * 2) + 2 = 34` (whereas appending 100 characters at once would jump capacity to `>= 100`).
-
-Watch out for one classic trap: **`StringBuilder` does NOT override `Object.equals()`**, so `a.equals(b)` compares object references (`==`), not characters. Compare via `a.toString().equals(b.toString())` instead:
-
-```java BuilderEquals.java run
-public class BuilderEquals {
-    public static void main(String[] args) {
-        // StringBuilder inherits Object.equals() -> checks identity, not text
-        StringBuilder a = new StringBuilder("java");
-        StringBuilder b = new StringBuilder("java");
-        System.out.println(a.equals(b));
-        System.out.println(a.toString().equals(b.toString()));
-    }
-}
-```
-
-**Expected output**
-
-```output
-false
-true
-```
-
-### Try it yourself
-
-A `StringBuilder` holds `"idli"`. You call `append(" vada")` and then print `toString()` twice. What prints?
-
-:::answer
-Both lines print `idli vada`. Calling `toString()` reads the current `length()` characters into a new `String` without clearing or modifying the `StringBuilder`.
-:::
+- `StringBuilder sb = new StringBuilder();` — an empty text-making place is made, named `sb`.
+- `sb.append("Rahul");` — the text is now `Rahul`.
+- `sb.append(" - ");` — the text is now `Rahul - `.
+- `sb.append(90);` — the number also joins. The text is now `Rahul - 90`.
+- `System.out.println(sb.toString());` — `Rahul - 90` prints.
+- `sb.insert(0, "Name: ");` — `Name: ` goes in at the very start. The text is now `Name: Rahul - 90`.
+- `System.out.println(sb.toString());` — `Name: Rahul - 90` prints.
+- `sb.delete(0, 6);` — the first 6 letters, that is `Name: `, are removed. The text is `Rahul - 90` again.
+- `System.out.println(sb.length());` — `Rahul - 90` has 10 letters, so `10` prints.
+- `StringBuilder word = new StringBuilder("Java");` — a second builder is made with the text `Java`.
+- `word.reverse();` — the letters turn around: `avaJ`.
+- `System.out.println(word.toString());` — `avaJ` prints.
 
 :::check
 Q: What does `StringBuilder sb = new StringBuilder("ab"); sb.append("cd").reverse(); System.out.println(sb);` print?
@@ -199,28 +103,79 @@ Q: What does `StringBuilder sb = new StringBuilder("ab"); sb.append("cd").revers
 Why: `append("cd")` produces `"abcd"`, and `reverse()` reverses the same `StringBuilder` in place to `"dcba"`.
 :::
 
+### String, StringBuilder, and StringBuffer — which one when
+
+All three hold text. The difference is what happens when the text changes:
+
+| | String | StringBuilder | StringBuffer |
+|---|---|---|---|
+| Can it change? | No, every `+` makes a new object | Yes, the same buffer changes | Yes, the same buffer changes |
+| Thread-safe? | Yes (it never changes) | No | Yes, every method is `synchronized` |
+| Speed | Slow in a loop | Fastest | Slower than StringBuilder |
+| When to use | Normal text, names, messages | Joining text in a loop | Almost never |
+
+`StringBuffer` is the old class. Its methods run one at a time (`synchronized`), so two threads using it together do not corrupt the text. But in real code one builder is used by one thread, so that safety costs speed for nothing — that is why `StringBuilder` is the one used today.
+
+```java BufferDemo.java run
+// StringBuffer aur StringBuilder: output ek, speed alag
+public class BufferDemo {
+    public static void main(String[] args) {
+        StringBuffer buf = new StringBuffer("Namaste");
+        buf.append(" Rahul");
+        System.out.println(buf.toString());
+        StringBuilder sb = new StringBuilder("Namaste");
+        sb.append(" Rahul");
+        System.out.println(sb.toString());
+    }
+}
+```
+
+Output:
+
+```text
+Namaste Rahul
+Namaste Rahul
+```
+
+Both print the same. If asked in an interview, say: "StringBuffer is thread-safe but slow; StringBuilder is faster and is what we normally use."
+
 ## Common mistakes
 
-- Concatenating `String` with `+` inside a loop instead of `StringBuilder`, creating O(n²) temporary allocations.
-- Mixing up `length()` (characters currently stored) with `capacity()` (total allocated buffer room).
-- Assuming `delete(start, end)` includes `end`, when `end` is actually exclusive just like in `substring`.
-- Calling `sb1.equals(sb2)` directly—`StringBuilder` inherits `Object.equals()` (reference identity), so two builders with identical text return `false`; compare `sb1.toString().equals(sb2.toString())` instead.
-- Reaching for `StringBuffer` on a single-threaded task, which pays `synchronized` lock overhead on every `append` for zero benefit.
+- Trying to save the result of `sb.append("Rahul")` in a variable. There is no need; `sb` itself changes.
+- Forgetting `toString()` when the final text is needed, like `String s = sb;`. The correct way is `String s = sb.toString();`.
+- Making a `StringBuilder` even to join one or two texts. For small work, `"Name: " + name` is enough. Use `StringBuilder` when text is made in a loop or in many pieces.
 
 ## Summary
 
-- `StringBuilder` edits text in place inside a single mutable buffer using `append`, `insert`, `delete`, and `reverse`.
-- Using `StringBuilder` instead of `+` inside loops avoids O(n²) temporary `String` allocations and copies.
-- `length()` counts stored characters, while `capacity()` starts at `16` (or `initial.length() + 16`) and typically grows in OpenJDK via `(oldCapacity * 2) + 2` (or to `>= newLength` for large appends like 100 characters).
-- Calling `.toString()` snapshots the current characters into an immutable `String` without clearing the builder—and use `a.toString().equals(b.toString())` to compare text, because `StringBuilder.equals()` checks reference identity.
-- `StringBuffer` is the thread-safe `synchronized` counterpart; prefer `StringBuilder` for normal single-threaded code.
+- `StringBuilder` is changing text; with `append`, the same text changes.
+- An empty builder is made with `new StringBuilder()`.
+- `insert` joins in the middle, `delete` removes a part, `reverse` turns it around.
+- For the final `String`, use `toString()`.
+- To join text in a loop, use `StringBuilder`, not `+` on a `String`.
 
 ## Practice
 
-1. A `StringBuilder` currently has `length() == 6` and `capacity() == 16`, and you append one character. What are `length()` and `capacity()` afterward?
+1. Try it yourself: make a `StringBuilder`. Append `"Patna"`, then `" - "`, then `800001` to it. Print `toString()`.
 
 :::answer
-`length()` becomes `7` and `capacity()` stays `16`, because `7` still fits inside `16`. In OpenJDK, the buffer only resizes (to `34` for small overflows, or `>= newLength` for large appends) once `length()` exceeds `16`.
+```java MyBuilder.java run
+public class MyBuilder {
+    public static void main(String[] args) {
+        // khud try wala program
+        StringBuilder sb = new StringBuilder();
+        sb.append("Patna");
+        sb.append(" - ");
+        sb.append(800001);
+        System.out.println(sb.toString());
+    }
+}
+```
+
+```output
+Patna - 800001
+```
+
+The three pieces joined one after another, so `Patna - 800001` printed.
 :::
 
 :::fix
@@ -241,37 +196,19 @@ public class FixBuilderInit {
 ## Interview Q&A
 
 :::qa
-Why is StringBuilder preferred over + in loops?
+What is the difference between `String` and `StringBuilder`?
 ---
-Because `String` is immutable, `s = s + item` inside a loop allocates a new `String` and copies every previously accumulated character on every iteration. `StringBuilder` writes into one mutable buffer in place, keeping the loop linear.
+The text of a `String` does not change; every work gives new text. In `StringBuilder`, the same text changes, like `append` joins text at the end.
 :::
 
 :::qa
-What is the difference between length() and capacity() in StringBuilder?
+Why do we use `StringBuilder` to join text in a loop?
 ---
-`length()` is the number of characters currently stored in the buffer, whereas `capacity()` is the total number of slots allocated before a resize is triggered (defaulting to `16`; in OpenJDK it grows via `(oldCapacity * 2) + 2` for small overflows, or directly to `>= newLength` such as `>= 100` for a 100-character append).
+Using `+` on a `String` makes new text every time. In `StringBuilder`, the same text grows, so it is the right choice in a loop.
 :::
 
 :::qa
-When would you use StringBuffer instead of StringBuilder?
+How do we get the final `String`?
 ---
-Only when multiple threads share and mutate the same buffer concurrently, because `StringBuffer` methods are `synchronized`. On a single thread, `StringBuilder` avoids unnecessary lock overhead and is faster.
+When the work is done, run `toString()`. It gives the text of the `StringBuilder` as a `String`.
 :::
-
-:::qa
-Does calling toString() clear the StringBuilder?
----
-No. `toString()` copies the current `length()` characters into a new immutable `String` and leaves the `StringBuilder` buffer untouched.
-:::
-
-:::qa
-Why does sb1.equals(sb2) return false even when both hold the same text?
----
-`StringBuilder` does not override `Object.equals()`, so `equals()` checks reference identity (`==`), not characters. Call `sb1.toString().equals(sb2.toString())` (or `CharSequence.compare(sb1, sb2) == 0`) to compare text content.
-:::
-
-### Say this in the interview:
-
-- "Repeated `+` concatenation inside a loop copies characters on every step (`O(n^2)`), whereas `StringBuilder.append` mutates one resizable buffer in amortized `O(n)`."
-- "`StringBuilder` does not override `Object.equals()`, so compare built text via `a.toString().equals(b.toString())` or `CharSequence.compare`."
-- "Prefer `StringBuilder` for single-threaded string assembly and avoid synchronized `StringBuffer` unless legacy APIs require it."

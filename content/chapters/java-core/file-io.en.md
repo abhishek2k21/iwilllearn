@@ -13,159 +13,141 @@ interview:
 
 ## Why it matters
 
-What you keep only in your head can vanish after sleep; what you write in a diary is still there tomorrow, word for word. File I/O is that diary: variables live in RAM and die when the program ends, while data written to a file survives.
+Data kept in a variable is erased as soon as the program closes. Data written in a file stays saved. That is why notes, logs, and reports are written in files. File I/O means writing in a file and reading from a file.
 
-Everything you store in variables—an `ArrayList`, a `HashMap`, a user's score—lives in RAM. The moment your Java program exits or the server restarts, RAM is wiped clean. If you want logs, configuration, or user data to survive beyond one run, you have to write it to disk.
+### First, these 3 things
 
-Most beginners either get stuck in legacy `java.io.File` boilerplate or try to load a 2 GB server log into a single `String` and crash the JVM with an `OutOfMemoryError`. Modern Java (`java.nio.file`) gives you a clean, predictable way to handle both small files and huge streams—once you understand what actually touches the disk and what doesn't.
+- `List` keeps values one after another. `size()` gives the count, `get(0)` the first value.
+- Exception means a mistake that came in the middle of the program, like a file not being found. By writing `throws Exception`, the method says: if a mistake comes, I will send it up.
+- `import` brings a class of another package.
 
 ## Definition
 
-The `java.nio.file` package splits file handling into three clear pieces:
-- `Path` is an immutable pointer to a file or directory location, such as `Path.of("note.txt")`. Creating a `Path` or calling `Path` methods like `resolve` or `normalize` does **not** open any file, check the disk, allocate OS handles, or throw `IOException`.
-- `Files.writeString` and `Files.readString` are one-shot helpers for small UTF-8 text files—they open the file, transfer all characters, and close it in a single call.
-- `BufferedReader` (opened via `Files.newBufferedReader`) streams a file into memory chunk by chunk so you can process one line at a time with `readLine()`.
+`Path` is the address of a file, like a home address. `Files` is the class that actually writes and reads a file. Making an address and making a file are different things. `Path.of("note.txt")` only makes an address, it does not make a file.
 
 ## How it works
 
-### Why `Path.of` does nothing on disk, and how `Files` talks to the OS
+For a small file, `Files` has direct methods:
 
-Think of `Path.of("note.txt")` (and `Path` methods like `resolve` or `normalize`) as writing or adjusting an address on an envelope. The house doesn't have to exist yet, you haven't knocked on the door, and none of these methods throw `IOException`. It resolves relative to your program's current working directory.
+| Method | Work |
+| --- | --- |
+| `Files.writeString(path, text)` | Write the full text in the file |
+| `Files.readString(path)` | Read the full file in one string |
+| `Files.readAllLines(path)` | Every line is one value of a list |
+| `Files.exists(path)` | Whether the file is there or not |
+| `Files.deleteIfExists(path)` | If the file is there, remove it |
 
-Actual disk I/O only starts when you pass that `Path` to `Files`. Calling `Files.writeString(note, "hello")` asks the OS to create `note.txt` (or overwrite it if it's already there), encode `"hello"` in UTF-8 bytes, hand those bytes to the operating system, and close the file descriptor. Handing bytes to the OS is not the same as saving them on disk: the OS may keep them in its page cache for a while, so a power cut right after `writeString` (or after a `flush()`) can still lose them. When durability really matters, force the bytes onto the storage device with `FileChannel.force(true)` or open the file with `StandardOpenOption.SYNC` / `DSYNC`. Calling `Files.readString(note)` reads all those bytes back into a single `String` in heap memory. Because disks can fail—missing permissions, full storage, missing parent folders—both methods throw the checked `IOException`, forcing you to handle or declare it. Not every `Files` method does this: `Files.exists(path)` just returns `true` or `false` (it returns `false` when it cannot tell, for example on a permission error) and never throws `IOException`.
+`writeString` erases the old text and writes new. If the file is not there, it makes it.
 
-### Streaming line by line with `BufferedReader`
+For a big file, do not bring the full file into memory. If you read a 500 MB log file with `readString`, memory will fill up. Read a big file line by line with `BufferedReader`. At one time, only one line stays in memory.
 
-Reading the entire file into one `String` works great for a 50-line config file, but imagine a 5 GB application log. Calling `Files.readString` on that tries to allocate a multi-gigabyte `String` on the heap and crashes your service.
-
-Instead, `Files.newBufferedReader(note)` opens a buffered stream that pulls small chunks (typically 8 KB) from disk as you ask for them:
+If you open a file, also close it. `try-with-resources` closes the file itself, even if a mistake comes:
 
 ```java
-try (BufferedReader reader = Files.newBufferedReader(note)) {
-    String line;
-    while ((line = reader.readLine()) != null) {
-        // process one line at a time without loading the whole file
-    }
-} // reader.close() runs automatically here
+try (BufferedReader reader = Files.newBufferedReader(path)) {
+    String line = reader.readLine();
+}
 ```
 
-Notice two crucial details here. First, `readLine()` reads up to the next `\n` (or `\r\n`), strips the newline character, and returns the line—when it hits end-of-file (EOF), it returns `null`. That's why the loop checks `!= null` instead of printing blindly. Second, wrapping `reader` in `try (...)` (try-with-resources) guarantees `reader.close()` runs as soon as the block exits, even if an exception is thrown halfway through. Leaving readers unclosed leaks OS file descriptors until the process hits "Too many open files" and refuses to open anything else.
-
-| | `Path` | `writeString` / `readString` | `BufferedReader` |
-| --- | --- | --- | --- |
-| What it is | File/directory address | Whole UTF-8 text in one call | Line-by-line buffered stream |
-| Syntax | `Path.of("note.txt")` | `Files.readString(note)` | `Files.newBufferedReader(note)` |
-| Best suited for | Every file operation | Small configs or notes | Large logs or early-exit scans |
-| Common pitfall | Thinking `Path.of` opens the file | Using `readString` on huge files | Skipping try-with-resources or printing EOF `null` |
+For text, always keep `UTF-8`. `writeString` and `readString` themselves use UTF-8. On every computer, the same result will be found.
 
 :::check
-Q: What is the main advantage of opening file streams inside `try-with-resources` (`try (var r = ...)`)?
-- [ ] It compresses the file
-- [x] It automatically calls `close()` when the block exits, even if an exception is thrown
-- [ ] It makes the file read-only
-Why: `try-with-resources` guarantees `AutoCloseable` resources are closed, preventing file-handle leaks.
+Q: On writing `Path p = Path.of("missing.txt");`, what will happen, when the file is not there at all?
+- [ ] An error will come at once
+- [x] Nothing, only an address is made
+- [ ] An empty file will be made
+Why: `Path.of` only makes an address, it does not touch the disk. An error comes when `Files` actually reads the file.
 :::
 
 ## Example
 
-First, `NoteFile` writes `"hello"` to `note.txt` and reads it back in one call.
+Now look at the full program. A temp file was made, written, read, then removed. Temp file means a file made for some time.
 
-```java NoteFile.java run
+```java FileDemo.java run
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
-public class NoteFile {
+public class FileDemo {
     public static void main(String[] args) throws Exception {
-        // the file lives in this run's working directory
-        Path note = Path.of("note.txt");
-        Files.writeString(note, "hello");
-        System.out.println(Files.readString(note));
+        // chhota program, output neeche hai
+        Path note = Files.createTempFile("note", ".txt");
+        Files.writeString(note, "Java\nSQL\n");
+        List<String> lines = Files.readAllLines(note);
+        System.out.println(lines.size());
+        System.out.println(lines.get(0));
+        Files.deleteIfExists(note);
+        System.out.println(Files.exists(note));
     }
 }
 ```
 
-**Expected output**
+```output
+2
+Java
+false
+```
+
+What each line means:
+
+- The three `import` lines bring `Files`, `Path`, and `List`.
+- `main(...) throws Exception` — a mistake can come in file work, so `throws Exception` is written.
+- `Path note = Files.createTempFile("note", ".txt");` — a temp file was made and its address stayed in `note`.
+- `Files.writeString(note, "Java\nSQL\n");` — two lines were written in the file: `Java` and `SQL`. `\n` means new line.
+- `List<String> lines = Files.readAllLines(note);` — the file was read. Every line became one value of the list.
+- `System.out.println(lines.size());` — there are two lines, so `2` printed.
+- `System.out.println(lines.get(0));` — the first line is `Java`, that printed.
+- `Files.deleteIfExists(note);` — the temp file was removed.
+- `System.out.println(Files.exists(note));` — the file is not there now, so `false` printed.
+
+:::check
+Q: What is the right way to read a 500 MB log file?
+- [ ] `Files.readString`
+- [x] Line by line with `BufferedReader`
+- [ ] `Files.readAllLines`
+Why: `readString` and `readAllLines` bring the full file into memory. `BufferedReader` keeps one line at a time.
+:::
+
+## Common mistakes
+
+- Thinking that `Path.of` makes a file. That is only an address. `Files` makes the file.
+- Opening a file and not closing it. Use `try-with-resources`; closing will happen itself.
+- Reading a big file with `readString`. Memory will fill up. Read line by line.
+- Thinking old text will stay with `writeString`. It erases the old and writes new.
+
+## Summary
+
+- `Path` is the address of a file, `Files` does the real work.
+- Small file: `writeString`, `readString`, `readAllLines`.
+- Big file: line by line with `BufferedReader`.
+- `try-with-resources` closes the file itself.
+- For text, keep UTF-8.
+
+## Practice
+
+1. Try it yourself: make a temp file, write `"hello"` in it, read with `Files.readString` and print, then remove the file.
+
+:::answer
+```java MyFile.java run
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class MyFile {
+    public static void main(String[] args) throws Exception {
+        // khud try wala program
+        Path note = Files.createTempFile("note", ".txt");
+        Files.writeString(note, "hello");
+        System.out.println(Files.readString(note));
+        Files.deleteIfExists(note);
+    }
+}
+```
 
 ```output
 hello
 ```
 
-- `Files.writeString` defaults to UTF-8 and overwrites existing content if `note.txt` already exists.
-
-Next, `LineRead` writes two lines and reads them back one at a time with `BufferedReader`.
-
-```java LineRead.java run
-import java.io.BufferedReader;
-import java.nio.file.Files;
-import java.nio.file.Path;
-
-public class LineRead {
-    public static void main(String[] args) throws Exception {
-        // two lines, read one at a time
-        Path note = Path.of("lines.txt");
-        Files.writeString(note, "Meera\nRahul\n");
-        try (BufferedReader reader = Files.newBufferedReader(note)) {
-            System.out.println(reader.readLine());
-            System.out.println(reader.readLine());
-        }
-    }
-}
-```
-
-**Expected output**
-
-```output
-Meera
-Rahul
-```
-
-- `try (BufferedReader reader = ...)` automatically closes the file handle when the block exits.
-
-### Try it yourself
-
-After those two `readLine()` calls in `LineRead`, what would a third `readLine()` call return?
-
-:::answer
-It would return `null`, which is how `BufferedReader.readLine()` signals end-of-file (EOF).
-:::
-
-:::check
-Q: Which NIO.2 method reads all lines of a small text file directly into a `List<String>`?
-- [ ] `Files.delete(path)`
-- [x] `Files.readAllLines(path)`
-- [ ] `Files.exists(path)`
-Why: `Files.readAllLines(path)` reads a text file into a `List<String>` in a single call.
-:::
-
-## Common mistakes
-
-- Reaching for legacy `java.io.File` in new code instead of `java.nio.file.Path` and `Files`, which give clearer `IOException` errors instead of silent `boolean` failures.
-- Opening a `BufferedReader` without try-with-resources, leaking OS file descriptors whenever an error or early `return` happens.
-- Calling `Files.readString` on multi-hundred-megabyte logs and blowing up the heap instead of streaming line by line.
-- Printing `reader.readLine()` without checking for `null`, which prints `"null"` once you pass the last line.
-- Assuming `flush()` (or a returned `writeString`) means the data is safely on disk; it only reaches the OS, so use `FileChannel.force(true)` or `StandardOpenOption.SYNC` when a crash must not lose it.
-- Hardcoding machine-specific absolute paths like `/Users/alice/data.txt` that break on every teammate's laptop and in CI.
-
-## Summary
-
-- `Path.of(...)` and `Path` methods like `resolve` or `normalize` build or transform a file path reference without touching the disk, opening any stream, or throwing `IOException`.
-- `Files.writeString` and `Files.readString` transfer small UTF-8 text files in a single call and close the handle for you.
-- `Files.newBufferedReader` streams large files line by line via `readLine()`, returning `null` at EOF.
-- Wrapping `BufferedReader` in try-with-resources guarantees `close()` runs even on exceptions or early returns.
-- I/O methods like `readString`, `writeString`, and `newBufferedReader` throw checked `IOException`, while `Files.exists` only returns a `boolean`; `flush()` hands data to the OS, and `FileChannel.force` makes it durable.
-
-## Practice
-
-1. You run `Files.writeString(Path.of("note.txt"), "hello")` then `Files.readString` on the same `Path`. What prints?
-
-:::answer
-`hello`. `writeString` writes `"hello"` (UTF-8) and `readString` returns those exact characters without adding a newline.
-:::
-
-2. A file contains `"Meera\nRahul\n"`, and you make two `readLine()` calls inside try-with-resources. What prints, and when does the reader close?
-
-:::answer
-`Meera` then `Rahul` (`\n` stripped). The `BufferedReader` closes automatically as soon as the `try` block exits.
+`hello` was written in the file, the same was read and printed. At the end, the temp file was removed.
 :::
 
 :::fix
@@ -195,29 +177,17 @@ public class FixUnclosedWriter {
 :::qa
 What is the difference between `Path` and `Files`?
 ---
-`Path` is an immutable reference to a file system location (it doesn't touch the disk, and methods like `Path.of`, `resolve`, and `normalize` never throw `IOException`). `Files` provides static utility methods (`readString`, `writeString`, `newBufferedReader`) that perform actual disk I/O and throw `IOException`.
+`Path` is only the address of a file. It does not touch the disk. `Files` actually writes, reads, and removes a file.
 :::
 
 :::qa
-When should you choose `BufferedReader` over `Files.readString`?
+Why do we not read a big file with `readString`?
 ---
-Use `Files.readString` for small files that fit easily in memory. Use `BufferedReader` for large files or when you want to process one line at a time without loading the whole file into heap.
+`readString` brings the full file into memory. With a big file, memory fills up. `BufferedReader` reads line by line; less memory is used.
 :::
 
 :::qa
-Why must `BufferedReader` be wrapped in try-with-resources?
+What does `try-with-resources` do?
 ---
-`BufferedReader` holds an OS file descriptor and implements `AutoCloseable`. Try-with-resources guarantees `close()` runs even if an exception occurs, preventing file-descriptor leaks.
+It closes the file itself. Whether work finishes or a mistake comes in between, in both the file closes.
 :::
-
-:::qa
-Why prefer `java.nio.file.Path` over `java.io.File`?
----
-`Path` and `Files` throw descriptive `IOException`s (instead of silent `boolean` failures), support symbolic links/attributes cleanly, and integrate with modern streaming and try-with-resources APIs.
-:::
-
-### Say this in the interview:
-
-- "`Files.readString` and `Files.readAllLines` fit small UTF-8 files, whereas large files should be streamed line-by-line via `Files.newBufferedReader` inside `try-with-resources`."
-- "A relative `Path.of("notes.txt")` resolves against the JVM's current working directory, not the directory of your `.java` source file."
-- "Always close readers, writers, and `Files.lines(...)` directory/file streams with `try-with-resources` so OS file descriptors never leak."

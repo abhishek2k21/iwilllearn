@@ -13,40 +13,27 @@ interview:
 
 ## Why it matters
 
-Ek hi nakshay se mohalle mein kai ghar ban sakte hain. Naksha batata hai kamre kahan honge, par har ghar ka rang aur saaman apna hota hai. Class wahi naksha hai, aur object us nakshay se bana ek asal ghar hai, apni alag values ke saath.
+Student ka naam aur marks alag-alag variable me rakhne se code bikhra rehta hai. Class naam aur marks ko ek jagah bandh deti hai. Phir har student ke liye ek object banta hai, jisme uski apni value hoti hai.
 
-Maan lo aapko apne program mein do students—Meera aur Rahul—ka naam aur marks track karne hain. Agar aap sirf local variables `name` aur `marks` use karoge, to aap dono ko ek saath nahi rakh sakte jab tak `name1`, `marks1`, `name2`, `marks2` na banao. Aur 50 students ya 10 attributes wale `Order` par yeh tareeka poori tarah toot jaata hai.
+### Pehle ye 3 baatein
 
-**Class** iska solution deti hai: aap `Student` ka ek blueprint design karte ho, aur phir `new` se jitne chaho utne independent **objects** bana lete ho. Ek baar aap yeh simple mental model samajh lo ki stack par kya rehta hai (local reference variable) aur heap par kya banta hai (object ki fields), to aliasing bugs aur `NullPointerException` dono bilkul clear ho jaate hain.
+- Variable ek naam hai jisme value store hoti hai, jaise `String name = "Rahul";`.
+- Method code ka naam wala hissa hai. `void` method koi jawab wapas nahi deta.
+- `new` ka matlab hai ek nayi cheez banao, jaise `new StringBuilder()`.
 
 ## Definition
 
-**Class** ek blueprint hai jo **fields** (object ka data) aur **methods** (object ke actions) declare karta hai. **Object** us class ka ek real instance hai jo `new` ke zariye banta hai (conceptually heap memory mein).
-
-Har baar jab `new Student()` chalta hai, Java memory mein ek naya block allocate karta hai jisme us object ki apni alag fields hoti hain—aur jo field aap assign nahi karte, woh Java ke type default (`0` numbers ke liye, `false` `boolean` ke liye, `null` `String` jaise references ke liye) se shuru hoti hai.
+Class ek design hai. Usme batate hain ki ek student ke paas kya-kya hoga: `name` aur `marks`. Class ke andar wale variable ko field kehte hain. Object us design se bani asal cheez hai. `new Student()` ek object banata hai. Har object ke field ki apni value hoti hai: ek student ka naam `Rahul`, dusre ka `Meera`.
 
 ## How it works
 
-### Stack par references vs heap par objects
+Class aise banti hai: `class Student { ... }`. Uske andar field likhte hain, jaise `String name;`. Field banate time value dena zaroori nahi hai. Value baad me object par set hoti hai.
 
-Jab aap `Student meera = new Student();` likhte ho, to memory mein do cheezein hoti hain:
-1. `new Student()` **heap** par ek object banata hai jisme uski apni `name` (`null`) aur `marks` (`0`) slots hoti hain.
-2. `Student meera` ek local reference variable banata hai, conceptually **stack** par, jo us heap object ko refer karta hai.
+Object banane ki line hai `Student s1 = new Student();`. Left side me type `Student` hai aur naam `s1` hai. Right side me `new Student()` asal object banata hai.
 
-Yeh stack/heap picture ek conceptual model hai, absolute law nahi. JIT compiler escape analysis se aise object ko scalar-replace kar sakta hai jo method se bahar nahi jaata, yani heap allocation hota hi nahi. References bhi hamesha stack par nahi hote: woh CPU registers mein, ya heap objects ke andar fields ki tarah bhi reh sakte hain.
+Object ke field tak pahuchne ke liye dot `.` lagta hai. `s1.name = "Rahul";` ka matlab hai: `s1` object ke `name` field me `Rahul` daal do. `s2.name` alag hai, kyunki `s2` dusra object hai.
 
-Ab dhyan se dekho agar aap `Student rahul = meera;` likho to kya hoga. Yahan `new` nahi chala, isliye **koi doosra object nahi bana**. Java ne bas `meera` ka reference `rahul` mein copy kar diya—ab dono variables ek hi `Student` object ko refer kar rahe hain (reference literally koi raw memory address nahi hota; JVM use registers mein rakh sakti hai ya escape analysis se heap allocation skip bhi kar sakti hai)! `rahul.marks` badloge to `meera.marks` bhi badal jayega. Ek alag student banane ke liye doosri baar `new Student()` chalana zaroori hai.
-
-### Fields vs local variables, aur `main` ko object kyun chahiye
-
-| | Field | Local Variable / Parameter |
-| --- | --- | --- |
-| Kahan declare hota | Seedha class ke andar | Method ya parameter list ke andar |
-| Lifetime | Jab tak object zinda hai | Sirf ek method call tak |
-| Default value | `0`, `false`, ya `null` automatic | Koi nahi—padhne se pehle assign zaroori |
-| Common pitfall | Do `new` objects se fields share ki ummeed | Field naam shadow karna (`name = name;`) |
-
-Instance methods jaise `meera.line()` hamesha dot ke pehle wale object par chalte hain—isi se `line()` ko pata chalta hai ki *kis* student ka `name` aur `marks` padhna hai. Kyunki `main` `static` hai, woh poori class ka hissa hai aur uska apna koi object nahi hota, isliye instance method call karne se pehle `new` se object banana padta hai. (Aur jab tak aap aage `this` nahi seekhte, parameters ka naam fields se alag rakho taaki `name = name;` jaisi galti na ho.)
+Class ke andar method bhi ban sakta hai, jaise `printInfo()`. Yeh method usi object ke field use karta hai jis par woh chala. `s1.printInfo()` me `name` ka matlab `s1` ka naam hai. Dhyan do, is method ke aage `static` nahi hai, kyunki yeh ek object par chalta hai.
 
 :::check
 Q: `Student s = new Student();` chalane par `s` variable mein kya store hota hai?
@@ -56,119 +43,58 @@ Q: `Student s = new Student();` chalane par `s` variable mein kya store hota hai
 Why: `new Student()` heap par object banata hai aur `s` us object ka reference hold karta hai.
 :::
 
+|  | Class | Object |
+| --- | --- | --- |
+| Kya hai | Ek design | Us design se bani asal cheez |
+| Example | `Student` | `new Student()` se bana `s1` |
+| Field ki value | Sirf naam likha hota hai | Har object ki apni value hoti hai |
+
 ## Example
 
-Pehle `new` se do independent `Student` objects banao aur dekho ki ek ko badalne par doosra unchanged rehta hai.
+Ab poora program dekho. Ek class hai, aur usse do object bane hain.
 
-```java SeatCard.java run
-public class SeatCard {
-    public static void main(String[] args) {
-        // two objects keep their own fields
-        Student meera = new Student();
-        meera.name = "Meera";
-        meera.marks = 86;
-        Student rahul = new Student();
-        rahul.name = "Rahul";
-        rahul.marks = 71;
-        meera.marks = 90;
-        System.out.println(meera.line());
-        System.out.println(rahul.line());
-    }
-}
-
+```java StudentDemo.java run
 class Student {
     String name;
     int marks;
 
-    String line() {
-        return name + " " + marks;
+    void printInfo() {
+        System.out.println(name + " - " + marks);
     }
 }
-```
 
-**Expected output**
-
-```output
-Meera 90
-Rahul 71
-```
-
-Kyunki `new Student()` do baar chala, `meera` aur `rahul` do alag objects ko refer karte hain (conceptually heap par). `meera.marks` ko `90` karne par `rahul.marks` `71` hi rehta hai.
-
-Ab dekho ki bina kuch assign kiye naye allocate hue object mein kya values rehti hain.
-
-```java BlankCard.java run
-public class BlankCard {
+public class StudentDemo {
     public static void main(String[] args) {
-        // a new object starts from the field defaults
-        Student card = new Student();
-        System.out.println(card.marks);
-        System.out.println(card.name);
-        System.out.println(card.line());
-    }
-}
-
-class Student {
-    String name;
-    int marks;
-
-    String line() {
-        return name + " " + marks;
+        // chhota program, output neeche hai
+        Student s1 = new Student();
+        s1.name = "Rahul";
+        s1.marks = 90;
+        Student s2 = new Student();
+        s2.name = "Meera";
+        s2.marks = 85;
+        s1.printInfo();
+        s2.printInfo();
     }
 }
 ```
-
-**Expected output**
 
 ```output
-0
-null
-null 0
+Rahul - 90
+Meera - 85
 ```
 
-Dhyan do `card.marks` `0` se aur `card.name` `null` se shuru hota hai. `line()` mein `null` ko `" "` ke saath jodne par `"null 0"` string ban jaati hai, lekin agar aap `card.name.length()` call karo to `NullPointerException` aa jayega.
+Har line ka matlab:
 
-Aakhir mein instance method (`rename`) se object ki field update karo.
-
-```java RenameCard.java run
-public class RenameCard {
-    public static void main(String[] args) {
-        // the method runs on the object, so it can write the field
-        Student card = new Student();
-        card.rename("Aman");
-        System.out.println(card.line());
-    }
-}
-
-class Student {
-    String name;
-    int marks;
-
-    void rename(String incoming) {
-        name = incoming;
-    }
-
-    String line() {
-        return name + " " + marks;
-    }
-}
-```
-
-**Expected output**
-
-```output
-Aman 0
-```
-
-Jab `card.rename("Aman")` chalta hai, woh `card` ke `name` field mein `"Aman"` likh deta hai, jabki `card.marks` apne default `0` par hi rehta hai.
-
-### Khud try karo
-
-Maan lo aap likhte ho `Student a = new Student(); a.name = "Meera"; Student b = a; b.name = "Rahul";` aur phir `a.name` print karte ho. Kya print hoga?
-
-:::answer
-`Rahul` print hoga. Kyunki `Student b = a;` ne `new Student()` chalane ke bajaye sirf reference copy kiya, isliye `a` aur `b` dono ek hi object ko refer kar rahe hain (conceptually heap memory mein).
-:::
+- `class Student {` — `Student` naam ki class shuru hui. Yeh ek design hai.
+- `String name;` aur `int marks;` — do field bane. Har student object ke paas apna naam aur apne marks honge.
+- `void printInfo() {` — class ke andar ek method bana. Yeh naam aur marks print karta hai.
+- `Student s1 = new Student();` — pehla object bana, naam `s1`.
+- `s1.name = "Rahul";` — `s1` ke `name` field me `Rahul` gaya.
+- `s1.marks = 90;` — `s1` ke `marks` field me `90` gaya.
+- `Student s2 = new Student();` — dusra object bana, naam `s2`. Yeh `s1` se alag hai.
+- `s2.name = "Meera";` aur `s2.marks = 85;` — `s2` ki apni value set hui. `s1` par koi asar nahi pada.
+- `s1.printInfo();` — `s1` ka naam aur marks print hue: `Rahul - 90`.
+- `s2.printInfo();` — `s2` ka naam aur marks print hue: `Meera - 85`.
 
 :::check
 Q: Agar `Student s = null;` ho aur aap `s.name` access karein, toh kya hoga?
@@ -180,25 +106,47 @@ Why: `null` reference kisi object ko point nahi karta, isliye us par field ya me
 
 ## Common mistakes
 
-- `Student b = a;` ko object ki copy samajhna, jabki yeh `b` ko `a` wale hi object ka alias bana deta hai.
-- Unassigned `String` field se `null` ke bajaye `""` (empty string) ki ummeed rakhna.
-- `static main` se bina `new` ke object banaye seedha instance method call karne ki koshish karna.
-- Parameter ka naam field ke barabar rakh kar `name = name;` likh dena, jo parameter ko khud par assign karke object ki field ko unchanged chhod deta hai.
+- Object banaye bina field use karna, jaise seedha `Student.name = "Rahul";`. Pehle `new Student()` se object banao, phir dot lagao.
+- `new` bhool jana, jaise `Student s1 = Student();`. Object hamesha `new` se banta hai.
+- Sochna ki ek object ki value badalne se dusra bhi badlega. Har object ke field alag hote hain.
 
 ## Summary
 
-- Class fields aur methods declare karne wala blueprint hai, jabki `new` ek independent object instance banata hai (conceptually heap par).
-- Do baar `new` chalane se do alag objects bante hain, jabki `Student b = a;` sirf usi object ka reference copy karta hai.
-- Unassigned fields apne aap numbers ke liye `0`, `boolean` ke liye `false`, aur object references ke liye `null` se shuru hoti hain.
-- Conceptual model mein fields object ke saath heap par rehti hain, jabki local variables aur parameters ek call ke stack frame mein rehte hain (JIT ise optimize kar sakta hai).
-- Instance methods dot ke pehle wale object par chalte hain, isliye `static main` ko unhe call karne ke liye pehle instance banana padta hai.
+- Class ek design hai; object us design se bani asal cheez hai.
+- Class ke andar wale variable ko field kehte hain.
+- Object `new` se banta hai, jaise `Student s1 = new Student();`.
+- Field aur method tak dot se pahuchte hain, jaise `s1.name` aur `s1.printInfo()`.
+- Har object ke field ki apni value hoti hai.
 
 ## Practice
 
-1. Aap likhte ho `Student a = new Student(); a.marks = 70; Student b = new Student();`. `b.marks` kya print karega, aur agar doosri line `Student b = a;` hoti to kya badalta?
+1. Khud try karo: `Book` class banao jisme `String title` aur `int pages` field hon. Ek object banao, title `"Java Basics"` aur pages `200` set karo, dono print karo.
 
 :::answer
-`new Student()` ke saath `b.marks` `0` (`int` ka default) print karega kyunki `b` ek bilkul naya object hai. `Student b = a;` par dono ek hi object ko point karte hain, isliye `b.marks` `70` print karega.
+```java MyBook.java run
+class Book {
+    String title;
+    int pages;
+}
+
+public class MyBook {
+    public static void main(String[] args) {
+        // khud try wala program
+        Book b = new Book();
+        b.title = "Java Basics";
+        b.pages = 200;
+        System.out.println(b.title);
+        System.out.println(b.pages);
+    }
+}
+```
+
+```output
+Java Basics
+200
+```
+
+Object ke dono field print hue: pehle title, phir pages.
 :::
 
 :::fix
@@ -223,31 +171,19 @@ class Book {
 ## Interview Q&A
 
 :::qa
-Class aur object mein kya farak hai?
+Class aur object me kya farak hai?
 ---
-Class ek blueprint ya template hai jo batata hai ki entity mein kaun si fields aur methods honge. Object us class ka `new` se bana ek real instance hai (conceptually heap memory mein) jo apni actual field values rakhta hai.
+Class ek design hai, jisme field aur method likhe hote hain. Object us design se bani asal cheez hai, jo `new` se banta hai.
 :::
 
 :::qa
-Naye object par fields ki default values kya hoti hain?
+Field kya hota hai?
 ---
-Numeric fields `0` (ya floating-point ke liye `0.0`), `boolean` `false`, aur `String` ya arrays jaise reference fields `null` se initialize hote hain.
+Class ke andar wale variable ko field kehte hain. Har object ke field ki apni value hoti hai.
 :::
 
 :::qa
-Field aur local variable mein kya farak hai?
+Object ke field tak kaise pahuchte hain?
 ---
-Field class ke andar declare hoti hai, object jitni der zinda rehti hai (conceptually heap par), aur automatic default value paati hai. Local variable method ke andar declare hota hai, sirf us call tak rehta hai (conceptually uske stack frame mein), aur padhne se pehle initialize karna zaroori hota hai. Asal mein kahan rehte hain, yeh JIT optimize kar sakta hai.
+Dot se, jaise `s1.name`. Method bhi dot se chalta hai, jaise `s1.printInfo()`. Dot ka matlab hai: is object ki yeh cheez.
 :::
-
-:::qa
-main bina object banaye instance method ko seedha call kyun nahi kar sakta?
----
-Kyunki `main` `static` hai—yani woh kisi ek object ka nahi balki poori class ka hissa hai. Instance methods ko padhne ya badalne ke liye ek target object ki fields chahiye hoti hain, isliye pehle `new` se object bana kar `obj.method()` call karna padta hai.
-:::
-
-### Interview me ye bolo:
-
-- "Class ek blueprint hai aur `new` keyword har baar ek alag object banata hai, conceptually heap par, halaanki JIT escape analysis allocation avoid bhi kar sakta hai."
-- "Do reference variables ek hi object ko point kar sakte hain, jise aliasing kehte hain—ek se badlav doosre se bhi dikhega."
-- "Agar reference mein `null` hai, to us par dot laga kar field ya method access karne par `NullPointerException` aata hai."

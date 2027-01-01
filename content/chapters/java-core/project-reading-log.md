@@ -13,192 +13,147 @@ interview:
 
 ## Why it matters
 
-Padhi hui kitaabon ke naam diary mein likh lo to mahino baad bhi list mil jaati hai, aur koi naam dhoondhna ho to panne palat kar dekh lete ho. Reading log bhi wahi diary hai: titles file mein likhe jaate hain, wapas padhe jaate hain, aur ek-ek line mein dhoondhe jaate hain.
+Yeh chhota project hai. Padhi hui kitaabon ke naam file me likhenge. Phir file padh kar list banayenge. Phir ek naam dhoondhenge: mila to `yes`, nahi mila to `no`. File aur list, dono ka kaam ek saath hoga.
 
-Jo `ArrayList` `main` khatam hote hi RAM se gayab ho jaaye, woh asli reading log nahi hai. Book titles ko save rakhne ke liye aapko unhein disk par ek file mein likhna hoga, wapas list mein padhna hoga, aur bina crash hue search karna hoga—chahe title mile ya na mile.
+### Pehle ye 3 baatein
 
-Yeh chhota project aapke padhe hue chaar core concepts—`ArrayList`, `StringBuilder`, `Path`/`Files`, aur try-with-resources ke saath `BufferedReader`—ko ek saath joddta hai. Interviews mein yahan do cheezein check hoti hain: kya aap early return par reader band karte ho, aur kya missing title ko bina exception feke cleanly handle karte ho.
+- `Path` file ka pata hai. `Files.writeString` file me likhta hai, `Files.readAllLines` har line list me deta hai.
+- `List` me `size()` ginti deta hai. For-each loop har value ek-ek karke deta hai.
+- String ke akshar milane ke liye `equals` use hota hai, `==` nahi.
 
 ## Definition
 
-Reading log ek simple text file hai jismein har line par ek book title hota hai. Hamara program `StringBuilder` se lines jodta hai, `Files.writeString` se `books.txt` mein likhta hai, `BufferedReader` se wapas ek nayi list mein padhta hai, aur file mein search karke title milne par `"yes"` aur na milne par `"no"` return karta hai.
+Reading log matlab padhi hui kitaabon ki list, file me rakhi hui. Har line me ek kitaab ka naam hai. Program teen kaam karta hai: likhna, padhna, dhoondhna.
 
 ## How it works
 
-### Pehle list ko disk par likhna, phir wapas padhna
+Project ke teen step hain:
 
-Shuruat ek `ArrayList<String>` se hoti hai jismein `"Java"` aur `"Mess"` isi order mein hain. `Files.writeString` call karne se pehle hum loop mein `null` ya blank titles skip karte hain (taaki `"null"` ya khaali lines `books.txt` mein na likhi jaayein) aur valid titles ko `StringBuilder` se jodkar har ek ke baad `'\n'` lagate hain. Loop mein `String` par `+=` kyun nahi? Kyunki har iteration mein naya `String` copy banta hai, jabki `StringBuilder` ek hi buffer mein jod kar aakhir mein `"Java\nMess\n"` de deta hai.
+| Step | Kaam | Method |
+| --- | --- | --- |
+| 1. Likho | Har naam ek line me file me | `Files.writeString` |
+| 2. Padho | Har line list ki ek value | `Files.readAllLines` |
+| 3. Dhoondho | Har naam ko `equals` se milao | For-each loop |
 
-Dhyan do ki humne `Path.of("books.txt")` relative path liya hai. Ismein kisi laptop ka `/Users/...` path hardcoded nahi hai, isliye yeh kisi bhi working directory ya temporary test folder mein aaram se chal jaata hai.
+Har line me ek naam rakhna sabse simple tareeka hai. Ek kamzori hai: naam ke andar nayi line ho to format toot jayega. Chhote project ke liye yeh theek hai.
 
-Wapas padhte waqt `Files.newBufferedReader(note)` ko try-with-resources mein rakhte hain. Har `readLine()` call aakhir ka `'\n'` hata kar seedha title deta hai—pehle `"Java"`, phir `"Mess"`, aur file khatam hone par `null`. `while (line != null)` loop `null` aane se pehle hi ruk jaata hai taaki `null` list mein na ghuse. Loop ke baad `back.get(0)` `"Java"` milta hai aur `back.size()` `2` aata hai—bilkul original list jaisa.
+Dhoondhne me `equals` zaroori hai. File se padhi line naya `String` object hoti hai. `==` object milata hai, akshar nahi. Isiliye `==` se naam kabhi nahi milega.
 
-### Bina crash aur bina handle leak ke search karna
+Badi file ho to `BufferedReader` se ek-ek line padho aur `try-with-resources` me rakho, taaki file khud band ho. Is project me file chhoti hai, isliye `readAllLines` kaafi hai.
 
-Ab `find(Path note, String want)` ko trace karo. Pehle yeh `want` validate karta hai: agar `want == null || want.isBlank()` ho, to turant `"no"` return kar deta hai. Warna try-with-resources mein `BufferedReader` kholta hai aur har non-null line ko `line.equals(want)` se check karta hai. Strings chapter yaad karo: text compare karne ke liye hamesha `.equals()` lagate hain, `==` nahi, kyunki `readLine()` heap par naya `String` object banata hai jiska reference string literal se match nahi karega.
-
-Ab dekho yahan ek smart baat: jab `find(note, "Mess")` ko doosri line par `"Mess"` milta hai, to woh loop ke beech se hi `return "yes";` kar deta hai. Kya isse khula hua file handle leak ho jayega? Bilkul nahi—kyunki `reader` `try (...)` header mein declare hai, block se bahar nikalte hi Java apne aap `reader.close()` chala deta hai, chahe beech mein `return` hi kyun na hua ho. Aur jab `find(note, "Lab")` ko kuch nahi milta, to `readLine()` `null` deta hai, loop khatam hota hai, aur method `"no"` return karta hai. Title na milna ek normal result hai, koi exception nahi.
-
-| | File | List | Search |
-| --- | --- | --- | --- |
-| Kya hai | Disk par ek line mein ek title | Memory mein working copy | Scan jo `yes` ya `no` de |
-| Key call | `Files.writeString(note, body)` | `back.add(line)` | `line.equals(want)` |
-| Lifecycle | Program band hone ke baad bhi rahe | Sirf RAM mein rehti hai | Pehli match ya EOF par ruke |
-| Common pitfall | Machine-specific path hardcode karna | Titles ke beech `'\n'` bhoolna | `.equals()` ki jagah `==` lagana |
+Ek aur baat: sirf naam wala pata, jaise `Path.of("books.txt")`, program ke chalne wali jagah se banta hai. Source folder se nahi. Isiliye is program me temp file use ki hai, jo har jagah chalegi.
 
 :::check
-Q: Reading Log project mein har log entry ko CSV/text file mein append karte waqt `StandardOpenOption.APPEND` aur `CREATE` kyun dete hain?
-- [ ] Purani entries delete karne ke liye
-- [x] Agar file nahi hai toh ban jaye, aur agar hai toh purana data mite bina naya data neeche jude
-- [ ] File ko encrypt karne ke liye
-Why: Bina `APPEND` ke `Files.writeString` purani file ko overwrite kar deta hai, jisse pichle logs kho jaate hain.
+Q: File se padhi line ko `line == "Mess"` se milane par kya hoga?
+- [ ] Naam mil jayega
+- [x] Naam nahi milega, `==` object milata hai
+- [ ] Compile error
+Why: File se padhi line naya object hai. Akshar milane ke liye `line.equals("Mess")` likho.
 :::
 
 ## Example
 
-Do titles save karke pehla title aur count print karo, phir ek hit (`"Mess"`) aur ek miss (`"Lab"`) chalao.
+Ab poora program dekho. Teen naam likhe, padhe, phir do naam dhoondhe.
 
 ```java ReadingLog.java run
-import java.io.BufferedReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
+import java.util.List;
 
 public class ReadingLog {
-    public static void main(String[] args) throws Exception {
-        // titles on disk, then a count
-        Path note = Path.of("books.txt");
-        ArrayList<String> titles = new ArrayList<String>();
-        titles.add("Java");
-        titles.add("Mess");
-        StringBuilder body = new StringBuilder();
+    static String search(List<String> titles, String wanted) {
         for (String title : titles) {
-            if (title == null || title.isBlank()) {
-                continue; // skip null/blank titles so "null" is never written
-            }
-            body.append(title);
-            body.append('\n');
-        }
-        Files.writeString(note, body.toString());
-        ArrayList<String> back = new ArrayList<String>();
-        try (BufferedReader reader = Files.newBufferedReader(note)) {
-            String line = reader.readLine();
-            while (line != null) {
-                if (!line.isBlank()) {
-                    back.add(line);
-                }
-                line = reader.readLine();
-            }
-        }
-        System.out.println(back.get(0));
-        System.out.println(back.size());
-    }
-}
-```
-
-**Expected output**
-
-```output
-Java
-2
-```
-
-```java FindTitle.java run
-import java.io.BufferedReader;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.ArrayList;
-
-public class FindTitle {
-    public static void main(String[] args) throws Exception {
-        // build the file from the list, then search with null/blank validation
-        Path note = Path.of("books.txt");
-        ArrayList<String> titles = new ArrayList<String>();
-        titles.add("Java");
-        titles.add("Mess");
-        StringBuilder body = new StringBuilder();
-        for (String title : titles) {
-            if (title != null && !title.isBlank()) {
-                body.append(title).append('\n');
-            }
-        }
-        Files.writeString(note, body.toString());
-        System.out.println(find(note, "Mess"));
-        System.out.println(find(note, "Lab"));
-    }
-
-    static String find(Path note, String want) throws Exception {
-        if (want == null || want.isBlank()) {
-            return "no";
-        }
-        try (BufferedReader reader = Files.newBufferedReader(note)) {
-            String line = reader.readLine();
-            while (line != null) {
-                if (line.equals(want)) {
-                    return "yes";
-                }
-                line = reader.readLine();
+            if (title.equals(wanted)) {
+                return "yes";
             }
         }
         return "no";
     }
+
+    public static void main(String[] args) throws Exception {
+        // chhota program, output neeche hai
+        Path log = Files.createTempFile("books", ".txt");
+        Files.writeString(log, "Java\nClean Code\nSQL\n");
+        List<String> titles = Files.readAllLines(log);
+        System.out.println(titles.size());
+        System.out.println(search(titles, "Clean Code"));
+        System.out.println(search(titles, "Python"));
+        Files.deleteIfExists(log);
+    }
 }
 ```
 
-**Expected output**
-
 ```output
+3
 yes
 no
 ```
 
-`ReadingLog` `"Java\nMess\n"` likhta hai aur `readLine()` har `'\n'` hata deta hai, isliye `back.get(0)` `"Java"` aur `back.size()` `2` aata hai. `FindTitle` mein `"Mess"` doosri line par match hokar turant `"yes"` return karta hai aur reader close ho jaata hai, jabki `"Lab"` `null` tak jaakar `"no"` return karta hai.
+Har line ka matlab:
 
-### Khud try karo
-
-File mein `"Java\nMess\n"` rakha hai. `find(note, "Mess")` kya return karega, aur `find(note, "Lab")` kya return karega?
-
-:::answer
-`"yes"`, phir `"no"`. `equals` doosri line par `"Mess"` se match hokar turant return karta hai. `"Lab"` kisi line se match nahi hota, isliye loop `null` par khatam hota hai aur method `"no"` return karta hai. Missing title exception nahi hai, aur dono cases mein try-with-resources reader ko close kar deta hai.
-:::
+- Teen `import` line `Files`, `Path` aur `List` mangati hain.
+- `static String search(List<String> titles, String wanted)` — dhoondhne wala method. List aur dhoondha naam leta hai, `yes` ya `no` deta hai.
+- `for (String title : titles)` — har naam ek-ek karke `title` me aata hai.
+- `if (title.equals(wanted))` — akshar mile to andar jao.
+- `return "yes";` — naam mil gaya, turant `yes` de kar ruk jao.
+- `return "no";` — poori list dekh li, naam nahi mila, `no` do.
+- `Path log = Files.createTempFile("books", ".txt");` — temp file bani, pata `log` me raha.
+- `Files.writeString(log, "Java\nClean Code\nSQL\n");` — teen naam likhe, har naam ek line me.
+- `List<String> titles = Files.readAllLines(log);` — file padhi. Teen line, teen value.
+- `System.out.println(titles.size());` — teen naam hain, isliye `3` print hua.
+- `System.out.println(search(titles, "Clean Code"));` — naam list me hai, isliye `yes` print hua.
+- `System.out.println(search(titles, "Python"));` — naam list me nahi hai, isliye `no` print hua.
+- `Files.deleteIfExists(log);` — temp file hat gayi.
 
 :::check
-Q: Reading Log mein `LocalDate` ya timestamp ko `DateTimeFormatter` se format kyun karte hain?
-- [ ] Date ko `int` mein badalne ke liye
-- [x] Har log entry ko consistent aur readable date format mein save karne ke liye
-- [ ] `Scanner` ko tez karne ke liye
-Why: Consistent date format hone se logs ko baad mein parse aur filter karna aasaan rehta hai.
+Q: `search` method me naam milte hi `return "yes"` kyu hai, loop khatam kyu nahi karte?
+- [ ] Loop rukna galat hai
+- [x] Naam mil gaya, aage dekhne ka fayda nahi
+- [ ] `return` bina program nahi chalta
+Why: Naam milte hi jawab pakka hai. Baaki naam dekhna bekaar ka kaam hai.
 :::
 
 ## Common mistakes
 
-- File likhne se pehle hi use padhne ki koshish karna, jisse `NoSuchFileException` aa jaata hai.
-- `StringBuilder` mein har title ke baad `'\n'` lagana bhoolna, jisse `"Java"` aur `"Mess"` milkar ek hi line `"JavaMess"` ban jaate hain aur size `1` ho jaata hai.
-- `line != null` par loop rokne ke bajay `readLine()` ka aakhri `null` list mein daalna ya print kar dena.
-- Titles ko `.equals()` ke bajay `==` se compare karna, jo text ke bajay memory reference check karta hai.
-- `BufferedReader` ko bina try-with-resources ke kholna, jisse early `"yes"` return par file handle khula reh jaata hai.
-- Relative `Path.of("books.txt")` ke bajay koi aisa absolute path likhna jo sirf aapke laptop par chalta ho.
+- Naam milane me `==` use karna. Hamesha `equals` use karo.
+- Bade-chhote akshar bhoolna. `"java"` aur `"Java"` `equals` me alag hain. Pehle tay karo ki case milega ya nahi.
+- File band na karna. `BufferedReader` use karo to `try-with-resources` me rakho.
 
 ## Summary
 
-- `StringBuilder` `"Java"` aur `"Mess"` ko `'\n'` ke saath jodkar ek string banata hai jo `books.txt` mein likhi jaati hai.
-- Try-with-resources mein `BufferedReader` se padhne par newlines hat jaati hain aur index `0` par `"Java"` ke saath size `2` milta hai.
-- `ArrayList` use karne se titles ka wahi insertion aur file order bana rehta hai.
-- `line.equals(want)` se search karne par `"Mess"` turant `"yes"` deta hai aur reader bhi cleanly band hota hai.
-- `"Lab"` na milne par `"no"` return karna missing title ko normal lookup result ki tarah handle karta hai.
+- Har line me ek naam: likhna aur padhna simple ho jata hai.
+- `writeString` likhta hai, `readAllLines` list deta hai.
+- Naam `equals` se milao, `==` se nahi.
+- Naam milte hi `yes`, poori list ke baad `no`.
+- Badi file line-by-line padho, file khud band karo.
 
 ## Practice
 
-1. Titles `"Java"` aur `"Mess"` har ek ke baad newline ke saath likhe jaate hain aur list mein wapas padhe jaate hain. `get(0)` kya hai? Size kya hai?
+1. Khud try karo: temp file me `"Java\nSQL\n"` likho. List padho. `titles.contains("SQL")` print karo. `contains` khud `equals` se milata hai.
 
 :::answer
-`"Java"`, aur `2`. Builder har title aur newline append karta hai. `readLine` newline hataata hai aur loop `null` par rukta hai, isliye koi `null` element nahi aata. Order bilkul add karne ke order jaisa rehta hai.
-:::
+```java MyLog.java run
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
 
-2. File mein `"Java"` aur `"Mess"` hain. `find` pehle `"Mess"` aur phir `"Lab"` dhoondhta hai. Do results kya honge?
+public class MyLog {
+    public static void main(String[] args) throws Exception {
+        // khud try wala program
+        Path log = Files.createTempFile("books", ".txt");
+        Files.writeString(log, "Java\nSQL\n");
+        List<String> titles = Files.readAllLines(log);
+        System.out.println(titles.contains("SQL"));
+        Files.deleteIfExists(log);
+    }
+}
+```
 
-:::answer
-`"yes"`, phir `"no"`. `"Mess"` doosri line se equal hai, isliye method `"yes"` return karta hai. `"Lab"` kisi line se match nahi karta, isliye loop ke baad `"no"` return hota hai. Dono paths par reader close hota hai aur missing title throw nahi karta.
+```output
+true
+```
+
+`"SQL"` list me hai, isliye `contains` ne `true` diya.
 :::
 
 :::fix
@@ -233,37 +188,19 @@ public class FixTitleSearch {
 ## Interview Q&A
 
 :::qa
-List ko memory mein rakhne ke bajay file mein kyun likhte hain?
+Is project ka flow batao.
 ---
-`main` return hote hi RAM wali `ArrayList` gayab ho jaati hai. `books.txt` mein likhne se titles disk par save rehte hain taaki baad mein `newBufferedReader` aur `readLine` unhein wapas laa sakein—`"Java"` aur count `2` ke saath.
+Pehle har naam ek line me file me likha. Phir `readAllLines` se list bani. Phir har naam ko `equals` se milaya: mila to `yes`, nahi to `no`.
 :::
 
 :::qa
-`find` exception throw karne ke bajay `"no"` kyun return karta hai?
+Har line me ek naam rakhne ki kamzori kya hai?
 ---
-Log mein koi title na milna ek normal lookup result hai, koi I/O failure nahi. `readLine()` ke `null` aane par `"no"` return karne se caller ko har missing title par exception catch nahi karna padta.
+Naam ke andar nayi line ho to format toot jayega. Asal program me iske liye khaas format, jaise CSV, chahiye.
 :::
 
 :::qa
-File body banane ke liye `StringBuilder` kyun use kiya?
+File se padha naam `==` se kyu nahi milta?
 ---
-Har `append` ek hi reusable buffer mein likhta hai, jabki loop mein `String` par `+` karne se har baar naya object banta hai. Saath hi har title ke baad `'\n'` zaroori hai—warna `readLine()` sab ko ek hi line samjhega aur size `1` aayega.
+File se padhi line naya `String` object hai. `==` object milata hai, akshar nahi. `equals` akshar milata hai.
 :::
-
-:::qa
-Path ko relative kyun rakha gaya hai?
----
-`Path.of("books.txt")` current working directory ke hisaab se resolve hota hai. Isse har run (chahe temporary test folder hi kyun na ho) mein file wahin banti aur padhi jaati hai, aur hardcoded home-folder paths par fail nahi hoti.
-:::
-
-:::qa
-Jab `find` beech mein hi early return kar deta hai tab reader kaun band karta hai?
----
-Try-with-resources. Kyunki `reader` `try (...)` header mein declare hota hai, block se bahar nikalte waqt Java apne aap `close()` chala deta hai—chahe loop ke andar se `"yes"` return hi kyun na hua ho.
-:::
-
-### Interview me ye bolo:
-
-- "File read/write logic aur list search logic ko alag rakhne se code saaf aur easily testable rehta hai."
-- "File se lines padhte waqt `.strip()` aur blank-line check lagane se trailing spaces search ko kharab nahi karte."
-- "Tests aur demos mein temporary files use karke cleanup karna runs ko repeatable banata hai."

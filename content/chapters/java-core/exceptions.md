@@ -13,43 +13,27 @@ interview:
 
 ## Why it matters
 
-Train mein koi khatra dikhe to zanjeer kheenchne se train wahin ruk jaati hai aur staff aakar sambhalta hai; yatra chupchaap aage nahi badhti. Exception bhi waisi hi zanjeer hai: gadbad par normal flow rukta hai, aur `catch` wala hissa aakar use sambhalta hai.
+Program chalte time galti ho sakti hai: zero se divide, galat umar, galat number. Bina taiyaari ke program wahi ruk jata hai. Exception handling galti ko pakad kar program ko aage badhne deta hai.
 
-Maan lo aapka ek payment helper galat fee aane par `-1` return karta hai. Ab har caller ko yaad rakhna padega ki `-1` ka matlab error hai—aur jis din kisi ne `if (fee == -1)` check miss kiya, `-1` seedha bill ke total mein jud jayega. Upar se yeh bhi nahi pata chalta ki fail *kyun* hua.
+### Pehle ye 3 baatein
 
-Named exception throw karne se galat path turant ruk jaata hai aur call stack tab tak unwind hota hai jab tak koi handler use pakad na le. Ek baar aap checked vs. unchecked exceptions aur `finally` / try-with-resources ka cleanup flow samajh lo, to error handling bilkul natural lagti hai.
+- `if` condition check karta hai. Condition `true` ho to andar wala code chalta hai.
+- Method jawab de sakta hai ya `void` ho sakta hai. Method naam aur value se chalta hai.
+- `int` poora number hai. Zero se divide karna galat hai.
 
 ## Definition
 
-**Exception** Java mein ek object hai jo failure ko represent karta hai aur throw hote hi normal execution ko turant rok deta hai. `throw` current method se turant bahar nikalta hai, `try` / `catch` risky code chalakar matching failure ko handle karta hai, `finally` error aaye ya na aaye cleanup chalata hai (siwaye JVM ke abrupt halt ke, jaise `System.exit(...)`, crash ya kill signal), aur **try-with-resources** (`try (Gate g = new Gate())`) block khatam hote hi kisi bhi `AutoCloseable` resource ko apne aap close kar deta hai.
+Exception program chalte time aane wali galti hai. `try` block me woh code rakho jisme galti ho sakti hai. Galti aaye to `catch` block chalta hai aur galti ko sambhalta hai. `finally` block hamesha chalta hai, galti aaye ya na aaye. Galti khud bhejni ho to `throw` likhte hain.
 
 ## How it works
 
-### Call stack par checked vs. unchecked exceptions
+Flow samjho. `try` ka code chalta hai. Jahan galti aati hai, wahi se code ruk kar seedha `catch` me jata hai. `try` ki baaki line nahi chalti. `catch` ke baad program aage badh jata hai.
 
-Jaise hi method mein `throw new BadFee("negative");` chalta hai, JVM wahi ruk jaati hai aur call stack par peeche jaakar matching `catch` block dhoondhti hai. Har exception class `Throwable` ke neeche hoti hai, jiske do branches hain: `Error` (JVM-level failures jaise `OutOfMemoryError`) aur `Exception`. Java Language Specification (JLS) ke mutabik, **unchecked** exceptions hain `RuntimeException` aur `Error` (aur unki sabhi subclasses), jabki **checked** exceptions hain baaki sabhi `Throwable` types—jismein `Throwable` khud, `Exception` khud, aur `RuntimeException` ke alawa baaki sabhi `Exception` subclasses aati hain:
+Har galti ka ek naam hota hai. Zero se divide par `ArithmeticException` aata hai. `catch (ArithmeticException e)` ka matlab hai: yeh galti aaye to yeh block chalao. `e` us galti ki jaankari rakhta hai. `e.getMessage()` galti ka message deta hai.
 
-| | Checked (`Throwable`, `Exception`, aur `RuntimeException` ke bahar ki `Exception` subclasses) | Unchecked (`RuntimeException`, `Error`, aur unki sabhi subclasses) |
-| --- | --- | --- |
-| Compiler enforcement | `throws` declare karna ya `catch` zaroori | `throws` ya `catch` zaroori nahi |
-| Kab use karo | Recoverable caller/input failures (`BadFee`) | Programming bugs aur toota hua method contract (`BadSlot`, `NullPointerException`, `IllegalArgumentException`) |
-| Common pitfall | Har jagah `throws Exception` likhna | Khali `catch` block jo errors chhupa de |
+Apni galti bhejne ke liye `throw new IllegalArgumentException("message");` likhte hain. `new` se galti ka object banta hai aur `throw` use bhej deta hai. Jahan se method chala tha, wahan `catch` use pakad lega.
 
-Compiler checked exceptions ko enforce kyun karta hai? Kyunki yeh recoverable situations dikhati hain—jaise galat input ya missing file—jahan caller ko decide karna chahiye ki aage kya karna hai. Unchecked exceptions (`RuntimeException`) array ke bahar padhne jaise code bugs ke liye hoti hain, warna har array access par `try/catch` likhna padta. "Programming bug" mein caller ka method contract todna bhi aata hai: `IllegalArgumentException` unchecked hai aur galat argument reject karne ka standard tareeka hai (neeche `MultiCatchDemo` negative count ke liye yahi use karta hai). Caller se umeed hai ki woh valid value bheje, na ki har call ko `try/catch` mein lapete.
-
-### `finally` aur try-with-resources kyun zaroori hain
-
-Socho aapne `try` mein ek file ya gate open kiya, aur agli hi line par exception aa gaya. Agar `gate.close()` neeche likha tha, to woh skip ho jayega aur resource leak hoga. `finally` block success aur failure dono par chalta hai (sirf JVM ka abrupt halt—`System.exit(...)`, JVM crash, ya process kill—isse rok sakta hai)—bas `finally` ke andar kabhi `return` mat likhna, kyunki wahan ka `return` `try` aur `catch` ki return value ya exception ko chupchap daba deta hai.
-
-`AutoCloseable` resources ke liye **try-with-resources** aur bhi saaf hai:
-
-```java
-try (Gate gate = new Gate()) {
-    System.out.println(gate.pass());
-} // gate.close() automatically chalta hai, chahe pass() throw kare
-```
-
-Yahan alag se `finally` likhne ki zaroorat hi nahi—`try` block se bahar nikalte hi Java khud `close()` chala deta hai.
+Ek baat aur: kuch galtiyaan Java pehle se batata hai aur unhe pakadna ya aage bhejna zaroori hota hai. Unhe checked exception kehte hain. Upar wali galtiyaan aisi nahi hain, unhe unchecked kehte hain.
 
 :::check
 Q: Checked exception (jaise `IOException`) aur unchecked exception (jaise `NullPointerException`) mein compiler ka kya rule alag hai?
@@ -59,148 +43,75 @@ Q: Checked exception (jaise `IOException`) aur unchecked exception (jaise `NullP
 Why: Compiler checked exceptions ke liye handling ya `throws` enforce karta hai, jabki `RuntimeException` subclasses par aisa check nahi lagta.
 :::
 
+| Shabd | Kaam |
+| --- | --- |
+| `try` | Woh code jisme galti aa sakti hai |
+| `catch` | Galti aane par ilaaj wala code |
+| `finally` | Hamesha chalta hai, galti aaye ya na aaye |
+| `throw` | Apni galti khud bhejna |
+
 ## Example
 
-Pehle, `pay(-5)` checked `BadFee` exception throw karta hai, jise `catch` handle karta hai aur phir `finally` chalta hai.
+Ab poora program dekho. Pehle zero se divide ki galti pakdi, phir umar wali galti.
 
-```java FeeCheck.java run
-public class FeeCheck {
+```java ExceptionDemo.java run
+public class ExceptionDemo {
+    // chhota program, output neeche hai
+    static void checkAge(int age) {
+        if (age < 18) {
+            throw new IllegalArgumentException("Age is less than 18");
+        }
+        System.out.println("Age OK: " + age);
+    }
+
     public static void main(String[] args) {
-        // the catch prints the reason; finally still runs
         try {
-            System.out.println(pay(-5));
-        } catch (BadFee e) {
-            System.out.println(e.getMessage());
+            int result = 10 / 0;
+            System.out.println(result);
+        } catch (ArithmeticException e) {
+            System.out.println("Cannot divide by zero");
         } finally {
-            System.out.println("done");
+            System.out.println("First block done");
         }
-    }
 
-    static int pay(int rupees) throws BadFee {
-        if (rupees < 0) {
-            throw new BadFee("negative");
-        }
-        return rupees;
-    }
-}
-
-class BadFee extends Exception {
-    BadFee(String message) {
-        super(message);
-    }
-}
-```
-
-**Expected output**
-
-```output
-negative
-done
-```
-
-- `pay(-5)` return karne se pehle throw karta hai, isliye `catch` `"negative"` aur `finally` `"done"` print karta hai.
-
-Agle example mein `at(2)` unchecked `RuntimeException` (`BadSlot`) throw karta hai bina `throws` clause ke.
-
-```java SlotCheck.java run
-public class SlotCheck {
-    public static void main(String[] args) {
-        // unchecked: no throws on at, the catch is a choice
         try {
-            System.out.println(at(2));
-        } catch (BadSlot e) {
+            checkAge(15);
+        } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
-    }
 
-    static int at(int index) {
-        if (index > 1) {
-            throw new BadSlot("past end");
-        }
-        return index;
-    }
-}
-
-class BadSlot extends RuntimeException {
-    BadSlot(String message) {
-        super(message);
+        checkAge(20);
+        System.out.println("Program finished");
     }
 }
 ```
-
-**Expected output**
 
 ```output
-past end
+Cannot divide by zero
+First block done
+Age is less than 18
+Age OK: 20
+Program finished
 ```
 
-- Callers `RuntimeException`s catch *kar sakte hain*, par root bug fix karna chahiye (2-slot shelf par index `2` pass na karna).
+Har line ka matlab:
 
-`Throwable` hierarchy mein **`Error`** (jaise `OutOfMemoryError` ya `StackOverflowError`) unrecoverable JVM failures hain jinhe normal code mein catch nahi karte, jabki **`Exception`** checked exceptions aur unchecked `RuntimeException`s mein batta hai. Jab do exceptions ka recovery logic same ho, to **multi-catch** (`catch (IllegalArgumentException | IllegalStateException e)`) clean option hai:
-
-```java MultiCatchDemo.java run
-public class MultiCatchDemo {
-    public static void main(String[] args) {
-        // Multi-catch handles unrelated exceptions with one handler
-        try {
-            validate(-1);
-        } catch (IllegalArgumentException | IllegalStateException e) {
-            System.out.println("Handled: " + e.getMessage());
-        }
-    }
-
-    static void validate(int count) {
-        if (count < 0) throw new IllegalArgumentException("negative count");
-        if (count == 0) throw new IllegalStateException("empty batch");
-    }
-}
-```
-
-**Expected output**
-
-```output
-Handled: negative count
-```
-
-Aakhiri example mein try-with-resources `try` block exit hote hi `gate.close()` automatically call karta hai.
-
-```java CloseGate.java run
-public class CloseGate {
-    public static void main(String[] args) {
-        // close runs when the try block ends
-        try (Gate gate = new Gate()) {
-            System.out.println(gate.pass());
-        }
-    }
-}
-
-class Gate implements AutoCloseable {
-    String pass() {
-        return "in";
-    }
-
-    public void close() {
-        System.out.println("closed");
-    }
-}
-```
-
-**Expected output**
-
-```output
-in
-closed
-```
-
-- `gate.close()` automatically chalta hai chahe `gate.pass()` exception throw kar de.
-
-### Khud try karo
-
-Agar `FeeCheck` ke usi `try / catch / finally` block mein `pay(40)` call ho, to kya print hoga aur kya `finally` ab bhi chalega?
-
-:::answer
-`40` aur phir `done` print hoga. `pay(40)` succeed karta hai isliye `catch` skip hota hai, aur `finally` normal aur exception dono paths par chalta hai (`System.exit(...)`, JVM crash ya process kill chhod kar).
-:::
+- `static void checkAge(int age) {` — umar check karne wala method.
+- `if (age < 18) {` — check: umar 18 se kam hai ya nahi.
+- `throw new IllegalArgumentException("Age is less than 18");` — umar kam ho to galti bhej di, message ke saath.
+- `System.out.println("Age OK: " + age);` — umar sahi ho to yeh print hota hai.
+- `try {` — galti ho sakne wala code shuru hua.
+- `int result = 10 / 0;` — zero se divide. Yahi galti aayi.
+- `System.out.println(result);` — yeh line nahi chali, kyunki galti pehle aa gayi.
+- `catch (ArithmeticException e) {` — zero wali galti yahan pakdi gayi.
+- `System.out.println("Cannot divide by zero");` — galti ka message print hua.
+- `finally {` — yeh block hamesha chalta hai.
+- `System.out.println("First block done");` — `First block done` print hua.
+- `checkAge(15);` — umar 15 bheji. Method ne galti bheji.
+- `catch (IllegalArgumentException e) {` — umar wali galti yahan pakdi gayi.
+- `System.out.println(e.getMessage());` — galti ka message print hua: `Age is less than 18`.
+- `checkAge(20);` — umar sahi hai. `Age OK: 20` print hua.
+- `System.out.println("Program finished");` — program aakhir tak chala. Galtiyon ke baad bhi nahi ruka.
 
 :::check
 Q: `try { return 1; } finally { System.out.print("F"); }` chalane par kya `"F"` print hoga?
@@ -212,33 +123,45 @@ Why: Chahe `try` mein `return` ho ya exception throw ho, `finally` block cleanup
 
 ## Common mistakes
 
-- Khali `catch (Exception e) {}` block likh dena, jo error ko chupchap daba deta hai aur program ko galat state mein aage chalne deta hai.
-- Exception ki jagah `-1` jaise magic numbers return karna, jisse caller check bhool kar `-1` ko total mein jod sakta hai.
-- `finally` ke andar `return` likhna, jo `try` aur `catch` ki return value ya exception ko silently override kar deta hai.
-- Specific types ke bajay har jagah `Exception` catch karna ya `throws Exception` likh dena, jisse asal error context kho jaata hai.
-- `try` block ke andar manually `close()` call karna; agar `close()` se pehle exception aaya to resource khula reh jayega, isliye try-with-resources use karo.
-- Normal code mein `Throwable` ya `Error` catch karna, ya ek multi-catch mein subclass aur parent dono likhna (`catch (RuntimeException | IllegalArgumentException e)` compile error hai); multi-catch ke types unrelated hone chahiye.
+- Galti pakad kar chup ho jana, khali `catch` block chhod dena. Phir pata hi nahi chalega ki galti hui thi. Kam se kam message print karo.
+- Har galti ke liye ek hi bada `catch (Exception e)` lagana. Sahi galti ka naam likho, taaki har galti ka alag ilaaj ho.
+- Sochna ki `finally` sirf galti par chalta hai. `finally` hamesha chalta hai, galti aaye ya na aaye.
 
 ## Summary
 
-- `throw` magic return code ke bajay exception object ke saath method se turant bahar nikalta hai.
-- `Throwable` ke do branches hain—`Error` aur `Exception`; **unchecked** exceptions `RuntimeException`, `Error`, aur unki subclasses hain (bina `throws`/`catch` ke), jabki **checked** exceptions baaki sabhi `Throwable` types hain (jismein `Throwable`, `Exception`, aur `RuntimeException` ke alawa `Exception` subclasses aati hain), jin par `throws` ya `catch` zaroori hai.
-- `finally` `try`/`catch` ke baad normal aur exception dono exits par chalta hai (`System.exit(...)`, JVM crash ya kill chhod kar); `finally` se kabhi `return` mat karo. Unrelated exceptions ka handler same ho to multi-catch (`A | B`) use karo.
-- **Try-with-resources** `try` block khatam hone par `AutoCloseable` resources ko automatically close karta hai.
-- Khali `catch` blocks kabhi mat likho—log karo, handle karo, ya rethrow karo.
+- Exception program chalte time aane wali galti hai.
+- `try` me galti wala code, `catch` me ilaaj, `finally` hamesha chalta hai.
+- Galti aate hi `try` ki baaki line nahi chalti.
+- Apni galti `throw` se bhejo, message ke saath.
+- `e.getMessage()` galti ka message deta hai.
 
 ## Practice
 
-1. `FeeCheck` ke `try / catch / finally` mein `pay(-5)` `BadFee("negative")` throw karta hai. Kaun si do lines print hongi?
+1. Khud try karo: `try` me `int x = Integer.parseInt("abc");` likho. `catch (NumberFormatException e)` me `Not a number` print karo. `finally` me `Done` print karo.
 
 :::answer
-`negative` aur phir `done`. `catch (BadFee e)` `e.getMessage()` print karta hai aur `finally` `done` print karta hai.
-:::
+```java MyTry.java run
+public class MyTry {
+    public static void main(String[] args) {
+        // khud try wala program
+        try {
+            int x = Integer.parseInt("abc");
+            System.out.println(x);
+        } catch (NumberFormatException e) {
+            System.out.println("Not a number");
+        } finally {
+            System.out.println("Done");
+        }
+    }
+}
+```
 
-2. `at(2)` `BadSlot` throw karta hai jo `RuntimeException` extend karta hai. `at` `throws` kyun chhod sakta hai, aur `SlotCheck` kya print karta hai?
+```output
+Not a number
+Done
+```
 
-:::answer
-`RuntimeException` unchecked hai, isliye compiler `throws` nahi maangta. `SlotCheck` `BadSlot` catch karke `past end` print karta hai.
+`"abc"` number nahi hai, isliye galti pakdi gayi aur `Not a number` print hua. `finally` hamesha chalta hai, isliye `Done` bhi print hua.
 :::
 
 :::fix
@@ -264,38 +187,19 @@ public class FixCatchOrder {
 ## Interview Q&A
 
 :::qa
-Checked aur unchecked exceptions mein kya farak hai?
+Exception kya hota hai?
 ---
-JLS ke mutabik, **unchecked** exceptions `RuntimeException` aur `Error` (aur unki sabhi subclasses) hain—in par compiler enforcement nahi hoti aur yeh programming bugs, toote contract (jaise `IllegalArgumentException`), ya JVM failures dikhati hain. **Checked** exceptions baaki sabhi `Throwable` types hain—jismein `Throwable` khud, `Exception` khud, aur `RuntimeException` ke alawa `Exception` subclasses aati hain—jinhein compiler `throws` ya `catch` se enforce karta hai.
+Exception program chalte time aane wali galti hai. Galti aate hi `try` ki baaki line nahi chalti aur `catch` chalta hai.
 :::
 
 :::qa
-`Throwable` hierarchy kya hai, aur multi-catch kab use karte hain?
+`finally` kab chalta hai?
 ---
-`Throwable` ke do branches hain: `Error` (unrecoverable JVM failures jaise `OutOfMemoryError`, normal code mein catch nahi karte) aur `Exception` (checked exceptions plus unchecked `RuntimeException`s). Multi-catch (`catch (IllegalArgumentException | IllegalStateException e)`) se unrelated exception types ek hi handler share karte hain; types aapas mein subclass-parent nahi hone chahiye.
+`finally` hamesha chalta hai, galti aaye ya na aaye. Isliye band karne wala kaam wahan rakhte hain.
 :::
 
 :::qa
-`finally` kab chalta hai, aur usmein `return` kyun nahi likhna chahiye?
+`throw` aur `e.getMessage()` kya karte hain?
 ---
-`finally` `try` (aur agar trigger hua to `catch`) ke baad chalta hai, chahe exception aaye ya na aaye—siwaye `System.exit(...)`, fatal crash, ya OS kill signal ke. `finally` mein `return` likhne se exceptions silently swallow ho jaati hain aur `try`/`catch` ki return values overwrite ho jaati hain.
+`throw` se apni galti message ke saath bhejte hain. `e.getMessage()` woh message deta hai.
 :::
-
-:::qa
-Try-with-resources kaise kaam karta hai?
----
-`try (...)` ke andar declared koi bhi `AutoCloseable` resource `try` block exit hote hi apna `close()` method automatically chalata hai, chahe exception aaye.
-:::
-
-:::qa
-Khali `catch` block khatarnak kyun hota hai?
----
-Yeh error ko silently discard kar deta hai aur program ko invalid state mein chalne deta hai, jisse production bugs debug karna mushkil ho jaata hai.
-:::
-
-### Interview me ye bolo:
-
-- "JLS ke hisaab se unchecked exceptions `RuntimeException`, `Error`, aur unki subclasses hain; checked exceptions baaki sabhi `Throwable` types hain (jismein `Throwable` khud, `Exception`, aur `RuntimeException` ke alawa `Exception` subclasses aati hain)."
-- "Unchecked exceptions bugs ya contract violation dikhati hain, isliye galat argument reject karne ke liye `IllegalArgumentException` standard hai."
-- "Files aur connections ke liye `try-with-resources` best hai kyunki block khatam hote hi `close()` apne aap safe tareeke se call hota hai."
-- "`finally` normal aur exception dono paths par chalta hai, siwaye `System.exit(...)`, JVM crash ya OS kill signal ke."

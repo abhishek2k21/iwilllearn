@@ -14,239 +14,166 @@ interview:
 
 ## Why it matters
 
-Asli match se pehle team practice match khelti hai, aur kabhi-kabhi saamne nakli khiladi khade karke ek hi shot baar-baar aazmaya jaata hai. JUnit wahi practice match hai jo har badlav par dobara chalta hai, aur Mockito woh nakli khiladi hai jo asli dependency ki jagah khada hota hai.
+Har badlaav ke baad haath se print dekh kar check karna mushkil hai. Aur kuch code asli paisa kaatta hai ya email bhejta hai; test me woh asli kaam nahi chalana chahiye. JUnit test chalata aur result check karta hai. Mockito asli dependency ki jagah nakli khada kar deta hai.
 
-Shuruat mein hum sab "testing" ke naam par `main` chala kar console mein `System.out.println` dekh lete hain. Par jaise hi project mein 15–20 classes aati hain, har chhote change ke baad haath se 50 edge cases check karna namumkin ho jaata hai. Aur socho agar aapka method asli email bhejta ho, payment card charge karta ho, ya live database hit karta ho—har test run par woh sab chalana bilkul nahi chahenge.
+### Pehle ye 3 baatein
 
-JUnit aapko har commit par milliseconds mein chalne wale automated pass/fail checks deta hai, aur Mockito un slow ya side-effect karne wali dependencies ko controllable fakes se replace kar deta hai.
+- Method ko value de kar uska result milta hai.
+- `interface` method ke naam ka rule hai; asli kaam class likhti hai.
+- `equals` string ke letters compare karta hai.
 
 ## Definition
 
-**JUnit 5** (`junit-jupiter`) Java ka standard unit-testing framework hai, aur **Mockito** (`mockito-junit-jupiter`) ek mocking library hai jo fake test doubles (**mocks**) banati hai.
-
-Aap test methods par **`@Test`** lagate ho, return values **`assertEquals(expected, actual)`** se check karte ho, aur exceptions **`assertThrows(ExceptionClass, lambda)`** se. Jab koi class `Mailer` jaisi external dependency par depend kare, to **`@Mock`** aur **`@ExtendWith(MockitoExtension.class)`** ek fake object inject karte hain jahan **`when(...).thenReturn(...)`** return values set karta hai aur **`verify(...)`** check karta hai ki method call hua ya nahi.
+JUnit Java ka test framework hai. Framework matlab taiyaar dhancha. Test ek chhota method hai jo code chalata hai aur check karta hai ki result sahi hai ya nahi. Mockito ek library hai jo nakli object banati hai, jise mock kehte hain. Mock asli kaam nahi karta; hum use batate hain ki kya jawab dena hai.
 
 ## How it works
 
-### AAA pattern, JUnit assertions, aur `assertThrows` lambda
+Test teen hisse me likhte hain: Arrange, Act, Assert. Ise AAA pattern kehte hain. Arrange matlab taiyaari, Act matlab asli kaam chalana, Assert matlab result check karna. JUnit me test method par `@Test` lagta hai. `@` wala nishan annotation hai: Java ko di gayi khaas jaankari. `assertEquals(expected, actual)` me pehle ummeed wali value, phir asli value. Order ulta karne se fail message ulta dikhega.
 
-Har unit test ko **AAA (Arrange–Act–Assert)** pattern mein likho: **Arrange** mein inputs aur stubs set karo, **Act** mein test hone wali method call karo, aur **Assert** mein return value ya interaction verify karo. Is teen-step structure se test failures mahinon baad bhi turant samajh aa jaati hain.
+Error check karne ke liye `assertThrows` hai. Use lambda dete hain: `assertThrows(IllegalStateException.class, () -> service.pay())`. Lambda isliye, taaki JUnit khud code chalaye aur error pakde. Agar `service.pay()` seedha likh diya, to error `assertThrows` tak pahunchega hi nahi.
 
-`assertEquals(4, 2 + 2)` mein argument order par dhyaan do: **expected** value hamesha pehle aati hai aur **actual** expression baad mein. Agar aapne inhe palat diya aur test fail hua, to JUnit ulta message dikhayega (`"expected: <5> but was: <4>"`), aur aap galat bug dhoondhne lagoge.
+Mockito me `@Mock` se nakli dependency banti hai. Dependency matlab woh dusri cheez jispar hamara code nirbhar hai, jaise payment gateway. `@ExtendWith(MockitoExtension.class)` lagana zaroori hai, warna `@Mock` field `null` reh jayega. `when(gateway.charge(500)).thenReturn("charged:500")` ko stubbing kehte hain: nakli ko jawab sikhana. Jo stub use hi na ho, Mockito strict stubs se use pakad leta hai, taaki purana test saaf rahe.
 
-Exception check karne ke liye `Executable` lambda pass karna zaroori hai: `assertThrows(IllegalArgumentException.class, () -> fee(0))`. Lambda kyun? Kyunki `assertThrows` ka doosra parameter `Executable` functional interface maangta hai (`void execute() throws Throwable`). Bina `() ->` ke seedha `assertThrows(IllegalArgumentException.class, fee(0))` likhne par code **compile hi nahi hota** (type mismatch error aata hai, kyunki Java ko `Executable` chahiye, `fee(0)` ka `int` ya `void` return type nahi).
+`verify(gateway, times(1)).charge(500)` check karta hai ki method ek baar bulaaya gaya. `verify(receipt, never()).send()` check karta hai ki woh kabhi nahi bulaaya gaya. Assert result check karta hai, verify bulaava check karta hai. Aur ek rule: dependency ko mock karo, jis class ka test hai use kabhi mock mat karo. Neeche wala program bina library ke wahi soch dikhata hai: nakli gateway, asli service, aur result ka check.
 
-### Mockito ke `@Mock`, strict stubs, `verify`, aur `spy` ko trace karein
+Farak ek nazar me:
 
-Sirf `@Mock Mailer mailer;` likhna kaafi nahi hai—`@Mock` bas ek marker hai, iske bina `mailer` `null` rehta hai aur `NullPointerException` aata hai. Test class par `@ExtendWith(MockitoExtension.class)` lagane se har `@Test` se pehle saare `@Mock` fields initialize hote hain **aur** default mein **strict stubbing** chalu rehti hai: agar aapne koi `when(...)` stub likha jo test mein kabhi use hi nahi hua, to Mockito `UnnecessaryStubbingException` throw karta hai, aur agar stubbed method ko alag arguments se call kiya jaaye, to `PotentialStubbingProblem` aata hai—taaki dead ya mismatched stubs bugs na chhupayein.
-
-Test doubles taiyaar hone ke baad sahi tool chunein:
-- **`when(...).thenReturn(...)` se stubbing:** `@Mock` ki value-returning methods, jaise `when(mailer.fee()).thenReturn(40)`, ka jawab pehle se tay karein. Unstubbed methods smart defaults deti hain (numbers ke liye `0`, `boolean` ke liye `false`, `List`/`Set`/`Map` ke liye empty collections, `Optional` ke liye `Optional.empty()`, aur baaki objects ke liye `null`).
-- **`verify(...)` se verification:** `send` `void` return karta hai isliye `when(mailer.send("Meera"))` nahi chalega. **Act** mein call chalne dein aur **Assert** mein `verify(mailer).send("Meera")` check karein.
-- **`Mockito.spy(...)` se partial mocking:** `@Mock` har method fake karta hai, jabki **`spy`** ek asli object ko wrap karta hai taaki unstubbed methods asli code chalayein. Spy ko stub karte waqt `when(spy.baseFee()).thenReturn(10)` ke bajay **`doReturn(10).when(spy).baseFee()`** use karein—kyunki `when(spy.baseFee())` mein Java pehle *asli* `baseFee()` chala deta hai (jisse side effect ya exception aa sakti hai), jabki `doReturn(...).when(spy)` bina asli method chalaye safely stub karta hai.
-
-| | JUnit assertion | Mockito mock |
-| --- | --- | --- |
-| Kya hai | Return value ya thrown exception verify karta hai | Fake dependency jo calls record karti hai |
-| Syntax | `@Test`, `assertEquals`, `assertThrows` | `@Mock`, `when().thenReturn()`, `verify()` |
-| Kab use karo | Pure logic aur validation rules test karne mein | External side effects (email, DB, API) isolate karne mein |
-| Common pitfall | Expected aur actual arguments swap karna | `void` method par `when()` lagana, ya `MockitoExtension` bhoolna |
-
-Pure calculations aur validation rules ke liye sirf JUnit assertions kaafi hain; jab test ki jaane wali class bahar ke collaborators (email, DB, HTTP) se baat kare tab Mockito mocks lagayein.
+| Baat | JUnit | Mockito |
+|---|---|---|
+| Kaam | Test chalana aur result check karna | Asli dependency ki jagah nakli object khada karna |
+| Example | `@Test`, `assertEquals(expected, actual)`, `assertThrows(...)` | `@Mock`, `when(...).thenReturn(...)`, `verify(...)` |
+| Kya check hota hai | Result sahi hai ya error aaya | Method kitni baar bulaaya gaya, jaise `times(1)` ya `never()` |
+| Dhyan kya rakhein | `assertEquals` me pehle ummeed wali value rakho | Dependency mock karo, jis class ka test hai use kabhi mock mat karo |
 
 :::check
-Q: Unit test mein `Mockito.mock(PaymentRepo.class)` use karne ka main purpose kya hai?
-- [ ] Asli database start karna
-- [x] Real dependency ko fake/controlled object se replace karke sirf target service ka logic isolate karke test karna
-- [ ] Code ko production mein deploy karna
-Why: Mocking external I/O (DB, HTTP) ko hata kar unit tests ko fast aur deterministic banati hai.
+Q: Mockito ka mock use karne ka main kaaran kya hai?
+- [ ] Code tez chalana
+- [x] Asli dependency ke bina, bina asli side effect ke test karna
+- [ ] `main` method hatana
+Why: Mock asli paisa kaatne ya email bhejne jaisa kaam nahi karta; jawab hum tay karte hain.
 :::
 
 ## Example
 
-Pehle `FeeMathTest` `assertEquals` se calculation aur `assertThrows` se error rule verify karta hai.
+Ab chhota program dekho. Yeh JUnit-Mockito wali soch bina library ke dikhata hai: nakli gateway aur result ka check.
 
-```java
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+```java MiniTestDemo.java run
+interface Gateway {
+    String charge(int amount);
+}
 
-import org.junit.jupiter.api.Test;
-
-class FeeMathTest {
-    @Test
-    void twoPlusTwoIsFour() {
-        // expected value comes first, then the actual sum
-        assertEquals(4, 2 + 2);
+class StubGateway implements Gateway {
+    public String charge(int amount) {
+        return "charged:" + amount;
     }
+}
 
-    @Test
-    void zeroIsRejected() {
-        // assertThrows passes only when fee throws that type
-        assertThrows(IllegalArgumentException.class, () -> fee(0));
-    }
+class FeeService {
+    private final Gateway gateway;
+    FeeService(Gateway gateway) { this.gateway = gateway; }
+    String pay(int amount) { return gateway.charge(amount); }
+}
 
-    static int fee(int amount) {
-        if (amount < 1) {
-            throw new IllegalArgumentException("fee");
+public class MiniTestDemo {
+    public static void main(String[] args) {
+        // chhota program, output neeche hai
+        FeeService service = new FeeService(new StubGateway());
+        String result = service.pay(500);
+        if ("charged:500".equals(result)) {
+            System.out.println("PASS");
+        } else {
+            System.out.println("FAIL: " + result);
         }
-        return amount;
     }
 }
 ```
-
-Ab `MailTest` strict stubs (`@ExtendWith(MockitoExtension.class)`) aur **Arrange–Act–Assert** ke saath full `@Mock` aur `doReturn(...).when(...)` wala partial `Mockito.spy` dono dikhata hai.
-
-```java
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.doReturn;
-import static org.mockito.Mockito.spy;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-
-@ExtendWith(MockitoExtension.class)
-class MailTest {
-    @Mock
-    Mailer mailer;
-
-    @Test
-    void sendRecordsTheName() {
-        // Arrange
-        when(mailer.fee()).thenReturn(40);
-        // Act
-        int charged = mailer.fee();
-        mailer.send("Meera");
-        // Assert
-        assertEquals(40, charged);
-        verify(mailer).send("Meera");
-    }
-
-    @Test
-    void spyOverridesOnlyStubbedMethod() {
-        // Arrange: spy wraps a real FeeCalculator; doReturn avoids calling real baseFee()
-        FeeCalculator spyCalc = spy(new FeeCalculator());
-        doReturn(10).when(spyCalc).baseFee();
-        // Act
-        int total = spyCalc.totalWithTax(5);
-        // Assert: real totalWithTax ran, using stubbed baseFee() = 10
-        assertEquals(15, total);
-    }
-}
-
-interface Mailer {
-    int fee();
-    void send(String name);
-}
-
-class FeeCalculator {
-    int baseFee() {
-        throw new IllegalStateException("hits live pricing table");
-    }
-
-    int totalWithTax(int tax) {
-        return baseFee() + tax;
-    }
-}
-```
-
-Dono dependencies ko `pom.xml` mein `<scope>test</scope>` mein rakhein:
-
-```xml
-<dependency>
-  <groupId>org.junit.jupiter</groupId>
-  <artifactId>junit-jupiter</artifactId>
-  <version>5.11.4</version>
-  <scope>test</scope>
-</dependency>
-<dependency>
-  <groupId>org.mockito</groupId>
-  <artifactId>mockito-junit-jupiter</artifactId>
-  <version>5.14.2</version>
-  <scope>test</scope>
-</dependency>
-```
-
-**Expected output**
 
 ```output
-Tests run: 4, Failures: 0
+PASS
 ```
 
-Test suite chalane par upar dikhaye gaye chaaron `@Test` methods (`FeeMathTest` mein 2 aur `MailTest` mein 2) zero failures ke saath pass hote hain.
+Har line ka matlab:
 
-### Khud try karo
-
-`assertEquals(2 + 2, 4)` likhne se failure message mein kya ulta hota hai, aur `when(mailer.send("Meera"))` invalid kyun hai?
-
-:::answer
-`2 + 2` pehle rakhne se failure message ulta ho jaata hai aur actual value "expected" ki tarah dikhti hai. `send` `void` return karta hai, isliye `when()` us par return value stub nahi kar sakta—uski jagah `verify(mailer).send("Meera")` use karein.
-:::
+- `interface Gateway { String charge(int amount); }` — gateway ka rule: `charge` method hoga.
+- `class StubGateway implements Gateway` — yeh nakli gateway hai. Asli paisa nahi kaatta.
+- `return "charged:" + amount;` — nakli jawab tay hai: `charged:` ke saath amount.
+- `class FeeService` — yahi asli class hai jiska test ho raha hai.
+- `FeeService(Gateway gateway) { this.gateway = gateway; }` — gateway bahar se diya jata hai, isliye nakli bhi de sakte hain.
+- `String pay(int amount) { return gateway.charge(amount); }` — service gateway ko bulaati hai.
+- `FeeService service = new FeeService(new StubGateway());` — asli service, nakli gateway ke saath bani.
+- `String result = service.pay(500);` — Act: kaam chalaya, result mila.
+- `if ("charged:500".equals(result))` — Assert: result ummeed se milaya. Letters compare hue, isliye `equals` use hua.
+- `System.out.println("PASS");` — result sahi hai, isliye `PASS` print hua.
 
 :::check
-Q: JUnit 5 mein `assertEquals(expected, actual)` mein arguments ka sahi order kya hai?
-- [ ] `(actual, expected)`
-- [x] `(expected, actual)`
-- [ ] Order se koi farq nahi padta
-Why: Pehle expected aur baad mein actual dene par fail hone wale test ka error message sahi dikhta hai (`expected: <X> but was: <Y>`).
+Q: JUnit 5 me `assertEquals` ke argument ka sahi order kya hai?
+- [ ] `assertEquals(actual, expected)`
+- [x] `assertEquals(expected, actual)`
+- [ ] Order se farak nahi padta
+Why: Pehle expected, phir actual likhne se fail message sahi padha jata hai.
 :::
 
 ## Common mistakes
 
-- `assertEquals(expected, actual)` mein `expected` aur `actual` ko palat dena, jisse failure messages ulte print hote hain.
-- Test class par `@ExtendWith(MockitoExtension.class)` lagana bhool jaana, jisse `@Mock` fields `null` reh kar `NullPointerException` deti hain.
-- `assertThrows` mein `() -> fee(0)` lambda ke bajay seedha `fee(0)` pass karna, jo type mismatch ke kaaran compile hi nahi hota kyunki `assertThrows` ko `Executable` chahiye.
-- `Mockito.spy` par `doReturn(...).when(spy).method()` ke bajay `when(spy.method()).thenReturn(...)` likhna, jisse stubbing se pehle asli method chal jaati hai.
-- Mock se aane wale `0` ya `null` ko code ka bug samajh lena, jabki aap sirf `when(...).thenReturn(...)` lagana bhool gaye the.
+- Jis class ka test hai, usi ko mock karna. Phir asli code test hi nahi hoga.
+- `@ExtendWith(MockitoExtension.class)` bhool jana. `@Mock` field `null` reh jayega.
+- `assertThrows` me lambda ki jagah seedha method bula lena. Error pehle hi aa jayega.
+- `assertEquals` ka order ulta likhna. Fail message ulta samajh aayega.
+- String ko `==` se compare karna. Letters ke liye `equals` use karo.
 
 ## Summary
 
-- `@Test` methods ko **AAA (Arrange–Act–Assert)** mein likhein aur `assertEquals(expected, actual)` mein expected value pehle rakhein.
-- `assertThrows(IllegalArgumentException.class, () -> fee(0))` ko `Executable` lambda chahiye; seedha `fee(0)` likhna compile-time type error deta hai.
-- `@ExtendWith(MockitoExtension.class)` `@Mock` fields initialize karta hai aur **strict stubs** enforce karta hai (unused stubs par `UnnecessaryStubbingException` aur galat arguments ke saath call par `PotentialStubbingProblem`).
-- `when(...).thenReturn(...)` return values stub karta hai, jabki `verify(mailer).send("Meera")` side-effect calls check karta hai.
-- `Mockito.spy` partial mocking ke liye asli object wrap karta hai—asli method chalne se bachane ke liye `doReturn(...).when(spy)` use karein.
+- JUnit test chalata hai aur `assertEquals` jaise check se result milata hai.
+- Test AAA me likho: Arrange, Act, Assert.
+- Mockito dependency ka nakli mock banata hai; stubbing se jawab sikhate hain.
+- `verify` bulaava check karta hai, assert result check karta hai.
+- Dependency mock karo, test wali class kabhi nahi.
 
 ## Practice
 
-1. `assertEquals(4, 2 + 2)` pass kyun hota hai, aur `4` pehle kyun aata hai?
+1. Khud try karo: `assertEquals(expected, actual)` naam ka chhota helper banao jo `equals` se compare karke `PASS` ya `FAIL` print kare. Use `"Java"` aur `"Ja" + "va"` par chalao.
 
 :::answer
-`2 + 2` `4` ke barabar hai. Expected value (`4`) pehle pass karne se failure messages sahi rehte hain (`expected: <4> but was: <...>`).
-:::
+```java MiniAssert.java run
+public class MiniAssert {
+    static void assertEquals(String expected, String actual) {
+        if (expected.equals(actual)) {
+            System.out.println("PASS");
+        } else {
+            System.out.println("FAIL: expected " + expected + " but got " + actual);
+        }
+    }
 
-2. `MailTest` asli email kyun nahi bhejta, aur agar aap `when(...)` bhool jayein to `mailer.fee()` kya return karega?
+    public static void main(String[] args) {
+        // khud try wala program
+        assertEquals("Java", "Ja" + "va");
+    }
+}
+```
 
-:::answer
-`mailer` ek Mockito `@Mock` hai, isliye `send("Meera")` sirf `verify()` ke liye invocation record karta hai. `when(mailer.fee()).thenReturn(40)` ke bina Mockito `int` ke liye default `0` return karta hai.
+```output
+PASS
+```
+
+Dono string ke letters ek jaise hain, isliye `equals` `true` aaya aur `PASS` print hua. `==` hota to alag object par fail ho sakta tha.
 :::
 
 :::fix
-Task: Mini test runner ke `assertEquals` helper mein `String` comparison bug theek karo taaki stubbed gateway test `PASS` print kare.
-Hint: `if (expected != actual)` reference check karta hai; value equality ke liye `if (!Objects.equals(expected, actual))` likho.
-Why: `!=` heap references compare karta hai isliye `new String("PAID:40")` par jhootha `AssertionError` phenkta hai, jabki `Objects.equals` null-safe value equality check karta hai.
+Task: Mini test runner ke `assertEquals` ka string comparison bug theek karo taaki `PASS` print ho.
+Hint: `expected == actual` ki jagah `expected.equals(actual)` likho.
+Why: `==` reference compare karta hai. Letters ek jaise hone par bhi alag object par `false` aata hai.
 Expected: PASS
 Code:
-import java.util.Objects;
-
-public class FixMiniAssert {
-  interface Gateway {
-    String charge(int fee);
-  }
-
+public class FixAssert {
   static void assertEquals(String expected, String actual) {
-    if (expected != actual) {
-      throw new AssertionError("expected " + expected + " but was " + actual);
+    if (expected == actual) {
+      System.out.println("PASS");
+    } else {
+      System.out.println("FAIL");
     }
   }
-
   public static void main(String[] args) {
-    Gateway stub = fee -> new String("PAID:" + fee);
-    assertEquals("PAID:40", stub.charge(40));
-    System.out.println("PASS");
+    assertEquals("charged:500", "charged:" + 500);
   }
 }
 :::
@@ -254,31 +181,19 @@ public class FixMiniAssert {
 ## Interview Q&A
 
 :::qa
-assertEquals aur assertThrows mein kya farak hai?
+JUnit aur Mockito ka kaam kaise banta hai?
 ---
-`assertEquals(expected, actual)` verify karta hai ki returned value expected se match kare, jabki `assertThrows(ExceptionClass, () -> ...)` lambda chalaata hai aur expected exception type throw na hone par fail ho jaata hai.
+JUnit test chalata hai aur result check karta hai. Mockito dependency ka nakli mock deta hai, taaki asli paisa ya email na jaye.
 :::
 
 :::qa
-MockitoExtension ke bina @Mock field null kyun rehta hai, aur strict stubs kya hain?
+`assertThrows` me lambda kyun dete hain?
 ---
-`@Mock` sirf field ko mark karta hai; `@ExtendWith(MockitoExtension.class)` har test se pehle mocks inject karta hai aur default mein strict stubbing chalu rakhta hai, jo unused stubs par `UnnecessaryStubbingException` aur stubbed method ko galat arguments se call karne par `PotentialStubbingProblem` throw karke test fail kar deta hai.
+Taaki JUnit khud code chalaye aur error pakde. Seedha bulaane par error `assertThrows` tak pahunchega hi nahi.
 :::
 
 :::qa
-Mockito.spy @Mock se kaise alag hai, aur spy ke saath doReturn().when(spy) kyun behtar hai?
+Assert aur verify me kya farak hai?
 ---
-`@Mock` har method fake karta hai, jabki `Mockito.spy` asli object ko wrap karta hai taaki unstubbed methods asli code chalayein. `doReturn(val).when(spy).method()` isliye safer hai kyunki `when(spy.method())` stub karne se pehle asli method call kar deta hai.
+Assert result check karta hai, jaise value kya aayi. Verify bulaava check karta hai, jaise method kitni baar bulaaya gaya.
 :::
-
-:::qa
-Mockito mock par unstubbed method call karne se kya hota hai?
----
-Mockito smart defaults return karta hai: numbers ke liye `0`, `boolean` ke liye `false`, `List`/`Set`/`Map` ke liye empty collections (`[]`, `{}`), `Optional` ke liye `Optional.empty()`, aur baaki objects ke liye `null`. Agar test mein achanak default value dikhe, to check karein ki aap `when(...).thenReturn(...)` stub lagana to nahi bhool gaye.
-:::
-
-### Interview me ye bolo:
-
-- "Unit tests ko AAA (*Arrange, Act, Assert*) mein likhte hain—JUnit 5 assertions check karta hai aur Mockito DB/API dependencies ko mock karta hai."
-- "`assertThrows` mein `() ->` lambda dena zaroori hai kyunki direct method call dene par `Executable` type mismatch se code compile hi nahi hota."
-- "`MockitoExtension` strict stubs enforce karke unused stubs (`UnnecessaryStubbingException`) aur wrong-argument stub calls (`PotentialStubbingProblem`) pakadta hai, aur partial mock `spy` par real call rokne ke liye `doReturn(...).when(spy)` lagate hain."

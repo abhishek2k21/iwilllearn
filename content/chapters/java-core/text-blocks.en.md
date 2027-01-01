@@ -13,43 +13,27 @@ interview:
 
 ## Why it matters
 
-A poem on a poster is written exactly as it looks, not assembled line by line from strips. A text block is that poster: multi-line text appears in the code just as it is, without quotes and `\n` on every line.
+If you write many lines of text in the old way, on every line a quote, `\n`, and `+` have to be put. If even one is missed, the text spoils. In a text block, write the text just as it is.
 
-If you have ever tried embedding a 5-line SQL query or a JSON payload in classic Java, you know the pain: `"{\n" + "  \"name\": \"Meera\"\n" + "}"`. Every quote has to be escaped with `\"`, every newline needs `\n`, and one missing `+` breaks the whole block. Java 15 text blocks let you paste multi-line SQL, JSON, or HTML straight into your source file with zero quote-escaping clutter.
+### First, these 3 things
+
+- `String` holds text, like `"Meera"`.
+- `\n` means a new line. In the old way, this had to be written at the end of every line.
+- `System.out.print` does not give a new line. `println` gives a new line after printing.
 
 ## Definition
 
-A **text block** is a multi-line `String` literal that opens with `"""` followed immediately by a newline and closes with `"""`.
-
-At compile time, `javac` strips the shared leading whitespace—called **incidental indentation**—so your code stays neatly indented inside methods without putting extra spaces into the actual `String`. Text blocks produce ordinary immutable `String` objects, do **not** interpolate variables (`$name` and `{name}` stay literal text), and include a trailing `\n` whenever the closing `"""` sits on its own line.
+A text block is a way to write a `String` of many lines. It starts with `"""` and ends at `"""`. After the starting `"""`, giving a new line is necessary. Text cannot be started on that same line.
 
 ## How it works
 
-### How the compiler strips incidental indentation
+In code, a text block is written towards the inside, so the code looks clean. Those left spaces do not become part of the text. The compiler removes the common left space in all lines. This is called incidental indentation. Incidental means that space which is only for making the code look clean, not for the text.
 
-Here is the exact rule `javac` uses to decide how many spaces to chop off from the left. It looks at every non-blank content line *and* the closing `"""` line, finds the smallest common leading indentation, and strips that exact prefix from every line.
+The place of the closing `"""` decides how much space will be cut. Keep the closing `"""` level with the text and the left space will be cut. Take it more to the left and space will remain in the text. If extra space is needed in some line, write that line more inside; that space will remain.
 
-```java
-String sql = """
-        select name
-        from card
-        """; // closing """ is at column 8, matching the content -> 0 leading spaces!
-```
+At the end of a text block, one new line comes by itself, because after the last line the closing `"""` is on a new line. The compiler removes spaces at the end of a line. If a fixed space is needed, write `\s`.
 
-Now notice what happens if you move that closing `"""` all the way left to column `0`: suddenly the common prefix drops to `0` spaces, so all 8 spaces of your method's indentation end up inside `sql`! Aligning the closing `"""` with your content keeps the output clean, and never mixing tabs and spaces in that margin prevents surprises.
-
-Also watch the last line: when `"""` sits on its own line, there is a real `\n` right before it. That's why calling `System.out.print(sql)` prints two clean lines, whereas `System.out.println(sql)` adds a second newline and leaves a blank line underneath.
-
-### Text blocks vs. escaped strings vs. files
-
-| | Text block | Escaped string | File on disk |
-| --- | --- | --- | --- |
-| What it is | Multi-line `String` literal | Single-line `String` with `\n` | Persistent bytes on disk |
-| Syntax | `""" ... """` | `"select name\n"` | `Files.writeString` |
-| When to use | Fixed SQL, JSON, HTML | Short single-line messages | User data saved across runs |
-| Common pitfall | Expecting `$var` interpolation | Missing `\"` or `\n` escapes | Concatenating raw user input into SQL |
-
-Keep text blocks for static multi-line templates in source code. When you need runtime values inside them, pass them through `.formatted(...)` or SQL prepared-statement parameters—never glue raw user input into a SQL text block with `+`.
+A text block is useful for SQL, JSON, and HTML. If values have to be filled, use `.formatted(...)`. But in SQL, joining a user's value directly is not safe. Use a prepared statement there.
 
 :::check
 Q: What must immediately follow the opening `"""` of a Java text block?
@@ -59,57 +43,45 @@ Q: What must immediately follow the opening `"""` of a Java text block?
 Why: Text block syntax requires a line break after the opening `"""` delimiter.
 :::
 
+|  | Text block | Normal `String` |
+| --- | --- | --- |
+| Many lines | They can be written directly | `\n` has to be joined |
+| One quote `"` | It works directly | `\"` has to be written |
+| Left space | The compiler removes the common space | What is written stays as it is |
+| Work | Long text like SQL, JSON, and HTML | Short, one-line text |
+
 ## Example
 
-First, write a two-line SQL query with clean alignment and print it with `System.out.print`.
+Now look at the full program. The text is of two lines and at the end the count of lines printed.
 
-```java SqlBlock.java run
-public class SqlBlock {
+```java TextBlockDemo.java run
+public class TextBlockDemo {
     public static void main(String[] args) {
-        // incidental indent is removed
-        String sql = """
-                select name
-                from card
+        // text block me do line ka message hai
+        String message = """
+                Name: Meera
+                Score: 86
                 """;
-        System.out.print(sql);
+        System.out.print(message);
+        System.out.println(message.lines().count());
     }
 }
 ```
 
-**Expected output**
-
 ```output
-select name
-from card
+Name: Meera
+Score: 86
+2
 ```
 
-Next, write a JSON snippet without escaping inner double quotes.
+What each line means:
 
-```java JsonBlock.java run
-public class JsonBlock {
-    public static void main(String[] args) {
-        // the closing quotes sit on their own line
-        String json = """
-                {"name":"Meera"}
-                """;
-        System.out.print(json);
-    }
-}
-```
-
-**Expected output**
-
-```output
-{"name":"Meera"}
-```
-
-### Try it yourself
-
-Two content lines, `select name` and `from card`, align with the closing `"""`. What is printed, and do the lines start with spaces?
-
-:::answer
-`select name` followed by `from card`, with no leading spaces because the shared incidental indentation is stripped at compile time.
-:::
+- `String message = """` — the text block started. After this, a new line is necessary.
+- `Name: Meera` — the first line. The left spaces are for the code; they will not go into the text.
+- `Score: 86` — the second line.
+- `""";` — the text block closed. From its place it was decided that the left space will be cut.
+- `System.out.print(message);` — both lines printed. At the end of the text, a new line is already there.
+- `System.out.println(message.lines().count());` — `lines()` breaks the text into lines, `count()` gives the count. The count `2` printed.
 
 :::check
 Q: How does Java handle common leading indentation inside a text block?
@@ -121,31 +93,43 @@ Why: Shifting the closing `"""` controls how much shared left indentation the co
 
 ## Common mistakes
 
-- Expecting variable interpolation like `$name` or `{name}` inside `""" ... """`—Java leaves them as literal characters, so use `.formatted(...)` or prepared statements.
-- Placing the closing `"""` at column `0`, which pulls your method's indentation into the final `String`.
-- Mixing tabs and spaces in the leading margin, which throws off the compiler's indentation stripping.
-- Calling `println` on a block whose closing `"""` is on its own line, which appends a second `\n` and prints an unintended blank line.
+- Writing text on the line of the starting `"""` itself. After it, a new line is necessary.
+- Keeping the closing `"""` too far left. Extra space will come in the text.
+- Trusting spaces at the end of a line. They get cut. If a fixed space is needed, write `\s`.
+- Joining a user's value directly in a text block in SQL. Use a prepared statement.
 
 ## Summary
 
-- A text block opens with `"""` + newline and closes with `"""`, producing a standard immutable `String`.
-- Shared incidental indentation up to the closing `"""` (and least-indented line) is stripped automatically.
-- Inner double quotes (`"`) do not need escaping inside a text block.
-- Text blocks do not interpolate variables (`$x`, `{x}`); pass runtime values from outside.
-- Placing the closing `"""` on its own line includes a trailing newline (`print` avoids an extra blank line).
+- A text block starts with `"""` and ends at `"""`.
+- After the starting `"""`, a new line is necessary.
+- The compiler removes the common left space. The place of the closing `"""` decides this.
+- At the end, one new line comes by itself.
+- It is useful for many lines of text like SQL, JSON, HTML.
 
 ## Practice
 
-1. A text block contains `select name` and `from card` aligned with the closing `"""`, and is printed with `System.out.print`. What is output, and why are there no leading spaces?
+1. Try it yourself: write a two-line address in a text block, first line city, second line state. Print it.
 
 :::answer
-`select name` then `from card`. The shared incidental indentation is removed at compile time, and `print` uses the block's trailing newline without adding an extra blank line.
-:::
+```java MyTextBlock.java run
+public class MyTextBlock {
+    public static void main(String[] args) {
+        // khud try: address text block me hai
+        String address = """
+                Patna
+                Bihar
+                """;
+        System.out.print(address);
+    }
+}
+```
 
-2. A text block's single content line is `{"name":"Meera"}`. What is printed, and does `{name}` get replaced?
+```output
+Patna
+Bihar
+```
 
-:::answer
-`{"name":"Meera"}`. `{name}` is not replaced because Java text blocks do not perform variable interpolation.
+Both lines printed without left space, because the common space was cut.
 :::
 
 :::fix
@@ -165,31 +149,19 @@ public class FixTextBlock {
 ## Interview Q&A
 
 :::qa
-Which indentation does a text block remove?
+What is a text block?
 ---
-It removes incidental indentation—the leading whitespace shared by all non-blank content lines and the closing `"""` delimiter. Any line indented further right keeps its extra spaces.
+A way to write a `String` of many lines. It starts with `"""` and after it a new line is necessary.
 :::
 
 :::qa
-Why use print instead of println on a block ending with a newline?
+What happens to the left space?
 ---
-When the closing `"""` is on its own line, the text block already ends with `\n`. Using `println` appends a second newline, producing an extra blank line.
+The compiler removes the common left space. The place of the closing `"""` decides how much space will be cut.
 :::
 
 :::qa
-Does a text block interpolate variables?
+Where is a text block useful?
 ---
-No. Text blocks are plain `String` literals. Use `String.formatted(...)` or prepared statement parameters for dynamic values, and never concatenate untrusted input into SQL text blocks.
+In many lines of text like SQL, JSON, and HTML. To fill values, `.formatted(...)` is used.
 :::
-
-:::qa
-Why must the opening """ be followed by a newline?
----
-Java requires a line terminator immediately after the opening `"""` so the content block starts cleanly on the next line; putting content on the opening line is a compile error.
-:::
-
-### Say this in the interview:
-
-- "Text blocks (`"""`) preserve multi-line JSON, SQL, and HTML cleanly without manual `\n` concatenations or escaped double quotes."
-- "Java strips incidental indentation using the leftmost non-blank line—including the closing `"""` line—so shifting the closing delimiter left adds leading spaces."
-- "A text block still compiles to a regular `java.lang.String`, supporting `.formatted(...)` and every standard `String` method."

@@ -14,45 +14,29 @@ interview:
 
 ## Why it matters
 
-Ordering a thali, you name each item one by one: two rotis, sabzi with less chilli, no raita. The counter notes everything and only then prepares the full plate. The builder pattern works the same way: each setting is a named step, and `build()` creates the final object.
+If many values have to be given in one line in a constructor, the order goes wrong. `new Label("cheese", "medium")` will also compile, because both are `String`. In a Builder, every value is given with a name; there is no place for a mistake.
 
-Suppose a constructor takes two `String` values: `new Label("medium", "cheese")`. If someone accidentally swaps them and writes `new Label("cheese", "medium")`, Java compiles it happily without a single warning—and your app silently prints `"cheese medium"`.
+### First, these 3 things
 
-That bug happens because positional arguments force you to memorize parameter order. A builder replaces those blind positions with named methods like `.size("medium").cheese("cheese").build()`, so every value announces what it is right at the call site.
+- A constructor gives values at the time of making an object.
+- The value of a `final` field is set once, then it does not change.
+- `this` means this very object.
 
 ## Definition
 
-The **Builder** pattern constructs an object step by step using named setter methods, and then returns the finished result when you call `build()`.
-
-Each setter (`size(...)`, `cheese(...)`) saves its field on the builder object and returns `this`—a reference to the builder itself—so the next method can chain right after it. Until you call `build()`, you are still holding the builder, not the final object. And because `build()` does the final assembly, the order in which you call the setters does not change the output.
+The Builder pattern makes an object step by step. Every setting happens with a named method, like `.size("large")`. Every method returns `this`, so calls can join one after another. This is called chaining. At the end, `build()` gives the real object.
 
 ## How it works
 
-### Why setters return `this` and why `build()` matters
+Default values stay inside the builder. Default means a value decided beforehand. Here size is `medium` and cheese is `false`. Write only what has to change; the rest will stay default.
 
-Trace the types in this chain:
+Every setter method does `return this;`. `this` is that same builder. So `.size("large").cheese(true)` can run in one line. If some method returns `null`, a `NullPointerException` will come on the next call.
 
-```java
-String line = new LabelBuilder()
-    .size("medium")   // returns LabelBuilder (this)
-    .cheese("cheese") // returns LabelBuilder (this)
-    .build();         // assembles and returns final String
-```
+`build()` is the one place where the check is put. If size is empty, the error is thrown here itself. A wrong object is not made at all. The fields of the real `Label` are `final`, so after being made, the value will not change.
 
-Because `size("medium")` returns `this` (the same `LabelBuilder` instance), you can immediately dot-call `.cheese("cheese")` on it. Then `.build()` takes both stored fields and returns `size + " " + cheese`.
+If you forget `build()`, the builder will stay in hand, not the `Label`. The compiler will see the type and give an error.
 
-Three neat consequences follow from this design. First, if you forget `.build()` at the end, the expression evaluates to `LabelBuilder`, not `String`—so the compiler catches it right away if you try to pass it where a `String` is expected. Second, calling `.cheese("cheese").size("medium").build()` gives the exact same `"medium cheese"`, because `build()` controls the assembly order. Third, `build()` acts as a validation gate: checking `size == null || size.isBlank()` (and `cheese`) and throwing `IllegalArgumentException` guarantees a caller never silently gets `"null cheese"` when a required setter is skipped.
-
-### Builder vs positional constructor
-
-| | Builder | Positional constructor |
-| --- | --- | --- |
-| What it is | Named fluent setters + `build()` | All arguments in one positional call |
-| Syntax | `.size("medium").cheese("cheese").build()` | `new Label("medium", "cheese")` |
-| When to use | Multiple fields of the same type or optional fields | Few arguments with distinct types |
-| Common pitfall | Forgetting `build()`, or skipping required fields | Swapping two `String` arguments silently |
-
-Reach for a **builder** whenever a class has multiple fields of the same type (especially `String` or `int`) or lots of optional parameters—like HTTP requests or config objects. If a class only needs 2 or 3 required fields with distinct types, a plain **constructor** is cleaner and less code.
+Builder is useful when values are many and many are optional. Optional means giving is not necessary. If there are only one or two necessary values, a constructor or record will stay clean. Builder is extra code there.
 
 :::check
 Q: What problem does the Builder pattern solve?
@@ -62,154 +46,88 @@ Q: What problem does the Builder pattern solve?
 Why: A builder lets callers set optional fields by name (`.timeout(500).retries(3).build()`) cleanly and safely.
 :::
 
+|  | Builder | Constructor |
+| --- | --- | --- |
+| Giving values | With a name, like `.size("large")` | The order has to be remembered |
+| Optional value | The default stays | Every value has to be given, or make a separate constructor |
+| Checks | At one place, in `build()` | They have to be written in the constructor |
+| When it is right | Many values, some of them optional | There are one or two necessary values |
+
 ## Example
 
-First, chain `size("medium")` and `cheese("cheese")` and finalize with `build()`.
+Now look at the full program. In the first label both values were given; in the second nothing was given, the default ran.
 
-```java DeskLabel.java run
-public class DeskLabel {
+```java BuilderDemo.java run
+public class BuilderDemo {
+    static class Label {
+        private final String size;
+        private final boolean cheese;
+
+        private Label(Builder builder) {
+            this.size = builder.size;
+            this.cheese = builder.cheese;
+        }
+
+        public String toString() {
+            return size + (cheese ? " cheese" : " plain");
+        }
+
+        static class Builder {
+            private String size = "medium";
+            private boolean cheese = false;
+
+            Builder size(String size) {
+                this.size = size;
+                return this;
+            }
+
+            Builder cheese(boolean cheese) {
+                this.cheese = cheese;
+                return this;
+            }
+
+            Label build() {
+                if (size == null || size.isBlank()) {
+                    throw new IllegalStateException("size zaroori hai");
+                }
+                return new Label(this);
+            }
+        }
+    }
+
     public static void main(String[] args) {
-        // builder stores size and cheese, then joins the two words
-        String line = new LabelBuilder().size("medium").cheese("cheese").build();
-        System.out.println(line);
-    }
-}
-
-class LabelBuilder {
-    private String size;
-    private String cheese;
-
-    LabelBuilder size(String size) {
-        this.size = size;
-        return this;
-    }
-
-    LabelBuilder cheese(String cheese) {
-        this.cheese = cheese;
-        return this;
-    }
-
-    String build() {
-        if (size == null || size.isBlank()) {
-            throw new IllegalArgumentException("size is required");
-        }
-        if (cheese == null || cheese.isBlank()) {
-            throw new IllegalArgumentException("cheese is required");
-        }
-        return size + " " + cheese;
+        // Builder se naam ke saath value do, phir build karo
+        Label first = new Label.Builder().size("large").cheese(true).build();
+        Label second = new Label.Builder().build();
+        System.out.println(first);
+        System.out.println(second);
     }
 }
 ```
-
-**Expected output**
 
 ```output
-medium cheese
+large cheese
+medium plain
 ```
 
-Each setter stores its value and returns `this`, and `build()` returns `"medium cheese"`.
+What each line means:
 
-Next, flip the order—call `cheese("cheese")` before `size("medium")`—and see that `build()` still formats `size` first.
-
-```java CheeseFirst.java run
-public class CheeseFirst {
-    public static void main(String[] args) {
-        // cheese is set first; build still joins size, a space, then cheese
-        String line = new LabelBuilder().cheese("cheese").size("medium").build();
-        System.out.println(line);
-    }
-}
-
-class LabelBuilder {
-    private String size;
-    private String cheese;
-
-    LabelBuilder size(String size) {
-        this.size = size;
-        return this;
-    }
-
-    LabelBuilder cheese(String cheese) {
-        this.cheese = cheese;
-        return this;
-    }
-
-    String build() {
-        if (size == null || size.isBlank()) {
-            throw new IllegalArgumentException("size is required");
-        }
-        if (cheese == null || cheese.isBlank()) {
-            throw new IllegalArgumentException("cheese is required");
-        }
-        return size + " " + cheese;
-    }
-}
-```
-
-**Expected output**
-
-```output
-medium cheese
-```
-
-Setter call order does not matter because `build()` always joins `size + " " + cheese`.
-
-Finally, verify what happens when a caller forgets to set `size` before calling `build()`: validation rejects the incomplete object instead of returning `"null cheese"`.
-
-```java MissingSizeLabel.java run
-public class MissingSizeLabel {
-    public static void main(String[] args) {
-        // build() rejects missing required fields instead of returning "null cheese"
-        try {
-            String line = new LabelBuilder().cheese("cheese").build();
-            System.out.println(line);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Rejected: " + e.getMessage());
-        }
-    }
-}
-
-class LabelBuilder {
-    private String size;
-    private String cheese;
-
-    LabelBuilder size(String size) {
-        this.size = size;
-        return this;
-    }
-
-    LabelBuilder cheese(String cheese) {
-        this.cheese = cheese;
-        return this;
-    }
-
-    String build() {
-        if (size == null || size.isBlank()) {
-            throw new IllegalArgumentException("size is required");
-        }
-        if (cheese == null || cheese.isBlank()) {
-            throw new IllegalArgumentException("cheese is required");
-        }
-        return size + " " + cheese;
-    }
-}
-```
-
-**Expected output**
-
-```output
-Rejected: size is required
-```
-
-Validating required fields inside `build()` catches missing or blank values right at object creation.
-
-### Try it yourself
-
-If you forget `build()`, what type do you hold, and what happens when `build()` runs if `size` was never set?
-
-:::answer
-Without `build()`, the expression has type `LabelBuilder` instead of `String` (compile error if passed as a `String`). If `size` was never set (or was blank), `build()` throws `IllegalArgumentException("size is required")` instead of returning `"null cheese"`.
-:::
+- `static class Label {` — the class of the real object.
+- `private final String size;` and `private final boolean cheese;` — after being made, the value will not change.
+- `private Label(Builder builder) {` — the constructor is private. From outside, `new Label(...)` will not be made directly; it will be made from the builder only.
+- `this.size = builder.size;` — the builder's value went into the label.
+- `return size + (cheese ? " cheese" : " plain");` — if cheese is there, `cheese` will join, otherwise `plain`.
+- `static class Builder {` — the making class, inside `Label`.
+- `private String size = "medium";` — the default size.
+- `Builder size(String size) { this.size = size; return this; }` — size was set and that same builder was got back, so the next call joins.
+- `Builder cheese(boolean cheese) { ... return this; }` — cheese was set, the builder was got back.
+- `Label build() {` — the last step.
+- `if (size == null || size.isBlank())` — if size is empty, throw an error. A wrong object will not be made.
+- `return new Label(this);` — the real label was made and given.
+- `new Label.Builder().size("large").cheese(true).build()` — the builder was made, size `large`, cheese `true`, then the label was made.
+- `new Label.Builder().build()` — nothing was set. The default ran: `medium`, no cheese.
+- `System.out.println(first);` — `large cheese` printed.
+- `System.out.println(second);` — `medium plain` printed.
 
 :::check
 Q: Why validate required fields inside `.build()`?
@@ -221,31 +139,64 @@ Why: `.build()` acts as one final gate that enforces invariants before returning
 
 ## Common mistakes
 
-- Forgetting `.build()` at the end of a long chain, which leaves you holding a `LabelBuilder` instead of the finished result.
-- Assuming that calling `cheese` before `size` will print `"cheese medium"`, forgetting that `build()` dictates the final format.
-- Slapping a builder onto a 1- or 2-field class where a simple constructor is cleaner and avoids extra boilerplate.
-- Skipping validation in `build()`, which leaves any unset field as `null` (`"null cheese"`).
+- Writing `return null;` in place of `return this;` in a setter method. A `NullPointerException` will come on the next call.
+- Forgetting `build()`. The builder will stay in hand, not the label. The compiler will give an error.
+- Putting checks in every setter. Keep the check at one place in `build()`; all values are seen there.
+- Making a builder even for one or two values. There a constructor or record is clean.
 
 ## Summary
 
-- The Builder pattern uses named fluent setters returning `this` so call sites are self-documenting.
-- Calling `build()` produces the final `String` (`"medium cheese"`); without `build()`, you hold `LabelBuilder`.
-- Setter order does not affect output order: `.cheese(...).size(...)` still produces `"medium cheese"`.
-- Builders prevent silent positional argument swaps when multiple fields share the same type (e.g., `String`).
-- Use a plain constructor when arguments are few and have distinct types.
+- Builder makes an object with named steps. A mistake of order does not happen.
+- Every setter returns `this`, so chaining runs.
+- Default values stay in the builder. Write only the changed value.
+- `build()` is the one place of checks. A wrong object is not made at all.
+- When there are many optional values, use Builder; otherwise a constructor or record.
 
 ## Practice
 
-1. After calling `size("medium")` and `cheese("cheese")`, what does `build()` print?
+1. Try it yourself: make a `Label` builder in which there is only size, default `medium`. Do `.size("small").build()` and print.
 
 :::answer
-`medium cheese`. The setters store both fields on `LabelBuilder`, and `build()` joins them with a space.
-:::
+```java MyBuilder.java run
+public class MyBuilder {
+    static class Label {
+        private final String size;
 
-2. Why does `new Label("cheese", "medium")` compile when both parameters are `String`, and how does a builder prevent it?
+        private Label(Builder builder) {
+            this.size = builder.size;
+        }
 
-:::answer
-Both parameters have type `String`, so swapping them is still type-valid. A builder uses named methods (`size`, `cheese`) so each argument's meaning is explicit at the call site.
+        public String toString() {
+            return size;
+        }
+
+        static class Builder {
+            private String size = "medium";
+
+            Builder size(String size) {
+                this.size = size;
+                return this;
+            }
+
+            Label build() {
+                return new Label(this);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        // khud try: size dekar Label banao
+        Label label = new Label.Builder().size("small").build();
+        System.out.println(label);
+    }
+}
+```
+
+```output
+small
+```
+
+`small` printed. Size was given with a name, so there is no place for a mistake of order.
 :::
 
 :::fix
@@ -284,31 +235,19 @@ public class FixLabelBuilder {
 ## Interview Q&A
 
 :::qa
-What problem does the Builder pattern solve over constructors?
+Which problem does Builder solve?
 ---
-It prevents positional argument swaps (especially with multiple `String` or optional fields) and avoids telescoping constructor overloads by providing named fluent setters returning `this` plus a final `build()` method.
+The problem of order going wrong in a constructor with many values. In a Builder, every value is given with a name.
 :::
 
 :::qa
-If cheese is set before size, what does build() return?
+Why does a setter return `this`?
 ---
-`"medium cheese"`. Each setter stores its field independently, and `build()` controls the final formatting (`size + " " + cheese`).
+So that the next call joins on that same builder. This is called chaining. With this, `.size("large").cheese(true).build()` runs in one line.
 :::
 
 :::qa
-What happens if you forget build(), or skip a required setter?
+What is the benefit of putting checks in `build()`?
 ---
-Forgetting `build()` leaves you with a `LabelBuilder` instead of `String`. Skipping a required setter causes `build()` to fail fast with `IllegalArgumentException` (or `IllegalStateException`) rather than silently producing `"null cheese"`.
+All values are seen at one place. On a wrong combination, the object is not made at all. So the mistake stops at `build()` itself, not later in the program.
 :::
-
-:::qa
-When is a plain constructor better than a builder?
----
-When a class has only 2–3 required arguments with distinct types, a plain constructor is simpler and avoids extra boilerplate.
-:::
-
-### Say this in the interview:
-
-- "The Builder pattern replaces error-prone telescoping constructors when an object has several optional or same-typed configuration fields."
-- "Always validate required fields and cross-field invariants inside `build()` so an incomplete builder throws immediately rather than producing corrupt state."
-- "Have `build()` construct an immutable target object (no public setters) so thread-safety holds after construction."

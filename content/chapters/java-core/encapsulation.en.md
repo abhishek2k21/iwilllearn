@@ -13,49 +13,27 @@ interview:
 
 ## Why it matters
 
-Jewellery sits locked inside a bank locker; you cannot just reach in, the door opens only after key and identity checks. Encapsulation works the same way: data stays locked in `private` fields, and outsiders can touch it only through checked methods.
+If anyone directly changes a bank account balance, there will be trouble: the balance can become negative, or money can be taken out without money. Encapsulation hides the field and lets changes happen only in the correct way.
 
-Suppose your `Wallet` class leaves `balance` as a `public` (or package-default) field. Anyone in your codebase can write `card.balance = -10;` and suddenly a prepaid wallet owes negative rupees. Putting an `if (rupees < 0)` check inside `main` does not save you either—the next teammate or API endpoint that touches `Wallet` will forget that check.
+### First, these 3 things
 
-You want the `Wallet` object itself to guard its own rules so invalid state can never sneak in, no matter who calls it. That is the job of **encapsulation**.
+- A field is a variable inside a class. An object field is reached with a dot, like `s1.name`.
+- A method is a named piece of code. `return` sends the answer back.
+- `if` checks a condition. `&&` means both conditions must be `true`.
 
 ## Definition
 
-**Encapsulation** is the practice of locking an object's data behind `private` fields and routing every read and write through controlled methods that enforce your rules.
-
-Making a field `private` means only code inside that exact class (and nested classes inside the same top-level class, called nestmates) can touch it directly. (Access modifiers are covered in detail in ch26—just remember the name for now.) Constructors and mutator methods then act as gatekeepers, rejecting or clamping bad values before they ever reach the field.
+Encapsulation means: keep the field `private`, so no one from outside can change it directly. `private` means it will be used only inside that class. For outsiders, give methods: a getter method to see the value, and a method to change the value that first checks whether the change is correct or not.
 
 ## How it works
 
-### Why `private` alone is not enough—validation is the real guard
+After writing `private int balance;`, `acc.balance = -500;` will not work. Java will give an error. Only methods inside the class can change the balance.
 
-A very common mistake is making `marks` `private` and then writing a blind setter `void setMarks(int marks) { this.marks = marks; }`. Think about it: if your setter accepts `140` or `-5` without checking, what did `private` actually protect? Nothing—it just added extra typing.
+To see the value, there is the `getBalance()` method. Its name starts with `get`, so it is called a getter. It only gives the value back; it does not change it.
 
-Real encapsulation puts the invariant check inside **every** write path, including the constructor:
+Methods that change the value put checks. In `deposit`, the check is that the amount is bigger than `0`. In `withdraw`, there are two checks: the amount is bigger than `0`, and not more than the balance. If a wrong amount comes, nothing happens; the balance stays safe.
 
-```java
-Wallet(int opening) {
-    this.balance = Math.max(0, opening); // clamp negative opening balance
-}
-
-void add(int rupees) {
-    if (rupees < 0) return;                  // reject negative top-up
-    balance = Math.addExact(balance, rupees); // throw ArithmeticException on int overflow
-}
-```
-
-Depending on what the caller needs, you can either ignore bad input silently (like `Wallet.add` returning early) or return a `boolean` (like `Subject.setMarks` returning `false`) so the caller knows the update was rejected. Also keep in mind that `private` is **class-scoped** (shared only with nestmates—nested classes inside the same top-level class), not file-scoped and not instance-scoped. Two consequences follow: even if `MessAccount` and `Wallet` sit as separate top-level classes in the same `.java` file, `MessAccount` cannot read or write `card.balance` directly; conversely, code *inside* `Wallet` **can** directly access `other.balance` on another `Wallet` instance (useful for copy constructors or transfers like `transferTo(Wallet other, int rupees)`).
-
-### Why getters stay safe with `int` and `String`, but not with `List`
-
-If a getter returns `int`, Java copies the number by value—changing the caller's copy cannot touch the object's field. Returning `String` is also safe because `String` is immutable. The trap is returning a mutable internal object like a `List` or `StringBuilder` directly: the caller can run `.add()` or `.clear()` on it and mutate your object's private state behind your back. Always return a copy or an unmodifiable view for mutable collections.
-
-| | Direct field access | `private` field + validated method |
-| --- | --- | --- |
-| Who can write | Any caller with a reference | Only the class itself via gatekeeper methods |
-| Example | `card.marks = 140;` succeeds silently | `paper.setMarks(140)` returns `false` |
-| State guarantee | None—any invalid value sticks | Invariants hold on every write |
-| Common pitfall | Putting checks only in `main` | Writing a blind setter (`marks = incoming`) |
+`public` is written before the methods. `public` means this method can run from outside. Field `private`, method `public` — this is the main rule of this chapter.
 
 :::check
 Q: Why does encapsulation make fields `private` and expose `public` getters/setters?
@@ -65,178 +43,76 @@ Q: Why does encapsulation make fields `private` and expose `public` getters/sett
 Why: Making fields `private` prevents direct outside mutation so setters can enforce invariants.
 :::
 
+| Thing | Work | Example |
+| --- | --- | --- |
+| `private` field | Does not change directly from outside | `private int balance;` |
+| Getter method | Only shows the value | `getBalance()` |
+| Changing method | First check, then change | `deposit(int amount)` |
+
 ## Example
 
-First, `Wallet` blocks direct writes with `private` and ignores negative `add()` calls.
+Now look at the full program. One wrong withdraw is also tried; it will not work.
 
-```java MessAccount.java run
-public class MessAccount {
-    public static void main(String[] args) {
-        // a negative add is ignored; the field is private
-        Wallet card = new Wallet(100);
-        card.add(40);
-        card.add(-10);
-        System.out.println(card.getBalance());
-    }
-}
-
-class Wallet {
+```java AccountDemo.java run
+class BankAccount {
     private int balance;
 
-    Wallet(int opening) {
-        if (opening < 0) {
-            opening = 0;
-        }
-        balance = opening;
+    BankAccount(int balance) {
+        this.balance = balance;
     }
 
-    void add(int rupees) {
-        if (rupees < 0) {
-            return;
-        }
-        balance = Math.addExact(balance, rupees);
-    }
-
-    int getBalance() {
+    public int getBalance() {
         return balance;
     }
+
+    public void deposit(int amount) {
+        if (amount > 0) {
+            balance = balance + amount;
+        }
+    }
+
+    public void withdraw(int amount) {
+        if (amount > 0 && amount <= balance) {
+            balance = balance - amount;
+        }
+    }
 }
-```
 
-**Expected output**
-
-```output
-140
-```
-
-`card` starts at `100`, `add(40)` brings it to `140`, and `add(-10)` hits `if (rupees < 0) return;` before `balance` is touched.
-
-Next, `Subject.setMarks` enforces the `0`–`100` range and returns `boolean` feedback.
-
-```java MarksCap.java run
-public class MarksCap {
+public class AccountDemo {
     public static void main(String[] args) {
-        // 140 is rejected and the stored marks stay 86; blank names throw IllegalArgumentException
-        Subject paper = new Subject("Meera");
-        System.out.println(paper.setMarks(86));
-        System.out.println(paper.setMarks(140));
-        System.out.println(paper.line());
-        try {
-            new Subject("  ");
-        } catch (IllegalArgumentException e) {
-            System.out.println("Invalid name rejected");
-        }
-    }
-}
-
-class Subject {
-    private String name;
-    private int marks;
-
-    Subject(String name) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("name must not be blank");
-        }
-        this.name = name;
-    }
-
-    boolean setMarks(int incoming) {
-        if (incoming < 0 || incoming > 100) {
-            return false;
-        }
-        marks = incoming;
-        return true;
-    }
-
-    String line() {
-        return name + " " + marks;
+        // chhota program, output neeche hai
+        BankAccount acc = new BankAccount(1000);
+        acc.deposit(500);
+        acc.withdraw(200);
+        acc.withdraw(5000);
+        System.out.println(acc.getBalance());
     }
 }
 ```
-
-**Expected output**
 
 ```output
-true
-false
-Meera 86
-Invalid name rejected
+1300
 ```
 
-`setMarks(86)` passes the range check and returns `true`, while `setMarks(140)` fails `incoming > 100`, returns `false`, and leaves `marks` at `86`. Notice `Subject(String name)` also guards its `String` field by throwing `IllegalArgumentException` if `name` is `null` or blank.
+What each line means:
 
-Finally, `Wallet`'s constructor clamps a negative opening balance to `0`, `add()` blocks `int` overflow with `Math.addExact`, and a same-class method (`transferTo`) can read `other.balance` directly on another `Wallet` instance.
-
-```java ClosedWallet.java run
-public class ClosedWallet {
-    public static void main(String[] args) {
-        // a negative opening is stored as 0; same-class methods can access other.balance
-        Wallet card = new Wallet(-50);
-        System.out.println(card.getBalance());
-        card.add(20);
-        System.out.println(card.getBalance());
-
-        Wallet spare = new Wallet(5);
-        spare.transferTo(card, 5);
-        System.out.println(card.getBalance() + " " + spare.getBalance());
-
-        try {
-            card.add(Integer.MAX_VALUE);
-        } catch (ArithmeticException e) {
-            System.out.println("Overflow blocked");
-        }
-    }
-}
-
-class Wallet {
-    private int balance;
-
-    Wallet(int opening) {
-        if (opening < 0) {
-            opening = 0;
-        }
-        balance = opening;
-    }
-
-    void add(int rupees) {
-        if (rupees < 0) {
-            return;
-        }
-        balance = Math.addExact(balance, rupees);
-    }
-
-    void transferTo(Wallet other, int rupees) {
-        if (rupees < 0 || rupees > balance) {
-            return;
-        }
-        balance -= rupees;
-        other.balance = Math.addExact(other.balance, rupees); // same-class private access
-    }
-
-    int getBalance() {
-        return balance;
-    }
-}
-```
-
-**Expected output**
-
-```output
-0
-20
-25 0
-Overflow blocked
-```
-
-Because the constructor clamps negatives, `add()` rejects negatives and uses `Math.addExact` to block `int` overflow (which would otherwise wrap negative), and `transferTo` guards `other.balance`, there is no path left that can push `balance` below `0`.
-
-### Try it yourself
-
-After `setMarks(86)` returns `true`, you call `setMarks(-1)` and then `line()`. What does `setMarks(-1)` return, and what does `line()` print?
-
-:::answer
-`setMarks(-1)` returns `false`, and `line()` still prints `Meera 86`. Because `-1 < 0`, the guard returns early without overwriting `marks`.
-:::
+- `class BankAccount {` — the bank account class starts.
+- `private int balance;` — the balance is `private`. It will not change directly from outside.
+- `BankAccount(int balance) {` — the constructor takes the starting balance.
+- `this.balance = balance;` — the parameter value goes into the field.
+- `public int getBalance() {` — the getter method. It can run from outside.
+- `return balance;` — the balance value is sent back.
+- `public void deposit(int amount) {` — the method to add money.
+- `if (amount > 0) {` — check: the amount must be positive.
+- `balance = balance + amount;` — if the check passes, the balance increases.
+- `public void withdraw(int amount) {` — the method to take out money.
+- `if (amount > 0 && amount <= balance) {` — two checks: the amount is positive and not more than the balance.
+- `balance = balance - amount;` — if both checks pass, the balance decreases.
+- `BankAccount acc = new BankAccount(1000);` — the account is made, balance `1000`.
+- `acc.deposit(500);` — `500` is added. The balance became `1500`.
+- `acc.withdraw(200);` — `200` is taken out. The balance became `1300`.
+- `acc.withdraw(5000);` — it is more than the balance, the check failed. Nothing changed.
+- `System.out.println(acc.getBalance());` — `1300` prints.
 
 :::check
 Q: If `setAge(int age)` starts with `if (age < 0) return;` and you call `setAge(-5)`, what happens to `age`?
@@ -248,32 +124,54 @@ Why: The guard clause returns early on invalid input, leaving the existing field
 
 ## Common mistakes
 
-- Making fields `private` and then generating blind getters and setters with zero validation—that gives you boilerplate without protection.
-- Putting validation checks only in `main` or a controller instead of inside the class itself, leaving other callers free to write bad data.
-- Returning a mutable `List`, array, or `StringBuilder` directly from a getter, allowing callers to mutate internal state without going through your methods.
-- Assuming separate top-level classes in the same `.java` file can access each other's `private` fields; `private` is scoped to the declaring class (and its nestmates—nested classes inside the same top-level class).
-- Validating numeric fields like `marks` while forgetting to validate `String` parameters, which allows `null` or blank names to slip in.
+- Not keeping the field `private`. Then anyone can write `acc.balance = -500;` and spoil the balance.
+- Changing the value inside the getter. A getter only gives the value; it does not change it.
+- Not putting a check in the method that changes the value. Without a check, a negative deposit or a bigger withdraw will happen.
 
 ## Summary
 
-- Keep mutable fields `private` so external code cannot bypass your class's rules.
-- Enforce validation in both constructors and mutator methods so invalid state can never be stored.
-- `private` without validation is just boilerplate—the invariant check is what actually protects your data.
-- Returning primitives (`int`) or immutable types (`String`) from getters is safe; return defensive copies for mutable objects.
-- `private` restricts access to the declaring class (and its nestmates—nested classes inside the same top-level class), not separate top-level classes in the same `.java` file; inside that class, methods can access `private` fields on other instances of the same class (e.g., `other.balance`).
+- Encapsulation means field `private`, method `public`.
+- A `private` field does not change directly from outside.
+- To see the value, give a getter method, like `getBalance()`.
+- The method that changes the value should first check, then change.
+- If a wrong value comes, nothing should change; the old value stays safe.
 
 ## Practice
 
-1. A `Wallet` opens with `100`, followed by `add(40)` and `add(-10)`. What does `getBalance()` print, and why isn't it `130`?
+1. Try it yourself: make a `Student` class with `private int marks;`. Make a `setMarks(int marks)` method that sets only a value between `0` and `100`. Give the value with `getMarks()`. After `setMarks(85)`, try `setMarks(150)` and print the marks.
 
 :::answer
-`140`. `add(40)` raises it to `140`, and `add(-10)` returns early before modifying `balance`.
-:::
+```java MyMarks.java run
+class Student {
+    private int marks;
 
-2. After `setMarks(86)` returns `true`, you call `setMarks(140)`. What does `line()` print?
+    public void setMarks(int marks) {
+        if (marks >= 0 && marks <= 100) {
+            this.marks = marks;
+        }
+    }
 
-:::answer
-`Meera 86`. `140` is outside `0`–`100`, so `setMarks(140)` returns `false` and leaves `marks` unchanged.
+    public int getMarks() {
+        return marks;
+    }
+}
+
+public class MyMarks {
+    public static void main(String[] args) {
+        // khud try wala program
+        Student s = new Student();
+        s.setMarks(85);
+        s.setMarks(150);
+        System.out.println(s.getMarks());
+    }
+}
+```
+
+```output
+85
+```
+
+The `150` check failed, so the marks stayed `85` and `85` printed.
 :::
 
 :::fix
@@ -305,31 +203,19 @@ class Account {
 ## Interview Q&A
 
 :::qa
-Is making fields `private` all there is to encapsulation?
+What is encapsulation?
 ---
-No. `private` only hides the field; encapsulation means pairing `private` fields with methods that enforce validation and domain invariants on every read or write.
+Keep the field `private`, so no one from outside can change it directly. Do the work through `public` methods.
 :::
 
 :::qa
-Can `main` access `card.balance` if `MessAccount` and `Wallet` are in the same `.java` file?
+Why do we give a getter method?
 ---
-No. `private` is scoped to the declaring class (and its nestmates—nested classes inside the same top-level class), not separate top-level classes in the same `.java` file. `MessAccount` must use `card.getBalance()`.
+A `private` field is not seen from outside. A getter method, like `getBalance()`, only shows the value; it does not change it.
 :::
 
 :::qa
-Why is returning an `int` or `String` from a getter safe, while returning a `List` isn't?
+Why do we put a check in the method that changes the value?
 ---
-`int` is returned as a copy by value and `String` is immutable, so callers cannot alter the object's state. Returning a mutable `List` lets callers call `.add()` or `.clear()` directly on internal state unless you return a defensive copy.
+If a wrong value comes, nothing should change and the old value stays safe. First check, then change.
 :::
-
-:::qa
-Where should validation live—in the controller/`main` or inside the class?
----
-Inside the class (in constructors and mutators). Validating only at one call site leaves the object vulnerable whenever another caller constructs or updates it.
-:::
-
-### Say this in the interview:
-
-- "Encapsulation keeps fields `private` and exposes domain methods that enforce invariants on every state change, including inside constructors."
-- "Blindly generating public setters with no validation breaks encapsulation because invalid state can still enter the object."
-- "When an internal field holds a mutable collection or array, return an unmodifiable view or defensive copy from getters."

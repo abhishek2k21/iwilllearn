@@ -13,49 +13,27 @@ interview:
 
 ## Why it matters
 
-Bank locker mein zevar band rehta hai; aap seedha haath daal kar nahi nikaalte, chabi aur pehchan ke baad hi darwaza khulta hai. Encapsulation bhi waisa hi hai: data `private` band rehta hai, aur bahar wala sirf jaanch kiye hue methods se hi use chhoo sakta hai.
+Bank account ka balance koi bhi seedha badal de to gadbad hogi: balance negative ho sakta hai, ya bina paise ke paise nikal sakte hain. Encapsulation field ko chhupa kar, badlav sirf sahi tareeke se hone deta hai.
 
-Maan lo aapki `Wallet` class mein `balance` `public` (ya default) chhod diya gaya hai. Codebase mein koi bhi `card.balance = -10;` likh sakta hai aur achanak prepaid wallet mein negative rupaye dikhne lagenge. Agar aap `if (rupees < 0)` ka check sirf `main` mein lagate ho, to bhi baat nahi banegi—agli baar koi doosra developer ya API endpoint `Wallet` ko touch karega aur check lagana bhool jayega.
+### Pehle ye 3 baatein
 
-Aap chahte ho ki `Wallet` object khud apne rules ki raksha kare taaki koi bhi galat state andar aa hi na sake. Yahi kaam **encapsulation** karta hai.
+- Field class ke andar wala variable hai. Object ke field tak dot se pahuchte hain, jaise `s1.name`.
+- Method code ka naam wala hissa hai. `return` jawab wapas bhejta hai.
+- `if` condition check karta hai. `&&` ka matlab hai dono condition `true` honi chahiye.
 
 ## Definition
 
-**Encapsulation** ka matlab hai object ke data ko `private` fields ke peeche lock karna aur har read/write ko aise controlled methods se guzarna jo aapke rules enforce karein.
-
-Field ko `private` karne se sirf usi class ke andar ka code (aur usi top-level class ke andar ki nested classes, jinhein nestmates kehte hain) use seedhe chhoo sakta hai. (Access modifiers `private`/`protected`/`public` ch26 me detail me hai, abhi sirf naam yaad rakho.) Uske baad constructors aur mutator methods gatekeeper ban jaate hain—galat value field tak pahunche usse pehle hi use rok dete hain ya clamp kar dete hain.
+Encapsulation ka matlab hai: field ko `private` rakho, taaki bahar se koi use seedha na badal sake. `private` matlab sirf usi class ke andar use hoga. Bahar walo ke liye method do: value dekhne ke liye getter method, aur value badalne ke liye aisa method jo pehle check kare ki badlav sahi hai ya nahi.
 
 ## How it works
 
-### Sirf `private` kaafi nahi—validation rule hi asli guard hai
+`private int balance;` likhne ke baad `acc.balance = -500;` nahi chalega. Java error dega. Balance sirf class ke andar ke method badal sakte hain.
 
-Ek bahut common galti yeh hoti hai ki log `marks` ko `private` karke ek blind setter likh dete hain: `void setMarks(int marks) { this.marks = marks; }`. Khud socho: agar setter bina check kiye `140` ya `-5` ko andar jaane de raha hai, to `private` ne kya bachaya? Kuch nahi—bas extra lines badh gayin.
+Value dekhne ke liye `getBalance()` method hai. Iska naam `get` se start hota hai, isliye ise getter kehte hain. Yeh sirf value wapas deta hai, badalta nahi.
 
-Asli encapsulation **har** write path par rule check karta hai, constructor ko mila kar:
+Value badalne wale method check lagate hain. `deposit` me check hai ki amount `0` se bada ho. `withdraw` me do check hain: amount `0` se bada ho, aur balance se zyada na ho. Galat amount aaye to kuch nahi hota, balance surakshit rehta hai.
 
-```java
-Wallet(int opening) {
-    this.balance = Math.max(0, opening); // negative opening balance ko 0 par clamp karo
-}
-
-void add(int rupees) {
-    if (rupees < 0) return;                  // negative top-up reject karo
-    balance = Math.addExact(balance, rupees); // int overflow par ArithmeticException throw karo
-}
-```
-
-Caller ki zaroorat ke hisaab se aap galat input par ya to chup-chaap return kar sakte ho (jaise `Wallet.add`), ya `boolean` return kar sakte ho (jaise `Subject.setMarks` `false` deta hai) taaki caller ko pata chale update reject hua. Ek baat aur dhyan rakho: `private` **class-scoped** hota hai (sirf nestmates—yani ek hi top-level class ke andar ki nested classes—ke saath shared), file-scoped ya instance-scoped nahi. Iska matlab: chahe `MessAccount` aur `Wallet` ek hi `.java` file mein alag top-level classes hon, `MessAccount` seedhe `card.balance` ko nahi padh ya badal sakta; lekin `Wallet` ke *andar* ka code kisi doosre `Wallet` instance ke `other.balance` ko seedhe access **kar sakta hai** (jaise copy constructor ya `transferTo(Wallet other, int rupees)` mein).
-
-### Getters `int` aur `String` par safe kyun hain, `List` par kyun nahi
-
-Jab getter `int` return karta hai, to Java value ki copy bhejta hai—caller apni copy badle bhi to object ka field nahi badalta. `String` return karna bhi safe hai kyunki `String` immutable hota hai. Khatra tab aata hai jab aap getter se koi mutable object jaise `List` ya `StringBuilder` seedhe return kar dete ho: caller us par `.add()` ya `.clear()` chala kar aapke object ki private state peeche se bigaad sakta hai. Mutable collections ke liye hamesha copy ya unmodifiable view return karo.
-
-| | Direct field access | `private` field + validated method |
-| --- | --- | --- |
-| Kaun likh sakta hai | Koi bhi caller jiske paas reference ho | Sirf class khud gatekeeper methods ke zariye |
-| Example | `card.marks = 140;` chup-chaap chal jaata hai | `paper.setMarks(140)` `false` return karta hai |
-| State guarantee | Koi nahi—galat value tik jaati hai | Har write par invariants pakke rehte hain |
-| Common pitfall | Checks sirf `main` mein lagana | Bina check wala blind setter (`marks = incoming`) likhna |
+Method ke aage `public` likha hai. `public` matlab yeh method bahar se chal sakta hai. Field `private`, method `public` — yahi is chapter ka main rule hai.
 
 :::check
 Q: Encapsulation mein fields ko `private` karke `public` getter/setter kyun dete hain?
@@ -65,178 +43,76 @@ Q: Encapsulation mein fields ko `private` karke `public` getter/setter kyun dete
 Why: `private` fields direct ched-chad rokti hain aur setter ke zariye class apne rules enforce kar sakti hai.
 :::
 
+| Cheez | Kaam | Example |
+| --- | --- | --- |
+| `private` field | Bahar se seedha nahi badalta | `private int balance;` |
+| Getter method | Value sirf dikhata hai | `getBalance()` |
+| Badalne wala method | Pehle check, phir badlav | `deposit(int amount)` |
+
 ## Example
 
-Pehle, `Wallet` `private` se direct writes rokta hai aur negative `add()` calls ignore karta hai.
+Ab poora program dekho. Ek galat withdraw bhi try kiya hai, woh nahi chalega.
 
-```java MessAccount.java run
-public class MessAccount {
-    public static void main(String[] args) {
-        // a negative add is ignored; the field is private
-        Wallet card = new Wallet(100);
-        card.add(40);
-        card.add(-10);
-        System.out.println(card.getBalance());
-    }
-}
-
-class Wallet {
+```java AccountDemo.java run
+class BankAccount {
     private int balance;
 
-    Wallet(int opening) {
-        if (opening < 0) {
-            opening = 0;
-        }
-        balance = opening;
+    BankAccount(int balance) {
+        this.balance = balance;
     }
 
-    void add(int rupees) {
-        if (rupees < 0) {
-            return;
-        }
-        balance = Math.addExact(balance, rupees);
-    }
-
-    int getBalance() {
+    public int getBalance() {
         return balance;
     }
+
+    public void deposit(int amount) {
+        if (amount > 0) {
+            balance = balance + amount;
+        }
+    }
+
+    public void withdraw(int amount) {
+        if (amount > 0 && amount <= balance) {
+            balance = balance - amount;
+        }
+    }
 }
-```
 
-**Expected output**
-
-```output
-140
-```
-
-`card` `100` se shuru hota hai, `add(40)` use `140` karta hai, aur `add(-10)` `balance` ko chhoone se pehle hi `if (rupees < 0) return;` se wapas laut aata hai.
-
-Agle example mein `Subject.setMarks` `0`–`100` ki range check karta hai aur `boolean` feedback deta hai.
-
-```java MarksCap.java run
-public class MarksCap {
+public class AccountDemo {
     public static void main(String[] args) {
-        // 140 is rejected and the stored marks stay 86; blank names throw IllegalArgumentException
-        Subject paper = new Subject("Meera");
-        System.out.println(paper.setMarks(86));
-        System.out.println(paper.setMarks(140));
-        System.out.println(paper.line());
-        try {
-            new Subject("  ");
-        } catch (IllegalArgumentException e) {
-            System.out.println("Invalid name rejected");
-        }
-    }
-}
-
-class Subject {
-    private String name;
-    private int marks;
-
-    Subject(String name) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("name must not be blank");
-        }
-        this.name = name;
-    }
-
-    boolean setMarks(int incoming) {
-        if (incoming < 0 || incoming > 100) {
-            return false;
-        }
-        marks = incoming;
-        return true;
-    }
-
-    String line() {
-        return name + " " + marks;
+        // chhota program, output neeche hai
+        BankAccount acc = new BankAccount(1000);
+        acc.deposit(500);
+        acc.withdraw(200);
+        acc.withdraw(5000);
+        System.out.println(acc.getBalance());
     }
 }
 ```
-
-**Expected output**
 
 ```output
-true
-false
-Meera 86
-Invalid name rejected
+1300
 ```
 
-`setMarks(86)` range check pass karke `true` deta hai, jabki `setMarks(140)` `incoming > 100` par fail hokar `false` lautata hai aur `marks` `86` hi rehte hain. Dhyan do ki `Subject(String name)` `String` field ko bhi guard karta hai—`null` ya blank naam par `IllegalArgumentException` throw hota hai.
+Har line ka matlab:
 
-Aakhiri example mein `Wallet` ka constructor negative opening balance ko `0` par clamp karta hai, `add()` `Math.addExact` se `int` overflow rokta hai, aur same-class method (`transferTo`) doosre `Wallet` instance ke `other.balance` ko seedhe access karta hai.
-
-```java ClosedWallet.java run
-public class ClosedWallet {
-    public static void main(String[] args) {
-        // a negative opening is stored as 0; same-class methods can access other.balance
-        Wallet card = new Wallet(-50);
-        System.out.println(card.getBalance());
-        card.add(20);
-        System.out.println(card.getBalance());
-
-        Wallet spare = new Wallet(5);
-        spare.transferTo(card, 5);
-        System.out.println(card.getBalance() + " " + spare.getBalance());
-
-        try {
-            card.add(Integer.MAX_VALUE);
-        } catch (ArithmeticException e) {
-            System.out.println("Overflow blocked");
-        }
-    }
-}
-
-class Wallet {
-    private int balance;
-
-    Wallet(int opening) {
-        if (opening < 0) {
-            opening = 0;
-        }
-        balance = opening;
-    }
-
-    void add(int rupees) {
-        if (rupees < 0) {
-            return;
-        }
-        balance = Math.addExact(balance, rupees);
-    }
-
-    void transferTo(Wallet other, int rupees) {
-        if (rupees < 0 || rupees > balance) {
-            return;
-        }
-        balance -= rupees;
-        other.balance = Math.addExact(other.balance, rupees); // same-class private access
-    }
-
-    int getBalance() {
-        return balance;
-    }
-}
-```
-
-**Expected output**
-
-```output
-0
-20
-25 0
-Overflow blocked
-```
-
-Kyunki constructor negatives clamp karta hai, `add()` negatives reject karke `Math.addExact` se `int` overflow (jo warna negative wrap kar deta) rokta hai, aur `transferTo` `other.balance` ko guard karta hai, ab koi bhi rasta `balance` ko `0` se neeche nahi le ja sakta.
-
-### Khud try karo
-
-`setMarks(86)` ke `true` return karne ke baad aap `setMarks(-1)` call karte ho aur phir `line()`. `setMarks(-1)` kya return karega, aur `line()` kya print karega?
-
-:::answer
-`setMarks(-1)` `false` return karega, aur `line()` ab bhi `Meera 86` print karega. `-1 < 0` hone ke kaaran guard `marks` overwrite kiye bina return kar jaata hai.
-:::
+- `class BankAccount {` — bank account ki class shuru hui.
+- `private int balance;` — balance `private` hai. Bahar se seedha nahi badlega.
+- `BankAccount(int balance) {` — constructor shuruaati balance leta hai.
+- `this.balance = balance;` — parameter ki value field me gayi.
+- `public int getBalance() {` — getter method. Bahar se chal sakta hai.
+- `return balance;` — balance ki value wapas bheji.
+- `public void deposit(int amount) {` — paise jodne wala method.
+- `if (amount > 0) {` — check: amount positive hona chahiye.
+- `balance = balance + amount;` — check pass ho to balance badha.
+- `public void withdraw(int amount) {` — paise nikalne wala method.
+- `if (amount > 0 && amount <= balance) {` — do check: amount positive ho aur balance se zyada na ho.
+- `balance = balance - amount;` — dono check pass hon to balance ghata.
+- `BankAccount acc = new BankAccount(1000);` — account bana, balance `1000`.
+- `acc.deposit(500);` — `500` jude. Balance `1500` hua.
+- `acc.withdraw(200);` — `200` nikle. Balance `1300` hua.
+- `acc.withdraw(5000);` — balance se zyada hai, check fail hua. Kuch nahi badla.
+- `System.out.println(acc.getBalance());` — `1300` print hua.
 
 :::check
 Q: Agar ek setter `setAge(int age)` mein `if (age < 0) return;` likha ho aur `setAge(-5)` call ho, toh `age` kya rahega?
@@ -248,32 +124,54 @@ Why: Guard check galat input par `return` kar deta hai, isliye field ki purani v
 
 ## Common mistakes
 
-- Fields ko `private` karke bina kisi validation ke blind getters/setters bana dena—isse protection nahi, sirf extra boilerplate milta hai.
-- Validation checks ko class ke andar rakhne ke bajay sirf `main` ya controller mein lagana, jisse doosre callers galat data likh sakte hain.
-- Getter se mutable `List`, array, ya `StringBuilder` seedhe return kar dena, jisse caller aapke methods ko bypass karke internal state badal sakta hai.
-- Yeh maan lena ki ek hi `.java` file ki alag top-level classes ek-doosre ke `private` fields padh sakti hain; `private` declaring class (aur uske nestmates—ek hi top-level class ke andar ki nested classes) tak scoped hota hai.
-- `marks` jaise numbers validate karna par `String` parameters par check bhool jaana, jisse `null` ya blank naam andar aa sakta hai.
+- Field ko `private` na rakhna. Phir koi bhi `acc.balance = -500;` likh kar balance bigaad sakta hai.
+- Getter ke andar value badal dena. Getter sirf value deta hai, badalta nahi.
+- Badalne wale method me check na lagana. Bina check ke negative deposit ya zyada withdraw ho jayega.
 
 ## Summary
 
-- Mutable fields ko `private` rakho taaki bahar ka code aapki class ke rules bypass na kar sake.
-- Constructors aur mutator methods dono mein validation lagao taaki galat state kabhi store hi na ho.
-- Bina validation ke `private` sirf extra code hai—invariant check hi data ko sach mein bachata hai.
-- Getters se primitives (`int`) ya immutable types (`String`) return karna safe hai; mutable objects ki defensive copy do.
-- `private` access ko declaring class (aur uske nestmates—usi top-level class ke andar ki nested classes) tak limit karta hai, ek hi `.java` file ki alag top-level classes tak nahi; usi class ke andar ke methods doosre instance ke `private` field (jaise `other.balance`) ko access kar sakte hain.
+- Encapsulation matlab field `private`, method `public`.
+- `private` field bahar se seedha nahi badalta.
+- Value dekhne ke liye getter method do, jaise `getBalance()`.
+- Value badalne wala method pehle check kare, phir badle.
+- Galat value aaye to kuch na badle, purani value surakshit rahe.
 
 ## Practice
 
-1. Ek `Wallet` `100` se khulta hai, phir `add(40)` aur `add(-10)` chalta hai. `getBalance()` kya print karega, aur yeh `130` kyun nahi hota?
+1. Khud try karo: `Student` class banao jisme `private int marks;` ho. `setMarks(int marks)` method banao jo sirf `0` se `100` ke beech ki value set kare. `getMarks()` se value do. `setMarks(85)` ke baad `setMarks(150)` try karo aur marks print karo.
 
 :::answer
-`140`. `add(40)` balance ko `140` karta hai, aur `add(-10)` `balance` badalne se pehle hi return ho jaata hai.
-:::
+```java MyMarks.java run
+class Student {
+    private int marks;
 
-2. `setMarks(86)` ke `true` return karne ke baad aap `setMarks(140)` call karte ho. `line()` kya print karega?
+    public void setMarks(int marks) {
+        if (marks >= 0 && marks <= 100) {
+            this.marks = marks;
+        }
+    }
 
-:::answer
-`Meera 86`. `140` `0`–`100` ke bahar hai, isliye `setMarks(140)` `false` return karta hai aur `marks` nahi badalte.
+    public int getMarks() {
+        return marks;
+    }
+}
+
+public class MyMarks {
+    public static void main(String[] args) {
+        // khud try wala program
+        Student s = new Student();
+        s.setMarks(85);
+        s.setMarks(150);
+        System.out.println(s.getMarks());
+    }
+}
+```
+
+```output
+85
+```
+
+`150` wala check fail hua, isliye marks `85` hi raha aur `85` print hua.
 :::
 
 :::fix
@@ -305,31 +203,19 @@ class Account {
 ## Interview Q&A
 
 :::qa
-Kya sirf fields ko `private` karna hi encapsulation hai?
+Encapsulation kya hota hai?
 ---
-Nahi. `private` sirf field ko chhupata hai; encapsulation ka matlab hai `private` fields ke saath aise methods rakhna jo har read ya write par validation aur domain invariants enforce karein.
+Field ko `private` rakho, taaki bahar se koi use seedha na badal sake. Kaam `public` method se karo.
 :::
 
 :::qa
-Agar `MessAccount` aur `Wallet` ek hi `.java` file mein hon, to kya `main` `card.balance` access kar sakta hai?
+Getter method kyu dete hain?
 ---
-Nahi. `private` declaring class (aur uske nestmates—ek hi top-level class ke andar ki nested classes) tak scoped hota hai, `.java` file ki alag top-level classes tak nahi. `MessAccount` ko `card.getBalance()` use karna hoga.
+`private` field bahar se dikhta nahi. Getter method, jaise `getBalance()`, value sirf dikhata hai, badalta nahi.
 :::
 
 :::qa
-Getter se `int` ya `String` return karna safe kyun hai, jabki `List` nahi?
+Value badalne wale method me check kyu lagate hain?
 ---
-`int` copy by value se jaata hai aur `String` immutable hai, isliye caller object ki state nahi badal sakta. Mutable `List` return karne par caller `.add()` ya `.clear()` se internal state directly badal sakta hai, isliye defensive copy return karni chahiye.
+Galat value aaye to kuch na badle aur purani value surakshit rahe. Pehle check, phir badlav.
 :::
-
-:::qa
-Validation kahan honi chahiye—controller/`main` mein ya class ke andar?
----
-Class ke andar (constructors aur mutators mein). Sirf ek call site par validate karne se object tab vulnerable rehta hai jab koi aur caller use banata ya update karta hai.
-:::
-
-### Interview me ye bolo:
-
-- "Encapsulation ka matlab sirf `private` fields nahi, balki constructor aur methods mein validation laga kar invalid state ko rokna hai."
-- "Bina check wale blind getters-setters bana dena weak encapsulation hai kyunki koi bhi galat value set kar sakta hai."
-- "Agar andar mutable list ya array ho, to getter se defensive copy ya unmodifiable view hi bahar dena chahiye."

@@ -13,40 +13,27 @@ interview:
 
 ## Why it matters
 
-Many houses in a lane can be built from one blueprint. The blueprint says where the rooms go, but each house has its own paint and furniture. A class is that blueprint, and an object is one real house built from it, holding its own values.
+Keeping a student name and marks in separate variables makes the code scattered. A class ties the name and marks in one place. Then one object is made for each student, with its own values.
 
-Suppose your program needs to track two students—Meera and Rahul—each with a name and a mark. If you only use local variables like `name` and `marks`, you cannot store both students at once without creating `name1`, `marks1`, `name2`, `marks2`, and so on. That falls apart the moment you have 50 students or an `Order` with ten attributes.
+### First, these 3 things
 
-A **class** solves this by letting you design one blueprint for a `Student`, and then stamp out as many independent **objects** as you need with `new`. Once you picture the simple mental model of what lives on the stack (the local reference variable) versus what lives on the heap (the object's fields), aliasing bugs and `NullPointerException`s make complete sense.
+- A variable is a name that stores a value, like `String name = "Rahul";`.
+- A method is a named piece of code. A `void` method gives no answer back.
+- `new` means make a new thing, like `new StringBuilder()`.
 
 ## Definition
 
-A **class** is a blueprint that declares **fields** (the data an entity holds) and **methods** (the actions it can perform). An **object** is a concrete instance of that class created with `new` (conceptually in heap memory).
-
-Every time `new Student()` runs, Java allocates a fresh block of memory with its own separate copy of the fields—and any field you do not assign immediately starts at Java's type default (`0` for numbers, `false` for `boolean`, `null` for object references like `String`).
+A class is a design. In it we say what one student will have: `name` and `marks`. A variable inside a class is called a field. An object is the real thing made from that design. `new Student()` makes one object. Every object has its own field values: one student name is `Rahul`, the other is `Meera`.
 
 ## How it works
 
-### References on the stack vs objects on the heap
+A class is made like this: `class Student { ... }`. Inside it, fields are written, like `String name;`. Giving a value when making a field is not needed. The value is set later on the object.
 
-When you write `Student meera = new Student();`, two things happen:
-1. `new Student()` allocates an object on the **heap** with its own `name` (`null`) and `marks` (`0`) slots.
-2. `Student meera` creates a local reference variable, conceptually on the **stack**, that refers to that heap object.
+The line to make an object is `Student s1 = new Student();`. On the left side is the type `Student` and the name `s1`. On the right side, `new Student()` makes the real object.
 
-This stack/heap picture is a conceptual model, not an absolute law. The JIT compiler may use escape analysis to scalar-replace an object that never leaves a method, so no heap allocation happens at all. References are not always on the stack either: they can sit in CPU registers, or inside heap objects as fields.
+To reach an object field, a dot `.` is used. `s1.name = "Rahul";` means: put `Rahul` in the `name` field of the `s1` object. `s2.name` is different, because `s2` is another object.
 
-Now watch what happens if you write `Student rahul = meera;`. There is no `new` keyword here, so **no second object is created**. Java simply copies the reference from `meera` into `rahul`, meaning both variables refer to the exact same `Student` object (a reference is not literally a raw memory address—the JVM may represent it abstractly, keep it in registers, or eliminate the heap allocation altogether via escape analysis). Change `rahul.marks` and `meera.marks` changes too! To get an independent student, you must call `new Student()` a second time.
-
-### Fields vs local variables, and why `main` needs an object
-
-| | Field | Local Variable / Parameter |
-| --- | --- | --- |
-| Where declared | Directly inside the class | Inside a method or parameter list |
-| Lifetime | Lives as long as the object exists | Lives only for one method call |
-| Default value | `0`, `false`, or `null` automatically | None—must be assigned before reading |
-| Common pitfall | Expecting two `new` objects to share fields | Shadowing a field name (`name = name;`) |
-
-Instance methods like `meera.line()` always run on the object placed before the dot—that is how `line()` knows *which* student's `name` and `marks` to read. Because `main` is `static`, it belongs to the class as a whole and has no object of its own, so you must create an instance with `new` before calling any instance method. (Also avoid naming parameters the exact same as fields like `name = name;` until you learn `this` in the next chapters.)
+A method can also be made inside a class, like `printInfo()`. This method uses the fields of the same object it runs on. In `s1.printInfo()`, `name` means the name of `s1`. Notice, there is no `static` before this method, because it runs on an object.
 
 :::check
 Q: When `Student s = new Student();` runs, what does the variable `s` hold?
@@ -56,119 +43,58 @@ Q: When `Student s = new Student();` runs, what does the variable `s` hold?
 Why: `new Student()` allocates the object on the heap and stores its reference in `s`.
 :::
 
+|  | Class | Object |
+| --- | --- | --- |
+| What it is | A design | The real thing made from that design |
+| Example | `Student` | `s1` made with `new Student()` |
+| Field value | Only the name is written | Every object has its own value |
+
 ## Example
 
-First, create two independent `Student` objects with `new` and verify that updating one leaves the other untouched.
+Now look at the full program. There is one class, and two objects are made from it.
 
-```java SeatCard.java run
-public class SeatCard {
-    public static void main(String[] args) {
-        // two objects keep their own fields
-        Student meera = new Student();
-        meera.name = "Meera";
-        meera.marks = 86;
-        Student rahul = new Student();
-        rahul.name = "Rahul";
-        rahul.marks = 71;
-        meera.marks = 90;
-        System.out.println(meera.line());
-        System.out.println(rahul.line());
-    }
-}
-
+```java StudentDemo.java run
 class Student {
     String name;
     int marks;
 
-    String line() {
-        return name + " " + marks;
+    void printInfo() {
+        System.out.println(name + " - " + marks);
     }
 }
-```
 
-**Expected output**
-
-```output
-Meera 90
-Rahul 71
-```
-
-Because `new Student()` ran twice, `meera` and `rahul` refer to two separate objects (conceptually on the heap). Updating `meera.marks` to `90` leaves `rahul.marks` at `71`.
-
-Next, see what a newly allocated object holds before you assign any of its fields.
-
-```java BlankCard.java run
-public class BlankCard {
+public class StudentDemo {
     public static void main(String[] args) {
-        // a new object starts from the field defaults
-        Student card = new Student();
-        System.out.println(card.marks);
-        System.out.println(card.name);
-        System.out.println(card.line());
-    }
-}
-
-class Student {
-    String name;
-    int marks;
-
-    String line() {
-        return name + " " + marks;
+        // chhota program, output neeche hai
+        Student s1 = new Student();
+        s1.name = "Rahul";
+        s1.marks = 90;
+        Student s2 = new Student();
+        s2.name = "Meera";
+        s2.marks = 85;
+        s1.printInfo();
+        s2.printInfo();
     }
 }
 ```
-
-**Expected output**
 
 ```output
-0
-null
-null 0
+Rahul - 90
+Meera - 85
 ```
 
-Notice `card.marks` starts at `0` and `card.name` starts at `null`. Concatenating `null` with `" "` in `line()` turns it into the text `"null 0"`, but calling a method on `null` like `card.name.length()` would crash with a `NullPointerException`.
+What each line means:
 
-Finally, mutate an object's field through an instance method (`rename`).
-
-```java RenameCard.java run
-public class RenameCard {
-    public static void main(String[] args) {
-        // the method runs on the object, so it can write the field
-        Student card = new Student();
-        card.rename("Aman");
-        System.out.println(card.line());
-    }
-}
-
-class Student {
-    String name;
-    int marks;
-
-    void rename(String incoming) {
-        name = incoming;
-    }
-
-    String line() {
-        return name + " " + marks;
-    }
-}
-```
-
-**Expected output**
-
-```output
-Aman 0
-```
-
-When `card.rename("Aman")` runs, it writes `"Aman"` into `card`'s `name` field, while `card.marks` stays at its default `0`.
-
-### Try it yourself
-
-Suppose you write `Student a = new Student(); a.name = "Meera"; Student b = a; b.name = "Rahul";` and then print `a.name`. What prints?
-
-:::answer
-`Rahul` prints. Because `Student b = a;` only copied the reference rather than calling `new Student()`, both `a` and `b` refer to the exact same object (conceptually in heap memory).
-:::
+- `class Student {` — a class named `Student` starts. This is a design.
+- `String name;` and `int marks;` — two fields are made. Every student object will have its own name and its own marks.
+- `void printInfo() {` — a method is made inside the class. It prints the name and marks.
+- `Student s1 = new Student();` — the first object is made, named `s1`.
+- `s1.name = "Rahul";` — `Rahul` goes into the `name` field of `s1`.
+- `s1.marks = 90;` — `90` goes into the `marks` field of `s1`.
+- `Student s2 = new Student();` — the second object is made, named `s2`. It is separate from `s1`.
+- `s2.name = "Meera";` and `s2.marks = 85;` — the own values of `s2` are set. There is no effect on `s1`.
+- `s1.printInfo();` — the name and marks of `s1` print: `Rahul - 90`.
+- `s2.printInfo();` — the name and marks of `s2` print: `Meera - 85`.
 
 :::check
 Q: What happens at runtime if `Student s = null;` and you access `s.name`?
@@ -180,25 +106,47 @@ Why: A `null` reference points to no object, so reading a field or calling a met
 
 ## Common mistakes
 
-- Thinking `Student b = a;` clones the object, when it actually makes `b` an alias referring to the exact same object as `a`.
-- Expecting an unassigned `String` field to default to `""` (empty string) instead of `null`.
-- Trying to call an instance method directly from `static main` without creating an object with `new` first.
-- Naming a parameter the same as a field and writing `name = name;`, which assigns the parameter to itself and leaves the object's field unchanged.
+- Using a field without making an object, like directly `Student.name = "Rahul";`. First make an object with `new Student()`, then use the dot.
+- Forgetting `new`, like `Student s1 = Student();`. An object is always made with `new`.
+- Thinking that changing one object value will change the other too. Every object has separate fields.
 
 ## Summary
 
-- A class is the blueprint declaring fields and methods, while `new` creates an independent object instance (conceptually on the heap).
-- Calling `new` twice creates two separate objects, whereas `Student b = a;` only copies the reference to the same object.
-- Unassigned fields automatically start at `0` for numbers, `false` for `boolean`, and `null` for object references.
-- In the conceptual model, fields live with the object on the heap, while local variables and parameters live in a stack frame for one call (the JIT may optimize this).
-- Instance methods operate on the object before the dot, which is why `static main` needs an instance before calling them.
+- A class is a design; an object is the real thing made from that design.
+- A variable inside a class is called a field.
+- An object is made with `new`, like `Student s1 = new Student();`.
+- Fields and methods are reached with a dot, like `s1.name` and `s1.printInfo()`.
+- Every object has its own field values.
 
 ## Practice
 
-1. You write `Student a = new Student(); a.marks = 70; Student b = new Student();`. What does `b.marks` print, and what would change if the second line were `Student b = a;`?
+1. Try it yourself: make a `Book` class with `String title` and `int pages` fields. Make one object, set the title `"Java Basics"` and pages `200`, and print both.
 
 :::answer
-With `new Student()`, `b.marks` prints `0` (the default for `int`) because `b` is a brand-new object. With `Student b = a;`, both variables point to the same object, so `b.marks` prints `70`.
+```java MyBook.java run
+class Book {
+    String title;
+    int pages;
+}
+
+public class MyBook {
+    public static void main(String[] args) {
+        // khud try wala program
+        Book b = new Book();
+        b.title = "Java Basics";
+        b.pages = 200;
+        System.out.println(b.title);
+        System.out.println(b.pages);
+    }
+}
+```
+
+```output
+Java Basics
+200
+```
+
+Both fields of the object printed: first the title, then the pages.
 :::
 
 :::fix
@@ -225,29 +173,17 @@ class Book {
 :::qa
 What is the difference between a class and an object?
 ---
-A class is the blueprint or template that defines what fields and methods an entity has. An object is a concrete instance of that class created with `new`, conceptually in heap memory, holding its own actual field values.
+A class is a design, in which fields and methods are written. An object is the real thing made from that design, made with `new`.
 :::
 
 :::qa
-What are the default values of fields on a new object?
+What is a field?
 ---
-Numeric fields default to `0` (or `0.0` for floating-point), `boolean` fields default to `false`, and reference fields such as `String` or arrays default to `null`.
+A variable inside a class is called a field. Every object has its own value for the field.
 :::
 
 :::qa
-What is the difference between a field and a local variable?
+How do we reach the field of an object?
 ---
-A field is declared inside a class, lives as long as its object (conceptually on the heap), and receives a default value automatically. A local variable is declared inside a method, lives only for that method call (conceptually in its stack frame), and must be initialized before being read. The JIT may optimize where these actually live.
+With a dot, like `s1.name`. A method also runs with a dot, like `s1.printInfo()`.
 :::
-
-:::qa
-Why can't main call an instance method directly without an object?
----
-Because `main` is `static`, meaning it belongs to the class itself rather than any specific object instance. Instance methods need a target object's fields to read or modify, so you must create an object with `new` first and call `obj.method()`.
-:::
-
-### Say this in the interview:
-
-- "A class is a type blueprint defining fields and behavior, while each `new` call creates an independent object instance, conceptually on the heap, though JIT escape analysis can avoid the allocation."
-- "Multiple reference variables can alias the same heap object, so mutating through one reference is visible through the other."
-- "Calling a method or reading a field on a `null` reference throws `NullPointerException` at runtime."

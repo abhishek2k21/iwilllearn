@@ -13,42 +13,27 @@ interview:
 
 ## Why it matters
 
-Vending machine par button dabate hi chuni hui cheez seedha bahar aa jaati hai, beech wali cheezein nahi girti. Switch expression bhi waisi hi machine hai: ek case chalta hai, usi ki value milti hai, aur agle case mein girne ka khatra nahi rehta.
+Purane `switch` me `break` bhool jao to code agle case me gir jata hai. Koi error bhi nahi aata, value chupchaap galat ho jati hai. Naya switch expression ek value deta hai aur agle case me girta hi nahi.
 
-Purane colon `switch` mein agar ek bhi `break` bhool gaye, to koi compile error nahi aata—execution chupchaap agli case mein gir jaati hai aur aapke variable ki value kharab kar deti hai. Upar se, har branch mein assign karne ke liye `switch` ke bahar ek alag temporary variable banana padta tha. Java 14 ke switch expressions dono problems khatam karte hain: arrow arms (`->`) sirf apni branch chalakar bahar nikalte hain, aur poora `switch` seedha ek value return karta hai.
+### Pehle ye 3 baatein
+
+- `switch` ek value ko kai case se milata hai. Jo case mile, wahi chalta hai.
+- `if-else` me condition check karke ek raasta chalta hai.
+- Enum matlab pakki list of values, jaise `MONDAY`, `TUESDAY`.
 
 ## Definition
 
-**Switch expression** selector ko check karke `case X -> ...` arms ke zariye ek single value return karta hai.
-
-Purane colon `switch` statement ke ulta, har `->` arm sirf apna right-hand side chalata hai aur turant bahar aa jaata hai—**koi fall-through nahi** hota aur `break` likhne ki zaroorat nahi padti. Agar kisi branch mein `{ ... }` ke andar ek se zyada statements likhni hon, to switch expression ki value dene ke liye `yield` lagate hain (jabki poore method se early exit karna ho to `return` bhi legal hai). Kyunki switch expression ko har haal mein ek value deni hoti hai, compiler **exhaustiveness** check karta hai: har possible input handle hona chahiye—ya to `default` dekar (`int`/`String` ke liye), `enum` ke saare constants list karke, ya `boolean`, `sealed` hierarchy, ya total pattern ke saare cases cover karke.
+Switch expression woh `switch` hai jo ek value return karta hai. Return matlab value wapas dena. Isme har case ke baad `->` lagta hai. Jo case mile, sirf wahi chalta hai. Agle case me girna, jise fall-through kehte hain, isme hota hi nahi.
 
 ## How it works
 
-### Arrow arms, `yield`, aur compiler completeness kaise check karta hai
+`case 10, 9 -> "A";` ka matlab hai: value `10` ya `9` ho to jawab `"A"` hai. Ek case me kai value ek saath likh sakte hain.
 
-Chalo dekhte hain compiler arrow switch ko kaise handle karta hai. Pehle to aap commas lagakar ek hi line mein kai labels match kar sakte ho (`case 10, 9 -> "A";`). Doosra, poora `switch` `=` ke right-hand side par aata hai, isliye closing brace ke baad semicolon `;` lagana zaroori hai.
+Kabhi case me ek se zyada line chalani ho to `{ }` block banao. Block ke andar jawab `yield` se dete hain. `yield "B";` ka matlab hai: is switch ka jawab `"B"` hai. Dhyan do, `yield` sirf switch block ke andar chalta hai. Method se bahar nikalne ke liye `return` hi hai.
 
-```java
-String grade = switch (marks / 10) {
-    case 10, 9 -> "A";
-    case 8 -> "B";
-    default -> { yield "C"; } // yield switch ki value deta hai, method se return nahi karta
-};
-```
+Switch expression ko har haal me ek value deni hai. Isliye saare case cover hone chahiye. Ise exhaustiveness kehte hain. `int` par `default` lagana padta hai, kyunki number bahut saare hain. Enum par saare enum value likh do to `default` ki zaroorat nahi. Kal naya enum value judega to compiler error dega aur tumhe naya case likhna padega. Yeh achhi baat hai, bug chhupta nahi.
 
-Ab ek zaroori sawaal: Java ne `return` reuse karne ke bajaye `yield` kyun banaya? Kyunki switch block arm ke andar `return` likhna legal hai, par woh poore *method* se bahar nikal deta hai, jabki `yield` sirf `switch` block se value nikal kar bahar deta hai taaki method aage chalta rahe. Java 21+ mein aap `case null ->` (ya `case null, default ->`) likhkar `null` selector ko bina `NullPointerException` handle bhi kar sakte ho. Do baatein aur yaad rakhna: ek hi `switch` mein `:` aur `->` kabhi mix mat karna, aur `86 / 10` integer division hai—`javac` iske liye `idiv` chalata hai jo `8.6` ko `8` par kaat deta hai aur seedha `case 8` par jump karta hai.
-
-### Classic `switch` vs. arrow `switch` vs. `yield`
-
-| | Arrow switch (`->`) | Classic switch (`:`) | `yield` block |
-| --- | --- | --- | --- |
-| Kya hai | Single-arm value expression | Fall-through wala statement | Multi-line expression arm |
-| Syntax | `case 8 -> "B"` | `case 8: ... break;` | `default -> { yield "C"; }` |
-| Fall-through | Kabhi nahi | Haan, agar `break` missing ho | Kabhi nahi |
-| Common pitfall | `int` par `default` chhodna | `break` bhoolna | `yield` ki jagah galti se `return` likhna |
-
-`enum` ke saath ek zabardast trick hai: jab aap `enum` ke saare constants list kar rahe ho, to jaan-boojhkar **`default` mat likho**. Kyun? Kyunki agar cheh mahine baad koi teammate `enum Day` mein `WED` jodta hai, to `javac` har us exhaustive `switch (day)` par (jahan `default` nahi hai) compile error dega jahan `WED` handle nahi hua—bug production mein jaane se pehle hi pakda jayega.
+Ek hi switch me purana `:` wala style aur naya `->` wala style mix nahi kar sakte. Ek style chuno.
 
 :::check
 Q: Arrow `switch` expression (`case 1 -> "One";`) mein `break;` likhne ki zaroorat kyun nahi hoti?
@@ -58,64 +43,51 @@ Q: Arrow `switch` expression (`case 1 -> "One";`) mein `break;` likhne ki zaroor
 Why: `case ... ->` syntax mein fall-through by design band hota hai, isliye accidental fall-through bugs khatam ho jaate hain.
 :::
 
+|  | Purana switch | Switch expression |
+| --- | --- | --- |
+| Value deta hai | Nahi, sirf code chalata hai | Haan, jawab variable me jata hai |
+| `break` | Har case me likhna padta hai | `->` wale case me nahi chahiye |
+| Fall-through | `break` bhoolne par hota hai | `->` wale case me nahi hota |
+| Saare case | Compiler check nahi karta | Har value ka jawab zaroori hai |
+
 ## Example
 
-Pehle arrow switch expression aur `yield` use karke `marks` ko letter grade mein map karein.
+Ab poora program dekho. `marks / 10` se `8` bana, isliye `case 8` chala aur `yield` ne `"B"` diya.
 
-```java GradeSwitch.java run
-public class GradeSwitch {
+```java SwitchDemo.java run
+public class SwitchDemo {
     public static void main(String[] args) {
-        // the arrow form returns one value
+        // switch expression grade ki value deta hai
         int marks = 86;
         String grade = switch (marks / 10) {
             case 10, 9 -> "A";
-            case 8 -> "B";
-            default -> {
-                yield "C";
+            case 8 -> {
+                System.out.println("grade ban raha hai");
+                yield "B";
             }
+            default -> "C";
         };
         System.out.println(grade);
     }
 }
 ```
 
-**Expected output**
-
 ```output
+grade ban raha hai
 B
 ```
 
-Agla, bina `default` branch ke `enum Day` ke sabhi constants par exhaustively switch karein.
+Har line ka matlab:
 
-```java DaySwitch.java run
-public class DaySwitch {
-    public static void main(String[] args) {
-        // every constant is named, so there is no default
-        Day day = Day.TUE;
-        String meal = switch (day) {
-            case MON -> "rice";
-            case TUE -> "dal";
-        };
-        System.out.println(meal);
-    }
-}
-
-enum Day { MON, TUE }
-```
-
-**Expected output**
-
-```output
-dal
-```
-
-### Khud try karo
-
-`marks` `86` hai. `marks / 10` kya select karega, aur kya print hoga?
-
-:::answer
-Yeh `8` select karega (integer division `86 / 10` ko `8` par truncate karta hai) aur `B` print karega, bina `default` mein fall through kiye.
-:::
+- `int marks = 86;` — marks rakhe.
+- `String grade = switch (marks / 10) {` — `86 / 10` se `8` bana. Switch isi `8` ko case se milayega. Jawab `grade` me jayega.
+- `case 10, 9 -> "A";` — value `10` ya `9` hoti to jawab `"A"` hota. Yahan value `8` hai, isliye yeh case nahi chala.
+- `case 8 -> {` — value `8` mili, yeh block chala.
+- `System.out.println("grade ban raha hai");` — pehle yeh line print hui.
+- `yield "B";` — switch ka jawab `"B"` tay hua. `grade` me `"B"` gaya.
+- `default -> "C";` — koi case na mile to jawab `"C"` hota. Yahan iski zaroorat nahi padi.
+- `};` — switch band hua. Dhyan do, aakhir me `;` hai, kyunki yeh ek expression hai.
+- `System.out.println(grade);` — `B` print hua.
 
 :::check
 Q: Jab `switch` ko value return karne wale expression ke roop mein use karte hain, toh agar koi case match na ho toh kya zaroori hai?
@@ -127,31 +99,43 @@ Why: Expression ko har haal mein ek value deni hoti hai, isliye compiler exhaust
 
 ## Common mistakes
 
-- Classic `:` switch mein `break` bhoolna, jisse execution chupchaap agli case mein girkar result kharab kar deti hai.
-- Ek hi `switch` mein `:` aur `->` labels mix karna—compiler turant error de deta hai.
-- `{ ... }` switch arm ke andar `yield` aur `return` mein confuse hona—switch block arm mein `return` likhna legal hai, par woh poore enclosing method se bahar nikal deta hai, `switch` ki value nahi deta.
-- `int` ya `String` par switch expression likhte waqt `default` chhod dena; `default` sirf tabhi chhod sakte hain jab selector ki har possible value cover ho (jaise saare `enum` constants, dono `boolean` values, saare `sealed` subtypes, ya total pattern).
+- Switch expression ke aakhir me `;` bhool jana. `}` ke baad `;` zaroor lagao.
+- Block wale case me `yield` ki jagah `return` likhna. Block ka jawab `yield` se milta hai.
+- `int` wale switch me `default` na lagana. Har value cover honi chahiye, warna compile error.
+- Purana `:` aur naya `->` ek hi switch me mix karna.
 
 ## Summary
 
-- Arrow switch expressions (`case 8 -> "B"`) seedha value return karte hain aur kabhi fall through nahi karte.
-- Comma-separated labels (`case 10, 9 -> "A"`) ek arm mein multiple constants match karte hain.
-- Multi-statement `{ ... }` block arm se value return karne ke liye `yield` use karein.
-- Exhaustive `enum` switches `default` chhod sakte hain taaki naye constants compile time par pakde jaayein.
-- Integer division (`86 / 10`) `8` par truncate hota hai, jo `case 9` ke bajaye `case 8` se match hota hai.
+- Switch expression ek value return karta hai.
+- `->` wale case me fall-through nahi hota. `break` ki zaroorat nahi.
+- Ek case me kai value likh sakte hain: `case 10, 9 ->`.
+- Block wale case me jawab `yield` se do.
+- Saare case cover karo. `int` par `default` lagao.
 
 ## Practice
 
-1. `marks` `86` hai aur switch `marks / 10` ko `case 8 -> "B"` ke saath test karta hai. Kya print hoga, aur kya `default` chalega?
+1. Khud try karo: `day = 6` rakho. Switch se `6` ya `7` par `"weekend"`, warna `"weekday"` do. Jawab print karo.
 
 :::answer
-`B`. `default` nahi chalega kyunki arrow arms kabhi fall through nahi kartin.
-:::
+```java MySwitch.java run
+public class MySwitch {
+    public static void main(String[] args) {
+        // khud try: day 6 hai, isliye weekend aayega
+        int day = 6;
+        String type = switch (day) {
+            case 6, 7 -> "weekend";
+            default -> "weekday";
+        };
+        System.out.println(type);
+    }
+}
+```
 
-2. `Day.TUE` bina `default` branch ke `MON` par `"rice"` aur `TUE` par `"dal"` deta hai. Kya print hoga, aur `default` optional kyun hai?
+```output
+weekend
+```
 
-:::answer
-`dal`. Har `Day` constant list kiya gaya hai, isliye compiler `default` ke bina exhaustiveness verify karta hai.
+`day` ki value `6` hai, isliye `case 6, 7` chala aur `weekend` print hua.
 :::
 
 :::fix
@@ -175,31 +159,19 @@ public class FixSwitchExhaustive {
 ## Interview Q&A
 
 :::qa
-Arrow form ko break ki zaroorat kyun nahi hoti?
+Switch expression purane switch se kaise alag hai?
 ---
-Har `->` arm sirf apna expression ya block execute karti hai aur turant `switch` se exit ho jaati hai, jisse classic fall-through bugs khatam ho jaate hain.
+Yeh ek value return karta hai aur `->` wale case me fall-through nahi hota, isliye `break` bhoolne wala bug nahi aata.
 :::
 
 :::qa
-yield kis liye use hota hai?
+`yield` kab use hota hai?
 ---
-`yield` switch expression arm ke andar multi-statement `{ ... }` block se value return karta hai. `return` enclosing method se bahar nikalta hai, jabki `yield` `switch` ka result deta hai.
+Jab case me `{ }` block ho. Block ke andar switch ka jawab `yield` se dete hain.
 :::
 
 :::qa
-Switch expression mein default kab chhod sakte hain?
+Exhaustiveness kya hai?
 ---
-Jab selector type ki har possible value cover ho jaaye—jaise kisi `enum` ke sabhi constants, `boolean` ke `true`/`false`, total pattern, ya kisi `sealed` type ke sabhi permitted subtypes (sealed types ch55 me detail me hai, abhi sirf naam yaad rakho).
+Har possible value ke liye jawab hona chahiye. `int` par `default` lagta hai. Enum ke saare value likh do to `default` nahi chahiye.
 :::
-
-:::qa
-86 ke liye grade A ke bajaye B kyun aata hai?
----
-`86 / 10` integer division karta hai, jo remainder ko `8` par truncate karke `case 8 -> "B"` se match karta hai.
-:::
-
-### Interview me ye bolo:
-
-- "`switch` expression khud ek value return karta hai, arrow `->` cases mein fall-through nahi hota, aur compiler exhaustiveness check karta hai."
-- "Block case `{ ... }` se switch ko value dene ke liye `yield` lagta hai, jabki `return` seedha poore method se bahar nikal deta hai."
-- "Java 21 mein `switch` ke andar `case null ->` likh kar `null` selector ko bina `NullPointerException` handle kar sakte hain."

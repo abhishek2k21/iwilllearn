@@ -13,40 +13,27 @@ interview:
 
 ## Why it matters
 
-When you walk up to an ATM and tap "Withdraw 200", the screen does not ask you to pick a cash tray, divide `200 / 100`, or decrement a note counter. If the ATM exposed those internal steps to every caller, the moment the bank switched from 100-rupee notes to 50-rupee notes or upgraded the hardware tray, every single screen and caller in the codebase would break.
+There are many ways to give money: UPI, card, cash. The code that takes money only needs `pay(amount)` to run. How it happened inside, it does not need to know. Showing only the work and hiding the inside detail is abstraction.
 
-Abstraction draws a clean boundary between what a caller asks for and how the object actually pulls it off.
+### First, these 3 things
+
+- The child class can override the parent method and keep its own way.
+- `Animal a = new Dog();` can work. The method runs from the real class of the object.
+- In encapsulation, the field is `private` and there are methods for outside.
 
 ## Definition
 
-**Abstraction** is the design principle of exposing *what* action an object can perform while hiding *how* that action is carried out internally.
-
-At the boundary, callers invoke meaningful domain actions like `withdraw(200)`, `press()`, or `turn("left")`. Everything underneath—counting notes, checking stock, routing to hardware—stays hidden inside the class so it can change without breaking callers. When you pair this with general parent types like `Machine`, callers depend on a capability rather than a concrete class.
+Abstraction means: only tell what work will happen, do not tell how it will happen. `interface Payment` only says that there will be a method named `pay(int amount)`. An interface means only a list of work, without code. The class that completes this list writes `implements` and writes the real code of the method itself.
 
 ## How it works
 
-### Actions over internal steps
+In an interface, there is only the line of the method, not the code. At the end of `void pay(int amount);` there is a semicolon, not `{ }`. Writing the code is the work of the class.
 
-Think about how you design a class's public API. A poorly abstracted `Atm` exposes `getNotes()` and `setNotes()`, forcing `main` to do `int needed = rupees / 100;` and `atm.setNotes(atm.getNotes() - needed)`. Now the note denomination is leaked everywhere.
+`class UpiPayment implements Payment` means: this class will complete the Payment list. It will have to write the `pay` method. If you do not write it, an error will come. Writing `public` before the method is needed.
 
-Instead, keep `notes` `private` and expose `withdraw(int rupees)`. The caller simply states the intent ("give me 200 rupees"), and `Atm` validates the request (rejecting `rupees <= 0` or non-multiples of `100` with `IllegalArgumentException` so `withdraw(-100)`, `withdraw(50)`, and `withdraw(150)` can never corrupt stock, and refusing requests that exceed available notes) before handling the division and deduction internally. Tomorrow you can swap in 50-rupee notes or a multi-denomination algorithm inside `withdraw`, and not a single line of caller code needs to change. (Exceptions are covered in detail in ch27; for now just remember the name.)
+If you keep the variable type as `Payment`, UPI can also come and Card can also come. On running `p1.pay(500)`, the UPI code will run. Tomorrow, if cash payment has to be added, make a new class; the old code will stay as it is.
 
-### Abstraction vs encapsulation
-
-People often mix up encapsulation and abstraction because both hide things, yet they hide completely different things for different reasons.
-
-| | Encapsulation | Abstraction |
-| --- | --- | --- |
-| What it hides | **Data** and state invariants | **Implementation steps** and complexity |
-| Key question | Who can write this field, and what values are valid? | What high-level action should the caller see? |
-| Typical tools | `private` fields + validation methods | Clean public actions, parent types, `abstract` / `interface` |
-| Common pitfall | Blind setters (`setMarks(140)`) | Exposing `getNotes()`/`setNotes()` instead of `withdraw()` |
-
-Encapsulation is the lock on the vault (`private int notes` so nobody can set `notes = -5`). Abstraction is the ATM keypad (`withdraw(200)` so nobody has to know how the vault counts cash). You need both, and having one does not automatically give you the other.
-
-### Depending on general types
-
-Look at `use(Machine machine)` calling `machine.press()`. Notice that `use` never mentions `Atm` or `Counter` by name. Polymorphism is the runtime mechanism that dispatches `press()` to the right subclass, while **abstraction** is the design decision to make `use` depend only on the general `Machine` contract. Java later formalizes this exact idea with `abstract` classes and `interface`s.
+The full detail of interface and abstract class is in the coming chapters. For now, just fix this: abstraction means show the work, hide the detail.
 
 :::check
 Q: What is the main goal of abstraction?
@@ -56,196 +43,63 @@ Q: What is the main goal of abstraction?
 Why: Abstraction decouples callers from internal details so implementations can change without breaking callers.
 :::
 
+|  | Interface | Class that uses it |
+| --- | --- | --- |
+| What it is | Only a list of work | The real code of the list |
+| Example | `interface Payment` | `UpiPayment` |
+| Word | `interface` | `implements` |
+
 ## Example
 
-First, see how `Atm` hides the note-counting math inside `withdraw(int rupees)`.
+Now look at the full program. Both variables have the type `Payment`, but the work happened differently.
 
-```java CashOut.java run
-public class CashOut {
-    public static void main(String[] args) {
-        // the caller asks for cash; it never counts notes
-        Atm atm = new Atm(5);
-        System.out.println(atm.withdraw(200));
-        System.out.println(atm.withdraw(900));
+```java PaymentDemo.java run
+interface Payment {
+    void pay(int amount);
+}
+
+class UpiPayment implements Payment {
+    public void pay(int amount) {
+        System.out.println("Paid " + amount + " by UPI");
     }
 }
 
-class Atm {
-    private int notes;
-
-    Atm(int notes) {
-        if (notes < 0) {
-            throw new IllegalArgumentException("Notes cannot be negative");
-        }
-        this.notes = notes;
+class CardPayment implements Payment {
+    public void pay(int amount) {
+        System.out.println("Paid " + amount + " by Card");
     }
+}
 
-    String withdraw(int rupees) {
-        if (rupees <= 0 || rupees % 100 != 0) {
-            throw new IllegalArgumentException("Amount must be a positive multiple of 100");
-        }
-        int needed = rupees / 100;
-        if (needed > notes) {
-            return "no";
-        }
-        notes = notes - needed;
-        return "cash " + rupees;
+public class PaymentDemo {
+    public static void main(String[] args) {
+        // chhota program, output neeche hai
+        Payment p1 = new UpiPayment();
+        Payment p2 = new CardPayment();
+        p1.pay(500);
+        p2.pay(1000);
     }
 }
 ```
-
-**Expected output**
 
 ```output
-cash 200
-no
+Paid 500 by UPI
+Paid 1000 by Card
 ```
 
-- `withdraw(200)` calculates `needed = 2`, checks `2 <= 5`, and leaves `3` notes in `notes`. When `withdraw(900)` asks for `9` notes, `9 > 3` triggers `"no"`—all without `main` ever touching `notes`.
+What each line means:
 
-Next, verify that `withdraw(-100)`, `withdraw(50)`, and `withdraw(150)` are rejected immediately with `IllegalArgumentException` instead of adding notes or dispensing cash without deducting the remainder.
-
-```java InvalidWithdraw.java run
-public class InvalidWithdraw {
-    public static void main(String[] args) {
-        // reject negative amounts and non-multiples of 100
-        Atm atm = new Atm(5);
-        for (int bad : new int[] { -100, 50, 150 }) {
-            try {
-                atm.withdraw(bad);
-            } catch (IllegalArgumentException e) {
-                System.out.println("Rejected: " + e.getMessage());
-            }
-        }
-        System.out.println(atm.withdraw(900));
-    }
-}
-
-class Atm {
-    private int notes;
-
-    Atm(int notes) {
-        if (notes < 0) {
-            throw new IllegalArgumentException("Notes cannot be negative");
-        }
-        this.notes = notes;
-    }
-
-    String withdraw(int rupees) {
-        if (rupees <= 0 || rupees % 100 != 0) {
-            throw new IllegalArgumentException("Amount must be a positive multiple of 100");
-        }
-        int needed = rupees / 100;
-        if (needed > notes) {
-            return "no";
-        }
-        notes = notes - needed;
-        return "cash " + rupees;
-    }
-}
-```
-
-**Expected output**
-
-```output
-Rejected: Amount must be a positive multiple of 100
-Rejected: Amount must be a positive multiple of 100
-Rejected: Amount must be a positive multiple of 100
-no
-```
-
-- Guarding `rupees <= 0 || rupees % 100 != 0` stops `withdraw(-100)`, `withdraw(50)`, and `withdraw(150)` at the door, and `withdraw(900)` still returns `"no"` because only `5` notes exist.
-
-Next, `use(Machine)` depends only on `Machine.press()`, so any subtype plugs right in.
-
-```java PressButton.java run
-public class PressButton {
-    public static void main(String[] args) {
-        // use knows only Machine
-        use(new Atm());
-        use(new Counter());
-    }
-
-    static void use(Machine machine) {
-        System.out.println(machine.press());
-    }
-}
-
-class Machine {
-    String press() {
-        return "button";
-    }
-}
-
-class Atm extends Machine {
-    String press() {
-        return "cash";
-    }
-}
-
-class Counter extends Machine {
-    String press() {
-        return "receipt";
-    }
-}
-```
-
-**Expected output**
-
-```output
-cash
-receipt
-```
-
-- If you add a `Kiosk` subclass tomorrow, `use(Machine)` works on it immediately with zero edits.
-
-Finally, `Car` exposes a simple `turn(String side)` action instead of steering-rack angles or wheel linkages. A good action also guards its input: only `"left"` and `"right"` are allowed, so `turn("banana")` and `turn(null)` are both rejected with `IllegalArgumentException`.
-
-```java SteerOnly.java run
-public class SteerOnly {
-    public static void main(String[] args) {
-        // turn hides the wheels and rejects unknown or null directions
-        Car car = new Car();
-        System.out.println(car.turn("left"));
-        System.out.println(car.turn("right"));
-        for (String bad : new String[] { "banana", null }) {
-            try {
-                car.turn(bad);
-            } catch (IllegalArgumentException e) {
-                System.out.println("Rejected: " + e.getMessage());
-            }
-        }
-    }
-}
-
-class Car {
-    String turn(String side) {
-        if (!"left".equals(side) && !"right".equals(side)) {
-            throw new IllegalArgumentException("Unknown direction: " + side);
-        }
-        return "turned " + side;
-    }
-}
-```
-
-**Expected output**
-
-```output
-turned left
-turned right
-Rejected: Unknown direction: banana
-Rejected: Unknown direction: null
-```
-
-- The driver says *what* direction to turn; *how* the wheels angle and rotate stays inside `Car`, and invalid directions never reach the wheels.
-
-### Try it yourself
-
-An `Atm` starts with `5` notes and you call `withdraw(100)` once. What prints, and does the caller know how many notes remain?
-
-:::answer
-It prints `cash 100`. The caller does not know how many notes remain because `notes` is `private` and `withdraw` only returns the action outcome.
-:::
+- `interface Payment {` — the interface starts. This is only a list of work.
+- `void pay(int amount);` — there is one work in the list: `pay`. There is no code, there is a semicolon at the end.
+- `class UpiPayment implements Payment {` — the UPI class promised to complete the list.
+- `public void pay(int amount) {` — the real code of `pay` is written here. `public` is needed.
+- `System.out.println("Paid " + amount + " by UPI");` — payment by UPI prints.
+- `class CardPayment implements Payment {` — the Card class also took the same list.
+- `public void pay(int amount) {` — the own `pay` code of Card.
+- `System.out.println("Paid " + amount + " by Card");` — payment by Card prints.
+- `Payment p1 = new UpiPayment();` — variable type `Payment`, object is the UPI one.
+- `Payment p2 = new CardPayment();` — variable type `Payment`, object is the Card one.
+- `p1.pay(500);` — the UPI code runs. `Paid 500 by UPI` prints.
+- `p2.pay(1000);` — the Card code runs. `Paid 1000 by Card` prints.
 
 :::check
 Q: If callers depend on a `PaymentGateway` contract and you swap `RazorpayGateway` for `StripeGateway`, what changes at call sites?
@@ -257,32 +111,48 @@ Why: Callers program to the abstraction, not the concrete implementation class.
 
 ## Common mistakes
 
-- Mixing up encapsulation and abstraction—encapsulation guards data with `private` and validation, while abstraction hides multi-step workflows behind clean actions.
-- Leaking internal mechanics through `getNotes()` and `setNotes()`, which forces callers to do the ATM's math themselves.
-- Writing `if (machine instanceof Atm)` inside `use(Machine)`, which breaks the abstraction and fails every time a new subtype is added.
-- Hardcoding internal rules like `rupees / 100` in `main`, coupling callers to note denominations.
-- Accepting any input in a public action—`withdraw(150)` or `turn("banana")` must be rejected with `IllegalArgumentException`, not silently processed.
+- Writing code in the interface method, like `void pay(int amount) { ... }` without `default`. In an interface there is only the line; the class writes the code.
+- Not writing the method in the `implements` class. Every work of the list will have to be completed, otherwise an error will come.
+- Forgetting `public` before the method. The interface method must be `public` in the class.
 
 ## Summary
 
-- Abstraction exposes **what** an object can do (`withdraw`, `press`, `turn`) and hides **how** it works inside.
-- Keep internal details (like note denominations) private so they can change without breaking callers.
-- Encapsulation protects data integrity; abstraction simplifies the caller's mental model and API boundary.
-- Accept general parent types (`Machine`) so callers stay decoupled from concrete implementations.
-- Java's `abstract` classes and `interface`s build directly on this principle.
+- Abstraction means show the work, hide the inside detail.
+- An interface is only a list of work, without code.
+- The `implements` class writes every method of the list itself.
+- If the variable type is the interface, objects of different classes can come.
+- To add a new way, make a new class; do not change the old code.
 
 ## Practice
 
-1. An `Atm` starts with five 100-rupee notes. The caller runs `withdraw(200)` then `withdraw(900)`. What prints, and why doesn't the second call print `cash 900`?
+1. Try it yourself: make a `Notification` interface with `void send(String msg);`. Make an `EmailNotification` class that prints the message with `Email: `. Make `Notification n = new EmailNotification();` and run `n.send("Hello")`.
 
 :::answer
-`cash 200` then `no`. `withdraw(200)` uses 2 notes (leaving 3), so `withdraw(900)` (needing 9) is rejected inside `Atm`.
-:::
+```java MyNotify.java run
+interface Notification {
+    void send(String msg);
+}
 
-2. `use(Machine machine)` prints `machine.press()`. If you pass an `Atm` then a `Counter`, what prints, and why shouldn't `use` check class names?
+class EmailNotification implements Notification {
+    public void send(String msg) {
+        System.out.println("Email: " + msg);
+    }
+}
 
-:::answer
-`cash` then `receipt`. Depending on `Machine` lets new subtypes work automatically without editing `use`.
+public class MyNotify {
+    public static void main(String[] args) {
+        // khud try wala program
+        Notification n = new EmailNotification();
+        n.send("Hello");
+    }
+}
+```
+
+```output
+Email: Hello
+```
+
+The `send` of the email class ran, so `Email: Hello` printed.
 :::
 
 :::fix
@@ -315,31 +185,19 @@ class Atm {
 ## Interview Q&A
 
 :::qa
-What is abstraction in OOP?
+What is abstraction?
 ---
-Abstraction means exposing a clean high-level action (*what* an operation does) while hiding the internal implementation steps (*how* it does it), so internal changes don't break callers.
+Only tell what work will happen, do not tell how it will happen. The inside detail stays hidden.
 :::
 
 :::qa
-How is abstraction different from encapsulation?
+Why is there no code in an interface?
 ---
-Encapsulation hides data and enforces invariants (`private` fields + validation methods). Abstraction hides internal workflow complexity behind a simple interface or action method.
+An interface is only a list of work. The `implements` class writes the code of every method of the list itself.
 :::
 
 :::qa
-Can a class have weak encapsulation and weak abstraction at the same time?
+What is the benefit of keeping the variable type as the interface?
 ---
-Yes. An `Atm` with `private int notes` and blind `getNotes()`/`setNotes(int)` (for example letting callers call `setNotes(-5)`) has **weak encapsulation**—it fails to enforce invariants—and **weak abstraction**, because it forces callers to count and subtract notes manually instead of calling `withdraw(int rupees)`.
+Objects of different classes can come in that variable. To add a new way, make a new class; do not change the old code.
 :::
-
-:::qa
-Why accept a `Machine` parameter instead of `Atm` in `use(Machine)`?
----
-Because `use` only needs `press()`. Depending on the general `Machine` type decouples `use` from concrete implementations so new machine types can be added without modifying `use`.
-:::
-
-### Say this in the interview:
-
-- "Abstraction hides internal implementation details behind a clean contract so callers depend on *what* an operation promises, not *how* it works."
-- "Every public operation on an abstraction must defend its invariants: `withdraw` rejects amounts that are zero, negative, or not a multiple of 100, and refuses more than the available notes."
-- "Abstraction is the design boundary, while encapsulation is the access-control mechanism that keeps the internals hidden."

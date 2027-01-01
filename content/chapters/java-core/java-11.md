@@ -14,181 +14,145 @@ interview:
 
 ## Why it matters
 
-Kaagaz par sirf khaali jagah ho to woh khaali hi hai, chahe kitni bhi jagah ho; kinare kaat do to asal likha dikhta hai, aur line-line alag karna bhi aasan hai. Java 11 ke naye `String` methods bhi yahi karte hain: `isBlank()`, `strip()` aur `lines()`.
+Form me user sirf space dabaa kar bhej de, to naam khali hai, par Java ko woh khali nahi lagta. Kinare par chipki khali jagah bhi data kharab karti hai. Java 11 ne `String` me kuch naye method diye jo ye kaam saaf tareeke se karte hain.
 
-Socho ek signup form mein user ne do baar spacebar dabaa kar `"  "` submit kar diya. Agar aapka backend `!name.isEmpty()` check karta hai, to Java dekhta hai length `2` hai, bolta hai "Sab sahi hai!" aur database mein ek invisible blank name save ho jaata hai. Java 11 se pehle log har jagah `name.trim().isEmpty()` likhte the—aur `trim()` bhi `U+2003` jaise Unicode spaces ko chhod deta tha.
+### Pehle ye 3 baatein
 
-Java 11 ne in roz ki dikkato ko seedha `String` par `isBlank()`, `strip()`, aur `lines()` dekar solve kar diya.
+- `String` letters ka group hai. `"Java"` ek string hai.
+- `isEmpty()` batata hai ki string ki length `0` hai ya nahi.
+- Method ko dot se bulate hain, jaise `name.isEmpty()`.
 
 ## Definition
 
-Java 11 (September 2018 LTS release) ne `String` par teen kaam ke helper methods jode:
-
-`isBlank()` tab `true` deta hai jab string ki length `0` ho ya usmein **sirf whitespace** ho. `strip()` `Character.isWhitespace` use karke aage-peeche ka Unicode whitespace (jaise `U+2003`) hatata hai (`trim()` ke ulta); par non-breaking spaces `U+00A0`, `U+2007`, aur `U+202F` is rule mein whitespace nahi maane jaate, isliye woh bache rehte hain. Aur `lines()` multi-line string ko `\n`, `\r`, ya `\r\n` par tod kar bina line terminators ke ek lazy `Stream<String>` deta hai.
+Java 11 Java ka ek version hai jo 2018 me aaya. Isme `String` class me naye method jude: `isBlank()`, `strip()`, `stripLeading()`, `stripTrailing()` aur `lines()`. Blank matlab khali ya sirf khali jagah wala. Strip matlab kinare ki khali jagah hatana.
 
 ## How it works
 
-### `isBlank()` woh kaise pakadta hai jo `isEmpty()` chhod deta hai
+`isEmpty()` sirf length dekhta hai. `"   "` ki length `3` hai, isliye `isEmpty()` `false` deta hai, halanki andar kuch nahi hai. `isBlank()` har character check karta hai: sab khali jagah hain to `true`. Form validation ke liye yahi sahi hai. Validation matlab input sahi hai ya nahi, yeh check karna. Ek baat yaad rakho: string `null` ho to `isBlank()` bhi error dega. Pehle `null` check alag se karo.
 
-`isEmpty()` sirf ek sawaal poochta hai: kya `length() == 0` hai? Isliye `"  ".isEmpty()` `false` return karta hai kyunki do spaces ki length `2` hoti hai. Wahin `isBlank()` characters check karta hai aur pehle non-whitespace character par ruk jaata hai—isliye `"  ".isBlank()` `true` aur `"hi".isBlank()` `false` hota hai:
+`trim()` purana method hai. Woh sirf woh character hatata hai jinka code `U+0020` ya usse chhota hai. Unicode space, jaise `U+2003`, woh chhod deta hai. Unicode duniya ke sab character ko number dene wala system hai. `strip()` Unicode ko samajhta hai, isliye woh space bhi hata deta hai. Naye code me `strip()` use karo.
 
-```java
-"  ".isEmpty();   // false (length 2 hai)
-"  ".isBlank();   // true  (sab whitespace hai)
-"a\n".lines().count(); // 1 (trailing newline extra empty line nahi banati)
-```
+`lines()` string ko line-line tod kar ek stream deta hai. Stream matlab values ki ek dhara, jispar `count()` jaisa kaam chal sakta hai. `lines()` `\r\n` ko ek hi line-break maanta hai, aur aakhir me khali line nahi banata. Isliye `"a\nb\n"` ki lines `2` hain, `3` nahi.
 
-### `strip()` vs `trim()`, aur `lines()` ki counting
+Java 11 me aur bhi aaya: `var` se local variable ka type Java khud samajhta hai, ek file wala program `java Main.java` se seedha chalta hai, aur `java.net.http.HttpClient` se bina bahari library ke HTTP request jaati hai.
 
-| | `isBlank()` | `isEmpty()` | `strip()` | `trim()` |
-| --- | --- | --- | --- | --- |
-| Kya karta hai | Empty ya whitespace check | `length() == 0` check | Unicode whitespace hatata hai | `<= U+0020` hatata hai |
-| `"  "` par | `true` | `false` | `""` | `""` |
-| `U+2003` em space par | `true` | `false` | Hatt jata hai | Bacha rehta hai |
-| `U+00A0` no-break space par | `false` | `false` | Bacha rehta hai | Bacha rehta hai |
-| Common pitfall | `isEmpty` ke barabar samajhna | Forms mein `"  "` accept karna | Unicode par `trim()` lagana | `trim()` se `U+2003` hatne ki ummeed |
+Farak ek nazar me:
 
-`trim()` aur `strip()` ka farak samjho: `trim()` Java 1.0 se hai aur sirf `<= U+0020` wale characters (ASCII space aur control chars) hatata hai, isliye `U+2003` jaisa Unicode space bach jaata hai. `strip()` `Character.isWhitespace` use karta hai, jo `U+2003` jaise Unicode space separators ko pehchanta hai par non-breaking spaces `U+00A0`, `U+2007`, aur `U+202F` ko jaan-boojh kar bahar rakhta hai—isliye `strip()` bhi in teeno ko chhod deta hai. Wahin `lines()` ek lazy `Stream<String>` return karta hai aur single trailing newline ko aakhri line ka end maanta hai, nayi empty line nahi—isliye `"a\n".lines().count()` `1` hota hai, jabki `"a\nb".lines().count()` `2` hota hai.
+| Method | Kya dekhta ya hatata hai | Example ka result |
+|---|---|---|
+| `isEmpty()` | Sirf length `0` hai ya nahi | `"   "` par `false`, kyunki length `3` hai |
+| `isBlank()` | Sab character khali jagah hain ya nahi | `"   "` par `true`, form validation ke liye sahi |
+| `trim()` | Kinare ke woh character jinka code `U+0020` ya chhota hai | Unicode space `U+2003` reh jata hai |
+| `strip()` | Kinare ki Unicode khali jagah bhi | `U+2003` bhi hat jata hai, naye code me yahi use karo |
 
 :::check
-Q: Java 11 mein `"   ".isBlank()` aur `"   ".isEmpty()` kya return karte hain?
-- [ ] Dono `false`
-- [x] `isBlank()` `true` deta hai, jabki `isEmpty()` `false` deta hai
+Q: `"   ".isBlank()` aur `"   ".isEmpty()` kya dete hain?
 - [ ] Dono `true`
-Why: `isEmpty()` sirf `length() == 0` check karta hai, jabki `isBlank()` whitespace-only strings ko bhi blank maanta hai.
+- [x] `isBlank()` `true`, `isEmpty()` `false`
+- [ ] Dono `false`
+Why: Length `3` hai isliye `isEmpty()` `false` hai, par sab character khali jagah hain isliye `isBlank()` `true` hai.
 :::
 
 ## Example
 
-Pehle do-space string par `isBlank()` aur `isEmpty()` compare karo.
+Ab poora program dekho. Space wali string aur Unicode space, dono ka farak saaf dikhega.
 
-```java BlankCheck.java run
-public class BlankCheck {
+```java Java11Demo.java run
+public class Java11Demo {
     public static void main(String[] args) {
-        // two spaces are blank and are not empty
-        System.out.println("  ".isBlank());
-        System.out.println("  ".isEmpty());
+        // chhota program, output neeche hai
+        String name = "   ";
+        System.out.println(name.isBlank());
+        System.out.println(name.isEmpty());
+        String city = "\u2003Java\u2003";
+        System.out.println("[" + city.strip() + "]");
+        System.out.println("[" + city.trim() + "]");
+        String text = "a\nb\n";
+        System.out.println(text.lines().count());
     }
 }
 ```
-
-**Expected output**
 
 ```output
 true
 false
-```
-
-Agla, `strip()` se aas-paas ki spaces hatao aur `lines().count()` se lines gino.
-
-```java StripLines.java run
-public class StripLines {
-    public static void main(String[] args) {
-        // strip removes the spaces around meera; lines counts two lines
-        System.out.println("  meera  ".strip());
-        System.out.println("a\nb".lines().count());
-    }
-}
-```
-
-**Expected output**
-
-```output
-meera
+[Java]
+[ Java ]
 2
 ```
 
-### Khud try karo
+Har line ka matlab:
 
-`"hi".isBlank()` kya return karta hai, aur `"a\n".lines().count()` `2` ke bajaye `1` kyun hota hai?
-
-:::answer
-`"hi".isBlank()` `false` return karta hai kyunki ismein letters hain. `"a\n".lines().count()` `1` hota hai kyunki trailing newline bina extra empty line banaye `"a"` ko terminate karti hai.
-:::
-
-Saath hi Java 11 ke `String.repeat(int)` aur `Files.writeString` / `Files.readString` ka quick demo, aur proof ki `strip()` non-breaking space ko nahi hatata:
-
-```java Java11Extras.java run
-import java.nio.file.Files;
-import java.nio.file.Path;
-
-public class Java11Extras {
-    public static void main(String[] args) throws Exception {
-        // repeat() duplicates a string; Files.readString/writeString handle UTF-8 text
-        System.out.println("go!".repeat(3));
-        String nbsp = "\u00A0hi\u00A0";
-        System.out.println(nbsp.strip().length());
-        Path tmp = Files.createTempFile("j11-", ".txt");
-        Files.writeString(tmp, "hello java 11");
-        System.out.println(Files.readString(tmp));
-        Files.deleteIfExists(tmp);
-    }
-}
-```
-
-**Expected output**
-
-```output
-go!go!go!
-4
-hello java 11
-```
-
-`4` dikhata hai ki dono `U+00A0` characters `strip()` ke baad bhi bache, kyunki `Character.isWhitespace('\u00A0')` `false` hai.
+- `String name = "   ";` — naam me sirf teen space hain.
+- `System.out.println(name.isBlank());` — sab khali jagah hai, isliye `true` print hua.
+- `System.out.println(name.isEmpty());` — length `3` hai, `0` nahi, isliye `false` print hua.
+- `String city = "\u2003Java\u2003";` — `Java` ke dono kinare Unicode space `U+2003` hai.
+- `System.out.println("[" + city.strip() + "]");` — `strip()` ne Unicode space bhi hata diya. `[Java]` print hua.
+- `System.out.println("[" + city.trim() + "]");` — `trim()` ne woh space chhod diya, isliye kinare par khali jagah dikhi.
+- `String text = "a\nb\n";` — do line hain, aakhir me bhi line-break hai.
+- `System.out.println(text.lines().count());` — lines `2` hain. Aakhiri line-break se khali line nahi bani.
 
 :::check
-Q: Java 11 mein standard library ke andar HTTP requests bhejne ke liye kaunsa built-in client aaya?
-- [ ] `ApacheHttpClient`
+Q: Java 11 me bina bahari library ke HTTP request bhejne ke liye kya aaya?
 - [x] `java.net.http.HttpClient`
-- [ ] `SpringWebClient`
-Why: `java.net.http.HttpClient` HTTP/2 aur async `CompletableFuture` support ke saath JDK 11 mein standard bana.
+- [ ] `String.lines()`
+- [ ] `var`
+Why: Java 11 me standard library ke andar `HttpClient` aaya, isliye alag library zaroori nahi rahi.
 :::
 
 ## Common mistakes
 
-- DTO validation mein `s != null && !s.isEmpty()` likh kar yeh maan lena ki blank input ruk gaya—`"  "` is check ko aaraam se paar kar jaata hai, isliye `!s.isBlank()` lagao.
-- `isBlank()` ko `isEmpty()` ke barabar samajhna: `"  "` blank (`true`) hai kyunki usmein sirf whitespace hai, par empty (`false`) nahi kyunki uski length `2` hai.
-- Aadat se Unicode input par `trim()` laga dena, jo `U+2003` jaise spaces ko chhod deta hai jahan `strip()` saaf hata deta hai.
-- `"a\n".lines().count()` se `2` ki ummeed karna—kuch `split()` calls ke ulta, `lines()` aakhri trailing newline ke baad extra empty line nahi banata, isliye result `1` aata hai.
+- Form check me `isEmpty()` use karna. Space wala naam pass ho jayega. `isBlank()` use karo.
+- `null` check bhool jana. `null` par `isBlank()` bhi `NullPointerException` dega.
+- Naye code me `trim()` likhna. Unicode space reh jayega. `strip()` use karo.
+- `lines()` ki ginti me aakhiri khali line jodna. Woh banti hi nahi.
 
 ## Summary
 
-- `isBlank()` empty ya whitespace-only strings ke liye `true` return karta hai; `isEmpty()` sirf `length() == 0` check karta hai.
-- `"  "` par `isBlank()` `true` hota hai jabki `isEmpty()` `false` hota hai.
-- `strip()` `Character.isWhitespace` use karta hai (`trim()` ke `<= U+0020` se zyada Unicode spaces hatata hai, par non-breaking spaces `U+00A0`, `U+2007`, aur `U+202F` survive karte hain).
-- `lines()` `\n`, `\r`, aur `\r\n` par split karke `Stream<String>` deta hai, aur trailing newline ke liye extra line nahi jodta.
-- `isBlank`, `strip`, aur `lines` Java 11 (September 2018 LTS) mein introduce hue the.
+- `isBlank()` sirf-space wali string ko bhi khali maanta hai. `isEmpty()` sirf length dekhta hai.
+- `strip()` Unicode space bhi hatata hai. `trim()` purana hai aur woh space chhod deta hai.
+- `lines()` line-line todta hai aur aakhiri khali line nahi banata.
+- Java 11 me `var`, `java Main.java` seedha chalana, aur `HttpClient` bhi aaya.
+- `null` check hamesha alag se karo.
 
 ## Practice
 
-1. `BlankCheck` se kaun si do lines print hoti hain, aur woh alag kyun hain?
+1. Khud try karo: `String input = "  Delhi  ";` lo. `input.isBlank()` print karo, phir `"[" + input.strip() + "]"` print karo.
 
 :::answer
-`true` aur `false`. `"  "` poora whitespace hai (`isBlank()` `true` hai), par iski length `2` hai (`isEmpty()` `false` hai).
-:::
+```java StripDemo.java run
+public class StripDemo {
+    public static void main(String[] args) {
+        // khud try wala program
+        String input = "  Delhi  ";
+        System.out.println(input.isBlank());
+        System.out.println("[" + input.strip() + "]");
+    }
+}
+```
 
-2. `StripLines` kya print karta hai, aur `"a\n".lines().count()` `1` kyun hota hai?
+```output
+false
+[Delhi]
+```
 
-:::answer
-`meera` aur `2`. `"a\n"` mein trailing newline doosri empty line banaye bina pehli line ko khatam karti hai, isliye `lines().count()` `1` return karta hai.
+Andar `Delhi` hai, isliye `isBlank()` `false` aaya. `strip()` ne kinare ke space hataye, isliye `[Delhi]` print hua.
 :::
 
 :::fix
-Task: Whitespace-only `"   "` input ko pakadne ke liye Java 11 `String` validation bug theek karo taaki `REJECTED` print ho.
-Hint: `name.isEmpty()` sirf `0` length dekhta hai; spaces pakadne ke liye use `name.isBlank()` se replace karo.
-Why: `"   "` ki length `3` hoti hai isliye `isEmpty()` `false` deta hai, jabki `isBlank()` whitespace-only strings par `true` return karta hai.
+Task: Sirf-space wale `"   "` input ko pakdo taaki `REJECTED` print ho.
+Hint: `name.isEmpty()` ki jagah `name.isBlank()` likho.
+Why: `isEmpty()` length `3` dekh kar `false` deta hai, isliye galat input accept ho jata hai.
 Expected: REJECTED
 Code:
-public class FixBlankValidation {
-  static String validateName(String name) {
-    if (name == null || name.isEmpty()) {
-      return "REJECTED";
-    }
-    return "ACCEPTED";
-  }
-
+public class FixJava11 {
   public static void main(String[] args) {
-    System.out.println(validateName("   "));
+    String name = "   ";
+    if (name.isEmpty()) {
+      System.out.println("REJECTED");
+    } else {
+      System.out.println("ACCEPTED");
+    }
   }
 }
 :::
@@ -196,31 +160,19 @@ public class FixBlankValidation {
 ## Interview Q&A
 
 :::qa
-isBlank aur isEmpty mein kya farak hai?
+`isBlank()` aur `isEmpty()` me kya farak hai?
 ---
-`isEmpty()` sirf tab `true` deta hai jab `length() == 0` ho. `isBlank()` (Java 11+) tab `true` deta hai jab string empty ho ya sirf whitespace characters rakhti ho, jo input validation ke liye ideal hai.
+`isEmpty()` sirf length `0` check karta hai. `isBlank()` check karta hai ki sab character khali jagah hain ya string khali hai.
 :::
 
 :::qa
-strip trim se kab alag hota hai?
+`strip()` aur `trim()` me kya farak hai?
 ---
-`strip()` `Character.isWhitespace` use karta hai aur Unicode whitespace (jaise em space `U+2003`) hatata hai—par non-breaking spaces `U+00A0`, `U+2007`, `U+202F` bache rehte hain kyunki `Character.isWhitespace` unhe exclude karta hai—jabki `trim()` sirf `U+0020` ya usse neeche ke code points hatata hai.
+`trim()` sirf `U+0020` tak ke character hatata hai. `strip()` Unicode space bhi hatata hai, isliye naye code me wahi sahi hai.
 :::
 
 :::qa
-"a\nb".lines().count() 2 aur "a\n".lines().count() 1 kyun deta hai?
+`lines()` kya karta hai?
 ---
-`lines()` trailing line terminator ko aakhri line ka end maanta hai, na ki kisi extra empty line se pehle ka separator.
+String ko line-line tod kar stream deta hai. `\r\n` ek line-break hai aur aakhir me khali line nahi banti.
 :::
-
-:::qa
-lines() kya return karta hai?
----
-Yeh line terminators hata kar `\n`, `\r`, aur `\r\n` par split ki gayi lines ki `Stream<String>` return karta hai, jo `filter`, `map`, ya `count` ke liye ready hoti hai.
-:::
-
-### Interview me ye bolo:
-
-- "`isEmpty()` sirf `0` length dekhta hai, jabki `isBlank()` spaces/tabs wali string par bhi `true` deta hai."
-- "`strip()` Unicode whitespace pehchanta hai (`trim()` sirf `<= U+0020` hatata hai), halanki non-breaking spaces `U+00A0`, `U+2007`, `U+202F` ko `strip()` bhi nahi hatata."
-- "Java 11 mein `repeat(n)`, `lines()`, `Files.readString`/`writeString`, aur built-in `HttpClient` daily backend code ko bahut concise banate hain."

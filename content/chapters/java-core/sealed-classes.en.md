@@ -13,40 +13,29 @@ interview:
 
 ## Why it matters
 
-At some gatherings, only people on the named list may enter; nobody outside the list can declare themselves a guest. A sealed class is that list: only the subclasses named in `permits` may exist, so the compiler can check every case.
+Any class from anywhere can implement a normal interface. The compiler does not know at all how many classes there are in total. So in a `switch`, `default` has to be put and a new class quietly falls into it. `sealed` closes the list.
 
-With a normal Java interface, any class in any package can implement it tomorrow. Because the compiler can never know the full list of implementations, any `switch` over that interface forces you to write a `default` branch—and that `default` branch can silently swallow a newly added subtype instead of warning you. Java 17's `sealed` classes and interfaces close the hierarchy with `permits`, letting `javac` verify that your `switch` handles every single possible subtype.
+### First, these 3 things
+
+- An interface is a list of work. A class does that work by `implements`-ing it.
+- `switch` matches a value with cases. A switch expression gives one value.
+- A record only holds data. In `record Card(int amount)`, an `amount()` method is made.
 
 ## Definition
 
-A **`sealed`** class or interface uses a `permits` clause to declare the exact list of subtypes allowed to extend or implement it.
-
-Every permitted subtype must explicitly choose one of three modifiers: `final` (no further subclassing, which `record` and plain `enum` without constant-specific class bodies get automatically), `sealed` (continues the closed list), or `non-sealed` (reopens that branch). Because the hierarchy is closed and known at compile time, pattern-matching `switch` expressions (`case Student s -> s.name()`, finalized in **Java 21** after previews in 17–20) over a sealed type need **no `default` branch**, and they test and bind the typed variable without manual casts.
+A `sealed` interface or class is that whose list of subclasses is fixed. After `permits`, that list is written. A class outside the list cannot implement or extend it. A compile error will come.
 
 ## How it works
 
-### Closing the hierarchy with `permits`
+`sealed interface Payment permits Card, Upi` means: only `Card` and `Upi` can become a `Payment`. On trying to make a third class, a compile error will come.
 
-```java
-sealed interface Pass permits Student, Staff {}
-record Student(String name) implements Pass {} // implicitly final
-record Staff(String desk) implements Pass {}   // implicitly final
-```
+Every permitted class has to write one word: `final`, `sealed`, or `non-sealed`. `final` means no subclass ahead. `sealed` means the list is fixed ahead too. `non-sealed` means the list is open ahead. A record is `final` by itself, so on a record this word does not have to be written.
 
-If some unrelated class `Guest` tries to write `implements Pass`, `javac` rejects it immediately because `Guest` isn't in the `permits` list. Notice also why permitted classes must declare `final`, `sealed`, or `non-sealed`: without that rule, someone could subclass a permitted class and sneak a new unpermitted type into the hierarchy through the back door. Records and plain `enum`s are already `final` by definition, so they satisfy the rule automatically. Note that `sealed` types were finalized in **Java 17**, while exhaustive pattern-matching `switch` over sealed hierarchies was finalized in **Java 21** (preview in 17–20).
+The classes in the list should be in the same package or module. Package means a group of classes. From outside, no new class can join quietly.
 
-### How `javac` checks exhaustive pattern switches
+The real benefit is got in a `switch`. The compiler knows all the classes, so it can check whether every case is written or not. There is no need for `default`. Tomorrow, if you add a third class to the list, a compile error will come at every `switch`, until you write the new case. The bug does not hide; it comes in front.
 
-Because the compiler knows `Student` and `Staff` are the only two types that can ever implement `Pass`, a `switch (pass)` covering both needs no `default` branch. Even better, if you add `permits Student, Staff, Visitor` six months later, every exhaustive `switch (pass)` without a `default` branch across your codebase immediately fails to compile until you handle `Visitor`.
-
-| | Sealed interface | Open interface | Pattern arm |
-| --- | --- | --- | --- |
-| What it is | Closed subtype list (`permits`) | Anyone can implement | Type test + variable bind |
-| Syntax | `sealed interface Pass permits A, B` | `interface Pass` | `case Student s -> s.name()` |
-| Exhaustive switch | Yes, no `default` needed | Requires `default` | Scoped to its own arm |
-| Common pitfall | Adding `default` and hiding gaps | Unnoticed new implementations | Manual casting after match |
-
-In each arm, `case Student student -> student.name()` does two things in one step: it checks `pass instanceof Student` at runtime and binds `student` with type `Student` inside that arm. Seal domain models that have a fixed set of variants (like payment states or pass types), and leave open interfaces for plugins or callbacks.
+Use `sealed` where the list of types is in your hand, like ways of payment. Where outside people may want to add a new class, do not put `sealed` there.
 
 :::check
 Q: In `sealed interface Payment permits Card, Upi {}`, what happens if an unlisted class tries to implement `Payment`?
@@ -56,74 +45,55 @@ Q: In `sealed interface Payment permits Card, Upi {}`, what happens if an unlist
 Why: A `sealed` type restricts inheritance strictly to the classes listed in `permits`.
 :::
 
+|  | `sealed` | Normal interface or class |
+| --- | --- | --- |
+| Who can become a subclass | Only classes written in `permits` | Any class |
+| Adding a new class | The name has to be added in `permits` | It can be added without telling |
+| `switch` check | The compiler checks all cases | `default` has to be written |
+| When to use it | The list of types is in our hand | Outside people may add a new class |
+
 ## Example
 
-First, switch exhaustively on `Pass` to extract each subtype's label with pattern matching.
+Now look at the full program. In `payment` there is a `Upi`, so the second case ran. There is no `default`, still the code ran, because both cases are written.
 
-```java SealedPass.java run
-public class SealedPass {
-    public static void main(String[] args) {
-        // every permitted type is named
-        Pass pass = new Student("Meera");
-        System.out.println(label(pass));
-        System.out.println(label(new Staff("gate")));
+```java SealedDemo.java run
+public class SealedDemo {
+    sealed interface Payment permits Card, Upi {
     }
-    static String label(Pass pass) {
-        return switch (pass) {
-            case Student student -> student.name();
-            case Staff staff -> staff.desk();
+
+    record Card(int amount) implements Payment {
+    }
+
+    record Upi(int amount) implements Payment {
+    }
+
+    public static void main(String[] args) {
+        // sealed Payment me sirf Card aur Upi hain
+        Payment payment = new Upi(40);
+        String label = switch (payment) {
+            case Card c -> "card " + c.amount();
+            case Upi u -> "upi " + u.amount();
         };
+        System.out.println(label);
     }
 }
-
-sealed interface Pass permits Student, Staff {}
-record Student(String name) implements Pass {}
-record Staff(String desk) implements Pass {}
 ```
-
-**Expected output**
 
 ```output
-Meera
-gate
+upi 40
 ```
 
-Next, compute fees over the same closed hierarchy without needing `default`.
+What each line means:
 
-```java SealedFee.java run
-public class SealedFee {
-    public static void main(String[] args) {
-        // the switch names every permitted type
-        System.out.println(fee(new Student("Meera")));
-        System.out.println(fee(new Staff("gate")));
-    }
-    static int fee(Pass pass) {
-        return switch (pass) {
-            case Student student -> 40;
-            case Staff staff -> 0;
-        };
-    }
-}
-
-sealed interface Pass permits Student, Staff {}
-record Student(String name) implements Pass {}
-record Staff(String desk) implements Pass {}
-```
-
-**Expected output**
-
-```output
-40
-0
-```
-
-### Try it yourself
-
-What do `label(new Student("Meera"))` and `label(new Staff("gate"))` print?
-
-:::answer
-`Meera`, then `gate`. Each pattern arm binds its typed variable (`student` or `staff`) and returns its field without a cast or `default` branch.
-:::
+- `sealed interface Payment permits Card, Upi {` — the list became fixed. Only `Card` and `Upi` will work.
+- `record Card(int amount) implements Payment {` — the `Card` record became a `Payment`. A record is `final`.
+- `record Upi(int amount) implements Payment {` — `Upi` also became a `Payment`.
+- `Payment payment = new Upi(40);` — a `Upi` object went into `payment`, amount `40`.
+- `String label = switch (payment) {` — the switch will see the real class of `payment`.
+- `case Card c -> "card " + c.amount();` — if it were a `Card`, the answer would be the amount with `card`. In `c`, that object is got.
+- `case Upi u -> "upi " + u.amount();` — it is a `Upi`, so this ran. The answer became `upi 40`.
+- `};` — the switch closed. There is no `default`, because both cases are covered.
+- `System.out.println(label);` — `upi 40` printed.
 
 :::check
 Q: Which modifier must every direct permitted subclass of a `sealed` type declare?
@@ -135,31 +105,48 @@ Why: Every permitted subtype must explicitly state whether inheritance stops (`f
 
 ## Common mistakes
 
-- Forgetting `final`, `sealed`, or `non-sealed` on a regular permitted class—only `record` types and plain `enum`s (without constant-specific class bodies) are implicitly `final`.
-- Adding a `default` branch to a `switch` over a sealed type, which hides missing cases if you add a new permitted subtype later.
-- Trying to implement a `sealed` interface from an unlisted class that is not named in `permits`.
-- Writing manual casts inside a pattern arm when `case Student s` has already bound `s` as a `Student`.
+- Not writing `final`, `sealed`, or `non-sealed` on a permitted class. Leaving a record, one word is necessary on every class.
+- Forgetting to write a name in the `permits` list. A class outside the list will give a compile error.
+- Putting `default` in every `switch` by habit. As soon as `default` is put, a new class will quietly fall into it and the compiler's check will end.
+- Putting `sealed` where outside people may want to add a class.
 
 ## Summary
 
-- `sealed` + `permits` restricts inheritance to an explicit list of subtypes.
-- Permitted subtypes must be `final`, `sealed`, or `non-sealed` (records and plain enums are implicitly `final`).
-- Exhaustive `switch` expressions over sealed types require no `default` branch.
-- Pattern arms (`case Student s -> ...`) test the type, bind the variable, and prevent fall-through.
-- Adding a new permitted subtype produces compile errors in every exhaustive switch without a `default` branch until handled.
+- `sealed` makes the list of subclasses fixed. The list is written in `permits`.
+- A class outside the list will give a compile error.
+- Every permitted class is `final`, `sealed`, or `non-sealed`. A record is `final` by itself.
+- In a `switch`, there is no need for `default`. The compiler checks every case.
+- On adding a new class, every `switch` will give an error, until the new case is written.
 
 ## Practice
 
-1. `label` switches on `new Student("Meera")` and `new Staff("gate")`. What is printed, and why is no `default` branch needed?
+1. Try it yourself: make `sealed interface Pass permits StudentPass`. Keep a name in the `StudentPass` record. Print the name with a switch.
 
 :::answer
-`Meera`, then `gate`. Because `Pass` is `sealed` and permits only `Student` and `Staff`, the compiler verifies exhaustiveness without `default`.
-:::
+```java MySealed.java run
+public class MySealed {
+    sealed interface Pass permits StudentPass {
+    }
 
-2. `fee` returns `40` for `Student` and `0` for `Staff`. What are the two output lines?
+    record StudentPass(String name) implements Pass {
+    }
 
-:::answer
-`40`, then `0`.
+    public static void main(String[] args) {
+        // khud try: sealed Pass me sirf StudentPass hai
+        Pass pass = new StudentPass("Meera");
+        String label = switch (pass) {
+            case StudentPass s -> s.name();
+        };
+        System.out.println(label);
+    }
+}
+```
+
+```output
+Meera
+```
+
+There is only one permitted class, so one case in the switch is enough. `default` is not needed.
 :::
 
 :::fix
@@ -189,31 +176,19 @@ public class FixSealedSubtype {
 ## Interview Q&A
 
 :::qa
-What does a sealed interface change compared to an ordinary interface?
+What does `sealed` do?
 ---
-An ordinary interface can be implemented by any class anywhere, whereas a `sealed` interface explicitly lists its allowed subtypes via `permits`. Unlisted classes cannot implement it.
+It makes the list of subclasses fixed. Only classes written in `permits` can be made.
 :::
 
 :::qa
-Why is there no default branch in the switch?
+Which word has to be written on a permitted class?
 ---
-Because `Pass` is sealed, the compiler knows `Student` and `Staff` are the only possible subtypes. Covering both is exhaustive, and omitting `default` ensures any future subtype triggers a compile error until handled.
+One of `final`, `sealed`, or `non-sealed`. A record is `final` by itself. This word tells whether more subclasses can be made later, so the compiler checks it on every permitted class.
 :::
 
 :::qa
-What are the three allowed modifiers on a permitted subtype?
+What is the benefit of `sealed` in a `switch`?
 ---
-`final` (no further subclasses; implicit for `record` and plain `enum`), `sealed` (with its own `permits` list), or `non-sealed` (reopens that branch for arbitrary subclassing).
+The compiler checks all cases. `default` is not needed. On adding a new class, every switch will give an error.
 :::
-
-:::qa
-What does case Student student -> ... do?
----
-It matches when the runtime object is a `Student` and binds the typed variable `student` within that arm's scope, eliminating manual casts and fall-through.
-:::
-
-### Say this in the interview:
-
-- "A `sealed` class or interface (Java 17) restricts inheritance using `permits`, and every permitted subtype must be `final`, `sealed`, or `non-sealed` (records and enums are implicitly final)."
-- "Exhaustive pattern matching over `sealed` hierarchies in `switch` expressions without a `default` branch became final in Java 21."
-- "Adding a new permitted subtype breaks compile-time exhaustive switches (those without `default`), forcing you to handle the new case explicitly."

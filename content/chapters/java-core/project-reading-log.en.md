@@ -13,192 +13,147 @@ interview:
 
 ## Why it matters
 
-Write the books you have read in a diary and the list is still there months later; to find a title, you flip through the pages. A reading log is that diary: titles are written to a file, read back, and searched line by line.
+This is a small project. We will write the names of books read in a file. Then read the file and make a list. Then search for one name: if found, `yes`; if not found, `no`. The work of file and list will happen together.
 
-An `ArrayList` that disappears the moment `main` returns isn't much of a reading log. To make those book titles survive across runs, you have to persist them to a file, read them back cleanly into memory, and search them without crashing when a title isn't found.
+### First, these 3 things
 
-This mini-project pulls together four core pieces you've already learned—`ArrayList`, `StringBuilder`, `Path`/`Files`, and `BufferedReader` with try-with-resources—and tests two things interviewers always watch for: do you close your reader on an early return, and do you handle a missing entry without throwing an unnecessary exception?
+- `Path` is the address of a file. `Files.writeString` writes in a file, `Files.readAllLines` gives every line in a list.
+- In a `List`, `size()` gives the count. The for-each loop gives every value one by one.
+- To match the letters of a string, `equals` is used, not `==`.
 
 ## Definition
 
-A reading log is simply a plain-text file with one book title per line. Our program builds the text from a list using `StringBuilder`, writes it to `books.txt` with `Files.writeString`, reads those lines back into a fresh list with `BufferedReader`, and searches the file line by line—returning `"yes"` if a title matches and `"no"` if we reach the end without a match.
+Reading log means a list of books read, kept in a file. In every line there is the name of one book. The program does three works: writing, reading, searching.
 
 ## How it works
 
-### Writing the list to disk, then reading it back
+The project has three steps:
 
-Start with an `ArrayList<String>` holding `"Java"` and `"Mess"` in that exact order. Before calling `Files.writeString`, we loop over the titles, skip any `null` or blank entries so `"null"` or empty lines never pollute `books.txt`, and join the valid ones in a `StringBuilder`, appending `'\n'` after each one. Why `StringBuilder` instead of `+=` on a `String`? Because string concatenation inside a loop allocates a new `String` copy on every iteration, whereas `StringBuilder` grows one buffer and hands `Files.writeString` a single finished string: `"Java\nMess\n"`.
+| Step | Work | Method |
+| --- | --- | --- |
+| 1. Write | Every name in one line in the file | `Files.writeString` |
+| 2. Read | Every line is one value of a list | `Files.readAllLines` |
+| 3. Search | Match every name with `equals` | For-each loop |
 
-Notice the relative path `Path.of("books.txt")`. Because there is no hardcoded `/Users/...` prefix, it resolves cleanly in whatever working directory the program runs in (including temporary sandbox directories).
+Keeping one name in every line is the simplest way. There is one weakness: if there is a new line inside a name, the format will break. For a small project, this is fine.
 
-When reading back, we wrap `Files.newBufferedReader(note)` in try-with-resources. Each `readLine()` call strips the trailing `'\n'` and gives us the raw title—`"Java"`, then `"Mess"`, and finally `null` at end-of-file. The `while (line != null)` loop stops right before `null` so `null` never sneaks into our `back` list. After the loop, `back.get(0)` is `"Java"` and `back.size()` is `2`, matching the original list in both order and count.
+In searching, `equals` is necessary. A line read from a file is a new `String` object. `==` matches objects, not letters. That is why with `==`, a name will never be found.
 
-### Searching without crashing or leaking handles
+If the file is big, read line by line with `BufferedReader` and keep it in `try-with-resources`, so the file closes itself. In this project the file is small, so `readAllLines` is enough.
 
-Now trace `find(Path note, String want)`. First it validates `want`: if `want == null || want.isBlank()`, it returns `"no"` immediately instead of scanning or matching blank lines. Otherwise it opens a `BufferedReader` inside try-with-resources and checks each non-null line with `line.equals(want)`. Remember from the strings chapter: always use `.equals()` for content comparison, never `==`, because `readLine()` creates brand-new `String` objects on the heap whose references won't match string literals.
-
-Here is the subtle part: when `find(note, "Mess")` hits `"Mess"` on the second line, it executes `return "yes";` right in the middle of the `while` loop. Does that leak the open file handle? No—because `reader` is declared in the `try (...)` header, Java automatically calls `reader.close()` on the way out of the `try` block, even on an early `return`. And when `find(note, "Lab")` finds no match, `readLine()` eventually returns `null`, the loop exits normally, and the method returns `"no"`. A missing book title is a normal lookup result, not an error worth throwing an exception over.
-
-| | The file | The list | The search |
-| --- | --- | --- | --- |
-| What it is | One title per line on disk | Working copy in memory | Line scan returning `yes` or `no` |
-| Key call | `Files.writeString(note, body)` | `back.add(line)` | `line.equals(want)` |
-| Lifecycle | Outlives the program run | Lives only in RAM | Stops at first match or EOF |
-| Common pitfall | Hardcoding a machine-specific path | Forgetting `'\n'` between titles | Using `==` instead of `.equals()` |
+One more thing: an address with only a name, like `Path.of("books.txt")`, is made from the place where the program runs. Not from the source folder. That is why in this program a temp file is used, which will run everywhere.
 
 :::check
-Q: In the Reading Log project, why pass `StandardOpenOption.CREATE` and `StandardOpenOption.APPEND` when writing entries?
-- [ ] To delete older entries
-- [x] To create the file if missing and add new lines at the end without overwriting existing logs
-- [ ] To encrypt the file
-Why: Without `APPEND`, writing overwrites the file from the beginning and erases previous entries.
+Q: On matching a line read from a file with `line == "Mess"`, what will happen?
+- [ ] The name will be found
+- [x] The name will not be found, `==` matches objects
+- [ ] Compile error
+Why: A line read from a file is a new object. To match letters, write `line.equals("Mess")`.
 :::
 
 ## Example
 
-Save two titles and print the recovered first title and count, then run one hit (`"Mess"`) and one miss (`"Lab"`).
+Now look at the full program. Three names were written, read, then two names were searched.
 
 ```java ReadingLog.java run
-import java.io.BufferedReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
+import java.util.List;
 
 public class ReadingLog {
-    public static void main(String[] args) throws Exception {
-        // titles on disk, then a count
-        Path note = Path.of("books.txt");
-        ArrayList<String> titles = new ArrayList<String>();
-        titles.add("Java");
-        titles.add("Mess");
-        StringBuilder body = new StringBuilder();
+    static String search(List<String> titles, String wanted) {
         for (String title : titles) {
-            if (title == null || title.isBlank()) {
-                continue; // skip null/blank titles so "null" is never written
-            }
-            body.append(title);
-            body.append('\n');
-        }
-        Files.writeString(note, body.toString());
-        ArrayList<String> back = new ArrayList<String>();
-        try (BufferedReader reader = Files.newBufferedReader(note)) {
-            String line = reader.readLine();
-            while (line != null) {
-                if (!line.isBlank()) {
-                    back.add(line);
-                }
-                line = reader.readLine();
-            }
-        }
-        System.out.println(back.get(0));
-        System.out.println(back.size());
-    }
-}
-```
-
-**Expected output**
-
-```output
-Java
-2
-```
-
-```java FindTitle.java run
-import java.io.BufferedReader;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.ArrayList;
-
-public class FindTitle {
-    public static void main(String[] args) throws Exception {
-        // build the file from the list, then search with null/blank validation
-        Path note = Path.of("books.txt");
-        ArrayList<String> titles = new ArrayList<String>();
-        titles.add("Java");
-        titles.add("Mess");
-        StringBuilder body = new StringBuilder();
-        for (String title : titles) {
-            if (title != null && !title.isBlank()) {
-                body.append(title).append('\n');
-            }
-        }
-        Files.writeString(note, body.toString());
-        System.out.println(find(note, "Mess"));
-        System.out.println(find(note, "Lab"));
-    }
-
-    static String find(Path note, String want) throws Exception {
-        if (want == null || want.isBlank()) {
-            return "no";
-        }
-        try (BufferedReader reader = Files.newBufferedReader(note)) {
-            String line = reader.readLine();
-            while (line != null) {
-                if (line.equals(want)) {
-                    return "yes";
-                }
-                line = reader.readLine();
+            if (title.equals(wanted)) {
+                return "yes";
             }
         }
         return "no";
     }
+
+    public static void main(String[] args) throws Exception {
+        // chhota program, output neeche hai
+        Path log = Files.createTempFile("books", ".txt");
+        Files.writeString(log, "Java\nClean Code\nSQL\n");
+        List<String> titles = Files.readAllLines(log);
+        System.out.println(titles.size());
+        System.out.println(search(titles, "Clean Code"));
+        System.out.println(search(titles, "Python"));
+        Files.deleteIfExists(log);
+    }
 }
 ```
 
-**Expected output**
-
 ```output
+3
 yes
 no
 ```
 
-Notice how `ReadingLog` writes `"Java\nMess\n"` and `readLine()` strips each `'\n'`, leaving `back.get(0)` as `"Java"` and `back.size()` as `2`. In `FindTitle`, `"Mess"` matches on the second line and returns `"yes"` immediately while closing the reader, and `"Lab"` reaches `null` and returns `"no"`.
+What each line means:
 
-### Try it yourself
-
-The file holds `"Java\nMess\n"`. What does `find(note, "Mess")` return, and what does `find(note, "Lab")` return?
-
-:::answer
-`"yes"`, then `"no"`. `equals` matches `"Mess"` on the second line and returns immediately. `"Lab"` matches no line, so the loop ends on `null` and the method returns `"no"`. A missing title is not an exception, and the reader closes in both cases because try-with-resources runs `close()` on the way out.
-:::
+- The three `import` lines bring `Files`, `Path`, and `List`.
+- `static String search(List<String> titles, String wanted)` — the searching method. It takes a list and the searched name, gives `yes` or `no`.
+- `for (String title : titles)` — every name comes one by one into `title`.
+- `if (title.equals(wanted))` — if the letters match, go inside.
+- `return "yes";` — the name was found; give `yes` at once and stop.
+- `return "no";` — the full list was seen, the name was not found, give `no`.
+- `Path log = Files.createTempFile("books", ".txt");` — a temp file was made, the address stayed in `log`.
+- `Files.writeString(log, "Java\nClean Code\nSQL\n");` — three names were written, every name in one line.
+- `List<String> titles = Files.readAllLines(log);` — the file was read. Three lines, three values.
+- `System.out.println(titles.size());` — there are three names, so `3` printed.
+- `System.out.println(search(titles, "Clean Code"));` — the name is in the list, so `yes` printed.
+- `System.out.println(search(titles, "Python"));` — the name is not in the list, so `no` printed.
+- `Files.deleteIfExists(log);` — the temp file was removed.
 
 :::check
-Q: Why format dates with `DateTimeFormatter` in the Reading Log?
-- [ ] To convert dates into `int`
-- [x] To keep every log entry in a consistent, readable date format
-- [ ] To speed up `Scanner`
-Why: A consistent date format makes stored log lines reliable to parse and filter later.
+Q: In the `search` method, why is there `return "yes"` as soon as the name is found; why not finish the loop?
+- [ ] Stopping the loop is wrong
+- [x] The name was found; there is no benefit in looking further
+- [ ] Without `return`, the program does not run
+Why: As soon as the name is found, the answer is sure. Seeing the remaining names is useless work.
 :::
 
 ## Common mistakes
 
-- Trying to read `books.txt` before it has been written, which fails with `NoSuchFileException`.
-- Forgetting to append `'\n'` after each title in `StringBuilder`, which merges `"Java"` and `"Mess"` into a single line `"JavaMess"` and drops `back.size()` to `1`.
-- Adding or printing the final `null` returned by `readLine()` instead of stopping the loop on `line != null`.
-- Comparing titles with `==` instead of `.equals()`, which checks object identity rather than text content.
-- Opening `BufferedReader` without try-with-resources, which leaves the file handle open when `find` returns `"yes"` early.
-- Hardcoding an absolute path that only exists on your own laptop instead of a relative `Path.of("books.txt")`.
+- Using `==` in matching a name. Always use `equals`.
+- Forgetting big-small letters. `"java"` and `"Java"` are different in `equals`. Decide first whether case will match or not.
+- Not closing the file. If you use `BufferedReader`, keep it in `try-with-resources`.
 
 ## Summary
 
-- `StringBuilder` joins `"Java"` and `"Mess"` with `'\n'` separators into one string written to `books.txt`.
-- Reading back with `BufferedReader` inside try-with-resources strips newlines and recovers `"Java"` at index `0` with size `2`.
-- Using an `ArrayList` preserves the exact insertion and file order of the titles.
-- Searching with `line.equals(want)` returns `"yes"` on `"Mess"` while still closing the reader on early return.
-- Returning `"no"` on `"Lab"` treats a missing title as a normal result rather than throwing an exception.
+- One name in every line: writing and reading become simple.
+- `writeString` writes, `readAllLines` gives a list.
+- Match a name with `equals`, not with `==`.
+- On finding the name, `yes`; after the full list, `no`.
+- Read a big file line by line; close the file itself.
 
 ## Practice
 
-1. Titles `"Java"` and `"Mess"` are written with a newline after each and read back into a list. What is `get(0)`? What is the size?
+1. Try it yourself: write `"Java\nSQL\n"` in a temp file. Read the list. Print `titles.contains("SQL")`. `contains` itself matches with `equals`.
 
 :::answer
-`"Java"`, and `2`. The builder appends each title and a newline. `readLine` strips the newline and the loop stops on `null`, so there is no `null` element. The order matches the order of the adds.
-:::
+```java MyLog.java run
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
 
-2. The file holds `"Java"` and `"Mess"`. `find` looks for `"Mess"`, then `"Lab"`. What are the two results?
+public class MyLog {
+    public static void main(String[] args) throws Exception {
+        // khud try wala program
+        Path log = Files.createTempFile("books", ".txt");
+        Files.writeString(log, "Java\nSQL\n");
+        List<String> titles = Files.readAllLines(log);
+        System.out.println(titles.contains("SQL"));
+        Files.deleteIfExists(log);
+    }
+}
+```
 
-:::answer
-`"yes"`, then `"no"`. `"Mess"` equals the second line, so the method returns `"yes"`. `"Lab"` equals no line, so after the loop the method returns `"no"`. The reader closes on both paths, and a missing title does not throw.
+```output
+true
+```
+
+`"SQL"` is in the list, so `contains` gave `true`.
 :::
 
 :::fix
@@ -233,37 +188,19 @@ public class FixTitleSearch {
 ## Interview Q&A
 
 :::qa
-Why write a file instead of keeping the list in memory?
+Tell the flow of this project.
 ---
-When `main` returns, the `ArrayList` in RAM is gone. Writing to `books.txt` persists the titles on disk so a later run can read them back with `newBufferedReader` and `readLine`, recovering `"Java"` and count `2`.
+First, every name was written in one line in the file. Then a list was made with `readAllLines`. Then every name was matched with `equals`: if found, `yes`; if not, `no`.
 :::
 
 :::qa
-Why does `find` return `"no"` instead of throwing an exception?
+What is the weakness of keeping one name in every line?
 ---
-A title not being in the log is a normal lookup outcome, not an I/O failure. When `readLine()` hits `null`, returning `"no"` keeps callers clean instead of forcing them to catch exceptions for everyday misses.
+If there is a new line inside a name, the format will break. In a real program, for this a special format, like CSV, is needed.
 :::
 
 :::qa
-Why use a `StringBuilder` for the file body?
+Why is a name read from a file not found with `==`?
 ---
-Each `append` writes into one reusable buffer. Concatenating `String` with `+` inside a loop allocates a new copy on every step. Also, appending `'\n'` after each title is essential—without it, `readLine()` would see one combined line and `size()` would be `1`.
+A line read from a file is a new `String` object. `==` matches objects, not letters. `equals` matches letters.
 :::
-
-:::qa
-Why is the path relative?
----
-`Path.of("books.txt")` resolves against the current working directory. Each run (including temporary test sandboxes) creates and reads the file locally without breaking on hardcoded home-directory paths.
-:::
-
-:::qa
-Who closes the reader when `find` returns early?
----
-Try-with-resources. Because `reader` is declared in the `try (...)` header, Java guarantees `close()` runs when leaving the block—even on an early `return "yes";` inside the loop—so no file handle leaks.
-:::
-
-### Say this in the interview:
-
-- "Separate file persistence from in-memory lookup logic so each concern stays easy to test and maintain."
-- "Normalize lines with `.strip()` and skip blank lines when reading back text records."
-- "Clean up temporary files or use `Files.createTempFile` in demos and tests so runs stay repeatable."

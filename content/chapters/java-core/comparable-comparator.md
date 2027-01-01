@@ -13,50 +13,39 @@ interview:
 
 ## Why it matters
 
-Bacchon ko line mein khada karna ho to aam taur par height ke hisaab se lagate hain, par kabhi teacher age ke hisaab se bhi laga sakti hai. Pehla unka apna natural order hai, doosra bahar se diya gaya rule. `Comparable` pehla kaam karta hai, aur `Comparator` doosra, jab order badalna ho.
+Student ki list ko marks se sort karna hai. Java ko kaise pata kaun pehle aayega? Sort ka niyam batana padta hai. Ek niyam class ke andar rehta hai, dusra bahar se diya jata hai.
 
-Jab aap `ArrayList<String>` ya `ArrayList<Integer>` ko `Collections.sort` mein daalte ho, Java use turant sort kar deta hai. Lekin yahi cheez apni custom `Card` ya `Order` class par try karo, to compiler wahi rok deta hai—kyunki Java ko kaise pata chalega ki aap cards ko `id` se sort karna chahte ho, `marks` se, ya kisi aur field se?
+### Pehle ye 3 baatein
 
-Java iska solution do interfaces se deta hai: `Comparable` class ko uska ek natural default order deta hai, aur `Comparator` aapko bina original class ko chhede jitne chahe utne alag sort rules lagane deta hai.
+- `Collections.sort(list)` list ko chhote se bade order me karta hai.
+- Interface me method ke naam hote hain. Class `implements` karke woh method khud likhti hai.
+- `String` ko `compareTo` se compare karte hain, jaise `"Aman".compareTo("Ravi")`.
 
 ## Definition
 
-- **`Comparable<T>`** class ke andar hi rehta hai aur `int compareTo(T other)` ke zariye uska ek natural order define karta hai.
-- **`Comparator<T>`** class ke bahar—ek alag class ya lambda mein—rehta hai aur `int compare(T a, T b)` se alternate sorting rule deta hai.
-
-Dono methods returned `int` ke sign se order batate hain: negative matlab pehla item doosre se pehle aayega, `0` matlab dono barabar hain, aur positive matlab pehla item doosre ke baad aayega.
+`Comparable` class ke andar ka sort niyam hai. Class `implements Comparable` karti hai aur `compareTo` method likhti hai. Ise natural order kehte hain, matlab class ka apna pakka order. `Comparator` bahar ka sort niyam hai. Class ko badle bina, sort karte waqt alag niyam de sakte ho.
 
 ## How it works
 
-### `Comparable<T>` se natural order define karna
+Dono ka farak:
 
-Jab `Card` `Comparable<Card>` implement karta hai, tab `Collections.sort(cards)` aur `TreeSet<Card>` jaise sorted structures `a.compareTo(b)` call karke cards ko apne aap order kar lete hain. Yahan `id.compareTo(other.id)` `String` ke apne `compareTo` ko call karta hai, jo `"L18"` ko `"L20"` se pehle rakhta hai.
-
-Ek baat ka dhyan rakho: `compareTo` ko `equals` ke saath dono directions mein consistent rakho (`a.compareTo(b) == 0` <-> `a.equals(b)`). Aisa kyun? Kyunki `TreeSet` aur `TreeMap` duplicates pakadne ke liye `equals()` nahi, balki `compareTo == 0` check karte hain: agar `compareTo == 0` par `equals` `false` ho to `TreeSet` alag item drop kar dega, aur agar `equals` `true` ho par `compareTo != 0` ho to `TreeSet` duplicates rakh lega.
-
-### `Comparator<T>` se alag sort rules lagana
-
-Ab socho ek screen par cards `id` se sort chahiye, aur doosri par `marks` se. `compareTo` ke andar boolean flags ya if-else mat bharo. Iske bajaye `Card` ko bilkul mat chhedo aur ek alag `Comparator<Card>` likho—ya Java 8+ mein ek chhota sa method reference use karo.
-
-```java
-cards.sort(new ByMarks());                  // explicit Comparator
-cards.sort(Comparator.comparingInt(Card::marks)); // concise Java 8+ style (lambdas ch40 aur method refs ch42 mein detail mein hain, abhi sirf naam yaad rakho)
-cards.sort(Comparator.comparingInt(Card::marks).thenComparing(Card::id)); // tie-breaker
-cards.sort(Comparator.comparingInt(Card::marks).reversed()); // descending order
-```
-
-`.thenComparing(...)` tie-breaker jodne ke kaam aata hai (pehle `marks`, barabar hone par `id`), aur `.reversed()` kisi bhi comparator ka order ulat deta hai. `compare` ke andar `int` fields ko compare karte waqt hamesha `Integer.compare(a, b)` use karo, `a - b` nahi. Bade positive `int` mein se bada negative `int` ghatane par 32-bit range overflow ho jaati hai aur sign palat kar sort order ulta ho jaata hai.
-
-### `Comparable` vs. `Comparator`
-
-| | Comparable | Comparator |
+| Baat | `Comparable` | `Comparator` |
 | --- | --- | --- |
-| Kahan rehta hai | Class ke andar (`compareTo`) | External class ya lambda (`compare`) |
-| Syntax | `implements Comparable<Card>` | `implements Comparator<Card>` |
-| Kab use karo | Ek natural default order (e.g., `id`) | Multiple/screen-specific orders (`marks`, `date`) |
-| Common pitfall | `compareTo` ka `equals` se match na hona | `a - b` se `int` overflow hona |
+| Niyam kahan hai | Class ke andar, `compareTo` me | Class ke bahar, alag object me |
+| Kitne niyam | Ek hi natural order | Jitne chaho, alag-alag |
+| Sort kaise | `Collections.sort(list)` | `list.sort(comparator)` |
 
-Ek single natural order—jaise `Card` ko `id` se sort karna—`Comparable` mein rakho, aur baaki har alag ya screen-specific sort order `Comparator` mein likho.
+`compareTo` ka jawab ek number hai. Us number ka sign matlab rakhta hai:
+
+- Negative number: main pehle aaunga.
+- `0`: dono barabar hain.
+- Positive number: main baad me aaunga.
+
+Number ke liye `a - b` mat likho. Bade number par `a - b` ulta sign de sakta hai, kyunki `int` ki limit paar ho jati hai. Ise overflow kehte hain. Safe tareeka hai `Integer.compare(a, b)`.
+
+Marks barabar hon toh dusra niyam lagao, jaise naam. `Comparator.comparingInt(...)` aur `thenComparing(...)` se aise do niyam jod sakte ho. `reversed()` order ulta kar deta hai.
+
+Ek trap: `TreeSet` duplicate pehchanne ke liye `equals()` nahi, `compareTo` dekhta hai. `compareTo` sirf marks par ho, toh `80` marks wale do student ek mane jayenge aur ek gayab ho jayega. Isliye `compareTo` me wohi field rakho jinse barabari banti hai, ya naam jaisa dusra niyam jodo.
 
 :::check
 Q: Agar ek hi `Student` class ko kabhi marks se aur kabhi naam se sort karna ho, toh kya use karna chahiye?
@@ -68,123 +57,86 @@ Why: `Comparable` class ko ek natural order deta hai, jabki `Comparator` multipl
 
 ## Example
 
-Pehle `Comparable<Card>` implement karo taaki `Collections.sort` cards ko `id` se order kare.
+Ab poora program dekho. Pehle natural order se sort hua: marks, phir naam. Phir ulta order wala `Comparator` laga.
 
-```java SortById.java run
+```java SortDemo.java run
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
-public class SortById {
-    public static void main(String[] args) {
-        // natural order is the id
-        ArrayList<Card> cards = new ArrayList<Card>();
-        cards.add(new Card("L20", 70));
-        cards.add(new Card("L18", 90));
-        Collections.sort(cards);
-        System.out.println(cards.get(0).id());
-        System.out.println(cards.get(1).id());
-    }
-}
+class Student implements Comparable<Student> {
+    String name;
+    int marks;
 
-class Card implements Comparable<Card> {
-    private final String id;
-    private final int marks;
-
-    Card(String id, int marks) {
-        this.id = id;
+    Student(String name, int marks) {
+        this.name = name;
         this.marks = marks;
     }
 
-    String id() {
-        return id;
-    }
-
-    int marks() {
-        return marks;
+    @Override
+    public int compareTo(Student other) {
+        int byMarks = Integer.compare(this.marks, other.marks);
+        if (byMarks != 0) {
+            return byMarks;
+        }
+        return this.name.compareTo(other.name);
     }
 
     @Override
-    public int compareTo(Card other) {
-        return id.compareTo(other.id);
-    }
-
-    @Override
-    public boolean equals(Object other) {
-        return other instanceof Card && id.equals(((Card) other).id);
-    }
-
-    @Override
-    public int hashCode() {
-        return id.hashCode();
+    public String toString() {
+        return name + " " + marks;
     }
 }
-```
 
-**Expected output**
-
-```output
-L18
-L20
-```
-
-Dhyan do `Card` `id` par `equals` aur `hashCode` bhi override karta hai taaki `compareTo == 0` aur `equals == true` match karein—warna do `"L18"` cards par `compareTo == 0` aur `equals == false` hone se `TreeSet` unme se ek ko drop kar deta.
-
-Agla, `Card` ko badle bina `marks` se sort karne ke liye ek alag `Comparator<Card>` (`ByMarks`) use karo.
-
-```java SortByMarks.java run
-import java.util.ArrayList;
-import java.util.Comparator;
-
-public class SortByMarks {
+public class SortDemo {
     public static void main(String[] args) {
-        // Comparator does not change Card
-        ArrayList<Card> cards = new ArrayList<Card>();
-        cards.add(new Card("L20", 70));
-        cards.add(new Card("L18", 90));
-        cards.sort(new ByMarks());
-        System.out.println(cards.get(0).marks());
-        System.out.println(cards.get(1).marks());
-    }
-}
-
-class Card {
-    private final String id;
-    private final int marks;
-
-    Card(String id, int marks) {
-        this.id = id;
-        this.marks = marks;
-    }
-
-    int marks() {
-        return marks;
-    }
-}
-
-class ByMarks implements Comparator<Card> {
-    @Override
-    public int compare(Card a, Card b) {
-        return Integer.compare(a.marks(), b.marks());
+        // chhota program, output neeche hai
+        List<Student> students = new ArrayList<>();
+        students.add(new Student("Ravi", 80));
+        students.add(new Student("Aman", 80));
+        students.add(new Student("Meera", 90));
+        Collections.sort(students);
+        for (Student s : students) {
+            System.out.println(s);
+        }
+        students.sort(Collections.reverseOrder());
+        for (Student s : students) {
+            System.out.println(s);
+        }
     }
 }
 ```
-
-**Expected output**
 
 ```output
-70
-90
+Aman 80
+Ravi 80
+Meera 90
+Meera 90
+Ravi 80
+Aman 80
 ```
 
-`Integer.compare(a.marks(), b.marks())` bina integer overflow ke risk ke `70` ko `90` se pehle rakhta hai, aur `Card` ko `Comparable` implement karne ki zaroorat bhi nahi padi.
+Har line ka matlab:
 
-### Khud try karo
-
-`compareTo` `id` se compare karta hai, aur cards `L20` (marks `70`) aur `L18` (marks `90`) hain. `Collections.sort` ke baad index `0` par kaun si `id` hogi?
-
-:::answer
-`"L18"`. `String.compareTo` `"L18"` ko `"L20"` se pehle rakhta hai aur `marks` ko ignore karta hai.
-:::
+- `import java.util.ArrayList;` — `ArrayList` class mangayi.
+- `import java.util.Collections;` — `Collections` class mangayi.
+- `import java.util.List;` — `List` mangaya.
+- `class Student implements Comparable<Student> {` — `Student` apna natural order khud batayega.
+- `String name; int marks;` — har student ka naam aur marks.
+- `Student(String name, int marks) { ... }` — constructor naam aur marks set karta hai.
+- `public int compareTo(Student other) {` — sort ka niyam. `this` main hoon, `other` dusra student hai.
+- `int byMarks = Integer.compare(this.marks, other.marks);` — pehle marks compare hue. Chhote marks par negative, barabar par `0`, bade par positive.
+- `if (byMarks != 0) { return byMarks; }` — marks alag hon toh wahi jawab final hai.
+- `return this.name.compareTo(other.name);` — marks barabar hon toh naam se faisla hoga. `Aman` pehle, `Ravi` baad me.
+- `public String toString() { return name + " " + marks; }` — print par `Aman 80` jaisa text milega.
+- `List<Student> students = new ArrayList<>();` — khali list bani.
+- `students.add(new Student("Ravi", 80));` — `Ravi` juda, marks `80`.
+- `students.add(new Student("Aman", 80));` — `Aman` juda, marks `80`.
+- `students.add(new Student("Meera", 90));` — `Meera` judi, marks `90`.
+- `Collections.sort(students);` — natural order se sort hua. `80` wale pehle, unme naam se `Aman` pehle.
+- Pehla loop `Aman 80`, `Ravi 80`, `Meera 90` print karta hai.
+- `students.sort(Collections.reverseOrder());` — bahar se ulta niyam diya. `Collections.reverseOrder()` ek `Comparator` hai jo natural order ulta kar deta hai.
+- Dusra loop `Meera 90`, `Ravi 80`, `Aman 80` print karta hai.
 
 :::check
 Q: `compare(a, b)` mein agar `a` ko `b` se pehle rakhna ho, toh method kya return karta hai?
@@ -196,31 +148,47 @@ Why: Negative return ka matlab `a < b`, `0` ka matlab barabar, aur positive ka m
 
 ## Common mistakes
 
-- `compare` mein `Integer.compare(a, b)` ke bajaye `a - b` likhna, jo bade `int` values par overflow hokar sort order ulat deta hai.
-- `compareTo` ko `equals` se alag rakhna (jaise `compareTo` mein `marks` aur `equals` mein `id` check karna), jisse `TreeSet` alag cards ko bhi drop kar deta hai.
-- `compareTo` ke andar flags laga kar sort order badalna, jabki uske liye alag `Comparator` banana chahiye.
-- `Collections.sort` ya `List.sort` se nayi sorted list milne ki ummeed rakhna, jabki dono existing list ko hi in-place mutate karte hain.
+- `compareTo` me `a - b` likhna. Bade number par overflow hokar sign ulta ho jata hai. `Integer.compare(a, b)` likho.
+- Sirf marks par `compareTo` karke `TreeSet` me dalna. Same marks wale do student ek mane jayenge, ek gayab ho jayega.
+- Har sort ke liye class badalna. Ek natural order class me rakho, baki niyam `Comparator` se bahar do.
+- Negative, `0`, positive ka matlab ulta samajhna. Negative matlab main pehle.
 
 ## Summary
 
-- `Comparable<T>` class ke andar `compareTo(T other)` ke zariye uska natural sort order define karta hai.
-- `Comparator<T>` target class ko badle bina `compare(T a, T b)` se alag-alag sort rules deta hai.
-- Dono negative (`< 0`), `0` (barabar), ya positive (`> 0`) return karke batate hain ki kaun sa element pehle aayega.
-- `compareTo(b) == 0` aur `equals(b)` ko dono directions mein consistent rakho (`a.compareTo(b) == 0` <-> `a.equals(b)`) taaki `TreeSet` aur `TreeMap` sahi chalein.
-- Integer overflow bugs se bachne ke liye `a - b` ke bajaye hamesha `Integer.compare(a, b)` use karo.
+- `Comparable` class ke andar ka ek natural order hai. Method hai `compareTo`.
+- `Comparator` bahar ka niyam hai. Class badle bina kai order ban sakte hain.
+- Negative matlab pehle, `0` matlab barabar, positive matlab baad me.
+- Number compare ke liye `Integer.compare` safe hai, `a - b` nahi.
+- `TreeSet` duplicate `compareTo` se pehchanta hai, `equals()` se nahi.
 
 ## Practice
 
-1. Cards `L20` (`70`) aur `L18` (`90`) `id` par `compareTo` implement karte hain. `Collections.sort` ke baad index `0` par kaun sa card hoga?
+1. Khud try karo: marks ki list `70, 40, 90` banao. `Collections.sort` se sort karke print karo. Phir `students.sort` wale tareeke se `Collections.reverseOrder()` lagakar ulta print karo. List ka naam `marks` rakho.
 
 :::answer
-`L18`, kyunki `"L18".compareTo("L20")` negative hai aur `Collections.sort` list ko in-place sort karta hai.
-:::
+```java MySort.java run
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-2. Wahi do cards `ByMarks` se sort kiye jaate hain. Index `0` par kaun sa mark hoga, aur kya `Card` class badli?
+public class MySort {
+    public static void main(String[] args) {
+        // khud try wala program
+        List<Integer> marks = new ArrayList<>(List.of(70, 40, 90));
+        Collections.sort(marks);
+        System.out.println(marks);
+        marks.sort(Collections.reverseOrder());
+        System.out.println(marks);
+    }
+}
+```
 
-:::answer
-`70` (`L20`), aur `Card` bilkul nahi badli kyunki `ByMarks` ek external `Comparator` hai.
+```output
+[40, 70, 90]
+[90, 70, 40]
+```
+
+`Integer` ka natural order chhote se bada hai, isliye pehle `[40, 70, 90]` aaya. Ulta niyam lagne par `[90, 70, 40]` aaya.
 :::
 
 :::fix
@@ -244,31 +212,19 @@ public class FixMarksSort {
 ## Interview Q&A
 
 :::qa
-Comparable aur Comparator mein kya farak hai?
+`Comparable` aur `Comparator` me kya farak hai?
 ---
-`Comparable` class khud implement karti hai (`compareTo`) taaki uska ek natural order tay ho. `Comparator` ek external object hai (`compare`) jo original class ko badle bina multiple sort orders define karne deta hai.
+`Comparable` class ke andar ek natural order deta hai, `compareTo` method se. `Comparator` bahar ka niyam hai, isliye ek class ke kai order ban sakte hain bina class badle.
 :::
 
 :::qa
-compareTo ka equals se match hona kyun zaroori hai?
+`compareTo` me `a - b` kyun galat hai?
 ---
-`TreeSet` aur `TreeMap` jaise sorted structures equality/uniqueness check karne ke liye `compareTo == 0` use karte hain. Agar `compareTo` do aise objects ke liye `0` return kare jahan `equals` `false` hai, to `TreeSet` unhe duplicate maankar ek ko drop kar dega; aur agar `equals` `true` ho par `compareTo != 0` ho, to `TreeSet` duplicates rakh lega—isliye `a.compareTo(b) == 0` <-> `a.equals(b)` rakhein.
+Bade number par `a - b` `int` ki limit paar karke ulta sign de deta hai. Sort ulta ho jata hai. `Integer.compare(a, b)` safe hai.
 :::
 
 :::qa
-a - b ke bajaye Integer.compare(a, b) kyun use karna chahiye?
+`TreeSet` me ek student kyun gayab ho gaya?
 ---
-Bade positive `int` mein se bada negative `int` ghatane par 32-bit `int` range overflow ho jaati hai aur sign palat jata hai, jisse chupchaap sort order bigad jata hai. `Integer.compare` overflow se bachata hai.
+`TreeSet` duplicate `compareTo` se pehchanta hai. `compareTo` sirf marks par tha, isliye same marks wale do student barabar mane gaye aur ek hi raha.
 :::
-
-:::qa
-Kya Collections.sort ya List.sort nayi list return karte hain?
----
-Nahi. Dono existing list ko in-place mutate karte hain. Agar aapko original order bachana hai to pehle list ki copy banayein.
-:::
-
-### Interview me ye bolo:
-
-- "Class ke natural order ke liye `Comparable` (`compareTo`) implement karte hain, aur alag-alag custom sort rules ke liye bahar se `Comparator` dete hain."
-- "Comparator mein `a - b` likhne se integer overflow ho sakta hai, isliye hamesha `Integer.compare(a, b)` ya `Comparator.comparingInt` use karo."
-- "Tie break karne ke liye `Comparator.comparingInt(...).thenComparing(...)` sabse readable tareeka hai."

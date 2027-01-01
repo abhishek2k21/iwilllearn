@@ -14,181 +14,145 @@ interview:
 
 ## Why it matters
 
-A page with only empty space on it is blank, however much space there is; trim the edges and the real writing shows, and splitting it line by line is easy too. Java 11's new `String` methods do exactly this: `isBlank()`, `strip()`, and `lines()`.
+If a user sends a form by pressing only space, the name is empty, but to Java it does not look empty. Empty space stuck at the edges also spoils data. Java 11 gave some new methods in `String` that do this work in a clean way.
 
-Picture a signup form where a user hits the spacebar twice and submits `"  "`. If your backend checks `!name.isEmpty()`, Java sees a string of length `2`, says "Looks good!" and saves an invisible blank name to your database. Before Java 11, everyone had to write `name.trim().isEmpty()` everywhere—and even `trim()` missed Unicode spaces like an em space (`U+2003`).
+### First, these 3 things
 
-Java 11 fixed these daily annoyances right on `String` with `isBlank()`, `strip()`, and `lines()`.
+- A `String` is a group of letters. `"Java"` is a string.
+- `isEmpty()` tells whether the string's length is `0` or not.
+- A method is called with a dot, like `name.isEmpty()`.
 
 ## Definition
 
-Java 11 (the September 2018 LTS release) added three practical `String` methods:
-
-`isBlank()` returns `true` if the string has length `0` or contains **only whitespace**. `strip()` removes leading and trailing whitespace using `Character.isWhitespace` (covering Unicode spaces such as `U+2003`, unlike `trim()`; the non-breaking spaces `U+00A0`, `U+2007`, and `U+202F` are not whitespace by that rule, so they stay). And `lines()` splits a multi-line string on `\n`, `\r`, or `\r\n` into a lazy `Stream<String>` with line terminators removed.
+Java 11 is a version of Java that came in 2018. In it, new methods joined the `String` class: `isBlank()`, `strip()`, `stripLeading()`, `stripTrailing()`, and `lines()`. Blank means empty or having only empty space. Strip means removing the empty space at the edges.
 
 ## How it works
 
-### Why `isBlank()` catches what `isEmpty()` misses
+`isEmpty()` sees only the length. The length of `"   "` is `3`, so `isEmpty()` gives `false`, although there is nothing inside. `isBlank()` checks every character: if all are empty space, then `true`. This is the right one for form validation. Validation means checking whether input is right or not. Remember one thing: if the string is `null`, `isBlank()` will also give an error. Do the `null` check separately first.
 
-`isEmpty()` only asks one question: `length() == 0`. So `"  ".isEmpty()` returns `false` because two spaces still have length `2`. `isBlank()`, on the other hand, scans the characters and stops at the first non-whitespace character—so `"  ".isBlank()` is `true`, while `"hi".isBlank()` is `false`:
+`trim()` is the old method. It removes only those characters whose code is `U+0020` or smaller. A Unicode space, like `U+2003`, it leaves behind. Unicode is the system that gives a number to all characters of the world. `strip()` understands Unicode, so it removes that space too. In new code, use `strip()`.
 
-```java
-"  ".isEmpty();   // false (length is 2)
-"  ".isBlank();   // true  (all whitespace)
-"a\n".lines().count(); // 1 (trailing newline does not add an empty line)
-```
+`lines()` breaks the string line by line and gives a stream. A stream means a flow of values, on which work like `count()` can run. `lines()` treats `\r\n` as one line break, and does not make an empty line at the end. So the lines of `"a\nb\n"` are `2`, not `3`.
 
-### `strip()` vs `trim()`, and how `lines()` counts
+More also came in Java 11: with `var`, Java itself understands the type of a local variable, a one-file program runs directly with `java Main.java`, and with `java.net.http.HttpClient`, an HTTP request goes without an outside library.
 
-| | `isBlank()` | `isEmpty()` | `strip()` | `trim()` |
-| --- | --- | --- | --- | --- |
-| What it does | Checks empty or whitespace | Checks `length() == 0` | Removes Unicode whitespace | Removes `<= U+0020` |
-| On `"  "` | `true` | `false` | `""` | `""` |
-| On `U+2003` em space | `true` | `false` | Removed | Left behind |
-| On `U+00A0` no-break space | `false` | `false` | Left behind | Left behind |
-| Common pitfall | Thinking it equals `isEmpty` | Accepting `"  "` in forms | Using `trim()` on Unicode | Expecting `trim()` to strip `U+2003` |
+The difference at a glance:
 
-Notice the difference between `trim()` and `strip()`: `trim()` is from Java 1.0 and only strips characters with code point `<= U+0020` (ASCII space and control characters), so Unicode whitespace like `U+2003` slips right through. `strip()` uses `Character.isWhitespace`, which recognizes Unicode space separators like `U+2003` but deliberately excludes the non-breaking spaces `U+00A0`, `U+2007`, and `U+202F`—so `strip()` leaves those three behind too. Meanwhile, `lines()` returns a lazy `Stream<String>` and treats a single trailing newline as the end of the last line rather than starting an empty line—so `"a\n".lines().count()` is `1`, whereas `"a\nb".lines().count()` is `2`.
+| Method | What it sees or removes | Result on the example |
+|---|---|---|
+| `isEmpty()` | Only whether the length is `0` | `false` on `"   "`, because the length is `3` |
+| `isBlank()` | Whether all characters are empty space | `true` on `"   "`; the right one for form validation |
+| `trim()` | Edge characters whose code is `U+0020` or smaller | The Unicode space `U+2003` stays behind |
+| `strip()` | Unicode empty space at the edges too | `U+2003` is also removed; use this in new code |
 
 :::check
-Q: In Java 11, what do `"   ".isBlank()` and `"   ".isEmpty()` return?
-- [ ] Both return `false`
-- [x] `isBlank()` returns `true`, while `isEmpty()` returns `false`
-- [ ] Both return `true`
-Why: `isEmpty()` checks `length() == 0`, whereas `isBlank()` ignores whitespace characters.
+Q: What do `"   ".isBlank()` and `"   ".isEmpty()` give?
+- [ ] Both `true`
+- [x] `isBlank()` `true`, `isEmpty()` `false`
+- [ ] Both `false`
+Why: The length is `3`, so `isEmpty()` is `false`, but all characters are empty space, so `isBlank()` is `true`.
 :::
 
 ## Example
 
-First, compare `isBlank()` and `isEmpty()` on a two-space string.
+Now look at the full program. The difference of a space string and a Unicode space, both will be seen clearly.
 
-```java BlankCheck.java run
-public class BlankCheck {
+```java Java11Demo.java run
+public class Java11Demo {
     public static void main(String[] args) {
-        // two spaces are blank and are not empty
-        System.out.println("  ".isBlank());
-        System.out.println("  ".isEmpty());
+        // chhota program, output neeche hai
+        String name = "   ";
+        System.out.println(name.isBlank());
+        System.out.println(name.isEmpty());
+        String city = "\u2003Java\u2003";
+        System.out.println("[" + city.strip() + "]");
+        System.out.println("[" + city.trim() + "]");
+        String text = "a\nb\n";
+        System.out.println(text.lines().count());
     }
 }
 ```
-
-**Expected output**
 
 ```output
 true
 false
-```
-
-Next, trim surrounding spaces with `strip()` and count lines with `lines().count()`.
-
-```java StripLines.java run
-public class StripLines {
-    public static void main(String[] args) {
-        // strip removes the spaces around meera; lines counts two lines
-        System.out.println("  meera  ".strip());
-        System.out.println("a\nb".lines().count());
-    }
-}
-```
-
-**Expected output**
-
-```output
-meera
+[Java]
+[ Java ]
 2
 ```
 
-### Try it yourself
+What each line means:
 
-What does `"hi".isBlank()` return, and why is `"a\n".lines().count()` equal to `1` instead of `2`?
-
-:::answer
-`"hi".isBlank()` returns `false` because it contains letters. `"a\n".lines().count()` is `1` because a trailing newline terminates `"a"` without creating an extra empty line.
-:::
-
-Also, a quick demo of Java 11's `String.repeat(int)` and `Files.writeString` / `Files.readString`, plus proof that `strip()` keeps a non-breaking space:
-
-```java Java11Extras.java run
-import java.nio.file.Files;
-import java.nio.file.Path;
-
-public class Java11Extras {
-    public static void main(String[] args) throws Exception {
-        // repeat() duplicates a string; Files.readString/writeString handle UTF-8 text
-        System.out.println("go!".repeat(3));
-        String nbsp = "\u00A0hi\u00A0";
-        System.out.println(nbsp.strip().length());
-        Path tmp = Files.createTempFile("j11-", ".txt");
-        Files.writeString(tmp, "hello java 11");
-        System.out.println(Files.readString(tmp));
-        Files.deleteIfExists(tmp);
-    }
-}
-```
-
-**Expected output**
-
-```output
-go!go!go!
-4
-hello java 11
-```
-
-The `4` shows that both `U+00A0` characters survived `strip()`, because `Character.isWhitespace('\u00A0')` is `false`.
+- `String name = "   ";` — in the name there are only three spaces.
+- `System.out.println(name.isBlank());` — all is empty space, so `true` was printed.
+- `System.out.println(name.isEmpty());` — the length is `3`, not `0`, so `false` was printed.
+- `String city = "\u2003Java\u2003";` — on both edges of `Java` there is the Unicode space `U+2003`.
+- `System.out.println("[" + city.strip() + "]");` — `strip()` removed the Unicode space too. `[Java]` was printed.
+- `System.out.println("[" + city.trim() + "]");` — `trim()` left that space, so empty space was seen at the edges.
+- `String text = "a\nb\n";` — there are two lines; at the end also there is a line break.
+- `System.out.println(text.lines().count());` — the lines are `2`. No empty line was made from the last line break.
 
 :::check
-Q: Which built-in HTTP client became standard in JDK 11 under `java.net.http`?
-- [ ] `ApacheHttpClient`
-- [x] `HttpClient`
-- [ ] `WebClient`
-Why: `java.net.http.HttpClient` added standard HTTP/2 and async support to the JDK in Java 11.
+Q: In Java 11, what came for sending an HTTP request without an outside library?
+- [x] `java.net.http.HttpClient`
+- [ ] `String.lines()`
+- [ ] `var`
+Why: In Java 11, `HttpClient` came inside the standard library, so a separate library is no longer necessary.
 :::
 
 ## Common mistakes
 
-- Writing `s != null && !s.isEmpty()` in DTO validation and assuming blank inputs are blocked—`"  "` walks right past that check, so use `!s.isBlank()`.
-- Confusing `isBlank()` with `isEmpty()`: `"  "` is blank (`true`) because it is all whitespace, but not empty (`false`) because its length is `2`.
-- Reaching for `trim()` out of habit on Unicode input, which leaves spaces like `U+2003` behind where `strip()` removes them cleanly.
-- Expecting `"a\n".lines().count()` to return `2`—unlike some `split()` calls, `lines()` does not emit an extra empty line after a trailing newline, so it returns `1`.
+- Using `isEmpty()` in a form check. A space name will pass. Use `isBlank()`.
+- Forgetting the `null` check. On `null`, `isBlank()` will also give `NullPointerException`.
+- Writing `trim()` in new code. A Unicode space will stay. Use `strip()`.
+- Adding a last empty line in the count of `lines()`. It is not made at all.
 
 ## Summary
 
-- `isBlank()` returns `true` for empty or whitespace-only strings; `isEmpty()` checks only `length() == 0`.
-- On `"  "`, `isBlank()` is `true` while `isEmpty()` is `false`.
-- `strip()` uses `Character.isWhitespace` (removing more Unicode spaces than `trim()`'s `<= U+0020`, though the non-breaking spaces `U+00A0`, `U+2007`, and `U+202F` are intentionally kept).
-- `lines()` returns a `Stream<String>` split on `\n`, `\r`, and `\r\n`, without adding an extra line for a trailing newline.
-- `isBlank`, `strip`, and `lines` were introduced in Java 11 (September 2018 LTS).
+- `isBlank()` treats a space-only string also as empty. `isEmpty()` sees only the length.
+- `strip()` removes Unicode space too. `trim()` is old and leaves that space.
+- `lines()` breaks line by line and does not make a last empty line.
+- In Java 11, `var`, running `java Main.java` directly, and `HttpClient` also came.
+- Always do the `null` check separately.
 
 ## Practice
 
-1. What are the two lines printed by `BlankCheck`, and why do they differ?
+1. Try it yourself: take `String input = "  Delhi  ";`. Print `input.isBlank()`, then print `"[" + input.strip() + "]"`.
 
 :::answer
-`true` and `false`. `"  "` is all whitespace (`isBlank()` is `true`), but its length is `2` (`isEmpty()` is `false`).
-:::
+```java StripDemo.java run
+public class StripDemo {
+    public static void main(String[] args) {
+        // khud try wala program
+        String input = "  Delhi  ";
+        System.out.println(input.isBlank());
+        System.out.println("[" + input.strip() + "]");
+    }
+}
+```
 
-2. What does `StripLines` print, and why is `"a\n".lines().count()` equal to `1`?
+```output
+false
+[Delhi]
+```
 
-:::answer
-`meera` and `2`. In `"a\n"`, the trailing newline ends the first line without creating a second empty line, so `lines().count()` returns `1`.
+Inside there is `Delhi`, so `isBlank()` came `false`. `strip()` removed the edge spaces, so `[Delhi]` was printed.
 :::
 
 :::fix
-Task: Fix the Java 11 `String` validation bug so whitespace-only input `"   "` prints `REJECTED`.
-Hint: `name.isEmpty()` only checks for length `0`; replace it with `name.isBlank()` to reject whitespace-only strings.
-Why: `"   "` has length `3`, so `isEmpty()` returns `false`, whereas `isBlank()` returns `true` when every character is whitespace.
+Task: Catch the space-only `"   "` input so `REJECTED` is printed.
+Hint: Write `name.isBlank()` in place of `name.isEmpty()`.
+Why: `isEmpty()` sees length `3` and gives `false`, so the wrong input gets accepted.
 Expected: REJECTED
 Code:
-public class FixBlankValidation {
-  static String validateName(String name) {
-    if (name == null || name.isEmpty()) {
-      return "REJECTED";
-    }
-    return "ACCEPTED";
-  }
-
+public class FixJava11 {
   public static void main(String[] args) {
-    System.out.println(validateName("   "));
+    String name = "   ";
+    if (name.isEmpty()) {
+      System.out.println("REJECTED");
+    } else {
+      System.out.println("ACCEPTED");
+    }
   }
 }
 :::
@@ -196,31 +160,19 @@ public class FixBlankValidation {
 ## Interview Q&A
 
 :::qa
-What is the difference between isBlank and isEmpty?
+What is the difference between `isBlank()` and `isEmpty()`?
 ---
-`isEmpty()` returns `true` only when `length() == 0`. `isBlank()` (Java 11+) returns `true` when the string is empty or contains only whitespace characters, making it ideal for input validation.
+`isEmpty()` checks only length `0`. `isBlank()` checks whether all characters are empty space or the string is empty.
 :::
 
 :::qa
-When does strip differ from trim?
+What is the difference between `strip()` and `trim()`?
 ---
-`strip()` uses `Character.isWhitespace` (removing Unicode spaces such as em space `U+2003`, though the non-breaking spaces `U+00A0`, `U+2007`, and `U+202F` survive because `Character.isWhitespace` excludes them), whereas `trim()` only removes characters with code point `U+0020` or below.
+`trim()` removes only characters up to `U+0020`. `strip()` removes Unicode space too, so in new code that is the right one.
 :::
 
 :::qa
-Why does "a\nb".lines().count() return 2 while "a\n".lines().count() returns 1?
+What does `lines()` do?
 ---
-`lines()` treats a trailing line terminator as the end of the last line rather than a separator before an extra empty line.
+It breaks the string line by line and gives a stream. `\r\n` is one line break and no empty line is made at the end.
 :::
-
-:::qa
-What does lines() return?
----
-It returns a `Stream<String>` of lines split on `\n`, `\r`, and `\r\n` with line terminators stripped, ready for `filter`, `map`, or `count`.
-:::
-
-### Say this in the interview:
-
-- "`isEmpty()` checks `length() == 0`, whereas Java 11's `isBlank()` also treats whitespace-only strings as blank."
-- "`strip()` uses `Character.isWhitespace()` (handling more Unicode spaces than ASCII `trim()`, though the non-breaking spaces `U+00A0`, `U+2007`, and `U+202F` are intentionally preserved)."
-- "Java 11 also added `String.repeat(n)`, `String.lines()`, `Files.readString` / `writeString`, and the standard `java.net.http.HttpClient`."
