@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,54 @@
     </div>
       <h1><span class="lang-hi">Abstract classes</span><span class="lang-en">Abstract Classes</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">new abstract class par error aata hai; object hamesha child class ka banta hai.</span><span class="lang-en">new on an abstract class is an error; the object is always of the child class.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">abstract class Vehicle hai. Vehicle v = new Vehicle(); chalega?</span><span class="lang-en">Vehicle is an abstract class. Will Vehicle v = new Vehicle(); work?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">Haan, chalega</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">Nahi, compile error</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Runtime error</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">Yes, it works</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">No, compile error</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Runtime error</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">Abstract class adhoori hoti hai — uske abstract method ki body nahi hai. Isliye uska object banana compile error hai.</span>
+          <span class="lang-en">An abstract class is incomplete — its abstract method has no body. So creating its object is a compile error.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-abstract-classes" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Abstract Class ka Object Nahi Banta</span><span class="lang-en">You Cannot Create an Abstract Class Object</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code><span class="tok-k">abstract</span> <span class="tok-k">class</span> Vehicle {</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>  <span class="tok-k">abstract</span> <span class="tok-k">void</span> start();</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>}</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code><span class="tok-k">class</span> Car <span class="tok-k">extends</span> Vehicle {</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>  <span class="tok-a">@Override</span> <span class="tok-k">void</span> start() { System.out.println(<span class="tok-s">&quot;Car started&quot;</span>); }</code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code>}</code></span>
+<span class="visual-code__line" data-code-line="7"><span class="visual-code__ln">7</span><code><span class="tok-c">// Vehicle v = new Vehicle(); // ERROR</span></code></span>
+<span class="visual-code__line" data-code-line="8"><span class="visual-code__ln">8</span><code>Vehicle v = <span class="tok-k">new</span> Car();</code></span>
+<span class="visual-code__line" data-code-line="9"><span class="visual-code__ln">9</span><code>v.start(); <span class="tok-c">// Car started</span></code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-abstract-classes","kind":"array","steps":[{"line":1,"items":["Vehicle (abstract)","start(): khaali"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"adhoori class"},"hi":"Vehicle abstract hai aur start() ki body nahi hai. Class adhoori hai.","en":"Vehicle is abstract and start() has no body. The class is incomplete."},{"line":7,"items":["new Vehicle()","ERROR"],"active":[0],"done":[],"dim":[1],"pointers":{"1":"compile error"},"hi":"new Vehicle() likhte hi compile error. Adhoori class ka object nahi ban sakta.","en":"Writing new Vehicle() gives a compile error. You cannot create an object of an incomplete class."},{"line":5,"items":["Car","start(): Car started"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"poori class"},"hi":"Car child class hai. Usne start() ki body likh di, isliye Car poori class hai.","en":"Car is the child class. It wrote the body of start(), so Car is a complete class."},{"line":8,"items":["ref v: Vehicle","object: Car"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"ref type","1":"real object"},"hi":"Ref Vehicle ka hai, par new Car() se object Car ka bana. Yahi sahi tareeka hai.","en":"The ref is Vehicle, but new Car() creates a Car object. This is the correct way."},{"line":9,"items":["v.start()","Output: Car started"],"active":[],"done":[1],"dim":[],"pointers":{"1":"done"},"hi":"v.start() chala aur Car started print hua, kyunki object Car ka hai.","en":"v.start() runs and prints Car started, because the object is a Car."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 24 of 68</p>
       <p class="lede">Abstract class par seedha new nahi hota. Ismein shared state aur logic hota hai aur concrete subclasses ko abstract methods implement karne padte hain.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=abstract">abstract</a> <a class="tag" href="../../../search/?tag=class">class</a> <a class="tag" href="../../../search/?tag=fare">fare</a></li>
       </ul>
@@ -148,152 +191,111 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-bina-direct-new-ke-parent-variables">Bina direct <code>new</code> ke parent variables</a></li><li><a href="#hi-constructors-aur-template-methods-ka-trace">Constructors aur template methods ka trace</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Housing society har flat owner ko ek rulebook deti hai, par maintenance ki rakam khaali chhodti hai, kyunki har block ka charge alag hai. Rulebook mein koi reh nahi sakta; har block ko rakam bharni padti hai. Abstract class wahi rulebook hai: common hissa taiyaar, abstract method subclass ke liye khaali, object nahi banta.</p>
-<p>Maan lo aap ek base <code>Ticket</code> class banate ho jismein <code>fare()</code> method hai. Kyunki har ticket ka kiraya alag hota hai, aap <code>line()</code> ko compile karane ke liye <code>Ticket</code> mein dummy <code>int fare() { return 0; }</code> likh dete ho. Ab socho kal koi <code>class FerryTicket extends Ticket</code> banata hai aur <code>fare()</code> override karna bhool jaata hai—Java bina ek warning ke code compile kar dega, aur har ferry passenger muft mein safar karega.</p>
-<p><code>Ticket</code> aur <code>fare()</code> ko <code>abstract</code> banane se yeh chhupi hui galti seedha compile-time error ban jaati hai, aur saath hi <code>name</code> aur <code>line()</code> sabhi subclasses ko inherit bhi hote hain (constructors kabhi inherit nahi hote—subclass ka constructor <code>super(...)</code> se unhein chain karta hai).</p>
+<p>Har shape ka area nikalne ka tareeka alag hai: square ka alag, rectangle ka alag. Lekin sabke paas naam hai aur sabka area hota hai. Abstract class common cheez khud rakhti hai aur alag wala kaam child par chhod deti hai.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li><code>extends</code> se child class parent ki cheezein le leti hai. <code>super(...)</code> parent ka constructor chalata hai.</li><li>Override matlab child parent ke method ko apne tareeke se dobara likhta hai.</li><li>Interface sirf kaam ki list hai, bina code ke. Class use <code>implements</code> karke code likhti hai.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong><code>abstract</code> class</strong> ek adhoori base class hai jise aap <code>new</code> ke saath seedha instantiate nahi kar sakte.</p>
-<p>Ek <code>abstract</code> class ke andar aap shared fields, constructors (jinhein subclasses <code>super(...)</code> se call karti hain), aur concrete methods ke saath-saath bina body wale <code>abstract</code> methods (<code>abstract int fare();</code>) bhi rakh sakte ho. Har concrete subclass ko saare inherited <code>abstract</code> methods implement karne padte hain, warna use khud bhi <code>abstract</code> mark karna padta hai.</p>
+<p>Abstract class ek aadhi bani class hai. Usme kuch method poore hote hain, code ke saath. Kuch method sirf naam ke hote hain, bina code ke. Bina code wale method ko abstract method kehte hain. Abstract class ka object seedha nahi ban sakta. Child class use <code>extends</code> karke abstract method ka code likhti hai, tab object banta hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-bina-direct-new-ke-parent-variables"><a href="#hi-bina-direct-new-ke-parent-variables" tabindex="-1">Bina direct <code>new</code> ke parent variables</a></h3>
-<p>Aap <code>new Ticket(&quot;Meera&quot;)</code> nahi likh sakte kyunki <code>Ticket</code> <code>abstract</code> hai—uske paas <code>fare()</code> ki poori body nahi hai. Lekin aap <code>Ticket</code> type ka variable bana kar usmein concrete subclass ka object zaroor rakh sakte ho: <code>Ticket bus = new BusTicket(&quot;Meera&quot;);</code>. Callers <code>Ticket</code> reference use karte hain aur unhein yeh jaanne ki zaroorat nahi hoti ki peeche kaun si concrete class hai.</p>
-<p>Dilchasp baat yeh hai ki <strong>zero abstract methods</strong> wali class (jaise <code>abstract class Gate</code>) ko bhi <code>abstract</code> mark kiya ja sakta hai. Yeh tab kaam aata hai jab aap chahte ho ki koi generic <code>new Gate(&quot;north&quot;)</code> na banaye, balki sirf <code>NorthGate</code> jaisi specific subclasses hi use kare.</p>
-<h3 id="hi-constructors-aur-template-methods-ka-trace"><a href="#hi-constructors-aur-template-methods-ka-trace" tabindex="-1">Constructors aur template methods ka trace</a></h3>
-<p>Bhale hi aap seedha <code>new Ticket(...)</code> nahi chala sakte, phir bhi <code>abstract</code> class mein constructor ho sakta hai. Dhyaan rahe, <strong>constructors kabhi inherit nahi hote</strong>—jab <code>new BusTicket(&quot;Meera&quot;)</code> chalta hai, to <code>BusTicket</code> ka apna constructor <code>super(&quot;Meera&quot;)</code> se chain hokar heap par bane object ke <code>Ticket</code> wale hisse mein <code>name</code> field set karta hai.</p>
-<p>Isse bhi badhiya baat: parent ka ek concrete method apne hi <code>abstract</code> method ko call kar sakta hai—isi pattern ko <strong>template method</strong> kehte hain:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">abstract</span> <span class="tok-k">class</span> Ticket {
-    String name;
-    Ticket(String name) { <span class="tok-k">this</span>.name = name; }
-    <span class="tok-k">abstract</span> <span class="tok-k">int</span> fare();
-    String line() { <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + fare(); } <span class="tok-c">// fare() child par dispatch hota hai</span>
-}</code></pre></figure>
-<p>Jab <code>bus.line()</code> chalta hai, to execution <code>Ticket.line()</code> ke andar jaata hai, <code>this.name</code> padhta hai, aur phir <code>fare()</code> par pahunchta hai. Kyunki memory mein <code>this</code> ek <code>BusTicket</code> object hai, dynamic dispatch <code>BusTicket</code> ke vtable se <code>fare()</code> utha kar <code>25</code> return karta hai.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>abstract</code> class</th><th scope="col">Concrete class</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Shared code + optional abstract holes wali base class</td><td>Complete class jise instantiate kar sakte hain</td></tr><tr><th scope="row">Direct <code>new</code></th><td>Compile error</td><td>Allowed</td></tr><tr><th scope="row">Syntax</th><td><code>abstract class Ticket</code>, <code>abstract int fare();</code></td><td><code>class BusTicket extends Ticket</code></td></tr><tr><th scope="row">Common pitfall</th><td><code>abstract</code> ki jagah dummy <code>return 0;</code> likhna</td><td>Inherited <code>abstract</code> method implement karna bhoolna</td></tr></tbody></table></div>
-<p>(Access modifiers <code>private</code>/<code>protected</code>/<code>public</code> ch26 me detail me hai, abhi sirf naam yaad rakho.)</p>
-<p>Shared fields, constructors, aur common skeleton (<code>line()</code>) ko <code>abstract</code> parent mein rakho, aur sirf badalne wale step (<code>fare()</code>) ko <code>abstract</code> mark karo.</p>
+<p><code>abstract class Shape</code> me teen cheezein hain. <code>name</code> field hai. <code>printName()</code> poora method hai, code ke saath. <code>abstract double area();</code> sirf ek line hai, code nahi hai. Iska matlab hai: har shape ka area hoga, lekin nikalne ka tareeka child batayega.</p>
+<p><code>Square</code> aur <code>Rectangle</code> dono <code>Shape</code> ko <code>extends</code> karte hain. Dono ko <code>area()</code> ka code likhna hi padega. Na likho to error aayega. Dono ka tareeka alag hai: square me <code>side * side</code>, rectangle me <code>length * width</code>.</p>
+<p><code>new Shape(&quot;Circle&quot;)</code> nahi chalega, kyunki Shape aadhi bani hai. Object hamesha child class ka banta hai. Lekin variable ka type <code>Shape</code> rakh sakte ho, jaise <code>Shape s1 = new Square(5);</code>.</p>
+<p>Interface se farak yeh hai: abstract class me field, constructor aur poore method ho sakte hain. Interface me zyada tar sirf kaam ki list hoti hai.</p>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Kya aap <code>new Shape()</code> likh kar ek <code>abstract class Shape</code> ka seedha object bana sakte ho?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Haan, agar usmein constructor ho</button><button type="button" class="check__opt" data-check-opt data-correct="1">Nahi, abstract class ko seedha instantiate nahi kiya ja sakta (compile error)</button><button type="button" class="check__opt" data-check-opt>Sirf <code>main</code> method ke andar bana sakte ho</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Abstract class adhoori (abstract methods wali) ho sakti hai, isliye sirf uski concrete subclass ka object ban sakta hai.</span></p></aside>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Abstract method</th><th scope="col">Poora method</th></tr></thead><tbody><tr><th scope="row">Code hota hai</th><td>Nahi, sirf naam hota hai</td><td>Haan, code likha hota hai</td></tr><tr><th scope="row">Code kaun likhta hai</th><td>Child class</td><td>Wahi class</td></tr><tr><th scope="row">Example</th><td><code>abstract void sound();</code></td><td><code>void printName() { ... }</code></td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle dekho <code>Ticket</code> kaise <code>name</code> aur <code>line()</code> share karta hai, jabki <code>BusTicket</code> aur <code>MetroTicket</code> apna <code>fare()</code> dete hain.</p>
-<figure class="code code--runnable"><figcaption><span>BusFare.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BusFare {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// line is shared; fare is filled in by each child</span>
-        Ticket bus = <span class="tok-k">new</span> BusTicket(<span class="tok-s">&quot;Meera&quot;</span>);
-        Ticket metro = <span class="tok-k">new</span> MetroTicket(<span class="tok-s">&quot;Rahul&quot;</span>);
-        System.out.println(bus.line());
-        System.out.println(metro.line());
-    }
-}
-
-<span class="tok-k">abstract</span> <span class="tok-k">class</span> Ticket {
+<p>Ab poora program dekho. Dono shape ka naam common method se print hua, area apne-apne tareeke se nikla.</p>
+<figure class="code code--runnable"><figcaption><span>ShapeDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">abstract</span> <span class="tok-k">class</span> Shape {
     String name;
 
-    Ticket(String name) {
+    Shape(String name) {
         <span class="tok-k">this</span>.name = name;
     }
 
-    <span class="tok-k">abstract</span> <span class="tok-k">int</span> fare();
+    <span class="tok-k">abstract</span> <span class="tok-k">double</span> area();
 
-    String line() {
-        <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + fare();
+    <span class="tok-k">void</span> printName() {
+        System.out.println(<span class="tok-s">&quot;Shape: &quot;</span> + name);
     }
 }
 
-<span class="tok-k">class</span> BusTicket <span class="tok-k">extends</span> Ticket {
-    BusTicket(String name) {
-        <span class="tok-k">super</span>(name);
+<span class="tok-k">class</span> Square <span class="tok-k">extends</span> Shape {
+    <span class="tok-k">int</span> side;
+
+    Square(<span class="tok-k">int</span> side) {
+        <span class="tok-k">super</span>(<span class="tok-s">&quot;Square&quot;</span>);
+        <span class="tok-k">this</span>.side = side;
     }
 
-    <span class="tok-k">int</span> fare() {
-        <span class="tok-k">return</span> <span class="tok-n">25</span>;
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">double</span> area() {
+        <span class="tok-k">return</span> side * side;
     }
 }
 
-<span class="tok-k">class</span> MetroTicket <span class="tok-k">extends</span> Ticket {
-    MetroTicket(String name) {
-        <span class="tok-k">super</span>(name);
+<span class="tok-k">class</span> Rectangle <span class="tok-k">extends</span> Shape {
+    <span class="tok-k">int</span> length;
+    <span class="tok-k">int</span> width;
+
+    Rectangle(<span class="tok-k">int</span> length, <span class="tok-k">int</span> width) {
+        <span class="tok-k">super</span>(<span class="tok-s">&quot;Rectangle&quot;</span>);
+        <span class="tok-k">this</span>.length = length;
+        <span class="tok-k">this</span>.width = width;
     }
 
-    <span class="tok-k">int</span> fare() {
-        <span class="tok-k">return</span> <span class="tok-n">40</span>;
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">double</span> area() {
+        <span class="tok-k">return</span> length * width;
     }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 25
-Rahul 40</code></pre></figure>
-<ul><li><code>bus.line()</code> <code>Ticket.line()</code> chalata hai, jo <code>&quot;Meera&quot;</code> padh kar <code>fare()</code> ko <code>BusTicket</code> (<code>25</code>) par dispatch karta hai; <code>metro.line()</code> wahi kaam <code>MetroTicket</code> (<code>40</code>) ke liye karta hai.</li></ul>
-<p>Agle example mein ek aisi <code>abstract</code> class (<code>Gate</code>) dekho jismein ek bhi abstract method nahi hai, phir bhi woh <code>new Gate(...)</code> ko block karti hai.</p>
-<figure class="code code--runnable"><figcaption><span>NorthOnly.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NorthOnly {
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> ShapeDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the abstract class has no abstract method and still cannot be new</span>
-        NorthGate gate = <span class="tok-k">new</span> NorthGate(<span class="tok-s">&quot;north&quot;</span>);
-        System.out.println(gate.label());
-    }
-}
-
-<span class="tok-k">abstract</span> <span class="tok-k">class</span> Gate {
-    String name;
-
-    Gate(String name) {
-        <span class="tok-k">this</span>.name = name;
-    }
-
-    String label() {
-        <span class="tok-k">return</span> name;
-    }
-}
-
-<span class="tok-k">class</span> NorthGate <span class="tok-k">extends</span> Gate {
-    NorthGate(String name) {
-        <span class="tok-k">super</span>(name);
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Shape s1 = <span class="tok-k">new</span> Square(<span class="tok-n">5</span>);
+        Shape s2 = <span class="tok-k">new</span> Rectangle(<span class="tok-n">4</span>, <span class="tok-n">6</span>);
+        s1.printName();
+        System.out.println(s1.area());
+        s2.printName();
+        System.out.println(s2.area());
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>north</code></pre></figure>
-<ul><li><code>Gate</code> ke har method ki body likhi hai, phir bhi <code>new Gate(&quot;north&quot;)</code> compile nahi hota kyunki <code>Gate</code> <code>abstract</code> hai. Aapko <code>NorthGate</code> instantiate karna hi padega.</li></ul>
-<p>Aakhir mein <strong>multi-level abstract hierarchy</strong> dekho: beech wali abstract class ek step poora karti hai aur bacha hua step concrete child ke liye chhod deti hai.</p>
-<figure class="code code--runnable"><figcaption><span>MultiLevelAbstract.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MultiLevelAbstract {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// concrete child finishes the remaining abstract step</span>
-        ExpressPass pass = <span class="tok-k">new</span> ExpressPass(<span class="tok-s">&quot;Aman&quot;</span>);
-        System.out.println(pass.summary());
-    }
-}
-
-<span class="tok-k">abstract</span> <span class="tok-k">class</span> BasePass {
-    String owner;
-    BasePass(String owner) { <span class="tok-k">this</span>.owner = owner; }
-    <span class="tok-k">abstract</span> String tier();
-    <span class="tok-k">abstract</span> <span class="tok-k">int</span> fee();
-    String summary() { <span class="tok-k">return</span> owner + <span class="tok-s">&quot; | &quot;</span> + tier() + <span class="tok-s">&quot; | &quot;</span> + fee(); }
-}
-
-<span class="tok-k">abstract</span> <span class="tok-k">class</span> FastPass <span class="tok-k">extends</span> BasePass {
-    FastPass(String owner) { <span class="tok-k">super</span>(owner); }
-    String tier() { <span class="tok-k">return</span> <span class="tok-s">&quot;fast&quot;</span>; }
-}
-
-<span class="tok-k">class</span> ExpressPass <span class="tok-k">extends</span> FastPass {
-    ExpressPass(String owner) { <span class="tok-k">super</span>(owner); }
-    <span class="tok-k">int</span> fee() { <span class="tok-k">return</span> <span class="tok-n">60</span>; }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Aman | fast | 60</code></pre></figure>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p>Agar aap <code>class WalkTicket extends Ticket</code> bina <code>fare()</code> implement kiye add karo, to compiler kya kahega, aur agar walk ticket ka fare jaan-boojh kar <code>0</code> hai to sabse chhota fix kya hoga?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Compiler <code>WalkTicket</code> ko reject karega kyunki concrete subclass ko har inherited <code>abstract</code> method implement karna padta hai. <code>super(name)</code> call karne wala constructor aur <code>int fare() { return 0; }</code> add karo (ya agar instantiate nahi karna to <code>WalkTicket</code> ko <code>abstract</code> mark karo).</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Shape: Square
+25.0
+Shape: Rectangle
+24.0</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>abstract class Shape {</code> — abstract class shuru hui. Iska object seedha nahi banega.</li><li><code>String name;</code> — naam wala field, jo sab shape ko milega.</li><li><code>Shape(String name) {</code> — constructor, jo naam set karta hai.</li><li><code>abstract double area();</code> — abstract method. Sirf line hai, code nahi. Child code likhega.</li><li><code>void printName() {</code> — poora method, code ke saath. Yeh sab shape ke liye ek jaisa hai.</li><li><code>class Square extends Shape {</code> — Square ne Shape ko liya.</li><li><code>Square(int side) {</code> — Square ka constructor.</li><li><code>super(&quot;Square&quot;);</code> — parent ka constructor chala, naam <code>Square</code> set hua.</li><li><code>double area() {</code> — abstract method ka code yahan likha.</li><li><code>return side * side;</code> — square ka area: side guna side.</li><li><code>class Rectangle extends Shape {</code> — Rectangle ne bhi Shape ko liya.</li><li><code>return length * width;</code> — rectangle ka area: lambai guna chaudai.</li><li><code>Shape s1 = new Square(5);</code> — variable <code>Shape</code>, object Square, side <code>5</code>.</li><li><code>Shape s2 = new Rectangle(4, 6);</code> — variable <code>Shape</code>, object Rectangle.</li><li><code>s1.printName();</code> — common method chala. <code>Shape: Square</code> print hua.</li><li><code>System.out.println(s1.area());</code> — Square wala area chala. <code>25.0</code> print hua.</li><li><code>s2.printName();</code> — <code>Shape: Rectangle</code> print hua.</li><li><code>System.out.println(s2.area());</code> — Rectangle wala area chala. <code>24.0</code> print hua.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Agar ek concrete subclass <code>Circle extends Shape</code> parent ke <code>abstract double area();</code> method ko implement na kare, toh kya hoga?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Runtime error aayega</button><button type="button" class="check__opt" data-check-opt data-correct="1">Compile error aayega (jab tak <code>Circle</code> ko bhi <code>abstract</code> na banaya jaye)</button><button type="button" class="check__opt" data-check-opt><code>area()</code> <code>0.0</code> return karega</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Concrete subclass ko parent ke sabhi <code>abstract</code> methods ka body dena mandatory hota hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li><code>abstract</code> class par seedha <code>new</code> call karna—compiler isse mana karta hai, isliye kisi concrete subclass ko instantiate karo.</li><li><code>abstract int fare();</code> ke bajay parent mein dummy <code>return 0;</code> likhna, jo compile ho jaata hai par override bhoolne par silently <code>0</code> charge karta hai.</li><li>Jab <code>abstract</code> parent mein zero-argument constructor na ho, tab subclass ke constructor mein <code>super(name)</code> likhna bhool jaana.</li><li>Concrete subclass mein kisi inherited <code>abstract</code> method ko bina implement kiye chhod dena aur subclass ko <code>abstract</code> bhi na mark karna.</li></ul>
+<ul><li>Abstract class ka object banane ki koshish karna, jaise <code>new Shape(&quot;Circle&quot;)</code>. Object child class ka banta hai.</li><li>Child class me abstract method ka code na likhna. Error aayega. Ya to code likho, ya child ko bhi abstract banao.</li><li>Abstract method me code likhna ya semicolon bhool jana. Sahi hai <code>abstract double area();</code>.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>abstract</code> class ko <code>new</code> se instantiate nahi kar sakte, par variables ka type abstract ho sakta hai.</li><li><code>abstract</code> methods bina body (<code>;</code>) ke ek contract dete hain jise har concrete subclass ko implement karna padta hai.</li><li>Concrete parent methods (<code>line()</code>) <code>abstract</code> methods (<code>fare()</code>) ko call kar sakte hain, jo runtime par child par dispatch hote hain.</li><li><code>abstract</code> classes mein constructors ho sakte hain jinhein subclasses <code>super(...)</code> se call karke shared fields set karti hain.</li><li>Zero <code>abstract</code> methods wali class ko bhi sirf direct instantiation rokne ke liye <code>abstract</code> mark kiya ja sakta hai.</li></ul>
+<ul><li>Abstract class aadhi bani class hai; uska object seedha nahi banta.</li><li>Usme poore method bhi hote hain aur bina code wale abstract method bhi.</li><li>Child ko har abstract method ka code likhna padta hai.</li><li>Variable ka type abstract class rakho, object child ka banao.</li><li>Common cheez parent me, alag wala kaam child me — yahi iska fayda hai.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../interfaces/"><strong>Interfaces</strong></a> — Interface ek method contract hai jise classes implement karti hain. Ek class kai interfaces implement kar sakti hai aur default methods inherit kar sakti hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>Ticket bus = new BusTicket(&quot;Meera&quot;);</code> aur <code>Ticket metro = new MetroTicket(&quot;Rahul&quot;);</code> ke liye dono <code>line()</code> kya print karenge, aur <code>fare</code> <code>line()</code> mein hardcode kyun nahi hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>Meera 25</code> aur <code>Rahul 40</code>. <code>line()</code> <code>fare()</code> call karta hai jo har subclass ke pricing rule par dispatch hota hai; <code>fare()</code> ko <code>abstract</code> rakhne se har concrete ticket ko apna fare dena padta hai.</p></div></details>
-<ol start="2"><li><code>Gate</code> <code>abstract</code> hai jismein constructor aur concrete <code>label()</code> hai, aur koi <code>abstract</code> method nahi hai. <code>new NorthGate(&quot;north&quot;).label()</code> kya print karega, aur <code>new Gate(&quot;north&quot;)</code> invalid kyun hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>north</code>. <code>new Gate(&quot;north&quot;)</code> compile nahi hota kyunki <code>abstract</code> class kabhi seedhe instantiate nahi ho sakti, bhale hi uske saare methods ki body likhi ho.</p></div></details>
+<ol><li>Khud try karo: <code>Animal</code> abstract class banao jisme <code>abstract void sound();</code> ho. <code>Dog extends Animal</code> banao aur <code>sound()</code> me <code>Bark</code> print karo. <code>Animal a = new Dog();</code> bana kar <code>a.sound()</code> chalao.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyAnimal.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">abstract</span> <span class="tok-k">class</span> Animal {
+    <span class="tok-k">abstract</span> <span class="tok-k">void</span> sound();
+}
+
+<span class="tok-k">class</span> Dog <span class="tok-k">extends</span> Animal {
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">void</span> sound() {
+        System.out.println(<span class="tok-s">&quot;Bark&quot;</span>);
+    }
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyAnimal {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Animal a = <span class="tok-k">new</span> Dog();
+        a.sound();
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Bark</code></pre></figure>
+<p>Dog ne abstract method ka code likha, isliye <code>Bark</code> print hua.</p></div></details>
 <aside class="fix" data-fix data-expected="16" data-why="Abstract class ka direct object nahi ban sakta; hamesha uski concrete subclass instantiate karni hoti hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Abstract class <code>Shape</code> ko seedha <code>new Shape()</code> karne ki galti theek karke <code>new Square(4)</code> banao taaki <code>16</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>16</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>Shape s = new Shape();</code> ko <code>Shape s = new Square(4);</code> se badlo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixAbstract {
   <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
     Shape s = <span class="tok-k">new</span> Shape();
@@ -317,12 +319,9 @@ Rahul 40</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Concrete parent method mein <code>0</code> return karne ke bajay <code>fare()</code> ko <code>abstract</code> kyun rakhein?</summary><div class="qa__a prose"><p>Concrete <code>return 0;</code> tab silently <code>0</code> charge karta rahega jab koi subclass override karna bhool jaaye. <code>fare()</code> ko <code>abstract</code> karne se bhoola hua override compile-time error ban jaata hai.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Agar <code>abstract</code> class par <code>new</code> nahi kar sakte to usmein constructor kyun hota hai?</summary><div class="qa__a prose"><p>Subclasses <code>super(...)</code> ke zariye us constructor ko call karti hain taaki abstract parent par declared shared fields initialize ho sakein.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Kya koi class bina kisi <code>abstract</code> method ke bhi <code>abstract</code> ho sakti hai?</summary><div class="qa__a prose"><p>Haan. Sirf concrete methods wali class ko <code>abstract</code> mark karne se callers general base class ko seedhe instantiate nahi kar paate aur unhein concrete subclasses use karni padti hain.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Agar subclass saare inherited <code>abstract</code> methods implement na kare to kya hota hai?</summary><div class="qa__a prose"><p>Us subclass ko khud bhi <code>abstract</code> declare karna padta hai (aur uspe <code>new</code> nahi chal sakta), warna compiler error dega.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Abstract class ka <code>new</code> se direct object nahi ban sakta; yeh common state share karti hai aur <code>abstract</code> methods child classes se implement karwati hai.&quot;</li><li>&quot;Abstract class ka constructor inherit nahi hota, par child class bante waqt <code>super(...)</code> se call hokar parent fields set karta hai.&quot;</li><li>&quot;Jab related classes mein shared fields ya common template logic rakhna ho tab abstract class sahi choice hai.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>Abstract class kya hoti hai?</summary><div class="qa__a prose"><p>Abstract class aadhi bani class hai. Usme poore method bhi hote hain aur bina code wale abstract method bhi.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Abstract class ka object seedha kyu nahi banta?</summary><div class="qa__a prose"><p>Uske abstract method ka code hi nahi hai. Pehle child class woh code likhti hai, phir child ka object banta hai.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Child class ko kya karna padta hai?</summary><div class="qa__a prose"><p>Child ko har abstract method ka code likhna padta hai. Ek bhi chhoda to child bhi abstract rahegi.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../project-library-card/"><span>Pichla</span><strong>Project: Library card</strong></a><a class="pager__next" href="../interfaces/"><span>Agla</span><strong>Interfaces</strong></a></nav>
     </div>
@@ -330,7 +329,7 @@ Rahul 40</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 24 of 68</p>
       <p class="lede">An abstract class cannot be instantiated directly with new. It holds shared state and logic while forcing concrete subclasses to implement abstract methods.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=abstract">abstract</a> <a class="tag" href="../../../search/?tag=class">class</a> <a class="tag" href="../../../search/?tag=fare">fare</a></li>
       </ul>
@@ -355,151 +354,111 @@ Rahul 40</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-parent-variables-without-direct-new">Parent variables without direct <code>new</code></a></li><li><a href="#en-tracing-constructors-and-template-methods">Tracing constructors and template methods</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>A housing society gives every flat owner the same rulebook, but leaves the maintenance amount blank because each block charges differently. Nobody can live inside the rulebook itself; each block must fill in its own amount. An abstract class is that rulebook: common parts ready, abstract methods left for subclasses, and no direct object.</p>
-<p>Suppose you create a base <code>Ticket</code> class with a <code>fare()</code> method. Because every ticket type has a different price, you are tempted to write a dummy <code>int fare() { return 0; }</code> in <code>Ticket</code> just so <code>line()</code> can call <code>fare()</code> and compile. Now imagine a teammate adds <code>class FerryTicket extends Ticket</code> and forgets to override <code>fare()</code>—Java compiles it without a warning, and every ferry passenger rides for free.</p>
-<p>Marking <code>Ticket</code> and <code>fare()</code> as <code>abstract</code> turns that silent runtime bug into a compile-time error, while still letting every subclass inherit <code>name</code> and <code>line()</code> (constructors are never inherited—subclasses chain to them via <code>super(...)</code>).</p>
+<p>Every shape has a different way to find the area: square has a different way, rectangle has a different way. But all have a name and all have an area. An abstract class keeps the common thing itself and leaves the different work to the child.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>With <code>extends</code>, the child class takes the things of the parent. <code>super(...)</code> runs the parent constructor.</li><li>Override means the child writes the parent method again in its own way.</li><li>An interface is only a list of work, without code. A class <code>implements</code> it and writes the code.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>An <strong><code>abstract</code> class</strong> is an incomplete base class that cannot be instantiated directly with <code>new</code>.</p>
-<p>Inside an <code>abstract</code> class, you can mix shared fields, constructors (invoked by subclasses via <code>super(...)</code>), and concrete methods alongside <code>abstract</code> methods that have no body (<code>abstract int fare();</code>). Every concrete subclass must implement all inherited <code>abstract</code> methods, or else mark itself <code>abstract</code> as well.</p>
+<p>An abstract class is a half-made class. In it, some methods are complete, with code. Some methods are only names, without code. A method without code is called an abstract method. An object of an abstract class cannot be made directly. The child class <code>extends</code> it and writes the code of the abstract method; then the object is made.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-parent-variables-without-direct-new"><a href="#en-parent-variables-without-direct-new" tabindex="-1">Parent variables without direct <code>new</code></a></h3>
-<p>You cannot write <code>new Ticket(&quot;Meera&quot;)</code> because <code>Ticket</code> is marked <code>abstract</code>—there is no complete <code>fare()</code> implementation on it. However, you <em>can</em> declare a variable of type <code>Ticket</code> and point it to a concrete subclass: <code>Ticket bus = new BusTicket(&quot;Meera&quot;);</code>. Callers work with <code>Ticket</code> references without caring which concrete class sits behind them.</p>
-<p>Interestingly, a class with <strong>zero abstract methods</strong> (like <code>abstract class Gate</code>) can also be marked <code>abstract</code>. That is a clean way to stop anyone from creating a generic <code>new Gate(&quot;north&quot;)</code> when only specific subclasses like <code>NorthGate</code> make sense.</p>
-<h3 id="en-tracing-constructors-and-template-methods"><a href="#en-tracing-constructors-and-template-methods" tabindex="-1">Tracing constructors and template methods</a></h3>
-<p>Even though you never call <code>new Ticket(...)</code> directly, an <code>abstract</code> class can still have a constructor. When <code>new BusTicket(&quot;Meera&quot;)</code> runs, <code>BusTicket</code>'s constructor calls <code>super(&quot;Meera&quot;)</code> to initialize the <code>name</code> field inside the <code>Ticket</code> part of the object on the heap.</p>
-<p>Better yet, a concrete method on the parent can call an <code>abstract</code> method—a classic pattern called a <strong>template method</strong>:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">abstract</span> <span class="tok-k">class</span> Ticket {
-    String name;
-    Ticket(String name) { <span class="tok-k">this</span>.name = name; }
-    <span class="tok-k">abstract</span> <span class="tok-k">int</span> fare();
-    String line() { <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + fare(); } <span class="tok-c">// dispatches fare() to child</span>
-}</code></pre></figure>
-<p>When <code>bus.line()</code> runs, execution enters <code>Ticket.line()</code>, reads <code>this.name</code>, and then hits <code>fare()</code>. Because <code>this</code> points to a <code>BusTicket</code> object in memory, dynamic dispatch looks up <code>fare()</code> on <code>BusTicket</code> and returns <code>25</code>.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>abstract</code> class</th><th scope="col">Concrete class</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Base class with shared code + optional abstract holes</td><td>Complete class you can instantiate</td></tr><tr><th scope="row">Direct <code>new</code></th><td>Compile error</td><td>Allowed</td></tr><tr><th scope="row">Syntax</th><td><code>abstract class Ticket</code>, <code>abstract int fare();</code></td><td><code>class BusTicket extends Ticket</code></td></tr><tr><th scope="row">Common pitfall</th><td>Returning dummy <code>0</code> instead of <code>abstract</code></td><td>Forgetting to implement an inherited <code>abstract</code> method</td></tr></tbody></table></div>
-<p>Put shared fields, constructors, and the common skeleton (<code>line()</code>) in the <code>abstract</code> parent, and mark only the varying step (<code>fare()</code>) <code>abstract</code>. (Access modifiers like <code>protected</code>/<code>private</code> are covered in detail in ch26—just recognize the names for now.)</p>
+<p>In <code>abstract class Shape</code> there are three things. There is a <code>name</code> field. <code>printName()</code> is a complete method, with code. <code>abstract double area();</code> is only one line; there is no code. This means: every shape will have an area, but the child will tell the way to find it.</p>
+<p>Both <code>Square</code> and <code>Rectangle</code> <code>extends</code> <code>Shape</code>. Both will have to write the code of <code>area()</code>. If you do not write it, an error will come. The way of both is different: in square <code>side * side</code>, in rectangle <code>length * width</code>.</p>
+<p><code>new Shape(&quot;Circle&quot;)</code> will not work, because Shape is half-made. The object is always made of the child class. But you can keep the variable type as <code>Shape</code>, like <code>Shape s1 = new Square(5);</code>.</p>
+<p>The difference from an interface is this: in an abstract class there can be fields, a constructor, and complete methods. In an interface, mostly there is only a list of work.</p>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Can you instantiate an <code>abstract class Shape</code> directly with <code>new Shape()</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Yes, if it defines a constructor</button><button type="button" class="check__opt" data-check-opt data-correct="1">No, abstract classes cannot be instantiated directly (compile error)</button><button type="button" class="check__opt" data-check-opt>Only inside <code>main</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">An abstract class may contain unimplemented abstract methods, so only a concrete subclass can be instantiated.</span></p></aside>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Abstract method</th><th scope="col">Complete method</th></tr></thead><tbody><tr><th scope="row">Has code</th><td>No, only the name</td><td>Yes, the code is written</td></tr><tr><th scope="row">Who writes the code</th><td>The child class</td><td>The same class</td></tr><tr><th scope="row">Example</th><td><code>abstract void sound();</code></td><td><code>void printName() { ... }</code></td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, trace how <code>Ticket</code> shares <code>name</code> and <code>line()</code>, while <code>BusTicket</code> and <code>MetroTicket</code> supply <code>fare()</code>.</p>
-<figure class="code code--runnable"><figcaption><span>BusFare.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> BusFare {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// line is shared; fare is filled in by each child</span>
-        Ticket bus = <span class="tok-k">new</span> BusTicket(<span class="tok-s">&quot;Meera&quot;</span>);
-        Ticket metro = <span class="tok-k">new</span> MetroTicket(<span class="tok-s">&quot;Rahul&quot;</span>);
-        System.out.println(bus.line());
-        System.out.println(metro.line());
-    }
-}
-
-<span class="tok-k">abstract</span> <span class="tok-k">class</span> Ticket {
+<p>Now look at the full program. The name of both shapes printed from the common method; the area came out in their own ways.</p>
+<figure class="code code--runnable"><figcaption><span>ShapeDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">abstract</span> <span class="tok-k">class</span> Shape {
     String name;
 
-    Ticket(String name) {
+    Shape(String name) {
         <span class="tok-k">this</span>.name = name;
     }
 
-    <span class="tok-k">abstract</span> <span class="tok-k">int</span> fare();
+    <span class="tok-k">abstract</span> <span class="tok-k">double</span> area();
 
-    String line() {
-        <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + fare();
+    <span class="tok-k">void</span> printName() {
+        System.out.println(<span class="tok-s">&quot;Shape: &quot;</span> + name);
     }
 }
 
-<span class="tok-k">class</span> BusTicket <span class="tok-k">extends</span> Ticket {
-    BusTicket(String name) {
-        <span class="tok-k">super</span>(name);
+<span class="tok-k">class</span> Square <span class="tok-k">extends</span> Shape {
+    <span class="tok-k">int</span> side;
+
+    Square(<span class="tok-k">int</span> side) {
+        <span class="tok-k">super</span>(<span class="tok-s">&quot;Square&quot;</span>);
+        <span class="tok-k">this</span>.side = side;
     }
 
-    <span class="tok-k">int</span> fare() {
-        <span class="tok-k">return</span> <span class="tok-n">25</span>;
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">double</span> area() {
+        <span class="tok-k">return</span> side * side;
     }
 }
 
-<span class="tok-k">class</span> MetroTicket <span class="tok-k">extends</span> Ticket {
-    MetroTicket(String name) {
-        <span class="tok-k">super</span>(name);
+<span class="tok-k">class</span> Rectangle <span class="tok-k">extends</span> Shape {
+    <span class="tok-k">int</span> length;
+    <span class="tok-k">int</span> width;
+
+    Rectangle(<span class="tok-k">int</span> length, <span class="tok-k">int</span> width) {
+        <span class="tok-k">super</span>(<span class="tok-s">&quot;Rectangle&quot;</span>);
+        <span class="tok-k">this</span>.length = length;
+        <span class="tok-k">this</span>.width = width;
     }
 
-    <span class="tok-k">int</span> fare() {
-        <span class="tok-k">return</span> <span class="tok-n">40</span>;
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">double</span> area() {
+        <span class="tok-k">return</span> length * width;
     }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 25
-Rahul 40</code></pre></figure>
-<ul><li><code>bus.line()</code> runs <code>Ticket.line()</code>, which reads <code>&quot;Meera&quot;</code> and dispatches <code>fare()</code> to <code>BusTicket</code> (<code>25</code>); <code>metro.line()</code> does the same for <code>MetroTicket</code> (<code>40</code>).</li></ul>
-<p>Next, see an <code>abstract</code> class with zero abstract methods (<code>Gate</code>) that still blocks <code>new Gate(...)</code>.</p>
-<figure class="code code--runnable"><figcaption><span>NorthOnly.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NorthOnly {
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> ShapeDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the abstract class has no abstract method and still cannot be new</span>
-        NorthGate gate = <span class="tok-k">new</span> NorthGate(<span class="tok-s">&quot;north&quot;</span>);
-        System.out.println(gate.label());
-    }
-}
-
-<span class="tok-k">abstract</span> <span class="tok-k">class</span> Gate {
-    String name;
-
-    Gate(String name) {
-        <span class="tok-k">this</span>.name = name;
-    }
-
-    String label() {
-        <span class="tok-k">return</span> name;
-    }
-}
-
-<span class="tok-k">class</span> NorthGate <span class="tok-k">extends</span> Gate {
-    NorthGate(String name) {
-        <span class="tok-k">super</span>(name);
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Shape s1 = <span class="tok-k">new</span> Square(<span class="tok-n">5</span>);
+        Shape s2 = <span class="tok-k">new</span> Rectangle(<span class="tok-n">4</span>, <span class="tok-n">6</span>);
+        s1.printName();
+        System.out.println(s1.area());
+        s2.printName();
+        System.out.println(s2.area());
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>north</code></pre></figure>
-<ul><li>Every method in <code>Gate</code> has a body, yet <code>new Gate(&quot;north&quot;)</code> fails to compile because <code>Gate</code> is marked <code>abstract</code>. You must instantiate <code>NorthGate</code>.</li></ul>
-<p>Finally, see a <strong>multi-level abstract hierarchy</strong>: an intermediate abstract class implements one step and leaves the final step to its concrete child.</p>
-<figure class="code code--runnable"><figcaption><span>MultiLevelAbstract.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MultiLevelAbstract {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// concrete child finishes the remaining abstract step</span>
-        ExpressPass pass = <span class="tok-k">new</span> ExpressPass(<span class="tok-s">&quot;Aman&quot;</span>);
-        System.out.println(pass.summary());
-    }
-}
-
-<span class="tok-k">abstract</span> <span class="tok-k">class</span> BasePass {
-    String owner;
-    BasePass(String owner) { <span class="tok-k">this</span>.owner = owner; }
-    <span class="tok-k">abstract</span> String tier();
-    <span class="tok-k">abstract</span> <span class="tok-k">int</span> fee();
-    String summary() { <span class="tok-k">return</span> owner + <span class="tok-s">&quot; | &quot;</span> + tier() + <span class="tok-s">&quot; | &quot;</span> + fee(); }
-}
-
-<span class="tok-k">abstract</span> <span class="tok-k">class</span> FastPass <span class="tok-k">extends</span> BasePass {
-    FastPass(String owner) { <span class="tok-k">super</span>(owner); }
-    String tier() { <span class="tok-k">return</span> <span class="tok-s">&quot;fast&quot;</span>; }
-}
-
-<span class="tok-k">class</span> ExpressPass <span class="tok-k">extends</span> FastPass {
-    ExpressPass(String owner) { <span class="tok-k">super</span>(owner); }
-    <span class="tok-k">int</span> fee() { <span class="tok-k">return</span> <span class="tok-n">60</span>; }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Aman | fast | 60</code></pre></figure>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>If you add <code>class WalkTicket extends Ticket</code> without implementing <code>fare()</code>, what does the compiler do, and what is the smallest fix if a walk ticket's fare is intentionally <code>0</code>?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>The compiler rejects <code>WalkTicket</code> because a concrete subclass must implement every inherited <code>abstract</code> method. Add a constructor calling <code>super(name)</code> and implement <code>int fare() { return 0; }</code> (or mark <code>WalkTicket</code> <code>abstract</code> if it shouldn't be instantiated).</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Shape: Square
+25.0
+Shape: Rectangle
+24.0</code></pre></figure>
+<p>What each line means:</p>
+<ul><li><code>abstract class Shape {</code> — the abstract class starts. Its object will not be made directly.</li><li><code>String name;</code> — the name field, which all shapes will get.</li><li><code>Shape(String name) {</code> — the constructor, which sets the name.</li><li><code>abstract double area();</code> — an abstract method. Only the line is there, no code. The child will write the code.</li><li><code>void printName() {</code> — a complete method, with code. This is the same for all shapes.</li><li><code>class Square extends Shape {</code> — Square took Shape.</li><li><code>Square(int side) {</code> — the Square constructor.</li><li><code>super(&quot;Square&quot;);</code> — the parent constructor ran, the name <code>Square</code> was set.</li><li><code>double area() {</code> — the code of the abstract method is written here.</li><li><code>return side * side;</code> — the area of a square: side multiplied by side.</li><li><code>class Rectangle extends Shape {</code> — Rectangle also took Shape.</li><li><code>return length * width;</code> — the area of a rectangle: length multiplied by width.</li><li><code>Shape s1 = new Square(5);</code> — variable <code>Shape</code>, object Square, side <code>5</code>.</li><li><code>Shape s2 = new Rectangle(4, 6);</code> — variable <code>Shape</code>, object Rectangle.</li><li><code>s1.printName();</code> — the common method ran. <code>Shape: Square</code> printed.</li><li><code>System.out.println(s1.area());</code> — the Square area ran. <code>25.0</code> printed.</li><li><code>s2.printName();</code> — <code>Shape: Rectangle</code> printed.</li><li><code>System.out.println(s2.area());</code> — the Rectangle area ran. <code>24.0</code> printed.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What happens if a concrete class <code>Circle extends Shape</code> omits the body for <code>abstract double area();</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>A runtime exception</button><button type="button" class="check__opt" data-check-opt data-correct="1">A compile error (unless <code>Circle</code> is also declared <code>abstract</code>)</button><button type="button" class="check__opt" data-check-opt><code>area()</code> returns <code>0.0</code> automatically</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Every concrete subclass must implement all inherited abstract methods.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Trying to call <code>new</code> directly on an <code>abstract</code> class—the compiler blocks it, so instantiate a concrete subclass instead.</li><li>Writing a dummy <code>return 0;</code> in the parent instead of <code>abstract int fare();</code>, which compiles fine and silently charges <code>0</code> whenever a subclass forgets to override it.</li><li>Forgetting <code>super(name)</code> in the subclass constructor when the <code>abstract</code> parent does not have a zero-argument constructor.</li><li>Leaving an inherited <code>abstract</code> method unimplemented in a concrete subclass without marking the subclass <code>abstract</code>.</li></ul>
+<ul><li>Trying to make an object of an abstract class, like <code>new Shape(&quot;Circle&quot;)</code>. The object is made of the child class.</li><li>Not writing the code of the abstract method in the child class. An error will come. Either write the code, or make the child also abstract.</li><li>Writing code in an abstract method or forgetting the semicolon. The correct way is <code>abstract double area();</code>.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li>You cannot instantiate an <code>abstract</code> class with <code>new</code>, though variables can have the abstract type.</li><li><code>abstract</code> methods declare a contract with no body (<code>;</code>) that every concrete subclass must implement.</li><li>Concrete parent methods (<code>line()</code>) can call <code>abstract</code> methods (<code>fare()</code>), dispatching to the child at runtime.</li><li><code>abstract</code> classes can still have constructors invoked via <code>super(...)</code> to initialize shared fields.</li><li>A class with zero <code>abstract</code> methods can still be marked <code>abstract</code> purely to prevent direct instantiation.</li></ul>
+<ul><li>An abstract class is a half-made class; its object is not made directly.</li><li>In it there are complete methods and also abstract methods without code.</li><li>The child has to write the code of every abstract method.</li><li>Keep the variable type as the abstract class, make the object of the child.</li><li>Common thing in the parent, different work in the child — this is its benefit.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../interfaces/"><strong>Interfaces</strong></a> — An interface defines a method contract that classes implement. A class can implement multiple interfaces and inherit default methods.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>Given <code>Ticket bus = new BusTicket(&quot;Meera&quot;);</code> and <code>Ticket metro = new MetroTicket(&quot;Rahul&quot;);</code>, what does each <code>line()</code> print, and why isn't <code>fare</code> hardcoded in <code>line()</code>?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>Meera 25</code> and <code>Rahul 40</code>. <code>line()</code> calls <code>fare()</code>, which dispatches to each subclass's pricing rule; marking <code>fare()</code> <code>abstract</code> guarantees every concrete ticket supplies one.</p></div></details>
-<ol start="2"><li><code>Gate</code> is <code>abstract</code> with a constructor and a concrete <code>label()</code> method, and no <code>abstract</code> methods. What does <code>new NorthGate(&quot;north&quot;).label()</code> print, and why is <code>new Gate(&quot;north&quot;)</code> invalid?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>north</code>. <code>new Gate(&quot;north&quot;)</code> fails to compile because an <code>abstract</code> class can never be instantiated directly, even if all its methods have bodies.</p></div></details>
+<ol><li>Try it yourself: make an <code>Animal</code> abstract class with <code>abstract void sound();</code>. Make <code>Dog extends Animal</code> and print <code>Bark</code> in <code>sound()</code>. Make <code>Animal a = new Dog();</code> and run <code>a.sound()</code>.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyAnimal.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">abstract</span> <span class="tok-k">class</span> Animal {
+    <span class="tok-k">abstract</span> <span class="tok-k">void</span> sound();
+}
+
+<span class="tok-k">class</span> Dog <span class="tok-k">extends</span> Animal {
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">void</span> sound() {
+        System.out.println(<span class="tok-s">&quot;Bark&quot;</span>);
+    }
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyAnimal {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Animal a = <span class="tok-k">new</span> Dog();
+        a.sound();
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Bark</code></pre></figure>
+<p>Dog wrote the code of the abstract method, so <code>Bark</code> printed.</p></div></details>
 <aside class="fix" data-fix data-expected="16" data-why="An `abstract` class cannot be instantiated directly; you must instantiate a concrete subclass."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Replace the invalid <code>new Shape()</code> instantiation with <code>new Square(4)</code> so the program prints <code>16</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>16</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Change <code>Shape s = new Shape();</code> to <code>Shape s = new Square(4);</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixAbstract {
   <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
     Shape s = <span class="tok-k">new</span> Shape();
@@ -523,12 +482,9 @@ Rahul 40</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>Why mark <code>fare()</code> <code>abstract</code> instead of returning <code>0</code> in a concrete parent method?</summary><div class="qa__a prose"><p>A concrete <code>return 0;</code> silently charges <code>0</code> if a subclass forgets to override it. Marking <code>fare()</code> <code>abstract</code> turns a forgotten override into a compile-time error.</p></div></details>
-<details class="note qa" id="en-q2"><summary>Can an <code>abstract</code> class have a constructor if you can't call <code>new</code> on it?</summary><div class="qa__a prose"><p>Yes. Subclasses invoke that constructor via <code>super(...)</code> to initialize shared fields declared on the abstract parent.</p></div></details>
-<details class="note qa" id="en-q3"><summary>Can a class be <code>abstract</code> without having any <code>abstract</code> methods?</summary><div class="qa__a prose"><p>Yes. Marking a class <code>abstract</code> with only concrete methods prevents callers from instantiating the general base class directly, forcing them to use concrete subclasses.</p></div></details>
-<details class="note qa" id="en-q4"><summary>What happens if a subclass doesn't implement all inherited <code>abstract</code> methods?</summary><div class="qa__a prose"><p>The subclass itself must also be declared <code>abstract</code> (and cannot be instantiated with <code>new</code>), or the compiler will reject it.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;An abstract class cannot be instantiated directly with <code>new</code>; it shares common fields and constructors while forcing subclasses to implement <code>abstract</code> methods.&quot;</li><li>&quot;Constructors in an abstract class are not inherited, though concrete subclasses invoke them through <code>super(...)</code> to initialize shared state.&quot;</li><li>&quot;Choose an abstract class when closely related subclasses need shared non-static state or protected template steps.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>What is an abstract class?</summary><div class="qa__a prose"><p>An abstract class is a half-made class. In it, some methods are complete and some are abstract methods without code.</p></div></details>
+<details class="note qa" id="en-q2"><summary>Why is an object of an abstract class not made directly?</summary><div class="qa__a prose"><p>Its abstract method has no code at all. First the child class writes that code, then the object of the child is made.</p></div></details>
+<details class="note qa" id="en-q3"><summary>What does the child class have to do?</summary><div class="qa__a prose"><p>The child has to write the code of every abstract method. If even one is left, the child also stays abstract.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../project-library-card/"><span>Previous</span><strong>Project: Library Card</strong></a><a class="pager__next" href="../interfaces/"><span>Next</span><strong>Interfaces</strong></a></nav>
     </div>
@@ -557,6 +513,6 @@ Rahul 40</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

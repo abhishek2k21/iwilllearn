@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,55 @@
     </div>
       <h1><span class="lang-hi">Constructors</span><span class="lang-en">Constructors</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">new par fields ko pehle default values milti hain (null, 0), phir constructor body unhe set karti hai.</span><span class="lang-en">On new, fields first get default values (null, 0), then the constructor body sets them.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">class Student { String name; int marks; Student(String n, int m) { name = n; marks = m; } } — new Student(&quot;Asha&quot;, 90) ke turant baad, constructor body chalne se pehle, name aur marks kya the?</span><span class="lang-en">class Student { String name; int marks; Student(String n, int m) { name = n; marks = m; } } — right after new Student(&quot;Asha&quot;, 90), before the constructor body runs, what were name and marks?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">&quot;Asha&quot; aur 90</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">null aur 0</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Kuch nahi, garbage value</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">&quot;Asha&quot; and 90</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">null and 0</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Nothing, garbage values</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">Object bante hi fields ko default values milti hain: reference type ko null, int ko 0. Uske baad constructor body name aur marks set karti hai.</span>
+          <span class="lang-en">When the object is created, fields get default values: null for reference types, 0 for int. After that, the constructor body sets name and marks.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-constructors" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Constructors: Pehle Default, Phir Constructor Set Karta Hai</span><span class="lang-en">Constructors: Defaults First, Then the Constructor Sets Values</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code><span class="tok-k">class</span> Student {</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>  String name;</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>  <span class="tok-k">int</span> marks;</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>  Student(String n, <span class="tok-k">int</span> m) {</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>    name = n;</code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code>    marks = m;</code></span>
+<span class="visual-code__line" data-code-line="7"><span class="visual-code__ln">7</span><code>  }</code></span>
+<span class="visual-code__line" data-code-line="8"><span class="visual-code__ln">8</span><code>}</code></span>
+<span class="visual-code__line" data-code-line="9"><span class="visual-code__ln">9</span><code>Student s = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Asha&quot;</span>, <span class="tok-n">90</span>);</code></span>
+<span class="visual-code__line" data-code-line="10"><span class="visual-code__ln">10</span><code>System.out.println(s.name + <span class="tok-s">&quot; &quot;</span> + s.marks);</code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-constructors","kind":"array","steps":[{"line":9,"items":["s→obj","name=null","marks=0"],"active":[1,2],"done":[],"dim":[],"pointers":{"0":"s","1":"default","2":"default"},"hi":"new Student(...) se object bana. Constructor body se pehle name = null aur marks = 0 (default values).","en":"new Student(...) created the object. Before the constructor body, name = null and marks = 0 (default values)."},{"line":4,"items":["s→obj","name=null","marks=0","n=Asha","m=90"],"active":[3,4],"done":[],"dim":[],"pointers":{"3":"n","4":"m"},"hi":"Constructor call hua: parameter n me \"Asha\" aur m me 90 aaya. Fields abhi bhi null aur 0 hain.","en":"The constructor is called: parameter n receives \"Asha\" and m receives 90. The fields are still null and 0."},{"line":5,"items":["s→obj","name=Asha","marks=0","n=Asha","m=90"],"active":[1],"done":[3],"dim":[],"pointers":{"1":"field","3":"n"},"hi":"name = n; chala: field name me \"Asha\" gaya. marks abhi 0 hai.","en":"name = n; runs: the field name becomes \"Asha\". marks is still 0."},{"line":6,"items":["s→obj","name=Asha","marks=90","n=Asha","m=90"],"active":[2],"done":[3,4],"dim":[],"pointers":{"2":"field","4":"m"},"hi":"marks = m; chala: field marks me 90 gaya. Ab object taiyaar hai.","en":"marks = m; runs: the field marks becomes 90. Now the object is ready."},{"line":10,"items":["s→obj","name=Asha","marks=90"],"active":[],"done":[0,1,2],"dim":[],"pointers":{"0":"s","1":"printed","2":"printed"},"hi":"Constructor khatam, n aur m gayab. Output: Asha 90.","en":"The constructor ends; n and m are gone. Output: Asha 90."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 16 of 68</p>
       <p class="lede">Constructor new par automatic chalta hai fields initialize karne ke liye—iska naam class jaisa hota hai, koi return type nahi hota, aur likhne par empty default hat jaata hai.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=constructor">constructor</a> <a class="tag" href="../../../search/?tag=new">new</a> <a class="tag" href="../../../search/?tag=overloading">overloading</a></li>
       </ul>
@@ -148,129 +192,76 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-new-par-memory-mein-kya-hota-hai-aur-void-sab-kyun-bigaadta-hai"><code>new</code> par memory mein kya hota hai aur <code>void</code> sab kyun bigaadta hai</a></li><li><a href="#hi-compiler-ka-free-default-constructor-kab-gayab-hota-hai">Compiler ka free default constructor kab gayab hota hai</a></li><li><a href="#hi-flexible-object-creation-ke-liye-constructor-overloading">Flexible object creation ke liye Constructor Overloading</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Naya phone chalu karte hi setup screen naam, bhasha aur time zone pehle bharwati hai, taaki phone aadha-adhura haal mein istemal na ho. Constructor bhi object ke saath wahi karta hai: object bante hi uski zaroori values bhar deta hai, taaki woh pehle din se istemal ke laayak ho.</p>
-<p>Socho aapne <code>new Student()</code> se ek blank object banaya aur socha ki agli do lines mein <code>meera.name = &quot;Meera&quot;</code> aur <code>meera.marks = 86</code> set kar doge. Par agar kisi ne doosri line miss kar di, ya aadha-adhoora object kisi method ko pass kar diya to kya hoga? <code>marks</code> chup-chaap <code>0</code> reh jayega—jo asli zero number jaisa dikhega—aur <code>name</code> <code>null</code> reh kar aage <code>NullPointerException</code> de dega.</p>
-<p>Humein ek aisa mechanism chahiye jo ensure kare ki koi bhi object apni zaroori starting values ke bina paida hi na ho sake. Yahi kaam constructors karte hain.</p>
+<p>Object banane ke baad har field alag line me set karna lamba padta hai, aur koi field bhool bhi sakte ho. Constructor object bante hi saari value ek saath set kar deta hai.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li>Class ek design hai aur object usse bani asal cheez hai. Object <code>new</code> se banta hai.</li><li>Class ke andar wale variable ko field kehte hain. Field tak dot se pahuchte hain, jaise <code>s1.name</code>.</li><li>Parameter woh value hai jo method ke andar jati hai, jaise <code>add(10, 20)</code> me <code>10</code> aur <code>20</code>.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong>Constructor</strong> class ke andar ek special initialization block hai jo <code>new</code> ke object banate hi automatic chalta hai.</p>
-<p>Ise <code>new</code> ka setup gatekeeper samjho: iska naam <strong>exact class jaisa</strong> hota hai, iska <strong>koi return type nahi hota</strong> (<code>void</code> bhi nahi), aur <code>new</code> caller ko object ka reference lautaye usse pehle constructor poora chal chuka hota hai.</p>
+<p>Constructor class ke andar ek khaas hissa hai jo object bante hi apne aap chalta hai. Iska naam bilkul class ke naam jaisa hota hai. Iske aage koi type nahi likhte, <code>void</code> bhi nahi. Iska kaam hai field ki shuruaati value set karna.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-new-par-memory-mein-kya-hota-hai-aur-void-sab-kyun-bigaadta-hai"><a href="#hi-new-par-memory-mein-kya-hota-hai-aur-void-sab-kyun-bigaadta-hai" tabindex="-1"><code>new</code> par memory mein kya hota hai aur <code>void</code> sab kyun bigaadta hai</a></h3>
-<p>Jab aap <code>Student meera = new Student(&quot;Meera&quot;, 86);</code> likhte ho, to ek strict initialization order chalta hai:</p>
-<ol><li>Agar <code>Student</code> abhi tak initialize nahi hui hai, to JVM uske <code>static</code> field initializers aur <code>static</code> blocks ek baar chalata hai (class initialization par).</li><li>Har <code>new</code> par Java heap memory mein <code>Student</code> ke liye jagah banata hai aur default zero/<code>null</code> values (<code>name</code> ke liye <code>null</code>, <code>marks</code> ke liye <code>0</code>) rakhta hai, phir <code>super(...)</code> (parent constructor) chalta hai, phir instance field initializers aur instance initializer blocks order mein chalte hain, aur uske baad matching <code>Student(...)</code> constructor body chalti hai.</li><li>Constructor khatam hote hi <code>new</code> us heap address ko <code>meera</code> mein return kar deta hai.</li></ol>
-<p>Yahan ek bahut common galti hoti hai: agar aap galti se aage <code>void</code> laga do—<code>void Student(String studentName, int studentMarks)</code>—to Java koi error nahi deta. Woh ise ek normal method maan leta hai jiska naam class jaisa hai, aur <code>new</code> use poori tarah ignore kar deta hai.</p>
-<h3 id="hi-compiler-ka-free-default-constructor-kab-gayab-hota-hai"><a href="#hi-compiler-ka-free-default-constructor-kab-gayab-hota-hai" tabindex="-1">Compiler ka free default constructor kab gayab hota hai</a></h3>
-<p>Jab tak aap class mein ek bhi constructor nahi likhte, tab tak Java compiler peeche se ek khaali zero-argument constructor khud bana deta hai, isliye <code>new Student()</code> chal jaata hai. Is default constructor ka access modifier class ke access modifier jaisa hota hai: <code>public class</code> ko <code>public</code> default milta hai, aur package-private class ko package-private.</p>
-<p>Par jaise hi aapne apna <strong>ek bhi</strong> constructor likh diya, woh free wala default gayab ho jaata hai. Uske baad <code>new Student()</code> compile hi nahi hoga jab tak aap khud ek zero-arg <code>Student()</code> constructor na likh do.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Constructor</th><th scope="col">Regular Method</th></tr></thead><tbody><tr><th scope="row">Kaam</th><td><code>new</code> par fields initialize karna</td><td>Object banne ke baad koi action karna</td></tr><tr><th scope="row">Return type</th><td>Koi nahi (<code>void</code> bhi nahi)</td><td>Zaroori (<code>void</code>, <code>int</code>, <code>String</code>, etc.)</td></tr><tr><th scope="row">Naam</th><td>Class name se exact match</td><td>Koi bhi valid method name</td></tr><tr><th scope="row">Kab chalta hai</th><td><code>new</code> par automatic</td><td>Jab aap explicitly call karo</td></tr></tbody></table></div>
-<h3 id="hi-flexible-object-creation-ke-liye-constructor-overloading"><a href="#hi-flexible-object-creation-ke-liye-constructor-overloading" tabindex="-1">Flexible object creation ke liye Constructor Overloading</a></h3>
-<p>Kai baar aap chahte ho ki <code>Student</code> sirf naam se ban jaaye (aur <code>year</code> apne aap <code>1</code> ho), aur kabhi naam aur <code>year</code> dono pass hon. Methods ki tarah aap ek class mein alag parameter lists wale multiple constructors likh sakte ho. Compiler <code>new Student(...)</code> ke arguments dekh kar compile time par hi sahi constructor chun leta hai. (Agle chapter mein aap <code>this(...)</code> se ek constructor ko doosre se chain karna seekhoge taaki assignments repeat na karne padein.)</p>
+<p>Constructor aise likhte hain: <code>Book(String t, int p) { title = t; pages = p; }</code>. Jab <code>new Book(&quot;Java Basics&quot;, 200)</code> likhte ho, to <code>&quot;Java Basics&quot;</code> parameter <code>t</code> me jata hai aur <code>200</code> parameter <code>p</code> me. Phir <code>title = t;</code> se field me woh value aa jati hai.</p>
+<p>Ek class me ek se zyada constructor ho sakte hain, bas unke parameter alag hon. Upar wale program me do hain: ek bina parameter wala, ek do parameter wala. Java value dekh kar sahi wala chala deta hai.</p>
+<p>Ek baat dhyan do. Agar class me koi constructor na likho, to Java khud ek khali constructor de deta hai, isliye <code>new Book()</code> chal jata hai. Lekin jaise hi tum parameter wala constructor likh do, Java khali wala dena band kar deta hai. Phir <code>new Book()</code> chahiye to woh bhi khud likhna padega, jaise upar likha hai.</p>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Agar aapne class mein ek parameterized constructor <code>Book(String title)</code> likh diya, toh kya Java default zero-arg constructor <code>Book()</code> khud banayega?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Haan, Java hamesha zero-arg constructor banata hai</button><button type="button" class="check__opt" data-check-opt data-correct="1">Nahi, agar chahiye toh <code>Book()</code> alag se likhna padega</button><button type="button" class="check__opt" data-check-opt>Sirf <code>static</code> classes mein banata hai</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Jab aap khud koi constructor likh dete ho, toh compiler automatic default no-arg constructor nahi deta.</span></p></aside>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Constructor</th><th scope="col">Method</th></tr></thead><tbody><tr><th scope="row">Naam</th><td>Class ke naam jaisa</td><td>Apna alag naam</td></tr><tr><th scope="row">Aage type</th><td>Koi type nahi, <code>void</code> bhi nahi</td><td>Type ya <code>void</code> likhte hain</td></tr><tr><th scope="row">Kab chalta hai</th><td>Object bante hi apne aap</td><td>Naam likh kar chalana padta hai</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle ek constructor chalao jo dono fields set kare aur <code>new</code> return hone se pehle <code>&quot;ready&quot;</code> print kare.</p>
-<figure class="code code--runnable"><figcaption><span>NewStudent.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NewStudent {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the constructor finishes before main uses the object</span>
-        Student meera = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">86</span>);
-        System.out.println(meera.line());
+<p>Ab poora program dekho. Ek book value ke saath bani, dusri bina value ke.</p>
+<figure class="code code--runnable"><figcaption><span>BookDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Book {
+    String title;
+    <span class="tok-k">int</span> pages;
+
+    Book() {
+        title = <span class="tok-s">&quot;No Title&quot;</span>;
+        pages = <span class="tok-n">0</span>;
+    }
+
+    Book(String t, <span class="tok-k">int</span> p) {
+        title = t;
+        pages = p;
     }
 }
 
-<span class="tok-k">class</span> Student {
+<span class="tok-k">public</span> <span class="tok-k">class</span> BookDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Book b1 = <span class="tok-k">new</span> Book(<span class="tok-s">&quot;Java Basics&quot;</span>, <span class="tok-n">200</span>);
+        Book b2 = <span class="tok-k">new</span> Book();
+        System.out.println(b1.title + <span class="tok-s">&quot; - &quot;</span> + b1.pages);
+        System.out.println(b2.title + <span class="tok-s">&quot; - &quot;</span> + b2.pages);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Java Basics - 200
+No Title - 0</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>class Book {</code> — <code>Book</code> class shuru hui.</li><li><code>String title;</code> aur <code>int pages;</code> — do field bane.</li><li><code>Book() {</code> — bina parameter wala constructor. Naam class jaisa hai, aage koi type nahi hai.</li><li><code>title = &quot;No Title&quot;;</code> aur <code>pages = 0;</code> — bina value wali book ki shuruaati value set hui.</li><li><code>Book(String t, int p) {</code> — dusra constructor, jo ek <code>String</code> aur ek <code>int</code> leta hai.</li><li><code>title = t;</code> aur <code>pages = p;</code> — parameter ki value field me gayi.</li><li><code>Book b1 = new Book(&quot;Java Basics&quot;, 200);</code> — object bana aur dusra constructor chala. Title aur pages set ho gaye.</li><li><code>Book b2 = new Book();</code> — object bana aur pehla constructor chala.</li><li><code>System.out.println(b1.title + &quot; - &quot; + b1.pages);</code> — <code>Java Basics - 200</code> print hua.</li><li><code>System.out.println(b2.title + &quot; - &quot; + b2.pages);</code> — <code>No Title - 0</code> print hua.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Constructor ki pehli line mein return type (jaise <code>void</code> ya <code>int</code>) kyun nahi hota?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Constructor return type optional hota hai</button><button type="button" class="check__opt" data-check-opt data-correct="1">Constructor ka kaam naye object ko initialize karna hai, aur uska naam class ke naam se match hota hai</button><button type="button" class="check__opt" data-check-opt>Return type lagane se <code>static</code> ban jata hai</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Agar aap constructor par <code>void</code> likh doge, toh Java use normal method maanne lagega, constructor nahi.</span></p></aside>
+<h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li>Constructor ke aage <code>void</code> ya koi type likhna, jaise <code>void Book()</code>. Phir woh constructor nahi, ek aam method ban jata hai aur object bante time nahi chalta.</li><li>Constructor ka naam class se alag likhna. Naam bilkul class jaisa hona chahiye, bade-chhote akshar samet.</li><li>Sirf parameter wala constructor likh kar <code>new Book()</code> chalane ki koshish karna. Khali wala chahiye to woh bhi likho.</li></ul>
+<h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
+<ul><li>Constructor object bante hi apne aap chalta hai.</li><li>Uska naam class ke naam jaisa hota hai aur aage koi type nahi hota.</li><li>Parameter se value aati hai aur field me set hoti hai.</li><li>Ek class me alag parameter wale kai constructor ho sakte hain.</li><li>Parameter wala constructor likhte hi Java khali wala dena band kar deta hai.</li></ul>
+
+<p class="next-pointer">Agla chapter: <a href="../this-keyword/"><strong>this</strong></a> — this us current object ko point karta hai jis par method ya constructor chal raha hai. this() constructor ki pehli line honi chahiye.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
+<ol><li>Khud try karo: <code>Student</code> class banao jisme <code>String name</code> aur <code>int marks</code> field hon. Ek constructor banao jo dono value le. <code>new Student(&quot;Meera&quot;, 85)</code> se object bana kar dono print karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyStudent.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Student {
     String name;
     <span class="tok-k">int</span> marks;
 
-    Student(String studentName, <span class="tok-k">int</span> studentMarks) {
-        name = studentName;
-        marks = studentMarks;
-        System.out.println(<span class="tok-s">&quot;ready&quot;</span>);
-    }
-
-    String line() {
-        <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + marks;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>ready
-Meera 86</code></pre></figure>
-<p>Dhyan do <code>&quot;ready&quot;</code> pehle print hota hai kyunki <code>new</code> ke <code>meera</code> lautane se pehle constructor apna poora kaam khatam karta hai.</p>
-<p>Ab constructors overload karo taaki 1 argument <code>year</code> ko <code>1</code> set kare aur 2 arguments explicit <code>year</code> lein.</p>
-<figure class="code code--runnable"><figcaption><span>TwoGates.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TwoGates {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// one name sets year 1; two arguments set the year you pass</span>
-        Student meera = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>);
-        Student rahul = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Rahul&quot;</span>, <span class="tok-n">3</span>);
-        System.out.println(meera.line());
-        System.out.println(rahul.line());
+    Student(String n, <span class="tok-k">int</span> m) {
+        name = n;
+        marks = m;
     }
 }
 
-<span class="tok-k">class</span> Student {
-    String name;
-    <span class="tok-k">int</span> year;
-
-    Student(String studentName) {
-        name = studentName;
-        year = <span class="tok-n">1</span>;
-    }
-
-    Student(String studentName, <span class="tok-k">int</span> studentYear) {
-        name = studentName;
-        year = studentYear;
-    }
-
-    String line() {
-        <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + year;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 1
-Rahul 3</code></pre></figure>
-<p><code>&quot;Meera&quot;</code> pass karne par <code>Student(String)</code> chalta hai aur <code>&quot;Rahul&quot;, 3</code> par <code>Student(String, int)</code>—yeh decision compile time par hi ho jaata hai.</p>
-<p>Ab <strong>copy constructor</strong> dekho—ek object ke fields se naya independent object banane ka clean tareeka, taaki copy badalne par original na badle.</p>
-<figure class="code code--runnable"><figcaption><span>CopyStudent.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CopyStudent {
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyStudent {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// copy constructor creates an independent object with the same initial state</span>
-        Member original = <span class="tok-k">new</span> Member(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">2</span>);
-        Member copy = <span class="tok-k">new</span> Member(original);
-        copy.year = <span class="tok-n">3</span>;
-        System.out.println(original.name + <span class="tok-s">&quot; &quot;</span> + original.year);
-        System.out.println(copy.name + <span class="tok-s">&quot; &quot;</span> + copy.year);
-    }
-}
-
-<span class="tok-k">class</span> Member {
-    String name;
-    <span class="tok-k">int</span> year;
-
-    Member(String studentName, <span class="tok-k">int</span> studentYear) {
-        name = studentName;
-        year = studentYear;
-    }
-
-    Member(Member other) {
-        name = other.name;
-        year = other.year;
+        <span class="tok-c">// khud try wala program</span>
+        Student s = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">85</span>);
+        System.out.println(s.name + <span class="tok-s">&quot; - &quot;</span> + s.marks);
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 2
-Meera 3</code></pre></figure>
-<p>Dhyan rahe: aisa copy constructor <strong>shallow copy</strong> karta hai. Yahan <code>name</code> ek immutable <code>String</code> hai aur <code>year</code> primitive hai, isliye yeh copy safe hai. Lekin agar <code>Member</code> mein koi mutable field hoti—jaise <code>int[]</code> array ya <code>List</code>—to <code>copy.list = other.list</code> sirf reference copy karta, aur dono objects ek hi array ya list share karte. Unhe truly independent banane ke liye un fields ki deep copy karni padti hai, jaise <code>scores = other.scores.clone();</code> ya <code>tags = new ArrayList&lt;&gt;(other.tags);</code>.</p>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p>Aap <code>Student(String studentName, int studentMarks)</code> add karte ho aur phir <code>new Student()</code> likhte ho. Kya hoga, aur kaise fix karoge?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>new Student()</code> compile nahi hoga kyunki apna constructor likhne se compiler ka automatic zero-arg constructor hat gaya. Ya to required arguments pass karo (<code>new Student(&quot;Meera&quot;, 0)</code>) ya khud ek <code>Student()</code> constructor add karo.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Constructor ki pehli line mein return type (jaise <code>void</code> ya <code>int</code>) kyun nahi hota?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Constructor return type optional hota hai</button><button type="button" class="check__opt" data-check-opt data-correct="1">Constructor ka kaam naye object ko initialize karna hai, aur uska naam class ke naam se match hota hai</button><button type="button" class="check__opt" data-check-opt>Return type lagane se <code>static</code> ban jata hai</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Agar aap constructor par <code>void</code> likh doge, toh Java use normal method maanne lagega, constructor nahi.</span></p></aside>
-<h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Constructor ke aage <code>void</code> laga dena—Java use normal method samajh leta hai, <code>new</code> use skip karta hai, aur aapke fields <code>0</code> ya <code>null</code> hi reh jaate hain.</li><li>Parameterized constructor likhne ke baad <code>new Student()</code> call karna aur sochna ki compile kyun nahi ho raha; apna ek bhi constructor likhte hi compiler ka free default hat jaata hai.</li><li>Parameter aur field ka naam same rakh kar <code>name = name;</code> likh dena, jisse parameter khud ko hi assign hota hai aur object ka field khaali rehta hai. <code>this</code> seekhne tak <code>studentName</code> jaise alag naam rakho.</li><li>Constructor ke andar heavy kaam ya overridable methods call karna jab object abhi poori tarah bana hi na ho.</li><li>Yeh maan lena ki copy constructor har cheez ki deep copy kar deta hai; array ya <code>List</code> jaisi mutable field assign karne par sirf reference copy hota hai, isliye deep-copy kiye bina dono objects use share karte hain.</li></ul>
-<h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Constructor <code>new</code> par automatic chalta hai aur reference lautane se pehle object ko initialize karta hai.</li><li>Iska naam class name se exact match hona chahiye aur koi return type nahi (<code>void</code> bhi nahi) hota.</li><li>Apna koi bhi constructor likhte hi compiler ka free zero-arg constructor gayab ho jaata hai.</li><li>Alag parameter lists ke saath constructors overload ho sakte hain, jinhein compiler <code>new</code> ke arguments se chunta hai.</li><li><code>this</code> seekhne tak parameter names ko field names se alag rakho taaki shadowing na ho.</li></ul>
-
-<p class="next-pointer">Agla chapter: <a href="../this-keyword/"><strong>this</strong></a> — this us current object ko point karta hai jis par method ya constructor chal raha hai. this() constructor ki pehli line honi chahiye.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li>Ek class mein <code>Student(String studentName)</code> (<code>year = 1</code>) aur <code>Student(String studentName, int studentYear)</code> hain. <code>new Student(&quot;Meera&quot;)</code> <code>year</code> ko kya set karega?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Woh compile time par one-argument constructor <code>Student(String)</code> match karke <code>year</code> ko <code>1</code> set karega.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera - 85</code></pre></figure>
+<p>Constructor ne naam aur marks set kiye, isliye <code>Meera - 85</code> print hua.</p></div></details>
 <aside class="fix" data-fix data-expected="Aman" data-why="Constructor ke aage `void` likhne se compiler use normal method maan leta hai, constructor nahi."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>User</code> constructor par galti se laga <code>void</code> hatao taaki <code>new User(&quot;Aman&quot;)</code> chale aur <code>Aman</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>Aman</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden>Constructor ka koi return type nahi hota; <code>void User(String n)</code> se <code>void</code> hata do.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixCtor {
   <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
     User u = <span class="tok-k">new</span> User(<span class="tok-s">&quot;Aman&quot;</span>);
@@ -286,12 +277,9 @@ Meera 3</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Constructor aur method mein kya farak hai?</summary><div class="qa__a prose"><p>Constructor ka naam exact class name hota hai, koi return type nahi hota (<code>void</code> bhi nahi), aur woh <code>new</code> par fields initialize karne ke liye automatic chalta hai. Method ka return type hota hai aur use baad mein explicitly call karte hain.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Default constructor kab gayab hota hai?</summary><div class="qa__a prose"><p>Compiler zero-arg constructor, jiska access modifier class jaisa hota hai, sirf tab banata hai jab aapne koi constructor na likha ho. Koi bhi constructor likhne par woh hat jaata hai, isliye <code>new ClassName()</code> fail hota hai jab tak aap khud zero-arg constructor na likho.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Kya constructors overload ho sakte hain?</summary><div class="qa__a prose"><p>Haan. Ek class mein alag parameter lists ke saath multiple constructors ho sakte hain, aur compiler <code>new</code> mein diye arguments se matching constructor chunta hai.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Bina this ke constructor mein name = name kyun nahi likhna chahiye?</summary><div class="qa__a prose"><p>Agar parameter aur field dono ka naam <code>name</code> ho, to <code>name = name;</code> parameter ko khud par assign kar deta hai aur object ki field <code>null</code> reh jaati hai. <code>this.name = name;</code> ya <code>studentName</code> jaise alag naam use karo.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Constructor ka naam class ke exact barabar hota hai aur uska koi return type nahi hota—<code>void</code> likhte hi woh normal method ban jaata hai.&quot;</li><li>&quot;Compiler default no-arg constructor, class ke access modifier ke saath, tabhi deta hai jab class mein aapne ek bhi constructor khud na likha ho.&quot;</li><li>&quot;Constructor overloading se hum object banate waqt hi required fields ya clean default values set kar sakte hain.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>Constructor kya hota hai?</summary><div class="qa__a prose"><p>Constructor class ka woh hissa hai jo object bante hi apne aap chalta hai. Uska kaam field ki shuruaati value set karna hai.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Constructor ke aage type kyu nahi likhte?</summary><div class="qa__a prose"><p>Constructor koi jawab wapas nahi bhejta. Isliye uske aage koi type nahi hota, <code>void</code> bhi nahi.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Parameter wala constructor likhne se khali wala kyu band ho jata hai?</summary><div class="qa__a prose"><p>Java khali constructor tabhi deta hai jab class me koi constructor na ho. Ek bhi constructor likhte hi Java khali wala dena band kar deta hai.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../classes-and-objects/"><span>Pichla</span><strong>Classes aur Objects</strong></a><a class="pager__next" href="../this-keyword/"><span>Agla</span><strong>this</strong></a></nav>
     </div>
@@ -299,7 +287,7 @@ Meera 3</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 16 of 68</p>
       <p class="lede">A constructor runs automatically on new to initialize fields—it has the class name, no return type, and removes the empty default once written.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=constructor">constructor</a> <a class="tag" href="../../../search/?tag=new">new</a> <a class="tag" href="../../../search/?tag=overloading">overloading</a></li>
       </ul>
@@ -324,129 +312,76 @@ Meera 3</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-what-happens-in-memory-on-new-and-why-void-breaks-it">What happens in memory on <code>new</code> and why <code>void</code> breaks it</a></li><li><a href="#en-when-the-compilers-free-constructor-disappears">When the compiler's free constructor disappears</a></li><li><a href="#en-overloading-constructors-for-flexible-creation">Overloading constructors for flexible creation</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>A new phone's setup screen makes you fill in your name, language, and time zone first, so the phone is never used half-configured. A constructor does the same for an object: the moment it is created, its essential values are filled in, ready for use.</p>
-<p>Imagine creating a <code>Student</code> object with <code>new Student()</code> and telling yourself you will set <code>meera.name = &quot;Meera&quot;</code> and <code>meera.marks = 86</code> on the next two lines. What happens when someone forgets line 2, or passes the half-built object to a method? <code>marks</code> silently stays <code>0</code>—which looks like a real zero score—and <code>name</code> stays <code>null</code> until it crashes with a <code>NullPointerException</code> somewhere far away.</p>
-<p>You need a way to guarantee that an object cannot even be born without its required starting values. That is exactly why constructors exist.</p>
+<p>After making an object, setting every field in a separate line is long, and a field can be forgotten. A constructor sets all values together as soon as the object is made.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>A class is a design and an object is the real thing made from it. An object is made with <code>new</code>.</li><li>A variable inside a class is called a field. A field is reached with a dot, like <code>s1.name</code>.</li><li>A parameter is a value that goes inside a method, like <code>10</code> and <code>20</code> in <code>add(10, 20)</code>.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>A <strong>constructor</strong> is a special initialization block inside a class that Java runs automatically the moment <code>new</code> allocates an object in memory.</p>
-<p>Think of it as the setup gatekeeper for <code>new</code>: it must have the <strong>exact same name as the class</strong>, it has <strong>no return type</strong> (not even <code>void</code>), and it finishes running before <code>new</code> hands the object's reference back to your variable.</p>
+<p>A constructor is a special part inside a class that runs by itself as soon as the object is made. Its name is exactly like the class name. No type is written before it, not even <code>void</code>. Its work is to set the starting values of the fields.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-what-happens-in-memory-on-new-and-why-void-breaks-it"><a href="#en-what-happens-in-memory-on-new-and-why-void-breaks-it" tabindex="-1">What happens in memory on <code>new</code> and why <code>void</code> breaks it</a></h3>
-<p>When you write <code>Student meera = new Student(&quot;Meera&quot;, 86);</code>, a strict initialization order runs:</p>
-<ol><li>If <code>Student</code> has not been initialized yet, the JVM runs its <code>static</code> field initializers and <code>static</code> blocks once (at class initialization).</li><li>On each <code>new</code>, Java allocates heap space for the <code>Student</code> object with default zero/<code>null</code> values (<code>null</code> for <code>name</code>, <code>0</code> for <code>marks</code>), runs <code>super(...)</code> (the parent constructor), runs any instance field initializers and instance initializer blocks in order, and then runs the matching <code>Student(...)</code> constructor body.</li><li>Once the constructor finishes, <code>new</code> returns the heap address into <code>meera</code>.</li></ol>
-<p>Now here is a classic trap: if you accidentally put <code>void</code> in front of it—<code>void Student(String studentName, int studentMarks)</code>—Java does not throw an error. Instead, it treats it as an ordinary method that just happens to share the class name, and <code>new</code> completely ignores it.</p>
-<h3 id="en-when-the-compilers-free-constructor-disappears"><a href="#en-when-the-compilers-free-constructor-disappears" tabindex="-1">When the compiler's free constructor disappears</a></h3>
-<p>If you write a class with zero constructors, the Java compiler quietly generates a zero-argument default constructor for you behind the scenes so <code>new Student()</code> still works. This default constructor gets the same access modifier as the class: a <code>public class</code> gets a <code>public</code> one, while a package-private class gets a package-private one.</p>
-<p>The moment you write <strong>even one</strong> constructor of your own, that free default vanishes. From that point on, <code>new Student()</code> fails to compile unless you explicitly write a zero-argument <code>Student()</code> constructor yourself.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Constructor</th><th scope="col">Regular Method</th></tr></thead><tbody><tr><th scope="row">Purpose</th><td>Initialize fields when <code>new</code> runs</td><td>Perform an action after the object exists</td></tr><tr><th scope="row">Return type</th><td>None (not even <code>void</code>)</td><td>Required (<code>void</code>, <code>int</code>, <code>String</code>, etc.)</td></tr><tr><th scope="row">Name</th><td>Must match the class name</td><td>Any valid method name</td></tr><tr><th scope="row">When it runs</th><td>Automatically on <code>new</code></td><td>Only when you call it explicitly</td></tr></tbody></table></div>
-<h3 id="en-overloading-constructors-for-flexible-creation"><a href="#en-overloading-constructors-for-flexible-creation" tabindex="-1">Overloading constructors for flexible creation</a></h3>
-<p>Sometimes you want to create a <code>Student</code> with just a name (defaulting <code>year</code> to <code>1</code>), and other times you want to pass both <code>name</code> and <code>year</code>. Just like methods, you can write multiple constructors in the same class as long as their parameter lists differ. The compiler looks at the arguments inside <code>new Student(...)</code> and picks the matching constructor at compile time. (In the next chapter, you will see how one constructor can call another using <code>this(...)</code> so you do not have to repeat assignments.)</p>
+<p>A constructor is written like this: <code>Book(String t, int p) { title = t; pages = p; }</code>. When you write <code>new Book(&quot;Java Basics&quot;, 200)</code>, <code>&quot;Java Basics&quot;</code> goes into parameter <code>t</code> and <code>200</code> goes into parameter <code>p</code>. Then <code>title = t;</code> puts that value into the field.</p>
+<p>One class can have more than one constructor, as long as their parameters are different. In the program above there are two: one with no parameter, one with two parameters. Java looks at the values and runs the right one.</p>
+<p>Notice one thing. If you write no constructor in a class, Java itself gives an empty constructor, so <code>new Book()</code> works. But as soon as you write a constructor with parameters, Java stops giving the empty one. Then if you want <code>new Book()</code>, you must write that one yourself too, like it is written above.</p>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Once you write a parameterized constructor <code>Book(String title)</code>, does Java still generate a default no-arg constructor <code>Book()</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Yes, Java always generates one</button><button type="button" class="check__opt" data-check-opt data-correct="1">No, you must write <code>Book()</code> explicitly if you still need it</button><button type="button" class="check__opt" data-check-opt>Only for <code>static</code> classes</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">The compiler only inserts a default no-arg constructor when a class defines zero constructors.</span></p></aside>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Constructor</th><th scope="col">Method</th></tr></thead><tbody><tr><th scope="row">Name</th><td>Same as the class name</td><td>Its own separate name</td></tr><tr><th scope="row">Type before it</th><td>No type, not even <code>void</code></td><td>We write a type or <code>void</code></td></tr><tr><th scope="row">When it runs</th><td>By itself when the object is made</td><td>It has to be run by writing its name</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, run a constructor that initializes both fields and prints <code>&quot;ready&quot;</code> before <code>new</code> returns.</p>
-<figure class="code code--runnable"><figcaption><span>NewStudent.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NewStudent {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the constructor finishes before main uses the object</span>
-        Student meera = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">86</span>);
-        System.out.println(meera.line());
+<p>Now look at the full program. One book is made with values, the other without values.</p>
+<figure class="code code--runnable"><figcaption><span>BookDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Book {
+    String title;
+    <span class="tok-k">int</span> pages;
+
+    Book() {
+        title = <span class="tok-s">&quot;No Title&quot;</span>;
+        pages = <span class="tok-n">0</span>;
+    }
+
+    Book(String t, <span class="tok-k">int</span> p) {
+        title = t;
+        pages = p;
     }
 }
 
-<span class="tok-k">class</span> Student {
+<span class="tok-k">public</span> <span class="tok-k">class</span> BookDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Book b1 = <span class="tok-k">new</span> Book(<span class="tok-s">&quot;Java Basics&quot;</span>, <span class="tok-n">200</span>);
+        Book b2 = <span class="tok-k">new</span> Book();
+        System.out.println(b1.title + <span class="tok-s">&quot; - &quot;</span> + b1.pages);
+        System.out.println(b2.title + <span class="tok-s">&quot; - &quot;</span> + b2.pages);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Java Basics - 200
+No Title - 0</code></pre></figure>
+<p>What each line means:</p>
+<ul><li><code>class Book {</code> — the <code>Book</code> class starts.</li><li><code>String title;</code> and <code>int pages;</code> — two fields are made.</li><li><code>Book() {</code> — the constructor with no parameter. The name is like the class, and there is no type before it.</li><li><code>title = &quot;No Title&quot;;</code> and <code>pages = 0;</code> — the starting values of a book without values are set.</li><li><code>Book(String t, int p) {</code> — the second constructor, which takes one <code>String</code> and one <code>int</code>.</li><li><code>title = t;</code> and <code>pages = p;</code> — the parameter values go into the fields.</li><li><code>Book b1 = new Book(&quot;Java Basics&quot;, 200);</code> — the object is made and the second constructor runs. Title and pages are set.</li><li><code>Book b2 = new Book();</code> — the object is made and the first constructor runs.</li><li><code>System.out.println(b1.title + &quot; - &quot; + b1.pages);</code> — <code>Java Basics - 200</code> prints.</li><li><code>System.out.println(b2.title + &quot; - &quot; + b2.pages);</code> — <code>No Title - 0</code> prints.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Why does a constructor have no return type (not even <code>void</code>)?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Return types are optional on constructors</button><button type="button" class="check__opt" data-check-opt data-correct="1">A constructor initializes a new instance and uses the class name without a return type</button><button type="button" class="check__opt" data-check-opt>Adding <code>void</code> makes it <code>static</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Adding <code>void</code> turns it into an ordinary method instead of a constructor.</span></p></aside>
+<h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
+<ul><li>Writing <code>void</code> or any type before a constructor, like <code>void Book()</code>. Then it is not a constructor, it becomes a normal method and does not run when the object is made.</li><li>Writing the constructor name different from the class. The name must be exactly like the class, including capital and small letters.</li><li>Writing only a constructor with parameters and then trying to run <code>new Book()</code>. If you want the empty one, write it too.</li></ul>
+<h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
+<ul><li>A constructor runs by itself as soon as the object is made.</li><li>Its name is like the class name and there is no type before it.</li><li>Values come through parameters and are set in the fields.</li><li>One class can have many constructors with different parameters.</li><li>As soon as you write a constructor with parameters, Java stops giving the empty one.</li></ul>
+
+<p class="next-pointer">Next chapter: <a href="../this-keyword/"><strong>The this Keyword</strong></a> — this refers to the current object executing a method or constructor. this() delegates to another constructor and must be the first statement.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
+<ol><li>Try it yourself: make a <code>Student</code> class with <code>String name</code> and <code>int marks</code> fields. Make one constructor that takes both values. Make an object with <code>new Student(&quot;Meera&quot;, 85)</code> and print both.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyStudent.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Student {
     String name;
     <span class="tok-k">int</span> marks;
 
-    Student(String studentName, <span class="tok-k">int</span> studentMarks) {
-        name = studentName;
-        marks = studentMarks;
-        System.out.println(<span class="tok-s">&quot;ready&quot;</span>);
-    }
-
-    String line() {
-        <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + marks;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>ready
-Meera 86</code></pre></figure>
-<p>Notice <code>&quot;ready&quot;</code> prints before <code>&quot;Meera 86&quot;</code> because the constructor finishes its entire body before <code>new</code> hands the object back to <code>main</code>.</p>
-<p>Next, overload constructors so 1 argument defaults <code>year</code> to <code>1</code> while 2 arguments set <code>year</code> explicitly.</p>
-<figure class="code code--runnable"><figcaption><span>TwoGates.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TwoGates {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// one name sets year 1; two arguments set the year you pass</span>
-        Student meera = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>);
-        Student rahul = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Rahul&quot;</span>, <span class="tok-n">3</span>);
-        System.out.println(meera.line());
-        System.out.println(rahul.line());
+    Student(String n, <span class="tok-k">int</span> m) {
+        name = n;
+        marks = m;
     }
 }
 
-<span class="tok-k">class</span> Student {
-    String name;
-    <span class="tok-k">int</span> year;
-
-    Student(String studentName) {
-        name = studentName;
-        year = <span class="tok-n">1</span>;
-    }
-
-    Student(String studentName, <span class="tok-k">int</span> studentYear) {
-        name = studentName;
-        year = studentYear;
-    }
-
-    String line() {
-        <span class="tok-k">return</span> name + <span class="tok-s">&quot; &quot;</span> + year;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 1
-Rahul 3</code></pre></figure>
-<p>Passing <code>&quot;Meera&quot;</code> routes to <code>Student(String)</code>, whereas passing <code>&quot;Rahul&quot;, 3</code> routes to <code>Student(String, int)</code>—resolved at compile time.</p>
-<p>Next, see a <strong>copy constructor</strong>—a clean way to copy an object's fields into a brand-new instance so changing a primitive or reassigning a field on the copy does not affect the original.</p>
-<figure class="code code--runnable"><figcaption><span>CopyStudent.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CopyStudent {
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyStudent {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// copy constructor creates an independent object with the same initial state</span>
-        Member original = <span class="tok-k">new</span> Member(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">2</span>);
-        Member copy = <span class="tok-k">new</span> Member(original);
-        copy.year = <span class="tok-n">3</span>;
-        System.out.println(original.name + <span class="tok-s">&quot; &quot;</span> + original.year);
-        System.out.println(copy.name + <span class="tok-s">&quot; &quot;</span> + copy.year);
-    }
-}
-
-<span class="tok-k">class</span> Member {
-    String name;
-    <span class="tok-k">int</span> year;
-
-    Member(String studentName, <span class="tok-k">int</span> studentYear) {
-        name = studentName;
-        year = studentYear;
-    }
-
-    Member(Member other) {
-        name = other.name;
-        year = other.year;
+        <span class="tok-c">// khud try wala program</span>
+        Student s = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">85</span>);
+        System.out.println(s.name + <span class="tok-s">&quot; - &quot;</span> + s.marks);
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera 2
-Meera 3</code></pre></figure>
-<p>Caution: a copy constructor like this is a <strong>shallow copy</strong>. Here <code>name</code> is an immutable <code>String</code> and <code>year</code> is a primitive, so the copy is safe. But if <code>Member</code> had a mutable field such as an <code>int[]</code> array or a <code>List</code>, <code>copy.list = other.list</code> copies only the reference, so both objects would share the same array or list. To make them truly independent, deep-copy those fields, for example <code>scores = other.scores.clone();</code> or <code>tags = new ArrayList&lt;&gt;(other.tags);</code>.</p>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>You add <code>Student(String studentName, int studentMarks)</code> and then write <code>new Student()</code>. What happens, and how do you fix it?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>new Student()</code> fails to compile because adding your own constructor removed the compiler's automatic zero-arg constructor. Either pass the required arguments (<code>new Student(&quot;Meera&quot;, 0)</code>) or explicitly add a <code>Student()</code> constructor.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Why does a constructor have no return type (not even <code>void</code>)?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Return types are optional on constructors</button><button type="button" class="check__opt" data-check-opt data-correct="1">A constructor initializes a new instance and uses the class name without a return type</button><button type="button" class="check__opt" data-check-opt>Adding <code>void</code> makes it <code>static</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Adding <code>void</code> turns it into an ordinary method instead of a constructor.</span></p></aside>
-<h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Putting <code>void</code> in front of a constructor—Java treats it as a regular method, so <code>new</code> skips it and your fields stay at <code>0</code> or <code>null</code>.</li><li>Calling <code>new Student()</code> after adding a parameterized constructor and wondering why it stopped compiling; once you define any constructor, the compiler stops generating the empty default.</li><li>Writing <code>name = name;</code> when the parameter has the same name as the field, which assigns the parameter to itself and leaves the object's field untouched. Use distinct parameter names like <code>studentName</code> until you learn <code>this</code>.</li><li>Calling overridable methods or doing heavy I/O inside a constructor while the object is still half-built.</li><li>Assuming a copy constructor deep-copies everything; assigning a mutable field like an array or <code>List</code> copies only the reference, so both objects share it unless you deep-copy.</li></ul>
-<h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li>A constructor runs automatically on <code>new</code> and finishes initializing the object before returning its reference.</li><li>It must match the class name exactly and have no return type—not even <code>void</code>.</li><li>The compiler's free zero-argument constructor disappears as soon as you write any constructor of your own.</li><li>You can overload constructors with different parameter lists, and the compiler picks the right one from your <code>new</code> arguments.</li><li>Keep parameter names distinct from field names (until you learn <code>this</code>) so you do not accidentally shadow your own fields.</li></ul>
-
-<p class="next-pointer">Next chapter: <a href="../this-keyword/"><strong>The this Keyword</strong></a> — this refers to the current object executing a method or constructor. this() delegates to another constructor and must be the first statement.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>A class defines <code>Student(String studentName)</code> (<code>year = 1</code>) and <code>Student(String studentName, int studentYear)</code>. What does <code>new Student(&quot;Meera&quot;)</code> set <code>year</code> to?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>It sets <code>year</code> to <code>1</code> by matching the one-argument constructor <code>Student(String)</code> at compile time.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera - 85</code></pre></figure>
+<p>The constructor set the name and marks, so <code>Meera - 85</code> printed.</p></div></details>
 <aside class="fix" data-fix data-expected="Aman" data-why="Writing `void` turns `User(String n)` into a regular method instead of a constructor."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Remove the stray <code>void</code> return type on the <code>User</code> constructor so <code>new User(&quot;Aman&quot;)</code> prints <code>Aman</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>Aman</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Constructors never have a return type; change <code>void User(String n)</code> to <code>User(String n)</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixCtor {
   <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
     User u = <span class="tok-k">new</span> User(<span class="tok-s">&quot;Aman&quot;</span>);
@@ -462,12 +397,9 @@ Meera 3</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>How is a constructor different from a method?</summary><div class="qa__a prose"><p>A constructor has the exact class name, has no return type (not even <code>void</code>), and runs automatically on <code>new</code> to initialize fields. A method has a return type and is called explicitly later.</p></div></details>
-<details class="note qa" id="en-q2"><summary>When does the default constructor disappear?</summary><div class="qa__a prose"><p>The compiler generates a zero-arg default constructor, with the same access modifier as the class, only when you write no constructors at all. Defining any constructor removes it, so <code>new ClassName()</code> fails unless you write a zero-arg constructor yourself.</p></div></details>
-<details class="note qa" id="en-q3"><summary>Can constructors be overloaded?</summary><div class="qa__a prose"><p>Yes. A class can define multiple constructors with different parameter lists, and the compiler selects the matching one based on the arguments passed to <code>new</code>.</p></div></details>
-<details class="note qa" id="en-q4"><summary>Why shouldn't you write name = name in a constructor without this?</summary><div class="qa__a prose"><p>If the parameter and field share the same name <code>name</code>, <code>name = name;</code> assigns the parameter to itself and leaves the object's field at <code>null</code>. Use <code>this.name = name;</code> or a distinct parameter name like <code>studentName</code>.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;A constructor has the exact class name and no return type—writing <code>void</code> turns it into an ordinary method instead of a constructor.&quot;</li><li>&quot;Java supplies a default no-arg constructor, with the same access modifier as the class, only when you declare zero constructors of your own.&quot;</li><li>&quot;Overloaded constructors let callers create valid objects with full arguments or sensible defaults.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>What is a constructor?</summary><div class="qa__a prose"><p>A constructor is the part of a class that runs by itself as soon as the object is made. Its work is to set the starting values of the fields.</p></div></details>
+<details class="note qa" id="en-q2"><summary>Why is no type written before a constructor?</summary><div class="qa__a prose"><p>A constructor does not send any answer back. So there is no type before it, not even <code>void</code>.</p></div></details>
+<details class="note qa" id="en-q3"><summary>Why does the empty constructor stop when we write one with parameters?</summary><div class="qa__a prose"><p>Java gives the empty constructor only when the class has no constructor. As soon as we write even one constructor, Java stops giving the empty one.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../classes-and-objects/"><span>Previous</span><strong>Classes and Objects</strong></a><a class="pager__next" href="../this-keyword/"><span>Next</span><strong>The this Keyword</strong></a></nav>
     </div>
@@ -496,6 +428,6 @@ Meera 3</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>
