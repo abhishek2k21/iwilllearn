@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,50 @@
     </div>
       <h1><span class="lang-hi">Nested classes</span><span class="lang-en">Nested Classes</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">Static nested class bina outer object ke banti hai. Inner class outer object se bandhi hai.</span><span class="lang-en">A static nested class is made without an outer object. An inner class is tied to the outer object.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">Counter inner class hai (static nahi). main me new Counter() likha. Kya hoga?</span><span class="lang-en">Counter is an inner class (not static). In main, new Counter() is written. What will happen?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">Object ban jayega</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">Compile error aayega</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">null milega</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">The object will be made</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">A compile error will come</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">null will be found</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">Inner class outer object se bandhi hai. Bina outer object ke woh ban hi nahi sakti. Sahi tareeka hai: new Desk().new Counter().</span>
+          <span class="lang-en">An inner class is tied to the outer object. Without an outer object it cannot be made at all. The right way is: new Desk().new Counter().</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-nested-classes" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Nested Classes: Inner Ko Outer Object Chahiye</span><span class="lang-en">Nested Classes: Inner Needs an Outer Object</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code>Desk.Label label = <span class="tok-k">new</span> Desk.Label();</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>System.out.println(label.text());</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>Desk desk = <span class="tok-k">new</span> Desk();</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>Desk.Counter counter = desk.<span class="tok-k">new</span> Counter();</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>System.out.println(counter.count());</code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-nested-classes","kind":"array","steps":[{"line":1,"items":["Desk.Label","label→obj"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"static nested","1":"label"},"hi":"Label static nested class hai. Object class ke naam se bana: new Desk.Label(). Outer object nahi chahiye.","en":"Label is a static nested class. The object is made by the class name: new Desk.Label(). An outer object is not needed."},{"line":2,"items":["Desk.Label","Desk"],"active":[],"done":[1],"dim":[],"pointers":{"1":"printed"},"hi":"label.text() ne Desk diya. Output: Desk.","en":"label.text() gave Desk. Output: Desk."},{"line":3,"items":["desk→obj","cups=3"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"outer object","1":"field"},"hi":"Counter inner class hai, isliye pehle outer object bana: Desk desk = new Desk(). Uske cups ki value 3 hai.","en":"Counter is an inner class, so first the outer object is made: Desk desk = new Desk(). Its cups value is 3."},{"line":4,"items":["desk→obj","cups=3","counter→obj"],"active":[2],"done":[0],"dim":[],"pointers":{"0":"outer","2":"inner"},"hi":"Inner object outer object se bana: desk.new Counter(). Counter ke paas desk ka chhupa reference hai.","en":"The inner object is made from the outer object: desk.new Counter(). Counter has a hidden reference of desk."},{"line":5,"items":["desk→obj","cups=3","counter→obj"],"active":[],"done":[0,1,2],"dim":[],"pointers":{"1":"printed","2":"count()"},"hi":"counter.count() outer ka private field cups padhta hai. Output: 3.","en":"counter.count() reads the outer private field cups. Output: 3."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 39 of 68</p>
       <p class="lede">Class ke andar class static nested class, non-static inner class, method ke andar local class, ya anonymous class ho sakti hai.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nested">nested</a> <a class="tag" href="../../../search/?tag=inner">inner</a> <a class="tag" href="../../../search/?tag=anonymous">anonymous</a></li>
       </ul>
@@ -148,129 +187,73 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-inner-class-private-fields-kaise-padhti-hai-aur-memory-leak-kyun-kar-sakti-hai">Inner class <code>private</code> fields kaise padhti hai (aur memory leak kyun kar sakti hai)</a></li><li><a href="#hi-static-nested-classes-safer-default-kyun-hain"><code>static</code> nested classes safer default kyun hain</a></li><li><a href="#hi-anonymous-classes-local-classes-aur-effectively-final-rule">Anonymous classes, local classes, aur effectively final rule</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Bade toolbox ke andar chhote khaane hote hain; kuch khaane toolbox khulte hi kaam aate hain, kuch alag se bhi uthaye ja sakte hain. Nested class bhi waisa hi khaana hai: chhoti helper class badi class ke andar rehti hai, aur inner class apne outer object se judi hoti hai.</p>
-<p>Maan lo aapke paas ek <code>Desk</code> class hai aur do chhote helpers hain: ek <code>Counter</code> jise <code>Desk</code> ka <code>private int cups</code> padhna hai, aur ek <code>Slip</code> jo bina <code>Desk</code> object ke sirf <code>Desk</code> ke naam ke neeche rehna chahta hai. In chhoti classes ko package mein alag-alag files mein failane se codebase clutter hota hai, aur <code>Counter</code> ko bahar rakhne par woh <code>Desk</code> ke <code>private</code> fields nahi padh payega.</p>
-<p>Nesting tightly coupled helpers ko unki owning class ke andar rakhti hai—bas sahi nested form chunna zaroori hai taaki outer objects galti se memory mein na atke rahein.</p>
+<p>Ek chhoti class sirf ek badi class ke kaam ki hai. Use alag file me rakhna bekaar hai. Class ke andar class rakh sakte ho. Par andar wali class do tareeke ki hoti hai, aur galat tareeka chuna toh code compile hi nahi hota.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li><code>static</code> cheez class ki hoti hai, object ki nahi. Class ke naam se milti hai.</li><li>Object <code>new</code> se banta hai. Field object ka data hai.</li><li><code>private</code> field sirf usi class ke andar milta hai.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong>Nested class</strong> woh class hoti hai jo kisi doosri class ke andar declare ki jaati hai.</p>
-<p>Outer scope se kitna tight rishta hai, iske hisab se Java <strong>char (4)</strong> forms deta hai: non-static <strong>inner class</strong> outer instance ka ek hidden reference rakhti hai aur uske <code>private</code> fields padh sakti hai; <strong><code>static</code> nested class</strong> mein koi outer reference nahi hota aur woh <code>new Outer.Nested(...)</code> se banti hai; <strong>local class</strong> kisi method ya block ke andar declare hui named class hoti hai; aur <strong>anonymous class</strong> <code>new</code> expression par inline bani ek unnamed one-off implementation hoti hai.</p>
+<p>Class ke andar likhi class ko nested class kehte hain. Bahar wali class outer hai, andar wali inner ya nested hai. Agar andar wali par <code>static</code> likha hai toh woh static nested class hai. <code>static</code> na ho toh woh non-static inner class hai. Dono ka farak object banane me dikhta hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-inner-class-private-fields-kaise-padhti-hai-aur-memory-leak-kyun-kar-sakti-hai"><a href="#hi-inner-class-private-fields-kaise-padhti-hai-aur-memory-leak-kyun-kar-sakti-hai" tabindex="-1">Inner class <code>private</code> fields kaise padhti hai (aur memory leak kyun kar sakti hai)</a></h3>
-<p>Jab aap <code>Desk</code> ke andar non-static <code>class Counter</code> likhte ho, to <code>javac</code> chupchaap har <code>Counter</code> object ke andar outer <code>Desk</code> ka ek hidden reference daal deta hai. Kyunki dono classes ek hi <code>Desk</code> scope mein hain, <code>Counter</code> <code>Desk</code> ka <code>private int cups</code> seedhe padh sakta hai, aur ise banane ke liye ek <code>Desk</code> instance chahiye (<code>desk.counter()</code> ya <code>desk.new Counter()</code>).</p>
-<p>Ab yahan ek catch hai: woh hidden outer reference <code>desk</code> ko tab tak zinda rakhta hai jab tak <code>Counter</code> zinda hai. Agar aapne inner class objects ko kisi long-lived cache, listener list, ya background thread mein rakh diya, to outer <code>Desk</code> objects garbage-collect nahi ho paate—aur yahi classic memory leak ban jaata hai.</p>
-<h3 id="hi-static-nested-classes-safer-default-kyun-hain"><a href="#hi-static-nested-classes-safer-default-kyun-hain" tabindex="-1"><code>static</code> nested classes safer default kyun hain</a></h3>
-<p><code>static</code> lagate hi (<code>static class Slip</code>) woh hidden link toot jaata hai. <code>Desk.Slip</code> bilkul ek normal top-level class ki tarah behave karti hai jo bas <code>Desk</code> ke naam ke neeche grouped hai: aap bina kisi <code>Desk</code> object ke <code>new Desk.Slip(&quot;Meera&quot;)</code> bana sakte ho, aur iske paas koi implicit outer <code>this</code> nahi hota, isliye yeh khud se <code>Desk</code> ke instance fields nahi padh sakti. Lekin explicit reference ke through yeh <code>Desk</code> ke <code>private</code> members (private instance fields bhi) access <em>kar sakti hai</em>, jaise pass kiye gaye <code>Desk</code> par <code>desk.cups</code>, kyunki yeh <code>Desk</code> ke declaration scope ke andar hai.</p>
-<p>Isliye builders (<code>Order.Builder</code>) aur helper data carriers lagbhag hamesha <code>static</code> nested classes hote hain—woh outer class ke andar saaf grouped rehte hain bina outer <code>this</code> ko memory mein roke.</p>
-<h3 id="hi-anonymous-classes-local-classes-aur-effectively-final-rule"><a href="#hi-anonymous-classes-local-classes-aur-effectively-final-rule" tabindex="-1">Anonymous classes, local classes, aur effectively final rule</a></h3>
-<p><strong>Local class</strong> kisi method ya block ke andar declare ki gayi named helper class hoti hai—jab woh logic sirf usi ek method mein chahiye ho. <strong>Anonymous class</strong> naam bhi hata kar seedha <code>new Greeting() { public String hello(String name) { ... } }</code> expression banati hai. Dono ke liye compiler synthetic class file (jaise <code>AnonGreet$1.class</code>) banata hai. Lambdas ki tarah (ye ch40 me detail me hai, abhi sirf naam yaad rakho) local aur anonymous classes surrounding method ke sirf wahi local variables padh sakti hain jo <strong>effectively final</strong> hon (kabhi reassign na huye hon).</p>
-<figure class="code code--runnable"><figcaption><span>LocalClassDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LocalClassDemo {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// local class captures effectively-final variable prefix</span>
-        String prefix = <span class="tok-s">&quot;ID-&quot;</span>;
-        <span class="tok-k">class</span> Formatter {
-            String format(<span class="tok-k">int</span> num) {
-                <span class="tok-k">return</span> prefix + num;
-            }
-        }
-        Formatter fmt = <span class="tok-k">new</span> Formatter();
-        System.out.println(fmt.format(<span class="tok-n">42</span>));
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>ID-42</code></pre></figure>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Inner class</th><th scope="col"><code>static</code> nested class</th><th scope="col">Local class</th><th scope="col">Anonymous class</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Ek outer instance se judi</td><td>Outer class name ke neeche grouped</td><td>Method/block ke andar named class</td><td>Bina naam ka inline one-off object</td></tr><tr><th scope="row">Syntax</th><td><code>class Counter</code></td><td><code>static class Slip</code></td><td>Method ke andar <code>class Formatter { ... }</code></td><td><code>new Greeting() { ... }</code></td></tr><tr><th scope="row">Outer instance chahiye</th><td>Haan</td><td>Nahi (<code>new Desk.Slip(...)</code>)</td><td>Sirf agar non-static method mein declare ho</td><td>Sirf agar non-static method mein ho</td></tr><tr><th scope="row">Outer <code>private</code> members dikhte hain</th><td>Haan, seedhe</td><td>Haan, par instance wale sirf explicit outer reference se (implicit outer <code>this</code> nahi)</td><td>Haan (instance wale non-static context mein)</td><td>Haan (instance wale non-static context mein)</td></tr><tr><th scope="row">Common pitfall</th><td>Outer <code>this</code> hold karke memory leak</td><td>Bina reference ke outer instance fields padhne ki ummeed</td><td>Captured local variable reassign karna</td><td>Named class ki jagah lambi body likhna</td></tr></tbody></table></div>
-<p>Jab tak helper ko sach mein outer instance na chahiye ho, <code>static</code> nested prefer karo, aur lambi anonymous class ke bajay named class (ya single-method interface par lambda) use karo.</p>
+<p>Chaar tareeke hain:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tareeka</th><th scope="col">Kahan likhte hain</th><th scope="col">Outer object chahiye?</th></tr></thead><tbody><tr><th scope="row">Static nested class</th><td>Class ke andar, <code>static</code> ke saath</td><td>Nahi</td></tr><tr><th scope="row">Inner class</th><td>Class ke andar, bina <code>static</code></td><td>Haan</td></tr><tr><th scope="row">Local class</th><td>Method ke andar</td><td>Method ke andar hi chalti hai</td></tr><tr><th scope="row">Anonymous class</th><td>Bina naam, wahi jagah jahan object chahiye</td><td>Ek baar ke kaam ke liye</td></tr></tbody></table></div>
+<p>Sabse bada farak samjho:</p>
+<ul><li>Static nested class outer class se alag khadi hai. Object aise banta hai: <code>new Desk.Label()</code>. Outer ka object nahi chahiye. Woh outer ke <code>private static</code> cheezein dekh sakti hai, par kisi ek object ke field nahi.</li><li>Inner class har object ke saath bandhi hai. Uske paas outer object ka chhupa hua reference rehta hai. Reference matlab object ka pata. Isi liye woh outer ke <code>private</code> field bhi padh sakti hai. Object aise banta hai: <code>new Desk().new Counter()</code>. Pehle outer object, phir usse inner object.</li><li>Wahi chhupa reference ek trap bhi hai. Inner object zinda hai toh outer object bhi memory me zinda rahega, chahe woh bada ho. Chhota listener bade screen ko pakde reh sakta hai. Ise memory leak kehte hain.</li><li>Isi liye pehli choice static nested class rakho. Builder jaisi madad wali class aam taur par static nested hoti hai. Inner class tabhi lo jab outer object ka data sach me chahiye.</li><li>Local aur anonymous class ek baar ke chhote kaam ke liye hain. Anonymous matlab bina naam wali class, jaise <code>new Runnable() { ... }</code>.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Static nested class aur non-static inner class mein sabse bada farq kya hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Static nested class ko methods nahi milte</button><button type="button" class="check__opt" data-check-opt data-correct="1">Static nested class ko outer class ke instance ki zaroorat nahi hoti</button><button type="button" class="check__opt" data-check-opt>Inner class <code>private</code> fields access nahi kar sakti</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Non-static inner class outer object ka hidden reference rakhti hai, jabki <code>static</code> nested class independent hoti hai.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle, inner class <code>Counter</code> <code>Desk</code> ka <code>private int cups</code> seedhe padhta hai.</p>
-<figure class="code code--runnable"><figcaption><span>OuterRead.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> OuterRead {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the inner object sees the outer field</span>
-        Desk desk = <span class="tok-k">new</span> Desk(<span class="tok-n">3</span>);
-        System.out.println(desk.counter().value());
-    }
-}
+<p>Ab poora program dekho. <code>Label</code> static nested hai, <code>Counter</code> inner hai. Dono ke object banane ka tareeka alag hai.</p>
+<figure class="code code--runnable"><figcaption><span>NestedDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Desk {
+    <span class="tok-k">private</span> <span class="tok-k">int</span> cups = <span class="tok-n">3</span>;
 
-<span class="tok-k">class</span> Desk {
-    <span class="tok-k">private</span> <span class="tok-k">int</span> cups;
-
-    Desk(<span class="tok-k">int</span> cups) {
-        <span class="tok-k">this</span>.cups = cups;
-    }
-
-    Counter counter() {
-        <span class="tok-k">return</span> <span class="tok-k">new</span> Counter();
+    <span class="tok-k">static</span> <span class="tok-k">class</span> Label {
+        String text() {
+            <span class="tok-k">return</span> <span class="tok-s">&quot;Desk&quot;</span>;
+        }
     }
 
     <span class="tok-k">class</span> Counter {
-        <span class="tok-k">int</span> value() {
+        <span class="tok-k">int</span> count() {
             <span class="tok-k">return</span> cups;
         }
     }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3</code></pre></figure>
-<p><code>Counter</code> <code>desk</code> ka hidden reference rakhta hai, isliye <code>value()</code> bina getter ke <code>private</code> <code>cups</code> padh leta hai.</p>
-<p>Agle example mein <code>static</code> nested class <code>Slip</code> bina kisi <code>Desk</code> instance ke banti hai.</p>
-<figure class="code code--runnable"><figcaption><span>StaticNest.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticNest {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// a static nested class does not need an outer object</span>
-        Desk.Slip slip = <span class="tok-k">new</span> Desk.Slip(<span class="tok-s">&quot;Meera&quot;</span>);
-        System.out.println(slip.name());
-    }
 }
 
-<span class="tok-k">class</span> Desk {
-    <span class="tok-k">static</span> <span class="tok-k">class</span> Slip {
-        <span class="tok-k">private</span> <span class="tok-k">final</span> String name;
-
-        Slip(String name) {
-            <span class="tok-k">this</span>.name = name;
-        }
-
-        String name() {
-            <span class="tok-k">return</span> name;
-        }
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
-<p><code>new Desk.Slip(&quot;Meera&quot;)</code> ko koi <code>Desk</code> object nahi chahiye aur yeh bina outer <code>Desk</code> reference ke <code>Desk</code> ke instance fields access nahi kar sakti.</p>
-<p>Aakhiri example mein anonymous class bina class name ke inline <code>Greeting</code> implement karti hai.</p>
-<figure class="code code--runnable"><figcaption><span>AnonGreet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AnonGreet {
+<span class="tok-k">public</span> <span class="tok-k">class</span> NestedDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// one object, no class name</span>
-        Greeting greet = <span class="tok-k">new</span> Greeting() {
-            <span class="tok-k">public</span> String hello(String name) {
-                <span class="tok-k">return</span> <span class="tok-s">&quot;Hello, &quot;</span> + name;
-            }
-        };
-        System.out.println(greet.hello(<span class="tok-s">&quot;Meera&quot;</span>));
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Desk.Label label = <span class="tok-k">new</span> Desk.Label();
+        System.out.println(label.text());
+        Desk desk = <span class="tok-k">new</span> Desk();
+        Desk.Counter counter = desk.<span class="tok-k">new</span> Counter();
+        System.out.println(counter.count());
     }
-}
-
-<span class="tok-k">interface</span> Greeting {
-    String hello(String name);
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello, Meera</code></pre></figure>
-<p><code>{ ... }</code> block <code>Greeting</code> ki ek unnamed implementation define karke wahi ek single instance bana deta hai.</p>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p>Ek <code>Desk</code> <code>3</code> cups ke saath banaya gaya hai, aur <code>desk.counter().value()</code> print hota hai. Kya output aayega, aur <code>cups</code> kiska field hai?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>3</code> print hoga. <code>cups</code> <code>Desk</code> par ek <code>private</code> instance field hai, jise <code>Counter</code> isliye padh sakta hai kyunki <code>Counter</code> us <code>Desk</code> instance se judi non-static inner class hai.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Desk
+3</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>class Desk {</code> — outer class <code>Desk</code> shuru hui.</li><li><code>private int cups = 3;</code> — har desk object ka apna <code>cups</code> field, value <code>3</code>.</li><li><code>static class Label {</code> — static nested class. Yeh outer object se bandhi nahi hai.</li><li><code>String text() { return &quot;Desk&quot;; }</code> — <code>Label</code> ka method <code>Desk</code> text deta hai.</li><li><code>class Counter {</code> — inner class. <code>static</code> nahi hai, isliye yeh outer object se bandhi hai.</li><li><code>int count() { return cups; }</code> — <code>Counter</code> outer object ka <code>private</code> field <code>cups</code> padh sakta hai, kyunki uske paas outer ka reference hai.</li><li><code>Desk.Label label = new Desk.Label();</code> — static nested class ka object class ke naam se bana. Outer object nahi chahiye.</li><li><code>System.out.println(label.text());</code> — <code>Desk</code> print hua.</li><li><code>Desk desk = new Desk();</code> — pehle outer object bana.</li><li><code>Desk.Counter counter = desk.new Counter();</code> — inner object outer object se bana: <code>desk.new Counter()</code>. Sirf <code>new Counter()</code> likhte toh compile error aata.</li><li><code>System.out.println(counter.count());</code> — <code>cups</code> ki value <code>3</code> print hui.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>Outer.Inner obj = new Outer.Inner();</code> kab compile hota hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Jab <code>Inner</code> non-static ho</button><button type="button" class="check__opt" data-check-opt data-correct="1">Jab <code>Inner</code> <code>static</code> nested class ho</button><button type="button" class="check__opt" data-check-opt>Kabhi nahi</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>static</code> nested class bina <code>Outer</code> instance ke seedha <code>new Outer.Inner()</code> se ban sakti hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Non-static inner class ke liye <code>new Desk.Counter()</code> likhna—bina outer <code>Desk</code> instance ke yeh compile nahi hota.</li><li><code>static</code> nested class se outer instance fields padhne ki ummeed rakhna, jabki uske paas outer <code>this</code> reference hota hi nahi.</li><li>Aadat se har nested class ko non-static banana, jisse inner object ke outer object se zyada der zinda rehne par outer object memory mein atka rehta hai.</li><li>Anonymous class ke dwara capture kiye gaye local variable ko reassign karna—captured locals ka effectively final hona zaroori hai.</li></ul>
+<ul><li>Inner class ka object <code>new Counter()</code> se banana. Outer object chahiye: <code>desk.new Counter()</code> likho.</li><li>Bina zaroorat inner class lena. Woh outer object ko memory me pakde rakhti hai. Pehli choice static nested rakho.</li><li>Static nested class se outer object ke field padhne ki koshish. Uske paas koi outer object nahi hai.</li><li>Anonymous class ko lamba banana. Lamba kaam ho toh naam wali class ya alag method saaf rehta hai.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Non-static inner class outer instance ka hidden reference rakhti hai aur uske <code>private</code> fields seedhe padh sakti hai.</li><li><code>static</code> nested class mein koi outer reference nahi hota, <code>new Outer.Nested()</code> se banti hai, aur bina outer reference ke outer instance fields nahi padh sakti.</li><li>Builders jaise helpers ke liye <code>static</code> nested classes prefer karo jab tak outer instance sach mein zaroori na ho, taaki memory leak na ho.</li><li>Java mein char nested forms hain: <code>static</code> nested, inner, local (method ya block ke andar named class), aur anonymous (<code>new Interface() { ... }</code>).</li><li>Local aur anonymous classes sirf effectively final locals capture kar sakti hain; single-method interface ke liye aksar lambda anonymous class ki jagah le sakta hai.</li></ul>
+<ul><li>Class ke andar class nested class hai.</li><li>Static nested class ko outer object nahi chahiye. <code>new Desk.Label()</code> se banti hai.</li><li>Inner class outer object se bandhi hai. <code>desk.new Counter()</code> se banti hai aur outer ke <code>private</code> field padh sakti hai.</li><li>Inner class outer object ko memory me zinda rakhti hai. Isliye pehli choice static nested hai.</li><li>Local aur anonymous class ek baar ke chhote kaam ke liye hain.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../lambdas/"><strong>Lambdas</strong></a> — Lambda ek concise anonymous function hai jo single-abstract-method interface ko implement karta hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>new Desk(3).counter().value()</code> non-static inner class <code>Counter</code> use karta hai. Kya print hoga, aur <code>value()</code> <code>cups</code> ko kyun access kar sakta hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>3</code>. <code>Counter</code> <code>Desk</code> ki non-static inner class hai, isliye uske paas us <code>Desk</code> instance ka hidden reference hota hai aur woh uske <code>private</code> members padh sakti hai.</p></div></details>
-<ol start="2"><li><code>new Desk.Slip(&quot;Meera&quot;)</code> ek <code>static</code> nested class use karta hai. <code>slip.name()</code> kya return karega, aur kya <code>Slip</code> <code>Desk</code> ka instance field padh sakta hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>Meera</code>. Kyunki <code>Slip</code> <code>static</code> hai, uske paas koi implicit <code>Desk</code> reference nahi hota, isliye woh khud se <code>Desk</code> ke instance fields nahi padh sakta. Agar <code>Desk</code> object pass kiya jaye, to us reference se woh <code>private</code> fields bhi padh sakta hai.</p></div></details>
+<ol><li>Khud try karo: anonymous class se <code>Runnable</code> banao jo <code>Hi</code> print kare. Phir <code>run()</code> call karo. <code>Runnable</code> ek interface hai jisme ek method <code>run()</code> hai.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyNested.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MyNested {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Runnable task = <span class="tok-k">new</span> Runnable() {
+            <span class="tok-a">@Override</span>
+            <span class="tok-k">public</span> <span class="tok-k">void</span> run() {
+                System.out.println(<span class="tok-s">&quot;Hi&quot;</span>);
+            }
+        };
+        task.run();
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hi</code></pre></figure>
+<p>Bina naam wali class wahi bani jahan object chahiye tha. <code>run()</code> call hone par <code>Hi</code> print hua.</p></div></details>
 <aside class="fix" data-fix data-expected="3" data-why="`Counter` outer instance field `cups` padhta hai, isliye `static main` se use outer `FixInnerClass` instance ke bina instantiate nahi kar sakte."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>static main</code> ke andar non-static inner class <code>Counter</code> ka object sahi tarah banao taaki <code>3</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>3</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden>Non-static inner class ko outer object chahiye; <code>new Counter()</code> ko <code>new FixInnerClass().new Counter()</code> se badlo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixInnerClass {
   <span class="tok-k">private</span> <span class="tok-k">final</span> <span class="tok-k">int</span> cups = <span class="tok-n">3</span>;
 
@@ -286,13 +269,9 @@
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Inner class aur <code>static</code> nested class mein kya farak hai?</summary><div class="qa__a prose"><p>Non-static inner class outer object ka implicit reference rakhti hai, uske <code>private</code> instance fields padh sakti hai, aur use banane ke liye outer instance chahiye hota hai. <code>static</code> nested class mein koi outer reference nahi hota, woh independently instantiate hoti hai (<code>new Outer.Nested()</code>), aur outer instance fields (private bhi) sirf explicit outer object reference ke through access kar sakti hai.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Inner class outer class ke <code>private</code> fields ko kyun access kar sakti hai?</summary><div class="qa__a prose"><p>Kyunki nested classes outer class ke hi declaration scope ka hissa hoti hain, <code>private</code> outer class aur uski nested classes ke beech access nahi rokta.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Non-static inner class memory leak kab kar sakti hai?</summary><div class="qa__a prose"><p>Har inner class instance apne outer instance ka hidden reference hold karta hai, isliye inner objects ko long-lived cache ya collection mein rakhne se outer objects garbage-collect nahi ho paate.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Anonymous class compile hokar kya banti hai?</summary><div class="qa__a prose"><p>Compiler ek real <code>.class</code> file generate karta hai synthetic naam ke saath (jaise <code>AnonGreet$1.class</code>). Source-level naam na hone ke kaaran aap wahi exact class kahin aur dubara instantiate nahi kar sakte.</p></div></details>
-<details class="note qa" id="hi-q5"><summary>Nested classes ke char types kaun se hain, aur local class kya hoti hai?</summary><div class="qa__a prose"><p>Char types hain: <code>static</code> nested, inner (non-static), local, aur anonymous. Local class method ya block ke andar declare hui named class hoti hai (jaise <code>main</code> ke andar <code>class Formatter</code>); yeh sirf usi block mein dikhti hai aur sirf effectively final local variables capture kar sakti hai.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Java mein char nested forms hote hain: <code>static</code> nested class, non-static inner class, method ke andar local class, aur anonymous class.&quot;</li><li>&quot;Jab outer object ke fields nahi chahiye hon tab hamesha <code>static</code> nested class banao, kyunki inner class outer instance ka hidden reference pakad kar rakhti hai.&quot;</li><li>&quot;Local aur anonymous classes bahar ke local variables ko tabhi padh sakti hain jab woh <code>final</code> ya effectively final hon.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>Static nested aur inner class me sabse bada farak kya hai?</summary><div class="qa__a prose"><p>Static nested class ko outer object nahi chahiye, <code>new Desk.Label()</code> se banti hai. Inner class outer object se bandhi hai, <code>desk.new Counter()</code> se banti hai aur outer ke field padh sakti hai.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Inner class memory leak kyun kar sakti hai?</summary><div class="qa__a prose"><p>Uske paas outer object ka chhupa reference rehta hai. Inner object zinda hai toh bada outer object bhi memory me zinda rahega, chahe uska kaam khatam ho gaya ho.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Builder static nested kyun hota hai?</summary><div class="qa__a prose"><p>Use outer object ka data nahi chahiye. Static nested rakhne se woh alag khada rehta hai aur outer object ko pakde nahi rakhta.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../enums/"><span>Pichla</span><strong>Enums</strong></a><a class="pager__next" href="../lambdas/"><span>Agla</span><strong>Lambdas</strong></a></nav>
     </div>
@@ -300,7 +279,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 39 of 68</p>
       <p class="lede">A class inside another class can be a static nested class, a non-static inner class, a local class inside a method/block, or an anonymous class.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>6 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=nested">nested</a> <a class="tag" href="../../../search/?tag=inner">inner</a> <a class="tag" href="../../../search/?tag=anonymous">anonymous</a></li>
       </ul>
@@ -325,129 +304,73 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-how-an-inner-class-sees-private-fields-and-why-it-can-leak-memory">How an inner class sees <code>private</code> fields (and why it can leak memory)</a></li><li><a href="#en-why-static-nested-classes-are-the-safer-default">Why <code>static</code> nested classes are the safer default</a></li><li><a href="#en-anonymous-classes-local-classes-and-the-effectively-final-rule">Anonymous classes, local classes, and the effectively final rule</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>A big toolbox has small compartments inside it; some are useful only with the box open, others can be lifted out on their own. A nested class is such a compartment: a small helper class living inside a bigger one, with an inner class tied to its outer object.</p>
-<p>Suppose you have a <code>Desk</code> class and two small helpers: a <code>Counter</code> that needs to read <code>Desk</code>'s <code>private int cups</code>, and a <code>Slip</code> that belongs under <code>Desk</code>'s namespace without needing a <code>Desk</code> object at all. Scattering tiny helper classes across the package clutters your codebase, and putting <code>Counter</code> outside <code>Desk</code> cuts off its access to <code>private</code> fields.</p>
-<p>Nesting puts tightly coupled helpers right inside the class that owns them—as long as you pick the right kind of nested class so you don't accidentally pin outer objects in memory.</p>
+<p>A small class is of use to only one big class. Keeping it in a separate file is useless. You can keep a class inside a class. But the inside class is of two kinds, and if the wrong kind is chosen, the code does not even compile.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>A <code>static</code> thing is of the class, not of the object. It is found by the class name.</li><li>An object is made with <code>new</code>. A field is the object's data.</li><li>A <code>private</code> field is found only inside that class.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>A <strong>nested class</strong> is any class declared inside another class.</p>
-<p>Java gives you <strong>four</strong> forms depending on how tightly the helper is tied to an outer scope: a non-static <strong>inner class</strong> holds a hidden link to one outer instance and can read its <code>private</code> fields; a <strong><code>static</code> nested class</strong> has no outer link and is constructed as <code>new Outer.Nested(...)</code>; a <strong>local class</strong> is a named class declared inside a method or block; and an <strong>anonymous class</strong> is an unnamed one-off implementation created inline at a <code>new</code> expression.</p>
+<p>A class written inside a class is called a nested class. The outside class is the outer, the inside one is inner or nested. If <code>static</code> is written on the inside one, it is a static nested class. If <code>static</code> is not there, it is a non-static inner class. The difference of both shows in making objects.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-how-an-inner-class-sees-private-fields-and-why-it-can-leak-memory"><a href="#en-how-an-inner-class-sees-private-fields-and-why-it-can-leak-memory" tabindex="-1">How an inner class sees <code>private</code> fields (and why it can leak memory)</a></h3>
-<p>When you declare a non-static <code>class Counter</code> inside <code>Desk</code>, <code>javac</code> quietly injects a hidden reference to the enclosing <code>Desk</code> instance inside every <code>Counter</code> object. Because both classes live in the same <code>Desk</code> declaration scope, <code>Counter</code> can read <code>Desk</code>'s <code>private int cups</code> directly, and you must have a <code>Desk</code> instance to create one (<code>desk.counter()</code> or <code>desk.new Counter()</code>).</p>
-<p>Here is the catch: that hidden outer reference keeps <code>desk</code> alive for as long as <code>Counter</code> is alive. If you store inner class objects in a long-lived cache, listener list, or background thread, the outer <code>Desk</code> objects cannot be garbage-collected—a classic Java memory leak.</p>
-<h3 id="en-why-static-nested-classes-are-the-safer-default"><a href="#en-why-static-nested-classes-are-the-safer-default" tabindex="-1">Why <code>static</code> nested classes are the safer default</a></h3>
-<p>Adding <code>static</code> (<code>static class Slip</code>) breaks that hidden link. <code>Desk.Slip</code> behaves like a normal top-level class that just happens to live under <code>Desk</code>'s name: you create it with <code>new Desk.Slip(&quot;Meera&quot;)</code> with no <code>Desk</code> object at all, and it has no implicit outer <code>this</code>, so it cannot read <code>Desk</code>'s instance fields on its own. It <em>can</em> still access <code>Desk</code>'s <code>private</code> members (even <code>private</code> instance fields) through an explicit reference, such as <code>desk.cups</code> on a <code>Desk</code> passed into it, because it lives inside <code>Desk</code>'s declaration scope.</p>
-<p>That is why builders (<code>Order.Builder</code>) and helper data carriers are almost always <code>static</code> nested classes—they group cleanly under the outer class without retaining an outer <code>this</code> reference.</p>
-<h3 id="en-anonymous-classes-local-classes-and-the-effectively-final-rule"><a href="#en-anonymous-classes-local-classes-and-the-effectively-final-rule" tabindex="-1">Anonymous classes, local classes, and the effectively final rule</a></h3>
-<p>A <strong>local class</strong> is a named class declared right inside a method or block—handy when a small helper is only needed inside one method. An <strong>anonymous class</strong> drops even the name for a single <code>new Greeting() { public String hello(String name) { ... } }</code> expression. The compiler generates synthetic class files (like <code>AnonGreet$1.class</code>) for both. Like lambdas (covered in detail in ch40—just recognize the name for now), local and anonymous classes can only read local variables from the enclosing method if those variables are <strong>effectively final</strong> (never reassigned).</p>
-<figure class="code code--runnable"><figcaption><span>LocalClassDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LocalClassDemo {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// local class captures effectively-final variable prefix</span>
-        String prefix = <span class="tok-s">&quot;ID-&quot;</span>;
-        <span class="tok-k">class</span> Formatter {
-            String format(<span class="tok-k">int</span> num) {
-                <span class="tok-k">return</span> prefix + num;
-            }
-        }
-        Formatter fmt = <span class="tok-k">new</span> Formatter();
-        System.out.println(fmt.format(<span class="tok-n">42</span>));
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>ID-42</code></pre></figure>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Inner class</th><th scope="col"><code>static</code> nested class</th><th scope="col">Local class</th><th scope="col">Anonymous class</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Tied to one outer instance</td><td>Grouped under outer class name</td><td>Named class inside a method/block</td><td>Unnamed inline one-off object</td></tr><tr><th scope="row">Syntax</th><td><code>class Counter</code></td><td><code>static class Slip</code></td><td><code>class Formatter { ... }</code> inside a method</td><td><code>new Greeting() { ... }</code></td></tr><tr><th scope="row">Outer instance needed</th><td>Yes</td><td>No (<code>new Desk.Slip(...)</code>)</td><td>Only if declared in a non-static method</td><td>Only if inside a non-static method</td></tr><tr><th scope="row">Sees outer <code>private</code> members</th><td>Yes, directly</td><td>Yes, but instance ones only via an explicit outer reference (no implicit outer <code>this</code>)</td><td>Yes (instance ones in non-static context)</td><td>Yes (instance ones in non-static context)</td></tr><tr><th scope="row">Common pitfall</th><td>Memory leak holding outer <code>this</code></td><td>Expecting it to read outer instance fields without a reference</td><td>Reassigning a captured local variable</td><td>Writing long bodies instead of a named class</td></tr></tbody></table></div>
-<p>Default to <code>static</code> nested unless the helper genuinely needs an outer instance, and reach for a named class (or a lambda for single-method interfaces) instead of a sprawling anonymous class.</p>
+<p>There are four kinds:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Kind</th><th scope="col">Where it is written</th><th scope="col">Outer object needed?</th></tr></thead><tbody><tr><th scope="row">Static nested class</th><td>Inside a class, with <code>static</code></td><td>No</td></tr><tr><th scope="row">Inner class</th><td>Inside a class, without <code>static</code></td><td>Yes</td></tr><tr><th scope="row">Local class</th><td>Inside a method</td><td>Runs inside the method only</td></tr><tr><th scope="row">Anonymous class</th><td>Without a name, at the place where the object is needed</td><td>For one-time work</td></tr></tbody></table></div>
+<p>Understand the biggest difference:</p>
+<ul><li>A static nested class stands separate from the outer class. The object is made like this: <code>new Desk.Label()</code>. An outer object is not needed. It can see the outer's <code>private static</code> things, but not the fields of any one object.</li><li>An inner class is tied with every object. It keeps a hidden reference of the outer object. Reference means the object's address. That is why it can read the outer's <code>private</code> fields also. The object is made like this: <code>new Desk().new Counter()</code>. First the outer object, then the inner object from it.</li><li>That same hidden reference is also a trap. If the inner object is alive, the outer object will also stay alive in memory, even if it is big. A small listener can keep holding a big screen. This is called a memory leak.</li><li>So keep the first choice as a static nested class. A helping class like Builder is usually static nested. Take an inner class only when the outer object's data is really needed.</li><li>Local and anonymous classes are for one-time small work. Anonymous means a class without a name, like <code>new Runnable() { ... }</code>.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What is the key difference between a <code>static</code> nested class and a non-static inner class?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Static nested classes cannot have methods</button><button type="button" class="check__opt" data-check-opt data-correct="1">A static nested class does not hold an implicit reference to an outer instance</button><button type="button" class="check__opt" data-check-opt>Inner classes cannot access <code>private</code> outer fields</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">A non-static inner class requires an enclosing <code>Outer</code> object, while a <code>static</code> nested class does not.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, inner class <code>Counter</code> reads <code>Desk</code>'s <code>private int cups</code> directly.</p>
-<figure class="code code--runnable"><figcaption><span>OuterRead.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> OuterRead {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the inner object sees the outer field</span>
-        Desk desk = <span class="tok-k">new</span> Desk(<span class="tok-n">3</span>);
-        System.out.println(desk.counter().value());
-    }
-}
+<p>Now see the full program. <code>Label</code> is static nested, <code>Counter</code> is inner. The way to make objects of both is different.</p>
+<figure class="code code--runnable"><figcaption><span>NestedDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Desk {
+    <span class="tok-k">private</span> <span class="tok-k">int</span> cups = <span class="tok-n">3</span>;
 
-<span class="tok-k">class</span> Desk {
-    <span class="tok-k">private</span> <span class="tok-k">int</span> cups;
-
-    Desk(<span class="tok-k">int</span> cups) {
-        <span class="tok-k">this</span>.cups = cups;
-    }
-
-    Counter counter() {
-        <span class="tok-k">return</span> <span class="tok-k">new</span> Counter();
+    <span class="tok-k">static</span> <span class="tok-k">class</span> Label {
+        String text() {
+            <span class="tok-k">return</span> <span class="tok-s">&quot;Desk&quot;</span>;
+        }
     }
 
     <span class="tok-k">class</span> Counter {
-        <span class="tok-k">int</span> value() {
+        <span class="tok-k">int</span> count() {
             <span class="tok-k">return</span> cups;
         }
     }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>3</code></pre></figure>
-<p><code>Counter</code> holds a hidden reference to <code>desk</code>, so <code>value()</code> reads <code>private</code> <code>cups</code> without needing a getter.</p>
-<p>Next, <code>static</code> nested class <code>Slip</code> is constructed without any <code>Desk</code> instance.</p>
-<figure class="code code--runnable"><figcaption><span>StaticNest.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StaticNest {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// a static nested class does not need an outer object</span>
-        Desk.Slip slip = <span class="tok-k">new</span> Desk.Slip(<span class="tok-s">&quot;Meera&quot;</span>);
-        System.out.println(slip.name());
-    }
 }
 
-<span class="tok-k">class</span> Desk {
-    <span class="tok-k">static</span> <span class="tok-k">class</span> Slip {
-        <span class="tok-k">private</span> <span class="tok-k">final</span> String name;
-
-        Slip(String name) {
-            <span class="tok-k">this</span>.name = name;
-        }
-
-        String name() {
-            <span class="tok-k">return</span> name;
-        }
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
-<p><code>new Desk.Slip(&quot;Meera&quot;)</code> needs no <code>Desk</code> object and cannot touch <code>Desk</code>'s instance fields without an outer <code>Desk</code> reference.</p>
-<p>Finally, an anonymous class implements <code>Greeting</code> inline without a class name.</p>
-<figure class="code code--runnable"><figcaption><span>AnonGreet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> AnonGreet {
+<span class="tok-k">public</span> <span class="tok-k">class</span> NestedDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// one object, no class name</span>
-        Greeting greet = <span class="tok-k">new</span> Greeting() {
-            <span class="tok-k">public</span> String hello(String name) {
-                <span class="tok-k">return</span> <span class="tok-s">&quot;Hello, &quot;</span> + name;
-            }
-        };
-        System.out.println(greet.hello(<span class="tok-s">&quot;Meera&quot;</span>));
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Desk.Label label = <span class="tok-k">new</span> Desk.Label();
+        System.out.println(label.text());
+        Desk desk = <span class="tok-k">new</span> Desk();
+        Desk.Counter counter = desk.<span class="tok-k">new</span> Counter();
+        System.out.println(counter.count());
     }
-}
-
-<span class="tok-k">interface</span> Greeting {
-    String hello(String name);
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello, Meera</code></pre></figure>
-<p>The <code>{ ... }</code> block defines an unnamed implementation of <code>Greeting</code> and creates a single instance on the spot.</p>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>A <code>Desk</code> is created with <code>3</code> cups, and <code>desk.counter().value()</code> is printed. What does it output, and whose field is <code>cups</code>?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>It prints <code>3</code>. <code>cups</code> is a <code>private</code> instance field on <code>Desk</code>, which <code>Counter</code> can read because <code>Counter</code> is a non-static inner class linked to that <code>Desk</code> instance.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Desk
+3</code></pre></figure>
+<p>Meaning of every line:</p>
+<ul><li><code>class Desk {</code> — the outer class <code>Desk</code> starts.</li><li><code>private int cups = 3;</code> — every desk object's own <code>cups</code> field, value <code>3</code>.</li><li><code>static class Label {</code> — a static nested class. It is not tied to an outer object.</li><li><code>String text() { return &quot;Desk&quot;; }</code> — the method of <code>Label</code> gives the text <code>Desk</code>.</li><li><code>class Counter {</code> — an inner class. There is no <code>static</code>, so it is tied to an outer object.</li><li><code>int count() { return cups; }</code> — <code>Counter</code> can read the outer object's <code>private</code> field <code>cups</code>, because it has the outer's reference.</li><li><code>Desk.Label label = new Desk.Label();</code> — the object of the static nested class is made by the class name. An outer object is not needed.</li><li><code>System.out.println(label.text());</code> — <code>Desk</code> is printed.</li><li><code>Desk desk = new Desk();</code> — first the outer object is made.</li><li><code>Desk.Counter counter = desk.new Counter();</code> — the inner object is made from the outer object: <code>desk.new Counter()</code>. If only <code>new Counter()</code> were written, a compile error would come.</li><li><code>System.out.println(counter.count());</code> — the value of <code>cups</code>, <code>3</code>, is printed.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">When does <code>Outer.Inner obj = new Outer.Inner();</code> compile?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>When <code>Inner</code> is non-static</button><button type="button" class="check__opt" data-check-opt data-correct="1">When <code>Inner</code> is a <code>static</code> nested class</button><button type="button" class="check__opt" data-check-opt>Never in Java</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Only a <code>static</code> nested class can be instantiated without an <code>Outer</code> instance.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Trying <code>new Desk.Counter()</code> for a non-static inner class—it fails to compile without an outer <code>Desk</code> instance.</li><li>Expecting a <code>static</code> nested class to read outer instance fields when it has no outer <code>this</code> reference.</li><li>Making every nested class non-static by habit, which silently pins outer instances in memory if the inner object outlives the outer one.</li><li>Mutating a local variable captured by an anonymous class—captured locals must be effectively final.</li></ul>
+<ul><li>Making an inner class object with <code>new Counter()</code>. An outer object is needed: write <code>desk.new Counter()</code>.</li><li>Taking an inner class without need. It keeps holding the outer object in memory. Keep the first choice static nested.</li><li>Trying to read the outer object's field from a static nested class. It has no outer object.</li><li>Making an anonymous class long. If the work is long, a named class or a separate method stays clean.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li>A non-static inner class holds a hidden reference to its outer instance and can read its <code>private</code> fields directly.</li><li>A <code>static</code> nested class has no outer reference, constructs as <code>new Outer.Nested()</code>, and cannot access outer instance fields without an outer object reference.</li><li>Prefer <code>static</code> nested classes (such as builders) unless you specifically need an outer instance, so outer objects don't stay pinned in memory.</li><li>Java has four nested forms: <code>static</code> nested, inner, local (a named class inside a method or block), and anonymous (<code>new Interface() { ... }</code>).</li><li>Local and anonymous classes can capture only effectively final locals; for a single-method interface, a lambda can usually replace an anonymous class.</li></ul>
+<ul><li>A class inside a class is a nested class.</li><li>A static nested class does not need an outer object. It is made with <code>new Desk.Label()</code>.</li><li>An inner class is tied to the outer object. It is made with <code>desk.new Counter()</code> and can read the outer's <code>private</code> fields.</li><li>An inner class keeps the outer object alive in memory. So the first choice is static nested.</li><li>Local and anonymous classes are for one-time small work.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../lambdas/"><strong>Lambdas</strong></a> — A lambda is a concise anonymous function implementing a single-abstract-method interface.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>new Desk(3).counter().value()</code> uses the non-static inner class <code>Counter</code>. What does it print, and why can <code>value()</code> access <code>cups</code>?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>3</code>. <code>Counter</code> is a non-static inner class of <code>Desk</code>, so it holds a hidden reference to that <code>Desk</code> instance and can read its <code>private</code> members.</p></div></details>
-<ol start="2"><li><code>new Desk.Slip(&quot;Meera&quot;)</code> uses a <code>static</code> nested class. What does <code>slip.name()</code> return, and can <code>Slip</code> read an instance field of <code>Desk</code>?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>Meera</code>. Because <code>Slip</code> is <code>static</code>, it has no implicit <code>Desk</code> reference, so it cannot read <code>Desk</code>'s instance fields on its own. If a <code>Desk</code> object is passed in, <code>Slip</code> can read even its <code>private</code> fields through that reference.</p></div></details>
+<ol><li>Try yourself: make a <code>Runnable</code> with an anonymous class that prints <code>Hi</code>. Then call <code>run()</code>. <code>Runnable</code> is an interface with one method <code>run()</code>.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyNested.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MyNested {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Runnable task = <span class="tok-k">new</span> Runnable() {
+            <span class="tok-a">@Override</span>
+            <span class="tok-k">public</span> <span class="tok-k">void</span> run() {
+                System.out.println(<span class="tok-s">&quot;Hi&quot;</span>);
+            }
+        };
+        task.run();
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hi</code></pre></figure>
+<p>The class without a name was made at the place where the object was needed. On calling <code>run()</code>, <code>Hi</code> is printed.</p></div></details>
 <aside class="fix" data-fix data-expected="3" data-why="`Counter` reads the outer instance field `cups`, so it must be constructed through an enclosing `FixInnerClass` instance rather than standalone from `static main`."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Instantiate the non-static inner class <code>Counter</code> properly inside <code>static main</code> so <code>3</code> prints.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>3</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>A non-static inner class requires an outer instance; change <code>new Counter()</code> to <code>new FixInnerClass().new Counter()</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixInnerClass {
   <span class="tok-k">private</span> <span class="tok-k">final</span> <span class="tok-k">int</span> cups = <span class="tok-n">3</span>;
 
@@ -463,13 +386,9 @@
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>What is the difference between an inner class and a <code>static</code> nested class?</summary><div class="qa__a prose"><p>A non-static inner class holds an implicit reference to an outer object, can access its <code>private</code> instance fields, and requires an outer instance to construct. A <code>static</code> nested class has no outer reference, can be instantiated independently (<code>new Outer.Nested()</code>), and can reach outer instance fields (even <code>private</code> ones) only through an explicit outer object reference.</p></div></details>
-<details class="note qa" id="en-q2"><summary>Why can an inner class access <code>private</code> fields of the outer class?</summary><div class="qa__a prose"><p>Because nested classes are part of the outer class's own declaration scope, <code>private</code> does not block access between the outer class and its nested classes.</p></div></details>
-<details class="note qa" id="en-q3"><summary>When can a non-static inner class cause a memory leak?</summary><div class="qa__a prose"><p>Since every inner class instance retains a hidden reference to its outer instance, storing inner objects in a long-lived cache or collection prevents the outer objects from being garbage-collected.</p></div></details>
-<details class="note qa" id="en-q4"><summary>What does an anonymous class compile to?</summary><div class="qa__a prose"><p>The compiler generates a real <code>.class</code> file with a synthetic name (like <code>AnonGreet$1.class</code>). Because it has no source-level name, you cannot instantiate that exact class elsewhere.</p></div></details>
-<details class="note qa" id="en-q5"><summary>What are the four kinds of nested classes, and what is a local class?</summary><div class="qa__a prose"><p>The four kinds are <code>static</code> nested, inner (non-static), local, and anonymous. A local class is a named class declared inside a method or block (like <code>class Formatter</code> inside <code>main</code>); it is visible only in that block and can capture only effectively final local variables.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;Java has four nested forms: <code>static</code> nested classes, non-static inner classes, local classes inside a block/method, and anonymous classes.&quot;</li><li>&quot;Prefer a <code>static</code> nested class whenever the helper does not need access to an outer object, because a non-static inner class holds a hidden outer reference that can keep the outer object alive.&quot;</li><li>&quot;Local and anonymous classes can capture outer local variables only if those variables are <code>final</code> or effectively final.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>What is the biggest difference between a static nested and an inner class?</summary><div class="qa__a prose"><p>A static nested class does not need an outer object; it is made with <code>new Desk.Label()</code>. An inner class is tied to the outer object; it is made with <code>desk.new Counter()</code> and can read the outer's fields.</p></div></details>
+<details class="note qa" id="en-q2"><summary>Why can an inner class cause a memory leak?</summary><div class="qa__a prose"><p>It keeps a hidden reference of the outer object. If the inner object is alive, the big outer object will also stay alive in memory, even if its work is finished.</p></div></details>
+<details class="note qa" id="en-q3"><summary>Why is a Builder static nested?</summary><div class="qa__a prose"><p>It does not need the outer object's data. By keeping it static nested, it stands separate and does not keep holding the outer object.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../enums/"><span>Previous</span><strong>Enums</strong></a><a class="pager__next" href="../lambdas/"><span>Next</span><strong>Lambdas</strong></a></nav>
     </div>
@@ -498,6 +417,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

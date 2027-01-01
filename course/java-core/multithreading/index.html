@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,55 @@
     </div>
       <h1><span class="lang-hi">Multithreading</span><span class="lang-en">Multithreading</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">Taala ek samay me ek thread ko counter badhane deta hai; join khatam hone ka intezaar karta hai.</span><span class="lang-en">The lock lets one thread increase the counter at a time; join waits for both to finish.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">Do thread bina synchronized ke count++ 1000-1000 baar karein. Final count kya hoga?</span><span class="lang-en">Two threads do count++ 1000 times each without synchronized. What is the final count?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">Hamesha 2000</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">2000 se kam ho sakta hai</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Hamesha 1000</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">Always 2000</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">It can be less than 2000</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Always 1000</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">count++ teen step hai: padho, jodo, likho. Do thread ek saath karein to badlaav kho jata hai.</span>
+          <span class="lang-en">count++ is three steps: read, add, write. When two threads interleave, an update is lost.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-multithreading" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Multithreading: synchronized + join = Pakka Jawab</span><span class="lang-en">Multithreading: synchronized + join = A Sure Answer</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code>Runnable task = () -&gt; {</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>    <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">1000</span>; i++) {</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>        <span class="tok-k">synchronized</span> (LOCK) { count++; }</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>    }</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>};</code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code>Thread t1 = <span class="tok-k">new</span> Thread(task);</code></span>
+<span class="visual-code__line" data-code-line="7"><span class="visual-code__ln">7</span><code>Thread t2 = <span class="tok-k">new</span> Thread(task);</code></span>
+<span class="visual-code__line" data-code-line="8"><span class="visual-code__ln">8</span><code>t1.start(); t2.start();</code></span>
+<span class="visual-code__line" data-code-line="9"><span class="visual-code__ln">9</span><code>t1.join(); t2.join();</code></span>
+<span class="visual-code__line" data-code-line="10"><span class="visual-code__ln">10</span><code>System.out.println(count); <span class="tok-c">// 2000</span></code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-multithreading","kind":"array","steps":[{"line":8,"items":["count=0","t1","t2"],"active":[1,2],"done":[],"dim":[0],"pointers":{"1":"start","2":"start"},"hi":"t1 aur t2 shuru hue. Kaun pehle chalega, pakka nahi. Isiliye output me thread ka naam nahi hai.","en":"t1 and t2 started. Who runs first is not sure. That is why the output has no thread name."},{"line":3,"items":["count=1","t1 andar","t2 wait"],"active":[0,1],"done":[],"dim":[2],"pointers":{"0":"count","1":"lock"},"hi":"t1 taale ke andar hai, count 0 se 1 hua. t2 bahar intezaar kar raha hai.","en":"t1 is inside the lock; count went from 0 to 1. t2 is waiting outside."},{"line":3,"items":["count=2","t1 wait","t2 andar"],"active":[0,2],"done":[],"dim":[1],"pointers":{"0":"count","2":"lock"},"hi":"Ab t2 andar hai, count 1 se 2 hua. Ek samay me ek hi thread badhata hai, kuch khoya nahi.","en":"Now t2 is inside; count went from 1 to 2. One thread at a time increases it, so nothing is lost."},{"line":9,"items":["count=2000","t1 done","t2 done"],"active":[0],"done":[1,2],"dim":[],"pointers":{"0":"count"},"hi":"join ne dono ke khatam hone ka intezaar kiya. 1000 + 1000 = 2000 pakka hai.","en":"join waited for both to finish. 1000 + 1000 = 2000 is guaranteed."},{"line":10,"items":["2000","done","done"],"active":[0],"done":[0,1,2],"dim":[],"pointers":{"0":"print"},"hi":"Output: 2000, har baar. synchronized badlaav bachata hai, join sahi samay par print karata hai.","en":"Output: 2000, every time. synchronized saves updates; join prints at the right time."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 48 of 68</p>
       <p class="lede">start naye thread par kaam chalaata hai jabki run caller thread par rehta hai; synchronized compound updates bachata hai aur volatile visibility deta hai.</p>
       <ul class="meta">
-        <li>11 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=thread">thread</a> <a class="tag" href="../../../search/?tag=runnable">runnable</a> <a class="tag" href="../../../search/?tag=synchronized">synchronized</a> <a class="tag" href="../../../search/?tag=volatile">volatile</a></li>
       </ul>
@@ -148,171 +192,72 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-start-naya-thread-kyun-banata-hai-aur-run-kyun-nahi"><code>start()</code> naya thread kyun banata hai aur <code>run()</code> kyun nahi</a></li><li><a href="#hi-race-condition-ko-trace-karna-aur-synchronized-se-fix-karna">Race condition ko trace karna aur <code>synchronized</code> se fix karna</a></li><li><a href="#hi-static-synchronized-aur-reentrancy"><code>static synchronized</code> aur reentrancy</a></li><li><a href="#hi-visibility-volatile-aur-happens-before">Visibility, <code>volatile</code>, aur happens-before</a></li><li><a href="#hi-runnable-vs-callable"><code>Runnable</code> vs <code>Callable</code></a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Ek hi rasoi mein do bawarchi ek saath khana bana sakte hain, kaam tez hota hai, par ek hi counter aur ek hi namak-dani dono istemal karte hain, isliye takraav ho sakta hai. Threads bhi waisi hi hain: ek program ke andar kai kaam saath chalte hain, aur memory sabki saanjhi hoti hai.</p>
-<p>Single thread mein ek counter badhana bilkul seedha hai: <code>inside = inside + 1</code> hamesha ek jodega. Par jis pal do threads ek saath ek hi object par chalti hain, dono <code>0</code> padh sakti hain, dono <code>1</code> jod sakti hain, aur dono <code>1</code> wapas likh sakti hain—bina kisi error ke aapka ek update chupchap gayab ho jaata hai.</p>
-<p>Thread pools ya concurrent collections par jaane se pehle yeh whiteboard par samajhna zaroori hai ki <code>start()</code> OS se kya karwata hai, <code>run()</code> ek trap kyun hai, aur <code>synchronized</code> lock kaise overlapping steps ko line mein lagata hai.</p>
+<p>Ek program me kai kaam ek saath chal sakte hain. Jaise ek taraf file download ho, dusri taraf screen chale. Har kaam ko thread kehte hain. Kaam tez hota hai, par saanjha data bigad sakta hai. Isiliye niyam chahiye.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li><code>main</code> method program ka pehla kaam hai. Woh bhi ek thread par chalta hai.</li><li>Lambda chhota method hai, jaise <code>() -&gt; System.out.println(&quot;hi&quot;)</code>.</li><li><code>static</code> variable poori class ka ek hi hota hai. Saare method use dekhte hain.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><code>Thread</code> execution ka ek alag rasta hai jiska apna call stack hota hai, jabki <code>Runnable</code> (<code>void run()</code>) aur <code>Callable&lt;V&gt;</code> (<code>V call()</code>) woh kaam hain jo aap chalana chahte ho.</p>
-<ul><li><code>worker.start()</code> JVM se naya thread banakar us par <code>run()</code> chalaata hai; <code>worker.run()</code> usi caller thread par normal method ki tarah chalta hai.</li><li><code>worker.join()</code> current thread ko tab tak rokta hai jab tak <code>worker</code> khatam na ho jaaye.</li><li>Method par <code>synchronized</code> lagane se us object ka intrinsic lock milta hai taaki ek waqt par sirf ek thread andar ja sake.</li><li>Field par <code>volatile</code> lagane se bina lock ke <em>happens-before</em> visibility guarantee milti hai: <code>volatile</code> write ke baad hone wala read us write ko pakka dekhta hai. Yeh ordering aur visibility ki guarantee hai, timing ki nahi.</li></ul>
+<p>Thread program ke andar chalne wala ek kaam hai. Ek program me kai thread ek saath chal sakte hain. Memory sabki saanjhi hoti hai. Matlab ek thread ka badlaav dusra thread dekh sakta hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-start-naya-thread-kyun-banata-hai-aur-run-kyun-nahi"><a href="#hi-start-naya-thread-kyun-banata-hai-aur-run-kyun-nahi" tabindex="-1"><code>start()</code> naya thread kyun banata hai aur <code>run()</code> kyun nahi</a></h3>
-<p>Jab aap <code>new Thread(task)</code> likhte ho, to heap par sirf ek <code>Thread</code> object banta hai—abhi koi naya thread chalu nahi hua. Sab kuch is baat par depend karta hai ki aap aage kya call karte ho:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code>worker.run();   <span class="tok-c">// caller thread (jaise &quot;main&quot;) par normal method call</span>
-worker.start(); <span class="tok-c">// JVM/OS se naya thread (jaise &quot;Thread-0&quot;) banwa kar run() chalata hai</span>
-worker.join();  <span class="tok-c">// caller yahan rukta hai jab tak worker khatam na ho</span></code></pre></figure>
-<p><code>worker.run()</code> ko aise samjho jaise aap khud hi recipe padh kar khana bana rahe ho—<code>main</code> hi sab kar raha hai, koi parallel kaam nahi. <code>worker.start()</code> ek doosra cook (<code>Thread-0</code>) bulata hai aur turant wapas aa jaata hai, isliye <code>main</code> aage badh jaata hai jab tak aap <code>worker.join()</code> lagakar intezaar na karo. Dhyan rakhna, ek <code>Thread</code> object par <code>start()</code> sirf ek hi baar chal sakta hai; dobara call kiya to <code>IllegalThreadStateException</code> aa jayega.</p>
-<h3 id="hi-race-condition-ko-trace-karna-aur-synchronized-se-fix-karna"><a href="#hi-race-condition-ko-trace-karna-aur-synchronized-se-fix-karna" tabindex="-1">Race condition ko trace karna aur <code>synchronized</code> se fix karna</a></h3>
-<p>Do threads ek saath <code>inside = inside + 1</code> chalayein to galti kahan hoti hai? Kyunki bytecode mein yeh ek step nahi, teen steps hain: memory se <code>inside</code> padhna, usmein <code>1</code> jodna, aur naya number wapas likhna.</p>
-<p>Ab dekho hota kya hai: <code>Thread-0</code> aur <code>Thread-1</code> ek saath aate hain. <code>Thread-0</code> <code>0</code> padhta hai aur OS use pause kar deta hai. Itne mein <code>Thread-1</code> bhi <code>0</code> padh leta hai. Dono <code>1</code> calculate karke <code>1</code> likh dete hain. Gate se do log guzre, par counter abhi bhi <code>1</code> dikha raha hai—yahi <strong>race condition</strong> hai.</p>
-<p><code>enter()</code> par <code>synchronized</code> lagane se <code>Gate</code> object (<code>this</code>) par ek tala lag jaata hai. Ab <code>Thread-0</code> chaabi lekar <code>0</code> padhega, <code>1</code> likhega, aur chaabi chhodega—uske baad hi <code>Thread-1</code> andar aakar <code>1</code> padhega aur <code>2</code> likhega. Ek baat hamesha yaad rakhna: lock <strong>har object instance ka alag</strong> hota hai; do alag <code>Gate</code> objects ke paas apni alag chaabi hoti hai aur woh ek doosre ko nahi rokte.</p>
-<h3 id="hi-static-synchronized-aur-reentrancy"><a href="#hi-static-synchronized-aur-reentrancy" tabindex="-1"><code>static synchronized</code> aur reentrancy</a></h3>
-<p><code>static synchronized</code> method ke paas <code>this</code> nahi hota, isliye woh <strong><code>Class</code> object</strong> (<code>LockRules.class</code>) ko lock karta hai. Har class ka aisa ek hi lock hota hai jo saare callers share karte hain. Intrinsic locks <strong>reentrant</strong> bhi hote hain: jo thread pehle se lock pakde hai woh use dobara le sakta hai, isliye ek <code>synchronized</code> method usi object ke doosre <code>synchronized</code> method ko bina khud ko deadlock kiye call kar sakta hai.</p>
-<figure class="code code--runnable"><figcaption><span>LockRules.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LockRules {
-    <span class="tok-k">static</span> <span class="tok-k">int</span> total;
-
-    <span class="tok-c">// static synchronized locks LockRules.class, not an instance</span>
-    <span class="tok-k">static</span> <span class="tok-k">synchronized</span> <span class="tok-k">void</span> add() { total = total + <span class="tok-n">1</span>; }
-
-    <span class="tok-k">static</span> <span class="tok-k">synchronized</span> <span class="tok-k">void</span> showClassLock() {
-        System.out.println(<span class="tok-s">&quot;class lock held: &quot;</span> + Thread.holdsLock(LockRules.<span class="tok-k">class</span>));
-    }
-
-    <span class="tok-c">// outer() holds the lock on this and re-enters it through inner()</span>
-    <span class="tok-k">synchronized</span> <span class="tok-k">void</span> outer() { inner(); }
-
-    <span class="tok-k">synchronized</span> <span class="tok-k">void</span> inner() {
-        System.out.println(<span class="tok-s">&quot;re-entered same lock: &quot;</span> + Thread.holdsLock(<span class="tok-k">this</span>));
-    }
-
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        Runnable work = () -&gt; { <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">1000</span>; i++) add(); };
-        Thread a = <span class="tok-k">new</span> Thread(work);
-        Thread b = <span class="tok-k">new</span> Thread(work);
-        a.start();
-        b.start();
-        a.join();
-        b.join();
-        System.out.println(<span class="tok-s">&quot;total=&quot;</span> + total);
-        showClassLock();
-        <span class="tok-k">new</span> LockRules().outer();
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>total=2000
-class lock held: true
-re-entered same lock: true</code></pre></figure>
-<figure class="fig"><figcaption><strong>synchronized race condition kaise rokta hai</strong><span>Ek waqt par sirf ek thread object ka intrinsic lock pakad sakta hai; Thread-1 tab tak wait karta hai jab tak Thread-0 block se bahar na nikle.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 673 58" role="img" aria-label="synchronized race condition kaise rokta hai"><title>synchronized race condition kaise rokta hai</title><line class="fig__edge" x1="82.0" y1="21.0" x2="107.0" y2="21.0" /><polygon class="fig__head" points="114.0,21.0 107.0,25.0 107.0,17.0" /><line class="fig__edge" x1="284.0" y1="21.0" x2="309.0" y2="21.0" /><polygon class="fig__head" points="316.0,21.0 309.0,25.0 309.0,17.0" /><line class="fig__edge" x1="464.0" y1="21.0" x2="489.0" y2="21.0" /><polygon class="fig__head" points="496.0,21.0 489.0,25.0 489.0,17.0" /><rect class="fig__box" x="0.0" y="0.0" width="80.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="40.0" y="21.0">Thread-0</tspan></text><rect class="fig__box" x="116.0" y="0.0" width="166.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="199.0" y="21.0">lock leta hai (this)</tspan></text><rect class="fig__box" x="318.0" y="0.0" width="144.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="390.0" y="21.0">read 0 -&gt; write 1</tspan></text><rect class="fig__box" x="498.0" y="0.0" width="159.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="577.5" y="13.0">lock chhodta hai -&gt;</tspan><tspan x="577.5" y="30.0">Thread-1 aata hai</tspan></text></svg></figure>
-<h3 id="hi-visibility-volatile-aur-happens-before"><a href="#hi-visibility-volatile-aur-happens-before" tabindex="-1">Visibility, <code>volatile</code>, aur happens-before</a></h3>
-<p>Locking thread safety ka sirf aadha hissa hai—doosra hissa hai <strong>memory visibility</strong>. Modern CPUs values ko apne per-core cache aur registers mein rakhte hain, aur JIT compiler loop ke andar baar-baar hone wale reads ko optimize karke cache kar sakta hai. Agar Thread A ek normal non-<code>volatile</code> <code>boolean</code> flag par <code>ready = true</code> likhe, to ho sakta hai <code>while (!ready)</code> chala raha Thread B apne core cache se purana <code>false</code> hi padhta rahe aur badlav use kabhi dikhe hi na.</p>
-<p>Field ko <code>private static volatile boolean ready</code> banane se yeh visibility bug khatam ho jaata hai:</p>
-<ul><li>JIT <code>volatile</code> read ko register mein cache karke nahi rakh sakta, isliye reader purani value par hamesha atka nahi rehta. <code>volatile</code> write ho jaane ke baad, uske baad aane wala read use pakka dekhega. Yeh visibility ki guarantee hai, &quot;usi pal&quot; dikhne ka waada nahi.</li><li>Java Memory Model mein <code>volatile</code> write se lekar uske baad hone wale <code>volatile</code> read tak ek <strong>happens-before</strong> rishta banta hai. Yani <code>ready = true</code> se <em>pehle</em> likhe gaye normal fields (jaise <code>payload = 42</code>) bhi us thread ko pakka dikhenge jo <code>ready == true</code> padhta hai.</li></ul>
-<p>Lekin dhyan rahe: <code>volatile</code> <strong><code>count++</code> ko atomic nahi banata</strong>. <code>count++</code> ab bhi teen steps (read-modify-write) hi rehta hai—do threads ek saath same value <code>0</code> padh kar dono <code>1</code> likh sakti hain. Single-writer status flags (<code>ready</code>, <code>stop</code>) ke liye <code>volatile</code> use karo; <code>count++</code> jaise compound updates ke liye <code>synchronized</code> ya <code>AtomicInteger</code> hi chahiye. Ye ch49 me detail me hai, abhi sirf naam yaad rakho.</p>
-<h3 id="hi-runnable-vs-callable"><a href="#hi-runnable-vs-callable" tabindex="-1"><code>Runnable</code> vs <code>Callable</code></a></h3>
-<p><code>Runnable.run()</code> <code>void</code> return karta hai aur checked exceptions throw nahi kar sakta—yeh fire-and-forget kaam ke liye hai. <code>Callable&lt;V&gt;.call()</code> ek typed value <code>V</code> return karta hai aur <code>throws Exception</code> rakh sakta hai. Seedha <code>task.call()</code> call karne par woh caller thread (<code>main</code>) par hi chalta hai; background mein chalakar result lene ke liye ise <code>ExecutorService</code> (agla chapter) mein submit karte hain.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>Runnable</code></th><th scope="col"><code>Callable&lt;V&gt;</code></th><th scope="col"><code>synchronized</code></th><th scope="col"><code>volatile</code></th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Bina return value wala task</td><td>Value return karne wala task</td><td>Mutual-exclusion lock + visibility</td><td>Visibility + <em>happens-before</em> (bina lock)</td></tr><tr><th scope="row">Signature</th><td><code>void run()</code></td><td><code>V call() throws Exception</code></td><td><code>synchronized void enter()</code></td><td><code>private volatile boolean ready</code></td></tr><tr><th scope="row">Kab use karo</th><td>Side effects, logging, workers</td><td>Asynchronously result nikaalna</td><td>Compound updates (<code>count++</code>)</td><td>Threads ke beech status flags</td></tr><tr><th scope="row">Common pitfall</th><td><code>start()</code> ki jagah <code>run()</code> call karna</td><td>Sochna ki <code>call()</code> khud thread banayega</td><td>Alag instances par lock lagana</td><td>Maanna ki <code>volatile</code> se <code>count++</code> atomic hoga</td></tr></tbody></table></div>
-<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Naya thread start karne ke liye <code>t.start()</code> aur <code>t.run()</code> mein kya farq hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Dono naya OS/platform thread banate hain</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>t.start()</code> naya thread banakar <code>run()</code> chalata hai, jabki <code>t.run()</code> sirf current thread par normal method call hai</button><button type="button" class="check__opt" data-check-opt><code>t.run()</code> <code>t.start()</code> se tez hota hai</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>t.run()</code> ko seedha call karne se koi concurrency nahi milti; naya thread sirf <code>t.start()</code> se banta hai.</span></p></aside>
+<p>Thread banane ka tareeka: kaam lambda me do, <code>Thread</code> banao, <code>start()</code> bulao.</p>
+<ul><li><code>start()</code> naya thread shuru karta hai. Kaam us naye thread par chalta hai.</li><li><code>run()</code> seedha bulane se naya thread nahi banta. Kaam usi thread par chalta hai jisne bulaya. Yeh aam galti hai.</li><li><code>join()</code> intezaar karta hai. <code>worker.join()</code> matlab: worker khatam ho, tab aage badho.</li></ul>
+<p>Sabse badi dikkat saanjha data hai. <code>count++</code> ek kaam lagta hai, par andar teen step hain: value padho, ek jodo, wapas likho. Do thread ek saath karein to ek ka badlaav kho sakta hai. Ise race condition kehte hain.</p>
+<p><code>synchronized</code> iska ilaaj hai. <code>synchronized (LOCK) { ... }</code> ke andar ek samay me sirf ek thread jata hai. Dusra intezaar karta hai.</p>
+<p><code>volatile</code> dusri cheez hai. Woh sirf dikhai dena pakka karta hai: ek thread ne likha, dusra naya hi padhega. Par <code>count++</code> ke teen step woh ek nahi karta. Isiliye <code>volatile</code> akele counter ko sahi nahi rakhta.</p>
+<p>Dono ka farak ek table me:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Baat</th><th scope="col"><code>synchronized</code></th><th scope="col"><code>volatile</code></th></tr></thead><tbody><tr><th scope="row">Kaam</th><td>Ek samay me sirf ek thread andar</td><td>Nayi value sabko dikhai dena pakka</td></tr><tr><th scope="row"><code>count++</code> surakshit?</th><td>Haan, teen step bina roke hote hain</td><td>Nahi, badlaav kho sakta hai</td></tr><tr><th scope="row">Kab use karein</th><td>Saanjha data badalna ho</td><td>Sirf ek value padhni-likhni ho, jaise <code>ready</code> flag</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>Thread t = new Thread(() -&gt; System.out.println(&quot;hi&quot;)); t.run();</code> me <code>hi</code> kis thread par print hoga?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Naye thread par</button><button type="button" class="check__opt" data-check-opt data-correct="1">Usi thread par jisne <code>run()</code> bulaya</button><button type="button" class="check__opt" data-check-opt>Print hi nahi hoga</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Naya thread sirf <code>start()</code> se banta hai. <code>run()</code> seedha bulana aam method bulane jaisa hai.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle <code>worker.run()</code> (<code>main</code> par chalta hai) aur <code>worker.start()</code> + <code>join()</code> (<code>Thread-0</code> par chalta hai) ka farak dekho.</p>
-<figure class="code code--runnable"><figcaption><span>WhoRuns.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WhoRuns {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        <span class="tok-c">// run stays on main; start uses the new thread</span>
-        Thread worker = <span class="tok-k">new</span> Thread(<span class="tok-k">new</span> Runnable() {
-            <span class="tok-k">public</span> <span class="tok-k">void</span> run() {
-                System.out.println(Thread.currentThread().getName());
-            }
-        });
-        worker.run();
-        worker.start();
-        worker.join();
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>main
-Thread-0</code></pre></figure>
-<ul><li><code>worker.run()</code> <code>main</code> par chala; <code>worker.start()</code> ne <code>Thread-0</code> banaya, aur <code>join()</code> ne uska intezaar kiya.</li></ul>
-<p>Ab do threads <code>synchronized</code> ke saath ek shared <code>Gate</code> counter safely badhate hain.</p>
-<figure class="code code--runnable"><figcaption><span>SafeCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SafeCount {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        <span class="tok-c">// both enters finish before the print</span>
-        Gate gate = <span class="tok-k">new</span> Gate();
-        Thread a = <span class="tok-k">new</span> Thread(gate::enter);
-        Thread b = <span class="tok-k">new</span> Thread(gate::enter);
-        a.start();
-        b.start();
-        a.join();
-        b.join();
-        System.out.println(gate.inside());
-    }
-}
+<p>Ab poora program dekho. Do thread ek hi counter badhate hain. <code>synchronized</code> aur <code>join</code> se jawab har baar pakka hai.</p>
+<figure class="code code--runnable"><figcaption><span>ThreadDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ThreadDemo {
+    <span class="tok-k">static</span> <span class="tok-k">int</span> count = <span class="tok-n">0</span>;
+    <span class="tok-k">static</span> <span class="tok-k">final</span> Object LOCK = <span class="tok-k">new</span> Object();
 
-<span class="tok-k">class</span> Gate {
-    <span class="tok-k">private</span> <span class="tok-k">int</span> inside;
-    <span class="tok-k">synchronized</span> <span class="tok-k">void</span> enter() { inside = inside + <span class="tok-n">1</span>; }
-    <span class="tok-k">int</span> inside() { <span class="tok-k">return</span> inside; }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
-<ul><li><code>gate::enter</code> dono threads ko usi <code>Gate</code> instance se jodta hai, aur <code>synchronized</code> guarantee karta hai ki <code>inside()</code> <code>2</code> ho.</li></ul>
-<p>Aakhir mein, thread pools se pehle <code>Callable.call()</code> current thread par <code>21</code> return karta hai.</p>
-<figure class="code code--runnable"><figcaption><span>CallNow.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.Callable;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> CallNow {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        <span class="tok-c">// call runs on this thread; no pool yet</span>
-        Callable&lt;Integer&gt; task = <span class="tok-k">new</span> Callable&lt;Integer&gt;() {
-            <span class="tok-k">public</span> Integer call() {
-                <span class="tok-k">return</span> <span class="tok-n">21</span>;
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Runnable task = () -&gt; {
+            <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">1000</span>; i++) {
+                <span class="tok-k">synchronized</span> (LOCK) {
+                    count++;
+                }
             }
         };
-        System.out.println(task.call());
-        System.out.println(Thread.currentThread().getName());
+        Thread t1 = <span class="tok-k">new</span> Thread(task);
+        Thread t2 = <span class="tok-k">new</span> Thread(task);
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println(count);
+        System.out.println(<span class="tok-s">&quot;done&quot;</span>);
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>21
-main</code></pre></figure>
-<p>Aur yahan ek <code>volatile boolean</code> flag <em>happens-before</em> ke zariye <code>writer</code> se <code>reader</code> tak <code>payload = 42</code> safely pahunchata hai.</p>
-<figure class="code code--runnable"><figcaption><span>VolatileFlagDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> VolatileFlagDemo {
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">int</span> payload = <span class="tok-n">0</span>;
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">volatile</span> <span class="tok-k">boolean</span> ready = <span class="tok-l">false</span>;
-
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        <span class="tok-c">// volatile write to ready happens-before a volatile read that sees true</span>
-        Thread writer = <span class="tok-k">new</span> Thread(() -&gt; {
-            payload = <span class="tok-n">42</span>;
-            ready = <span class="tok-l">true</span>;
-        });
-        Thread reader = <span class="tok-k">new</span> Thread(() -&gt; {
-            <span class="tok-k">while</span> (!ready) {
-                Thread.onSpinWait();
-            }
-            System.out.println(<span class="tok-s">&quot;ready=&quot;</span> + ready + <span class="tok-s">&quot;, payload=&quot;</span> + payload);
-        });
-        reader.start();
-        writer.start();
-        writer.join();
-        reader.join();
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>ready=true, payload=42</code></pre></figure>
-<ul><li>Kyunki <code>ready</code> <code>volatile</code> hai, <code>payload = 42</code> <code>ready = true</code> se <em>happens-before</em> hota hai, aur woh <code>reader</code> ke <code>ready == true</code> padhne se <em>happens-before</em> hota hai—isliye <code>payload</code> hamesha <code>42</code> milta hai.</li></ul>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p>Agar aap <code>worker.run()</code> aur phir <code>worker.start()</code> ke saath <code>join()</code> call karo, to kaun si line <code>main</code> aur kaun si <code>Thread-0</code> print karegi?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>worker.run()</code> <code>main</code> print karta hai (caller thread par chalta hai), aur <code>worker.start()</code> ke baad <code>join()</code> naye thread se <code>Thread-0</code> print karta hai.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Jab do threads ek hi shared <code>count++</code> par bina <code>synchronized</code> ya <code>AtomicInteger</code> ke likhte hain, toh kya problem hoti hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Compile error</button><button type="button" class="check__opt" data-check-opt data-correct="1">Race condition — kuch increments kho sakte hain</button><button type="button" class="check__opt" data-check-opt>Thread automatically pause ho jata hai</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>count++</code> read-modify-write teen steps hain; bina synchronization ke dono threads ek doosre ka update overwrite kar sakte hain.</span></p></aside>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2000
+done</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>static int count = 0;</code> — saanjha counter. Dono thread isi ko badhayenge.</li><li><code>static final Object LOCK = new Object();</code> — taala. <code>synchronized</code> isi par lagega.</li><li><code>Runnable task = () -&gt; { ... };</code> — kaam lambda me rakha. <code>Runnable</code> matlab: chalaya ja sakne wala kaam.</li><li><code>for (int i = 0; i &lt; 1000; i++)</code> — kaam 1000 baar chalega.</li><li><code>synchronized (LOCK) { count++; }</code> — ek samay me ek hi thread counter badhayega. Koi badlaav nahi khoyega.</li><li><code>Thread t1 = new Thread(task);</code> aur <code>Thread t2 = new Thread(task);</code> — do thread bane, dono ka kaam ek hai.</li><li><code>t1.start(); t2.start();</code> — dono thread shuru hue. Kaun pehle chalega, yeh pakka nahi. Isiliye output me thread ka naam nahi hai.</li><li><code>t1.join(); t2.join();</code> — main thread intezaar karta hai. Dono khatam hon, tab aage.</li><li><code>System.out.println(count);</code> — 1000 + 1000 = 2000. Har baar <code>2000</code> print hoga.</li><li><code>System.out.println(&quot;done&quot;);</code> — dono thread ke baad print hota hai, isliye hamesha aakhir me hai.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Upar wale program se <code>synchronized</code> hata dein to <code>count</code> kya hoga?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Hamesha 2000</button><button type="button" class="check__opt" data-check-opt data-correct="1">2000 se kam ho sakta hai</button><button type="button" class="check__opt" data-check-opt>Hamesha 1000</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Bina taale ke do thread ek saath <code>count++</code> karenge. Kuch badlaav kho jayenge, isliye jawab 2000 se kam aa sakta hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li><code>start()</code> ki jagah <code>run()</code> call kar dena, jisse koi naya thread nahi banta aur poora code <code>main</code> par hi sequential chalta hai.</li><li>Ek hi <code>Thread</code> object par do baar <code>start()</code> call karna, jo task restart karne ke bajay <code>IllegalThreadStateException</code> throw karta hai.</li><li>Shared counter print karne se pehle <code>join()</code> bhool jaana, jisse <code>main</code> worker threads ke khatam hone se pehle hi adhoori value padh leta hai.</li><li>Bina <code>synchronized</code> (ya <code>AtomicInteger</code>) ke shared <code>int</code> ko multiple threads se badhana, jisse race condition mein updates kho jaati hain.</li><li>Do alag <code>Gate</code> objects par <code>synchronized</code> lagakar yeh maan lena ki woh ek doosre ko block karenge—har object ka lock alag hota hai.</li><li>Counter ko <code>volatile</code> mark karke yeh soch lena ki <code>count++</code> thread-safe ho gaya—<code>volatile</code> sirf visibility deta hai, atomic read-modify-write nahi.</li></ul>
+<ul><li><code>start()</code> ki jagah <code>run()</code> bulana. Naya thread nahi banta.</li><li><code>join()</code> na bulana aur turant result print karna. Kaam abhi chal raha hota hai, purani value print hoti hai.</li><li><code>volatile</code> ko counter ka ilaaj samajhna. Woh sirf dikhai pakka karta hai, <code>count++</code> ko ek step nahi karta.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>worker.run()</code> caller thread (<code>main</code>) par chalta hai, jabki <code>worker.start()</code> ek baar naya thread banata hai (dobara <code>start()</code> par <code>IllegalThreadStateException</code> aata hai).</li><li><code>join()</code> caller ko worker khatam hone tak rokta hai taaki aage ke reads ko poora result mile.</li><li><code>synchronized</code> target object ka intrinsic lock leta hai taaki <code>inside = inside + 1</code> jaise compound updates mein data na kho jaaye; <code>static synchronized</code> <code>Class</code> object lock karta hai, aur thread apna pakda hua lock dobara le sakta hai (reentrancy).</li><li><code>volatile</code> cross-thread visibility aur <em>happens-before</em> write-to-read guarantee deta hai, par <code>count++</code> ko atomic nahi banata.</li><li><code>Runnable</code> <code>void</code> return karta hai, jabki <code>Callable&lt;V&gt;</code> value return karta hai aur checked exceptions throw kar sakta hai.</li></ul>
+<ul><li>Thread program ke andar chalne wala ek kaam hai.</li><li><code>start()</code> naya thread banata hai, <code>run()</code> nahi.</li><li><code>join()</code> thread ke khatam hone ka intezaar karta hai.</li><li><code>count++</code> teen step hai. Do thread me badlaav kho sakta hai.</li><li><code>synchronized</code> ek samay me ek thread ko andar jane deta hai.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../concurrency/"><strong>Concurrency basics</strong></a> — Tasks ke liye ExecutorService pools, deadlocks rokne ke liye fixed lock order, lock-free CAS counters ke liye AtomicInteger, thread-safe map ke liye ConcurrentHashMap, aur explicit locking ke liye ReentrantLock use karein.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li>Aap <code>worker.run()</code>, phir <code>worker.start()</code> aur <code>worker.join()</code> call karte ho, jahan <code>run()</code> <code>Thread.currentThread().getName()</code> print karta hai. Kya print hoga?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Pehle <code>main</code>, phir <code>Thread-0</code>. <code>run()</code> <code>main</code> par chalta hai, jabki <code>start()</code> <code>Thread-0</code> banata hai aur <code>join()</code> uske khatam hone ka intezaar karta hai.</p></div></details>
-<ol start="2"><li>Do threads ek hi <code>Gate</code> instance par <code>synchronized enter()</code> call karti hain, dono join hoti hain, aur <code>inside()</code> print hota hai. Output kya hoga?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>2</code>. <code>synchronized</code> us <code>Gate</code> par <code>inside</code> ka access serialize karta hai, aur <code>join()</code> ensure karta hai ki print se pehle dono increments poore hon.</p></div></details>
+<ol><li>Khud try karo: ek thread banao jo <code>ready</code> naam ke <code>static volatile int</code> ko 1 kare. <code>start()</code> ke baad <code>join()</code> bulao, phir <code>ready</code> print karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyThread.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MyThread {
+    <span class="tok-k">static</span> <span class="tok-k">volatile</span> <span class="tok-k">int</span> ready = <span class="tok-n">0</span>;
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
+        <span class="tok-c">// khud try wala program</span>
+        Thread worker = <span class="tok-k">new</span> Thread(() -&gt; ready = <span class="tok-n">1</span>);
+        worker.start();
+        worker.join();
+        System.out.println(ready);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1</code></pre></figure>
+<p><code>join()</code> ne worker ke khatam hone ka intezaar kiya. Isliye <code>ready</code> ki nayi value <code>1</code> print hui, har baar.</p></div></details>
 <aside class="fix" data-fix data-expected="1" data-why="Bina `join()` ke `main` thread turant aage badh kar `0` print kar deta hai jabki `worker` abhi chal raha hota hai; `worker.join()` `worker` ke poora hone tak wait karta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>main</code> thread ko <code>worker</code> thread khatam hone ka intezaar karwao taaki <code>ready</code> ki updated value <code>1</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>1</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>worker.start();</code> aur <code>System.out.println(ready);</code> ke beech <code>worker.join();</code> add karo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixMissingJoin {
   <span class="tok-k">static</span> <span class="tok-k">volatile</span> <span class="tok-k">int</span> ready = <span class="tok-n">0</span>;
 
@@ -326,13 +271,9 @@ main</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>start() aur run() mein kya farak hai?</summary><div class="qa__a prose"><p><code>start()</code> JVM se naya thread banakar us par <code>run()</code> chalane ko kehta hai. <code>run()</code> ko seedha call karna current thread par ek normal method call hai. Ek hi <code>Thread</code> par do baar <code>start()</code> call karne se <code>IllegalThreadStateException</code> aata hai.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>enter() ko synchronized kyun mark kiya gaya hai?</summary><div class="qa__a prose"><p><code>inside = inside + 1</code> ek non-atomic read-modify-write step hai. <code>synchronized</code> ke bina do threads ek saath <code>0</code> padh kar <code>1</code> likh sakti hain, jisse update kho jaati hai. <code>synchronized</code> <code>Gate</code> instance ka intrinsic lock leta hai taaki ek waqt par sirf ek thread <code>enter()</code> chalaye.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Callable Runnable se kaise alag hai?</summary><div class="qa__a prose"><p><code>Runnable.run()</code> <code>void</code> return karta hai aur checked exceptions throw nahi kar sakta. <code>Callable&lt;V&gt;.call()</code> ek typed result <code>V</code> return karta hai aur <code>Exception</code> throw kar sakta hai. <code>Callable</code> ko asynchronously chalane ke liye ise <code>ExecutorService</code> mein submit karte hain.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Shared counter padhne se pehle join() kyun call karte hain?</summary><div class="qa__a prose"><p><code>start()</code> thread schedule hote hi return ho jaata hai, kaam khatam hone par nahi. <code>join()</code> <code>main</code> ko worker khatam hone tak rokta hai taaki <code>inside()</code> mein saare updates dikhein.</p></div></details>
-<details class="note qa" id="hi-q5"><summary>volatile kya guarantee deta hai, aur isse count++ thread-safe kyun nahi hota?</summary><div class="qa__a prose"><p><code>volatile</code> <em>happens-before</em> rishta banata hai: <code>volatile</code> write ke baad hone wala <code>volatile</code> read us write ko (aur usse pehle ke normal writes ko) pakka dekhta hai. Yeh visibility aur ordering ki baat hai, timing ki nahi. Par <code>count++</code> ek three-step read-modify-write operation hai: do threads ab bhi same value padh kar ek doosre ko overwrite kar sakti hain, isliye <code>count++</code> ke liye <code>synchronized</code> ya <code>AtomicInteger</code> chahiye.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Naya thread hamesha <code>start()</code> se banta hai; seedha <code>run()</code> call karne par code caller thread (<code>main</code>) par hi normal method ki tarah chalta hai.&quot;</li><li>&quot;<code>volatile</code> write ke baad hone wala read us write ko pakka dekhta hai (<em>happens-before</em> visibility), par <code>count++</code> atomic nahi hota—uske liye <code>synchronized</code> ya <code>AtomicInteger</code> chahiye.&quot;</li><li>&quot;Jab background task se return value ya checked exception chahiye ho tab <code>Runnable</code> ke bajay <code>Callable&lt;V&gt;</code> use karte hain.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary><code>start()</code> aur <code>run()</code> me kya farak hai?</summary><div class="qa__a prose"><p><code>start()</code> naya thread shuru karta hai aur kaam us par chalta hai. <code>run()</code> seedha bulane se kaam usi thread par chalta hai jisne bulaya.</p></div></details>
+<details class="note qa" id="hi-q2"><summary><code>volatile</code> counter ko sahi kyu nahi rakhta?</summary><div class="qa__a prose"><p><code>count++</code> teen step hai: padho, jodo, likho. <code>volatile</code> sirf naya value dikhai dena pakka karta hai. Teen step ek nahi hote, isliye badlaav kho sakta hai. <code>synchronized</code> ya <code>AtomicInteger</code> chahiye.</p></div></details>
+<details class="note qa" id="hi-q3"><summary><code>join()</code> kya karta hai?</summary><div class="qa__a prose"><p>Bulane wala thread intezaar karta hai. Dusra thread khatam ho jaye, tab woh aage badhta hai. Isse result pakka milta hai.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../project-reading-log/"><span>Pichla</span><strong>Project: Reading log</strong></a><a class="pager__next" href="../concurrency/"><span>Agla</span><strong>Concurrency basics</strong></a></nav>
     </div>
@@ -340,7 +281,7 @@ main</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 48 of 68</p>
       <p class="lede">start runs work on a new thread while run stays on the caller; synchronized protects compound updates and volatile guarantees visibility.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=thread">thread</a> <a class="tag" href="../../../search/?tag=runnable">runnable</a> <a class="tag" href="../../../search/?tag=synchronized">synchronized</a> <a class="tag" href="../../../search/?tag=volatile">volatile</a></li>
       </ul>
@@ -365,171 +306,72 @@ main</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-start-creates-a-thread-and-run-does-not">Why <code>start()</code> creates a thread and <code>run()</code> does not</a></li><li><a href="#en-tracing-a-race-condition-and-how-synchronized-fixes-it">Tracing a race condition and how <code>synchronized</code> fixes it</a></li><li><a href="#en-static-synchronized-and-reentrancy"><code>static synchronized</code> and reentrancy</a></li><li><a href="#en-visibility-volatile-and-happens-before">Visibility, <code>volatile</code>, and happens-before</a></li><li><a href="#en-runnable-vs-callable"><code>Runnable</code> vs <code>Callable</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Two cooks in one kitchen finish faster, but they share one counter and one salt box, so they can get in each other's way. Threads are the same: several tasks run together inside one program, and the memory they use is shared by all.</p>
-<p>Updating a counter in a single-threaded program is effortless: <code>inside = inside + 1</code> always adds one. But the moment two threads run at the same time on the same object, both can read <code>0</code>, both can add <code>1</code>, and both can write <code>1</code> back—silently losing an update without throwing any error.</p>
-<p>Before you reach for thread pools or fancy concurrent collections, you need to see on a whiteboard what <code>start()</code> actually asks the OS to do, why <code>run()</code> is a trap, and how a single lock (<code>synchronized</code>) serializes overlapping steps.</p>
+<p>In one program, many works can run together. Like on one side a file downloads, on the other side the screen runs. Every work is called a thread. Work becomes fast, but shared data can get spoiled. That is why rules are needed.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>The <code>main</code> method is the first work of the program. It also runs on one thread.</li><li>A lambda is a short method, like <code>() -&gt; System.out.println(&quot;hi&quot;)</code>.</li><li>A <code>static</code> variable is only one for the whole class. All methods see it.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>A <code>Thread</code> is an independent path of execution with its own call stack, while <code>Runnable</code> (<code>void run()</code>) and <code>Callable&lt;V&gt;</code> (<code>V call()</code>) represent the task you want to run.</p>
-<ul><li>Calling <code>worker.start()</code> asks the JVM to spin up a new thread and invoke <code>run()</code> there; calling <code>worker.run()</code> executes it synchronously on the caller's thread.</li><li>Calling <code>worker.join()</code> pauses the current thread until <code>worker</code> finishes.</li><li>Marking a method <code>synchronized</code> acquires the object's intrinsic lock (monitor) so only one thread can execute it at a time.</li><li>Marking a field <code>volatile</code> gives a <em>happens-before</em> visibility guarantee without locking: a read that comes after a <code>volatile</code> write sees that write. It promises ordering and visibility, not instant timing.</li></ul>
+<p>A thread is one work running inside a program. In one program, many threads can run together. Memory is shared by all. That means a change by one thread can be seen by another thread.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-why-start-creates-a-thread-and-run-does-not"><a href="#en-why-start-creates-a-thread-and-run-does-not" tabindex="-1">Why <code>start()</code> creates a thread and <code>run()</code> does not</a></h3>
-<p>When you write <code>new Thread(task)</code>, Java only allocates a <code>Thread</code> object on the heap—no new execution thread exists yet. Everything depends on which method you call next:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code>worker.run();   <span class="tok-c">// normal method call on the caller thread (e.g. &quot;main&quot;)</span>
-worker.start(); <span class="tok-c">// asks the JVM/OS for a new thread (e.g. &quot;Thread-0&quot;) to run()</span>
-worker.join();  <span class="tok-c">// caller pauses here until worker finishes</span></code></pre></figure>
-<p>Think of <code>worker.run()</code> like reading a recipe yourself—<code>main</code> does the work and nothing runs in parallel. Calling <code>worker.start()</code> hires a second cook (<code>Thread-0</code>) and returns immediately, so <code>main</code> keeps moving unless you call <code>worker.join()</code> to wait for the cook to finish. Also, a <code>Thread</code> can only be started once; calling <code>start()</code> a second time throws <code>IllegalThreadStateException</code>.</p>
-<h3 id="en-tracing-a-race-condition-and-how-synchronized-fixes-it"><a href="#en-tracing-a-race-condition-and-how-synchronized-fixes-it" tabindex="-1">Tracing a race condition and how <code>synchronized</code> fixes it</a></h3>
-<p>Why does <code>inside = inside + 1</code> break when two threads call it at once? Because in bytecode it isn't one atomic step—it's three: read <code>inside</code> from memory, add <code>1</code> in a CPU register, and write the result back.</p>
-<p>If <code>Thread-0</code> and <code>Thread-1</code> both enter at the same instant, <code>Thread-0</code> reads <code>0</code>, gets paused by the OS scheduler, and <code>Thread-1</code> also reads <code>0</code>. Both compute <code>1</code> and write <code>1</code>. Two people walked through the gate, yet <code>inside</code> says <code>1</code>. That bug is a <strong>race condition</strong>.</p>
-<p>Adding <code>synchronized</code> to <code>enter()</code> puts an intrinsic lock on the <code>Gate</code> instance (<code>this</code>). Now <code>Thread-0</code> grabs the key, reads <code>0</code>, writes <code>1</code>, and hands the key back—only then can <code>Thread-1</code> enter, read <code>1</code>, and write <code>2</code>. Keep in mind that locks are <strong>per object instance</strong>: two different <code>Gate</code> objects have two separate keys and never block each other.</p>
-<h3 id="en-static-synchronized-and-reentrancy"><a href="#en-static-synchronized-and-reentrancy" tabindex="-1"><code>static synchronized</code> and reentrancy</a></h3>
-<p>A <code>static synchronized</code> method has no <code>this</code>, so it locks the <strong><code>Class</code> object</strong> (<code>LockRules.class</code>). There is one such lock per class, shared by every caller. Intrinsic locks are also <strong>reentrant</strong>: a thread that already holds a lock can acquire it again, so a <code>synchronized</code> method can call another <code>synchronized</code> method on the same object without deadlocking itself.</p>
-<figure class="code code--runnable"><figcaption><span>LockRules.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LockRules {
-    <span class="tok-k">static</span> <span class="tok-k">int</span> total;
-
-    <span class="tok-c">// static synchronized locks LockRules.class, not an instance</span>
-    <span class="tok-k">static</span> <span class="tok-k">synchronized</span> <span class="tok-k">void</span> add() { total = total + <span class="tok-n">1</span>; }
-
-    <span class="tok-k">static</span> <span class="tok-k">synchronized</span> <span class="tok-k">void</span> showClassLock() {
-        System.out.println(<span class="tok-s">&quot;class lock held: &quot;</span> + Thread.holdsLock(LockRules.<span class="tok-k">class</span>));
-    }
-
-    <span class="tok-c">// outer() holds the lock on this and re-enters it through inner()</span>
-    <span class="tok-k">synchronized</span> <span class="tok-k">void</span> outer() { inner(); }
-
-    <span class="tok-k">synchronized</span> <span class="tok-k">void</span> inner() {
-        System.out.println(<span class="tok-s">&quot;re-entered same lock: &quot;</span> + Thread.holdsLock(<span class="tok-k">this</span>));
-    }
-
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        Runnable work = () -&gt; { <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">1000</span>; i++) add(); };
-        Thread a = <span class="tok-k">new</span> Thread(work);
-        Thread b = <span class="tok-k">new</span> Thread(work);
-        a.start();
-        b.start();
-        a.join();
-        b.join();
-        System.out.println(<span class="tok-s">&quot;total=&quot;</span> + total);
-        showClassLock();
-        <span class="tok-k">new</span> LockRules().outer();
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>total=2000
-class lock held: true
-re-entered same lock: true</code></pre></figure>
-<figure class="fig"><figcaption><strong>How synchronized prevents a race condition</strong><span>Only one thread can hold the object's intrinsic lock at a time; Thread-1 waits until Thread-0 exits the synchronized block.</span></figcaption><svg class="fig__svg" viewBox="-8 -8 651 58" role="img" aria-label="How synchronized prevents a race condition"><title>How synchronized prevents a race condition</title><line class="fig__edge" x1="82.0" y1="21.0" x2="107.0" y2="21.0" /><polygon class="fig__head" points="114.0,21.0 107.0,25.0 107.0,17.0" /><line class="fig__edge" x1="284.0" y1="21.0" x2="309.0" y2="21.0" /><polygon class="fig__head" points="316.0,21.0 309.0,25.0 309.0,17.0" /><line class="fig__edge" x1="464.0" y1="21.0" x2="489.0" y2="21.0" /><polygon class="fig__head" points="496.0,21.0 489.0,25.0 489.0,17.0" /><rect class="fig__box" x="0.0" y="0.0" width="80.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="40.0" y="21.0">Thread-0</tspan></text><rect class="fig__box" x="116.0" y="0.0" width="166.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="199.0" y="21.0">acquires lock (this)</tspan></text><rect class="fig__box" x="318.0" y="0.0" width="144.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="390.0" y="21.0">read 0 -&gt; write 1</tspan></text><rect class="fig__box" x="498.0" y="0.0" width="137.0" height="42" rx="8" /><text class="fig__label" text-anchor="middle" dominant-baseline="middle"><tspan x="566.5" y="13.0">releases lock -&gt;</tspan><tspan x="566.5" y="30.0">Thread-1 enters</tspan></text></svg></figure>
-<h3 id="en-visibility-volatile-and-happens-before"><a href="#en-visibility-volatile-and-happens-before" tabindex="-1">Visibility, <code>volatile</code>, and happens-before</a></h3>
-<p>Mutual exclusion is only half of thread safety—the other half is <strong>memory visibility</strong>. Modern CPUs keep values in per-core caches and registers, and the JIT compiler can hoist repeated reads out of a loop. If Thread A writes <code>ready = true</code> to a plain non-<code>volatile</code> <code>boolean</code>, Thread B spinning on <code>while (!ready)</code> might read a stale <code>false</code> from its core cache forever and never notice the change.</p>
-<p>Marking the field <code>private static volatile boolean ready</code> fixes visibility:</p>
-<ul><li>The JIT may not cache a <code>volatile</code> read in a register, so a reader cannot get stuck on an old value forever. Once the <code>volatile</code> write has happened, a read that comes after it is guaranteed to see it. This is a visibility guarantee, not a promise about instant timing.</li><li>In the Java Memory Model, a <code>volatile</code> write establishes a <strong>happens-before</strong> edge to any subsequent <code>volatile</code> read of that field that observes the write. Any plain fields written <em>before</em> <code>ready = true</code> (like <code>payload = 42</code>) are guaranteed visible to the thread that reads <code>ready == true</code>.</li></ul>
-<p>However, <code>volatile</code> <strong>does not make <code>count++</code> atomic</strong>. Because <code>count++</code> is still a three-step read-modify-write, two threads can both read the same value <code>0</code>, both compute <code>1</code>, and both write <code>1</code>. Use <code>volatile</code> for one-writer status flags (<code>ready</code>, <code>shutdownRequested</code>); use <code>synchronized</code> (or <code>AtomicInteger</code>) for compound updates. <code>AtomicInteger</code> is covered in detail in ch49; for now, just remember the name.</p>
-<h3 id="en-runnable-vs-callable"><a href="#en-runnable-vs-callable" tabindex="-1"><code>Runnable</code> vs <code>Callable</code></a></h3>
-<p><code>Runnable.run()</code> returns <code>void</code> and cannot throw checked exceptions—it's for fire-and-forget work. <code>Callable&lt;V&gt;.call()</code> returns a typed value <code>V</code> and can declare <code>throws Exception</code>. Note that calling <code>task.call()</code> directly still runs on the caller's thread (<code>main</code>); to run a <code>Callable</code> in the background and collect its result later, you submit it to an <code>ExecutorService</code> (covered in the next chapter).</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>Runnable</code></th><th scope="col"><code>Callable&lt;V&gt;</code></th><th scope="col"><code>synchronized</code></th><th scope="col"><code>volatile</code></th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Task with no return value</td><td>Task returning a value</td><td>Mutual-exclusion lock + visibility</td><td>Visibility + <em>happens-before</em> (no lock)</td></tr><tr><th scope="row">Signature</th><td><code>void run()</code></td><td><code>V call() throws Exception</code></td><td><code>synchronized void enter()</code></td><td><code>private volatile boolean ready</code></td></tr><tr><th scope="row">Typical use</th><td>Background work, logging</td><td>Computing a result asynchronously</td><td>Compound updates (<code>count++</code>)</td><td>Status flags read across threads</td></tr><tr><th scope="row">Common pitfall</th><td>Calling <code>run()</code> instead of <code>start()</code></td><td>Expecting <code>call()</code> to spawn a thread</td><td>Synchronizing on different instances</td><td>Assuming <code>volatile</code> makes <code>count++</code> atomic</td></tr></tbody></table></div>
-<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What is the difference between calling <code>t.start()</code> and <code>t.run()</code> on a <code>Thread</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Both launch a new thread</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>t.start()</code> spawns a new thread and invokes <code>run()</code>, while <code>t.run()</code> runs synchronously on the current thread</button><button type="button" class="check__opt" data-check-opt><code>t.run()</code> is faster than <code>t.start()</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Calling <code>run()</code> directly is just an ordinary method call with no new thread created.</span></p></aside>
+<p>The way to make a thread: give the work in a lambda, make a <code>Thread</code>, call <code>start()</code>.</p>
+<ul><li><code>start()</code> starts a new thread. The work runs on that new thread.</li><li>On calling <code>run()</code> directly, a new thread is not made. The work runs on the same thread that called it. This is a common mistake.</li><li><code>join()</code> waits. <code>worker.join()</code> means: worker finishes, then move ahead.</li></ul>
+<p>The biggest trouble is shared data. <code>count++</code> looks like one work, but inside there are three steps: read the value, add one, write back. If two threads do it together, one's change can be lost. This is called a race condition.</p>
+<p><code>synchronized</code> is its cure. Inside <code>synchronized (LOCK) { ... }</code>, at one time only one thread goes. The other waits.</p>
+<p><code>volatile</code> is another thing. It only makes visibility sure: one thread wrote, the other will read the new one itself. But it does not make the three steps of <code>count++</code> one. That is why <code>volatile</code> alone does not keep a counter right.</p>
+<p>The difference of both in one table:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Point</th><th scope="col"><code>synchronized</code></th><th scope="col"><code>volatile</code></th></tr></thead><tbody><tr><th scope="row">Work</th><td>Only one thread inside at one time</td><td>New value's visibility sure for all</td></tr><tr><th scope="row">Is <code>count++</code> safe?</th><td>Yes, the three steps happen without stopping</td><td>No, a change can be lost</td></tr><tr><th scope="row">When to use</th><td>Shared data has to be changed</td><td>Only one value has to be read and written, like a <code>ready</code> flag</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">In <code>Thread t = new Thread(() -&gt; System.out.println(&quot;hi&quot;)); t.run();</code>, on which thread will <code>hi</code> print?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>On a new thread</button><button type="button" class="check__opt" data-check-opt data-correct="1">On the same thread that called <code>run()</code></button><button type="button" class="check__opt" data-check-opt>It will not print at all</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">A new thread is made only from <code>start()</code>. Calling <code>run()</code> directly is like calling a normal method.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, compare <code>worker.run()</code> (runs on <code>main</code>) against <code>worker.start()</code> + <code>join()</code> (runs on <code>Thread-0</code>).</p>
-<figure class="code code--runnable"><figcaption><span>WhoRuns.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> WhoRuns {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        <span class="tok-c">// run stays on main; start uses the new thread</span>
-        Thread worker = <span class="tok-k">new</span> Thread(<span class="tok-k">new</span> Runnable() {
-            <span class="tok-k">public</span> <span class="tok-k">void</span> run() {
-                System.out.println(Thread.currentThread().getName());
-            }
-        });
-        worker.run();
-        worker.start();
-        worker.join();
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>main
-Thread-0</code></pre></figure>
-<ul><li><code>worker.run()</code> executed on <code>main</code>; <code>worker.start()</code> launched <code>Thread-0</code>, and <code>join()</code> waited for it.</li></ul>
-<p>Next, two threads safely increment a shared <code>Gate</code> counter using <code>synchronized</code>.</p>
-<figure class="code code--runnable"><figcaption><span>SafeCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SafeCount {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        <span class="tok-c">// both enters finish before the print</span>
-        Gate gate = <span class="tok-k">new</span> Gate();
-        Thread a = <span class="tok-k">new</span> Thread(gate::enter);
-        Thread b = <span class="tok-k">new</span> Thread(gate::enter);
-        a.start();
-        b.start();
-        a.join();
-        b.join();
-        System.out.println(gate.inside());
-    }
-}
+<p>Now look at the full program. Two threads increase one same counter. With <code>synchronized</code> and <code>join</code>, the answer is sure every time.</p>
+<figure class="code code--runnable"><figcaption><span>ThreadDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> ThreadDemo {
+    <span class="tok-k">static</span> <span class="tok-k">int</span> count = <span class="tok-n">0</span>;
+    <span class="tok-k">static</span> <span class="tok-k">final</span> Object LOCK = <span class="tok-k">new</span> Object();
 
-<span class="tok-k">class</span> Gate {
-    <span class="tok-k">private</span> <span class="tok-k">int</span> inside;
-    <span class="tok-k">synchronized</span> <span class="tok-k">void</span> enter() { inside = inside + <span class="tok-n">1</span>; }
-    <span class="tok-k">int</span> inside() { <span class="tok-k">return</span> inside; }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
-<ul><li><code>gate::enter</code> binds both threads to the same <code>Gate</code> instance, and <code>synchronized</code> guarantees <code>inside()</code> reaches <code>2</code>.</li></ul>
-<p>Finally, <code>Callable.call()</code> returns <code>21</code> on the current thread before introducing thread pools.</p>
-<figure class="code code--runnable"><figcaption><span>CallNow.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.concurrent.Callable;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> CallNow {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        <span class="tok-c">// call runs on this thread; no pool yet</span>
-        Callable&lt;Integer&gt; task = <span class="tok-k">new</span> Callable&lt;Integer&gt;() {
-            <span class="tok-k">public</span> Integer call() {
-                <span class="tok-k">return</span> <span class="tok-n">21</span>;
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Runnable task = () -&gt; {
+            <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">1000</span>; i++) {
+                <span class="tok-k">synchronized</span> (LOCK) {
+                    count++;
+                }
             }
         };
-        System.out.println(task.call());
-        System.out.println(Thread.currentThread().getName());
+        Thread t1 = <span class="tok-k">new</span> Thread(task);
+        Thread t2 = <span class="tok-k">new</span> Thread(task);
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println(count);
+        System.out.println(<span class="tok-s">&quot;done&quot;</span>);
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>21
-main</code></pre></figure>
-<p>And here, a <code>volatile boolean</code> flag hands off <code>payload = 42</code> safely from <code>writer</code> to <code>reader</code> via <em>happens-before</em>.</p>
-<figure class="code code--runnable"><figcaption><span>VolatileFlagDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> VolatileFlagDemo {
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">int</span> payload = <span class="tok-n">0</span>;
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">volatile</span> <span class="tok-k">boolean</span> ready = <span class="tok-l">false</span>;
-
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        <span class="tok-c">// volatile write to ready happens-before a volatile read that sees true</span>
-        Thread writer = <span class="tok-k">new</span> Thread(() -&gt; {
-            payload = <span class="tok-n">42</span>;
-            ready = <span class="tok-l">true</span>;
-        });
-        Thread reader = <span class="tok-k">new</span> Thread(() -&gt; {
-            <span class="tok-k">while</span> (!ready) {
-                Thread.onSpinWait();
-            }
-            System.out.println(<span class="tok-s">&quot;ready=&quot;</span> + ready + <span class="tok-s">&quot;, payload=&quot;</span> + payload);
-        });
-        reader.start();
-        writer.start();
-        writer.join();
-        reader.join();
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>ready=true, payload=42</code></pre></figure>
-<ul><li>Because <code>ready</code> is <code>volatile</code>, <code>payload = 42</code> happens-before <code>ready = true</code>, which happens-before <code>reader</code> seeing <code>ready == true</code>—guaranteeing <code>payload</code> prints <code>42</code>.</li></ul>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>If you call <code>worker.run()</code> and then <code>worker.start()</code> followed by <code>join()</code>, which line prints <code>main</code> and which prints <code>Thread-0</code>?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>worker.run()</code> prints <code>main</code> (it runs on the caller thread), and <code>worker.start()</code> followed by <code>join()</code> prints <code>Thread-0</code> from the new thread.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What happens when two threads execute <code>count++</code> on a shared <code>int</code> without <code>synchronized</code> or <code>AtomicInteger</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>A compile error</button><button type="button" class="check__opt" data-check-opt data-correct="1">A race condition that can lose updates</button><button type="button" class="check__opt" data-check-opt>The JVM pauses one thread automatically</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>count++</code> is a non-atomic read-modify-write sequence, so concurrent threads can overwrite each other's updates.</span></p></aside>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2000
+done</code></pre></figure>
+<p>What each line means:</p>
+<ul><li><code>static int count = 0;</code> — the shared counter. Both threads will increase this itself.</li><li><code>static final Object LOCK = new Object();</code> — the lock. <code>synchronized</code> will be put on this itself.</li><li><code>Runnable task = () -&gt; { ... };</code> — the work is kept in a lambda. <code>Runnable</code> means: work that can be run.</li><li><code>for (int i = 0; i &lt; 1000; i++)</code> — the work will run 1000 times.</li><li><code>synchronized (LOCK) { count++; }</code> — at one time, only one thread will increase the counter. No change will be lost.</li><li><code>Thread t1 = new Thread(task);</code> and <code>Thread t2 = new Thread(task);</code> — two threads were made; the work of both is one.</li><li><code>t1.start(); t2.start();</code> — both threads started. Who will run first, this is not sure. That is why there is no thread name in the output.</li><li><code>t1.join(); t2.join();</code> — the main thread waits. Both finish, then ahead.</li><li><code>System.out.println(count);</code> — 1000 + 1000 = 2000. Every time <code>2000</code> will print.</li><li><code>System.out.println(&quot;done&quot;);</code> — it prints after both threads, so it is always at the end.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">If <code>synchronized</code> is removed from the above program, what will <code>count</code> be?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Always 2000</button><button type="button" class="check__opt" data-check-opt data-correct="1">It can be less than 2000</button><button type="button" class="check__opt" data-check-opt>Always 1000</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Without a lock, two threads will do <code>count++</code> together. Some changes will be lost, so the answer can come less than 2000.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Calling <code>worker.run()</code> instead of <code>worker.start()</code>, which runs everything sequentially on <code>main</code> with zero concurrency.</li><li>Calling <code>start()</code> twice on the same <code>Thread</code> object, which throws <code>IllegalThreadStateException</code> instead of restarting the task.</li><li>Forgetting <code>join()</code> before printing or asserting shared state, causing <code>main</code> to read <code>inside()</code> before the worker threads have finished.</li><li>Mutating a shared <code>int</code> across threads without <code>synchronized</code> (or <code>AtomicInteger</code>), silently losing updates in a race condition.</li><li>Synchronizing on two different <code>Gate</code> instances while thinking they share one lock—each object has its own independent monitor.</li><li>Marking a counter <code>volatile</code> and assuming <code>count++</code> is thread-safe—<code>volatile</code> only guarantees visibility, not atomic read-modify-write.</li></ul>
+<ul><li>Calling <code>run()</code> in place of <code>start()</code>. A new thread is not made.</li><li>Not calling <code>join()</code> and printing the result at once. The work is still running; the old value prints.</li><li>Thinking <code>volatile</code> is the cure for a counter. It only makes visibility sure; it does not make <code>count++</code> one step.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>worker.run()</code> runs on the caller thread (<code>main</code>), while <code>worker.start()</code> spawns a new thread once (a second <code>start()</code> throws <code>IllegalThreadStateException</code>).</li><li><code>join()</code> pauses the caller until the worker thread finishes so downstream reads see complete results.</li><li><code>synchronized</code> acquires the target object's intrinsic lock so compound updates like <code>inside = inside + 1</code> never lose increments; <code>static synchronized</code> locks the <code>Class</code> object, and a thread can re-acquire a lock it already holds (reentrancy).</li><li><code>volatile</code> guarantees cross-thread visibility and a <em>happens-before</em> write-to-read edge for flags, but does not make <code>count++</code> atomic.</li><li><code>Runnable</code> returns <code>void</code>, while <code>Callable&lt;V&gt;</code> returns a value and can throw checked exceptions.</li></ul>
+<ul><li>A thread is one work running inside a program.</li><li><code>start()</code> makes a new thread, <code>run()</code> does not.</li><li><code>join()</code> waits for a thread to finish.</li><li><code>count++</code> is three steps. In two threads, a change can be lost.</li><li><code>synchronized</code> lets one thread go inside at one time.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../concurrency/"><strong>Concurrency basics</strong></a> — Use ExecutorService pools to run tasks, consistent lock ordering to prevent deadlocks, AtomicInteger for lock-free CAS counters, ConcurrentHashMap for thread-safe maps, and ReentrantLock for explicit locking.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>You call <code>worker.run()</code>, then <code>worker.start()</code> and <code>worker.join()</code>, where <code>run()</code> prints <code>Thread.currentThread().getName()</code>. What is printed?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>main</code>, then <code>Thread-0</code>. <code>run()</code> executes on <code>main</code>, while <code>start()</code> creates <code>Thread-0</code> and <code>join()</code> waits for it to finish.</p></div></details>
-<ol start="2"><li>Two threads call <code>synchronized enter()</code> on the same <code>Gate</code> instance, both join, and <code>inside()</code> is printed. What is the output?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>2</code>. <code>synchronized</code> serializes access to <code>inside</code> on that <code>Gate</code>, and <code>join()</code> ensures both increments finish before printing.</p></div></details>
+<ol><li>Try it yourself: make one thread that makes a <code>static volatile int</code> named <code>ready</code> into 1. After <code>start()</code>, call <code>join()</code>, then print <code>ready</code>.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyThread.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MyThread {
+    <span class="tok-k">static</span> <span class="tok-k">volatile</span> <span class="tok-k">int</span> ready = <span class="tok-n">0</span>;
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
+        <span class="tok-c">// khud try wala program</span>
+        Thread worker = <span class="tok-k">new</span> Thread(() -&gt; ready = <span class="tok-n">1</span>);
+        worker.start();
+        worker.join();
+        System.out.println(ready);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>1</code></pre></figure>
+<p><code>join()</code> waited for the worker to finish. So the new value of <code>ready</code>, <code>1</code>, printed, every time.</p></div></details>
 <aside class="fix" data-fix data-expected="1" data-why="Without `join()`, `main` races ahead and prints `0` while `worker` is still sleeping, whereas `worker.join()` blocks until `worker` finishes setting `ready` to `1`."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Make the <code>main</code> thread wait for <code>worker</code> to finish before printing so <code>ready</code> prints <code>1</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>1</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Add <code>worker.join();</code> between <code>worker.start();</code> and <code>System.out.println(ready);</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixMissingJoin {
   <span class="tok-k">static</span> <span class="tok-k">volatile</span> <span class="tok-k">int</span> ready = <span class="tok-n">0</span>;
 
@@ -543,13 +385,9 @@ main</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>What is the difference between start() and run()?</summary><div class="qa__a prose"><p><code>start()</code> asks the JVM to create a new thread and invoke <code>run()</code> on it. Calling <code>run()</code> directly is a normal method call on the current thread. Calling <code>start()</code> twice on the same <code>Thread</code> throws <code>IllegalThreadStateException</code>.</p></div></details>
-<details class="note qa" id="en-q2"><summary>Why is enter() marked synchronized?</summary><div class="qa__a prose"><p><code>inside = inside + 1</code> is a non-atomic read-modify-write sequence. Without <code>synchronized</code>, two threads can both read <code>0</code> and both write <code>1</code>, losing an update. <code>synchronized</code> acquires the <code>Gate</code> instance's intrinsic lock so only one thread executes <code>enter()</code> at a time.</p></div></details>
-<details class="note qa" id="en-q3"><summary>How is Callable different from Runnable?</summary><div class="qa__a prose"><p><code>Runnable.run()</code> returns <code>void</code> and cannot throw checked exceptions. <code>Callable&lt;V&gt;.call()</code> returns a typed result <code>V</code> and can throw <code>Exception</code>. To execute a <code>Callable</code> asynchronously, submit it to an <code>ExecutorService</code>.</p></div></details>
-<details class="note qa" id="en-q4"><summary>Why call join() before reading the shared counter?</summary><div class="qa__a prose"><p><code>start()</code> returns immediately after scheduling the thread, not when the work finishes. <code>join()</code> blocks <code>main</code> until the worker thread completes so <code>inside()</code> reflects all updates.</p></div></details>
-<details class="note qa" id="en-q5"><summary>What does volatile guarantee, and why doesn't it make count++ thread-safe?</summary><div class="qa__a prose"><p><code>volatile</code> creates a <em>happens-before</em> relationship: a <code>volatile</code> read that comes after a <code>volatile</code> write is guaranteed to see that write (and the plain writes made before it). It is about visibility and ordering, not instant timing. However, <code>count++</code> is a three-step read-modify-write: two threads can still read the same value and overwrite each other, so compound updates require <code>synchronized</code> or <code>AtomicInteger</code>.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;Calling <code>thread.start()</code> spawns a new execution stack that runs <code>run()</code>, whereas calling <code>thread.run()</code> directly executes synchronously on the caller's thread.&quot;</li><li>&quot;<code>volatile</code> guarantees cross-thread visibility and a <em>happens-before</em> edge from write to read, though compound updates like <code>count++</code> still require <code>synchronized</code> or <code>AtomicInteger</code>.&quot;</li><li>&quot;<code>Callable&lt;V&gt;</code> improves on <code>Runnable</code> when background work needs to return a typed value or throw checked exceptions.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>What is the difference between <code>start()</code> and <code>run()</code>?</summary><div class="qa__a prose"><p><code>start()</code> starts a new thread and the work runs on it. On calling <code>run()</code> directly, the work runs on the same thread that called it.</p></div></details>
+<details class="note qa" id="en-q2"><summary>Why does <code>volatile</code> not keep a counter right?</summary><div class="qa__a prose"><p><code>count++</code> is three steps: read, add, write. <code>volatile</code> only makes the new value's visibility sure. The three steps do not become one, so a change can be lost. <code>synchronized</code> or <code>AtomicInteger</code> is needed.</p></div></details>
+<details class="note qa" id="en-q3"><summary>What does <code>join()</code> do?</summary><div class="qa__a prose"><p>The calling thread waits. The other thread finishes, then it moves ahead. From this, the result is found for sure.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../project-reading-log/"><span>Previous</span><strong>Project: Reading log</strong></a><a class="pager__next" href="../concurrency/"><span>Next</span><strong>Concurrency basics</strong></a></nav>
     </div>
@@ -578,6 +416,6 @@ main</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

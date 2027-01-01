@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,51 @@
     </div>
       <h1><span class="lang-hi">Method references</span><span class="lang-en">Method References</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">Khule object wale reference me pehla input hi woh object hai jis par method chalta hai.</span><span class="lang-en">In an unbound reference, the first input itself is the object the method runs on.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">Function&lt;String, Integer&gt; len = String::length; hai. len.apply(&quot;Go&quot;) kya dega?</span><span class="lang-en">Function&lt;String, Integer&gt; len = String::length; What does len.apply(&quot;Go&quot;) give?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">0</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">2</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Compile error</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">0</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">2</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Compile error</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">Input &quot;Go&quot; hi woh object hai jis par length() chalta hai. &quot;Go&quot; ki length 2 hai.</span>
+          <span class="lang-en">The input &quot;Go&quot; itself is the object length() runs on. The length of &quot;Go&quot; is 2.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-method-references" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Method References: String::length me Input hi Object</span><span class="lang-en">Method References: In String::length the Input Is the Object</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code>Function&lt;String, Integer&gt; len = String::length;</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>Function&lt;String, String&gt; upper = String::toUpperCase;</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>Consumer&lt;String&gt; show = System.out::println;</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>System.out.println(len.apply(<span class="tok-s">&quot;Java&quot;</span>)); <span class="tok-c">// 4</span></code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>System.out.println(upper.apply(<span class="tok-s">&quot;java&quot;</span>)); <span class="tok-c">// JAVA</span></code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code>show.accept(<span class="tok-s">&quot;Hi&quot;</span>); <span class="tok-c">// Hi</span></code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-method-references","kind":"array","steps":[{"line":1,"items":["Java","length()","?"],"active":[1],"done":[],"dim":[0,2],"pointers":{"1":"::"},"hi":"String::length sirf method ka naam hai. Method abhi nahi chala, koi object bhi nahi hai.","en":"String::length is only the method name. The method has not run yet, and there is no object yet."},{"line":4,"items":["Java","length()",4],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"input","2":"result"},"hi":"len.apply(\"Java\"): input \"Java\" par length() chala. Output: 4.","en":"len.apply(\"Java\"): length() ran on the input \"Java\". Output: 4."},{"line":5,"items":["java","toUpperCase()","JAVA"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"input","2":"result"},"hi":"upper.apply(\"java\"): wahi baat. Input par toUpperCase() chala. Output: JAVA.","en":"upper.apply(\"java\"): same idea. toUpperCase() ran on the input. Output: JAVA."},{"line":3,"items":["System.out","println","Hi"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"object"},"hi":"System.out::println alag hai: yahan object pehle se pakka hai, System.out.","en":"System.out::println is different: here the object is fixed beforehand, System.out."},{"line":6,"items":["Hi","println","Hi"],"active":[2],"done":[0,1,2],"dim":[],"pointers":{"2":"print"},"hi":"show.accept(\"Hi\") se Hi print hua. :: ke baad () nahi lagta, sirf naam likhte hain.","en":"show.accept(\"Hi\") printed Hi. After :: there is no (); only the name is written."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 42 of 68</p>
       <p class="lede">Method reference (::) ek aise lambda ka shorthand hai jo sirf ek maujood method ko call karta hai.</p>
       <ul class="meta">
-        <li>5 min read</li>
+        <li>3 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=method-reference">method-reference</a> <a class="tag" href="../../../search/?tag=lambda">lambda</a></li>
       </ul>
@@ -148,75 +188,63 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-ke-chaaron-forms-ko-trace-karna"><code>::</code> ke chaaron forms ko trace karna</a></li><li><a href="#hi-method-reference-banaam-lambda">Method reference banaam lambda</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Kisi jaane-pehchane aadmi ka kaam ho to aap uska naam lekar bolte ho &quot;Ravi se karwa lo&quot;, poora kaam samjhane nahi baithte. Method reference bhi wahi naam hai: jo method pehle se bana hai, use lambda mein lapetne ke bajay seedha uska naam de diya jaata hai.</p>
-<p><code>text -&gt; text.length()</code> ko dhyaan se dekho. Tumne ek parameter <code>text</code> sirf isliye banaya taaki us par <code>.length()</code> call kar sako aur kuch nahi. Yeh faltu parameter code mein noise badhata hai jabki koi naya logic hai hi nahi.</p>
-<p>Jab koi lambda sirf ek maujood method ko seedha call kar raha ho—jaise <code>s.length()</code> (<code>String::length</code>), <code>Integer.sum(...)</code>, ya <code>System.out.println(...)</code>—to Java kehta hai itna lamba mat likho, <code>::</code> lagao aur seedha us method ki taraf ishara kar do (<code>String::length</code>).</p>
+<p>Lambda aksar sirf ek bane hue method ko bulata hai, jaise <code>s -&gt; s.toUpperCase()</code>. Itna lamba likhne ki zaroorat nahi. Method reference me sirf method ka naam de dete hain: <code>String::toUpperCase</code>. Kaam wahi, likhna chhota.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li>Lambda chhota method hai, jaise <code>s -&gt; s.length()</code>.</li><li><code>Predicate</code>, <code>Function</code>, <code>Consumer</code>, <code>Supplier</code> ek-kaam wale interface hain. Unke method hain <code>test</code>, <code>apply</code>, <code>accept</code>, <code>get</code>.</li><li>Static method class ke naam se bulta hai, jaise <code>Integer.parseInt(&quot;42&quot;)</code>.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong>Method reference</strong> (<code>Owner::method</code>) ek aise lambda ka shorthand hai jiska poora kaam sirf ek maujood method ko call karna hota hai.</p>
-<p>Ismein koi runtime reflection nahi chalti: compiler <strong>compile time</strong> par hi check kar leta hai ki target method exist karta hai ya nahi aur uski parameter list tatha return type functional interface ke single abstract method ke compatible hai ya nahi (<code>Consumer&lt;String&gt;</code> jaise <code>void</code> target par <code>String::length</code> bhi compile ho jaata hai aur return value discard ho jaati hai). Iske chaar forms hote hain: <strong>static</strong> (<code>Integer::sum</code>), <strong>bound instance</strong> (<code>System.out::println</code>), <strong>unbound instance</strong> (<code>String::length</code>), aur <strong>constructor</strong> (<code>Card::new</code>).</p>
+<p>Method reference ek bane hue method ko lambda ki jagah dene ka chhota tareeka hai. Isme <code>::</code> lagta hai. Method abhi chalta nahi. Woh baad me chalta hai, jab <code>apply</code> ya <code>accept</code> jaisa method bulaya jata hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-ke-chaaron-forms-ko-trace-karna"><a href="#hi-ke-chaaron-forms-ko-trace-karna" tabindex="-1"><code>::</code> ke chaaron forms ko trace karna</a></h3>
-<p>Jab bhi <code>Owner::method</code> padho, to dekho <code>::</code> ke left side mein kya likha hai—wahi batata hai ki receiver object kahan se aayega:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Integer::sum          <span class="tok-c">// static:        (a, b) -&gt; Integer.sum(a, b)</span>
-System.out::println   <span class="tok-c">// bound:         x -&gt; System.out.println(x)  (receiver fixed)</span>
-String::length        <span class="tok-c">// unbound:       s -&gt; s.length()             (first arg is receiver)</span>
-ArrayList::<span class="tok-k">new</span>        <span class="tok-c">// constructor:   () -&gt; new ArrayList&lt;&gt;()</span></code></pre></figure>
-<p>Yahan <strong>bound</strong> aur <strong>unbound</strong> instance reference ka farak samajhna zaroori hai, kyunki aksar log yahin confuse hote hain. <code>System.out::println</code> mein <code>System.out</code> pehle se ek object maujood hai, isliye lambda ka argument <code>x</code> seedha <code>println(x)</code> ke andar jaata hai. Lekin <code>String::length</code> mein <code>String</code> ek class ka naam hai, koi object nahi—isliye functional interface mein jo pehla argument aayega (<code>&quot;Meera&quot;</code>), wahi receiver banega aur usi par <code>.length()</code> chalega.</p>
-<h3 id="hi-method-reference-banaam-lambda"><a href="#hi-method-reference-banaam-lambda" tabindex="-1">Method reference banaam lambda</a></h3>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Method reference</th><th scope="col">Lambda</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Ek existing method ki taraf pointer</td><td>Inline function body</td></tr><tr><th scope="row">Syntax</th><td><code>String::length</code></td><td><code>text -&gt; text.length()</code></td></tr><tr><th scope="row">Kab use karo</th><td>Single direct method call</td><td>Null checks, math, ya multiple steps</td></tr><tr><th scope="row">Common pitfall</th><td>Extra logic hone par bhi <code>::</code> lagana</td><td><code>x -&gt; System.out.println(x)</code> likhna</td></tr></tbody></table></div>
-<p>Jab lambda apne arguments ko bina chhed-chhad kiye seedha ek method ko pass kar de, tab <code>::</code> use karo. Jaise hi null check, <code>+ 1</code> jaisa math, ya doosra step aaye (<code>s -&gt; s == null ? 0 : s.length()</code>), turant normal lambda likho.</p>
-<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>s -&gt; System.out.println(s)</code> ka method reference form kya hoga?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>System.out::print</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>System.out::println</code></button><button type="button" class="check__opt" data-check-opt><code>println::System.out</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Jab lambda sirf ek existing method ko same arguments pass kar raha ho, toh <code>object::methodName</code> use kar sakte hain.</span></p></aside>
+<p>Method reference ke chaar roop hain:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Roop</th><th scope="col">Example</th><th scope="col">Matlab</th></tr></thead><tbody><tr><th scope="row">Static method</th><td><code>Integer::parseInt</code></td><td>Class ka static method</td></tr><tr><th scope="row">Bandha object</th><td><code>System.out::println</code></td><td>Ek pakke object ka method</td></tr><tr><th scope="row">Khula object</th><td><code>String::length</code></td><td>Pehla input hi object hai</td></tr><tr><th scope="row">Constructor</th><td><code>StringBuilder::new</code></td><td>Naya object banao</td></tr></tbody></table></div>
+<p>Khule object wala roop sabse zyada confuse karta hai. <code>String::length</code> me koi object pehle se nahi hai. Jo <code>String</code> input me aayegi, usi par <code>length()</code> chalega. Matlab <code>s -&gt; s.length()</code> aur <code>String::length</code> ek hi kaam hai.</p>
+<p>Method reference tabhi chalega jab method ka input aur output lambda se mile. Agar beech me extra kaam hai, jaise null check ya <code>+ 1</code>, to lambda hi saaf rahega. Wahan <code>::</code> nahi chalega.</p>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>Function&lt;String, Integer&gt; len = String::length;</code> ke baad <code>len.apply(&quot;Java&quot;)</code> kya dega?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Compile error</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>4</code></button><button type="button" class="check__opt" data-check-opt><code>0</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Input <code>&quot;Java&quot;</code> hi woh object hai jis par <code>length()</code> chalta hai. Length 4 hai.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle <code>String::length</code> (unbound instance) aur <code>System.out::println</code> (bound instance) use karein.</p>
-<figure class="code code--runnable"><figcaption><span>RefUse.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<p>Ab poora program dekho. Teen roop ek saath use hue hain.</p>
+<figure class="code code--runnable"><figcaption><span>MethodRefDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Consumer;
 <span class="tok-k">import</span> java.util.function.Function;
+<span class="tok-k">import</span> java.util.function.Supplier;
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> RefUse {
+<span class="tok-k">public</span> <span class="tok-k">class</span> MethodRefDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// String::length is the method, not a new class</span>
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Function&lt;String, String&gt; upper = String::toUpperCase;
         Function&lt;String, Integer&gt; len = String::length;
-        System.out.println(len.apply(<span class="tok-s">&quot;Meera&quot;</span>));
-        ArrayList&lt;String&gt; names = <span class="tok-k">new</span> ArrayList&lt;String&gt;();
-        names.add(<span class="tok-s">&quot;Aman&quot;</span>);
-        names.add(<span class="tok-s">&quot;Meera&quot;</span>);
-        names.forEach(System.out::println);
+        Consumer&lt;String&gt; show = System.out::println;
+        Supplier&lt;StringBuilder&gt; make = StringBuilder::<span class="tok-k">new</span>;
+        System.out.println(upper.apply(<span class="tok-s">&quot;java&quot;</span>));
+        System.out.println(len.apply(<span class="tok-s">&quot;Java&quot;</span>));
+        show.accept(<span class="tok-s">&quot;Hi&quot;</span>);
+        System.out.println(make.get().length());
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>5
-Aman
-Meera</code></pre></figure>
-<ul><li><code>names</code> ek <code>ArrayList</code> hai, isliye <code>forEach(System.out::println)</code> insertion order mein pehle <code>&quot;Aman&quot;</code> aur phir <code>&quot;Meera&quot;</code> visit karta hai.</li></ul>
-<p>Agla, dono arguments ko ek static method reference (<code>Integer::sum</code>) mein pass karein.</p>
-<figure class="code code--runnable"><figcaption><span>SumRef.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SumRef {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// static method, both numbers arrive as arguments</span>
-        Add add = Integer::sum;
-        System.out.println(add.apply(<span class="tok-n">40</span>, <span class="tok-n">10</span>));
-    }
-}
-
-<span class="tok-k">interface</span> Add {
-    <span class="tok-k">int</span> apply(<span class="tok-k">int</span> left, <span class="tok-k">int</span> right);
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>50</code></pre></figure>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p><code>String::length</code> ko <code>&quot;Aman&quot;</code> par apply kiya gaya hai. <code>apply(&quot;Aman&quot;)</code> kaunsa integer return karega?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>4</code>. <code>&quot;Aman&quot;</code> ko receiver ke roop mein <code>&quot;Aman&quot;.length()</code> mein pass kiya jata hai.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Constructor reference <code>ArrayList::new</code> kis functional interface ke saath fit baithta hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>Consumer&lt;ArrayList&gt;</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>Supplier&lt;ArrayList&gt;</code></button><button type="button" class="check__opt" data-check-opt><code>Predicate&lt;ArrayList&gt;</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Zero-arg constructor bina input ke naya object deta hai, jo <code>Supplier.get()</code> se match hota hai.</span></p></aside>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>JAVA
+4
+Hi
+0</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li>Teen <code>import</code> line <code>Consumer</code>, <code>Function</code> aur <code>Supplier</code> mangati hain.</li><li><code>Function&lt;String, String&gt; upper = String::toUpperCase;</code> — <code>s -&gt; s.toUpperCase()</code> ka chhota roop. Method abhi nahi chala.</li><li><code>Function&lt;String, Integer&gt; len = String::length;</code> — <code>s -&gt; s.length()</code> ka chhota roop.</li><li><code>Consumer&lt;String&gt; show = System.out::println;</code> — <code>System.out</code> pakka object hai. Uska <code>println</code> method diya.</li><li><code>Supplier&lt;StringBuilder&gt; make = StringBuilder::new;</code> — naya <code>StringBuilder</code> banane wala kaam diya.</li><li><code>System.out.println(upper.apply(&quot;java&quot;));</code> — <code>&quot;java&quot;</code> par <code>toUpperCase()</code> chala, <code>JAVA</code> print hua.</li><li><code>System.out.println(len.apply(&quot;Java&quot;));</code> — <code>&quot;Java&quot;</code> ki length 4 hai, <code>4</code> print hua.</li><li><code>show.accept(&quot;Hi&quot;);</code> — <code>Hi</code> print hua.</li><li><code>System.out.println(make.get().length());</code> — <code>get()</code> ne khali <code>StringBuilder</code> banaya. Khali ki length 0 hai, isliye <code>0</code> print hua.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>s -&gt; s == null ? &quot;&quot; : s.trim()</code> ko method reference me badal sakte hain?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Haan, <code>String::trim</code></button><button type="button" class="check__opt" data-check-opt data-correct="1">Nahi, isme extra null check hai</button><button type="button" class="check__opt" data-check-opt>Haan, <code>String::new</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Method reference sirf ek method bulata hai. Null check extra kaam hai, isliye lambda hi rahega.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Null check ya <code>+ 1</code> jaisa extra logic hone par bhi zabardasti <code>::</code> lagane ki koshish karna; aise mein seedha lambda likhna zyada saaf hota hai.</li><li><code>Consumer&lt;String&gt;</code> (<code>void</code>) wali jagah <code>String::length</code> (<code>int</code> return) pass karne par compile error ki umeed karna—yeh actually <strong>compile ho jaata hai</strong>, aur Java return value ko discard kar deta hai.</li><li>Yeh maan lena ki <code>forEach(System.out::println)</code> elements ko sort karta hai ya har jagah order guarantee karta hai; <code>Collection.forEach</code> collection ke apne iteration order mein chalta hai (<code>ArrayList</code> insertion order rakhta hai, <code>HashSet</code> nahi), jabki <code>Stream.forEach</code> mein encounter-order guarantee nahi hoti (stream par order chahiye ho to <code>forEachOrdered</code> use karein).</li><li><code>::</code> ko runtime reflection samajhna; compiler compile time par hi method reference ko resolve aur type-check kar deta hai.</li></ul>
+<ul><li><code>String::toUpperCase()</code> likhna. <code>::</code> ke baad <code>()</code> nahi lagta. Sirf naam likho: <code>String::toUpperCase</code>.</li><li>Har lambda ko <code>::</code> me badalna. Extra kaam ho to lambda saaf padhta hai.</li><li>Samajhna ki method turant chal gaya. Nahi chalta. Woh <code>apply</code> ya <code>accept</code> par chalta hai.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Method reference (<code>::</code>) ek aise lambda ka shorthand hai jo sirf ek maujood method invoke karta hai.</li><li>Iske chaar forms hain: static (<code>Integer::sum</code>), bound instance (<code>System.out::println</code>), unbound instance (<code>String::length</code>), aur constructor (<code>Card::new</code>).</li><li>Compiler method ki maujoodgi aur compatible signature compile time par check karta hai (<code>void</code> target jaise <code>Consumer&lt;String&gt;</code> par return value discard karna bhi valid hai).</li><li>Jab bhi null checks, transformations, ya multiple statements chahiye hon tab lambda use karein.</li><li><code>Collection.forEach</code> underlying collection ka iteration order follow karta hai (<code>ArrayList</code> insertion order rakhta hai), jabki <code>Stream.forEach</code> encounter order guarantee nahi karta (order chahiye to <code>forEachOrdered</code> use karein).</li></ul>
+<ul><li>Method reference bane hue method ko lambda ki jagah deta hai.</li><li>Isme <code>::</code> lagta hai aur <code>()</code> nahi lagta.</li><li>Chaar roop hain: static, bandha object, khula object, constructor.</li><li><code>String::length</code> me input hi object hai.</li><li>Extra kaam ho to lambda use karo.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../streams/"><strong>Streams</strong></a> — Stream by default source ko mutate kiye bina lazy intermediate operations (filter, map) aur ek terminal operation (reduce, collect) se collections process karta hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>Function&lt;String, Integer&gt; len = String::length;</code> ke saath <code>len.apply(&quot;Meera&quot;)</code> kya print karega?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>5</code>.</p></div></details>
-<ol start="2"><li>Ek <code>ArrayList</code> mein <code>&quot;Aman&quot;</code> aur phir <code>&quot;Meera&quot;</code> add hota hai, aur <code>forEach(System.out::println)</code> call hota hai. Dono output lines kya hongi?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>Aman</code> aur uske baad <code>Meera</code>.</p></div></details>
+<ol><li>Khud try karo: <code>Function&lt;String, Integer&gt; toNumber = Integer::parseInt;</code> banao. <code>toNumber.apply(&quot;42&quot;) + 8</code> print karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyMethodRef.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Function;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyMethodRef {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Function&lt;String, Integer&gt; toNumber = Integer::parseInt;
+        System.out.println(toNumber.apply(<span class="tok-s">&quot;42&quot;</span>) + <span class="tok-n">8</span>);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>50</code></pre></figure>
+<p><code>Integer::parseInt</code> ne <code>&quot;42&quot;</code> ko number 42 banaya. 42 + 8 = 50 print hua.</p></div></details>
 <aside class="fix" data-fix data-expected="MEERA" data-why="`String.toUpperCase()` turant method call karne ki koshish karta hai aur compile fail hota hai, jabki `String::toUpperCase` `Function&lt;String, String&gt;` reference deta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Method call syntax ko sahi method reference mein badlo taaki <code>&quot;meera&quot;</code> uppercase hokar <code>MEERA</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>MEERA</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden>Method reference mein dot aur parentheses nahi lagte; <code>String.toUpperCase()</code> ki jagah <code>String::toUpperCase</code> likho.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Function;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FixMethodRef {
@@ -226,12 +254,9 @@ Meera</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Method reference kya hai?</summary><div class="qa__a prose"><p>Yeh ek aise lambda ka compact syntax (<code>Owner::method</code>) hai jo sirf ek maujood method call karta hai—jaise <code>s -&gt; s.length()</code> ke bajaye <code>String::length</code>.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Method references ki chaar forms kaun si hain?</summary><div class="qa__a prose"><p>Static (<code>Integer::sum</code>), bound instance (<code>System.out::println</code>—receiver pehle se fixed), unbound instance (<code>String::length</code>—pehla argument receiver banta hai), aur constructor (<code>Card::new</code>).</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Lambda method reference se behtar kab hota hai?</summary><div class="qa__a prose"><p>Jab bhi aapko ek single direct call se zyada kaam karna ho—jaise null checks (<code>s -&gt; s == null ? 0 : s.length()</code>), extra math, ya return karne se pehle logging.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Kya method reference runtime reflection use karta hai?</summary><div class="qa__a prose"><p>Nahi. Compiler compile time par target method ko resolve aur type-check karta hai, aur lambda jaisi hi functional interface implementation generate karta hai.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Method reference ke char roop hote hain: static (<code>Integer::sum</code>), bound object (<code>obj::method</code>), unbound type (<code>String::length</code>), aur constructor (<code>ArrayList::new</code>).&quot;</li><li>&quot;Jab lambda bina kuch badle seedha ek existing method ko call kar raha ho, tabhi <code>::</code> lagana code ko saaf banata hai.&quot;</li><li>&quot;<code>Consumer&lt;String&gt;</code> jahan <code>void</code> maangta hai wahan <code>String::length</code> bhi compile ho jaata hai—uska return value bas discard kar diya jaata hai.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>Method reference kya hai?</summary><div class="qa__a prose"><p>Bane hue method ko lambda ki jagah dene ka chhota tareeka hai. <code>s -&gt; s.length()</code> ki jagah <code>String::length</code> likhte hain.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Method reference ke chaar roop kaun se hain?</summary><div class="qa__a prose"><p>Static method jaise <code>Integer::parseInt</code>, bandha object jaise <code>System.out::println</code>, khula object jaise <code>String::length</code>, aur constructor jaise <code>StringBuilder::new</code>.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Lambda kab method reference se saaf hai?</summary><div class="qa__a prose"><p>Jab beech me extra kaam ho, jaise null check ya <code>+ 1</code>. Method reference sirf ek method bula sakta hai.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../functional-interfaces/"><span>Pichla</span><strong>Functional interfaces</strong></a><a class="pager__next" href="../streams/"><span>Agla</span><strong>Streams</strong></a></nav>
     </div>
@@ -239,7 +264,7 @@ Meera</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 42 of 68</p>
       <p class="lede">A method reference (::) is shorthand for a lambda that does nothing except call one existing method.</p>
       <ul class="meta">
-        <li>5 min read</li>
+        <li>4 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=method-reference">method-reference</a> <a class="tag" href="../../../search/?tag=lambda">lambda</a></li>
       </ul>
@@ -264,75 +289,63 @@ Meera</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-tracing-the-four-forms-of">Tracing the four forms of <code>::</code></a></li><li><a href="#en-method-reference-vs-lambda">Method reference vs. lambda</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>When a known person can do a job, you just say &quot;ask Ravi&quot; instead of explaining the whole task. A method reference is that name: instead of wrapping an existing method inside a lambda, you simply point to it by name.</p>
-<p>Look closely at <code>text -&gt; text.length()</code>. You are inventing a parameter name (<code>text</code>) only to immediately call <code>.length()</code> on it and do nothing else. That extra parameter adds noise without adding any new logic.</p>
-<p>When a lambda is just a thin wrapper around a single existing method—like calling <code>s.length()</code> (<code>String::length</code>), <code>Integer.sum(...)</code>, or <code>System.out.println(...)</code> inside a stream—Java lets you point straight at that method with <code>::</code> (<code>String::length</code>).</p>
+<p>A lambda often only calls one already-made method, like <code>s -&gt; s.toUpperCase()</code>. There is no need to write that much. In a method reference, only the name of the method is given: <code>String::toUpperCase</code>. The work is the same, the writing is shorter.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>A lambda is a short method, like <code>s -&gt; s.length()</code>.</li><li><code>Predicate</code>, <code>Function</code>, <code>Consumer</code>, <code>Supplier</code> are one-work interfaces. Their methods are <code>test</code>, <code>apply</code>, <code>accept</code>, <code>get</code>.</li><li>A static method is called by the class name, like <code>Integer.parseInt(&quot;42&quot;)</code>.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>A <strong>method reference</strong> (<code>Owner::method</code>) is shorthand for a lambda whose entire body is a single call to an existing method.</p>
-<p>There is no runtime magic or reflection here: the compiler resolves the target method and checks that its parameter list and return type are compatible with the functional interface's single abstract method (for a <code>void</code> target like <code>Consumer&lt;String&gt;</code>, a value-returning method such as <code>String::length</code> still compiles and its return value is discarded) at <strong>compile time</strong>. Method references come in four forms: <strong>static</strong> (<code>Integer::sum</code>), <strong>bound instance</strong> (<code>System.out::println</code>), <strong>unbound instance</strong> (<code>String::length</code>), and <strong>constructor</strong> (<code>Card::new</code>).</p>
+<p>A method reference is the short way to give an already-made method in place of a lambda. It has <code>::</code> in it. The method does not run now. It runs later, when a method like <code>apply</code> or <code>accept</code> is called.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-tracing-the-four-forms-of"><a href="#en-tracing-the-four-forms-of" tabindex="-1">Tracing the four forms of <code>::</code></a></h3>
-<p>When you read <code>Owner::method</code>, look at what sits on the left of <code>::</code>. That tells you where the receiver object comes from:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Integer::sum          <span class="tok-c">// static:        (a, b) -&gt; Integer.sum(a, b)</span>
-System.out::println   <span class="tok-c">// bound:         x -&gt; System.out.println(x)  (receiver fixed)</span>
-String::length        <span class="tok-c">// unbound:       s -&gt; s.length()             (first arg is receiver)</span>
-ArrayList::<span class="tok-k">new</span>        <span class="tok-c">// constructor:   () -&gt; new ArrayList&lt;&gt;()</span></code></pre></figure>
-<p>Notice the difference between <strong>bound</strong> and <strong>unbound</strong> instance references—this is where most people trip up at first. In <code>System.out::println</code>, <code>System.out</code> is already an existing object, so the lambda's argument <code>x</code> is passed into <code>println(x)</code>. In <code>String::length</code>, <code>String</code> is a class name, not an object; there is no <code>String</code> yet, so the first argument passed to the functional interface (<code>&quot;Meera&quot;</code>) becomes the receiver on which <code>.length()</code> is called.</p>
-<h3 id="en-method-reference-vs-lambda"><a href="#en-method-reference-vs-lambda" tabindex="-1">Method reference vs. lambda</a></h3>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Method reference</th><th scope="col">Lambda</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Pointer to one existing method</td><td>Inline function body</td></tr><tr><th scope="row">Syntax</th><td><code>String::length</code></td><td><code>text -&gt; text.length()</code></td></tr><tr><th scope="row">When to use</th><td>Single direct method call</td><td>Null checks, math, or multiple steps</td></tr><tr><th scope="row">Common pitfall</th><td>Forcing <code>::</code> when extra logic is needed</td><td>Writing <code>x -&gt; System.out.println(x)</code></td></tr></tbody></table></div>
-<p>Use <code>::</code> whenever the lambda forwards its arguments straight into one method without touching them. The moment you need a null check, an offset like <code>+ 1</code>, or a second statement (<code>s -&gt; s == null ? 0 : s.length()</code>), write a regular lambda instead of forcing a helper method just to use <code>::</code>.</p>
-<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What is the method reference equivalent of <code>s -&gt; System.out.println(s)</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>System.out::print</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>System.out::println</code></button><button type="button" class="check__opt" data-check-opt><code>println::System.out</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">When a lambda simply forwards its argument to an existing method, <code>instance::methodName</code> replaces it cleanly.</span></p></aside>
+<p>There are four forms of a method reference:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Form</th><th scope="col">Example</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">Static method</th><td><code>Integer::parseInt</code></td><td>Static method of a class</td></tr><tr><th scope="row">Bound object</th><td><code>System.out::println</code></td><td>Method of one fixed object</td></tr><tr><th scope="row">Unbound object</th><td><code>String::length</code></td><td>The first input itself is the object</td></tr><tr><th scope="row">Constructor</th><td><code>StringBuilder::new</code></td><td>Make a new object</td></tr></tbody></table></div>
+<p>The unbound object form confuses the most. In <code>String::length</code>, no object is fixed beforehand. The <code>String</code> that comes in input, <code>length()</code> will run on that same one. That means <code>s -&gt; s.length()</code> and <code>String::length</code> are the same work.</p>
+<p>A method reference will work only when the input and output of the method match the lambda. If there is extra work in between, like a null check or <code>+ 1</code>, then a lambda will stay clear. There <code>::</code> will not work.</p>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">After <code>Function&lt;String, Integer&gt; len = String::length;</code>, what does <code>len.apply(&quot;Java&quot;)</code> give?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Compile error</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>4</code></button><button type="button" class="check__opt" data-check-opt><code>0</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">The input <code>&quot;Java&quot;</code> itself is the object on which <code>length()</code> runs. The length is 4.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, use <code>String::length</code> (unbound instance) and <code>System.out::println</code> (bound instance).</p>
-<figure class="code code--runnable"><figcaption><span>RefUse.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<p>Now look at the full program. Three forms are used together.</p>
+<figure class="code code--runnable"><figcaption><span>MethodRefDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Consumer;
 <span class="tok-k">import</span> java.util.function.Function;
+<span class="tok-k">import</span> java.util.function.Supplier;
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> RefUse {
+<span class="tok-k">public</span> <span class="tok-k">class</span> MethodRefDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// String::length is the method, not a new class</span>
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Function&lt;String, String&gt; upper = String::toUpperCase;
         Function&lt;String, Integer&gt; len = String::length;
-        System.out.println(len.apply(<span class="tok-s">&quot;Meera&quot;</span>));
-        ArrayList&lt;String&gt; names = <span class="tok-k">new</span> ArrayList&lt;String&gt;();
-        names.add(<span class="tok-s">&quot;Aman&quot;</span>);
-        names.add(<span class="tok-s">&quot;Meera&quot;</span>);
-        names.forEach(System.out::println);
+        Consumer&lt;String&gt; show = System.out::println;
+        Supplier&lt;StringBuilder&gt; make = StringBuilder::<span class="tok-k">new</span>;
+        System.out.println(upper.apply(<span class="tok-s">&quot;java&quot;</span>));
+        System.out.println(len.apply(<span class="tok-s">&quot;Java&quot;</span>));
+        show.accept(<span class="tok-s">&quot;Hi&quot;</span>);
+        System.out.println(make.get().length());
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>5
-Aman
-Meera</code></pre></figure>
-<ul><li><code>names</code> is an <code>ArrayList</code>, so <code>forEach(System.out::println)</code> visits <code>&quot;Aman&quot;</code> then <code>&quot;Meera&quot;</code> in insertion order.</li></ul>
-<p>Next, pass both arguments into a static method reference (<code>Integer::sum</code>).</p>
-<figure class="code code--runnable"><figcaption><span>SumRef.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SumRef {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// static method, both numbers arrive as arguments</span>
-        Add add = Integer::sum;
-        System.out.println(add.apply(<span class="tok-n">40</span>, <span class="tok-n">10</span>));
-    }
-}
-
-<span class="tok-k">interface</span> Add {
-    <span class="tok-k">int</span> apply(<span class="tok-k">int</span> left, <span class="tok-k">int</span> right);
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>50</code></pre></figure>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p><code>String::length</code> is applied to <code>&quot;Aman&quot;</code>. What integer does <code>apply(&quot;Aman&quot;)</code> return?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>4</code>. <code>&quot;Aman&quot;</code> is passed as the receiver to <code>&quot;Aman&quot;.length()</code>.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Which functional interface matches the constructor reference <code>ArrayList::new</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>Consumer&lt;ArrayList&gt;</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>Supplier&lt;ArrayList&gt;</code></button><button type="button" class="check__opt" data-check-opt><code>Predicate&lt;ArrayList&gt;</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">A no-arg constructor takes no input and produces a new object, matching <code>Supplier.get()</code>.</span></p></aside>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>JAVA
+4
+Hi
+0</code></pre></figure>
+<p>What each line means:</p>
+<ul><li>The three <code>import</code> lines bring <code>Consumer</code>, <code>Function</code>, and <code>Supplier</code>.</li><li><code>Function&lt;String, String&gt; upper = String::toUpperCase;</code> — the short form of <code>s -&gt; s.toUpperCase()</code>. The method has not run yet.</li><li><code>Function&lt;String, Integer&gt; len = String::length;</code> — the short form of <code>s -&gt; s.length()</code>.</li><li><code>Consumer&lt;String&gt; show = System.out::println;</code> — <code>System.out</code> is a fixed object. Its <code>println</code> method is given.</li><li><code>Supplier&lt;StringBuilder&gt; make = StringBuilder::new;</code> — the work of making a new <code>StringBuilder</code> is given.</li><li><code>System.out.println(upper.apply(&quot;java&quot;));</code> — <code>toUpperCase()</code> ran on <code>&quot;java&quot;</code>, <code>JAVA</code> printed.</li><li><code>System.out.println(len.apply(&quot;Java&quot;));</code> — the length of <code>&quot;Java&quot;</code> is 4, <code>4</code> printed.</li><li><code>show.accept(&quot;Hi&quot;);</code> — <code>Hi</code> printed.</li><li><code>System.out.println(make.get().length());</code> — <code>get()</code> made an empty <code>StringBuilder</code>. The length of empty is 0, so <code>0</code> printed.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Can <code>s -&gt; s == null ? &quot;&quot; : s.trim()</code> be changed into a method reference?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Yes, <code>String::trim</code></button><button type="button" class="check__opt" data-check-opt data-correct="1">No, it has an extra null check</button><button type="button" class="check__opt" data-check-opt>Yes, <code>String::new</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">A method reference only calls one method. A null check is extra work, so the lambda will stay.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Forcing <code>::</code> when you actually need extra logic like a null check or <code>+ 1</code>; a plain lambda is cleaner than inventing a throwaway wrapper method.</li><li>Expecting <code>String::length</code> (returns <code>int</code>) to fail when passed to <code>Consumer&lt;String&gt;</code> (<code>void</code>)—it actually <strong>compiles</strong>, and Java simply discards the returned <code>int</code> value.</li><li>Assuming <code>forEach(System.out::println)</code> sorts elements or guarantees order everywhere; <code>Collection.forEach</code> walks the collection's own iteration order (<code>ArrayList</code> keeps insertion order, <code>HashSet</code> does not), whereas <code>Stream.forEach</code> has no encounter-order guarantee (use <code>forEachOrdered</code> on streams when order matters).</li><li>Thinking <code>::</code> uses runtime reflection; the compiler resolves and type-checks method references at compile time just like lambdas.</li></ul>
+<ul><li>Writing <code>String::toUpperCase()</code>. After <code>::</code>, <code>()</code> does not come. Write only the name: <code>String::toUpperCase</code>.</li><li>Changing every lambda into <code>::</code>. If there is extra work, a lambda reads clear.</li><li>Thinking that the method ran at once. It does not run. It runs on <code>apply</code> or <code>accept</code>.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li>A method reference (<code>::</code>) is shorthand for a lambda that only invokes one existing method.</li><li>Four forms exist: static (<code>Integer::sum</code>), bound instance (<code>System.out::println</code>), unbound instance (<code>String::length</code>), and constructor (<code>Card::new</code>).</li><li>The compiler checks method existence and compatible signature at compile time (including discarding a return value when targeting a <code>void</code> method like <code>Consumer&lt;String&gt;</code>).</li><li>Fall back to a lambda whenever you need null checks, transformations, or multiple statements.</li><li><code>Collection.forEach</code> follows the collection's iteration order (<code>ArrayList</code> keeps insertion order), while <code>Stream.forEach</code> does not guarantee encounter order (use <code>forEachOrdered</code> if order matters).</li></ul>
+<ul><li>A method reference gives an already-made method in place of a lambda.</li><li>It has <code>::</code> in it and <code>()</code> does not come.</li><li>There are four forms: static, bound object, unbound object, constructor.</li><li>In <code>String::length</code>, the input itself is the object.</li><li>If there is extra work, use a lambda.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../streams/"><strong>Streams</strong></a> — A Stream processes collections via lazy intermediate operations (filter, map) and one terminal operation (reduce, collect), leaving the source unmutated by default.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>With <code>Function&lt;String, Integer&gt; len = String::length;</code>, what does <code>len.apply(&quot;Meera&quot;)</code> print?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>5</code>.</p></div></details>
-<ol start="2"><li>An <code>ArrayList</code> adds <code>&quot;Aman&quot;</code> then <code>&quot;Meera&quot;</code>, and calls <code>forEach(System.out::println)</code>. What are the two output lines?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>Aman</code> followed by <code>Meera</code>.</p></div></details>
+<ol><li>Try it yourself: make <code>Function&lt;String, Integer&gt; toNumber = Integer::parseInt;</code>. Print <code>toNumber.apply(&quot;42&quot;) + 8</code>.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyMethodRef.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Function;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyMethodRef {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Function&lt;String, Integer&gt; toNumber = Integer::parseInt;
+        System.out.println(toNumber.apply(<span class="tok-s">&quot;42&quot;</span>) + <span class="tok-n">8</span>);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>50</code></pre></figure>
+<p><code>Integer::parseInt</code> made <code>&quot;42&quot;</code> into the number 42. 42 + 8 = 50 printed.</p></div></details>
 <aside class="fix" data-fix data-expected="MEERA" data-why="`String.toUpperCase()` tries to invoke an instance method immediately on the class and fails to compile, whereas `String::toUpperCase` passes the method as a `Function`."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Replace the broken method call syntax with a valid method reference so <code>MEERA</code> prints.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>MEERA</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Method references use <code>::</code> without parentheses; change <code>String.toUpperCase()</code> to <code>String::toUpperCase</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Function;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FixMethodRef {
@@ -342,12 +355,9 @@ Meera</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>What is a method reference?</summary><div class="qa__a prose"><p>It is a compact syntax (<code>Owner::method</code>) for a lambda that does nothing but call one existing method—such as <code>String::length</code> instead of <code>s -&gt; s.length()</code>.</p></div></details>
-<details class="note qa" id="en-q2"><summary>What are the four forms of method references?</summary><div class="qa__a prose"><p>Static (<code>Integer::sum</code>), bound instance (<code>System.out::println</code>—receiver already fixed), unbound instance (<code>String::length</code>—first argument becomes receiver), and constructor (<code>Card::new</code>).</p></div></details>
-<details class="note qa" id="en-q3"><summary>When is a lambda better than a method reference?</summary><div class="qa__a prose"><p>Whenever you need more than a single direct call—such as null checks (<code>s -&gt; s == null ? 0 : s.length()</code>), extra math, or logging before returning.</p></div></details>
-<details class="note qa" id="en-q4"><summary>Does a method reference use runtime reflection?</summary><div class="qa__a prose"><p>No. The compiler resolves and type-checks the target method at compile time, generating the same functional interface implementation as a lambda.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;Java has four method-reference forms: static (<code>Integer::sum</code>), bound instance (<code>prefix::concat</code>), unbound instance (<code>String::length</code>), and constructor (<code>ArrayList::new</code>).&quot;</li><li>&quot;Use a method reference only when a lambda simply forwards its parameters unchanged to one existing method.&quot;</li><li>&quot;A method returning a value, such as <code>String::length</code>, can legally match a <code>void</code>-returning target like <code>Consumer&lt;String&gt;</code>—Java simply discards the return value.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>What is a method reference?</summary><div class="qa__a prose"><p>It is the short way to give an already-made method in place of a lambda. In place of <code>s -&gt; s.length()</code>, we write <code>String::length</code>.</p></div></details>
+<details class="note qa" id="en-q2"><summary>What are the four forms of a method reference?</summary><div class="qa__a prose"><p>Static method like <code>Integer::parseInt</code>, bound object like <code>System.out::println</code>, unbound object like <code>String::length</code>, and constructor like <code>StringBuilder::new</code>.</p></div></details>
+<details class="note qa" id="en-q3"><summary>When is a lambda clearer than a method reference?</summary><div class="qa__a prose"><p>When there is extra work in between, like a null check or <code>+ 1</code>. A method reference can only call one method.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../functional-interfaces/"><span>Previous</span><strong>Functional Interfaces</strong></a><a class="pager__next" href="../streams/"><span>Next</span><strong>Streams</strong></a></nav>
     </div>
@@ -376,6 +386,6 @@ Meera</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

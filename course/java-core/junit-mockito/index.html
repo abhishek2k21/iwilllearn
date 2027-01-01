@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,50 @@
     </div>
       <h1><span class="lang-hi">JUnit aur Mockito</span><span class="lang-en">JUnit and Mockito</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">Dependency mock hoti hai, test wali class asli rehti hai. Assert result check karta hai.</span><span class="lang-en">The dependency is mocked; the class under test stays real. Assert checks the result.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">FeeService ka test hai. Kise mock karna chahiye?</span><span class="lang-en">It is a test of FeeService. Who should be mocked?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">FeeService ko</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">Gateway dependency ko</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Dono ko</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">FeeService</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">The Gateway dependency</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Both</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">Jis class ka test hai woh asli chalegi. Uske neeche wali dependency nakli hogi.</span>
+          <span class="lang-en">The class whose test it is will run real. The dependency below it will be fake.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-junit-mockito" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">JUnit/Mockito: Nakli Gateway, Asli Service</span><span class="lang-en">JUnit/Mockito: Fake Gateway, Real Service</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code>FeeService service = <span class="tok-k">new</span> FeeService(<span class="tok-k">new</span> StubGateway());</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>String result = service.pay(<span class="tok-n">500</span>);</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code><span class="tok-k">if</span> (<span class="tok-s">&quot;charged:500&quot;</span>.equals(result)) {</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>  System.out.println(<span class="tok-s">&quot;PASS&quot;</span>);</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>}</code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-junit-mockito","kind":"array","steps":[{"line":1,"items":["FeeService asli","StubGateway nakli"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"test wali","1":"mock jaisa"},"hi":"Arrange: asli service bani, gateway nakli diya. Asli paisa nahi katega.","en":"Arrange: the real service was made; a fake gateway was given. Real money will not be cut."},{"line":2,"items":["FeeService","gateway.charge(500)","result=?"],"active":[1],"done":[],"dim":[],"pointers":{"1":"Act"},"hi":"Act: service.pay(500) chala aur gateway ko bulaaya.","en":"Act: service.pay(500) ran and called the gateway."},{"line":2,"items":["FeeService","charged:500","result=charged:500"],"active":[2],"done":[1],"dim":[],"pointers":{"2":"result"},"hi":"Nakli gateway ne tay jawab diya: charged:500.","en":"The fake gateway gave the fixed answer: charged:500."},{"line":3,"items":["expected charged:500","actual charged:500"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"expected","1":"actual"},"hi":"Assert: expected aur actual equals se mile. Letters compare hue.","en":"Assert: expected and actual matched by equals. Letters were compared."},{"line":4,"items":["PASS"],"active":[],"done":[0],"dim":[],"pointers":{"0":"output"},"hi":"Output: PASS. JUnit me yahi kaam assertEquals(expected, actual) karta hai.","en":"Output: PASS. In JUnit, assertEquals(expected, actual) does this same work."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 67 of 68</p>
       <p class="lede">JUnit @Test assertions se return values aur exceptions verify karta hai; Mockito bina asli side effects ke dependencies stub aur calls verify karta hai.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=junit">junit</a> <a class="tag" href="../../../search/?tag=mockito">mockito</a> <a class="tag" href="../../../search/?tag=test">test</a></li>
       </ul>
@@ -148,164 +187,94 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-aaa-pattern-junit-assertions-aur-assertthrows-lambda">AAA pattern, JUnit assertions, aur <code>assertThrows</code> lambda</a></li><li><a href="#hi-mockito-ke-mock-strict-stubs-verify-aur-spy-ko-trace-karein">Mockito ke <code>@Mock</code>, strict stubs, <code>verify</code>, aur <code>spy</code> ko trace karein</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Asli match se pehle team practice match khelti hai, aur kabhi-kabhi saamne nakli khiladi khade karke ek hi shot baar-baar aazmaya jaata hai. JUnit wahi practice match hai jo har badlav par dobara chalta hai, aur Mockito woh nakli khiladi hai jo asli dependency ki jagah khada hota hai.</p>
-<p>Shuruat mein hum sab &quot;testing&quot; ke naam par <code>main</code> chala kar console mein <code>System.out.println</code> dekh lete hain. Par jaise hi project mein 15–20 classes aati hain, har chhote change ke baad haath se 50 edge cases check karna namumkin ho jaata hai. Aur socho agar aapka method asli email bhejta ho, payment card charge karta ho, ya live database hit karta ho—har test run par woh sab chalana bilkul nahi chahenge.</p>
-<p>JUnit aapko har commit par milliseconds mein chalne wale automated pass/fail checks deta hai, aur Mockito un slow ya side-effect karne wali dependencies ko controllable fakes se replace kar deta hai.</p>
+<p>Har badlaav ke baad haath se print dekh kar check karna mushkil hai. Aur kuch code asli paisa kaatta hai ya email bhejta hai; test me woh asli kaam nahi chalana chahiye. JUnit test chalata aur result check karta hai. Mockito asli dependency ki jagah nakli khada kar deta hai.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li>Method ko value de kar uska result milta hai.</li><li><code>interface</code> method ke naam ka rule hai; asli kaam class likhti hai.</li><li><code>equals</code> string ke letters compare karta hai.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong>JUnit 5</strong> (<code>junit-jupiter</code>) Java ka standard unit-testing framework hai, aur <strong>Mockito</strong> (<code>mockito-junit-jupiter</code>) ek mocking library hai jo fake test doubles (<strong>mocks</strong>) banati hai.</p>
-<p>Aap test methods par <strong><code>@Test</code></strong> lagate ho, return values <strong><code>assertEquals(expected, actual)</code></strong> se check karte ho, aur exceptions <strong><code>assertThrows(ExceptionClass, lambda)</code></strong> se. Jab koi class <code>Mailer</code> jaisi external dependency par depend kare, to <strong><code>@Mock</code></strong> aur <strong><code>@ExtendWith(MockitoExtension.class)</code></strong> ek fake object inject karte hain jahan <strong><code>when(...).thenReturn(...)</code></strong> return values set karta hai aur <strong><code>verify(...)</code></strong> check karta hai ki method call hua ya nahi.</p>
+<p>JUnit Java ka test framework hai. Framework matlab taiyaar dhancha. Test ek chhota method hai jo code chalata hai aur check karta hai ki result sahi hai ya nahi. Mockito ek library hai jo nakli object banati hai, jise mock kehte hain. Mock asli kaam nahi karta; hum use batate hain ki kya jawab dena hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-aaa-pattern-junit-assertions-aur-assertthrows-lambda"><a href="#hi-aaa-pattern-junit-assertions-aur-assertthrows-lambda" tabindex="-1">AAA pattern, JUnit assertions, aur <code>assertThrows</code> lambda</a></h3>
-<p>Har unit test ko <strong>AAA (Arrange–Act–Assert)</strong> pattern mein likho: <strong>Arrange</strong> mein inputs aur stubs set karo, <strong>Act</strong> mein test hone wali method call karo, aur <strong>Assert</strong> mein return value ya interaction verify karo. Is teen-step structure se test failures mahinon baad bhi turant samajh aa jaati hain.</p>
-<p><code>assertEquals(4, 2 + 2)</code> mein argument order par dhyaan do: <strong>expected</strong> value hamesha pehle aati hai aur <strong>actual</strong> expression baad mein. Agar aapne inhe palat diya aur test fail hua, to JUnit ulta message dikhayega (<code>&quot;expected: &lt;5&gt; but was: &lt;4&gt;&quot;</code>), aur aap galat bug dhoondhne lagoge.</p>
-<p>Exception check karne ke liye <code>Executable</code> lambda pass karna zaroori hai: <code>assertThrows(IllegalArgumentException.class, () -&gt; fee(0))</code>. Lambda kyun? Kyunki <code>assertThrows</code> ka doosra parameter <code>Executable</code> functional interface maangta hai (<code>void execute() throws Throwable</code>). Bina <code>() -&gt;</code> ke seedha <code>assertThrows(IllegalArgumentException.class, fee(0))</code> likhne par code <strong>compile hi nahi hota</strong> (type mismatch error aata hai, kyunki Java ko <code>Executable</code> chahiye, <code>fee(0)</code> ka <code>int</code> ya <code>void</code> return type nahi).</p>
-<h3 id="hi-mockito-ke-mock-strict-stubs-verify-aur-spy-ko-trace-karein"><a href="#hi-mockito-ke-mock-strict-stubs-verify-aur-spy-ko-trace-karein" tabindex="-1">Mockito ke <code>@Mock</code>, strict stubs, <code>verify</code>, aur <code>spy</code> ko trace karein</a></h3>
-<p>Sirf <code>@Mock Mailer mailer;</code> likhna kaafi nahi hai—<code>@Mock</code> bas ek marker hai, iske bina <code>mailer</code> <code>null</code> rehta hai aur <code>NullPointerException</code> aata hai. Test class par <code>@ExtendWith(MockitoExtension.class)</code> lagane se har <code>@Test</code> se pehle saare <code>@Mock</code> fields initialize hote hain <strong>aur</strong> default mein <strong>strict stubbing</strong> chalu rehti hai: agar aapne koi <code>when(...)</code> stub likha jo test mein kabhi use hi nahi hua, to Mockito <code>UnnecessaryStubbingException</code> throw karta hai, aur agar stubbed method ko alag arguments se call kiya jaaye, to <code>PotentialStubbingProblem</code> aata hai—taaki dead ya mismatched stubs bugs na chhupayein.</p>
-<p>Test doubles taiyaar hone ke baad sahi tool chunein:</p>
-<ul><li><strong><code>when(...).thenReturn(...)</code> se stubbing:</strong> <code>@Mock</code> ki value-returning methods, jaise <code>when(mailer.fee()).thenReturn(40)</code>, ka jawab pehle se tay karein. Unstubbed methods smart defaults deti hain (numbers ke liye <code>0</code>, <code>boolean</code> ke liye <code>false</code>, <code>List</code>/<code>Set</code>/<code>Map</code> ke liye empty collections, <code>Optional</code> ke liye <code>Optional.empty()</code>, aur baaki objects ke liye <code>null</code>).</li><li><strong><code>verify(...)</code> se verification:</strong> <code>send</code> <code>void</code> return karta hai isliye <code>when(mailer.send(&quot;Meera&quot;))</code> nahi chalega. <strong>Act</strong> mein call chalne dein aur <strong>Assert</strong> mein <code>verify(mailer).send(&quot;Meera&quot;)</code> check karein.</li><li><strong><code>Mockito.spy(...)</code> se partial mocking:</strong> <code>@Mock</code> har method fake karta hai, jabki <strong><code>spy</code></strong> ek asli object ko wrap karta hai taaki unstubbed methods asli code chalayein. Spy ko stub karte waqt <code>when(spy.baseFee()).thenReturn(10)</code> ke bajay <strong><code>doReturn(10).when(spy).baseFee()</code></strong> use karein—kyunki <code>when(spy.baseFee())</code> mein Java pehle <em>asli</em> <code>baseFee()</code> chala deta hai (jisse side effect ya exception aa sakti hai), jabki <code>doReturn(...).when(spy)</code> bina asli method chalaye safely stub karta hai.</li></ul>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">JUnit assertion</th><th scope="col">Mockito mock</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Return value ya thrown exception verify karta hai</td><td>Fake dependency jo calls record karti hai</td></tr><tr><th scope="row">Syntax</th><td><code>@Test</code>, <code>assertEquals</code>, <code>assertThrows</code></td><td><code>@Mock</code>, <code>when().thenReturn()</code>, <code>verify()</code></td></tr><tr><th scope="row">Kab use karo</th><td>Pure logic aur validation rules test karne mein</td><td>External side effects (email, DB, API) isolate karne mein</td></tr><tr><th scope="row">Common pitfall</th><td>Expected aur actual arguments swap karna</td><td><code>void</code> method par <code>when()</code> lagana, ya <code>MockitoExtension</code> bhoolna</td></tr></tbody></table></div>
-<p>Pure calculations aur validation rules ke liye sirf JUnit assertions kaafi hain; jab test ki jaane wali class bahar ke collaborators (email, DB, HTTP) se baat kare tab Mockito mocks lagayein.</p>
-<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Unit test mein <code>Mockito.mock(PaymentRepo.class)</code> use karne ka main purpose kya hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Asli database start karna</button><button type="button" class="check__opt" data-check-opt data-correct="1">Real dependency ko fake/controlled object se replace karke sirf target service ka logic isolate karke test karna</button><button type="button" class="check__opt" data-check-opt>Code ko production mein deploy karna</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Mocking external I/O (DB, HTTP) ko hata kar unit tests ko fast aur deterministic banati hai.</span></p></aside>
+<p>Test teen hisse me likhte hain: Arrange, Act, Assert. Ise AAA pattern kehte hain. Arrange matlab taiyaari, Act matlab asli kaam chalana, Assert matlab result check karna. JUnit me test method par <code>@Test</code> lagta hai. <code>@</code> wala nishan annotation hai: Java ko di gayi khaas jaankari. <code>assertEquals(expected, actual)</code> me pehle ummeed wali value, phir asli value. Order ulta karne se fail message ulta dikhega.</p>
+<p>Error check karne ke liye <code>assertThrows</code> hai. Use lambda dete hain: <code>assertThrows(IllegalStateException.class, () -&gt; service.pay())</code>. Lambda isliye, taaki JUnit khud code chalaye aur error pakde. Agar <code>service.pay()</code> seedha likh diya, to error <code>assertThrows</code> tak pahunchega hi nahi.</p>
+<p>Mockito me <code>@Mock</code> se nakli dependency banti hai. Dependency matlab woh dusri cheez jispar hamara code nirbhar hai, jaise payment gateway. <code>@ExtendWith(MockitoExtension.class)</code> lagana zaroori hai, warna <code>@Mock</code> field <code>null</code> reh jayega. <code>when(gateway.charge(500)).thenReturn(&quot;charged:500&quot;)</code> ko stubbing kehte hain: nakli ko jawab sikhana. Jo stub use hi na ho, Mockito strict stubs se use pakad leta hai, taaki purana test saaf rahe.</p>
+<p><code>verify(gateway, times(1)).charge(500)</code> check karta hai ki method ek baar bulaaya gaya. <code>verify(receipt, never()).send()</code> check karta hai ki woh kabhi nahi bulaaya gaya. Assert result check karta hai, verify bulaava check karta hai. Aur ek rule: dependency ko mock karo, jis class ka test hai use kabhi mock mat karo. Neeche wala program bina library ke wahi soch dikhata hai: nakli gateway, asli service, aur result ka check.</p>
+<p>Farak ek nazar me:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Baat</th><th scope="col">JUnit</th><th scope="col">Mockito</th></tr></thead><tbody><tr><th scope="row">Kaam</th><td>Test chalana aur result check karna</td><td>Asli dependency ki jagah nakli object khada karna</td></tr><tr><th scope="row">Example</th><td><code>@Test</code>, <code>assertEquals(expected, actual)</code>, <code>assertThrows(...)</code></td><td><code>@Mock</code>, <code>when(...).thenReturn(...)</code>, <code>verify(...)</code></td></tr><tr><th scope="row">Kya check hota hai</th><td>Result sahi hai ya error aaya</td><td>Method kitni baar bulaaya gaya, jaise <code>times(1)</code> ya <code>never()</code></td></tr><tr><th scope="row">Dhyan kya rakhein</th><td><code>assertEquals</code> me pehle ummeed wali value rakho</td><td>Dependency mock karo, jis class ka test hai use kabhi mock mat karo</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Mockito ka mock use karne ka main kaaran kya hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Code tez chalana</button><button type="button" class="check__opt" data-check-opt data-correct="1">Asli dependency ke bina, bina asli side effect ke test karna</button><button type="button" class="check__opt" data-check-opt><code>main</code> method hatana</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Mock asli paisa kaatne ya email bhejne jaisa kaam nahi karta; jawab hum tay karte hain.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle <code>FeeMathTest</code> <code>assertEquals</code> se calculation aur <code>assertThrows</code> se error rule verify karta hai.</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> <span class="tok-k">static</span> org.junit.jupiter.api.Assertions.assertEquals;
-<span class="tok-k">import</span> <span class="tok-k">static</span> org.junit.jupiter.api.Assertions.assertThrows;
+<p>Ab chhota program dekho. Yeh JUnit-Mockito wali soch bina library ke dikhata hai: nakli gateway aur result ka check.</p>
+<figure class="code code--runnable"><figcaption><span>MiniTestDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> Gateway {
+    String charge(<span class="tok-k">int</span> amount);
+}
 
-<span class="tok-k">import</span> org.junit.jupiter.api.Test;
-
-<span class="tok-k">class</span> FeeMathTest {
-    <span class="tok-a">@Test</span>
-    <span class="tok-k">void</span> twoPlusTwoIsFour() {
-        <span class="tok-c">// expected value comes first, then the actual sum</span>
-        assertEquals(<span class="tok-n">4</span>, <span class="tok-n">2</span> + <span class="tok-n">2</span>);
+<span class="tok-k">class</span> StubGateway <span class="tok-k">implements</span> Gateway {
+    <span class="tok-k">public</span> String charge(<span class="tok-k">int</span> amount) {
+        <span class="tok-k">return</span> <span class="tok-s">&quot;charged:&quot;</span> + amount;
     }
+}
 
-    <span class="tok-a">@Test</span>
-    <span class="tok-k">void</span> zeroIsRejected() {
-        <span class="tok-c">// assertThrows passes only when fee throws that type</span>
-        assertThrows(IllegalArgumentException.<span class="tok-k">class</span>, () -&gt; fee(<span class="tok-n">0</span>));
-    }
+<span class="tok-k">class</span> FeeService {
+    <span class="tok-k">private</span> <span class="tok-k">final</span> Gateway gateway;
+    FeeService(Gateway gateway) { <span class="tok-k">this</span>.gateway = gateway; }
+    String pay(<span class="tok-k">int</span> amount) { <span class="tok-k">return</span> gateway.charge(amount); }
+}
 
-    <span class="tok-k">static</span> <span class="tok-k">int</span> fee(<span class="tok-k">int</span> amount) {
-        <span class="tok-k">if</span> (amount &lt; <span class="tok-n">1</span>) {
-            <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;fee&quot;</span>);
+<span class="tok-k">public</span> <span class="tok-k">class</span> MiniTestDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        FeeService service = <span class="tok-k">new</span> FeeService(<span class="tok-k">new</span> StubGateway());
+        String result = service.pay(<span class="tok-n">500</span>);
+        <span class="tok-k">if</span> (<span class="tok-s">&quot;charged:500&quot;</span>.equals(result)) {
+            System.out.println(<span class="tok-s">&quot;PASS&quot;</span>);
+        } <span class="tok-k">else</span> {
+            System.out.println(<span class="tok-s">&quot;FAIL: &quot;</span> + result);
         }
-        <span class="tok-k">return</span> amount;
     }
-}</code></pre></figure>
-<p>Ab <code>MailTest</code> strict stubs (<code>@ExtendWith(MockitoExtension.class)</code>) aur <strong>Arrange–Act–Assert</strong> ke saath full <code>@Mock</code> aur <code>doReturn(...).when(...)</code> wala partial <code>Mockito.spy</code> dono dikhata hai.</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> <span class="tok-k">static</span> org.junit.jupiter.api.Assertions.assertEquals;
-<span class="tok-k">import</span> <span class="tok-k">static</span> org.mockito.Mockito.doReturn;
-<span class="tok-k">import</span> <span class="tok-k">static</span> org.mockito.Mockito.spy;
-<span class="tok-k">import</span> <span class="tok-k">static</span> org.mockito.Mockito.verify;
-<span class="tok-k">import</span> <span class="tok-k">static</span> org.mockito.Mockito.<span class="tok-k">when</span>;
-
-<span class="tok-k">import</span> org.junit.jupiter.api.Test;
-<span class="tok-k">import</span> org.junit.jupiter.api.extension.ExtendWith;
-<span class="tok-k">import</span> org.mockito.Mock;
-<span class="tok-k">import</span> org.mockito.junit.jupiter.MockitoExtension;
-
-<span class="tok-a">@ExtendWith</span>(MockitoExtension.<span class="tok-k">class</span>)
-<span class="tok-k">class</span> MailTest {
-    <span class="tok-a">@Mock</span>
-    Mailer mailer;
-
-    <span class="tok-a">@Test</span>
-    <span class="tok-k">void</span> sendRecordsTheName() {
-        <span class="tok-c">// Arrange</span>
-        <span class="tok-k">when</span>(mailer.fee()).thenReturn(<span class="tok-n">40</span>);
-        <span class="tok-c">// Act</span>
-        <span class="tok-k">int</span> charged = mailer.fee();
-        mailer.send(<span class="tok-s">&quot;Meera&quot;</span>);
-        <span class="tok-c">// Assert</span>
-        assertEquals(<span class="tok-n">40</span>, charged);
-        verify(mailer).send(<span class="tok-s">&quot;Meera&quot;</span>);
-    }
-
-    <span class="tok-a">@Test</span>
-    <span class="tok-k">void</span> spyOverridesOnlyStubbedMethod() {
-        <span class="tok-c">// Arrange: spy wraps a real FeeCalculator; doReturn avoids calling real baseFee()</span>
-        FeeCalculator spyCalc = spy(<span class="tok-k">new</span> FeeCalculator());
-        doReturn(<span class="tok-n">10</span>).<span class="tok-k">when</span>(spyCalc).baseFee();
-        <span class="tok-c">// Act</span>
-        <span class="tok-k">int</span> total = spyCalc.totalWithTax(<span class="tok-n">5</span>);
-        <span class="tok-c">// Assert: real totalWithTax ran, using stubbed baseFee() = 10</span>
-        assertEquals(<span class="tok-n">15</span>, total);
-    }
-}
-
-<span class="tok-k">interface</span> Mailer {
-    <span class="tok-k">int</span> fee();
-    <span class="tok-k">void</span> send(String name);
-}
-
-<span class="tok-k">class</span> FeeCalculator {
-    <span class="tok-k">int</span> baseFee() {
-        <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalStateException(<span class="tok-s">&quot;hits live pricing table&quot;</span>);
-    }
-
-    <span class="tok-k">int</span> totalWithTax(<span class="tok-k">int</span> tax) {
-        <span class="tok-k">return</span> baseFee() + tax;
-    }
-}</code></pre></figure>
-<p>Dono dependencies ko <code>pom.xml</code> mein <code>&lt;scope&gt;test&lt;/scope&gt;</code> mein rakhein:</p>
-<figure class="code"><figcaption><span>XML</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&lt;dependency&gt;
-  &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
-  &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
-  &lt;version&gt;5.11.4&lt;/version&gt;
-  &lt;scope&gt;test&lt;/scope&gt;
-&lt;/dependency&gt;
-&lt;dependency&gt;
-  &lt;groupId&gt;org.mockito&lt;/groupId&gt;
-  &lt;artifactId&gt;mockito-junit-jupiter&lt;/artifactId&gt;
-  &lt;version&gt;5.14.2&lt;/version&gt;
-  &lt;scope&gt;test&lt;/scope&gt;
-&lt;/dependency&gt;</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Tests run: 4, Failures: 0</code></pre></figure>
-<p>Test suite chalane par upar dikhaye gaye chaaron <code>@Test</code> methods (<code>FeeMathTest</code> mein 2 aur <code>MailTest</code> mein 2) zero failures ke saath pass hote hain.</p>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p><code>assertEquals(2 + 2, 4)</code> likhne se failure message mein kya ulta hota hai, aur <code>when(mailer.send(&quot;Meera&quot;))</code> invalid kyun hai?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>2 + 2</code> pehle rakhne se failure message ulta ho jaata hai aur actual value &quot;expected&quot; ki tarah dikhti hai. <code>send</code> <code>void</code> return karta hai, isliye <code>when()</code> us par return value stub nahi kar sakta—uski jagah <code>verify(mailer).send(&quot;Meera&quot;)</code> use karein.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">JUnit 5 mein <code>assertEquals(expected, actual)</code> mein arguments ka sahi order kya hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>(actual, expected)</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>(expected, actual)</code></button><button type="button" class="check__opt" data-check-opt>Order se koi farq nahi padta</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Pehle expected aur baad mein actual dene par fail hone wale test ka error message sahi dikhta hai (<code>expected: &lt;X&gt; but was: &lt;Y&gt;</code>).</span></p></aside>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>PASS</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>interface Gateway { String charge(int amount); }</code> — gateway ka rule: <code>charge</code> method hoga.</li><li><code>class StubGateway implements Gateway</code> — yeh nakli gateway hai. Asli paisa nahi kaatta.</li><li><code>return &quot;charged:&quot; + amount;</code> — nakli jawab tay hai: <code>charged:</code> ke saath amount.</li><li><code>class FeeService</code> — yahi asli class hai jiska test ho raha hai.</li><li><code>FeeService(Gateway gateway) { this.gateway = gateway; }</code> — gateway bahar se diya jata hai, isliye nakli bhi de sakte hain.</li><li><code>String pay(int amount) { return gateway.charge(amount); }</code> — service gateway ko bulaati hai.</li><li><code>FeeService service = new FeeService(new StubGateway());</code> — asli service, nakli gateway ke saath bani.</li><li><code>String result = service.pay(500);</code> — Act: kaam chalaya, result mila.</li><li><code>if (&quot;charged:500&quot;.equals(result))</code> — Assert: result ummeed se milaya. Letters compare hue, isliye <code>equals</code> use hua.</li><li><code>System.out.println(&quot;PASS&quot;);</code> — result sahi hai, isliye <code>PASS</code> print hua.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">JUnit 5 me <code>assertEquals</code> ke argument ka sahi order kya hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>assertEquals(actual, expected)</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>assertEquals(expected, actual)</code></button><button type="button" class="check__opt" data-check-opt>Order se farak nahi padta</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Pehle expected, phir actual likhne se fail message sahi padha jata hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li><code>assertEquals(expected, actual)</code> mein <code>expected</code> aur <code>actual</code> ko palat dena, jisse failure messages ulte print hote hain.</li><li>Test class par <code>@ExtendWith(MockitoExtension.class)</code> lagana bhool jaana, jisse <code>@Mock</code> fields <code>null</code> reh kar <code>NullPointerException</code> deti hain.</li><li><code>assertThrows</code> mein <code>() -&gt; fee(0)</code> lambda ke bajay seedha <code>fee(0)</code> pass karna, jo type mismatch ke kaaran compile hi nahi hota kyunki <code>assertThrows</code> ko <code>Executable</code> chahiye.</li><li><code>Mockito.spy</code> par <code>doReturn(...).when(spy).method()</code> ke bajay <code>when(spy.method()).thenReturn(...)</code> likhna, jisse stubbing se pehle asli method chal jaati hai.</li><li>Mock se aane wale <code>0</code> ya <code>null</code> ko code ka bug samajh lena, jabki aap sirf <code>when(...).thenReturn(...)</code> lagana bhool gaye the.</li></ul>
+<ul><li>Jis class ka test hai, usi ko mock karna. Phir asli code test hi nahi hoga.</li><li><code>@ExtendWith(MockitoExtension.class)</code> bhool jana. <code>@Mock</code> field <code>null</code> reh jayega.</li><li><code>assertThrows</code> me lambda ki jagah seedha method bula lena. Error pehle hi aa jayega.</li><li><code>assertEquals</code> ka order ulta likhna. Fail message ulta samajh aayega.</li><li>String ko <code>==</code> se compare karna. Letters ke liye <code>equals</code> use karo.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>@Test</code> methods ko <strong>AAA (Arrange–Act–Assert)</strong> mein likhein aur <code>assertEquals(expected, actual)</code> mein expected value pehle rakhein.</li><li><code>assertThrows(IllegalArgumentException.class, () -&gt; fee(0))</code> ko <code>Executable</code> lambda chahiye; seedha <code>fee(0)</code> likhna compile-time type error deta hai.</li><li><code>@ExtendWith(MockitoExtension.class)</code> <code>@Mock</code> fields initialize karta hai aur <strong>strict stubs</strong> enforce karta hai (unused stubs par <code>UnnecessaryStubbingException</code> aur galat arguments ke saath call par <code>PotentialStubbingProblem</code>).</li><li><code>when(...).thenReturn(...)</code> return values stub karta hai, jabki <code>verify(mailer).send(&quot;Meera&quot;)</code> side-effect calls check karta hai.</li><li><code>Mockito.spy</code> partial mocking ke liye asli object wrap karta hai—asli method chalne se bachane ke liye <code>doReturn(...).when(spy)</code> use karein.</li></ul>
+<ul><li>JUnit test chalata hai aur <code>assertEquals</code> jaise check se result milata hai.</li><li>Test AAA me likho: Arrange, Act, Assert.</li><li>Mockito dependency ka nakli mock banata hai; stubbing se jawab sikhate hain.</li><li><code>verify</code> bulaava check karta hai, assert result check karta hai.</li><li>Dependency mock karo, test wali class kabhi nahi.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../profiling/"><strong>Profiling</strong></a> — Live JVM processes se CPU flame graphs aur heap dumps lene ke liye jps, jcmd, JFR, aur async-profiler (asprof) use karein.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>assertEquals(4, 2 + 2)</code> pass kyun hota hai, aur <code>4</code> pehle kyun aata hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>2 + 2</code> <code>4</code> ke barabar hai. Expected value (<code>4</code>) pehle pass karne se failure messages sahi rehte hain (<code>expected: &lt;4&gt; but was: &lt;...&gt;</code>).</p></div></details>
-<ol start="2"><li><code>MailTest</code> asli email kyun nahi bhejta, aur agar aap <code>when(...)</code> bhool jayein to <code>mailer.fee()</code> kya return karega?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>mailer</code> ek Mockito <code>@Mock</code> hai, isliye <code>send(&quot;Meera&quot;)</code> sirf <code>verify()</code> ke liye invocation record karta hai. <code>when(mailer.fee()).thenReturn(40)</code> ke bina Mockito <code>int</code> ke liye default <code>0</code> return karta hai.</p></div></details>
-<aside class="fix" data-fix data-expected="PASS" data-why="`!=` heap references compare karta hai isliye `new String(&quot;PAID:40&quot;)` par jhootha `AssertionError` phenkta hai, jabki `Objects.equals` null-safe value equality check karta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Mini test runner ke <code>assertEquals</code> helper mein <code>String</code> comparison bug theek karo taaki stubbed gateway test <code>PASS</code> print kare.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>PASS</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>if (expected != actual)</code> reference check karta hai; value equality ke liye <code>if (!Objects.equals(expected, actual))</code> likho.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Objects;
+<ol><li>Khud try karo: <code>assertEquals(expected, actual)</code> naam ka chhota helper banao jo <code>equals</code> se compare karke <code>PASS</code> ya <code>FAIL</code> print kare. Use <code>&quot;Java&quot;</code> aur <code>&quot;Ja&quot; + &quot;va&quot;</code> par chalao.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MiniAssert.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MiniAssert {
+    <span class="tok-k">static</span> <span class="tok-k">void</span> assertEquals(String expected, String actual) {
+        <span class="tok-k">if</span> (expected.equals(actual)) {
+            System.out.println(<span class="tok-s">&quot;PASS&quot;</span>);
+        } <span class="tok-k">else</span> {
+            System.out.println(<span class="tok-s">&quot;FAIL: expected &quot;</span> + expected + <span class="tok-s">&quot; but got &quot;</span> + actual);
+        }
+    }
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> FixMiniAssert {
-  <span class="tok-k">interface</span> Gateway {
-    String charge(<span class="tok-k">int</span> fee);
-  }
-
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        assertEquals(<span class="tok-s">&quot;Java&quot;</span>, <span class="tok-s">&quot;Ja&quot;</span> + <span class="tok-s">&quot;va&quot;</span>);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>PASS</code></pre></figure>
+<p>Dono string ke letters ek jaise hain, isliye <code>equals</code> <code>true</code> aaya aur <code>PASS</code> print hua. <code>==</code> hota to alag object par fail ho sakta tha.</p></div></details>
+<aside class="fix" data-fix data-expected="PASS" data-why="`==` reference compare karta hai. Letters ek jaise hone par bhi alag object par `false` aata hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Mini test runner ke <code>assertEquals</code> ka string comparison bug theek karo taaki <code>PASS</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>PASS</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>expected == actual</code> ki jagah <code>expected.equals(actual)</code> likho.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixAssert {
   <span class="tok-k">static</span> <span class="tok-k">void</span> assertEquals(String expected, String actual) {
-    <span class="tok-k">if</span> (expected != actual) {
-      <span class="tok-k">throw</span> <span class="tok-k">new</span> AssertionError(<span class="tok-s">&quot;expected &quot;</span> + expected + <span class="tok-s">&quot; but was &quot;</span> + actual);
+    <span class="tok-k">if</span> (expected == actual) {
+      System.out.println(<span class="tok-s">&quot;PASS&quot;</span>);
+    } <span class="tok-k">else</span> {
+      System.out.println(<span class="tok-s">&quot;FAIL&quot;</span>);
     }
   }
-
   <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-    Gateway stub = fee -&gt; <span class="tok-k">new</span> String(<span class="tok-s">&quot;PAID:&quot;</span> + fee);
-    assertEquals(<span class="tok-s">&quot;PAID:40&quot;</span>, stub.charge(<span class="tok-n">40</span>));
-    System.out.println(<span class="tok-s">&quot;PASS&quot;</span>);
+    assertEquals(<span class="tok-s">&quot;charged:500&quot;</span>, <span class="tok-s">&quot;charged:&quot;</span> + <span class="tok-n">500</span>);
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>assertEquals aur assertThrows mein kya farak hai?</summary><div class="qa__a prose"><p><code>assertEquals(expected, actual)</code> verify karta hai ki returned value expected se match kare, jabki <code>assertThrows(ExceptionClass, () -&gt; ...)</code> lambda chalaata hai aur expected exception type throw na hone par fail ho jaata hai.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>MockitoExtension ke bina @Mock field null kyun rehta hai, aur strict stubs kya hain?</summary><div class="qa__a prose"><p><code>@Mock</code> sirf field ko mark karta hai; <code>@ExtendWith(MockitoExtension.class)</code> har test se pehle mocks inject karta hai aur default mein strict stubbing chalu rakhta hai, jo unused stubs par <code>UnnecessaryStubbingException</code> aur stubbed method ko galat arguments se call karne par <code>PotentialStubbingProblem</code> throw karke test fail kar deta hai.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Mockito.spy @Mock se kaise alag hai, aur spy ke saath doReturn().when(spy) kyun behtar hai?</summary><div class="qa__a prose"><p><code>@Mock</code> har method fake karta hai, jabki <code>Mockito.spy</code> asli object ko wrap karta hai taaki unstubbed methods asli code chalayein. <code>doReturn(val).when(spy).method()</code> isliye safer hai kyunki <code>when(spy.method())</code> stub karne se pehle asli method call kar deta hai.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Mockito mock par unstubbed method call karne se kya hota hai?</summary><div class="qa__a prose"><p>Mockito smart defaults return karta hai: numbers ke liye <code>0</code>, <code>boolean</code> ke liye <code>false</code>, <code>List</code>/<code>Set</code>/<code>Map</code> ke liye empty collections (<code>[]</code>, <code>{}</code>), <code>Optional</code> ke liye <code>Optional.empty()</code>, aur baaki objects ke liye <code>null</code>. Agar test mein achanak default value dikhe, to check karein ki aap <code>when(...).thenReturn(...)</code> stub lagana to nahi bhool gaye.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Unit tests ko AAA (<em>Arrange, Act, Assert</em>) mein likhte hain—JUnit 5 assertions check karta hai aur Mockito DB/API dependencies ko mock karta hai.&quot;</li><li>&quot;<code>assertThrows</code> mein <code>() -&gt;</code> lambda dena zaroori hai kyunki direct method call dene par <code>Executable</code> type mismatch se code compile hi nahi hota.&quot;</li><li>&quot;<code>MockitoExtension</code> strict stubs enforce karke unused stubs (<code>UnnecessaryStubbingException</code>) aur wrong-argument stub calls (<code>PotentialStubbingProblem</code>) pakadta hai, aur partial mock <code>spy</code> par real call rokne ke liye <code>doReturn(...).when(spy)</code> lagate hain.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>JUnit aur Mockito ka kaam kaise banta hai?</summary><div class="qa__a prose"><p>JUnit test chalata hai aur result check karta hai. Mockito dependency ka nakli mock deta hai, taaki asli paisa ya email na jaye.</p></div></details>
+<details class="note qa" id="hi-q2"><summary><code>assertThrows</code> me lambda kyun dete hain?</summary><div class="qa__a prose"><p>Taaki JUnit khud code chalaye aur error pakde. Seedha bulaane par error <code>assertThrows</code> tak pahunchega hi nahi.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Assert aur verify me kya farak hai?</summary><div class="qa__a prose"><p>Assert result check karta hai, jaise value kya aayi. Verify bulaava check karta hai, jaise method kitni baar bulaaya gaya.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../maven-gradle/"><span>Pichla</span><strong>Maven aur Gradle</strong></a><a class="pager__next" href="../profiling/"><span>Agla</span><strong>Profiling</strong></a></nav>
     </div>
@@ -313,7 +282,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 67 of 68</p>
       <p class="lede">JUnit verifies return values and exceptions with @Test assertions; Mockito stubs dependencies and verifies calls without real side effects.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=junit">junit</a> <a class="tag" href="../../../search/?tag=mockito">mockito</a> <a class="tag" href="../../../search/?tag=test">test</a></li>
       </ul>
@@ -338,164 +307,94 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-structuring-tests-with-aaa-assertions-and-assertthrows">Structuring tests with AAA, assertions, and <code>assertThrows</code></a></li><li><a href="#en-tracing-mockitos-mock-strict-stubs-verify-and-spy">Tracing Mockito's <code>@Mock</code>, strict stubs, <code>verify</code>, and <code>spy</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Before a real match, a team plays practice games, sometimes against dummy players so one shot can be tried again and again. JUnit is that practice match, rerun after every change, and Mockito is the dummy player standing in for a real dependency.</p>
-<p>When you are learning Java, &quot;testing&quot; usually means running <code>main</code>, staring at <code>System.out.println</code>, and hoping nothing broke. That falls apart the moment your project grows beyond a few classes—you cannot manually click through 50 edge cases after every small edit. Even worse, if the method you want to test sends an email, charges a card, or calls an external API, you definitely don't want that running every time your test suite executes.</p>
-<p>JUnit lets you automate fast pass/fail checks on every commit, and Mockito lets you swap out slow or side-effecting dependencies for controllable fakes.</p>
+<p>After every change, checking by seeing prints by hand is hard. And some code cuts real money or sends email; in a test that real work should not run. JUnit runs tests and checks the result. Mockito stands a fake in place of the real dependency.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>By giving a value to a method, its result is got.</li><li>An <code>interface</code> is a rule of method names; the real work is written by the class.</li><li><code>equals</code> compares the letters of a string.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p><strong>JUnit 5</strong> (<code>junit-jupiter</code>) is Java's standard unit-testing framework, and <strong>Mockito</strong> (<code>mockito-junit-jupiter</code>) is a mocking library that creates fake test doubles (<strong>mocks</strong>).</p>
-<p>You mark test methods with <strong><code>@Test</code></strong>, check return values with <strong><code>assertEquals(expected, actual)</code></strong>, and check exceptions with <strong><code>assertThrows(ExceptionClass, lambda)</code></strong>. When a class depends on an external collaborator like a <code>Mailer</code>, <strong><code>@Mock</code></strong> plus <strong><code>@ExtendWith(MockitoExtension.class)</code></strong> injects a fake object where <strong><code>when(...).thenReturn(...)</code></strong> controls what methods return and <strong><code>verify(...)</code></strong> checks which methods were called.</p>
+<p>JUnit is Java's test framework. Framework means a ready structure. A test is a small method that runs code and checks whether the result is right or not. Mockito is a library that makes a fake object, which is called a mock. A mock does not do real work; we tell it what answer to give.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-structuring-tests-with-aaa-assertions-and-assertthrows"><a href="#en-structuring-tests-with-aaa-assertions-and-assertthrows" tabindex="-1">Structuring tests with AAA, assertions, and <code>assertThrows</code></a></h3>
-<p>Structure every unit test with the <strong>AAA (Arrange–Act–Assert)</strong> pattern: <strong>Arrange</strong> inputs and collaborator stubs, <strong>Act</strong> by calling the single method under test, and <strong>Assert</strong> the returned value or interaction. Separating those three steps makes failures effortless to read months later.</p>
-<p>Look closely at the argument order in <code>assertEquals(4, 2 + 2)</code>: the <strong>expected</strong> value always goes first, and the <strong>actual</strong> expression goes second. If you flip them and the test fails, JUnit prints a confusing message like <code>&quot;expected: &lt;5&gt; but was: &lt;4&gt;&quot;</code>, making you chase the wrong bug.</p>
-<p>For exception checks, you must pass an <code>Executable</code> lambda: <code>assertThrows(IllegalArgumentException.class, () -&gt; fee(0))</code>. Why the lambda? Because <code>assertThrows</code>'s second parameter has type <code>Executable</code> (a functional interface with <code>void execute() throws Throwable</code>). Writing <code>assertThrows(IllegalArgumentException.class, fee(0))</code> without <code>() -&gt;</code> fails to <strong>compile</strong> with a type mismatch—Java expects an <code>Executable</code>, not the <code>int</code> (or <code>void</code>) result of <code>fee(0)</code>.</p>
-<h3 id="en-tracing-mockitos-mock-strict-stubs-verify-and-spy"><a href="#en-tracing-mockitos-mock-strict-stubs-verify-and-spy" tabindex="-1">Tracing Mockito's <code>@Mock</code>, strict stubs, <code>verify</code>, and <code>spy</code></a></h3>
-<p>Annotating a field with <code>@Mock Mailer mailer;</code> is only half the setup—on its own, <code>@Mock</code> is just a marker, so <code>mailer</code> stays <code>null</code> and throws <code>NullPointerException</code>. Putting <code>@ExtendWith(MockitoExtension.class)</code> on the test class initializes every <code>@Mock</code> before each <code>@Test</code> <strong>and</strong> turns on <strong>strict stubbing</strong> by default: if you stub a method that the test never calls, Mockito fails with <code>UnnecessaryStubbingException</code>, and if you call a stubbed method with different arguments than configured, it fails with <code>PotentialStubbingProblem</code> so dead or mismatched stubs never hide bugs.</p>
-<p>Once your test doubles are ready, choose the right tool:</p>
-<ul><li><strong>Stubbing with <code>when(...).thenReturn(...)</code>:</strong> For <code>@Mock</code> methods that return a value, like <code>when(mailer.fee()).thenReturn(40)</code>, you program the answer in advance. Unstubbed methods return smart defaults (<code>0</code> for numbers, <code>false</code> for <code>boolean</code>, empty collections for <code>List</code>/<code>Set</code>/<code>Map</code>, <code>Optional.empty()</code> for <code>Optional</code>, and <code>null</code> for other object types).</li><li><strong>Verifying with <code>verify(...)</code>:</strong> You cannot write <code>when(mailer.send(&quot;Meera&quot;))</code> because <code>send</code> returns <code>void</code>. Instead, execute the call in <strong>Act</strong> and run <code>verify(mailer).send(&quot;Meera&quot;)</code> in <strong>Assert</strong>.</li><li><strong>Partial mocking with <code>Mockito.spy(...)</code>:</strong> Whereas a <code>@Mock</code> fakes every method, a <strong><code>spy</code></strong> wraps a real object so real methods execute unless explicitly overridden. When stubbing a spy, prefer <strong><code>doReturn(10).when(spy).baseFee()</code></strong> over <code>when(spy.baseFee()).thenReturn(10)</code>—with <code>when(spy.baseFee())</code>, Java calls the <em>real</em> <code>spy.baseFee()</code> first (which can trigger real side effects or throw an exception) before Mockito intercepts it, whereas <code>doReturn(...).when(spy)</code> stubs the method safely without executing real code.</li></ul>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">JUnit assertion</th><th scope="col">Mockito mock</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Verifies a return value or thrown exception</td><td>Fake dependency that records calls</td></tr><tr><th scope="row">Syntax</th><td><code>@Test</code>, <code>assertEquals</code>, <code>assertThrows</code></td><td><code>@Mock</code>, <code>when().thenReturn()</code>, <code>verify()</code></td></tr><tr><th scope="row">When to use</th><td>Testing pure logic and validation rules</td><td>Isolating external side effects (email, DB, API)</td></tr><tr><th scope="row">Common pitfall</th><td>Swapping expected and actual arguments</td><td>Calling <code>when()</code> on a <code>void</code> method, or missing <code>MockitoExtension</code></td></tr></tbody></table></div>
-<p>Use plain JUnit assertions whenever you are testing pure calculations or validation rules; bring in Mockito mocks only when the code under test talks to external collaborators you want to isolate.</p>
-<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What is the main purpose of <code>Mockito.mock(PaymentRepo.class)</code> in a unit test?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Starting a real database</button><button type="button" class="check__opt" data-check-opt data-correct="1">Replacing an external dependency with a controlled stub/mock to test the target class in isolation</button><button type="button" class="check__opt" data-check-opt>Deploying code to production</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Mocking isolates business logic from slow or flaky external systems like databases and APIs.</span></p></aside>
+<p>A test is written in three parts: Arrange, Act, Assert. This is called the AAA pattern. Arrange means preparation, Act means running the real work, Assert means checking the result. In JUnit, <code>@Test</code> is put on the test method. The <code>@</code> mark is an annotation: special information given to Java. In <code>assertEquals(expected, actual)</code>, first the expected value, then the real value. On reversing the order, the fail message will look reversed.</p>
+<p>For checking an error there is <code>assertThrows</code>. A lambda is given to it: <code>assertThrows(IllegalStateException.class, () -&gt; service.pay())</code>. A lambda is why, so JUnit itself runs the code and catches the error. If <code>service.pay()</code> is written directly, the error will not reach <code>assertThrows</code> at all.</p>
+<p>In Mockito, a fake dependency is made with <code>@Mock</code>. Dependency means that other thing on which our code depends, like a payment gateway. Putting <code>@ExtendWith(MockitoExtension.class)</code> is necessary, otherwise the <code>@Mock</code> field will stay <code>null</code>. <code>when(gateway.charge(500)).thenReturn(&quot;charged:500&quot;)</code> is called stubbing: teaching the fake the answer. The stub that is not used at all, Mockito catches it with strict stubs, so the old test stays clean.</p>
+<p><code>verify(gateway, times(1)).charge(500)</code> checks that the method was called once. <code>verify(receipt, never()).send()</code> checks that it was never called. Assert checks the result; verify checks the call. And one rule: mock the dependency; never mock the class whose test it is. The program below shows the same thinking without a library: a fake gateway, a real service, and a check of the result.</p>
+<p>The difference at a glance:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Point</th><th scope="col">JUnit</th><th scope="col">Mockito</th></tr></thead><tbody><tr><th scope="row">Work</th><td>Running tests and checking the result</td><td>Standing a fake object in place of the real dependency</td></tr><tr><th scope="row">Example</th><td><code>@Test</code>, <code>assertEquals(expected, actual)</code>, <code>assertThrows(...)</code></td><td><code>@Mock</code>, <code>when(...).thenReturn(...)</code>, <code>verify(...)</code></td></tr><tr><th scope="row">What is checked</th><td>Whether the result is right or an error came</td><td>How many times a method was called, like <code>times(1)</code> or <code>never()</code></td></tr><tr><th scope="row">What to take care of</th><td>In <code>assertEquals</code>, keep the expected value first</td><td>Mock the dependency; never mock the class whose test it is</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What is the main reason to use a Mockito mock?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>To run code fast</button><button type="button" class="check__opt" data-check-opt data-correct="1">To test without the real dependency, without real side effects</button><button type="button" class="check__opt" data-check-opt>To remove the <code>main</code> method</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">A mock does not do work like cutting real money or sending email; we decide the answer.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, <code>FeeMathTest</code> verifies a calculation with <code>assertEquals</code> and an error rule with <code>assertThrows</code>.</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> <span class="tok-k">static</span> org.junit.jupiter.api.Assertions.assertEquals;
-<span class="tok-k">import</span> <span class="tok-k">static</span> org.junit.jupiter.api.Assertions.assertThrows;
+<p>Now look at the small program. It shows the JUnit-Mockito thinking without a library: a fake gateway and a check of the result.</p>
+<figure class="code code--runnable"><figcaption><span>MiniTestDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> Gateway {
+    String charge(<span class="tok-k">int</span> amount);
+}
 
-<span class="tok-k">import</span> org.junit.jupiter.api.Test;
-
-<span class="tok-k">class</span> FeeMathTest {
-    <span class="tok-a">@Test</span>
-    <span class="tok-k">void</span> twoPlusTwoIsFour() {
-        <span class="tok-c">// expected value comes first, then the actual sum</span>
-        assertEquals(<span class="tok-n">4</span>, <span class="tok-n">2</span> + <span class="tok-n">2</span>);
+<span class="tok-k">class</span> StubGateway <span class="tok-k">implements</span> Gateway {
+    <span class="tok-k">public</span> String charge(<span class="tok-k">int</span> amount) {
+        <span class="tok-k">return</span> <span class="tok-s">&quot;charged:&quot;</span> + amount;
     }
+}
 
-    <span class="tok-a">@Test</span>
-    <span class="tok-k">void</span> zeroIsRejected() {
-        <span class="tok-c">// assertThrows passes only when fee throws that type</span>
-        assertThrows(IllegalArgumentException.<span class="tok-k">class</span>, () -&gt; fee(<span class="tok-n">0</span>));
-    }
+<span class="tok-k">class</span> FeeService {
+    <span class="tok-k">private</span> <span class="tok-k">final</span> Gateway gateway;
+    FeeService(Gateway gateway) { <span class="tok-k">this</span>.gateway = gateway; }
+    String pay(<span class="tok-k">int</span> amount) { <span class="tok-k">return</span> gateway.charge(amount); }
+}
 
-    <span class="tok-k">static</span> <span class="tok-k">int</span> fee(<span class="tok-k">int</span> amount) {
-        <span class="tok-k">if</span> (amount &lt; <span class="tok-n">1</span>) {
-            <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;fee&quot;</span>);
+<span class="tok-k">public</span> <span class="tok-k">class</span> MiniTestDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        FeeService service = <span class="tok-k">new</span> FeeService(<span class="tok-k">new</span> StubGateway());
+        String result = service.pay(<span class="tok-n">500</span>);
+        <span class="tok-k">if</span> (<span class="tok-s">&quot;charged:500&quot;</span>.equals(result)) {
+            System.out.println(<span class="tok-s">&quot;PASS&quot;</span>);
+        } <span class="tok-k">else</span> {
+            System.out.println(<span class="tok-s">&quot;FAIL: &quot;</span> + result);
         }
-        <span class="tok-k">return</span> amount;
     }
-}</code></pre></figure>
-<p>Next, <code>MailTest</code> follows <strong>Arrange–Act–Assert</strong> with strict stubs (<code>@ExtendWith(MockitoExtension.class)</code>), testing both a full <code>@Mock</code> and a partial <code>Mockito.spy</code> stubbed safely with <code>doReturn(...).when(...)</code>.</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">import</span> <span class="tok-k">static</span> org.junit.jupiter.api.Assertions.assertEquals;
-<span class="tok-k">import</span> <span class="tok-k">static</span> org.mockito.Mockito.doReturn;
-<span class="tok-k">import</span> <span class="tok-k">static</span> org.mockito.Mockito.spy;
-<span class="tok-k">import</span> <span class="tok-k">static</span> org.mockito.Mockito.verify;
-<span class="tok-k">import</span> <span class="tok-k">static</span> org.mockito.Mockito.<span class="tok-k">when</span>;
-
-<span class="tok-k">import</span> org.junit.jupiter.api.Test;
-<span class="tok-k">import</span> org.junit.jupiter.api.extension.ExtendWith;
-<span class="tok-k">import</span> org.mockito.Mock;
-<span class="tok-k">import</span> org.mockito.junit.jupiter.MockitoExtension;
-
-<span class="tok-a">@ExtendWith</span>(MockitoExtension.<span class="tok-k">class</span>)
-<span class="tok-k">class</span> MailTest {
-    <span class="tok-a">@Mock</span>
-    Mailer mailer;
-
-    <span class="tok-a">@Test</span>
-    <span class="tok-k">void</span> sendRecordsTheName() {
-        <span class="tok-c">// Arrange</span>
-        <span class="tok-k">when</span>(mailer.fee()).thenReturn(<span class="tok-n">40</span>);
-        <span class="tok-c">// Act</span>
-        <span class="tok-k">int</span> charged = mailer.fee();
-        mailer.send(<span class="tok-s">&quot;Meera&quot;</span>);
-        <span class="tok-c">// Assert</span>
-        assertEquals(<span class="tok-n">40</span>, charged);
-        verify(mailer).send(<span class="tok-s">&quot;Meera&quot;</span>);
-    }
-
-    <span class="tok-a">@Test</span>
-    <span class="tok-k">void</span> spyOverridesOnlyStubbedMethod() {
-        <span class="tok-c">// Arrange: spy wraps a real FeeCalculator; doReturn avoids calling real baseFee()</span>
-        FeeCalculator spyCalc = spy(<span class="tok-k">new</span> FeeCalculator());
-        doReturn(<span class="tok-n">10</span>).<span class="tok-k">when</span>(spyCalc).baseFee();
-        <span class="tok-c">// Act</span>
-        <span class="tok-k">int</span> total = spyCalc.totalWithTax(<span class="tok-n">5</span>);
-        <span class="tok-c">// Assert: real totalWithTax ran, using stubbed baseFee() = 10</span>
-        assertEquals(<span class="tok-n">15</span>, total);
-    }
-}
-
-<span class="tok-k">interface</span> Mailer {
-    <span class="tok-k">int</span> fee();
-    <span class="tok-k">void</span> send(String name);
-}
-
-<span class="tok-k">class</span> FeeCalculator {
-    <span class="tok-k">int</span> baseFee() {
-        <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalStateException(<span class="tok-s">&quot;hits live pricing table&quot;</span>);
-    }
-
-    <span class="tok-k">int</span> totalWithTax(<span class="tok-k">int</span> tax) {
-        <span class="tok-k">return</span> baseFee() + tax;
-    }
-}</code></pre></figure>
-<p>Add both dependencies to <code>pom.xml</code> in <code>&lt;scope&gt;test&lt;/scope&gt;</code>:</p>
-<figure class="code"><figcaption><span>XML</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&lt;dependency&gt;
-  &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
-  &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
-  &lt;version&gt;5.11.4&lt;/version&gt;
-  &lt;scope&gt;test&lt;/scope&gt;
-&lt;/dependency&gt;
-&lt;dependency&gt;
-  &lt;groupId&gt;org.mockito&lt;/groupId&gt;
-  &lt;artifactId&gt;mockito-junit-jupiter&lt;/artifactId&gt;
-  &lt;version&gt;5.14.2&lt;/version&gt;
-  &lt;scope&gt;test&lt;/scope&gt;
-&lt;/dependency&gt;</code></pre></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Tests run: 4, Failures: 0</code></pre></figure>
-<p>Running the suite executes all 4 <code>@Test</code> methods shown above (2 in <code>FeeMathTest</code> and 2 in <code>MailTest</code>) with zero failures.</p>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>What does <code>assertEquals(2 + 2, 4)</code> flip in the failure message, and why is <code>when(mailer.send(&quot;Meera&quot;))</code> invalid?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Putting <code>2 + 2</code> first flips the failure message so the actual value is reported as &quot;expected&quot;. Meanwhile, <code>send</code> returns <code>void</code>, so <code>when()</code> cannot stub a return value—use <code>verify(mailer).send(&quot;Meera&quot;)</code> instead.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What is the argument order in JUnit 5's <code>assertEquals</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>(actual, expected)</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>(expected, actual)</code></button><button type="button" class="check__opt" data-check-opt>Order does not matter</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Passing <code>(expected, actual)</code> ensures failure messages accurately report <code>expected: &lt;X&gt; but was: &lt;Y&gt;</code>.</span></p></aside>
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>PASS</code></pre></figure>
+<p>What each line means:</p>
+<ul><li><code>interface Gateway { String charge(int amount); }</code> — the gateway's rule: there will be a <code>charge</code> method.</li><li><code>class StubGateway implements Gateway</code> — this is the fake gateway. It does not cut real money.</li><li><code>return &quot;charged:&quot; + amount;</code> — the fake answer is fixed: <code>charged:</code> with the amount.</li><li><code>class FeeService</code> — this is the real class whose test is happening.</li><li><code>FeeService(Gateway gateway) { this.gateway = gateway; }</code> — the gateway is given from outside, so a fake can also be given.</li><li><code>String pay(int amount) { return gateway.charge(amount); }</code> — the service calls the gateway.</li><li><code>FeeService service = new FeeService(new StubGateway());</code> — the real service was made with the fake gateway.</li><li><code>String result = service.pay(500);</code> — Act: the work was run; the result was got.</li><li><code>if (&quot;charged:500&quot;.equals(result))</code> — Assert: the result was matched with the expectation. Letters were compared, so <code>equals</code> was used.</li><li><code>System.out.println(&quot;PASS&quot;);</code> — the result is right, so <code>PASS</code> was printed.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What is the right order of arguments of <code>assertEquals</code> in JUnit 5?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>assertEquals(actual, expected)</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>assertEquals(expected, actual)</code></button><button type="button" class="check__opt" data-check-opt>Order makes no difference</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">On writing expected first, then actual, the fail message is read correctly.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Swapping <code>expected</code> and <code>actual</code> in <code>assertEquals(expected, actual)</code>, which flips failure messages backward.</li><li>Leaving <code>@ExtendWith(MockitoExtension.class)</code> off the test class, so <code>@Mock</code> fields remain <code>null</code> and throw <code>NullPointerException</code>.</li><li>Passing <code>fee(0)</code> directly instead of <code>() -&gt; fee(0)</code> to <code>assertThrows</code>, which fails to compile because <code>assertThrows</code> expects an <code>Executable</code> lambda rather than <code>fee(0)</code>'s return type.</li><li>Using <code>when(spy.method()).thenReturn(...)</code> on a <code>Mockito.spy</code>, which executes the real method first instead of safely stubbing with <code>doReturn(...).when(spy).method()</code>.</li><li>Assuming an unexpected <code>0</code> or <code>null</code> from a mock is a logic bug when you simply forgot to add <code>when(...).thenReturn(...)</code>.</li></ul>
+<ul><li>Mocking the same class whose test it is. Then the real code will not be tested at all.</li><li>Forgetting <code>@ExtendWith(MockitoExtension.class)</code>. The <code>@Mock</code> field will stay <code>null</code>.</li><li>Calling the method directly in <code>assertThrows</code> in place of a lambda. The error will come before itself.</li><li>Writing the order of <code>assertEquals</code> reversed. The fail message will be understood reversed.</li><li>Comparing a string with <code>==</code>. For letters, use <code>equals</code>.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Structure <code>@Test</code> methods using <strong>AAA (Arrange–Act–Assert)</strong>, and keep <code>expected</code> first in <code>assertEquals(expected, actual)</code>.</li><li><code>assertThrows(IllegalArgumentException.class, () -&gt; fee(0))</code> requires an <code>Executable</code> lambda; passing <code>fee(0)</code> directly is a compile-time type error.</li><li><code>@ExtendWith(MockitoExtension.class)</code> initializes <code>@Mock</code> fields and enforces <strong>strict stubs</strong> (flagging unused stubs with <code>UnnecessaryStubbingException</code> and wrong-argument calls to stubbed methods with <code>PotentialStubbingProblem</code>).</li><li><code>when(...).thenReturn(...)</code> stubs mock return values, while <code>verify(mailer).send(&quot;Meera&quot;)</code> checks side-effecting calls.</li><li><code>Mockito.spy</code> wraps a real object for partial mocking—use <code>doReturn(...).when(spy)</code> so the real method is not invoked during stubbing.</li></ul>
+<ul><li>JUnit runs tests and matches the result with checks like <code>assertEquals</code>.</li><li>Write a test in AAA: Arrange, Act, Assert.</li><li>Mockito makes a fake mock of the dependency; with stubbing we teach the answer.</li><li><code>verify</code> checks the call; assert checks the result.</li><li>Mock the dependency, never the class under test.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../profiling/"><strong>Profiling</strong></a> — Use jps, jcmd, JFR, and async-profiler (asprof) to capture CPU flame graphs and heap dumps from live JVM processes.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>Why does <code>assertEquals(4, 2 + 2)</code> pass, and why does <code>4</code> come first?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>2 + 2</code> equals <code>4</code>. Passing the expected value (<code>4</code>) first keeps failure messages accurate (<code>expected: &lt;4&gt; but was: &lt;...&gt;</code>).</p></div></details>
-<ol start="2"><li>Why doesn't <code>MailTest</code> send real email, and what does <code>mailer.fee()</code> return if you forget <code>when(...)</code>?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>mailer</code> is a Mockito <code>@Mock</code>, so <code>send(&quot;Meera&quot;)</code> only records the invocation for <code>verify()</code>. Without <code>when(mailer.fee()).thenReturn(40)</code>, Mockito returns the default <code>0</code> for <code>int</code>.</p></div></details>
-<aside class="fix" data-fix data-expected="PASS" data-why="`!=` compares heap references and falsely fails on `new String(&quot;PAID:40&quot;)`, whereas `Objects.equals` compares string values safely."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the <code>String</code> equality bug in the mini test runner's <code>assertEquals</code> helper so the stubbed gateway check prints <code>PASS</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>PASS</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden><code>if (expected != actual)</code> checks object identity; replace it with <code>if (!Objects.equals(expected, actual))</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.Objects;
+<ol><li>Try it yourself: make a small helper named <code>assertEquals(expected, actual)</code> that compares with <code>equals</code> and prints <code>PASS</code> or <code>FAIL</code>. Run it on <code>&quot;Java&quot;</code> and <code>&quot;Ja&quot; + &quot;va&quot;</code>.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MiniAssert.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MiniAssert {
+    <span class="tok-k">static</span> <span class="tok-k">void</span> assertEquals(String expected, String actual) {
+        <span class="tok-k">if</span> (expected.equals(actual)) {
+            System.out.println(<span class="tok-s">&quot;PASS&quot;</span>);
+        } <span class="tok-k">else</span> {
+            System.out.println(<span class="tok-s">&quot;FAIL: expected &quot;</span> + expected + <span class="tok-s">&quot; but got &quot;</span> + actual);
+        }
+    }
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> FixMiniAssert {
-  <span class="tok-k">interface</span> Gateway {
-    String charge(<span class="tok-k">int</span> fee);
-  }
-
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        assertEquals(<span class="tok-s">&quot;Java&quot;</span>, <span class="tok-s">&quot;Ja&quot;</span> + <span class="tok-s">&quot;va&quot;</span>);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>PASS</code></pre></figure>
+<p>The letters of both strings are the same, so <code>equals</code> came <code>true</code> and <code>PASS</code> was printed. If it were <code>==</code>, it could fail on a different object.</p></div></details>
+<aside class="fix" data-fix data-expected="PASS" data-why="`==` compares references. Even when letters are the same, on a different object `false` comes."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the string comparison bug of the mini test runner's <code>assertEquals</code> so <code>PASS</code> is printed.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>PASS</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Write <code>expected.equals(actual)</code> in place of <code>expected == actual</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixAssert {
   <span class="tok-k">static</span> <span class="tok-k">void</span> assertEquals(String expected, String actual) {
-    <span class="tok-k">if</span> (expected != actual) {
-      <span class="tok-k">throw</span> <span class="tok-k">new</span> AssertionError(<span class="tok-s">&quot;expected &quot;</span> + expected + <span class="tok-s">&quot; but was &quot;</span> + actual);
+    <span class="tok-k">if</span> (expected == actual) {
+      System.out.println(<span class="tok-s">&quot;PASS&quot;</span>);
+    } <span class="tok-k">else</span> {
+      System.out.println(<span class="tok-s">&quot;FAIL&quot;</span>);
     }
   }
-
   <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-    Gateway stub = fee -&gt; <span class="tok-k">new</span> String(<span class="tok-s">&quot;PAID:&quot;</span> + fee);
-    assertEquals(<span class="tok-s">&quot;PAID:40&quot;</span>, stub.charge(<span class="tok-n">40</span>));
-    System.out.println(<span class="tok-s">&quot;PASS&quot;</span>);
+    assertEquals(<span class="tok-s">&quot;charged:500&quot;</span>, <span class="tok-s">&quot;charged:&quot;</span> + <span class="tok-n">500</span>);
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>How do assertEquals and assertThrows differ?</summary><div class="qa__a prose"><p><code>assertEquals(expected, actual)</code> verifies a returned value matches expectations, while <code>assertThrows(ExceptionClass, () -&gt; ...)</code> executes a lambda and fails unless the expected exception type is thrown.</p></div></details>
-<details class="note qa" id="en-q2"><summary>Why is a @Mock field null without MockitoExtension, and what are strict stubs?</summary><div class="qa__a prose"><p><code>@Mock</code> only marks the field; <code>@ExtendWith(MockitoExtension.class)</code> instantiates and injects mocks before each test and enables strict stubbing by default, failing with <code>UnnecessaryStubbingException</code> if a stubbed call is never used and <code>PotentialStubbingProblem</code> if a stubbed method is called with unexpected arguments.</p></div></details>
-<details class="note qa" id="en-q3"><summary>How does Mockito.spy differ from @Mock, and why use doReturn().when(spy)?</summary><div class="qa__a prose"><p>A <code>@Mock</code> fakes every method, whereas <code>Mockito.spy</code> wraps a real instance so unstubbed methods run real code. Use <code>doReturn(val).when(spy).method()</code> because <code>when(spy.method())</code> invokes the real method first before Mockito can stub it.</p></div></details>
-<details class="note qa" id="en-q4"><summary>What happens if you call an unstubbed method on a Mockito mock?</summary><div class="qa__a prose"><p>Mockito returns smart defaults: <code>0</code> for numbers, <code>false</code> for <code>boolean</code>, empty collections (<code>[]</code>, <code>{}</code>) for <code>List</code>/<code>Set</code>/<code>Map</code>, <code>Optional.empty()</code> for <code>Optional</code>, and <code>null</code> for other object types. If a test unexpectedly sees a default value, check whether you forgot a <code>when(...).thenReturn(...)</code> stub.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;Structure unit tests with AAA (<em>Arrange, Act, Assert</em>): JUnit 5 runs <code>@Test</code> assertions while Mockito stubs external collaborators (<code>when(...).thenReturn(...)</code>) and verifies interactions.&quot;</li><li>&quot;<code>assertThrows(Ex.class, () -&gt; service.call())</code> requires a lambda (<code>Executable</code>) so JUnit invokes and catches the failure—passing <code>service.call()</code> directly fails to compile with a type mismatch.&quot;</li><li>&quot;With <code>@ExtendWith(MockitoExtension.class)</code>, strict stubbing flags unused stubs (<code>UnnecessaryStubbingException</code>) and wrong-argument stub calls (<code>PotentialStubbingProblem</code>), and on a <code>Mockito.spy</code> prefer <code>doReturn(...).when(spy)...</code> to avoid triggering the real method during setup.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>How is the work of JUnit and Mockito divided?</summary><div class="qa__a prose"><p>JUnit runs tests and checks the result. Mockito gives a fake mock of the dependency, so real money or email does not go.</p></div></details>
+<details class="note qa" id="en-q2"><summary>Why is a lambda given in <code>assertThrows</code>?</summary><div class="qa__a prose"><p>So JUnit itself runs the code and catches the error. On calling directly, the error will not reach <code>assertThrows</code> at all.</p></div></details>
+<details class="note qa" id="en-q3"><summary>What is the difference between assert and verify?</summary><div class="qa__a prose"><p>Assert checks the result, like what value came. Verify checks the call, like how many times the method was called.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../maven-gradle/"><span>Previous</span><strong>Maven and Gradle</strong></a><a class="pager__next" href="../profiling/"><span>Next</span><strong>Profiling</strong></a></nav>
     </div>
@@ -524,6 +423,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

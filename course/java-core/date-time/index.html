@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,51 @@
     </div>
       <h1><span class="lang-hi">Date aur time</span><span class="lang-en">Date and Time</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">LocalDate immutable hai: plusDays nayi tareekh deta hai, purani nahi badalti.</span><span class="lang-en">LocalDate is immutable: plusDays returns a new date; the old one never changes.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">LocalDate d = LocalDate.of(2026, 3, 10); d.plusDays(5); System.out.println(d); kya print karega?</span><span class="lang-en">LocalDate d = LocalDate.of(2026, 3, 10); d.plusDays(5); System.out.println(d); What prints?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">2026-03-15</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">2026-03-10</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Compile error</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">2026-03-15</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">2026-03-10</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Compile error</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">plusDays(5) nayi tareekh return karta hai, par woh rakhi nahi gayi. d ab bhi 2026-03-10 hai.</span>
+          <span class="lang-en">plusDays(5) returns a new date, but it was not kept. d is still 2026-03-10.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-date-time" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Date-Time: plusDays ka Result Rakhna Padta Hai</span><span class="lang-en">Date-Time: The plusDays Result Must Be Kept</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code>LocalDate exam = LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">3</span>, <span class="tok-n">10</span>);</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>exam.plusDays(<span class="tok-n">5</span>);</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>System.out.println(exam); <span class="tok-c">// 2026-03-10</span></code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>exam = exam.plusDays(<span class="tok-n">5</span>);</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>System.out.println(exam); <span class="tok-c">// 2026-03-15</span></code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code>System.out.println(exam.getDayOfWeek()); <span class="tok-c">// SUNDAY</span></code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-date-time","kind":"array","steps":[{"line":1,"items":["2026-03-10","+5 din","?"],"active":[0],"done":[],"dim":[1,2],"pointers":{"0":"exam"},"hi":"exam me tareekh hai: 10 March 2026. Mahina 3 hai, kyunki mahina 1 se 12 hota hai.","en":"exam holds the date: 10 March 2026. The month is 3, because months run 1 to 12."},{"line":2,"items":["2026-03-10","+5 din","2026-03-15"],"active":[1,2],"done":[],"dim":[0],"pointers":{"2":"nayi date"},"hi":"exam.plusDays(5) ne nayi tareekh 2026-03-15 banayi. Par woh kahin rakhi nahi gayi.","en":"exam.plusDays(5) made a new date, 2026-03-15. But it was kept nowhere."},{"line":3,"items":["2026-03-10","+5 din","kho gayi"],"active":[0],"done":[],"dim":[2],"pointers":{"0":"exam"},"hi":"Output: 2026-03-10. Nayi tareekh kho gayi, exam purana hi raha.","en":"Output: 2026-03-10. The new date was lost; exam stayed the old one."},{"line":4,"items":["2026-03-15","+5 din","2026-03-15"],"active":[0,2],"done":[],"dim":[1],"pointers":{"0":"exam"},"hi":"exam = exam.plusDays(5): is baar nayi tareekh wapas exam me rakhi.","en":"exam = exam.plusDays(5): this time the new date was kept back in exam."},{"line":6,"items":["2026-03-15","SUNDAY","done"],"active":[0,1],"done":[0,1,2],"dim":[],"pointers":{"0":"exam"},"hi":"Output: 2026-03-15, phir SUNDAY. 15 March 2026 ko Sunday hai.","en":"Output: 2026-03-15, then SUNDAY. 15 March 2026 is a Sunday."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 45 of 68</p>
       <p class="lede">java.time LocalDate, LocalTime, aur Period jaise immutable value types deta hai. Deterministic values ke liye of(...) use karo aur tests mein now() mat chalao.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>4 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=localdate">localdate</a> <a class="tag" href="../../../search/?tag=localtime">localtime</a> <a class="tag" href="../../../search/?tag=period">period</a></li>
       </ul>
@@ -148,103 +188,69 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-immutability-1-based-months-aur-deterministic-clocks-ko-trace-karna">Immutability, 1-based months, aur deterministic clocks ko trace karna</a></li><li><a href="#hi-saalon-ke-paar-period-ko-trace-karna">Saalon ke paar <code>Period</code> ko trace karna</a></li><li><a href="#hi-formatting-parsing-aur-yyyy-banaam-yyyy-ka-year-trap">Formatting, parsing, aur <code>yyyy</code> banaam <code>YYYY</code> ka year trap</a></li><li><a href="#hi-sahi-javatime-type-kaise-chunein">Sahi <code>java.time</code> type kaise chunein</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Dost ko sirf &quot;teen baje milna&quot; bolna kaafi nahi hai; kaun sa din, aur kis sheher ke teen baje, yeh bhi chahiye, warna dono alag samay par pahunchoge. Date-time classes bhi yahi saaf karti hain: tareekh, samay aur time zone ko alag-alag sahi type mein rakhti hain.</p>
-<p>Agar aapne kabhi Java ki purani <code>java.util.Date</code> aur <code>Calendar</code> classes par kaam kiya hai, to aapko pata hoga ki date bugs kitne irritating hote the: months <code>0</code> se shuru hote the (<code>11</code> ka matlab December hota tha), dates ke saath chupchap time-zone chipka rehta tha, aur object mutable hone ki wajah se do threads ek hi <code>Date</code> ko kharab kar sakte the.</p>
-<p><code>java.time</code> (Java 8 se) in teeno problems ko jad se khatam karta hai: iske value types (<code>LocalDate</code>, <code>LocalTime</code>, <code>Instant</code>, <code>Period</code>, ...) <strong>immutable</strong> hain, months <code>1</code> se shuru hote hain, aur calendar date, ghadi ka time, tatha time-zoned timestamp sabke liye alag-alag clean classes hain.</p>
+<p>Program me tareekh aur samay aksar chahiye: exam kab hai, kitne din bache, meeting kitne baje hai. Java ki <code>java.time</code> class yeh kaam sahi tareeke se karti hain. Mahina 1 se 12 hota hai, jaise calendar me hota hai.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li><code>import</code> dusre package ki class mangata hai.</li><li>Kuch class immutable hoti hain. Immutable matlab object banne ke baad badalta nahi. Badlaav par naya object banta hai.</li><li>Method jo value return karta hai, use variable me rakhna padta hai, warna woh kho jati hai.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong><code>java.time</code></strong> dates, times, aur calendar spans ko immutable, thread-safe value classes mein model karta hai (<code>DateTimeFormatterBuilder</code> jaise helper builders mutable exception hain):</p>
-<ul><li><code>LocalDate</code> sirf year, 1-based month (<code>1</code>–<code>12</code>), aur day rakhta hai (<code>LocalDate.of(2026, 12, 9)</code> <code>2026-12-09</code> print hota hai)—bina kisi time ya time zone ke.</li><li><code>LocalTime</code> sirf hour, minute, aur optional second/nanosecond rakhta hai (<code>LocalTime.of(9, 30)</code> <code>09:30</code> print hota hai)—bina kisi date ya time zone ke.</li><li><code>Period</code> years, months, aur days mein calendar span naapta hai (<code>Period.between(start, end)</code>).</li></ul>
+<p><code>LocalDate</code> sirf tareekh rakhta hai, jaise 2026-03-10. <code>LocalTime</code> sirf samay rakhta hai, jaise 09:30. <code>Period</code> do tareekhon ke beech ka antar rakhta hai, saal, mahina aur din me. Ye sab immutable hain.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-immutability-1-based-months-aur-deterministic-clocks-ko-trace-karna"><a href="#hi-immutability-1-based-months-aur-deterministic-clocks-ko-trace-karna" tabindex="-1">Immutability, 1-based months, aur deterministic clocks ko trace karna</a></h3>
-<p>Kyunki <code>LocalDate</code> jaise <code>java.time</code> value objects immutable hote hain, <code>plusDays(1)</code> jaise methods kabhi purane variable ko nahi badalte. Agar <code>term</code> <code>2026-12-09</code> hai aur tum <code>term.plusDays(1)</code> call karte ho, to Java ek <strong>naya</strong> <code>LocalDate</code> (<code>2026-12-10</code>) banakar return karta hai, jabki <code>term</code> khud <code>2026-12-09</code> hi bana rehta hai. Aur kyunki months <code>1</code> se <code>12</code> tak hote hain, <code>0</code> pass karne par turant <code>DateTimeException</code> aata hai—purane <code>Calendar</code> ki tarah chupchap pichhle saal mein nahi khisakta.</p>
-<p>Jab bhi aapko date-dependent logic test karna ho—jaise billing cycle expire hua ya nahi—tests ya service code mein kabhi seedhe <code>LocalDate.now()</code> mat likho. <code>now()</code> live system clock aur default time zone padhta hai, jisse test aaj pass hoga aur kal fail ho jayega. Iske bajaye <code>LocalDate.of(...)</code> se fixed date do ya <code>java.time.Clock</code> inject karo (<code>LocalDate.now(clock)</code>) taaki tests mein <code>Clock.fixed(...)</code> pass kiya ja sake.</p>
-<h3 id="hi-saalon-ke-paar-period-ko-trace-karna"><a href="#hi-saalon-ke-paar-period-ko-trace-karna" tabindex="-1">Saalon ke paar <code>Period</code> ko trace karna</a></h3>
-<p><code>Period</code> apni value teen alag fields mein rakhta hai: <code>years</code>, <code>months</code>, aur <code>days</code>, aur <code>getMonths()</code> sirf months field deta hai—total kabhi nahi. <code>Period.between(start, end)</code> har 12 months ko years field mein daal deta hai, isliye <code>2025-01-01</code> se <code>2026-03-01</code> ka result 1 year aur 2 months hai, aur <code>getMonths()</code> <code>2</code> return karega, <code>14</code> <strong>nahi</strong>. (Khud banaya <code>Period</code> normalize nahi hota: <code>Period.ofMonths(14).getMonths()</code> <code>14</code> hi rahega jab tak <code>normalized()</code> call na karo.) Jab bhi aapko saal milakar total months chahiye hon, to <code>toTotalMonths()</code> call karo.</p>
-<h3 id="hi-formatting-parsing-aur-yyyy-banaam-yyyy-ka-year-trap"><a href="#hi-formatting-parsing-aur-yyyy-banaam-yyyy-ka-year-trap" tabindex="-1">Formatting, parsing, aur <code>yyyy</code> banaam <code>YYYY</code> ka year trap</a></h3>
-<p><code>&quot;30-12-2024&quot;</code> jaise custom text aur <code>LocalDate</code> ko aapas mein badalne ke liye <strong><code>DateTimeFormatter.ofPattern(...)</code></strong> ke saath <code>date.format(fmt)</code> aur <code>LocalDate.parse(text, fmt)</code> use karo. Purane <code>SimpleDateFormat</code> ke ulat, <code>DateTimeFormatter</code> immutable aur thread-safe hai, isliye ise <code>static final</code> constant mein share karna poori tarah safe hai.</p>
-<p>Format pattern likhte waqt ek mashhoor production bug se bacho:</p>
-<ul><li><strong><code>yyyy</code> (chhota)</strong> asli <strong>calendar year</strong> (<code>2024</code>) hota hai.</li><li><strong><code>YYYY</code> (bada)</strong> <strong>week-based year</strong> hota hai! ISO week rules (jaise <code>Locale.UK</code>) mein Monday, 30 December 2024 wala hafta <code>2025</code> ke week 1 mein gina jaata hai (kyunki us hafte ka Thursday 2 January 2025 mein padta hai). Is wajah se <code>LocalDate.of(2024, 12, 30)</code> par <code>&quot;YYYY-MM-dd&quot;</code> lagane se <strong><code>2025-12-30</code></strong> print ho jaata hai—poora ek saal aage! Calendar dates ke liye hamesha chhota <code>yyyy</code> likho.</li></ul>
-<h3 id="hi-sahi-javatime-type-kaise-chunein"><a href="#hi-sahi-javatime-type-kaise-chunein" tabindex="-1">Sahi <code>java.time</code> type kaise chunein</a></h3>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>LocalDate</code></th><th scope="col"><code>LocalTime</code></th><th scope="col"><code>Period</code></th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Calendar date (bina zone)</td><td>Din ka waqt (bina date)</td><td>Calendar gap (Y/M/D)</td></tr><tr><th scope="row">Syntax</th><td><code>LocalDate.of(2026, 12, 9)</code></td><td><code>LocalTime.of(9, 30)</code></td><td><code>Period.between(start, end)</code></td></tr><tr><th scope="row">Kab use karo</th><td>Birthdays, billing dates, terms</td><td>Store hours, daily cutoffs</td><td>Dates ke beech months/years</td></tr><tr><th scope="row">Common pitfall</th><td>0-based months use karna</td><td>Tests mein <code>now()</code> call karna</td><td>Years ke paar <code>getMonths()</code> lagana</td></tr></tbody></table></div>
-<p>Jab time zone zaroori ho (jaise alag-alag deshon ke beech meeting schedule karna ya server audit logs), tab <code>ZonedDateTime</code> (wall-clock time + <code>ZoneId</code> jaise <code>Asia/Kolkata</code>) ya <code>Instant</code> (exact UTC timestamp) use karo, aur exact seconds ya nanoseconds ke liye <code>Period</code> ke bajaye <code>Duration</code> lo.</p>
-<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>LocalDate d = LocalDate.of(2026, 1, 10); d.plusDays(5); System.out.println(d);</code> kya print karega?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>2026-01-15</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>2026-01-10</code></button><button type="button" class="check__opt" data-check-opt>Compile error</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>java.time</code> classes immutable hoti hain, isliye <code>plusDays(5)</code> naya <code>LocalDate</code> return karta hai aur <code>d</code> ko nahi badalta.</span></p></aside>
+<p>Tareekh banane ka pakka tareeka <code>LocalDate.of(2026, 3, 10)</code> hai. Pehla number saal, dusra mahina, teesra din. Mahina 1 se 12 hai. 0 doge to error aayega. Purani <code>Calendar</code> class me mahina 0 se shuru hota tha, isiliye galti hoti thi.</p>
+<p><code>plusDays(5)</code> nayi tareekh return karta hai. Purani tareekh nahi badalti. Nayi tareekh ko wapas usi variable me rakho: <code>due = due.plusDays(5);</code></p>
+<p><code>Period.between(start, end)</code> antar deta hai. <code>getMonths()</code> sirf mahine wala hissa deta hai, kul mahine nahi. Kul mahine chahiye to <code>ChronoUnit.MONTHS.between(start, end)</code> use karo.</p>
+<p><code>LocalDate.now()</code> aaj ki tareekh deta hai. Test me <code>now()</code> mat use karo. Aaj ki tareekh badalti rehti hai, test kabhi pass kabhi fail hoga. Test me pakki tareekh <code>of(...)</code> se banao.</p>
+<p>Kaun si class kab:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Class</th><th scope="col">Kya rakhta hai</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row"><code>LocalDate</code></th><td>Sirf tareekh</td><td>Janamdin, exam ki tareekh</td></tr><tr><th scope="row"><code>LocalTime</code></th><td>Sirf samay</td><td>Meeting ka samay</td></tr><tr><th scope="row"><code>Instant</code></th><td>Ek pakka pal, duniya bhar ke liye</td><td>Server par event ka samay</td></tr></tbody></table></div>
+<p>Format me ek trap hai: <code>yyyy</code> calendar wala saal hai. <code>YYYY</code> week wala saal hai. Saal ke aakhir me <code>YYYY</code> galat saal de sakta hai. Hamesha <code>yyyy</code> likho.</p>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>LocalDate d = LocalDate.of(2026, 3, 10); d.plusDays(5); System.out.println(d);</code> kya print karega?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>2026-03-15</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>2026-03-10</code></button><button type="button" class="check__opt" data-check-opt>Compile error</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>LocalDate</code> immutable hai. <code>plusDays(5)</code> nayi tareekh return karta hai, par woh rakhi nahi gayi. Isliye purani tareekh print hui.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle, <code>TermDay</code> ek fixed <code>LocalDate</code> banata hai, <code>getDayOfWeek()</code> check karta hai, <code>LocalTime</code> format karta hai, aur <code>Period</code> naapta hai.</p>
-<figure class="code code--runnable"><figcaption><span>TermDay.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
+<p>Ab poora program dekho. Exam ki tareekh aage badhayi aur samay bhi badhaya.</p>
+<figure class="code code--runnable"><figcaption><span>DateTimeDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
 <span class="tok-k">import</span> java.time.LocalTime;
 <span class="tok-k">import</span> java.time.Period;
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> TermDay {
+<span class="tok-k">public</span> <span class="tok-k">class</span> DateTimeDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// a fixed date, never now()</span>
-        LocalDate term = LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">12</span>, <span class="tok-n">9</span>);
-        System.out.println(term);
-        System.out.println(term.getDayOfWeek());
-        System.out.println(LocalTime.of(<span class="tok-n">9</span>, <span class="tok-n">30</span>));
-        Period gap = Period.between(LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">1</span>, <span class="tok-n">1</span>), LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">3</span>, <span class="tok-n">1</span>));
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        LocalDate exam = LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">3</span>, <span class="tok-n">10</span>);
+        exam = exam.plusDays(<span class="tok-n">5</span>);
+        System.out.println(exam);
+        System.out.println(exam.getDayOfWeek());
+        Period gap = Period.between(LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">3</span>, <span class="tok-n">10</span>), LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">5</span>, <span class="tok-n">20</span>));
+        System.out.println(gap);
         System.out.println(gap.getMonths());
+        LocalTime start = LocalTime.of(<span class="tok-n">9</span>, <span class="tok-n">30</span>);
+        System.out.println(start.plusMinutes(<span class="tok-n">45</span>));
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2026-12-09
-WEDNESDAY
-09:30
-2</code></pre></figure>
-<ul><li><code>LocalDate.toString()</code> ISO-8601 (<code>yyyy-MM-dd</code>) deta hai, aur <code>getDayOfWeek()</code> <code>java.time.DayOfWeek.WEDNESDAY</code> return karta hai.</li></ul>
-<p>Agle example mein <code>plusDays(1)</code> <code>term</code> ko mutate kiye bina ek naya <code>LocalDate</code> return karta hai.</p>
-<figure class="code code--runnable"><figcaption><span>NextDay.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> NextDay {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// plusDays returns a new date</span>
-        LocalDate term = LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">12</span>, <span class="tok-n">9</span>);
-        System.out.println(term.plusDays(<span class="tok-n">1</span>));
-        System.out.println(term);
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2026-12-10
-2026-12-09</code></pre></figure>
-<ul><li>Saare <code>java.time</code> value types immutable aur thread-safe hain.</li></ul>
-<p>Aakhiri example mein <code>DateTimeFormatter</code> se custom date parse karein aur 30 December 2024 par <code>yyyy</code> (calendar year) banaam <code>YYYY</code> (week-based year) ka trap dekhein.</p>
-<figure class="code code--runnable"><figcaption><span>DateFormatTrap.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
-<span class="tok-k">import</span> java.time.format.DateTimeFormatter;
-<span class="tok-k">import</span> java.util.Locale;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> DateFormatTrap {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// parse and format with calendar year yyyy vs week-based year YYYY</span>
-        DateTimeFormatter ukFmt = DateTimeFormatter.ofPattern(<span class="tok-s">&quot;dd-MM-yyyy&quot;</span>, Locale.UK);
-        LocalDate parsed = LocalDate.parse(<span class="tok-s">&quot;30-12-2024&quot;</span>, ukFmt);
-        System.out.println(parsed);
-
-        DateTimeFormatter safeYear = DateTimeFormatter.ofPattern(<span class="tok-s">&quot;yyyy-MM-dd&quot;</span>, Locale.UK);
-        DateTimeFormatter weekYearTrap = DateTimeFormatter.ofPattern(<span class="tok-s">&quot;YYYY-MM-dd&quot;</span>, Locale.UK);
-        System.out.println(parsed.format(safeYear));
-        System.out.println(parsed.format(weekYearTrap));
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2024-12-30
-2024-12-30
-2025-12-30</code></pre></figure>
-<ul><li>Monday <code>2024-12-30</code> ISO week 1 of <code>2025</code> mein aata hai, isliye bada <code>YYYY</code> galat <code>2025-12-30</code> print karta hai jabki chhota <code>yyyy</code> sahi calendar year <code>2024-12-30</code> rakhta hai.</li></ul>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p><code>Period.between(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 3, 1))</code> ke liye <code>getMonths()</code> kya return karega?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>2</code>. Jan 1 se Mar 1 tak 2 calendar months aur 0 days hain, isliye <code>getMonths()</code> <code>2</code> return karta hai.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>LocalDate.of(2026, 1, 10)</code> mein month <code>1</code> ka matlab kaunsa mahina hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>February</button><button type="button" class="check__opt" data-check-opt data-correct="1">January</button><button type="button" class="check__opt" data-check-opt>Invalid month error</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Purane <code>java.util.Date</code> ke ulat, <code>java.time</code> mein months 1-based (<code>1</code> = January, <code>12</code> = December) hote hain.</span></p></aside>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2026-03-15
+SUNDAY
+P2M10D
+2
+10:15</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li>Teen <code>import</code> line <code>LocalDate</code>, <code>LocalTime</code> aur <code>Period</code> mangati hain.</li><li><code>LocalDate exam = LocalDate.of(2026, 3, 10);</code> — tareekh bani: 10 March 2026.</li><li><code>exam = exam.plusDays(5);</code> — 5 din aage ki nayi tareekh bani aur wapas <code>exam</code> me rakhi. Yahi line sabse zaroori hai.</li><li><code>System.out.println(exam);</code> — <code>2026-03-15</code> print hua.</li><li><code>System.out.println(exam.getDayOfWeek());</code> — 15 March 2026 ko Sunday hai, isliye <code>SUNDAY</code> print hua.</li><li><code>Period gap = Period.between(...)</code> — 10 March se 20 May tak ka antar nikla.</li><li><code>System.out.println(gap);</code> — <code>P2M10D</code> print hua. Matlab 2 mahine aur 10 din.</li><li><code>System.out.println(gap.getMonths());</code> — mahine wala hissa 2 hai, isliye <code>2</code> print hua.</li><li><code>LocalTime start = LocalTime.of(9, 30);</code> — samay bana: 9:30.</li><li><code>System.out.println(start.plusMinutes(45));</code> — 45 minute aage 10:15 hota hai, woh print hua.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">January ke liye <code>LocalDate.of(2026, 0, 15)</code> likhne se kya hoga?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>15 January banegi</button><button type="button" class="check__opt" data-check-opt data-correct="1">Error aayega, mahina 1 se 12 hota hai</button><button type="button" class="check__opt" data-check-opt>December banegi</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>java.time</code> me mahina 1 se 12 hai. 0 galat hai, isliye error aata hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Unit tests mein seedhe <code>LocalDate.now()</code> call kar dena; yeh system clock aur time zone par depend karta hai, isliye <code>of(...)</code> use karein ya fixed <code>Clock</code> inject karein.</li><li>Purane <code>Calendar</code> ki aadat se January ke liye <code>0</code> pass kar dena—<code>java.time</code> <code>1</code>–<code>12</code> use karta hai, isliye <code>0</code> par <code>DateTimeException</code> aata hai.</li><li>Multi-year span par <code>Period.getMonths()</code> call karke total months expect karna; yeh sirf alag months field deta hai (<code>Period.between</code> mein poore saalon ke baad bache months), isliye saal jodne ke liye <code>toTotalMonths()</code> call karein.</li><li><code>Period</code> aur <code>Duration</code> ko aapas mein mix kar dena—<code>Period</code> calendar units (years, months, days) naapta hai, jabki <code>Duration</code> exact elapsed time (seconds aur nanoseconds) naapta hai.</li><li><code>DateTimeFormatter.ofPattern(...)</code> mein chhote <code>yyyy</code> ki jagah bada <code>YYYY</code> likh dena, jo week-based year lagakar December ke aakhiri dinon (jaise <code>2024-12-30</code>) ko <code>2025</code> bana deta hai.</li></ul>
+<ul><li><code>plusDays</code> ka result na rakhna. Nayi tareekh return hoti hai, use assign karo.</li><li>Mahina 0 se ginna. January 1 hai, 0 nahi.</li><li>Test me <code>now()</code> use karna. Tareekh badlegi, test fail hoga. Pakki tareekh banao.</li><li>Format me <code>YYYY</code> likhna. Saal ke liye <code>yyyy</code> likho.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>LocalDate.of(2026, 12, 9)</code> 1-based months (<code>12</code> = December) use karta hai aur <code>2026-12-09</code> print hota hai.</li><li><code>LocalTime.of(9, 30)</code> bina date ya time zone ke <code>09:30</code> represent karta hai.</li><li><code>java.time</code> value types (<code>LocalDate</code>, <code>Instant</code>, ...) aur <code>DateTimeFormatter</code> immutable wa thread-safe hain (<code>plusDays(1)</code> naya <code>LocalDate</code> deta hai); sirf <code>DateTimeFormatterBuilder</code> jaise builders mutable hain.</li><li>Text formatting aur parsing ke liye <code>DateTimeFormatter</code> (<code>format</code> aur <code>LocalDate.parse</code>) mein hamesha calendar year <code>yyyy</code> likho, week-based <code>YYYY</code> nahi.</li><li>Calendar gap ke liye <code>Period.between(start, end)</code> (<code>toTotalMonths()</code> saalon ke paar) aur tests mein <code>now()</code> ke bajay <code>of(...)</code> ya injected <code>Clock</code> use karo.</li></ul>
+<ul><li><code>LocalDate</code> tareekh, <code>LocalTime</code> samay, <code>Period</code> antar rakhta hai.</li><li>Ye sab immutable hain. Badlaav par naya object banta hai.</li><li>Mahina 1 se 12 hota hai.</li><li><code>plusDays</code> ka result assign karo, warna kho jayega.</li><li>Test me <code>now()</code> nahi, pakki tareekh use karo.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../file-io/"><strong>File I/O</strong></a> — Path file location reference karta hai, Files chhoti text files read/write karta hai, aur BufferedReader badi files line-by-line stream karta hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>LocalDate.of(2026, 12, 9)</code> aur <code>getDayOfWeek()</code> kya print karenge?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>2026-12-09</code> aur <code>WEDNESDAY</code>. <code>LocalDate.of</code> 1-based months ke saath <code>(year, month, day)</code> leta hai, aur <code>getDayOfWeek()</code> <code>DayOfWeek.WEDNESDAY</code> deta hai.</p></div></details>
-<ol start="2"><li><code>Period.between(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 3, 1))</code> ke liye <code>getMonths()</code> kya hai, aur tests ko <code>now()</code> kyun nahi call karna chahiye?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>2</code>. Tests ko <code>now()</code> nahi call karna chahiye kyunki woh live system clock padhta hai jisse output roz badlega; <code>of(...)</code> ya fixed <code>Clock</code> use karo.</p></div></details>
+<ol><li>Khud try karo: <code>LocalDate join = LocalDate.of(2026, 1, 31);</code> banao. Usme 1 mahina jod kar print karo. Dhyaan do, February me 31 din nahi hote.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyDate.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyDate {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        LocalDate join = LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">1</span>, <span class="tok-n">31</span>);
+        join = join.plusMonths(<span class="tok-n">1</span>);
+        System.out.println(join);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2026-02-28</code></pre></figure>
+<p>February 2026 me 28 din hain. Java khud aakhri sahi din, 28, de deta hai. Error nahi aata.</p></div></details>
 <aside class="fix" data-fix data-expected="2026-03-15" data-why="`plusDays(5)` existing `LocalDate` object ko mutate nahi karta balki naya instance return karta hai, jise assign na karne par result kho jaata hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>LocalDate</code> mein 5 din jodne ke baad bhi purani date print hone ka bug theek karo taaki <code>2026-03-15</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>2026-03-15</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>LocalDate</code> immutable hota hai; nayi date rakhne ke liye <code>due = due.plusDays(5);</code> assign karo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FixImmutableDate {
@@ -255,13 +261,9 @@ WEDNESDAY
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary><code>java.util.Date</code> aur <code>Calendar</code> ke bajaye <code>java.time</code> kyun prefer karte hain?</summary><div class="qa__a prose"><p><code>java.time</code> value types immutable aur thread-safe hain, 1-based months (<code>1</code>–<code>12</code>) use karti hain, aur calendar dates (<code>LocalDate</code>), clock times (<code>LocalTime</code>), instants (<code>Instant</code>), aur zoned times (<code>ZonedDateTime</code>) ko cleanly alag rakhti hain.</p></div></details>
-<details class="note qa" id="hi-q2"><summary><code>Period.getMonths()</code> mein kya gotcha hai?</summary><div class="qa__a prose"><p><code>Period</code> years, months, aur days alag store karta hai, isliye <code>getMonths()</code> sirf months field deta hai, total months nahi. <code>Period.between</code> poore saal years field mein daal deta hai, isliye 1-year-2-month span par <code>getMonths()</code> <code>2</code> dega; <code>14</code> paane ke liye <code>toTotalMonths()</code> use karo.</p></div></details>
-<details class="note qa" id="hi-q3"><summary><code>Period</code> aur <code>Duration</code> mein kya farak hai?</summary><div class="qa__a prose"><p><code>Period</code> calendar-based amounts (years, months, days) model karta hai, jabki <code>Duration</code> exact time-based amounts (seconds aur nanoseconds) model karta hai.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Current date par depend karne wale code ko kaise test karein?</summary><div class="qa__a prose"><p>Production mein <code>java.time.Clock</code> inject karke <code>LocalDate.now(clock)</code> call karo, aur unit tests mein deterministic results ke liye <code>Clock.fixed(...)</code> pass karo.</p></div></details>
-<details class="note qa" id="hi-q5"><summary>December ke aakhir mein <code>DateTimeFormatter</code> ke saath <code>YYYY-MM-dd</code> galat saal kyun print kar deta hai?</summary><div class="qa__a prose"><p>Bada <code>YYYY</code> week-based year dikhata hai, calendar year (<code>yyyy</code>) nahi. Jab December ke aakhiri din (jaise ISO rules mein Monday <code>2024-12-30</code>) agle saal ke week 1 mein padte hain, tab <code>YYYY-MM-dd</code> saal ko <code>2025</code> print kar deta hai. Calendar dates ke liye hamesha chhota <code>yyyy</code> use karein.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;<code>java.time</code> ke value types (<code>LocalDate</code>, <code>Instant</code>, <code>ZonedDateTime</code>) immutable aur thread-safe hain—<code>plusDays</code> naya object return karta hai; <code>DateTimeFormatterBuilder</code> jaise builders mutable hote hain.&quot;</li><li>&quot;<code>DateTimeFormatter</code> mein hamesha chhota <code>yyyy</code> (calendar year) likho; bada <code>YYYY</code> week-year hota hai jo December end mein agla saal dikha deta hai.&quot;</li><li>&quot;Backend aur database mein timestamps <code>Instant</code> (UTC) mein save karo aur user ke timezone mein sirf display ke waqt badlo.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary><code>LocalDate</code> immutable kyu hai aur iska kya matlab hai?</summary><div class="qa__a prose"><p>Ek baar bani tareekh badalti nahi. <code>plusDays</code> nayi tareekh return karta hai. Use assign na karo to badlaav kho jata hai.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Test me <code>LocalDate.now()</code> kyu nahi use karna chahiye?</summary><div class="qa__a prose"><p><code>now()</code> aaj ki tareekh deta hai, jo roz badalti hai. Test kabhi pass, kabhi fail hoga. Pakki tareekh <code>of(...)</code> se banao.</p></div></details>
+<details class="note qa" id="hi-q3"><summary><code>Period.getMonths()</code> kul mahine kyu nahi deta?</summary><div class="qa__a prose"><p><code>Period</code> saal, mahina aur din alag-alag rakhta hai. <code>getMonths()</code> sirf mahine wala hissa hai. Kul mahine ke liye <code>ChronoUnit.MONTHS.between</code> use karo.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../optional/"><span>Pichla</span><strong>Optional</strong></a><a class="pager__next" href="../file-io/"><span>Agla</span><strong>File I/O</strong></a></nav>
     </div>
@@ -269,7 +271,7 @@ WEDNESDAY
       <p class="kicker"><a href="../">Java Core</a> · Chapter 45 of 68</p>
       <p class="lede">java.time provides immutable value types such as LocalDate, LocalTime, and Period. Use of(...) for deterministic values and never rely on now() in tests.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>4 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=localdate">localdate</a> <a class="tag" href="../../../search/?tag=localtime">localtime</a> <a class="tag" href="../../../search/?tag=period">period</a></li>
       </ul>
@@ -294,103 +296,69 @@ WEDNESDAY
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-tracing-immutability-1-based-months-and-deterministic-clocks">Tracing immutability, 1-based months, and deterministic clocks</a></li><li><a href="#en-tracing-period-across-year-boundaries">Tracing <code>Period</code> across year boundaries</a></li><li><a href="#en-formatting-parsing-and-the-yyyy-vs-yyyy-year-trap">Formatting, parsing, and the <code>yyyy</code> vs. <code>YYYY</code> year trap</a></li><li><a href="#en-choosing-the-right-javatime-type">Choosing the right <code>java.time</code> type</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Telling a friend &quot;meet at three&quot; is not enough; you also need which day, and three o'clock in which city, or you will arrive at different times. The date-time classes make exactly this clear, keeping date, time, and time zone in separate, correct types.</p>
-<p>If you ever worked with Java's old <code>java.util.Date</code> and <code>Calendar</code>, you already know why developers dreaded date bugs: months were 0-indexed so <code>11</code> meant December, dates silently carried hidden time-zone offsets, and calling a setter mutated the object in place—so two threads sharing one <code>Date</code> could corrupt each other's timestamps.</p>
-<p><code>java.time</code> (introduced in Java 8) fixes all three problems from first principles: its value types (<code>LocalDate</code>, <code>LocalTime</code>, <code>Instant</code>, <code>Period</code>, ...) are <strong>immutable</strong>, months start at <code>1</code>, and calendar dates, wall-clock times, and time-zoned instants each get their own dedicated class.</p>
+<p>In a program, date and time are often needed: when is the exam, how many days are left, at what time is the meeting. Java's <code>java.time</code> classes do this work in the right way. The month is from 1 to 12, just like in a calendar.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li><code>import</code> brings a class of another package.</li><li>Some classes are immutable. Immutable means the object does not change after being made. On a change, a new object is made.</li><li>A method that returns a value, it has to be kept in a variable, otherwise it is lost.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p><strong><code>java.time</code></strong> models dates, times, and calendar spans with immutable, thread-safe value classes (helper builders such as <code>DateTimeFormatterBuilder</code> are the mutable exception):</p>
-<ul><li><code>LocalDate</code> holds a year, 1-based month (<code>1</code>–<code>12</code>), and day (<code>LocalDate.of(2026, 12, 9)</code> prints <code>2026-12-09</code>) with no time or time zone.</li><li><code>LocalTime</code> holds an hour, minute, and optional second/nanosecond (<code>LocalTime.of(9, 30)</code> prints <code>09:30</code>) with no date or time zone.</li><li><code>Period</code> models a calendar span in years, months, and days (<code>Period.between(start, end)</code>).</li></ul>
+<p><code>LocalDate</code> keeps only the date, like 2026-03-10. <code>LocalTime</code> keeps only the time, like 09:30. <code>Period</code> keeps the gap between two dates, in years, months, and days. All these are immutable.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-tracing-immutability-1-based-months-and-deterministic-clocks"><a href="#en-tracing-immutability-1-based-months-and-deterministic-clocks" tabindex="-1">Tracing immutability, 1-based months, and deterministic clocks</a></h3>
-<p>Because <code>java.time</code> value objects like <code>LocalDate</code> are immutable, methods like <code>plusDays(1)</code> never modify the original variable. If <code>term</code> is <code>2026-12-09</code> and you call <code>term.plusDays(1)</code>, Java allocates and returns a <strong>brand-new</strong> <code>LocalDate</code> (<code>2026-12-10</code>), while <code>term</code> itself stays <code>2026-12-09</code>. And because months are 1-based (<code>1</code> for January through <code>12</code> for December), passing <code>0</code> fails fast with <code>DateTimeException</code> instead of silently shifting into the previous year.</p>
-<p>When you need to test date-sensitive logic—like checking whether a billing cycle expired—never call <code>LocalDate.now()</code> directly inside your test or service logic. <code>now()</code> reads the live system clock and default time zone, which makes tests pass today and fail tomorrow. Instead, pass fixed values with <code>LocalDate.of(...)</code> or inject a <code>java.time.Clock</code> (<code>LocalDate.now(clock)</code>) so tests can supply <code>Clock.fixed(...)</code>.</p>
-<h3 id="en-tracing-period-across-year-boundaries"><a href="#en-tracing-period-across-year-boundaries" tabindex="-1">Tracing <code>Period</code> across year boundaries</a></h3>
-<p>Watch how a <code>Period</code> stores its value: it keeps separate <code>years</code>, <code>months</code>, and <code>days</code> fields, and <code>getMonths()</code> returns only the months field—never a total. <code>Period.between(start, end)</code> rolls every 12 months into the years field, so between <code>2025-01-01</code> and <code>2026-03-01</code> the result is 1 year and 2 months, and <code>getMonths()</code> returns <code>2</code>, <strong>not</strong> <code>14</code>. (A <code>Period</code> you build yourself is not normalized: <code>Period.ofMonths(14).getMonths()</code> is <code>14</code> until you call <code>normalized()</code>.) Whenever you want the total number of months including years, call <code>toTotalMonths()</code>.</p>
-<h3 id="en-formatting-parsing-and-the-yyyy-vs-yyyy-year-trap"><a href="#en-formatting-parsing-and-the-yyyy-vs-yyyy-year-trap" tabindex="-1">Formatting, parsing, and the <code>yyyy</code> vs. <code>YYYY</code> year trap</a></h3>
-<p>To convert between custom strings (like <code>&quot;30-12-2024&quot;</code>) and <code>LocalDate</code>, use <strong><code>DateTimeFormatter.ofPattern(...)</code></strong> with <code>date.format(fmt)</code> and <code>LocalDate.parse(text, fmt)</code>. Unlike legacy <code>SimpleDateFormat</code>, <code>DateTimeFormatter</code> is immutable and thread-safe, so you can safely share it in a <code>static final</code> constant.</p>
-<p>Watch out for one notorious pattern bug when writing format strings:</p>
-<ul><li><strong><code>yyyy</code> (lowercase)</strong> means the normal <strong>calendar year</strong> (<code>2024</code>).</li><li><strong><code>YYYY</code> (uppercase)</strong> means the <strong>week-based year</strong>! Under ISO week rules (such as <code>Locale.UK</code>), the week containing Thursday January 2, 2025 belongs to week 1 of <code>2025</code>—which starts on Monday, December 30, 2024. Formatting <code>LocalDate.of(2024, 12, 30)</code> with <code>&quot;YYYY-MM-dd&quot;</code> silently prints <strong><code>2025-12-30</code></strong>, a full year off! Always use lowercase <code>yyyy</code> for calendar dates.</li></ul>
-<h3 id="en-choosing-the-right-javatime-type"><a href="#en-choosing-the-right-javatime-type" tabindex="-1">Choosing the right <code>java.time</code> type</a></h3>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>LocalDate</code></th><th scope="col"><code>LocalTime</code></th><th scope="col"><code>Period</code></th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Calendar date (no zone)</td><td>Time of day (no date)</td><td>Calendar gap (Y/M/D)</td></tr><tr><th scope="row">Syntax</th><td><code>LocalDate.of(2026, 12, 9)</code></td><td><code>LocalTime.of(9, 30)</code></td><td><code>Period.between(start, end)</code></td></tr><tr><th scope="row">When to use</th><td>Birthdays, billing dates, terms</td><td>Store hours, daily cutoffs</td><td>Months/years between dates</td></tr><tr><th scope="row">Common pitfall</th><td>Using 0-based months</td><td>Calling <code>now()</code> in tests</td><td>Using <code>getMonths()</code> across years</td></tr></tbody></table></div>
-<p>When time zones matter (such as scheduling a meeting across continents or logging server events), pair these with <code>ZonedDateTime</code> (wall-clock time plus a <code>ZoneId</code> like <code>Asia/Kolkata</code>) or <code>Instant</code> (an exact UTC timestamp on the machine timeline), and reach for <code>Duration</code> instead of <code>Period</code> when you need exact seconds or nanoseconds.</p>
-<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What does <code>LocalDate d = LocalDate.of(2026, 1, 10); d.plusDays(5); System.out.println(d);</code> print?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>2026-01-15</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>2026-01-10</code></button><button type="button" class="check__opt" data-check-opt>Compile error</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>java.time</code> types are immutable, so <code>plusDays(5)</code> returns a new <code>LocalDate</code> without changing <code>d</code>.</span></p></aside>
+<p>The fixed way to make a date is <code>LocalDate.of(2026, 3, 10)</code>. The first number is the year, the second is the month, the third is the day. The month is from 1 to 12. If you give 0, an error will come. In the old <code>Calendar</code> class, the month started from 0, that is why mistakes happened.</p>
+<p><code>plusDays(5)</code> returns a new date. The old date does not change. Keep the new date back in the same variable: <code>due = due.plusDays(5);</code></p>
+<p><code>Period.between(start, end)</code> gives the gap. <code>getMonths()</code> gives only the months part, not total months. If total months are needed, use <code>ChronoUnit.MONTHS.between(start, end)</code>.</p>
+<p><code>LocalDate.now()</code> gives today's date. Do not use <code>now()</code> in a test. Today's date keeps changing; the test will sometimes pass, sometimes fail. In a test, make a fixed date with <code>of(...)</code>.</p>
+<p>Which class when:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Class</th><th scope="col">What it keeps</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row"><code>LocalDate</code></th><td>Only date</td><td>Birthday, exam date</td></tr><tr><th scope="row"><code>LocalTime</code></th><td>Only time</td><td>Meeting time</td></tr><tr><th scope="row"><code>Instant</code></th><td>One fixed moment, for the whole world</td><td>Event time on a server</td></tr></tbody></table></div>
+<p>There is one trap in format: <code>yyyy</code> is the calendar year. <code>YYYY</code> is the week year. At the end of the year, <code>YYYY</code> can give the wrong year. Always write <code>yyyy</code>.</p>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What does <code>LocalDate d = LocalDate.of(2026, 3, 10); d.plusDays(5); System.out.println(d);</code> print?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>2026-03-15</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>2026-03-10</code></button><button type="button" class="check__opt" data-check-opt>Compile error</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>LocalDate</code> is immutable. <code>plusDays(5)</code> returns a new date, but it was not kept. So the old date printed.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, <code>TermDay</code> creates a fixed <code>LocalDate</code>, checks <code>getDayOfWeek()</code>, formats a <code>LocalTime</code>, and measures a <code>Period</code>.</p>
-<figure class="code code--runnable"><figcaption><span>TermDay.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
+<p>Now look at the full program. The exam date was moved forward and the time was also increased.</p>
+<figure class="code code--runnable"><figcaption><span>DateTimeDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
 <span class="tok-k">import</span> java.time.LocalTime;
 <span class="tok-k">import</span> java.time.Period;
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> TermDay {
+<span class="tok-k">public</span> <span class="tok-k">class</span> DateTimeDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// a fixed date, never now()</span>
-        LocalDate term = LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">12</span>, <span class="tok-n">9</span>);
-        System.out.println(term);
-        System.out.println(term.getDayOfWeek());
-        System.out.println(LocalTime.of(<span class="tok-n">9</span>, <span class="tok-n">30</span>));
-        Period gap = Period.between(LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">1</span>, <span class="tok-n">1</span>), LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">3</span>, <span class="tok-n">1</span>));
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        LocalDate exam = LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">3</span>, <span class="tok-n">10</span>);
+        exam = exam.plusDays(<span class="tok-n">5</span>);
+        System.out.println(exam);
+        System.out.println(exam.getDayOfWeek());
+        Period gap = Period.between(LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">3</span>, <span class="tok-n">10</span>), LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">5</span>, <span class="tok-n">20</span>));
+        System.out.println(gap);
         System.out.println(gap.getMonths());
+        LocalTime start = LocalTime.of(<span class="tok-n">9</span>, <span class="tok-n">30</span>);
+        System.out.println(start.plusMinutes(<span class="tok-n">45</span>));
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2026-12-09
-WEDNESDAY
-09:30
-2</code></pre></figure>
-<ul><li><code>LocalDate.toString()</code> outputs ISO-8601 (<code>yyyy-MM-dd</code>), and <code>getDayOfWeek()</code> returns <code>java.time.DayOfWeek.WEDNESDAY</code>.</li></ul>
-<p>Next, <code>plusDays(1)</code> returns a new <code>LocalDate</code> without mutating <code>term</code>.</p>
-<figure class="code code--runnable"><figcaption><span>NextDay.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> NextDay {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// plusDays returns a new date</span>
-        LocalDate term = LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">12</span>, <span class="tok-n">9</span>);
-        System.out.println(term.plusDays(<span class="tok-n">1</span>));
-        System.out.println(term);
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2026-12-10
-2026-12-09</code></pre></figure>
-<ul><li>All <code>java.time</code> value types are immutable and thread-safe.</li></ul>
-<p>Finally, parse a custom date with <code>DateTimeFormatter</code> and see the <code>yyyy</code> (calendar year) vs. <code>YYYY</code> (week-based year) trap in action on December 30, 2024.</p>
-<figure class="code code--runnable"><figcaption><span>DateFormatTrap.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
-<span class="tok-k">import</span> java.time.format.DateTimeFormatter;
-<span class="tok-k">import</span> java.util.Locale;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> DateFormatTrap {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// parse and format with calendar year yyyy vs week-based year YYYY</span>
-        DateTimeFormatter ukFmt = DateTimeFormatter.ofPattern(<span class="tok-s">&quot;dd-MM-yyyy&quot;</span>, Locale.UK);
-        LocalDate parsed = LocalDate.parse(<span class="tok-s">&quot;30-12-2024&quot;</span>, ukFmt);
-        System.out.println(parsed);
-
-        DateTimeFormatter safeYear = DateTimeFormatter.ofPattern(<span class="tok-s">&quot;yyyy-MM-dd&quot;</span>, Locale.UK);
-        DateTimeFormatter weekYearTrap = DateTimeFormatter.ofPattern(<span class="tok-s">&quot;YYYY-MM-dd&quot;</span>, Locale.UK);
-        System.out.println(parsed.format(safeYear));
-        System.out.println(parsed.format(weekYearTrap));
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2024-12-30
-2024-12-30
-2025-12-30</code></pre></figure>
-<ul><li>Because Monday <code>2024-12-30</code> sits in ISO week 1 of <code>2025</code>, uppercase <code>YYYY</code> jumps to <code>2025-12-30</code> while lowercase <code>yyyy</code> keeps the true calendar date <code>2024-12-30</code>.</li></ul>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>For <code>Period.between(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 3, 1))</code>, what does <code>getMonths()</code> return?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>2</code>. Jan 1 to Mar 1 is 2 calendar months and 0 days, so <code>getMonths()</code> returns <code>2</code>.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">In <code>LocalDate.of(2026, 1, 10)</code>, which month does <code>1</code> represent?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>February</button><button type="button" class="check__opt" data-check-opt data-correct="1">January</button><button type="button" class="check__opt" data-check-opt>Invalid month error</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Unlike legacy <code>java.util.Date</code>, <code>java.time</code> uses 1-based months (<code>1</code> = January).</span></p></aside>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2026-03-15
+SUNDAY
+P2M10D
+2
+10:15</code></pre></figure>
+<p>What each line means:</p>
+<ul><li>The three <code>import</code> lines bring <code>LocalDate</code>, <code>LocalTime</code>, and <code>Period</code>.</li><li><code>LocalDate exam = LocalDate.of(2026, 3, 10);</code> — the date was made: 10 March 2026.</li><li><code>exam = exam.plusDays(5);</code> — a new date 5 days ahead was made and kept back in <code>exam</code>. This line is the most important.</li><li><code>System.out.println(exam);</code> — <code>2026-03-15</code> printed.</li><li><code>System.out.println(exam.getDayOfWeek());</code> — on 15 March 2026 it is Sunday, so <code>SUNDAY</code> printed.</li><li><code>Period gap = Period.between(...)</code> — the gap from 10 March to 20 May came out.</li><li><code>System.out.println(gap);</code> — <code>P2M10D</code> printed. It means 2 months and 10 days.</li><li><code>System.out.println(gap.getMonths());</code> — the months part is 2, so <code>2</code> printed.</li><li><code>LocalTime start = LocalTime.of(9, 30);</code> — the time was made: 9:30.</li><li><code>System.out.println(start.plusMinutes(45));</code> — 45 minutes ahead is 10:15, that printed.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">On writing <code>LocalDate.of(2026, 0, 15)</code> for January, what will happen?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>15 January will be made</button><button type="button" class="check__opt" data-check-opt data-correct="1">An error will come, the month is from 1 to 12</button><button type="button" class="check__opt" data-check-opt>December will be made</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">In <code>java.time</code>, the month is from 1 to 12. 0 is wrong, so an error comes.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Calling <code>LocalDate.now()</code> directly inside unit tests; it depends on the system clock and time zone, so use <code>of(...)</code> or inject a fixed <code>Clock</code>.</li><li>Passing <code>0</code> for January out of old <code>Calendar</code> habit—<code>java.time</code> uses <code>1</code>–<code>12</code>, so <code>0</code> throws <code>DateTimeException</code>.</li><li>Calling <code>Period.getMonths()</code> across a multi-year span and expecting total months; <code>getMonths()</code> returns only the separate months field (for <code>Period.between</code>, the leftover months after whole years), so call <code>toTotalMonths()</code> when years count.</li><li>Mixing up <code>Period</code> and <code>Duration</code>—<code>Period</code> measures calendar units (years, months, days), while <code>Duration</code> measures exact elapsed time (seconds and nanoseconds).</li><li>Using uppercase <code>YYYY</code> instead of lowercase <code>yyyy</code> in <code>DateTimeFormatter.ofPattern(...)</code>, which formats the week-based year and shifts late-December dates like <code>2024-12-30</code> into <code>2025</code>.</li></ul>
+<ul><li>Not keeping the result of <code>plusDays</code>. A new date is returned; assign it.</li><li>Counting the month from 0. January is 1, not 0.</li><li>Using <code>now()</code> in a test. The date will change, the test will fail. Make a fixed date.</li><li>Writing <code>YYYY</code> in format. For the year, write <code>yyyy</code>.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>LocalDate.of(2026, 12, 9)</code> uses 1-based months (<code>12</code> = December) and formats as <code>2026-12-09</code>.</li><li><code>LocalTime.of(9, 30)</code> represents <code>09:30</code> with no date or time zone.</li><li><code>java.time</code> value types (<code>LocalDate</code>, <code>Instant</code>, ...) and <code>DateTimeFormatter</code> are immutable and thread-safe (<code>plusDays(1)</code> returns a new <code>LocalDate</code>); only builders like <code>DateTimeFormatterBuilder</code> are mutable.</li><li>Use <code>DateTimeFormatter</code> with <code>format</code> and <code>LocalDate.parse</code>, and always write lowercase <code>yyyy</code> (calendar year) rather than uppercase <code>YYYY</code> (week-based year).</li><li>Measure calendar spans with <code>Period.between(start, end)</code> (<code>toTotalMonths()</code> across years), and use <code>of(...)</code> or an injected <code>Clock</code> in tests instead of <code>now()</code>.</li></ul>
+<ul><li><code>LocalDate</code> keeps date, <code>LocalTime</code> keeps time, <code>Period</code> keeps gap.</li><li>All these are immutable. On a change, a new object is made.</li><li>The month is from 1 to 12.</li><li>Assign the result of <code>plusDays</code>, otherwise it will be lost.</li><li>In a test, not <code>now()</code>, use a fixed date.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../file-io/"><strong>File I/O</strong></a> — Path references a file location, Files reads and writes small text files, and BufferedReader streams large files line by line.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>What do <code>LocalDate.of(2026, 12, 9)</code> and <code>getDayOfWeek()</code> print?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>2026-12-09</code> and <code>WEDNESDAY</code>. <code>LocalDate.of</code> takes <code>(year, month, day)</code> with 1-based months, and <code>getDayOfWeek()</code> returns <code>DayOfWeek.WEDNESDAY</code>.</p></div></details>
-<ol start="2"><li>For <code>Period.between(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 3, 1))</code>, what is <code>getMonths()</code>, and why shouldn't tests call <code>now()</code>?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>2</code>. Tests shouldn't call <code>now()</code> because it reads the live system clock, making test output change daily; use <code>of(...)</code> or a fixed <code>Clock</code>.</p></div></details>
+<ol><li>Try it yourself: make <code>LocalDate join = LocalDate.of(2026, 1, 31);</code>. Add 1 month to it and print. Note, February does not have 31 days.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyDate.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyDate {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        LocalDate join = LocalDate.of(<span class="tok-n">2026</span>, <span class="tok-n">1</span>, <span class="tok-n">31</span>);
+        join = join.plusMonths(<span class="tok-n">1</span>);
+        System.out.println(join);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2026-02-28</code></pre></figure>
+<p>In February 2026 there are 28 days. Java itself gives the last right day, 28. No error comes.</p></div></details>
 <aside class="fix" data-fix data-expected="2026-03-15" data-why="`plusDays(5)` returns a new `LocalDate` instance instead of mutating `due` in place, so discarding the return value leaves `due` at `2026-03-10`."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the ignored return value on immutable <code>LocalDate</code> so adding 5 days prints <code>2026-03-15</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>2026-03-15</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden><code>LocalDate</code> is immutable; assign the returned value back with <code>due = due.plusDays(5);</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.time.LocalDate;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FixImmutableDate {
@@ -401,13 +369,9 @@ WEDNESDAY
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>Why prefer <code>java.time</code> over <code>java.util.Date</code> and <code>Calendar</code>?</summary><div class="qa__a prose"><p><code>java.time</code> value types are immutable, thread-safe, use 1-based months (<code>1</code>–<code>12</code>), and clearly separate calendar dates (<code>LocalDate</code>), clock times (<code>LocalTime</code>), instants (<code>Instant</code>), and zoned times (<code>ZonedDateTime</code>).</p></div></details>
-<details class="note qa" id="en-q2"><summary>What is the gotcha with <code>Period.getMonths()</code>?</summary><div class="qa__a prose"><p><code>Period</code> stores years, months, and days separately, so <code>getMonths()</code> returns only the months field, not total months. <code>Period.between</code> rolls whole years into the years field, so across a 1-year-2-month span <code>getMonths()</code> returns <code>2</code>; use <code>toTotalMonths()</code> to get <code>14</code>.</p></div></details>
-<details class="note qa" id="en-q3"><summary>What is the difference between <code>Period</code> and <code>Duration</code>?</summary><div class="qa__a prose"><p><code>Period</code> models calendar-based amounts (years, months, days), while <code>Duration</code> models exact time-based amounts (seconds and nanoseconds).</p></div></details>
-<details class="note qa" id="en-q4"><summary>How do you test code that depends on the current date?</summary><div class="qa__a prose"><p>Inject a <code>java.time.Clock</code> and call <code>LocalDate.now(clock)</code> in production, then pass <code>Clock.fixed(...)</code> in unit tests for deterministic results.</p></div></details>
-<details class="note qa" id="en-q5"><summary>Why does <code>DateTimeFormatter</code> with <code>YYYY-MM-dd</code> print the wrong year at the end of December?</summary><div class="qa__a prose"><p>Uppercase <code>YYYY</code> represents the week-based year, not the calendar year (<code>yyyy</code>). When late December days (like Monday <code>2024-12-30</code> under ISO week rules) belong to week 1 of the next year, <code>YYYY-MM-dd</code> formats the year as <code>2025</code>, jumping ahead by a full year. Always use lowercase <code>yyyy</code> for calendar dates.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;<code>java.time</code> types (<code>LocalDate</code>, <code>LocalTime</code>, <code>Instant</code>, <code>ZonedDateTime</code>) are immutable and thread-safe, so <code>plusDays(1)</code> returns a new instance.&quot;</li><li>&quot;<code>DateTimeFormatter</code> is thread-safe (unlike legacy <code>SimpleDateFormat</code>); always use lowercase <code>yyyy</code> for calendar year because uppercase <code>YYYY</code> is week-based year and can jump by a year around late December.&quot;</li><li>&quot;Store server timestamps in UTC as <code>Instant</code> and convert to <code>ZonedDateTime</code> only at the presentation boundary.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>Why is <code>LocalDate</code> immutable and what does it mean?</summary><div class="qa__a prose"><p>A date once made does not change. <code>plusDays</code> returns a new date. If you do not assign it, the change is lost.</p></div></details>
+<details class="note qa" id="en-q2"><summary>Why should <code>LocalDate.now()</code> not be used in a test?</summary><div class="qa__a prose"><p><code>now()</code> gives today's date, which changes every day. The test will sometimes pass, sometimes fail. Make a fixed date with <code>of(...)</code>.</p></div></details>
+<details class="note qa" id="en-q3"><summary>Why does <code>Period.getMonths()</code> not give total months?</summary><div class="qa__a prose"><p><code>Period</code> keeps year, month, and day separately. <code>getMonths()</code> is only the months part. For total months, use <code>ChronoUnit.MONTHS.between</code>.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../optional/"><span>Previous</span><strong>Optional</strong></a><a class="pager__next" href="../file-io/"><span>Next</span><strong>File I/O</strong></a></nav>
     </div>
@@ -436,6 +400,6 @@ WEDNESDAY
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

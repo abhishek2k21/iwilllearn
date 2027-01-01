@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,53 @@
     </div>
       <h1><span class="lang-hi">Object class</span><span class="lang-en">Object class</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">Same id wale do Card barabar hain. hashCode bhi id se bane, tabhi HashSet duplicate rokta hai.</span><span class="lang-en">Two Cards with the same id are equal. hashCode should also be made from the id; only then HashSet stops the duplicate.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">Card me equals id par hai, par hashCode override nahi kiya. HashSet me do Card(&quot;L18&quot;) dalne par size kya hoga?</span><span class="lang-en">In Card, equals is on id, but hashCode is not overridden. On putting two Card(&quot;L18&quot;) in a HashSet, what will the size be?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">1</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">2</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Compile error</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">1</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">2</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Compile error</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">HashSet pehle hashCode se bucket chunta hai. Default hashCode har object ko alag number deta hai, isliye dono alag bucket me gaye aur equals check hi nahi hua. Size 2 raha.</span>
+          <span class="lang-en">HashSet first chooses a bucket from hashCode. The default hashCode gives a different number to every object, so both went to different buckets and the equals check did not happen. The size stayed 2.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-object-class" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Object Class: equals Ke Saath hashCode Bhi</span><span class="lang-en">Object Class: hashCode Together with equals</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code>Card c1 = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>);</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>Card c2 = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>);</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>System.out.println(c1);</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>System.out.println(c1.equals(c2));</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>Set&lt;Card&gt; cards = <span class="tok-k">new</span> HashSet&lt;&gt;();</code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code>cards.add(c1);</code></span>
+<span class="visual-code__line" data-code-line="7"><span class="visual-code__ln">7</span><code>cards.add(c2);</code></span>
+<span class="visual-code__line" data-code-line="8"><span class="visual-code__ln">8</span><code>System.out.println(cards.size());</code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-object-class","kind":"array","steps":[{"line":1,"items":["c1→obj1","id=L18"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"c1","1":"object 1"},"hi":"new Card(\"L18\") se pehla object bana. c1 use point karta hai, id L18 hai.","en":"new Card(\"L18\") made the first object. c1 points to it; the id is L18."},{"line":2,"items":["c1→obj1","id=L18","c2→obj2","id=L18"],"active":[2,3],"done":[],"dim":[],"pointers":{"0":"c1","2":"c2"},"hi":"Dusra new Card(\"L18\") dusra object hai. Object alag hai, par id ek hai.","en":"The second new Card(\"L18\") is a second object. The object is different, but the id is one."},{"line":3,"items":["c1→obj1","Card L18","c2→obj2","id=L18"],"active":[1],"done":[],"dim":[0,2,3],"pointers":{"1":"toString"},"hi":"println andar se toString() call karta hai. Override hai, isliye saaf output: Card L18. Bina override ke Card@6d06d69c jaisa aata.","en":"println calls toString() from inside. It is overridden, so clean output: Card L18. Without override, text like Card@6d06d69c would come."},{"line":4,"items":["id=L18","equals→true","id=L18"],"active":[0,2],"done":[1],"dim":[],"pointers":{"0":"c1.id","2":"c2.id"},"hi":"c1.equals(c2) id compare karta hai. Dono L18 hain, isliye output: true. hashCode bhi id se banta hai, isliye dono ka hash ek hai.","en":"c1.equals(c2) compares the id. Both are L18, so output: true. hashCode is also made from the id, so both hashes are one."},{"line":8,"items":["set: L18","size=1"],"active":[],"done":[0,1],"dim":[],"pointers":{"0":"in set","1":"printed"},"hi":"Set me c1 gaya. c2 ka hash aur id c1 jaisa hai, isliye set ne duplicate mana aur nahi liya. Output: 1.","en":"c1 went into the set. The hash and id of c2 are like c1, so the set took it as duplicate and did not take it. Output: 1."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 34 of 68</p>
       <p class="lede">Har class Object hai, aur toString, equals, aur hashCode print aur same-value check ko theek karte hain.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>6 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=object">object</a> <a class="tag" href="../../../search/?tag=equals">equals</a> <a class="tag" href="../../../search/?tag=tostring">tostring</a></li>
       </ul>
@@ -148,165 +190,116 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-aapki-har-class-pehle-se-object-extend-karti-hai">Aapki har class pehle se <code>Object</code> extend karti hai</a></li><li><a href="#hi-equals-aur-hashcode-ko-saath-mein-trace-karna"><code>equals</code> aur <code>hashCode</code> ko saath mein trace karna</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Har nagrik ke paas ek buniyaadi pehchan hoti hai: naam batana, doosre se alag hona, aur register mein ek number paana. Java mein har class ko yahi buniyaad <code>Object</code> class se milti hai: <code>toString()</code>, <code>equals()</code> aur <code>hashCode()</code> har object ke paas pehle se hote hain.</p>
-<p>Kabhi aisa hua hai ki aapne <code>System.out.println(card)</code> likha aur screen par card ke data ke bajaye <code>Card@5e91993f</code> jaisa kuch ajeeb sa text aa gaya? Ya phir aapne <code>Card</code> mein <code>equals</code> likha, do same-id cards ko <code>HashSet</code> mein daala, aur set ne phir bhi dono ko rakh liya?</p>
-<p>Aisa isliye hota hai kyunki Java mein aap jo bhi class banate ho, woh chupchaap <code>java.lang.Object</code> se inherit karti hai. Jab tak aap khud <code>toString</code>, <code>equals</code>, aur <code>hashCode</code> override nahi karte, Java <code>Object</code> ke default methods chalata hai—jo aapke fields ko nahi, sirf memory identity ko dekhte hain.</p>
+<p>Do card par ek hi id hai, phir bhi set dono rakh leta hai. Card print karo toh <code>Card@6d06d69c</code> jaisa ajeeb text aata hai. Dono galtiyon ki jad ek hai: <code>Object</code> class ke default method.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li>Har class ke object bante hain. <code>new</code> naya object banata hai.</li><li><code>HashSet</code> duplicate nahi rakhta. Duplicate pehchanne ke liye woh <code>hashCode()</code> aur <code>equals()</code> use karta hai.</li><li><code>@Override</code> ka matlab hai: parent class ke method ko apne tareeke se dobara likhna.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong><code>Object</code></strong> Java mein har class ka parent hai. Chahe aap apni class mein <code>extends</code> likho ya na likho, compiler use <code>Object</code> ka child hi maanta hai.</p>
-<p><code>Object</code> ke teen methods lagbhag har Java project mein kaam aate hain: <code>toString()</code> object ka readable text deta hai jise <code>println</code> print karta hai, <code>equals(Object)</code> check karta hai ki kya do objects ek hi logical value rakhte hain, aur <code>hashCode()</code> woh integer deta hai jisse <code>HashSet</code> aur <code>HashMap</code> apna bucket index chunte hain.</p>
+<p>Java me har class <code>Object</code> class ki child hai, chahe <code>extends</code> likho ya na likho. Isliye har object ko <code>Object</code> ke method milte hain: <code>toString()</code>, <code>equals()</code> aur <code>hashCode()</code>. Default matlab pehle se mila hua. Default tareeka aksar hamare kaam ka nahi hota, isliye hum inhe override karte hain.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-aapki-har-class-pehle-se-object-extend-karti-hai"><a href="#hi-aapki-har-class-pehle-se-object-extend-karti-hai" tabindex="-1">Aapki har class pehle se <code>Object</code> extend karti hai</a></h3>
-<p>Kyunki har class apne aap <code>Object</code> extend karti hai, <code>toString()</code>, <code>equals()</code>, aur <code>hashCode()</code> aapke likhne se pehle hi <code>Card</code> mein maujood hote hain. <code>Object</code> ka default <code>toString()</code> class ka naam, <code>@</code>, aur ek hex identity hash deta hai jo har run mein badal sakta hai—ise kabhi kisi test mein assert mat karo.</p>
-<p>Usi tarah, <code>Object</code> ka default <code>equals()</code> andar se sirf <code>==</code> chalata hai. Jab aap memory mein do alag <code>new Card(&quot;L18&quot;)</code> banate ho, to <code>==</code> <code>false</code> hota hai, isliye default <code>equals()</code> bhi <code>false</code> de deta hai chahe dono ki <code>id</code> same ho. Jab aap <code>System.out.println(card)</code> chalate ho, Java andar se <code>card.toString()</code> call karta hai; <code>toString()</code> ko override karke <code>id + &quot; &quot; + name</code> return karne se <code>println(card)</code> aur <code>println(card.toString())</code> dono <code>L18 Meera</code> print karte hain.</p>
-<h3 id="hi-equals-aur-hashcode-ko-saath-mein-trace-karna"><a href="#hi-equals-aur-hashcode-ko-saath-mein-trace-karna" tabindex="-1"><code>equals</code> aur <code>hashCode</code> ko saath mein trace karna</a></h3>
-<p>Sabse pehle signature dekho: <code>equals</code> ko parameter mein <code>Object other</code> lena chahiye, <code>Card other</code> nahi. Agar aap <code>equals(Card other)</code> likh doge, to woh override nahi balki overload ban jayega, aur <code>HashSet</code> ya <code>ArrayList.contains</code> aapke method ko chhod kar <code>Object.equals(Object)</code> (<code>==</code>) hi chalayenge. Hamesha <code>@Override</code> lagao taaki aisi galti compile time par hi pakdi jaaye. <code>equals(Object other)</code> ke andar pehle <code>if (!(other instanceof Card)) return false;</code> check lagao taaki galti se <code>String</code> ya <code>null</code> aane par <code>ClassCastException</code> na aaye, phir <code>Card</code> mein cast karke <code>id</code> ko <code>String.equals</code> se compare karo (<code>==</code> se kabhi nahi).</p>
-<p>Ab trace karo ki <code>Card</code> ko <code>HashSet</code> ya <code>HashMap</code> key mein daalne par kya hota hai. Collection pehle <code>hashCode()</code> se bucket index nikaalti hai, aur <em>sirf</em> usi bucket mein baithe objects par <code>equals()</code> call karti hai. Yahi <strong>equals-hashCode contract</strong> hai: jab bhi <code>a.equals(b)</code> <code>true</code> ho, <code>a.hashCode()</code> aur <code>b.hashCode()</code> ko bilkul same <code>int</code> return karna chahiye. Agar aapne <code>equals</code> likha aur <code>hashCode</code> chhod diya, to do equal <code>Card(&quot;L18&quot;)</code> objects alag-alag identity hash ke kaaran alag buckets mein girengi, aur <code>HashSet</code> dono ko rakh lega! <code>id.hashCode()</code> return karne se dono ek hi bucket mein aate hain aur <code>equals</code> duplicate pakad leta hai. Iska ulta zaroori nahi: do alag cards ka hash same aa sakta hai (ise collision kehte hain), aur tab bucket <code>equals</code> se unhe alag pehchan leta hai.</p>
-<p>Ek aur zaroori baat: card ko <code>HashSet</code> ya <code>HashMap</code> mein daalne ke baad uski <code>id</code> kabhi mat badlo, kyunki bucket purane hash se chuna gaya tha. <code>id</code> ko <code>final</code> rakhne se yeh galti compile time par hi ruk jaati hai. Wahin <code>==</code> sirf reference identity ke liye hai—yani yeh poochne ke liye ki kya dono variables heap memory mein ek hi object ko point kar rahe hain.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">==</th><th scope="col">equals</th><th scope="col">hashCode</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Wahi object</td><td>Wahi value</td><td>Us value ka bucket number</td></tr><tr><th scope="row">Syntax</th><td><code>a == b</code></td><td><code>a.equals(b)</code></td><td><code>id.hashCode()</code></td></tr><tr><th scope="row">Kab use karo</th><td>Memory mein ek card</td><td>Same member id</td><td>Jo type HashSet ya HashMap key mein jaaye</td></tr><tr><th scope="row">Speed ya memory</th><td>Ek reference check</td><td>Jo fields chune unpe chalta hai</td><td>Ek int</td></tr><tr><th scope="row">Common pitfall</th><td>Ise &quot;same id&quot; samajhna</td><td>instanceof bhoolna</td><td>equals badalne pe default chhod dena</td></tr></tbody></table></div>
-<p>Identity check ke liye <code>==</code> rakho, logical equality ke liye <code>equals</code>, aur har <code>equals</code> override ke saath wahi fields (ya unhi ka ek subset) use karke <code>hashCode</code> bhi likho. <code>Object</code> par ek <code>getClass()</code> method bhi hota hai jo exact runtime type batata hai, par <code>equals</code> mein <code>instanceof</code> zyada common hai kyunki woh subclasses ko allow karta hai jab tak aapko unhe rokne ki khaas wajah na ho.</p>
+<p>Teen method samjho:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">Default kya karta hai</th><th scope="col">Override kyun</th></tr></thead><tbody><tr><th scope="row"><code>toString()</code></th><td><code>Card@6d06d69c</code> jaisa text deta hai</td><td>Print me asli data dikhe</td></tr><tr><th scope="row"><code>equals()</code></th><td>Sirf wahi object barabar manta hai</td><td>Same id wale do object barabar manein</td></tr><tr><th scope="row"><code>hashCode()</code></th><td>Har object ko alag number deta hai</td><td>Barabar object ko same number mile</td></tr></tbody></table></div>
+<p><code>System.out.println(card)</code> andar se <code>card.toString()</code> call karta hai. Override na karo toh class ka naam aur ek hex number print hota hai. Hex matlab 0-9 aur a-f wala number.</p>
+<p><code>HashSet</code> aur <code>HashMap</code> pehle <code>hashCode()</code> se bucket chunte hain, phir bucket ke andar <code>equals()</code> se check karte hain. Isse ek pakka niyam banta hai:</p>
+<ul><li>Do object <code>equals()</code> se barabar hon, toh unka <code>hashCode()</code> bhi barabar hona chahiye.</li><li>Isliye <code>equals()</code> override karo toh <code>hashCode()</code> bhi saath override karo. Sirf ek karna bug hai.</li><li>Ulta zaroori nahi: <code>hashCode()</code> barabar hone par bhi object barabar nahi ho sakte. Tab <code>equals()</code> final check karta hai.</li></ul>
+<p><code>equals()</code> likhte waqt teen check rakho: dusra object <code>null</code> toh nahi, wohi class ka hai ya nahi, aur asli field barabar hai ya nahi. <code>instanceof</code> class check karta hai. <code>String</code> field ko <code>==</code> se nahi, <code>equals()</code> se compare karo.</p>
+<p>Ek aur trap: object ko <code>HashSet</code> me dalne ke baad woh field badal do jispar <code>hashCode()</code> banta hai, toh object galat bucket me phas jata hai. Phir <code>contains</code> use dhundh nahi pata. Isliye id jaisi key ko badalne mat do; field ko <code>final</code> rakho. <code>final</code> matlab ek baar set, phir badal nahi sakta.</p>
+<p>Chhoti data class ke liye <code>record</code> bhi hai. Woh <code>toString()</code>, <code>equals()</code> aur <code>hashCode()</code> khud sahi bana deta hai.</p>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Agar aap <code>equals()</code> override karte ho lekin <code>hashCode()</code> override nahi karte, toh kis collection mein bug aayega?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>ArrayList</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>HashMap</code> aur <code>HashSet</code></button><button type="button" class="check__opt" data-check-opt><code>StringBuilder</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Hash-based collections pehle <code>hashCode()</code> bucket check karte hain; equal objects ka hashCode alag hone par lookup fail ho jata hai.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle <code>Card</code> par <code>toString</code> override karo aur dekho <code>println</code> use apne aap kaise use karta hai.</p>
-<figure class="code code--runnable"><figcaption><span>CardPrint.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardPrint {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// println calls toString</span>
-        Card card = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>, <span class="tok-s">&quot;Meera&quot;</span>);
-        System.out.println(card.toString());
-        System.out.println(card);
-    }
-}
+<p>Ab poora program dekho. Do card ki id ek hai, isliye set me ek hi card rehta hai.</p>
+<figure class="code code--runnable"><figcaption><span>ObjectDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<span class="tok-k">import</span> java.util.Objects;
+<span class="tok-k">import</span> java.util.Set;
 
 <span class="tok-k">class</span> Card {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String id;
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String name;
-
-    Card(String id, String name) {
-        <span class="tok-k">this</span>.id = id;
-        <span class="tok-k">this</span>.name = name;
-    }
-
-    <span class="tok-a">@Override</span>
-    <span class="tok-k">public</span> String toString() {
-        <span class="tok-k">return</span> id + <span class="tok-s">&quot; &quot;</span> + name;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>L18 Meera
-L18 Meera</code></pre></figure>
-<p>Dono lines ek hi output deti hain kyunki <code>println(card)</code> private fields khud nahi padhta, balki andar se <code>card.toString()</code> call karta hai.</p>
-<p>Ab same <code>id</code> wale do cards aur ek alag <code>id</code> wale card par <code>==</code>, <code>equals</code>, aur <code>hashCode</code> ka farak dekho.</p>
-<figure class="code code--runnable"><figcaption><span>CardSame.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardSame {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// == is the object; equals and hashCode use the id</span>
-        Card a = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>);
-        Card b = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>);
-        Card c = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L19&quot;</span>);
-        System.out.println(a == b);
-        System.out.println(a.equals(b));
-        System.out.println(a.equals(c));
-        System.out.println(a.hashCode() == b.hashCode());
-    }
-}
-
-<span class="tok-k">class</span> Card {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String id;
+    <span class="tok-k">final</span> String id;
 
     Card(String id) {
         <span class="tok-k">this</span>.id = id;
     }
 
     <span class="tok-a">@Override</span>
-    <span class="tok-k">public</span> <span class="tok-k">boolean</span> equals(Object other) {
-        <span class="tok-k">if</span> (!(other <span class="tok-k">instanceof</span> Card)) {
-            <span class="tok-k">return</span> <span class="tok-l">false</span>;
-        }
-        <span class="tok-k">return</span> id.equals(((Card) other).id);
-    }
-
-    <span class="tok-a">@Override</span>
-    <span class="tok-k">public</span> <span class="tok-k">int</span> hashCode() {
-        <span class="tok-k">return</span> id.hashCode();
-    }
-
-    <span class="tok-a">@Override</span>
     <span class="tok-k">public</span> String toString() {
-        <span class="tok-k">return</span> id;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
-true
-false
-true</code></pre></figure>
-<p><code>a</code> aur <code>b</code> heap memory mein do alag objects hain, isliye <code>a == b</code> <code>false</code> aaya. Lekin dono ki <code>id</code> <code>&quot;L18&quot;</code> hai, isliye <code>a.equals(b)</code> <code>true</code> hai aur dono ke <code>hashCode()</code> bhi barabar hain, jabki <code>c</code> (<code>&quot;L19&quot;</code>) ke liye <code>equals</code> <code>false</code> deta hai.</p>
-<p>Aakhiri example mein dekho ki <code>hashCode()</code> ke bina <code>equals()</code> override karne par <code>HashSet</code> <code>size</code> <code>2</code> deta hai, aur <code>@Override public int hashCode()</code> jodne par <code>size</code> <code>1</code> ho jaata hai.</p>
-<figure class="code code--runnable"><figcaption><span>CardHashSet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> CardHashSet {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// BrokenCard overrides equals without hashCode -&gt; usually size 2 (unless identity hashes collide)</span>
-        HashSet&lt;BrokenCard&gt; broken = <span class="tok-k">new</span> HashSet&lt;&gt;();
-        broken.add(<span class="tok-k">new</span> BrokenCard(<span class="tok-s">&quot;L18&quot;</span>));
-        broken.add(<span class="tok-k">new</span> BrokenCard(<span class="tok-s">&quot;L18&quot;</span>));
-        System.out.println(broken.size());
-
-        <span class="tok-c">// FixedCard overrides both equals and hashCode -&gt; HashSet deduplicates (size 1)</span>
-        HashSet&lt;FixedCard&gt; fixed = <span class="tok-k">new</span> HashSet&lt;&gt;();
-        fixed.add(<span class="tok-k">new</span> FixedCard(<span class="tok-s">&quot;L18&quot;</span>));
-        fixed.add(<span class="tok-k">new</span> FixedCard(<span class="tok-s">&quot;L18&quot;</span>));
-        System.out.println(fixed.size());
-    }
-}
-
-<span class="tok-k">class</span> BrokenCard {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String id;
-
-    BrokenCard(String id) {
-        <span class="tok-k">this</span>.id = id;
+        <span class="tok-k">return</span> <span class="tok-s">&quot;Card &quot;</span> + id;
     }
 
     <span class="tok-a">@Override</span>
-    <span class="tok-k">public</span> <span class="tok-k">boolean</span> equals(Object other) {
-        <span class="tok-k">return</span> other <span class="tok-k">instanceof</span> BrokenCard &amp;&amp; id.equals(((BrokenCard) other).id);
-    }
-}
-
-<span class="tok-k">class</span> FixedCard {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String id;
-
-    FixedCard(String id) {
-        <span class="tok-k">this</span>.id = id;
-    }
-
-    <span class="tok-a">@Override</span>
-    <span class="tok-k">public</span> <span class="tok-k">boolean</span> equals(Object other) {
-        <span class="tok-k">return</span> other <span class="tok-k">instanceof</span> FixedCard &amp;&amp; id.equals(((FixedCard) other).id);
+    <span class="tok-k">public</span> <span class="tok-k">boolean</span> equals(Object o) {
+        <span class="tok-k">return</span> (o <span class="tok-k">instanceof</span> Card c) &amp;&amp; Objects.equals(id, c.id);
     }
 
     <span class="tok-a">@Override</span>
     <span class="tok-k">public</span> <span class="tok-k">int</span> hashCode() {
-        <span class="tok-k">return</span> id.hashCode();
+        <span class="tok-k">return</span> Objects.hashCode(id);
+    }
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> ObjectDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Card c1 = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>);
+        Card c2 = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>);
+        Card c3 = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L19&quot;</span>);
+        System.out.println(c1);
+        System.out.println(c1.equals(c2));
+        System.out.println(c1.hashCode() == c2.hashCode());
+        Set&lt;Card&gt; cards = <span class="tok-k">new</span> HashSet&lt;&gt;();
+        cards.add(c1);
+        cards.add(c2);
+        cards.add(c3);
+        System.out.println(cards.size());
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong> (typical run; identity hash collision par <code>BrokenCard</code> <code>1</code> bhi de sakta hai)</p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
-1</code></pre></figure>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p><code>println</code> us <code>Card</code> par hai jiska <code>toString</code> sirf id return karta hai, aur id <code>L18</code> hai. Line kya hai?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>L18. println toString call karta hai. Woh fields ko khud se print nahi karta. Agar toString id return kare, line id hai. Jab aap method likh do, default toString use nahi hota.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Card L18
+true
+true
+2</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>import java.util.HashSet;</code> — <code>HashSet</code> class mangayi.</li><li><code>import java.util.Objects;</code> — <code>Objects</code> class mangayi. Yeh <code>equals</code> aur <code>hashCode</code> me madad karti hai.</li><li><code>import java.util.Set;</code> — <code>Set</code> mangaya.</li><li><code>class Card {</code> — <code>Card</code> class shuru hui. Yeh apne aap <code>Object</code> ki child hai.</li><li><code>final String id;</code> — har card ki id. <code>final</code> hai, isliye ek baar set hokar badlegi nahi.</li><li><code>Card(String id) { this.id = id; }</code> — constructor id ko field me rakhta hai.</li><li><code>public String toString() { return &quot;Card &quot; + id; }</code> — print par <code>Card L18</code> jaisa saaf text milega.</li><li><code>public boolean equals(Object o) {</code> — dusre object se barabari check karne wala method.</li><li><code>return (o instanceof Card c) &amp;&amp; Objects.equals(id, c.id);</code> — dusra object <code>Card</code> ho aur dono ki id barabar ho, tabhi <code>true</code>. <code>o</code> <code>null</code> ho toh <code>instanceof</code> <code>false</code> deta hai.</li><li><code>public int hashCode() { return Objects.hashCode(id); }</code> — hash number id se banta hai. Same id, same number.</li><li><code>Card c1 = new Card(&quot;L18&quot;);</code> — pehla card bana, id <code>L18</code>.</li><li><code>Card c2 = new Card(&quot;L18&quot;);</code> — dusra card bana, id phir <code>L18</code>. Object alag hai, id ek hai.</li><li><code>Card c3 = new Card(&quot;L19&quot;);</code> — teesra card bana, id <code>L19</code>.</li><li><code>System.out.println(c1);</code> — <code>toString()</code> chala, <code>Card L18</code> print hua.</li><li><code>System.out.println(c1.equals(c2));</code> — dono ki id ek hai, isliye <code>true</code> print hua.</li><li><code>System.out.println(c1.hashCode() == c2.hashCode());</code> — same id se same hash number bana, isliye <code>true</code> print hua.</li><li><code>Set&lt;Card&gt; cards = new HashSet&lt;&gt;();</code> — khali set bana.</li><li><code>cards.add(c1);</code> — pehla card set me gaya.</li><li><code>cards.add(c2);</code> — <code>c2</code> ka hash aur id <code>c1</code> jaisa hai, isliye set ne duplicate mana aur nahi liya.</li><li><code>cards.add(c3);</code> — <code>L19</code> alag id hai, isliye yeh card set me gaya.</li><li><code>System.out.println(cards.size());</code> — set me 2 card hain, isliye <code>2</code> print hua.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Agar kisi class mein <code>toString()</code> override na karein aur <code>System.out.println(obj);</code> chalayein, toh kya print hota hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Sabhi fields ka JSON</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>ClassName@hexHashCode</code></button><button type="button" class="check__opt" data-check-opt>Empty string</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>Object.toString()</code> default mein class ka naam aur hex hashCode print karta hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Bina <code>toString</code> override kiye object print karna aur readable fields ki ummeed rakhna.</li><li>Do alag <code>Card</code> objects same member hain ya nahi, yeh check karne ke liye <code>==</code> laga dena.</li><li><code>equals</code> override karna par <code>hashCode</code> bhool jaana, jisse <code>HashSet</code> aur <code>HashMap</code> toot jaate hain.</li><li><code>equals</code> ke andar <code>String</code> fields ko <code>.equals()</code> ke bajaye <code>==</code> se compare karna.</li><li>Object ko <code>HashSet</code> ya <code>HashMap</code> mein daalne ke baad <code>hashCode()</code> mein use hone wale field ko badal dena.</li><li><code>@Override</code> lagana bhool jaana aur galti se <code>equals(Card other)</code> overload likh dena, ya <code>equals</code> mein <code>instanceof Card</code> check kiye bina seedha cast kar dena.</li></ul>
+<ul><li>Sirf <code>equals()</code> override karna, <code>hashCode()</code> bhool jana. Barabar object alag bucket me jayenge aur set duplicate rakh lega.</li><li><code>toString()</code> override na karna. Print me data ki jagah <code>Card@6d06d69c</code> jaisa text aayega.</li><li><code>equals()</code> ke andar <code>String</code> field ko <code>==</code> se compare karna. <code>==</code> object check karta hai, letters nahi. <code>Objects.equals</code> use karo.</li><li>Set me dalne ke baad id badal dena. Object galat bucket me phas jayega aur <code>contains</code> use nahi dhundh payega.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Java mein har class apne aap <code>Object</code> extend karti hai, jisse default <code>toString</code>, <code>equals</code>, aur <code>hashCode</code> milte hain.</li><li><code>println(obj)</code> andar se <code>obj.toString()</code> call karta hai, isliye <code>toString</code> override karne se <code>@hex</code> ke bajaye kaam ka text milta hai.</li><li>Memory address ke bajaye logical value compare karne ke liye <code>equals(Object)</code> ko <code>@Override</code> aur <code>instanceof</code> check ke saath likho.</li><li>Jab bhi <code>a.equals(b)</code> <code>true</code> ho, <code>a.hashCode()</code> aur <code>b.hashCode()</code> ko same fields (ya unhi ke ek subset) se wahi <code>int</code> return karna chahiye.</li><li><code>==</code> ko sirf yeh check karne ke liye rakho ki kya do references memory mein ek hi object ki taraf ishara kar rahe hain.</li></ul>
+<ul><li>Har class <code>Object</code> ki child hai. <code>toString()</code>, <code>equals()</code>, <code>hashCode()</code> wahi se milte hain.</li><li><code>toString()</code> override karo toh print me saaf data dikhta hai.</li><li><code>equals()</code> aur <code>hashCode()</code> hamesha saath override karo.</li><li>Barabar object ka <code>hashCode()</code> barabar hona chahiye.</li><li>Key wali field ko <code>final</code> rakho, taaki set me phasne wala bug na aaye.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../comparable-comparator/"><strong>Comparable aur Comparator</strong></a> — Comparable class ka natural sort order define karta hai, jabki Comparator class ko badle bina alternate sort rules deta hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li>Do <code>new Card(&quot;L18&quot;)</code> <code>a</code> aur <code>b</code> hain. <code>equals</code> id use kare to <code>a == b</code> aur <code>a.equals(b)</code> kya print karte hain?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>== false print karta hai kyunki do new ne do objects banaye. equals true print karta hai kyunki dono ids L18 hain aur String.equals letters compare karta hai. hashCode bhi milna chahiye agar woh id.hashCode() return kare. In cards ka set ek rakhta hai.</p></div></details>
-<ol start="2"><li>Card par <code>println</code> hai aur output mein <code>@</code> aur hex digits hain. Kaun si method gayab hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>toString. Parent wali method class ka naam, @, aur identity print karti hai jo har run badalti hai. toString likho jo id aur naam return kare, aur println wahi text dikhayega. Default text ko test mein assert mat karo.</p></div></details>
+<ol><li>Khud try karo: <code>Student</code> class banao jisme <code>final int roll</code> ho. <code>equals()</code> aur <code>hashCode()</code> roll par banao. Do student roll <code>7</code> ke aur ek roll <code>8</code> ka set me dalo. Set ka size print karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyObject.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<span class="tok-k">import</span> java.util.Objects;
+<span class="tok-k">import</span> java.util.Set;
+
+<span class="tok-k">class</span> Student {
+    <span class="tok-k">final</span> <span class="tok-k">int</span> roll;
+
+    Student(<span class="tok-k">int</span> roll) {
+        <span class="tok-k">this</span>.roll = roll;
+    }
+
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">public</span> <span class="tok-k">boolean</span> equals(Object o) {
+        <span class="tok-k">return</span> (o <span class="tok-k">instanceof</span> Student s) &amp;&amp; roll == s.roll;
+    }
+
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">public</span> <span class="tok-k">int</span> hashCode() {
+        <span class="tok-k">return</span> Objects.hashCode(roll);
+    }
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyObject {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Set&lt;Student&gt; students = <span class="tok-k">new</span> HashSet&lt;&gt;();
+        students.add(<span class="tok-k">new</span> Student(<span class="tok-n">7</span>));
+        students.add(<span class="tok-k">new</span> Student(<span class="tok-n">7</span>));
+        students.add(<span class="tok-k">new</span> Student(<span class="tok-n">8</span>));
+        System.out.println(students.size());
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
+<p>Roll <code>7</code> wale do student barabar mane gaye, isliye set me ek hi raha. Roll <code>8</code> alag hai. Size <code>2</code> print hua.</p></div></details>
 <aside class="fix" data-fix data-expected="1" data-why="`hashCode` override na karne par do equal `Card` objects ko alag identity hash milta hai aur `HashSet` dono rakh leta hai; `id` se `hashCode` dene par duplicate ruk jaata hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>Card</code> class ka <code>equals</code>/<code>hashCode</code> contract poora karo taaki <code>HashSet</code> duplicate <code>&quot;L18&quot;</code> card hata de aur <code>1</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>1</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>Card</code> ke andar <code>@Override public int hashCode() { return Objects.hashCode(id); }</code> add karo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 <span class="tok-k">import</span> java.util.Objects;
 <span class="tok-k">import</span> java.util.Set;
@@ -330,13 +323,9 @@ true</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Har class ke paas toString aur equals kyun hain?</summary><div class="qa__a prose"><p>Har class Object extend karti hai, chahe source extends Object na likhe. Object toString, equals, aur hashCode define karta hai. Defaults identity hain. toString mein hex token hai jo har run badalta hai, aur equals == jaisa hai. Jab value maayne rakhe, aap unhe override karte ho. println toString call karta hai, isliye bina override wala card log mein padha nahi jata.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>equals aur hashCode ka contract kya hai?</summary><div class="qa__a prose"><p>Contract yahan woh rule hai jo dono methods saath follow karein. Agar a.equals(b) true hai, a.hashCode() b.hashCode() ke barabar hona chahiye. HashSet aur HashMap bucket hash se chunte hain aur phir equals call karte hain. Alag hash do equal cards ko alag buckets mein chhupa sakte hain, aur set dono rakhta hai. Same hash aur equals false sirf collision hai. hashCode mein equals wale hi fields (ya unhi ka ek subset) use karo, aur jab object set mein baitha ho un fields ko mat badlo.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>equals Object kyun leta hai?</summary><div class="qa__a prose"><p>Object par method equals(Object) hai. Aapka override wahi signature use kare warna woh parent method ki jagah nahi leta. Argument Card na ho, isliye instanceof pehle aata hai aur false par false return hota hai. Us check ke baad cast safe hai. equals(Card) overload hai, override nahi, aur collections use nahi bulayengi.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>== sahi check kab hai?</summary><div class="qa__a prose"><p>Jab matlab memory mein ek object ho. Do new Card kabhi == nahi, chahe id same ho. == &quot;kya yeh wahi card hai jo maine abhi banaya&quot; ke liye hai aur equals &quot;kya yeh wahi member hai&quot; ke liye. Strings ne wahi farak dikhaya tha. == do literals par true ho sakta hai aur new String par false. Cards ka pool nahi hota. Do cards par == lagbhag hamesha false hai.</p></div></details>
-<details class="note qa" id="hi-q5"><summary>Test mein default toString kyun galat hai?</summary><div class="qa__a prose"><p>Usme identity hash hai jo har run badalta hai, isliye expected output fixed string nahi ho sakti. toString likho jo woh fields return kare jin ki parwah hai, jaise id aur naam. println aur seedha toString call phir wahi stable line print karte hain. Default un objects ke liye chhod do jinhe aap kabhi print nahi karte.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Har class <code>Object</code> se inherit karti hai, jiska default <code>equals()</code> sirf <code>==</code> check karta hai.&quot;</li><li>&quot;Contract ke mutabiq agar <code>a.equals(b)</code> <code>true</code> hai to dono ka <code>hashCode()</code> same hona zaroori hai, warna <code>HashSet</code>/<code>HashMap</code> toot jaate hain.&quot;</li><li>&quot;<code>equals(Object)</code> par hamesha <code>@Override</code> lagana chahiye taaki galti se <code>equals(MyClass)</code> overload na ho jaaye.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary><code>equals()</code> override kiya toh <code>hashCode()</code> kyun zaroori hai?</summary><div class="qa__a prose"><p><code>HashSet</code> pehle <code>hashCode()</code> se bucket chunta hai. Barabar object ka hash alag hua toh woh alag bucket me jayenge, <code>equals()</code> check hi nahi hoga, aur duplicate set me reh jayega.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Print me <code>Card@6d06d69c</code> kyun aata hai?</summary><div class="qa__a prose"><p>Yeh <code>Object</code> ka default <code>toString()</code> hai: class ka naam aur hex hash number. Apni class me <code>toString()</code> override karo toh saaf data print hoga.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Set me dala object baad me kyun nahi milta?</summary><div class="qa__a prose"><p>Us field ko badal diya gaya jispar <code>hashCode()</code> banta hai. Object purani bucket me hai, par dhundhna nayi bucket me hota hai. Isliye key field <code>final</code> rakho.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../project-gate-register/"><span>Pichla</span><strong>Project: Gate register</strong></a><a class="pager__next" href="../comparable-comparator/"><span>Agla</span><strong>Comparable aur Comparator</strong></a></nav>
     </div>
@@ -344,7 +333,7 @@ true</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 34 of 68</p>
       <p class="lede">Every class is an Object, and toString, equals, and hashCode fix printing and the same-value check.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>6 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=object">object</a> <a class="tag" href="../../../search/?tag=equals">equals</a> <a class="tag" href="../../../search/?tag=tostring">tostring</a></li>
       </ul>
@@ -369,165 +358,116 @@ true</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-every-class-already-extends-object">Every class already extends <code>Object</code></a></li><li><a href="#en-tracing-equals-and-hashcode-together">Tracing <code>equals</code> and <code>hashCode</code> together</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Every citizen has a basic identity: stating a name, being distinct from others, and holding a number in a register. In Java every class gets that same base from <code>Object</code>: <code>toString()</code>, <code>equals()</code>, and <code>hashCode()</code> come with every object from the start.</p>
-<p>Have you ever passed a custom object like <code>Card</code> to <code>System.out.println(card)</code> and seen <code>Card@5e91993f</code> instead of the card's actual data? Or overridden <code>equals</code> on <code>Card</code>, dropped two identical cards into a <code>HashSet</code>, and watched the set stubbornly keep both?</p>
-<p>That happens because every class you write in Java silently inherits from <code>java.lang.Object</code>. Until you override <code>toString</code>, <code>equals</code>, and <code>hashCode</code>, Java falls back to <code>Object</code>'s defaults—which only care about memory identity, not your fields.</p>
+<p>Two cards have the same id, still the set keeps both. On printing a card, strange text like <code>Card@6d06d69c</code> comes. The root of both mistakes is one: the default methods of the <code>Object</code> class.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>Objects are made of every class. <code>new</code> makes a new object.</li><li><code>HashSet</code> does not keep duplicates. To recognise a duplicate, it uses <code>hashCode()</code> and <code>equals()</code>.</li><li><code>@Override</code> means: writing the parent class's method again in your own way.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p><strong><code>Object</code></strong> is the root parent class of every class in Java. Even if your class declaration has no <code>extends</code> keyword, the compiler treats it as extending <code>Object</code>.</p>
-<p>Three methods on <code>Object</code> show up in almost every Java codebase: <code>toString()</code> returns the text representation that <code>println</code> prints, <code>equals(Object)</code> checks whether two objects represent the same logical value, and <code>hashCode()</code> returns the integer that hash-based collections (<code>HashSet</code>, <code>HashMap</code>) use to pick a bucket in their internal array.</p>
+<p>In Java, every class is a child of the <code>Object</code> class, whether you write <code>extends</code> or not. So every object gets the methods of <code>Object</code>: <code>toString()</code>, <code>equals()</code>, and <code>hashCode()</code>. Default means already received. The default way is often not of our use, so we override them.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-every-class-already-extends-object"><a href="#en-every-class-already-extends-object" tabindex="-1">Every class already extends <code>Object</code></a></h3>
-<p>Because every class implicitly extends <code>Object</code>, methods like <code>toString()</code>, <code>equals()</code>, and <code>hashCode()</code> already exist on your <code>Card</code> class before you write a single line of them. <code>Object</code>'s default <code>toString()</code> returns the class name, <code>@</code>, and an unsigned hex identity hash that can change on every run—never assert that output in a test.</p>
-<p>Similarly, <code>Object</code>'s default <code>equals()</code> simply runs <code>==</code>. When you create two separate <code>new Card(&quot;L18&quot;)</code> objects in memory, <code>==</code> is <code>false</code>, so the default <code>equals()</code> returns <code>false</code> even though both cards share the same <code>id</code>. When you call <code>System.out.println(card)</code>, Java calls <code>card.toString()</code> under the hood; overriding <code>toString()</code> to return <code>id + &quot; &quot; + name</code> makes both <code>println(card)</code> and <code>println(card.toString())</code> print <code>L18 Meera</code>.</p>
-<h3 id="en-tracing-equals-and-hashcode-together"><a href="#en-tracing-equals-and-hashcode-together" tabindex="-1">Tracing <code>equals</code> and <code>hashCode</code> together</a></h3>
-<p>First, look at the method signature: <code>equals</code> must accept <code>Object other</code>, not <code>Card other</code>. If you write <code>equals(Card other)</code>, you have overloaded the method instead of overriding <code>Object.equals(Object)</code>, and <code>HashSet</code> or <code>ArrayList.contains</code> will ignore yours and call the parent <code>==</code> version. Always annotate with <code>@Override</code> so accidental overloading fails at compile time. Inside <code>equals(Object other)</code>, check <code>if (!(other instanceof Card)) return false;</code> first so a stray <code>String</code> or <code>null</code> never causes a <code>ClassCastException</code>, then cast to <code>Card</code> and compare <code>id</code> with <code>String.equals</code> (never <code>==</code>).</p>
-<p>Now trace what happens when <code>Card</code> goes into a <code>HashSet</code> or acts as a <code>HashMap</code> key. The collection first calls <code>hashCode()</code> to pick a bucket index, and <em>only</em> calls <code>equals()</code> on objects sitting in that same bucket. That is the <strong>equals-hashCode contract</strong>: whenever <code>a.equals(b)</code> is <code>true</code>, <code>a.hashCode()</code> and <code>b.hashCode()</code> must return the exact same <code>int</code>. If you override <code>equals</code> without overriding <code>hashCode</code>, two equal <code>Card(&quot;L18&quot;)</code> objects inherit different identity hash codes, land in different buckets, and <code>HashSet</code> keeps both! Returning <code>id.hashCode()</code> puts equal cards in the same bucket so <code>equals</code> can catch the duplicate. The reverse is not required: two unequal cards can produce the same hash code (a collision), and the bucket simply calls <code>equals</code> to tell them apart.</p>
-<p>Also, never mutate <code>id</code> after putting a card into a <code>HashSet</code> or <code>HashMap</code>—the bucket was picked using the old hash, so changing <code>id</code> strands the object. Making <code>id</code> <code>final</code> prevents that bug at compile time. Meanwhile, <code>==</code> remains strictly for reference identity: asking whether two variables point to the exact same object in heap memory.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">==</th><th scope="col">equals</th><th scope="col">hashCode</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Same object</td><td>Same value</td><td>Bucket number for that value</td></tr><tr><th scope="row">Syntax</th><td><code>a == b</code></td><td><code>a.equals(b)</code></td><td><code>id.hashCode()</code></td></tr><tr><th scope="row">When to use</th><td>One card in memory</td><td>Same member id</td><td>Any type you put in a HashSet or HashMap key</td></tr><tr><th scope="row">Performance or memory</th><td>One reference check</td><td>Walks the fields you chose</td><td>One int</td></tr><tr><th scope="row">Common pitfall</th><td>Treating it as &quot;same id&quot;</td><td>Forgetting instanceof</td><td>Leaving the default when equals changed</td></tr></tbody></table></div>
-<p>Keep <code>==</code> for identity checks, <code>equals</code> for logical equality, and pair every <code>equals</code> override with a matching <code>hashCode</code> using the same fields (or a subset of them). You will also see <code>getClass()</code> on <code>Object</code> for checking exact runtime types; in <code>equals</code>, <code>instanceof</code> is usually preferred because it allows subclasses to participate in equality unless you specifically want to forbid them.</p>
+<p>Understand three methods:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">What the default does</th><th scope="col">Why override</th></tr></thead><tbody><tr><th scope="row"><code>toString()</code></th><td>Gives text like <code>Card@6d06d69c</code></td><td>Real data should show in print</td></tr><tr><th scope="row"><code>equals()</code></th><td>Only the same object is equal</td><td>Two objects with the same id should be equal</td></tr><tr><th scope="row"><code>hashCode()</code></th><td>Gives a different number to every object</td><td>Equal objects should get the same number</td></tr></tbody></table></div>
+<p><code>System.out.println(card)</code> calls <code>card.toString()</code> from inside. If you do not override, the class name and a hex number are printed. Hex means a number with 0-9 and a-f.</p>
+<p><code>HashSet</code> and <code>HashMap</code> first choose a bucket from <code>hashCode()</code>, then check inside the bucket with <code>equals()</code>. From this, one fixed rule is made:</p>
+<ul><li>If two objects are equal by <code>equals()</code>, their <code>hashCode()</code> should also be equal.</li><li>So if you override <code>equals()</code>, override <code>hashCode()</code> together. Doing only one is a bug.</li><li>The reverse is not needed: even when <code>hashCode()</code> is equal, objects may not be equal. Then <code>equals()</code> does the final check.</li></ul>
+<p>While writing <code>equals()</code>, keep three checks: the other object is not <code>null</code>, it is of the same class or not, and the real field is equal or not. <code>instanceof</code> checks the class. Compare a <code>String</code> field with <code>equals()</code>, not with <code>==</code>.</p>
+<p>One more trap: after putting an object in a <code>HashSet</code>, if you change the field on which <code>hashCode()</code> is made, the object gets stuck in the wrong bucket. Then <code>contains</code> cannot find it. So do not let a key like id change; keep the field <code>final</code>. <code>final</code> means set once, then it cannot change.</p>
+<p>For a small data class, there is also <code>record</code>. It makes <code>toString()</code>, <code>equals()</code>, and <code>hashCode()</code> correctly by itself.</p>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">If you override <code>equals()</code> in a class without overriding <code>hashCode()</code>, which collections break?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>ArrayList</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>HashMap</code> and <code>HashSet</code></button><button type="button" class="check__opt" data-check-opt><code>StringBuilder</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Hash-based collections locate buckets using <code>hashCode()</code>; unequal hash codes for equal objects break lookups.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, override <code>toString</code> on <code>Card</code> and see how <code>println</code> uses it automatically.</p>
-<figure class="code code--runnable"><figcaption><span>CardPrint.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardPrint {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// println calls toString</span>
-        Card card = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>, <span class="tok-s">&quot;Meera&quot;</span>);
-        System.out.println(card.toString());
-        System.out.println(card);
-    }
-}
+<p>Now see the full program. The id of two cards is one, so only one card stays in the set.</p>
+<figure class="code code--runnable"><figcaption><span>ObjectDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<span class="tok-k">import</span> java.util.Objects;
+<span class="tok-k">import</span> java.util.Set;
 
 <span class="tok-k">class</span> Card {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String id;
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String name;
-
-    Card(String id, String name) {
-        <span class="tok-k">this</span>.id = id;
-        <span class="tok-k">this</span>.name = name;
-    }
-
-    <span class="tok-a">@Override</span>
-    <span class="tok-k">public</span> String toString() {
-        <span class="tok-k">return</span> id + <span class="tok-s">&quot; &quot;</span> + name;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>L18 Meera
-L18 Meera</code></pre></figure>
-<p>Both lines produce the exact same output because <code>println(card)</code> delegates to <code>card.toString()</code> under the hood instead of reading private fields directly.</p>
-<p>Next, compare <code>==</code>, <code>equals</code>, and <code>hashCode</code> across two cards with the same <code>id</code> and one with a different <code>id</code>.</p>
-<figure class="code code--runnable"><figcaption><span>CardSame.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CardSame {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// == is the object; equals and hashCode use the id</span>
-        Card a = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>);
-        Card b = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>);
-        Card c = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L19&quot;</span>);
-        System.out.println(a == b);
-        System.out.println(a.equals(b));
-        System.out.println(a.equals(c));
-        System.out.println(a.hashCode() == b.hashCode());
-    }
-}
-
-<span class="tok-k">class</span> Card {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String id;
+    <span class="tok-k">final</span> String id;
 
     Card(String id) {
         <span class="tok-k">this</span>.id = id;
     }
 
     <span class="tok-a">@Override</span>
-    <span class="tok-k">public</span> <span class="tok-k">boolean</span> equals(Object other) {
-        <span class="tok-k">if</span> (!(other <span class="tok-k">instanceof</span> Card)) {
-            <span class="tok-k">return</span> <span class="tok-l">false</span>;
-        }
-        <span class="tok-k">return</span> id.equals(((Card) other).id);
-    }
-
-    <span class="tok-a">@Override</span>
-    <span class="tok-k">public</span> <span class="tok-k">int</span> hashCode() {
-        <span class="tok-k">return</span> id.hashCode();
-    }
-
-    <span class="tok-a">@Override</span>
     <span class="tok-k">public</span> String toString() {
-        <span class="tok-k">return</span> id;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>false
-true
-false
-true</code></pre></figure>
-<p><code>a</code> and <code>b</code> are two distinct objects in heap memory, so <code>a == b</code> is <code>false</code>. Because both share <code>&quot;L18&quot;</code>, <code>a.equals(b)</code> is <code>true</code> and their <code>hashCode()</code> values match as well, while <code>c</code> (<code>&quot;L19&quot;</code>) returns <code>false</code>.</p>
-<p>Finally, see what happens in a <code>HashSet</code>: overriding <code>equals</code> without <code>hashCode</code> leaves <code>size()</code> at <code>2</code>, whereas overriding both with <code>@Override</code> collapses it to <code>1</code>.</p>
-<figure class="code code--runnable"><figcaption><span>CardHashSet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> CardHashSet {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// BrokenCard overrides equals without hashCode -&gt; usually size 2 (unless identity hashes collide)</span>
-        HashSet&lt;BrokenCard&gt; broken = <span class="tok-k">new</span> HashSet&lt;&gt;();
-        broken.add(<span class="tok-k">new</span> BrokenCard(<span class="tok-s">&quot;L18&quot;</span>));
-        broken.add(<span class="tok-k">new</span> BrokenCard(<span class="tok-s">&quot;L18&quot;</span>));
-        System.out.println(broken.size());
-
-        <span class="tok-c">// FixedCard overrides both equals and hashCode -&gt; HashSet deduplicates (size 1)</span>
-        HashSet&lt;FixedCard&gt; fixed = <span class="tok-k">new</span> HashSet&lt;&gt;();
-        fixed.add(<span class="tok-k">new</span> FixedCard(<span class="tok-s">&quot;L18&quot;</span>));
-        fixed.add(<span class="tok-k">new</span> FixedCard(<span class="tok-s">&quot;L18&quot;</span>));
-        System.out.println(fixed.size());
-    }
-}
-
-<span class="tok-k">class</span> BrokenCard {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String id;
-
-    BrokenCard(String id) {
-        <span class="tok-k">this</span>.id = id;
+        <span class="tok-k">return</span> <span class="tok-s">&quot;Card &quot;</span> + id;
     }
 
     <span class="tok-a">@Override</span>
-    <span class="tok-k">public</span> <span class="tok-k">boolean</span> equals(Object other) {
-        <span class="tok-k">return</span> other <span class="tok-k">instanceof</span> BrokenCard &amp;&amp; id.equals(((BrokenCard) other).id);
-    }
-}
-
-<span class="tok-k">class</span> FixedCard {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String id;
-
-    FixedCard(String id) {
-        <span class="tok-k">this</span>.id = id;
-    }
-
-    <span class="tok-a">@Override</span>
-    <span class="tok-k">public</span> <span class="tok-k">boolean</span> equals(Object other) {
-        <span class="tok-k">return</span> other <span class="tok-k">instanceof</span> FixedCard &amp;&amp; id.equals(((FixedCard) other).id);
+    <span class="tok-k">public</span> <span class="tok-k">boolean</span> equals(Object o) {
+        <span class="tok-k">return</span> (o <span class="tok-k">instanceof</span> Card c) &amp;&amp; Objects.equals(id, c.id);
     }
 
     <span class="tok-a">@Override</span>
     <span class="tok-k">public</span> <span class="tok-k">int</span> hashCode() {
-        <span class="tok-k">return</span> id.hashCode();
+        <span class="tok-k">return</span> Objects.hashCode(id);
+    }
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> ObjectDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Card c1 = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>);
+        Card c2 = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L18&quot;</span>);
+        Card c3 = <span class="tok-k">new</span> Card(<span class="tok-s">&quot;L19&quot;</span>);
+        System.out.println(c1);
+        System.out.println(c1.equals(c2));
+        System.out.println(c1.hashCode() == c2.hashCode());
+        Set&lt;Card&gt; cards = <span class="tok-k">new</span> HashSet&lt;&gt;();
+        cards.add(c1);
+        cards.add(c2);
+        cards.add(c3);
+        System.out.println(cards.size());
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong> (typical run; an identity hash collision on <code>BrokenCard</code> could theoretically print <code>1</code>)</p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2
-1</code></pre></figure>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p><code>println</code> is on a <code>Card</code> whose <code>toString</code> returns only the id, and the id is <code>L18</code>. What is the line?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>L18. println calls toString. It does not print the fields by itself. When toString returns the id, the line is the id. Once you write the method, the default toString is not used.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Card L18
+true
+true
+2</code></pre></figure>
+<p>Meaning of every line:</p>
+<ul><li><code>import java.util.HashSet;</code> — the <code>HashSet</code> class is brought in.</li><li><code>import java.util.Objects;</code> — the <code>Objects</code> class is brought in. It helps in <code>equals</code> and <code>hashCode</code>.</li><li><code>import java.util.Set;</code> — <code>Set</code> is brought in.</li><li><code>class Card {</code> — the <code>Card</code> class starts. It is a child of <code>Object</code> by itself.</li><li><code>final String id;</code> — every card's id. It is <code>final</code>, so once set it will not change.</li><li><code>Card(String id) { this.id = id; }</code> — the constructor keeps the id in the field.</li><li><code>public String toString() { return &quot;Card &quot; + id; }</code> — on print, clean text like <code>Card L18</code> will be found.</li><li><code>public boolean equals(Object o) {</code> — the method to check equality with another object.</li><li><code>return (o instanceof Card c) &amp;&amp; Objects.equals(id, c.id);</code> — <code>true</code> only if the other object is a <code>Card</code> and both ids are equal. If <code>o</code> is <code>null</code>, <code>instanceof</code> gives <code>false</code>.</li><li><code>public int hashCode() { return Objects.hashCode(id); }</code> — the hash number is made from the id. Same id, same number.</li><li><code>Card c1 = new Card(&quot;L18&quot;);</code> — the first card is made, id <code>L18</code>.</li><li><code>Card c2 = new Card(&quot;L18&quot;);</code> — the second card is made, id again <code>L18</code>. The object is different, the id is one.</li><li><code>Card c3 = new Card(&quot;L19&quot;);</code> — the third card is made, id <code>L19</code>.</li><li><code>System.out.println(c1);</code> — <code>toString()</code> ran, <code>Card L18</code> is printed.</li><li><code>System.out.println(c1.equals(c2));</code> — both ids are one, so <code>true</code> is printed.</li><li><code>System.out.println(c1.hashCode() == c2.hashCode());</code> — the same hash number is made from the same id, so <code>true</code> is printed.</li><li><code>Set&lt;Card&gt; cards = new HashSet&lt;&gt;();</code> — an empty set is made.</li><li><code>cards.add(c1);</code> — the first card went into the set.</li><li><code>cards.add(c2);</code> — the hash and id of <code>c2</code> are like <code>c1</code>, so the set took it as duplicate and did not take it.</li><li><code>cards.add(c3);</code> — <code>L19</code> is a different id, so this card went into the set.</li><li><code>System.out.println(cards.size());</code> — there are 2 cards in the set, so <code>2</code> is printed.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">If a class does not override <code>toString()</code>, what does <code>System.out.println(obj)</code> print?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>JSON of all fields</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>ClassName@hexHashCode</code></button><button type="button" class="check__opt" data-check-opt>An empty string</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>Object.toString()</code> defaults to the class name followed by <code>@</code> and the unsigned hex hash code.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Printing a custom object and expecting readable fields without overriding <code>toString</code>.</li><li>Using <code>==</code> to check whether two separate <code>Card</code> instances represent the same member.</li><li>Overriding <code>equals</code> without overriding <code>hashCode</code>, which breaks <code>HashSet</code> and <code>HashMap</code> lookups.</li><li>Comparing <code>String</code> fields with <code>==</code> instead of <code>.equals()</code> inside your <code>equals</code> method.</li><li>Mutating a field used by <code>hashCode()</code> after inserting the object into a <code>HashSet</code> or <code>HashMap</code>.</li><li>Omitting <code>@Override</code> and accidentally writing an <code>equals(Card other)</code> overload that collections ignore, or casting <code>other</code> to <code>Card</code> without checking <code>instanceof Card</code> first.</li></ul>
+<ul><li>Overriding only <code>equals()</code> and forgetting <code>hashCode()</code>. Equal objects will go to different buckets and the set will keep duplicates.</li><li>Not overriding <code>toString()</code>. In print, text like <code>Card@6d06d69c</code> will come instead of data.</li><li>Comparing a <code>String</code> field with <code>==</code> inside <code>equals()</code>. <code>==</code> checks the object, not the letters. Use <code>Objects.equals</code>.</li><li>Changing the id after putting it in the set. The object will get stuck in the wrong bucket and <code>contains</code> will not find it.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Every class in Java implicitly extends <code>Object</code>, inheriting default <code>toString</code>, <code>equals</code>, and <code>hashCode</code> methods.</li><li><code>println(obj)</code> calls <code>obj.toString()</code>, so overriding <code>toString</code> replaces the unreadable <code>@hex</code> default with useful text.</li><li>Override <code>equals(Object)</code>—with <code>@Override</code> and an <code>instanceof</code> check—to compare logical values instead of memory addresses.</li><li>Whenever <code>a.equals(b)</code> is <code>true</code>, <code>a.hashCode()</code> and <code>b.hashCode()</code> must return the same <code>int</code> using the same fields (or a subset of them).</li><li>Keep <code>==</code> strictly for checking whether two references point to the exact same object in memory.</li></ul>
+<ul><li>Every class is a child of <code>Object</code>. <code>toString()</code>, <code>equals()</code>, <code>hashCode()</code> are found from there.</li><li>If you override <code>toString()</code>, clean data shows in print.</li><li>Always override <code>equals()</code> and <code>hashCode()</code> together.</li><li>The <code>hashCode()</code> of equal objects should be equal.</li><li>Keep the key field <code>final</code>, so the stuck-in-set bug does not come.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../comparable-comparator/"><strong>Comparable and Comparator</strong></a> — Comparable defines a class's natural sort order, while Comparator supplies alternate sort rules without modifying the class.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>Two <code>new Card(&quot;L18&quot;)</code> values are <code>a</code> and <code>b</code>. When <code>equals</code> uses the id, what do <code>a == b</code> and <code>a.equals(b)</code> print?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>== prints false because two new calls made two objects. equals prints true because both ids are L18 and String.equals compares the letters. hashCode must match too when it returns id.hashCode(). A set of these cards keeps one.</p></div></details>
-<ol start="2"><li><code>println</code> is on a card and the output has <code>@</code> and hex digits. Which method is missing?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>toString. The parent method prints the class name, @, and an identity that changes every run. Write toString so it returns the id and the name, and println will show that text. Do not assert the default text in a test.</p></div></details>
+<ol><li>Try yourself: make a <code>Student</code> class with <code>final int roll</code>. Make <code>equals()</code> and <code>hashCode()</code> on roll. Put two students of roll <code>7</code> and one of roll <code>8</code> in a set. Print the size of the set.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyObject.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
+<span class="tok-k">import</span> java.util.Objects;
+<span class="tok-k">import</span> java.util.Set;
+
+<span class="tok-k">class</span> Student {
+    <span class="tok-k">final</span> <span class="tok-k">int</span> roll;
+
+    Student(<span class="tok-k">int</span> roll) {
+        <span class="tok-k">this</span>.roll = roll;
+    }
+
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">public</span> <span class="tok-k">boolean</span> equals(Object o) {
+        <span class="tok-k">return</span> (o <span class="tok-k">instanceof</span> Student s) &amp;&amp; roll == s.roll;
+    }
+
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">public</span> <span class="tok-k">int</span> hashCode() {
+        <span class="tok-k">return</span> Objects.hashCode(roll);
+    }
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyObject {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Set&lt;Student&gt; students = <span class="tok-k">new</span> HashSet&lt;&gt;();
+        students.add(<span class="tok-k">new</span> Student(<span class="tok-n">7</span>));
+        students.add(<span class="tok-k">new</span> Student(<span class="tok-n">7</span>));
+        students.add(<span class="tok-k">new</span> Student(<span class="tok-n">8</span>));
+        System.out.println(students.size());
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
+<p>The two students of roll <code>7</code> were taken as equal, so only one stayed in the set. Roll <code>8</code> is different. Size <code>2</code> is printed.</p></div></details>
 <aside class="fix" data-fix data-expected="1" data-why="Without overriding `hashCode()`, two equal `Card` instances receive different identity hashes so `HashSet` stores both instead of recognizing the duplicate."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Complete the <code>equals</code>/<code>hashCode</code> contract on <code>Card</code> so <code>HashSet</code> deduplicates <code>&quot;L18&quot;</code> and prints <code>1</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>1</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Override <code>hashCode()</code> in <code>Card</code> with <code>@Override public int hashCode() { return Objects.hashCode(id); }</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
 <span class="tok-k">import</span> java.util.Objects;
 <span class="tok-k">import</span> java.util.Set;
@@ -551,13 +491,9 @@ true</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>Why does every class have toString and equals?</summary><div class="qa__a prose"><p>Every class extends Object, even when the source does not write extends Object. Object defines toString, equals, and hashCode. The defaults are identity. toString has a hex token that changes every run, and equals behaves like ==. When the value matters, you override them. println calls toString, so a card with no override cannot be read in a log.</p></div></details>
-<details class="note qa" id="en-q2"><summary>What is the contract of equals and hashCode?</summary><div class="qa__a prose"><p>A contract here is the rule both methods follow together. If a.equals(b) is true, a.hashCode() must equal b.hashCode(). HashSet and HashMap pick the bucket from the hash and then call equals. Different hashes can hide two equal cards in different buckets, and the set keeps both. The same hash with equals false is only a collision. Use the same fields (or a subset of them) in hashCode as in equals, and do not change those fields while the object sits in the set.</p></div></details>
-<details class="note qa" id="en-q3"><summary>Why does equals take Object?</summary><div class="qa__a prose"><p>The method on Object is equals(Object). Your override must use that signature or it does not replace the parent method. The argument might not be a Card, so instanceof comes first and false returns false. After that check the cast is safe. equals(Card) is an overload, not an override, and collections will not call it.</p></div></details>
-<details class="note qa" id="en-q4"><summary>When is == the right check?</summary><div class="qa__a prose"><p>When you mean one object in memory. Two new Card calls are never ==, even when the id is the same. == is for &quot;is this the card I just made&quot; and equals is for &quot;is this the same member&quot;. Strings showed the same split. == can be true for two literals and false for new String. Cards are not pooled. == on two cards is almost always false.</p></div></details>
-<details class="note qa" id="en-q5"><summary>Why is the default toString wrong in a test?</summary><div class="qa__a prose"><p>It contains an identity hash that changes every run, so the expected output cannot be a fixed string. Write toString so it returns the fields you care about, such as the id and the name. println and a direct toString call then print the same stable line. Leave the default for objects you never print.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;Every Java class implicitly extends <code>Object</code>, whose default <code>equals()</code> checks reference identity (<code>==</code>) and default <code>toString()</code> prints <code>ClassName@hexHash</code>.&quot;</li><li>&quot;The <code>equals</code> / <code>hashCode</code> contract requires equal objects (<code>a.equals(b)</code>) to return the exact same <code>hashCode()</code>, though unequal objects may still collide.&quot;</li><li>&quot;Always annotate <code>toString()</code>, <code>equals(Object)</code>, and <code>hashCode()</code> with <code>@Override</code> so accidental overloading like <code>equals(Card)</code> fails at compile time.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>If <code>equals()</code> is overridden, why is <code>hashCode()</code> needed?</summary><div class="qa__a prose"><p><code>HashSet</code> first chooses a bucket from <code>hashCode()</code>. If the hash of equal objects is different, they will go to different buckets, the <code>equals()</code> check will not happen, and the duplicate will stay in the set.</p></div></details>
+<details class="note qa" id="en-q2"><summary>Why does <code>Card@6d06d69c</code> come in print?</summary><div class="qa__a prose"><p>This is the default <code>toString()</code> of <code>Object</code>: the class name and a hex hash number. Override <code>toString()</code> in your class and clean data will print.</p></div></details>
+<details class="note qa" id="en-q3"><summary>Why is an object put in a set not found later?</summary><div class="qa__a prose"><p>The field on which <code>hashCode()</code> is made was changed. The object is in the old bucket, but searching happens in the new bucket. So keep the key field <code>final</code>.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../project-gate-register/"><span>Previous</span><strong>Project: Gate register</strong></a><a class="pager__next" href="../comparable-comparator/"><span>Next</span><strong>Comparable and Comparator</strong></a></nav>
     </div>
@@ -586,6 +522,6 @@ true</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

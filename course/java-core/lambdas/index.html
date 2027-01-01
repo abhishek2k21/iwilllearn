@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,49 @@
     </div>
       <h1><span class="lang-hi">Lambdas</span><span class="lang-en">Lambdas</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">Lambda bahar ke variable ki copy pakadta hai. Woh effectively final hona chahiye.</span><span class="lang-en">A lambda holds a copy of the outside variable. It should be effectively final.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">int bonus = 5; IntUnaryOperator f = x -&gt; x + bonus; ke baad bonus = 10; likha. Kya hoga?</span><span class="lang-en">int bonus = 5; IntUnaryOperator f = x -&gt; x + bonus; and after that bonus = 10; is written. What will happen?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">f ab 10 jodega</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">Compile error aayega</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">f ab bhi 5 jodega</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">f will now add 10</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">A compile error will come</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">f will still add 5</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">Lambda me pakda gaya variable effectively final hona chahiye. bonus ko baad me badalna us niyam ko todta hai, isliye compile error aata hai.</span>
+          <span class="lang-en">A variable held in a lambda should be effectively final. Changing bonus later breaks that rule, so a compile error comes.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-lambdas" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Lambdas: Pakdi Value Badal Nahi Sakte</span><span class="lang-en">Lambdas: The Held Value Cannot Change</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code><span class="tok-k">int</span> bonus = <span class="tok-n">5</span>;</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>IntUnaryOperator addBonus = x -&gt; x + bonus;</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>System.out.println(addBonus.applyAsInt(<span class="tok-n">10</span>));</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code><span class="tok-c">// bonus = 10;  // compile error</span></code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-lambdas","kind":"array","steps":[{"line":1,"items":["bonus=5"],"active":[0],"done":[],"dim":[],"pointers":{"0":"local variable"},"hi":"bonus local variable hai, value 5. Yeh ek baar set hua hai.","en":"bonus is a local variable, value 5. It is set once."},{"line":2,"items":["bonus=5","lambda: x+bonus"],"active":[1],"done":[0],"dim":[],"pointers":{"0":"captured","1":"lambda"},"hi":"Lambda bana: x -> x + bonus. Lambda ne bonus ki value 5 pakad li. bonus effectively final hai, kyunki woh kabhi badla nahi.","en":"The lambda is made: x -> x + bonus. The lambda held the value 5 of bonus. bonus is effectively final, because it never changed."},{"line":3,"items":["bonus=5","x=10","10+5=15"],"active":[1,2],"done":[0],"dim":[],"pointers":{"1":"input","2":"result"},"hi":"addBonus.applyAsInt(10) chala: x me 10 aaya, pakdi hui value 5 judi. 10 + 5 = 15.","en":"addBonus.applyAsInt(10) ran: 10 came into x, the held value 5 was added. 10 + 5 = 15."},{"line":3,"items":["bonus=5","15"],"active":[],"done":[0,1],"dim":[],"pointers":{"1":"printed"},"hi":"Output: 15.","en":"Output: 15."},{"line":4,"items":["bonus=5","bonus=10 ✗"],"active":[1],"done":[],"dim":[0],"pointers":{"1":"compile error"},"hi":"bonus = 10 likhte toh compile error aata. Pakdi gayi value badal nahi sakte, warna lambda ki copy purani reh jati.","en":"If bonus = 10 were written, a compile error would come. The held value cannot change, otherwise the lambda copy would stay old."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 40 of 68</p>
       <p class="lede">Lambda ek concise anonymous function hai jo single-abstract-method interface ko implement karta hai.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>6 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=lambda">lambda</a> <a class="tag" href="../../../search/?tag=effectively-final">effectively-final</a></li>
       </ul>
@@ -148,110 +186,68 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-target-typing-aur-single-abstract-method-rule-kaise-kaam-karte-hain">Target typing aur single-abstract-method rule kaise kaam karte hain</a></li><li><a href="#hi-captured-local-variables-ka-effectively-final-hona-kyun-zaroori-hai">Captured local variables ka effectively final hona kyun zaroori hai</a></li><li><a href="#hi-functionalinterface-this-aur-lambda-ko-argument-mein-pass-karna"><code>@FunctionalInterface</code>, <code>this</code>, aur lambda ko argument mein pass karna</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-comparison-lambda-vs-anonymous-class-vs-named-method">Comparison: lambda vs anonymous class vs named method</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Ek chhota kaam karwana ho to poora naukar rakhne ke bajay aap ek parchi par kaam likh kar kisi ko pakda dete ho. Lambda bhi wahi parchi hai: chhota sa behaviour bina alag class banaye, wahin likh kar method ko de diya jaata hai.</p>
-<p>Pichhle chapter mein <code>Greeting</code> ko ek-line ke kaam ke liye anonymous class se likhne mein paanch lines lag gayi thi: <code>new Greeting() { public String hello(String name) { ... } }</code>, aur asli kaam bas <code>&quot;Hello, &quot; + name</code> tha. Jab aapko sirf chhota sa behavior pass karna ho—jaise comparator, pass/fail check, ya fee rule—to itna class boilerplate asli logic ko chhupa deta hai.</p>
-<p>Lambda yeh saari formality hata kar aapko wahi single-method behavior inline pass karne deta hai, poori compile-time type safety ke saath.</p>
+<p>Sort ka niyam ek chhoti si line ka hai. Uske liye poori class likhna lamba padta hai. Lambda wahi chhota kaam ek line me likh deta hai, bina naam wali class banaye.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li>Interface me method ke naam hote hain. Class <code>implements</code> karke woh method likhti hai.</li><li><code>Comparator</code> bahar ka sort niyam hai. Usme ek method <code>compare</code> hai.</li><li>Anonymous class bina naam wali class hai, ek baar ke kaam ke liye.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong>Lambda</strong> ek concise, bina naam wala function hai jo kisi <strong>functional interface</strong> (aisa interface jisme <strong>ek hi abstract method</strong> ho) ko implement karta hai.</p>
-<p>Parameters arrow <code>-&gt;</code> se pehle aate hain, aur expression ya <code>{ ... }</code> block <code>-&gt;</code> ke baad. Parameter types likhne ki zaroorat aam taur par nahi padti kyunki compiler unhe target interface se khud infer kar leta hai, aur surrounding method ka koi bhi local variable jo lambda padhta hai, uska <strong>effectively final</strong> hona zaroori hai (kabhi reassign na hua ho).</p>
+<p>Lambda ek chhota bina naam wala method hai. Woh ek aise interface ka kaam karta hai jisme sirf ek abstract method ho. Abstract method matlab sirf naam, body nahi. Aise interface ko functional interface kehte hain. Lambda ka apna type nahi hota; jahan use hota hai, wahi se uska type tay hota hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-target-typing-aur-single-abstract-method-rule-kaise-kaam-karte-hain"><a href="#hi-target-typing-aur-single-abstract-method-rule-kaise-kaam-karte-hain" tabindex="-1">Target typing aur single-abstract-method rule kaise kaam karte hain</a></h3>
-<p>Dekho <code>javac</code> tab kya karta hai jab aap <code>Greeting greet = name -&gt; &quot;Hello, &quot; + name;</code> likhte ho:</p>
-<ol><li><strong>Target type check:</strong> Compiler left-hand side par <code>Greeting</code> dekhta hai aur check karta hai ki usmein <strong>sirf ek</strong> abstract method (<code>String hello(String name)</code>) ho. Agar <code>Greeting</code> mein do abstract methods hote, to <code>javac</code> ko samajh hi nahi aata kaun sa implement ho raha hai aur woh compile error de deta.</li><li><strong>Types infer karna:</strong> Kyunki <code>hello</code> ek <code>String</code> leta hai aur <code>String</code> return karta hai, <code>javac</code> khud samajh jaata hai ki <code>name</code> <code>String</code> hai aur <code>&quot;Hello, &quot; + name</code> <code>String</code> return kar raha hai.</li><li><strong>Expression vs block body:</strong> Ek single expression ke liye <code>{}</code> aur <code>return</code> mat likho (<code>name -&gt; &quot;Hello, &quot; + name</code>). Agar aapne braces <code>{ ... }</code> lagaye, to non-<code>void</code> method mein explicit <code>return</code> likhna zaroori hai:</li></ol>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Greeting greet = name -&gt; <span class="tok-s">&quot;Hello, &quot;</span> + name;   <span class="tok-c">// expression body (bina braces ya return)</span>
-Charge charge  = (extra) -&gt; {                <span class="tok-c">// block body (braces + explicit return)</span>
-    <span class="tok-k">return</span> fee + extra;
-};</code></pre></figure>
-<p>Lambdas ko chhota rakho. Jaise hi lambda kuch lines se bada hone lage, ek named method bana lo taaki padhna aur unit-test karna aasan rahe.</p>
-<h3 id="hi-captured-local-variables-ka-effectively-final-hona-kyun-zaroori-hai"><a href="#hi-captured-local-variables-ka-effectively-final-hona-kyun-zaroori-hai" tabindex="-1">Captured local variables ka effectively final hona kyun zaroori hai</a></h3>
-<p>Maan lo <code>main</code> mein <code>int fee = 40;</code> hai, aur <code>Charge charge = extra -&gt; fee + extra;</code> us <code>fee</code> ko use karta hai. Agar aap <code>charge</code> banane se pehle ya baad mein <code>fee = 0;</code> likh do, to code compile nahi hoga.</p>
-<p>Kyun? Kyunki local variables <code>main</code> ke stack frame par rehte hain jo <code>main</code> khatam hote hi mit jaata hai, jabki <code>charge</code> object <code>main</code> ke baad bhi zinda reh sakta hai. Isliye lambda <code>fee</code> ki value ki ek <strong>copy</strong> capture karta hai. Agar Java <code>fee</code> ko baad mein badalne deta, to lambda ki copy aur <code>main</code> ke variable mein farak aa jaata—isi confusion ko rokne ke liye captured locals ek hi baar assign ho sakte hain. (Instance aur <code>static</code> fields heap par hote hain isliye un par yeh compiler rok nahi hoti, par multiple threads mein shared state badalna phir bhi unsafe hai.)</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Lambda</th><th scope="col">Anonymous class</th><th scope="col">Named method</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Single-method inline behavior</td><td>Full class body instance</td><td>Class par reusable method</td></tr><tr><th scope="row">Syntax</th><td><code>name -&gt; &quot;Hello, &quot; + name</code></td><td><code>new Greeting() { ... }</code></td><td><code>String hello(String name)</code></td></tr><tr><th scope="row">Kab kaam aata hai</th><td>Chhote callbacks, filters, comparators</td><td>Multiple methods ya instance fields</td><td>Core domain logic jo unit-test ho</td></tr><tr><th scope="row">Common pitfall</th><td>Captured local ko reassign karna</td><td>1 method ke liye noisy boilerplate</td><td>30-line ke lambdas likhna</td></tr></tbody></table></div>
-<p>Chhote inline behavior ke liye lambda use karo, reusable ya complex domain logic ke liye named method, aur anonymous class sirf tab jab aapko fields ya ek se zyada abstract methods chahiye hon.</p>
-<h3 id="hi-functionalinterface-this-aur-lambda-ko-argument-mein-pass-karna"><a href="#hi-functionalinterface-this-aur-lambda-ko-argument-mein-pass-karna" tabindex="-1"><code>@FunctionalInterface</code>, <code>this</code>, aur lambda ko argument mein pass karna</a></h3>
-<ul><li><strong><code>@FunctionalInterface</code> optional hai.</strong> Upar <code>Greeting</code> aur <code>Charge</code> par koi annotation nahi hai, phir bhi lambda chal jaata hai kyunki dono mein exactly ek abstract method hai. <code>@FunctionalInterface</code> lagane se bas itna hota hai ki agar koi baad mein doosra abstract method jode to <code>javac</code> turant error de.</li><li><strong><code>this</code> matlab enclosing object.</strong> Lambda naya object scope nahi banata, isliye uske andar <code>this</code> us class ke instance ko point karta hai jisme lambda likha hai—aur <code>static</code> method ya <code>static</code> context mein likhe lambda ke andar <code>this</code> illegal hota hai, bilkul normal <code>static</code> method ki tarah. Anonymous class ke andar <code>this</code> khud anonymous object hota hai.</li><li><strong>Lambda argument ki tarah pass hota hai.</strong> Sabse common use hai kisi method ko behavior dena jiska parameter functional interface ho, jaise <code>format(&quot;Meera&quot;, s -&gt; this.prefix + s)</code>. Parameter ka type hi lambda ka target type ban jaata hai.</li></ul>
-<p>Example section ka <code>LambdaThisDemo</code> program teeno cheezein ek saath dikhata hai.</p>
+<p>Lambda likhne ka tareeka hai: <code>(a, b) -&gt; a + b</code>. Teer <code>-&gt;</code> ke left me parameter hain, right me kaam hai. Ek parameter ho toh bracket hata sakte ho: <code>x -&gt; x + 5</code>. Kaam ek line se zyada ho toh <code>{ }</code> lagao aur <code>return</code> likho.</p>
+<p>Lambda wahi chalega jahan functional interface chahiye. <code>Comparator</code> me ek abstract method <code>compare</code> hai, isliye sort me lambda chalta hai: <code>marks.sort((a, b) -&gt; Integer.compare(b, a))</code> bade se chhota order deta hai.</p>
+<p>Do khaas baatein:</p>
+<ul><li>Bahar ka local variable lambda ke andar use kar sakte ho, par use badal nahi sakte. Woh <code>final</code> ya effectively final hona chahiye. Effectively final matlab value ek baar set hui aur kabhi badli nahi, chahe <code>final</code> na likha ho. Wajah: lambda variable ki copy pakadta hai. Baad me variable badal jaye toh copy purani reh jayegi, isliye Java rok deta hai. Ginti badalni hi ho toh loop use karo, ya <code>AtomicInteger</code> jaisi cheez.</li><li>Lambda ke andar <code>this</code> bahar wali class ka object hai. Anonymous class me <code>this</code> usi anonymous object ka hota hai. Yeh farak interview me poochha jata hai.</li></ul>
+<p>Lambda chhota rakho. Lamba lambda padhna aur galti dhundhna mushkil karta hai. Lamba kaam ho toh naam wala method banao.</p>
+<h3 id="hi-comparison-lambda-vs-anonymous-class-vs-named-method"><a href="#hi-comparison-lambda-vs-anonymous-class-vs-named-method" tabindex="-1">Comparison: lambda vs anonymous class vs named method</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Baat</th><th scope="col">Lambda</th><th scope="col">Anonymous class</th><th scope="col">Named method</th></tr></thead><tbody><tr><th scope="row">Kitna code</th><td>Sabse chhota, ek line bhi chalti hai</td><td>Lamba, poora class likhna padta hai</td><td>Method alag se likhna padta hai</td></tr><tr><th scope="row">Kab chalega</th><td>Sirf functional interface ke liye</td><td>Kisi bhi interface ya class ke liye</td><td>Kahin bhi, naam se call karke</td></tr><tr><th scope="row"><code>this</code> ka matlab</th><td>Bahar wali class ka object</td><td>Anonymous object khud</td><td>Us class ka object jisme method hai</td></tr><tr><th scope="row">Dobara use</th><td>Mushkil, naam nahi hai</td><td>Mushkil, naam nahi hai</td><td>Aasan, naam se baar-baar call karo</td></tr><tr><th scope="row">Kab chunein</th><td>Chhota kaam, ek hi jagah</td><td>Ek se zyada method badalna ho</td><td>Lamba kaam ya kai jagah use ho</td></tr></tbody></table></div>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Lambda expression <code>(a, b) -&gt; a + b</code> ko Java kis tarah ke interface ke saath use karne deta hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Koi bhi normal class</button><button type="button" class="check__opt" data-check-opt data-correct="1">Functional interface (jismein sirf 1 abstract method ho)</button><button type="button" class="check__opt" data-check-opt>Jis interface mein 2 abstract methods hon</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Lambda ek hi method ka inline implementation hota hai, isliye target interface mein exactly ek abstract method hona chahiye.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle do single-method interfaces (<code>Greeting</code> aur <code>Charge</code>) ko lambdas se implement karein, jisme effectively final local variable <code>fee</code> capture hota hai.</p>
-<figure class="code code--runnable"><figcaption><span>LambdaGreet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LambdaGreet {
+<p>Ab poora program dekho. Ek hi interface par do lambda chale, aur ek lambda ne bahar ki value pakdi.</p>
+<figure class="code code--runnable"><figcaption><span>LambdaDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.IntUnaryOperator;
+
+<span class="tok-k">interface</span> Calculator {
+    <span class="tok-k">int</span> apply(<span class="tok-k">int</span> a, <span class="tok-k">int</span> b);
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> LambdaDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the lambda is the hello method</span>
-        Greeting greet = name -&gt; <span class="tok-s">&quot;Hello, &quot;</span> + name;
-        System.out.println(greet.hello(<span class="tok-s">&quot;Meera&quot;</span>));
-        <span class="tok-k">int</span> fee = <span class="tok-n">40</span>;
-        Charge charge = extra -&gt; fee + extra;
-        System.out.println(charge.total(<span class="tok-n">10</span>));
-    }
-}
-
-<span class="tok-k">interface</span> Greeting {
-    String hello(String name);
-}
-
-<span class="tok-k">interface</span> Charge {
-    <span class="tok-k">int</span> total(<span class="tok-k">int</span> extra);
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello, Meera
-50</code></pre></figure>
-<p><code>fee</code> <code>40</code> par set hai aur kabhi reassign nahi hua, isliye <code>extra -&gt; fee + extra</code> use legally capture karke <code>10</code> pass karne par <code>50</code> return karta hai.</p>
-<p>Agla, ek boolean predicate interface <code>Pass</code> implement karein.</p>
-<figure class="code code--runnable"><figcaption><span>LambdaPass.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LambdaPass {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// a second interface, still one method</span>
-        Pass pass = marks -&gt; marks &gt;= <span class="tok-n">40</span>;
-        System.out.println(pass.ok(<span class="tok-n">40</span>));
-        System.out.println(pass.ok(<span class="tok-n">39</span>));
-    }
-}
-
-<span class="tok-k">interface</span> Pass {
-    <span class="tok-k">boolean</span> ok(<span class="tok-k">int</span> marks);
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
-false</code></pre></figure>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p><code>fee</code> <code>40</code> hai, aur lambda <code>extra -&gt; fee + extra</code> hai. <code>total(10)</code> kya print karega, aur lambda banane se pehle <code>fee = 0;</code> likhne par kya hoga?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Yeh <code>50</code> print karega. <code>fee = 0;</code> karne se compile error aayega kyunki captured local variables ka effectively final hona zaroori hai.</p></div></details>
-<p>Anonymous class ke ulat (jahan <code>this</code> anonymous object ko point karta hai), lambda ke andar <code>this</code> <strong>enclosing class instance</strong> ko point karta hai. <code>@FunctionalInterface</code> optional hai, par lagane se agar koi doosra abstract method jode to <code>javac</code> turant error deta hai.</p>
-<figure class="code code--runnable"><figcaption><span>LambdaThisDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-a">@FunctionalInterface</span>
-<span class="tok-k">interface</span> Formatter {
-    String apply(String text);
-}
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> LambdaThisDemo {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String prefix = <span class="tok-s">&quot;HI &quot;</span>;
-
-    String run() {
-        <span class="tok-c">// lambda &quot;this&quot; refers to LambdaThisDemo; passed directly as an argument</span>
-        <span class="tok-k">return</span> format(<span class="tok-s">&quot;Meera&quot;</span>, s -&gt; <span class="tok-k">this</span>.prefix + s);
-    }
-
-    <span class="tok-k">static</span> String format(String input, Formatter fn) {
-        <span class="tok-k">return</span> fn.apply(input);
-    }
-
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        System.out.println(<span class="tok-k">new</span> LambdaThisDemo().run());
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Calculator add = (a, b) -&gt; a + b;
+        Calculator multiply = (a, b) -&gt; a * b;
+        System.out.println(add.apply(<span class="tok-n">3</span>, <span class="tok-n">4</span>));
+        System.out.println(multiply.apply(<span class="tok-n">3</span>, <span class="tok-n">4</span>));
+        <span class="tok-k">int</span> bonus = <span class="tok-n">5</span>;
+        IntUnaryOperator addBonus = x -&gt; x + bonus;
+        System.out.println(addBonus.applyAsInt(<span class="tok-n">10</span>));
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>HI Meera</code></pre></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>7
+12
+15</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>import java.util.function.IntUnaryOperator;</code> — taiyaar functional interface mangaya. Isme ek method <code>applyAsInt</code> hai.</li><li><code>interface Calculator { int apply(int a, int b); }</code> — interface me sirf ek abstract method hai, isliye yeh functional interface hai. Lambda ispar chalega.</li><li><code>Calculator add = (a, b) -&gt; a + b;</code> — lambda bana. <code>a</code> aur <code>b</code> parameter hain, <code>a + b</code> kaam hai. Type <code>Calculator</code> se tay hua.</li><li><code>Calculator multiply = (a, b) -&gt; a * b;</code> — dusra lambda, kaam guna ka hai. Interface ek, kaam alag-alag.</li><li><code>System.out.println(add.apply(3, 4));</code> — <code>3 + 4 = 7</code> print hua.</li><li><code>System.out.println(multiply.apply(3, 4));</code> — <code>3 * 4 = 12</code> print hua.</li><li><code>int bonus = 5;</code> — bahar ka local variable, value <code>5</code>. Yeh kabhi badla nahi, isliye effectively final hai.</li><li><code>IntUnaryOperator addBonus = x -&gt; x + bonus;</code> — lambda bahar ke <code>bonus</code> ko pakadta hai. Ek parameter hai, isliye bracket nahi lage.</li><li><code>System.out.println(addBonus.applyAsInt(10));</code> — <code>10 + 5 = 15</code> print hua.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Lambda ke andar bahar ka local variable <code>int count = 0;</code> use karne par <code>count++</code> kyun compile nahi hota?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Lambdas <code>int</code> support nahi karte</button><button type="button" class="check__opt" data-check-opt data-correct="1">Lambda ke andar use hone wale local variables <code>final</code> ya effectively <code>final</code> hone chahiye</button><button type="button" class="check__opt" data-check-opt><code>++</code> operator lambda mein banned hai</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Local variables stack par hote hain, isliye lambda unki effectively-final value capture karta hai, reassign karne nahi deta.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Aise interface par lambda lagana jisme do ya zyada abstract methods hon—lambdas sirf single-abstract-method interfaces par compile hote hain.</li><li>Lambda ke andar use hone wale local variable ko reassign karna, jisse effectively final rule toot jaata hai.</li><li>Ye sochna ki lambda sirf <code>@FunctionalInterface</code> wale interfaces par chalta hai—exactly ek abstract method wala koi bhi interface valid target hai.</li><li>Multi-line business logic ko lambda mein bhar dena, jabki use named method mein nikaalna chahiye.</li><li>Non-<code>void</code> method ke liye <code>{ ... }</code> block body likhna aur explicit <code>return</code> lagana bhool jaana.</li></ul>
+<ul><li>Lambda ke andar bahar ka variable badalna, jaise <code>total += f</code>. Compile error aayega. Ginti ke liye loop use karo.</li><li>Lambda ko aisi jagah likhna jahan functional interface nahi hai. Lambda ka apna type nahi hota, use jagah se type milta hai.</li><li>Lambda ko bahut lamba banana. Padhna aur galti dhundhna mushkil ho jata hai. Naam wala method banao.</li><li>Lambda ke andar <code>this</code> ko anonymous class jaisa samajhna. Lambda me <code>this</code> bahar wali class ka object hai.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Lambda bina anonymous-class boilerplate ke functional interface ke single abstract method ko implement karta hai.</li><li>Single expression ke liye <code>param -&gt; expr</code> aur multi-statement blocks ke liye <code>(params) -&gt; { return ...; }</code> use karein.</li><li>Captured local variables ka effectively final hona zaroori hai (ek baar assign, kabhi reassign nahi).</li><li>Koi bhi single-abstract-method interface lambda target ban sakta hai (<code>@FunctionalInterface</code> optional hai), lambda ke andar <code>this</code> enclosing instance hota hai, aur lambda aksar seedha method argument mein pass hota hai.</li><li>Inline behavior ke liye lambdas ko chhota rakhein aur complex logic named methods mein le jaayein.</li></ul>
+<ul><li>Lambda chhota bina naam wala method hai: <code>(a, b) -&gt; a + b</code>.</li><li>Woh sirf functional interface par chalta hai, jisme ek abstract method ho.</li><li>Lambda ka type use ki jagah se tay hota hai.</li><li>Bahar ka variable pakad sakte ho, par woh effectively final hona chahiye.</li><li>Lambda ke andar <code>this</code> bahar wali class ka object hai.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../functional-interfaces/"><strong>Functional interfaces</strong></a> — Predicate, Function, Consumer, aur Supplier java.util.function mein Java ke standard single-abstract-method interfaces hain.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>Greeting greet = name -&gt; &quot;Hello, &quot; + name;</code> ke saath <code>greet.hello(&quot;Meera&quot;)</code> kya print karega?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>Hello, Meera</code>.</p></div></details>
-<ol start="2"><li><code>int fee = 40;</code> aur <code>extra -&gt; fee + extra</code> ke saath <code>total(10)</code> kya return karega, aur <code>fee = 0;</code> compile kyun nahi hoga?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>50</code>. <code>fee = 0;</code> likhne se captured local variables ka effectively-final rule toot jaata hai.</p></div></details>
+<ol><li>Khud try karo: <code>Greeter</code> interface banao jisme ek method <code>String greet(String name)</code> ho. Lambda se <code>Hello </code> ke saath naam jodo. <code>Asha</code> dekar print karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyLambda.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> Greeter {
+    String greet(String name);
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyLambda {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Greeter greeter = name -&gt; <span class="tok-s">&quot;Hello &quot;</span> + name;
+        System.out.println(greeter.greet(<span class="tok-s">&quot;Asha&quot;</span>));
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello Asha</code></pre></figure>
+<p>Ek parameter hai, isliye bracket nahi lage. Lambda ne <code>Hello </code> ke saath <code>Asha</code> joda aur <code>Hello Asha</code> print hua.</p></div></details>
 <aside class="fix" data-fix data-expected="90" data-why="Lambda mein capture hone wale local variables effectively final hone chahiye, isliye `total += f` compile error deta hai jabki normal for-each loop safely sum karta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Lambda ke andar local variable <code>total</code> mutate karne se aane wala compile error theek karo taaki <code>90</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>90</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden>Lambda captured local variable ko badal nahi sakta; <code>forEach</code> lambda ki jagah <code>for (int f : fees) { total += f; }</code> loop use karo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FixLambdaCapture {
@@ -263,12 +259,9 @@ false</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Java mein lambda kya hai?</summary><div class="qa__a prose"><p>Lambda ek concise anonymous function hai jo functional interface ke single abstract method ko implement karta hai. Compiler target interface se parameter types infer karta hai aur peeche implementation generate karta hai.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Effectively final ka kya matlab hai?</summary><div class="qa__a prose"><p>Lambda ke dwara capture kiya gaya local variable enclosing method mein dubara reassign nahi ho sakta, bhale hi us par <code>final</code> keyword na laga ho. Aisa isliye kyunki lambda variable ki value ki copy capture karta hai.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Lambda anonymous class se kaise alag hai?</summary><div class="qa__a prose"><p>Anonymous class fields define kar sakti hai aur multiple abstract methods implement kar sakti hai, jabki lambda minimal syntax ke saath sirf ek abstract method implement karta hai. Anonymous class ke andar <code>this</code> anonymous object hota hai; lambda ke andar <code>this</code> enclosing class ka instance hota hai (aur <code>static</code> context mein lambda ke andar <code>this</code> illegal hai, bilkul kisi bhi <code>static</code> method ki tarah). Dono effectively final local variables capture kar sakte hain.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Lambda likhne se kab bachna chahiye?</summary><div class="qa__a prose"><p>Jab target interface mein ek se zyada abstract methods hon, jab aapko mutable instance state chahiye ho, ya jab logic itni complex ho ki ek named method padhne, debug karne aur unit-test karne mein zyada saaf rahe.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Lambda kisi bhi single-abstract-method interface ko implement karta hai (<code>@FunctionalInterface</code> annotation optional hai, par safety ke liye lagana chahiye) aur seedha method argument mein pass ho sakta hai.&quot;</li><li>&quot;Anonymous class ke ulat, lambda ke andar <code>this</code> lambda ko nahi balki bahar wali enclosing class ke instance ko point karta hai.&quot;</li><li>&quot;Lambda sirf unhi local variables ko capture kar sakta hai jo <code>final</code> ya effectively final hon.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>Lambda kahan chal sakta hai?</summary><div class="qa__a prose"><p>Sirf wahan jahan functional interface chahiye, matlab interface me ek hi abstract method ho. Lambda ka apna type nahi hota; use ki jagah se type tay hota hai.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Lambda ke andar bahar ka variable kyun nahi badal sakte?</summary><div class="qa__a prose"><p>Lambda variable ki copy pakadta hai. Variable baad me badle toh copy purani reh jayegi. Isliye pakda gaya variable effectively final hona chahiye.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Lambda aur anonymous class me <code>this</code> ka farak kya hai?</summary><div class="qa__a prose"><p>Lambda me <code>this</code> bahar wali class ka object hai. Anonymous class me <code>this</code> usi anonymous object ka hota hai.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../nested-classes/"><span>Pichla</span><strong>Nested classes</strong></a><a class="pager__next" href="../functional-interfaces/"><span>Agla</span><strong>Functional interfaces</strong></a></nav>
     </div>
@@ -276,7 +269,7 @@ false</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 40 of 68</p>
       <p class="lede">A lambda is a concise anonymous function implementing a single-abstract-method interface.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>6 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=lambda">lambda</a> <a class="tag" href="../../../search/?tag=effectively-final">effectively-final</a></li>
       </ul>
@@ -301,110 +294,68 @@ false</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-how-target-typing-and-the-single-abstract-method-rule-work">How target typing and the single-abstract-method rule work</a></li><li><a href="#en-why-captured-local-variables-must-be-effectively-final">Why captured local variables must be effectively final</a></li><li><a href="#en-functionalinterface-this-and-passing-a-lambda-as-an-argument"><code>@FunctionalInterface</code>, <code>this</code>, and passing a lambda as an argument</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-comparison-lambda-vs-anonymous-class-vs-named-method">Comparison: lambda vs anonymous class vs named method</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>For one small job, instead of hiring a full-time worker, you write the task on a slip of paper and hand it over. A lambda is that slip: a small piece of behaviour written on the spot and handed to a method, with no separate class.</p>
-<p>In the previous chapter, implementing a one-line <code>Greeting</code> with an anonymous class took five lines of <code>new Greeting() { public String hello(String name) { ... } }</code> just to return <code>&quot;Hello, &quot; + name</code>. When you only want to pass a small piece of behavior—a comparator, a pass/fail check, or a fee rule—all that class ceremony hides the actual logic.</p>
-<p>A lambda strips away the boilerplate and lets you pass that single-method behavior inline, while keeping Java's full compile-time type safety.</p>
+<p>A sort rule is of one small line. Writing a whole class for it is long. A lambda writes that same small work in one line, without making a class with a name.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>An interface has method names. A class writes those methods by <code>implements</code>.</li><li><code>Comparator</code> is a sort rule from outside. It has one method <code>compare</code>.</li><li>An anonymous class is a class without a name, for one-time work.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>A <strong>lambda</strong> is a concise, unnamed function that implements a <strong>functional interface</strong> (an interface with <strong>one abstract method</strong>).</p>
-<p>Its parameters sit before the arrow <code>-&gt;</code>, and the expression or <code>{ ... }</code> block sits after <code>-&gt;</code>. You rarely need to write parameter types because the compiler infers them from the target interface, and any local variable the lambda reads from the surrounding method must be <strong>effectively final</strong> (never reassigned). Any single-abstract-method interface works as a lambda target; the <code>@FunctionalInterface</code> annotation is optional and only asks the compiler to check that rule.</p>
+<p>A lambda is a small method without a name. It does the work of an interface in which there is only one abstract method. Abstract method means only the name, no body. Such an interface is called a functional interface. A lambda has no type of its own; where it is used, from there its type is fixed.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-how-target-typing-and-the-single-abstract-method-rule-work"><a href="#en-how-target-typing-and-the-single-abstract-method-rule-work" tabindex="-1">How target typing and the single-abstract-method rule work</a></h3>
-<p>Look at what <code>javac</code> does when it sees <code>Greeting greet = name -&gt; &quot;Hello, &quot; + name;</code>:</p>
-<ol><li><strong>Check the target type:</strong> The compiler looks at <code>Greeting</code> on the left-hand side and verifies it is an interface with <strong>exactly one</strong> abstract method (<code>String hello(String name)</code>). If <code>Greeting</code> had two abstract methods, <code>javac</code> wouldn't know which one you were implementing and would refuse to compile.</li><li><strong>Infer types:</strong> Because <code>hello</code> takes a <code>String</code> and returns a <code>String</code>, <code>javac</code> infers <code>name</code> is a <code>String</code> and checks that <code>&quot;Hello, &quot; + name</code> produces a <code>String</code>.</li><li><strong>Expression vs block body:</strong> For a single expression, omit <code>{}</code> and <code>return</code> (<code>name -&gt; &quot;Hello, &quot; + name</code>). If you use a block body <code>{ ... }</code>, you must write an explicit <code>return</code> whenever the method is not <code>void</code>:</li></ol>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Greeting greet = name -&gt; <span class="tok-s">&quot;Hello, &quot;</span> + name;   <span class="tok-c">// expression body (no braces or return)</span>
-Charge charge  = (extra) -&gt; {                <span class="tok-c">// block body (braces + explicit return)</span>
-    <span class="tok-k">return</span> fee + extra;
-};</code></pre></figure>
-<p>Keep lambdas short. Once a lambda grows beyond a few lines, extract a named method so it is easier to read and unit-test.</p>
-<h3 id="en-why-captured-local-variables-must-be-effectively-final"><a href="#en-why-captured-local-variables-must-be-effectively-final" tabindex="-1">Why captured local variables must be effectively final</a></h3>
-<p>Suppose <code>int fee = 40;</code> is declared in <code>main</code>, and <code>Charge charge = extra -&gt; fee + extra;</code> uses <code>fee</code>. If you try adding <code>fee = 0;</code> before or after creating <code>charge</code>, the code will not compile.</p>
-<p>Why? Because local variables live on <code>main</code>'s stack frame, which disappears when <code>main</code> returns, whereas <code>charge</code> is an object that can outlive <code>main</code>. To make that work, the lambda captures a <strong>copy</strong> of <code>fee</code>'s value. If Java allowed <code>fee</code> to be reassigned, the lambda's copy and <code>main</code>'s variable would silently diverge—so the compiler requires captured locals to be assigned once and never modified. (Instance and <code>static</code> fields live on the heap and don't have this compiler rule, though mutating shared state across threads is still unsafe.)</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Lambda</th><th scope="col">Anonymous class</th><th scope="col">Named method</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Single-method inline behavior</td><td>Full class body instance</td><td>Reusable method on a class</td></tr><tr><th scope="row">Syntax</th><td><code>name -&gt; &quot;Hello, &quot; + name</code></td><td><code>new Greeting() { ... }</code></td><td><code>String hello(String name)</code></td></tr><tr><th scope="row">Best used for</th><td>Short callbacks, filters, comparators</td><td>Multiple methods or instance fields</td><td>Core domain logic you unit-test</td></tr><tr><th scope="row">Common pitfall</th><td>Reassigning a captured local</td><td>Noisy boilerplate for 1 method</td><td>Writing 30-line lambdas</td></tr></tbody></table></div>
-<p>Use a lambda for short inline behavior, a named method for reusable or complex domain logic, and an anonymous class only when you need fields or multiple abstract methods.</p>
-<h3 id="en-functionalinterface-this-and-passing-a-lambda-as-an-argument"><a href="#en-functionalinterface-this-and-passing-a-lambda-as-an-argument" tabindex="-1"><code>@FunctionalInterface</code>, <code>this</code>, and passing a lambda as an argument</a></h3>
-<ul><li><strong><code>@FunctionalInterface</code> is optional.</strong> <code>Greeting</code> and <code>Charge</code> above have no annotation, yet lambdas target them fine because each has exactly one abstract method. Adding <code>@FunctionalInterface</code> just makes <code>javac</code> fail fast if someone later adds a second abstract method.</li><li><strong><code>this</code> means the enclosing object.</strong> A lambda does not create a new object scope, so <code>this</code> inside it refers to the instance of the class that contains the lambda—and using <code>this</code> inside a lambda written in a <code>static</code> method or <code>static</code> context is illegal, just like any <code>this</code> in a <code>static</code> method. Inside an anonymous class, <code>this</code> refers to the anonymous object itself.</li><li><strong>Lambdas are passed as arguments.</strong> The most common use is handing behavior to a method whose parameter is a functional interface, such as <code>format(&quot;Meera&quot;, s -&gt; this.prefix + s)</code>. The parameter type gives the lambda its target type.</li></ul>
-<p>The <code>LambdaThisDemo</code> program in the Example section shows all three together.</p>
+<p>The way to write a lambda is: <code>(a, b) -&gt; a + b</code>. On the left of the arrow <code>-&gt;</code> are the parameters, on the right is the work. If there is one parameter, the brackets can be removed: <code>x -&gt; x + 5</code>. If the work is more than one line, put <code>{ }</code> and write <code>return</code>.</p>
+<p>A lambda will run only where a functional interface is needed. <code>Comparator</code> has one abstract method <code>compare</code>, so a lambda runs in sort: <code>marks.sort((a, b) -&gt; Integer.compare(b, a))</code> gives big-to-small order.</p>
+<p>Two special things:</p>
+<ul><li>An outside local variable can be used inside a lambda, but it cannot be changed. It should be <code>final</code> or effectively final. Effectively final means the value was set once and never changed, even if <code>final</code> is not written. The reason: the lambda holds a copy of the variable. If the variable changes later, the copy will stay old, so Java stops it. If counting has to change, use a loop, or a thing like <code>AtomicInteger</code>.</li><li>Inside a lambda, <code>this</code> is the outside class's object. In an anonymous class, <code>this</code> is of that anonymous object itself. This difference is asked in interviews.</li></ul>
+<p>Keep the lambda small. A long lambda makes reading and finding mistakes hard. If the work is long, make a method with a name.</p>
+<h3 id="en-comparison-lambda-vs-anonymous-class-vs-named-method"><a href="#en-comparison-lambda-vs-anonymous-class-vs-named-method" tabindex="-1">Comparison: lambda vs anonymous class vs named method</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Point</th><th scope="col">Lambda</th><th scope="col">Anonymous class</th><th scope="col">Named method</th></tr></thead><tbody><tr><th scope="row">How much code</th><td>Shortest, even one line works</td><td>Long, a whole class must be written</td><td>Method written separately</td></tr><tr><th scope="row">Where it works</th><td>Only for a functional interface</td><td>For any interface or class</td><td>Anywhere, by calling its name</td></tr><tr><th scope="row">Meaning of <code>this</code></th><td>The outside class's object</td><td>The anonymous object itself</td><td>The object of the class holding the method</td></tr><tr><th scope="row">Reuse</th><td>Hard, it has no name</td><td>Hard, it has no name</td><td>Easy, call it again by name</td></tr><tr><th scope="row">When to choose</th><td>Small work, used in one place</td><td>More than one method to implement</td><td>Long work, or used in many places</td></tr></tbody></table></div>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What kind of target type does a lambda expression like <code>(a, b) -&gt; a + b</code> require?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Any concrete class</button><button type="button" class="check__opt" data-check-opt data-correct="1">A functional interface (with exactly one abstract method)</button><button type="button" class="check__opt" data-check-opt>Any interface with two abstract methods</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">A lambda provides the body for one method, so the target interface must have a single abstract method.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, implement two single-method interfaces (<code>Greeting</code> and <code>Charge</code>) with lambdas, including capturing an effectively final local variable <code>fee</code>.</p>
-<figure class="code code--runnable"><figcaption><span>LambdaGreet.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LambdaGreet {
+<p>Now see the full program. Two lambdas ran on the same interface, and one lambda held an outside value.</p>
+<figure class="code code--runnable"><figcaption><span>LambdaDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.IntUnaryOperator;
+
+<span class="tok-k">interface</span> Calculator {
+    <span class="tok-k">int</span> apply(<span class="tok-k">int</span> a, <span class="tok-k">int</span> b);
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> LambdaDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the lambda is the hello method</span>
-        Greeting greet = name -&gt; <span class="tok-s">&quot;Hello, &quot;</span> + name;
-        System.out.println(greet.hello(<span class="tok-s">&quot;Meera&quot;</span>));
-        <span class="tok-k">int</span> fee = <span class="tok-n">40</span>;
-        Charge charge = extra -&gt; fee + extra;
-        System.out.println(charge.total(<span class="tok-n">10</span>));
-    }
-}
-
-<span class="tok-k">interface</span> Greeting {
-    String hello(String name);
-}
-
-<span class="tok-k">interface</span> Charge {
-    <span class="tok-k">int</span> total(<span class="tok-k">int</span> extra);
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello, Meera
-50</code></pre></figure>
-<p><code>fee</code> stays <code>40</code> and is never reassigned, so <code>extra -&gt; fee + extra</code> captures it legally and returns <code>50</code> when called with <code>10</code>.</p>
-<p>Next, implement a boolean predicate interface <code>Pass</code>.</p>
-<figure class="code code--runnable"><figcaption><span>LambdaPass.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LambdaPass {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// a second interface, still one method</span>
-        Pass pass = marks -&gt; marks &gt;= <span class="tok-n">40</span>;
-        System.out.println(pass.ok(<span class="tok-n">40</span>));
-        System.out.println(pass.ok(<span class="tok-n">39</span>));
-    }
-}
-
-<span class="tok-k">interface</span> Pass {
-    <span class="tok-k">boolean</span> ok(<span class="tok-k">int</span> marks);
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
-false</code></pre></figure>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p><code>fee</code> is <code>40</code>, and the lambda is <code>extra -&gt; fee + extra</code>. What does <code>total(10)</code> print, and what happens if you reassign <code>fee = 0;</code> before creating the lambda?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>It prints <code>50</code>. Reassigning <code>fee = 0;</code> causes a compile error because captured local variables must be effectively final.</p></div></details>
-<p>Unlike an anonymous class (where <code>this</code> points to the anonymous instance), <code>this</code> inside a lambda refers to the <strong>enclosing class instance</strong>. Adding <code>@FunctionalInterface</code> is optional, yet it asks <code>javac</code> to fail fast if someone adds a second abstract method.</p>
-<figure class="code code--runnable"><figcaption><span>LambdaThisDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-a">@FunctionalInterface</span>
-<span class="tok-k">interface</span> Formatter {
-    String apply(String text);
-}
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> LambdaThisDemo {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String prefix = <span class="tok-s">&quot;HI &quot;</span>;
-
-    String run() {
-        <span class="tok-c">// lambda &quot;this&quot; refers to LambdaThisDemo; passed directly as an argument</span>
-        <span class="tok-k">return</span> format(<span class="tok-s">&quot;Meera&quot;</span>, s -&gt; <span class="tok-k">this</span>.prefix + s);
-    }
-
-    <span class="tok-k">static</span> String format(String input, Formatter fn) {
-        <span class="tok-k">return</span> fn.apply(input);
-    }
-
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        System.out.println(<span class="tok-k">new</span> LambdaThisDemo().run());
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Calculator add = (a, b) -&gt; a + b;
+        Calculator multiply = (a, b) -&gt; a * b;
+        System.out.println(add.apply(<span class="tok-n">3</span>, <span class="tok-n">4</span>));
+        System.out.println(multiply.apply(<span class="tok-n">3</span>, <span class="tok-n">4</span>));
+        <span class="tok-k">int</span> bonus = <span class="tok-n">5</span>;
+        IntUnaryOperator addBonus = x -&gt; x + bonus;
+        System.out.println(addBonus.applyAsInt(<span class="tok-n">10</span>));
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>HI Meera</code></pre></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>7
+12
+15</code></pre></figure>
+<p>Meaning of every line:</p>
+<ul><li><code>import java.util.function.IntUnaryOperator;</code> — a ready functional interface is brought in. It has one method <code>applyAsInt</code>.</li><li><code>interface Calculator { int apply(int a, int b); }</code> — the interface has only one abstract method, so it is a functional interface. A lambda will run on it.</li><li><code>Calculator add = (a, b) -&gt; a + b;</code> — a lambda is made. <code>a</code> and <code>b</code> are parameters, <code>a + b</code> is the work. The type is fixed from <code>Calculator</code>.</li><li><code>Calculator multiply = (a, b) -&gt; a * b;</code> — a second lambda; the work is multiplication. One interface, different work.</li><li><code>System.out.println(add.apply(3, 4));</code> — <code>3 + 4 = 7</code> is printed.</li><li><code>System.out.println(multiply.apply(3, 4));</code> — <code>3 * 4 = 12</code> is printed.</li><li><code>int bonus = 5;</code> — an outside local variable, value <code>5</code>. It never changed, so it is effectively final.</li><li><code>IntUnaryOperator addBonus = x -&gt; x + bonus;</code> — the lambda holds the outside <code>bonus</code>. There is one parameter, so brackets are not put.</li><li><code>System.out.println(addBonus.applyAsInt(10));</code> — <code>10 + 5 = 15</code> is printed.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Why does modifying a local variable <code>int count = 0; () -&gt; count++</code> inside a lambda fail to compile?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Lambdas cannot use <code>int</code></button><button type="button" class="check__opt" data-check-opt data-correct="1">Local variables captured by a lambda must be <code>final</code> or effectively <code>final</code></button><button type="button" class="check__opt" data-check-opt><code>++</code> is forbidden in Java 21</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Lambdas capture local variable values, so captured locals cannot be reassigned.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Targeting an interface with two or more abstract methods—lambdas only compile for single-abstract-method interfaces.</li><li>Reassigning a local variable used inside a lambda, which breaks the effectively final rule.</li><li>Thinking a lambda only works with interfaces marked <code>@FunctionalInterface</code>—any interface with exactly one abstract method is a valid target.</li><li>Cramming multi-line business logic into a lambda instead of extracting a named method.</li><li>Writing a block body <code>{ ... }</code> for a non-<code>void</code> method and forgetting the explicit <code>return</code> statement.</li></ul>
+<ul><li>Changing an outside variable inside a lambda, like <code>total += f</code>. A compile error will come. Use a loop for counting.</li><li>Writing a lambda at a place where there is no functional interface. A lambda has no type of its own; it gets the type from the place.</li><li>Making a lambda very long. Reading and finding mistakes becomes hard. Make a method with a name.</li><li>Taking <code>this</code> inside a lambda like an anonymous class. In a lambda, <code>this</code> is the outside class's object.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li>A lambda implements the single abstract method of a functional interface without anonymous-class boilerplate.</li><li>Use <code>param -&gt; expr</code> for a single expression, and <code>(params) -&gt; { return ...; }</code> when you need a multi-statement block.</li><li>Captured local variables must be effectively final (assigned once and never reassigned).</li><li>Any single-abstract-method interface can be a lambda target (<code>@FunctionalInterface</code> is optional), <code>this</code> inside a lambda is the enclosing instance, and lambdas are often passed directly as method arguments.</li><li>Keep lambdas short for inline behavior and move complex logic into named methods.</li></ul>
+<ul><li>A lambda is a small method without a name: <code>(a, b) -&gt; a + b</code>.</li><li>It runs only on a functional interface, in which there is one abstract method.</li><li>The type of a lambda is fixed from the place of use.</li><li>An outside variable can be held, but it should be effectively final.</li><li>Inside a lambda, <code>this</code> is the outside class's object.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../functional-interfaces/"><strong>Functional Interfaces</strong></a> — Predicate, Function, Consumer, and Supplier are Java's standard single-abstract-method interfaces in java.util.function.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>With <code>Greeting greet = name -&gt; &quot;Hello, &quot; + name;</code>, what does <code>greet.hello(&quot;Meera&quot;)</code> print?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>Hello, Meera</code>.</p></div></details>
-<ol start="2"><li>Given <code>int fee = 40;</code> and <code>extra -&gt; fee + extra</code>, what does <code>total(10)</code> return, and why would <code>fee = 0;</code> fail to compile?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>50</code>. Adding <code>fee = 0;</code> breaks the effectively-final requirement on captured local variables.</p></div></details>
+<ol><li>Try yourself: make a <code>Greeter</code> interface with one method <code>String greet(String name)</code>. Join the name with <code>Hello </code> by a lambda. Give <code>Asha</code> and print.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyLambda.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> Greeter {
+    String greet(String name);
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyLambda {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Greeter greeter = name -&gt; <span class="tok-s">&quot;Hello &quot;</span> + name;
+        System.out.println(greeter.greet(<span class="tok-s">&quot;Asha&quot;</span>));
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Hello Asha</code></pre></figure>
+<p>There is one parameter, so brackets are not put. The lambda joined <code>Asha</code> with <code>Hello </code> and <code>Hello Asha</code> is printed.</p></div></details>
 <aside class="fix" data-fix data-expected="90" data-why="Local variables referenced by a lambda must be effectively final, so `total += f` fails to compile whereas a regular enhanced-for loop mutates `total` safely."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the compile error caused by mutating local variable <code>total</code> inside a lambda so <code>90</code> prints.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>90</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Lambdas cannot reassign captured local variables; replace <code>fees.forEach(...)</code> with a plain <code>for (int f : fees) { total += f; }</code> loop.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.List;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FixLambdaCapture {
@@ -416,12 +367,9 @@ false</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>What is a lambda in Java?</summary><div class="qa__a prose"><p>A lambda is a concise, anonymous function that implements the single abstract method of a functional interface. The compiler infers parameter types from the target interface and generates the underlying implementation.</p></div></details>
-<details class="note qa" id="en-q2"><summary>What does effectively final mean?</summary><div class="qa__a prose"><p>A local variable captured by a lambda cannot be reassigned anywhere in the enclosing method, even if it is not explicitly marked <code>final</code>. This is required because the lambda captures a copy of the variable's value.</p></div></details>
-<details class="note qa" id="en-q3"><summary>How does a lambda differ from an anonymous class?</summary><div class="qa__a prose"><p>An anonymous class can define fields and implement multiple abstract methods, whereas a lambda implements only one abstract method with minimal syntax. Inside an anonymous class <code>this</code> is the anonymous object; inside a lambda <code>this</code> is the enclosing class instance (and in a <code>static</code> context, <code>this</code> inside a lambda is illegal, just like in any <code>static</code> method). Both can capture effectively final local variables.</p></div></details>
-<details class="note qa" id="en-q4"><summary>When should you avoid writing a lambda?</summary><div class="qa__a prose"><p>When the target interface has more than one abstract method, when you need mutable instance state, or when the logic is complex enough that a named method is clearer to read, debug, and unit-test.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;A lambda implements any functional interface (one with a single abstract method; <code>@FunctionalInterface</code> is optional but recommended) and can be passed directly as a method argument.&quot;</li><li>&quot;Unlike an anonymous class, <code>this</code> inside a lambda refers to the enclosing class instance rather than the lambda itself.&quot;</li><li>&quot;A lambda can capture local variables only if they are effectively final, preventing unsafe mutation across threads or deferred callbacks.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>Where can a lambda run?</summary><div class="qa__a prose"><p>Only where a functional interface is needed, meaning the interface has only one abstract method. A lambda has no type of its own; the type is fixed from the place of use.</p></div></details>
+<details class="note qa" id="en-q2"><summary>Why cannot an outside variable be changed inside a lambda?</summary><div class="qa__a prose"><p>The lambda holds a copy of the variable. If the variable changes later, the copy will stay old. So the held variable should be effectively final.</p></div></details>
+<details class="note qa" id="en-q3"><summary>What is the difference of <code>this</code> in a lambda and an anonymous class?</summary><div class="qa__a prose"><p>In a lambda, <code>this</code> is the outside class's object. In an anonymous class, <code>this</code> is of that anonymous object itself.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../nested-classes/"><span>Previous</span><strong>Nested Classes</strong></a><a class="pager__next" href="../functional-interfaces/"><span>Next</span><strong>Functional Interfaces</strong></a></nav>
     </div>
@@ -450,6 +398,6 @@ false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

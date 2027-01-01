@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,54 @@
     </div>
       <h1><span class="lang-hi">Interfaces</span><span class="lang-en">Interfaces</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">Interface kaam ki list deta hai; ek class kai interface implements kar sakti hai.</span><span class="lang-en">An interface lists the work to do; one class can implement many interfaces.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">Ek class kitne interface implements kar sakti hai?</span><span class="lang-en">How many interfaces can one class implement?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">Sirf ek</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">Kai saare</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Ek bhi nahi</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">Only one</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">Many</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">None</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">Class sirf ek class extend kar sakti hai, par kai interface implements kar sakti hai. Duck ud bhi sakti hai, tair bhi sakti hai.</span>
+          <span class="lang-en">A class can extend only one class, but it can implement many interfaces. A duck can both fly and swim.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-interfaces" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Interface: Contract, Ek Class Kai Contract</span><span class="lang-en">Interface: A Contract, Many per Class</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code><span class="tok-k">interface</span> Flyable { <span class="tok-k">void</span> fly(); }</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code><span class="tok-k">interface</span> Swimmable { <span class="tok-k">void</span> swim(); }</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code><span class="tok-k">class</span> Duck <span class="tok-k">implements</span> Flyable, Swimmable {</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>  <span class="tok-k">public</span> <span class="tok-k">void</span> fly() { System.out.println(<span class="tok-s">&quot;Duck flying&quot;</span>); }</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>  <span class="tok-k">public</span> <span class="tok-k">void</span> swim() { System.out.println(<span class="tok-s">&quot;Duck swimming&quot;</span>); }</code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code>}</code></span>
+<span class="visual-code__line" data-code-line="7"><span class="visual-code__ln">7</span><code>Duck d = <span class="tok-k">new</span> Duck();</code></span>
+<span class="visual-code__line" data-code-line="8"><span class="visual-code__ln">8</span><code>d.fly();  <span class="tok-c">// Duck flying</span></code></span>
+<span class="visual-code__line" data-code-line="9"><span class="visual-code__ln">9</span><code>d.swim(); <span class="tok-c">// Duck swimming</span></code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-interfaces","kind":"array","steps":[{"line":1,"items":["Flyable","fly(): khaali"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"contract 1"},"hi":"Flyable ek contract hai: jo ise implements karega, use fly() likhna padega.","en":"Flyable is a contract: whoever implements it must write fly()."},{"line":2,"items":["Flyable","Swimmable","swim(): khaali"],"active":[1,2],"done":[],"dim":[],"pointers":{"1":"contract 2"},"hi":"Swimmable dusra contract hai: swim() likhna padega.","en":"Swimmable is a second contract: swim() must be written."},{"line":3,"items":["Duck","Flyable","Swimmable"],"active":[0,1,2],"done":[],"dim":[],"pointers":{"0":"dono contract"},"hi":"Duck ek saath dono contract leta hai: implements Flyable, Swimmable.","en":"Duck takes both contracts at once: implements Flyable, Swimmable."},{"line":4,"items":["fly(): Duck flying","swim(): Duck swimming"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"body likhi","1":"body likhi"},"hi":"Duck dono method ki body likhta hai. Interface ke method public hote hain, isliye public likhna zaroori hai.","en":"Duck writes both method bodies. Interface methods are public, so public is required here."},{"line":9,"items":["d.fly()","d.swim()","Dono chale"],"active":[],"done":[0,1,2],"dim":[],"pointers":{"2":"done"},"hi":"Ek hi Duck object se fly() aur swim() dono chale. Ek class, kai contract — yahi interface ki taakat hai.","en":"Both fly() and swim() run on the same Duck object. One class, many contracts — that is the power of interfaces."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 25 of 68</p>
       <p class="lede">Interface ek method contract hai jise classes implement karti hain. Ek class kai interfaces implement kar sakti hai aur default methods inherit kar sakti hai.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>4 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=interface">interface</a> <a class="tag" href="../../../search/?tag=implements">implements</a> <a class="tag" href="../../../search/?tag=default">default</a></li>
       </ul>
@@ -148,178 +191,81 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-implements-aur-public-kyun-zaroori-hai"><code>implements</code> aur <code>public</code> kyun zaroori hai</a></li><li><a href="#hi-default-static-private-methods-aur-diamond-problem"><code>default</code>, <code>static</code>, <code>private</code> methods, aur diamond problem</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Ghar ka socket ek standard shape ka hota hai; jis plug ka shape milta hai, woh chal jaata hai, chahe company koi bhi ho. Interface bhi wahi standard hai: woh sirf methods ka vaada tay karta hai, aur jo class woh vaada nibhati hai, woh kahin bhi chal sakti hai.</p>
-<p>Ek bus ticket mein <code>fare()</code> bhi hota hai kyunki uska paisa lagta hai, aur <code>label()</code> bhi hota hai kyunki use screen par print karna hota hai. Ab socho ek gift card ya invoice bhi <code>Payable</code> ho sakta hai bina ticket ke fields share kiye, aur ek gate ya user profile <code>Named</code> ho sakta hai bina kisi fare ke. Kyunki Java ek class ko sirf <strong>ek</strong> parent class <code>extends</code> karne deta hai, aap ek saath <code>Payable</code> abstract class aur <code>Named</code> abstract class dono ko extend nahi kar sakte.</p>
-<p><strong>Interface</strong> is problem ko solve karta hai—yeh <em>class kya kar sakti hai</em> ko <em>uska parent kaun hai</em> se alag kar deta hai. Ek class jitne chahe utne interfaces implement kar sakti hai, aur callers concrete class jaane bina <code>Payable</code> ya <code>Named</code> par kaam kar sakte hain.</p>
+<p>Ek class sirf ek class ko <code>extends</code> kar sakti hai. Lekin ek cheez kai kaam kar sakti hai: duck udti bhi hai aur tairti bhi hai. Interface se ek class kai kaam ki list ek saath le sakti hai.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li>Interface sirf kaam ki list hai, bina code ke. Class <code>implements</code> likh kar code khud likhti hai.</li><li>Abstract class aadhi bani class hai. Ek class sirf ek class ko <code>extends</code> kar sakti hai.</li><li>Variable ka type parent ya interface rakho to child ka object aa sakta hai.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong><code>interface</code></strong> method signatures ka ek pure contract hai jise koi class <code>implements</code> keyword ke saath poora karne ka vaada karti hai.</p>
-<p>Classes ke opposite, ek class ek parent class ko <code>extends</code> aur ek saath kai interfaces ko <code>implements</code> kar sakti hai. Interface ke abstract, <code>default</code>, aur <code>static</code> methods by default <code>public</code> hote hain (sirf Java 9+ ke <code>private</code> helper methods <code>public</code> nahi hote), uske andar likha har field implicitly <code>public static final</code> constant hota hai (per-object state nahi), aur <code>default</code> methods interface ko ek concrete body dene dete hain jise implementing classes apne aap inherit kar leti hain.</p>
+<p>Interface kaam ki list hai. Usme method ki sirf line hoti hai, code nahi. Jo class list leti hai, woh <code>implements</code> likhti hai aur har method ka code khud likhti hai. Ek class kai interface ek saath le sakti hai. Interface ka object seedha nahi banta.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-implements-aur-public-kyun-zaroori-hai"><a href="#hi-implements-aur-public-kyun-zaroori-hai" tabindex="-1"><code>implements</code> aur <code>public</code> kyun zaroori hai</a></h3>
-<p>Jab <code>BusTicket implements Payable, Named</code> likhte ho, to woh <code>fare()</code> aur <code>label()</code> dono ki body dene ka vaada karta hai. Notice karo ki interface ke andar aap sirf <code>int fare();</code> likhte ho, <code>public</code> nahi—kyunki abstract interface methods by default <code>public</code> hote hain.</p>
-<p>Lekin jab aap <code>BusTicket</code> ke andar woh method likhte ho aur <code>public</code> lagana bhool jaate ho, to uski visibility package-private ho jaati hai. Java kabhi bhi overriding ya implementing method ko visibility kam karne ki permission nahi deta, isliye <code>javac</code> tab tak compile nahi karega jab tak aap <code>public int fare()</code> na likho:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> BusTicket <span class="tok-k">implements</span> Payable, Named {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> fare() { <span class="tok-k">return</span> <span class="tok-n">25</span>; }     <span class="tok-c">// public hona zaroori hai</span>
-    <span class="tok-k">public</span> String label() { <span class="tok-k">return</span> <span class="tok-s">&quot;bus&quot;</span>; }
-}</code></pre></figure>
-<p>Parent classes ki tarah <code>Payable card = new BusTicket();</code> mein bhi polymorphism chalta hai. Variable type <code>Payable</code> tay karta hai kya compile hoga, isliye <code>card</code> <code>fare()</code> aur <code>slip()</code> call kar sakta hai, par <code>label()</code> nahi—kyunki <code>label()</code> <code>Named</code> ka hai, <code>Payable</code> ka nahi.</p>
-<h3 id="hi-default-static-private-methods-aur-diamond-problem"><a href="#hi-default-static-private-methods-aur-diamond-problem" tabindex="-1"><code>default</code>, <code>static</code>, <code>private</code> methods, aur diamond problem</a></h3>
-<p>Shuruat mein interfaces mein sirf abstract method signatures hote the. Modern Java ne teen cheezein jodi hain:</p>
-<ul><li><strong><code>default</code> methods</strong> (Java 8) taaki interface purani classes ko tode bina reusable behavior de sake.</li><li><strong><code>static</code> methods</strong> (Java 8) helper utilities ke liye jo <code>InterfaceName.helper()</code> se call hoti hain.</li><li><strong><code>private</code> methods</strong> (Java 9) taaki ek hi interface ke kai <code>default</code> methods common helper logic share kar sakein.</li></ul>
-<p>Agar ek class <strong>do interfaces</strong> implement kare jinmein same <code>default</code> method ho (<strong>diamond problem</strong>), to <code>javac</code> guess nahi karta—class ko method override karke <code>InterfaceName.super.method()</code> se explicitly batana padta hai:</p>
-<figure class="code code--runnable"><figcaption><span>DiamondFix.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DiamondFix {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// explicit override resolves conflicting default methods</span>
-        Receipt r = <span class="tok-k">new</span> Receipt();
-        System.out.println(r.tag());
-        System.out.println(Printable.kind());
-    }
-}
-
-<span class="tok-k">interface</span> Printable {
-    <span class="tok-k">default</span> String tag() { <span class="tok-k">return</span> <span class="tok-s">&quot;print&quot;</span>; }
-    <span class="tok-k">static</span> String kind() { <span class="tok-k">return</span> <span class="tok-s">&quot;doc&quot;</span>; }
-}
-
-<span class="tok-k">interface</span> Exportable {
-    <span class="tok-k">default</span> String tag() { <span class="tok-k">return</span> <span class="tok-s">&quot;export&quot;</span>; }
-}
-
-<span class="tok-k">class</span> Receipt <span class="tok-k">implements</span> Printable, Exportable {
-    <span class="tok-a">@Override</span>
-    <span class="tok-k">public</span> String tag() {
-        <span class="tok-k">return</span> Printable.<span class="tok-k">super</span>.tag() + <span class="tok-s">&quot;+&quot;</span> + Exportable.<span class="tok-k">super</span>.tag();
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>print+export
-doc</code></pre></figure>
-<p>Interfaces mein constructors nahi hote aur woh per-object instance fields nahi rakh sakte. Agar aap <code>interface Fare</code> ke andar <code>int BUS = 25;</code> likhte ho, to Java use <code>public static final int BUS = 25;</code> maanta hai—ek shared constant jise <code>Fare.BUS</code> se padhte hain, aur <code>Fare.BUS = 30;</code> likhne par compile error aata hai.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>abstract class</code></th><th scope="col"><code>interface</code></th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Fields, constructors, aur methods wali base class</td><td>Pure capability contract (bina instance fields ke)</td></tr><tr><th scope="row">Multiple inheritance</th><td>Sirf 1 <code>extends</code> allowed</td><td>Kai <code>implements</code> allowed</td></tr><tr><th scope="row">Fields</th><td>Instance fields allowed</td><td>Sirf <code>public static final</code> constants</td></tr><tr><th scope="row">Common pitfall</th><td>Do classes <code>extends</code> karne ki koshish</td><td>Implemented methods par <code>public</code> bhoolna</td></tr></tbody></table></div>
-<p>Jab subclasses ko common instance fields aur constructor setup (<code>super(...)</code>) share karna ho, tab <code>abstract class</code> lo; aur jab alag-alag classes mein koi shared capability dikhani ho, tab <code>interface</code> use karo.</p>
+<p><code>class Duck implements Flyable, Swimmable</code> ka matlab hai Duck dono list pura karegi. Use <code>fly()</code> bhi likhna padega aur <code>swim()</code> bhi. Ek bhi bhool gaye to error aayega. Dono method ke aage <code>public</code> likhna zaroori hai.</p>
+<p>Interface me ek khaas baat aur hai. Usme <code>default</code> method ban sakta hai, jisme code pehle se hota hai. Class chahe to use waisa hi rakhe, chahe badal de. Aur interface me rakhi value hamesha fixed hoti hai, badli nahi ja sakti.</p>
+<p>Variable ka type interface bhi rakh sakte ho. <code>Flyable f = new Duck();</code> me <code>f.fly()</code> chalega, lekin <code>f.swim()</code> nahi chalega, kyunki <code>Flyable</code> ki list me <code>swim</code> hai hi nahi. Java variable ke type ki list dekhta hai.</p>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Ek Java class <code>implements</code> keyword ke saath ek saath kitne interfaces implement kar sakti hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Sirf 1 interface</button><button type="button" class="check__opt" data-check-opt data-correct="1">Ek se zyada (multiple interfaces, comma se alag karke)</button><button type="button" class="check__opt" data-check-opt>Sirf 2 interfaces</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Java classes single <code>extends</code> allow karti hain, lekin multiple <code>implements</code> ke zariye kai contracts follow kar sakti hain.</span></p></aside>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Interface</th><th scope="col">Class</th></tr></thead><tbody><tr><th scope="row">Kya hota hai</th><td>Kaam ki list, bina code ke</td><td>List ka asal code</td></tr><tr><th scope="row">Object banta hai</th><td>Nahi</td><td>Haan</td></tr><tr><th scope="row">Jodne ka shabd</th><td><code>implements</code></td><td><code>extends</code> se parent banta hai</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle dekho <code>BusTicket</code> do interfaces (<code>Payable</code> aur <code>Named</code>) implement karta hai aur <code>Payable</code> ka <code>default</code> <code>slip()</code> method inherit karta hai.</p>
-<figure class="code code--runnable"><figcaption><span>PaySlip.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PaySlip {
+<p>Ab poora program dekho. Duck dono kaam karti hai.</p>
+<figure class="code code--runnable"><figcaption><span>InterfaceDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> Flyable {
+    <span class="tok-k">void</span> fly();
+}
+
+<span class="tok-k">interface</span> Swimmable {
+    <span class="tok-k">void</span> swim();
+}
+
+<span class="tok-k">class</span> Duck <span class="tok-k">implements</span> Flyable, Swimmable {
+    <span class="tok-k">public</span> <span class="tok-k">void</span> fly() {
+        System.out.println(<span class="tok-s">&quot;Duck is flying&quot;</span>);
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">void</span> swim() {
+        System.out.println(<span class="tok-s">&quot;Duck is swimming&quot;</span>);
+    }
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> InterfaceDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// one class, two interfaces, and a default slip</span>
-        BusTicket bus = <span class="tok-k">new</span> BusTicket();
-        System.out.println(bus.fare());
-        System.out.println(bus.label());
-        System.out.println(bus.slip());
-    }
-}
-
-<span class="tok-k">interface</span> Payable {
-    <span class="tok-k">int</span> fare();
-
-    <span class="tok-k">default</span> String slip() {
-        <span class="tok-k">return</span> <span class="tok-s">&quot;fare &quot;</span> + fare();
-    }
-}
-
-<span class="tok-k">interface</span> Named {
-    String label();
-}
-
-<span class="tok-k">class</span> BusTicket <span class="tok-k">implements</span> Payable, Named {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> fare() {
-        <span class="tok-k">return</span> <span class="tok-n">25</span>;
-    }
-
-    <span class="tok-k">public</span> String label() {
-        <span class="tok-k">return</span> <span class="tok-s">&quot;bus&quot;</span>;
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Duck d = <span class="tok-k">new</span> Duck();
+        d.fly();
+        d.swim();
+        Flyable f = <span class="tok-k">new</span> Duck();
+        f.fly();
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>25
-bus
-fare 25</code></pre></figure>
-<ul><li><code>BusTicket</code> ne <code>slip()</code> kahin nahi likha. Woh <code>Payable</code> ka <code>default</code> <code>slip()</code> inherit karta hai, jo runtime par <code>BusTicket</code> par <code>fare()</code> call karke <code>25</code> laata hai.</li></ul>
-<p>Agle example mein dekho <code>Payable</code> variable <code>fare()</code> aur <code>slip()</code> ko polymorphically kaise expose karta hai.</p>
-<figure class="code code--runnable"><figcaption><span>PayRef.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PayRef {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the variable is the interface; fare and slip are on it</span>
-        Payable card = <span class="tok-k">new</span> BusTicket();
-        System.out.println(card.fare());
-        System.out.println(card.slip());
-    }
-}
-
-<span class="tok-k">interface</span> Payable {
-    <span class="tok-k">int</span> fare();
-
-    <span class="tok-k">default</span> String slip() {
-        <span class="tok-k">return</span> <span class="tok-s">&quot;fare &quot;</span> + fare();
-    }
-}
-
-<span class="tok-k">class</span> BusTicket <span class="tok-k">implements</span> Payable {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> fare() {
-        <span class="tok-k">return</span> <span class="tok-n">25</span>;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>25
-fare 25</code></pre></figure>
-<ul><li><code>card</code> ka type <code>Payable</code> hai, isliye <code>javac</code> <code>fare()</code> aur <code>slip()</code> allow karta hai. Runtime par JVM <code>fare()</code> ko <code>BusTicket</code> par dispatch karta hai.</li></ul>
-<p>Aakhiri example mein dekho <code>Fare.BUS</code> kaise ek implicit <code>public static final</code> constant ki tarah kaam karta hai, aur Java 9+ ka <code>private</code> interface method <code>default</code> methods ke beech common logic kaise share karta hai.</p>
-<figure class="code code--runnable"><figcaption><span>FareBoard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FareBoard {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// BUS is a public static final constant; private helpers serve default methods</span>
-        System.out.println(Fare.BUS);
-        BusTicket bus = <span class="tok-k">new</span> BusTicket();
-        System.out.println(bus.fare());
-        System.out.println(bus.summary());
-        System.out.println(bus.receipt());
-    }
-}
-
-<span class="tok-k">interface</span> Fare {
-    <span class="tok-k">int</span> BUS = <span class="tok-n">25</span>;
-
-    <span class="tok-k">int</span> fare();
-
-    <span class="tok-k">default</span> String summary() {
-        <span class="tok-k">return</span> format(<span class="tok-s">&quot;Fare&quot;</span>, fare());
-    }
-
-    <span class="tok-k">default</span> String receipt() {
-        <span class="tok-k">return</span> format(<span class="tok-s">&quot;Paid&quot;</span>, fare());
-    }
-
-    <span class="tok-k">private</span> String format(String prefix, <span class="tok-k">int</span> amount) {
-        <span class="tok-k">return</span> prefix + <span class="tok-s">&quot;: &quot;</span> + amount;
-    }
-}
-
-<span class="tok-k">class</span> BusTicket <span class="tok-k">implements</span> Fare {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> fare() {
-        <span class="tok-k">return</span> BUS;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>25
-25
-Fare: 25
-Paid: 25</code></pre></figure>
-<ul><li><code>Fare.BUS</code> seedha <code>Fare</code> interface par rehta hai, har <code>BusTicket</code> object ke andar nahi. Har object ki apni state implementing classes mein hi rakhi jaati hai.</li></ul>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p><code>Payable card = new BusTicket();</code> diya hai (jahan <code>BusTicket</code> <code>Named</code> implement nahi karta). Kya <code>card.slip()</code> compile hoga, aur kya <code>card.label()</code> compile hoga?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>card.slip()</code> compile hoga aur <code>fare 25</code> print karega kyunki <code>slip()</code> <code>Payable</code> par <code>default</code> method hai. <code>card.label()</code> compile nahi hoga kyunki <code>label()</code> <code>Payable</code> par declared nahi hai.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Duck is flying
+Duck is swimming
+Duck is flying</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>interface Flyable {</code> — pehla interface: udne ka kaam.</li><li><code>void fly();</code> — list me ek kaam: <code>fly</code>. Code nahi hai.</li><li><code>interface Swimmable {</code> — dusra interface: tairne ka kaam.</li><li><code>void swim();</code> — list me ek kaam: <code>swim</code>.</li><li><code>class Duck implements Flyable, Swimmable {</code> — Duck ne dono list li. Comma se alag kiye hain.</li><li><code>public void fly() {</code> — <code>fly</code> ka code. <code>public</code> zaroori hai.</li><li><code>System.out.println(&quot;Duck is flying&quot;);</code> — udne ka message print hua.</li><li><code>public void swim() {</code> — <code>swim</code> ka code.</li><li><code>System.out.println(&quot;Duck is swimming&quot;);</code> — tairne ka message print hua.</li><li><code>Duck d = new Duck();</code> — Duck object bana.</li><li><code>d.fly();</code> — <code>Duck is flying</code> print hua.</li><li><code>d.swim();</code> — <code>Duck is swimming</code> print hua.</li><li><code>Flyable f = new Duck();</code> — variable ka type <code>Flyable</code>, object Duck.</li><li><code>f.fly();</code> — <code>Flyable</code> ki list me <code>fly</code> hai, isliye chala. <code>Duck is flying</code> print hua.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Interface ke andar declare ki gayi field (jaise <code>int MAX = 10;</code>) by default kis tarah ki hoti hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>private</code> aur mutable</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>public static final</code> (constant)</button><button type="button" class="check__opt" data-check-opt><code>protected</code> instance variable</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Interface instance state hold nahi karta, isliye uski har field automatically <code>public static final</code> constant hoti hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Implemented interface methods par <code>public</code> lagana bhool jaana—abstract interface methods implicitly <code>public</code> hote hain, isliye <code>public</code> chhodne par visibility package-private ho jaati hai aur code compile nahi hota.</li><li>Seedha <code>new Payable()</code> call karne ki koshish karna; interfaces par <code>new</code> nahi chalta, kisi implementing class ka object banana padta hai.</li><li>Interface ke andar <code>int BUS = 25;</code> ko har object ka alag field samajhna, jabki woh <code>public static final</code> constant hota hai.</li><li><code>Payable</code> reference par kisi doosre interface (<code>Named.label()</code>) ka method call karna; compiler ko sirf <code>Payable</code> par declared methods dikhte hain.</li><li>Do interfaces mein same <code>default</code> method hone par (diamond problem) bina override aur <code>InterfaceName.super.method()</code> ke compile karne ki koshish karna.</li><li>Interface ke <code>static</code> method ko <code>InterfaceName.method()</code> ki jagah implementing class ya object par call karna, ya interface ke <code>private</code> helper ko bahar se call karne ki koshish karna.</li></ul>
+<ul><li>Interface ke kisi method ka code na likhna. List ka har kaam pura karna padega.</li><li>Method ke aage <code>public</code> bhool jana. Interface ka method class me <code>public</code> hona chahiye.</li><li>Interface ka object banane ki koshish karna, jaise <code>new Flyable()</code>. Object hamesha class ka banta hai.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>interface</code> method contract define karta hai; classes <code>implements</code> aur <code>public</code> methods ke saath use fulfill karti hain.</li><li>Ek class sirf ek class ko <code>extends</code> par kai interfaces ko <code>implements</code> kar sakti hai.</li><li>Reference type (<code>Payable</code>) tay karta hai kya compile hoga; runtime object tay karta hai kaun si body chalegi.</li><li>Interfaces mein <code>default</code> methods (Java 9+ mein <code>private</code> helpers ke saath internal logic share karne ke liye) aur <code>static</code> utility methods ho sakte hain; do interfaces mein same <code>default</code> method aane par (diamond problem) override karke <code>InterfaceName.super.method()</code> se resolve karo.</li><li>Interface ke andar har field implicitly <code>public static final</code> (shared constant) hota hai.</li></ul>
+<ul><li>Interface kaam ki list hai, bina code ke.</li><li>Ek class kai interface ek saath <code>implements</code> kar sakti hai.</li><li>List ka har method class ko <code>public</code> karke likhna padta hai.</li><li>Variable ka type interface rakho to sirf usi list ke method chalenge.</li><li>Interface ka object seedha nahi banta.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../packages-and-access/"><strong>Packages aur access</strong></a> — Package namespace ko folders se map karta hai. public, protected, package-private, aur private control karte hain ki class ya member kaun access kar sakta hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>BusTicket</code> <code>Payable</code> aur <code>Named</code> implement karta hai, jahan <code>fare()</code> <code>25</code>, <code>label()</code> <code>&quot;bus&quot;</code>, aur <code>slip()</code> <code>Payable</code> se inherited hai. <code>bus.fare()</code>, <code>bus.label()</code>, aur <code>bus.slip()</code> kya print karenge?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>25</code>, <code>bus</code>, aur <code>fare 25</code>. <code>fare()</code> aur <code>label()</code> <code>BusTicket</code> ke <code>public</code> methods chalate hain; <code>slip()</code> <code>Payable</code> ka <code>default</code> method chalata hai jo <code>fare()</code> call karta hai.</p></div></details>
-<ol start="2"><li><code>interface Fare</code> <code>int BUS = 25;</code> declare karta hai. <code>Fare.BUS</code> kya print karega, aur <code>Fare.BUS = 30;</code> chalane par kya hoga?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>Fare.BUS</code> <code>25</code> print karega, aur <code>Fare.BUS = 30;</code> compile nahi hoga kyunki interface fields implicitly <code>public static final</code> hote hain.</p></div></details>
+<ol><li>Khud try karo: <code>Drawable</code> interface banao jisme <code>void draw();</code> ho. <code>Circle</code> class banao jo use <code>implements</code> kare aur <code>Drawing circle</code> print kare. Object bana kar <code>draw()</code> chalao.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyDraw.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> Drawable {
+    <span class="tok-k">void</span> draw();
+}
+
+<span class="tok-k">class</span> Circle <span class="tok-k">implements</span> Drawable {
+    <span class="tok-k">public</span> <span class="tok-k">void</span> draw() {
+        System.out.println(<span class="tok-s">&quot;Drawing circle&quot;</span>);
+    }
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyDraw {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Circle c = <span class="tok-k">new</span> Circle();
+        c.draw();
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Drawing circle</code></pre></figure>
+<p>Circle ne list ka kaam pura kiya, isliye <code>Drawing circle</code> print hua.</p></div></details>
 <aside class="fix" data-fix data-expected="500" data-why="Interface methods implicitly `public` hote hain, isliye implementing class mein unhe package-private nahi rakh sakte."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Interface method <code>pay()</code> ko implement karte waqt missing <code>public</code> modifier lagao taaki <code>500</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>500</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>UpiPayment</code> ke andar <code>int pay()</code> ko <code>public int pay()</code> banao.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixInterfaceVis {
   <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
     Payable p = <span class="tok-k">new</span> UpiPayment();
@@ -337,12 +283,9 @@ Paid: 25</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary><code>abstract class</code> ke bajay <code>interface</code> kab use karein?</summary><div class="qa__a prose"><p>Alag-alag classes mein shared capability define karne ke liye <code>interface</code> use karo (khaas kar jab classes ko multiple capabilities chahiye hon). <code>abstract class</code> tab lo jab subclasses ko common instance fields, state, aur constructors (<code>super(...)</code>) share karne hon.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Implemented interface methods ko <code>public</code> mark karna zaroori kyun hai?</summary><div class="qa__a prose"><p>Abstract interface methods implicitly <code>public</code> hote hain (sirf Java 9+ ke <code>private</code> helper methods nahi). Implementing class mein <code>public</code> chhodne se package-private visibility milti hai, jo access kam karti hai aur compile error deti hai.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Interface mein <code>default</code> method kya hota hai?</summary><div class="qa__a prose"><p><code>default</code> method interface ke andar concrete body deta hai taaki implementing classes use automatically inherit kar sakein (aur chahein to override karein), jisse interface safely evolve ho sakta hai.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Interface ke andar declare kiye gaye field par kaun se modifiers hote hain?</summary><div class="qa__a prose"><p>Interface ka har field implicitly <code>public static final</code> hota hai—ek shared constant, kabhi per-object instance field nahi.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Interface ek capability contract deta hai; ek class sirf ek class <code>extends</code> kar sakti hai par multiple interfaces <code>implements</code> kar sakti hai.&quot;</li><li>&quot;Java 8+ mein <code>default</code> aur <code>static</code> methods aur Java 9+ mein <code>private</code> interface helper methods likhe ja sakte hain.&quot;</li><li>&quot;Agar do interfaces mein same <code>default</code> method ho, to implementing class ko override karke <code>InterfaceName.super.method()</code> se conflict Todna padta hai.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>Interface kya hota hai?</summary><div class="qa__a prose"><p>Interface kaam ki list hai, bina code ke. <code>implements</code> wali class list ke har method ka code khud likhti hai.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Ek class kitne interface le sakti hai?</summary><div class="qa__a prose"><p>Kai interface ek saath le sakti hai. Class sirf ek class ko <code>extends</code> kar sakti hai, lekin interface kai ho sakte hain.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Interface ke method <code>public</code> kyu likhne padte hain?</summary><div class="qa__a prose"><p>Interface ki list sabke liye khuli hoti hai. Isliye class me har method <code>public</code> karke likhna padta hai.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../abstract-classes/"><span>Pichla</span><strong>Abstract classes</strong></a><a class="pager__next" href="../packages-and-access/"><span>Agla</span><strong>Packages aur access</strong></a></nav>
     </div>
@@ -350,7 +293,7 @@ Paid: 25</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 25 of 68</p>
       <p class="lede">An interface defines a method contract that classes implement. A class can implement multiple interfaces and inherit default methods.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>4 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=interface">interface</a> <a class="tag" href="../../../search/?tag=implements">implements</a> <a class="tag" href="../../../search/?tag=default">default</a></li>
       </ul>
@@ -375,178 +318,81 @@ Paid: 25</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-implements-and-why-public-is-mandatory"><code>implements</code> and why <code>public</code> is mandatory</a></li><li><a href="#en-default-static-private-methods-and-the-diamond-problem"><code>default</code>, <code>static</code>, <code>private</code> methods, and the diamond problem</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>A wall socket has one standard shape; any plug that matches the shape works, whatever the brand. An interface is that standard: it fixes only the promise of certain methods, and any class keeping that promise can be used wherever it is needed.</p>
-<p>A bus ticket has a <code>fare()</code> because you pay for it, and a <code>label()</code> because you print it on a screen. A gift card or an invoice might also be <code>Payable</code> without sharing any ticket fields, while a gate or a user profile might be <code>Named</code> without having a fare. Because Java only lets a class <code>extends</code> <strong>one</strong> parent class, you cannot inherit from both a <code>Payable</code> abstract class and a <code>Named</code> abstract class at the same time.</p>
-<p>An <strong>interface</strong> solves this by separating <em>what a class can do</em> from <em>who its parent class is</em>. One class can implement as many interfaces as it needs, and callers can work with <code>Payable</code> or <code>Named</code> without caring about the concrete class behind them.</p>
+<p>One class can <code>extends</code> only one class. But one thing can do many works: a duck flies and also swims. With an interface, one class can take many lists of work together.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>An interface is only a list of work, without code. A class writes <code>implements</code> and writes the code itself.</li><li>An abstract class is a half-made class. One class can <code>extends</code> only one class.</li><li>If the variable type is kept as the parent or interface, an object of the child can come.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>An <strong><code>interface</code></strong> is a pure contract of method signatures that a class agrees to fulfill using <code>implements</code>.</p>
-<p>Unlike classes, a single class can <code>extends</code> one parent class and <code>implements</code> many interfaces at once. Abstract, <code>default</code>, and <code>static</code> methods in an interface are <code>public</code> by default (only <code>private</code> helper methods, allowed since Java 9, are not), any field declared in it is implicitly a <code>public static final</code> constant (never per-object state), and <code>default</code> methods let an interface provide a concrete body that implementing classes inherit automatically.</p>
+<p>An interface is a list of work. In it there is only the line of the method, not the code. The class that takes the list writes <code>implements</code> and writes the code of every method itself. One class can take many interfaces together. An object of an interface is not made directly.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-implements-and-why-public-is-mandatory"><a href="#en-implements-and-why-public-is-mandatory" tabindex="-1"><code>implements</code> and why <code>public</code> is mandatory</a></h3>
-<p>When <code>BusTicket implements Payable, Named</code>, it promises to provide bodies for both <code>fare()</code> and <code>label()</code>. Notice that inside the interface, you just write <code>int fare();</code> without <code>public</code>—because abstract interface methods are <code>public</code> by default.</p>
-<p>When you implement that method inside <code>BusTicket</code>, though, omitting <code>public</code> gives the method package-private visibility. Java never allows an overriding or implementing method to narrow visibility, so <code>javac</code> rejects it unless you write <code>public int fare()</code> explicitly:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> BusTicket <span class="tok-k">implements</span> Payable, Named {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> fare() { <span class="tok-k">return</span> <span class="tok-n">25</span>; }     <span class="tok-c">// must be public</span>
-    <span class="tok-k">public</span> String label() { <span class="tok-k">return</span> <span class="tok-s">&quot;bus&quot;</span>; }
-}</code></pre></figure>
-<p>Just like with parent classes, <code>Payable card = new BusTicket();</code> uses polymorphism. The variable type <code>Payable</code> controls what compiles, so <code>card</code> can call <code>fare()</code> and <code>slip()</code>, but it cannot call <code>label()</code> because <code>label()</code> belongs to <code>Named</code>, not <code>Payable</code>.</p>
-<h3 id="en-default-static-private-methods-and-the-diamond-problem"><a href="#en-default-static-private-methods-and-the-diamond-problem" tabindex="-1"><code>default</code>, <code>static</code>, <code>private</code> methods, and the diamond problem</a></h3>
-<p>Originally, interfaces could only hold abstract method signatures. Modern Java adds:</p>
-<ul><li><strong><code>default</code> methods</strong> (Java 8) so an interface can ship reusable behavior like <code>default String slip() { return &quot;fare &quot; + fare(); }</code> without breaking existing classes.</li><li><strong><code>static</code> methods</strong> (Java 8) for helper utilities called as <code>InterfaceName.helper()</code>.</li><li><strong><code>private</code> methods</strong> (Java 9) to share helper logic between multiple <code>default</code> methods inside the same interface.</li></ul>
-<p>What if a class implements <strong>two interfaces</strong> that define the exact same <code>default</code> method (<strong>diamond problem</strong>)? <code>javac</code> refuses to guess—the class must override the method and explicitly pick or combine them using <code>InterfaceName.super.method()</code>:</p>
-<figure class="code code--runnable"><figcaption><span>DiamondFix.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DiamondFix {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// explicit override resolves conflicting default methods</span>
-        Receipt r = <span class="tok-k">new</span> Receipt();
-        System.out.println(r.tag());
-        System.out.println(Printable.kind());
-    }
-}
-
-<span class="tok-k">interface</span> Printable {
-    <span class="tok-k">default</span> String tag() { <span class="tok-k">return</span> <span class="tok-s">&quot;print&quot;</span>; }
-    <span class="tok-k">static</span> String kind() { <span class="tok-k">return</span> <span class="tok-s">&quot;doc&quot;</span>; }
-}
-
-<span class="tok-k">interface</span> Exportable {
-    <span class="tok-k">default</span> String tag() { <span class="tok-k">return</span> <span class="tok-s">&quot;export&quot;</span>; }
-}
-
-<span class="tok-k">class</span> Receipt <span class="tok-k">implements</span> Printable, Exportable {
-    <span class="tok-a">@Override</span>
-    <span class="tok-k">public</span> String tag() {
-        <span class="tok-k">return</span> Printable.<span class="tok-k">super</span>.tag() + <span class="tok-s">&quot;+&quot;</span> + Exportable.<span class="tok-k">super</span>.tag();
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>print+export
-doc</code></pre></figure>
-<p>Interfaces have no constructors and cannot store per-object instance fields. If you write <code>int BUS = 25;</code> inside <code>interface Fare</code>, Java treats it as <code>public static final int BUS = 25;</code>—a single shared constant accessed as <code>Fare.BUS</code>, and trying to reassign <code>Fare.BUS = 30;</code> fails to compile.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>abstract class</code></th><th scope="col"><code>interface</code></th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Base class with fields, constructors, and methods</td><td>Pure capability contract (no instance fields)</td></tr><tr><th scope="row">Multiple inheritance</th><td>Only 1 <code>extends</code> allowed</td><td>Many <code>implements</code> allowed</td></tr><tr><th scope="row">Fields</th><td>Instance fields allowed</td><td>Only <code>public static final</code> constants</td></tr><tr><th scope="row">Common pitfall</th><td>Trying to <code>extends</code> two classes</td><td>Omitting <code>public</code> on implemented methods</td></tr></tbody></table></div>
-<p>Reach for an <code>abstract class</code> when subclasses share common instance fields and constructor setup (<code>super(...)</code>); reach for an <code>interface</code> when you want to declare a capability that unrelated classes can all implement.</p>
+<p><code>class Duck implements Flyable, Swimmable</code> means Duck will complete both lists. It will have to write <code>fly()</code> and also <code>swim()</code>. If even one is forgotten, an error will come. Writing <code>public</code> before both methods is needed.</p>
+<p>There is one more special thing in an interface. In it, a <code>default</code> method can be made, in which the code is already there. The class can keep it as it is if it wants, or change it. And a value kept in an interface is always fixed; it cannot be changed.</p>
+<p>You can also keep the variable type as an interface. In <code>Flyable f = new Duck();</code>, <code>f.fly()</code> will work, but <code>f.swim()</code> will not work, because <code>swim</code> is not in the list of <code>Flyable</code> at all. Java looks at the list of the variable type.</p>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">How many interfaces can a single Java class implement using <code>implements</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Only 1 interface</button><button type="button" class="check__opt" data-check-opt data-correct="1">Multiple interfaces (comma-separated)</button><button type="button" class="check__opt" data-check-opt>At most 2 interfaces</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">While Java restricts classes to single inheritance (<code>extends</code>), a class can implement any number of interfaces.</span></p></aside>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Interface</th><th scope="col">Class</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>A list of work, without code</td><td>The real code of the list</td></tr><tr><th scope="row">Object is made</th><td>No</td><td>Yes</td></tr><tr><th scope="row">Joining word</th><td><code>implements</code></td><td>A parent is made with <code>extends</code></td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, <code>BusTicket</code> implements two interfaces (<code>Payable</code> and <code>Named</code>) and inherits <code>Payable</code>'s <code>default</code> <code>slip()</code> method.</p>
-<figure class="code code--runnable"><figcaption><span>PaySlip.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PaySlip {
+<p>Now look at the full program. The duck does both works.</p>
+<figure class="code code--runnable"><figcaption><span>InterfaceDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> Flyable {
+    <span class="tok-k">void</span> fly();
+}
+
+<span class="tok-k">interface</span> Swimmable {
+    <span class="tok-k">void</span> swim();
+}
+
+<span class="tok-k">class</span> Duck <span class="tok-k">implements</span> Flyable, Swimmable {
+    <span class="tok-k">public</span> <span class="tok-k">void</span> fly() {
+        System.out.println(<span class="tok-s">&quot;Duck is flying&quot;</span>);
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">void</span> swim() {
+        System.out.println(<span class="tok-s">&quot;Duck is swimming&quot;</span>);
+    }
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> InterfaceDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// one class, two interfaces, and a default slip</span>
-        BusTicket bus = <span class="tok-k">new</span> BusTicket();
-        System.out.println(bus.fare());
-        System.out.println(bus.label());
-        System.out.println(bus.slip());
-    }
-}
-
-<span class="tok-k">interface</span> Payable {
-    <span class="tok-k">int</span> fare();
-
-    <span class="tok-k">default</span> String slip() {
-        <span class="tok-k">return</span> <span class="tok-s">&quot;fare &quot;</span> + fare();
-    }
-}
-
-<span class="tok-k">interface</span> Named {
-    String label();
-}
-
-<span class="tok-k">class</span> BusTicket <span class="tok-k">implements</span> Payable, Named {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> fare() {
-        <span class="tok-k">return</span> <span class="tok-n">25</span>;
-    }
-
-    <span class="tok-k">public</span> String label() {
-        <span class="tok-k">return</span> <span class="tok-s">&quot;bus&quot;</span>;
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Duck d = <span class="tok-k">new</span> Duck();
+        d.fly();
+        d.swim();
+        Flyable f = <span class="tok-k">new</span> Duck();
+        f.fly();
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>25
-bus
-fare 25</code></pre></figure>
-<ul><li><code>BusTicket</code> never writes <code>slip()</code>. It inherits <code>Payable</code>'s <code>default</code> <code>slip()</code>, which calls <code>fare()</code> dynamically on the <code>BusTicket</code> object and gets <code>25</code>.</li></ul>
-<p>Next, see how a <code>Payable</code> variable exposes <code>fare()</code> and <code>slip()</code> polymorphically.</p>
-<figure class="code code--runnable"><figcaption><span>PayRef.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PayRef {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the variable is the interface; fare and slip are on it</span>
-        Payable card = <span class="tok-k">new</span> BusTicket();
-        System.out.println(card.fare());
-        System.out.println(card.slip());
-    }
-}
-
-<span class="tok-k">interface</span> Payable {
-    <span class="tok-k">int</span> fare();
-
-    <span class="tok-k">default</span> String slip() {
-        <span class="tok-k">return</span> <span class="tok-s">&quot;fare &quot;</span> + fare();
-    }
-}
-
-<span class="tok-k">class</span> BusTicket <span class="tok-k">implements</span> Payable {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> fare() {
-        <span class="tok-k">return</span> <span class="tok-n">25</span>;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>25
-fare 25</code></pre></figure>
-<ul><li><code>card</code> is typed as <code>Payable</code>, so <code>javac</code> allows <code>fare()</code> and <code>slip()</code>. At runtime, the JVM dispatches <code>fare()</code> to <code>BusTicket</code>.</li></ul>
-<p>Finally, see how <code>Fare.BUS</code> behaves as an implicit <code>public static final</code> constant, and how a <code>private</code> interface method (Java 9+) shares formatting logic between <code>default</code> methods.</p>
-<figure class="code code--runnable"><figcaption><span>FareBoard.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FareBoard {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// BUS is a public static final constant; private helpers serve default methods</span>
-        System.out.println(Fare.BUS);
-        BusTicket bus = <span class="tok-k">new</span> BusTicket();
-        System.out.println(bus.fare());
-        System.out.println(bus.summary());
-        System.out.println(bus.receipt());
-    }
-}
-
-<span class="tok-k">interface</span> Fare {
-    <span class="tok-k">int</span> BUS = <span class="tok-n">25</span>;
-
-    <span class="tok-k">int</span> fare();
-
-    <span class="tok-k">default</span> String summary() {
-        <span class="tok-k">return</span> format(<span class="tok-s">&quot;Fare&quot;</span>, fare());
-    }
-
-    <span class="tok-k">default</span> String receipt() {
-        <span class="tok-k">return</span> format(<span class="tok-s">&quot;Paid&quot;</span>, fare());
-    }
-
-    <span class="tok-k">private</span> String format(String prefix, <span class="tok-k">int</span> amount) {
-        <span class="tok-k">return</span> prefix + <span class="tok-s">&quot;: &quot;</span> + amount;
-    }
-}
-
-<span class="tok-k">class</span> BusTicket <span class="tok-k">implements</span> Fare {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> fare() {
-        <span class="tok-k">return</span> BUS;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>25
-25
-Fare: 25
-Paid: 25</code></pre></figure>
-<ul><li><code>Fare.BUS</code> lives on the <code>Fare</code> interface itself, not inside each <code>BusTicket</code> object. Any per-object state belongs in the implementing class.</li></ul>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>Given <code>Payable card = new BusTicket();</code> (where <code>BusTicket</code> does not implement <code>Named</code>), does <code>card.slip()</code> compile, and does <code>card.label()</code> compile?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>card.slip()</code> compiles and prints <code>fare 25</code> because <code>slip()</code> is a <code>default</code> method on <code>Payable</code>. <code>card.label()</code> does not compile because <code>label()</code> is not declared on <code>Payable</code>.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Duck is flying
+Duck is swimming
+Duck is flying</code></pre></figure>
+<p>What each line means:</p>
+<ul><li><code>interface Flyable {</code> — the first interface: the work of flying.</li><li><code>void fly();</code> — one work in the list: <code>fly</code>. There is no code.</li><li><code>interface Swimmable {</code> — the second interface: the work of swimming.</li><li><code>void swim();</code> — one work in the list: <code>swim</code>.</li><li><code>class Duck implements Flyable, Swimmable {</code> — Duck took both lists. They are separated by a comma.</li><li><code>public void fly() {</code> — the code of <code>fly</code>. <code>public</code> is needed.</li><li><code>System.out.println(&quot;Duck is flying&quot;);</code> — the flying message prints.</li><li><code>public void swim() {</code> — the code of <code>swim</code>.</li><li><code>System.out.println(&quot;Duck is swimming&quot;);</code> — the swimming message prints.</li><li><code>Duck d = new Duck();</code> — the Duck object is made.</li><li><code>d.fly();</code> — <code>Duck is flying</code> prints.</li><li><code>d.swim();</code> — <code>Duck is swimming</code> prints.</li><li><code>Flyable f = new Duck();</code> — variable type <code>Flyable</code>, object Duck.</li><li><code>f.fly();</code> — <code>fly</code> is in the list of <code>Flyable</code>, so it worked. <code>Duck is flying</code> printed.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">A field declared inside an interface (such as <code>int MAX = 10;</code>) is implicitly what?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>private</code> and mutable</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>public static final</code> (a constant)</button><button type="button" class="check__opt" data-check-opt>A <code>protected</code> instance field</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Interfaces do not hold per-object instance state, so every interface field is implicitly <code>public static final</code>.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Omitting <code>public</code> on implemented interface methods—because abstract interface methods are implicitly <code>public</code>, leaving it off makes the class method package-private and fails to compile.</li><li>Trying to instantiate <code>new Payable()</code> directly; interfaces cannot be constructed with <code>new</code>, so instantiate an implementing class instead.</li><li>Treating a field like <code>int BUS = 25;</code> inside an interface as per-object state when it is actually a <code>public static final</code> constant.</li><li>Calling a method from another interface (<code>Named.label()</code>) on a <code>Payable</code> variable; the compiler only sees methods declared on <code>Payable</code>.</li><li>Implementing two interfaces with the same <code>default</code> method (diamond problem) without overriding it and resolving via <code>InterfaceName.super.method()</code>.</li><li>Calling an interface's <code>static</code> method on an implementing class or instance instead of <code>InterfaceName.method()</code>, or trying to call an interface's <code>private</code> helper from outside the interface.</li></ul>
+<ul><li>Not writing the code of some method of the interface. Every work of the list will have to be completed.</li><li>Forgetting <code>public</code> before the method. The interface method must be <code>public</code> in the class.</li><li>Trying to make an object of an interface, like <code>new Flyable()</code>. The object is always made of a class.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li>An <code>interface</code> defines a method contract; classes fulfill it using <code>implements</code> with <code>public</code> methods.</li><li>A class can <code>extends</code> only one class but <code>implements</code> multiple interfaces.</li><li>The reference type (<code>Payable</code>) controls which methods compile; the runtime object decides which body runs.</li><li>Interfaces support <code>default</code> methods (with <code>private</code> helpers in Java 9+ to share internal logic) and <code>static</code> utility methods; if two interfaces define the same <code>default</code> method (diamond problem), override it and resolve via <code>InterfaceName.super.method()</code>.</li><li>Any field inside an interface is implicitly <code>public static final</code> (a shared constant).</li></ul>
+<ul><li>An interface is a list of work, without code.</li><li>One class can <code>implements</code> many interfaces together.</li><li>Every method of the list has to be written by the class with <code>public</code>.</li><li>If the variable type is an interface, only the methods of that list will work.</li><li>An object of an interface is not made directly.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../packages-and-access/"><strong>Packages and Access</strong></a> — A package maps a namespace to folders. public, protected, package-private, and private control who can access a class or member.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>BusTicket</code> implements <code>Payable</code> and <code>Named</code>, with <code>fare()</code> returning <code>25</code>, <code>label()</code> returning <code>&quot;bus&quot;</code>, and <code>slip()</code> inherited from <code>Payable</code>. What do <code>bus.fare()</code>, <code>bus.label()</code>, and <code>bus.slip()</code> print?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>25</code>, <code>bus</code>, and <code>fare 25</code>. <code>fare()</code> and <code>label()</code> run <code>BusTicket</code>'s <code>public</code> methods; <code>slip()</code> runs <code>Payable</code>'s <code>default</code> method calling <code>fare()</code>.</p></div></details>
-<ol start="2"><li><code>interface Fare</code> declares <code>int BUS = 25;</code>. What does <code>Fare.BUS</code> print, and what happens if code runs <code>Fare.BUS = 30;</code>?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>Fare.BUS</code> prints <code>25</code>, and <code>Fare.BUS = 30;</code> fails to compile because interface fields are implicitly <code>public static final</code>.</p></div></details>
+<ol><li>Try it yourself: make a <code>Drawable</code> interface with <code>void draw();</code>. Make a <code>Circle</code> class that <code>implements</code> it and prints <code>Drawing circle</code>. Make an object and run <code>draw()</code>.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyDraw.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">interface</span> Drawable {
+    <span class="tok-k">void</span> draw();
+}
+
+<span class="tok-k">class</span> Circle <span class="tok-k">implements</span> Drawable {
+    <span class="tok-k">public</span> <span class="tok-k">void</span> draw() {
+        System.out.println(<span class="tok-s">&quot;Drawing circle&quot;</span>);
+    }
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyDraw {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Circle c = <span class="tok-k">new</span> Circle();
+        c.draw();
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Drawing circle</code></pre></figure>
+<p>Circle completed the work of the list, so <code>Drawing circle</code> printed.</p></div></details>
 <aside class="fix" data-fix data-expected="500" data-why="Interface methods are implicitly `public`, so implementing methods cannot reduce visibility to package-private."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Add the missing <code>public</code> modifier on <code>UpiPayment.pay()</code> so the program compiles and prints <code>500</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>500</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Change <code>int pay()</code> in <code>UpiPayment</code> to <code>public int pay()</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixInterfaceVis {
   <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
     Payable p = <span class="tok-k">new</span> UpiPayment();
@@ -564,12 +410,9 @@ Paid: 25</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>When should you use an <code>interface</code> vs an <code>abstract class</code>?</summary><div class="qa__a prose"><p>Use an <code>interface</code> to define a capability shared across unrelated classes (especially when classes need multiple capabilities). Use an <code>abstract class</code> when subclasses share common instance fields, state, and constructors (<code>super(...)</code>).</p></div></details>
-<details class="note qa" id="en-q2"><summary>Why must implemented interface methods be marked <code>public</code>?</summary><div class="qa__a prose"><p>Abstract interface methods are implicitly <code>public</code> (only Java 9+ <code>private</code> helper methods are not). Omitting <code>public</code> in the implementing class gives package-private visibility, which narrows access and causes a compile error.</p></div></details>
-<details class="note qa" id="en-q3"><summary>What is a <code>default</code> method in an interface?</summary><div class="qa__a prose"><p>A <code>default</code> method provides a concrete method body inside an interface so implementing classes inherit it automatically (and can optionally override it), enabling safe interface evolution.</p></div></details>
-<details class="note qa" id="en-q4"><summary>What modifiers does a field declared inside an interface have?</summary><div class="qa__a prose"><p>Every field in an interface is implicitly <code>public static final</code>—a shared constant, never a per-object instance field.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;An interface defines a capability contract, and a Java class can <code>implements</code> multiple interfaces even though it can <code>extends</code> only one class.&quot;</li><li>&quot;Modern interfaces support <code>default</code> methods for backward-compatible evolution, <code>static</code> helpers, and <code>private</code> helper methods.&quot;</li><li>&quot;If two implemented interfaces provide conflicting <code>default</code> methods (the diamond problem), the class must override the method and resolve it explicitly via <code>InterfaceName.super.method()</code>.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>What is an interface?</summary><div class="qa__a prose"><p>An interface is a list of work, without code. The <code>implements</code> class writes the code of every method of the list itself.</p></div></details>
+<details class="note qa" id="en-q2"><summary>How many interfaces can one class take?</summary><div class="qa__a prose"><p>It can take many interfaces together. A class can <code>extend</code> only one class, but interfaces can be many.</p></div></details>
+<details class="note qa" id="en-q3"><summary>Why do the methods of an interface have to be written <code>public</code>?</summary><div class="qa__a prose"><p>The list of an interface is open for everyone. So in the class, every method has to be written with <code>public</code>.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../abstract-classes/"><span>Previous</span><strong>Abstract Classes</strong></a><a class="pager__next" href="../packages-and-access/"><span>Next</span><strong>Packages and Access</strong></a></nav>
     </div>
@@ -598,6 +441,6 @@ Paid: 25</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

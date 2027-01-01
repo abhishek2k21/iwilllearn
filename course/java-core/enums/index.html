@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,51 @@
     </div>
       <h1><span class="lang-hi">Enums</span><span class="lang-en">Enums</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">Har enum constant ka ek hi object hota hai. Isliye status == Status.PAID sahi chalta hai.</span><span class="lang-en">Every enum constant has one object. So status == Status.PAID runs correctly.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">Status status = Status.valueOf(&quot;PAID&quot;); ke baad status == Status.PAID kya dega?</span><span class="lang-en">After Status status = Status.valueOf(&quot;PAID&quot;);, what will status == Status.PAID give?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="1">true</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="0">false, alag object hai</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Compile error</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="1">true</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="0">false, it is a different object</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Compile error</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">valueOf naya object nahi banata. Woh wahi ek PAID constant deta hai. Dono ek hi object hain, isliye == true deta hai.</span>
+          <span class="lang-en">valueOf does not make a new object. It gives that same one PAID constant. Both are the same object, so == gives true.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-enums" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Enums: == Safe Hai, Ek Hi PAID Object</span><span class="lang-en">Enums: == Is Safe, One PAID Object</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code><span class="tok-k">enum</span> Status { PENDING, PAID, CANCELLED }</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>Status status = Status.PAID;</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>System.out.println(status);</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>System.out.println(status == Status.PAID);</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>Status again = Status.valueOf(<span class="tok-s">&quot;PAID&quot;</span>);</code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code>System.out.println(again == status);</code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-enums","kind":"array","steps":[{"line":1,"items":["PENDING","PAID","CANCELLED"],"active":[0,1,2],"done":[],"dim":[],"pointers":{"1":"one object"},"hi":"Enum ke teen constants tay hain. Har constant ka ek hi object hai, naya nahi ban sakta.","en":"The three constants of the enum are fixed. Every constant has one object; a new one cannot be made."},{"line":2,"items":["PENDING","PAID","CANCELLED","status→PAID"],"active":[3,1],"done":[],"dim":[0,2],"pointers":{"1":"constant","3":"status"},"hi":"status me PAID constant ka reference aaya. Naya object nahi bana.","en":"The reference of the PAID constant came into status. A new object was not made."},{"line":3,"items":["PENDING","PAID","CANCELLED","status→PAID"],"active":[1],"done":[],"dim":[0,2],"pointers":{"1":"printed"},"hi":"Output: PAID. Print me constant ka naam aata hai.","en":"Output: PAID. The constant name comes in print."},{"line":4,"items":["status→PAID","Status.PAID"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"status","1":"same object"},"hi":"status == Status.PAID: dono ek hi PAID object ko point karte hain. Output: true.","en":"status == Status.PAID: both point to the same PAID object. Output: true."},{"line":6,"items":["again→PAID","status→PAID"],"active":[],"done":[0,1],"dim":[],"pointers":{"0":"again","1":"status"},"hi":"valueOf(\"PAID\") ne wahi PAID constant diya, naya nahi banaya. Output: true. Enum me == safe hai.","en":"valueOf(\"PAID\") gave that same PAID constant; it did not make a new one. Output: true. In an enum, == is safe."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 38 of 68</p>
       <p class="lede">Enum named constants ka ek fixed set define karta hai, jahan har constant ek singleton instance hota hai jo fields aur methods rakh sakta hai.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=enum">enum</a> <a class="tag" href="../../../search/?tag=constants">constants</a></li>
       </ul>
@@ -148,112 +188,88 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-safe-kyun-hai-aur-ordinal-ek-trap-kyun-hai"><code>==</code> safe kyun hai aur <code>ordinal()</code> ek trap kyun hai</a></li><li><a href="#hi-fields-private-constructors-aur-inheritance-ke-rules">Fields, private constructors, aur inheritance ke rules</a></li><li><a href="#hi-values-se-loop-aur-switch-ke-saath-branching"><code>values()</code> se loop aur <code>switch</code> ke saath branching</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-comparison-enum-vs-intstring-constants">Comparison: enum vs int/String constants</a></li></ol></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Traffic light mein sirf teen rang hote hain: laal, peeli, hari. Chaarva rang koi bana hi nahi sakta, isliye galti ki gunjaish hi nahi. Enum bhi waisa hi hai: values ki ek fixed list, jiske bahar ki koi value program mein aa hi nahi sakti.</p>
-<p>Agar aap day ya meal type ko <code>String</code> mein rakhte ho, to <code>&quot;Lunch&quot;</code> ya <code>&quot;lnch&quot;</code> jaisi typo bina kisi warning ke compile ho jaati hai aur baad mein production mein check miss kar deti hai. <code>int</code> codes (<code>1</code>, <code>2</code>) typos to rok dete hain, par logs mein bina matlab ke numbers chhodte hain aur koi bhi galti se <code>99</code> pass kar sakta hai.</p>
-<p><code>enum</code> dono problems ek saath khatam karta hai—yeh valid values ko compile time par lock kar deta hai, aur Java mein har constant ek asli object hota hai jo apna data aur methods rakh sakta hai.</p>
+<p>Order ka status <code>String</code> me rakho toh spelling ki galti chup chaap ghus jati hai, jaise <code>PAID</code> ki jagah <code>piad</code>. Program galti pakadta hi nahi. Enum me status pehle se tay hote hain. Galat naam likho toh compile error aata hai.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li><code>String</code> letters ka text hai. <code>&quot;PAID&quot;</code> aur <code>&quot;piad&quot;</code> Java ke liye do alag text hain.</li><li>Class me field, constructor aur method hote hain.</li><li><code>==</code> check karta hai ki dono ek hi object hain ya nahi.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong><code>enum</code></strong> Java ki ek khaas class hai jo named singleton instances ka ek fixed, compile-time set define karti hai.</p>
-<p>Har constant enum class initialize hote waqt sirf ek baar banta hai, isliye bahar se koi <code>new</code> karke naye values nahi bana sakta. Har constant ko <code>name()</code>/<code>toString()</code> (declared naam ke liye), <code>ordinal()</code> (zero-based position ke liye), aur <code>valueOf(&quot;MON&quot;)</code> (exact naam se lookup ke liye) built-in milte hain. Constants <code>private</code> constructor ko arguments pass karke <code>final</code> fields bhi rakh sakte hain, jaise <code>LUNCH(40)</code>.</p>
+<p>Enum tay naam wale constants ka set hai. Constant matlab na badalne wali value. Jaise order status sirf <code>PENDING</code>, <code>PAID</code> ya <code>CANCELLED</code> ho sakta hai, iske alawa kuch nahi. Har constant ek hi object hota hai, jo field aur method bhi rakh sakta hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-safe-kyun-hai-aur-ordinal-ek-trap-kyun-hai"><a href="#hi-safe-kyun-hai-aur-ordinal-ek-trap-kyun-hai" tabindex="-1"><code>==</code> safe kyun hai aur <code>ordinal()</code> ek trap kyun hai</a></h3>
-<p>Jab <code>enum Day { MON, TUE }</code> class initialize hoti hai (class initialization par, sirf class loading par nahi), to us classloader ke andar <code>Day.MON</code> ka sirf ek object aur <code>Day.TUE</code> ka sirf ek object banta hai (yaani har classloader par ek instance; normal app mein ek hi classloader hota hai). Hand-written singleton class ke ulat, Java <code>enum</code> reflection (<code>Constructor.newInstance</code> <code>IllegalArgumentException</code> throw karta hai) aur serialization (deserialize karne par wahi existing constant milta hai) se duplicate instances banne se bhi bachata hai. Is singleton guarantee se aapko do bade fayde milte hain:</p>
-<ul><li><strong><code>==</code> se compare karo:</strong> <code>today == Day.TUE</code> fast, saaf, aur <code>null</code>-safe hai—agar <code>today</code> <code>null</code> hua to <code>today == Day.TUE</code> <code>false</code> dega, jabki <code>today.equals(Day.TUE)</code> <code>NullPointerException</code> se crash ho jayega.</li><li><strong>Exact <code>valueOf()</code>:</strong> <code>Day.valueOf(&quot;MON&quot;)</code> <code>Day.MON</code> deta hai, jabki <code>Day.valueOf(&quot;mon&quot;)</code> case mismatch ki wajah se <code>IllegalArgumentException</code> throw karta hai.</li></ul>
-<p>Ab us trap ki baat jo lagbhag har developer ko ek baar pakadta hai: <strong><code>ordinal()</code></strong>. <code>MON.ordinal()</code> <code>0</code> deta hai aur <code>TUE.ordinal()</code> <code>1</code>, sirf declaration order ke hisab se. Agar aapne database mein <code>ordinal()</code> save kar diya aur chhe mahine baad kisi ne <code>MON</code> se pehle <code>SUN</code> jod diya, to saare purane numbers ek step shift ho jayenge aur data silently corrupt ho jayega. Hamesha <code>name()</code> ya ek explicit immutable ID field store karo.</p>
-<h3 id="hi-fields-private-constructors-aur-inheritance-ke-rules"><a href="#hi-fields-private-constructors-aur-inheritance-ke-rules" tabindex="-1">Fields, private constructors, aur inheritance ke rules</a></h3>
-<p><code>enum</code> sirf naamo ki list nahi hai—<code>LUNCH(40)</code> enum class initialize hote waqt <code>LUNCH</code> ke liye ek baar <code>Meal(int price)</code> chalata hai. Enum constructors implicitly <code>private</code> hote hain (bahar se <code>new Meal(10)</code> nahi chalega), aur jab constants ke baad fields ya methods aayein, to constant list ke aakhir mein semicolon <code>;</code> lagana zaroori hai.</p>
-<p>Inheritance ka ek rule yaad rakho: har <code>enum</code> implicitly <code>java.lang.Enum</code> ko extend karta hai, aur Java mein sirf single class inheritance chalti hai, isliye <code>enum</code> kisi aur class ko <code>extends</code> nahi kar sakta. Haan, yeh ek ya kai interfaces implement zaroor kar sakta hai.</p>
-<h3 id="hi-values-se-loop-aur-switch-ke-saath-branching"><a href="#hi-values-se-loop-aur-switch-ke-saath-branching" tabindex="-1"><code>values()</code> se loop aur <code>switch</code> ke saath branching</a></h3>
-<p>Har enum ko compiler apne-aap ek static <strong><code>values()</code></strong> method deta hai jo saare constants ka array unke exact declaration order mein lautaata hai (<code>for (Status s : Status.values())</code>). Har call par <code>values()</code> ek naya array copy deta hai taaki enum ki internal list safe rahe.</p>
-<p>Enums <strong><code>switch</code></strong> ke saath bhi kamaal ki jodi banate hain. Kyunki compiler ko saare valid constants pehle se pata hote hain, enum <code>switch</code> expression (<code>case OPEN -&gt; ...</code>; ye ch53 me detail me hai, abhi sirf naam yaad rakho) compile time par <strong>exhaustiveness</strong> check karta hai: agar aap bina <code>default</code> lagaye saare constants likhte ho aur baad mein koi naya constant judta hai, to <code>javac</code> turant bata deta hai ki kaun-kaun sa <code>switch</code> update karna baaki hai.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>enum</code></th><th scope="col"><code>int</code> code</th><th scope="col"><code>String</code></th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Singleton objects ka fixed set</td><td>Raw number</td><td>Khula text</td></tr><tr><th scope="row">Type safety</th><td>Compile-time checked</td><td>Koi bhi <code>int</code> compile hota hai</td><td>Koi bhi typo compile hoti hai</td></tr><tr><th scope="row">Logs</th><td>Readable constant name</td><td>Opaque number</td><td>Readable, par typo-prone</td></tr><tr><th scope="row">Common pitfall</th><td><code>ordinal()</code> ko DB ID rakhna</td><td>Code mein magic numbers</td><td>Case ya spelling mismatches</td></tr></tbody></table></div>
-<p>Kisi bhi closed domain list ke liye <code>enum</code> use karo, aur bahar se aane wale <code>int</code> ya <code>String</code> inputs ko API boundary par hi <code>enum</code> mein badal lo.</p>
+<p>Enum class jaisa hi hai, bas uske object pehle se tay hain:</p>
+<ul><li><code>enum Status { PENDING, PAID, CANCELLED }</code> — teen constants tay ho gaye. Bahar se <code>new Status()</code> nahi bana sakte. Constructor hamesha <code>private</code> hota hai.</li><li>Har constant ke saath data rakh sakte ho. <code>PAID(1)</code> likhne se constructor ko <code>1</code> milta hai, jo field me rakha jata hai.</li><li><code>Status.values()</code> saare constants ki list deta hai, likhe gaye order me.</li><li><code>Status.valueOf(&quot;PAID&quot;)</code> naam se constant deta hai. Naam galat ho, jaise <code>&quot;piad&quot;</code>, toh <code>IllegalArgumentException</code> aata hai. Galti chhupti nahi, saamne aati hai.</li><li><code>name()</code> constant ka naam deta hai, jaise <code>&quot;PAID&quot;</code>. <code>ordinal()</code> uska number deta hai: pehla <code>0</code>, dusra <code>1</code>.</li><li>Enum ko <code>==</code> se compare karna safe hai. Har constant ka ek hi object hai, isliye <code>status == Status.PAID</code> sahi chalta hai. <code>status</code> <code>null</code> ho tab bhi <code>==</code> error nahi deta.</li></ul>
+<p>Ek trap: <code>ordinal()</code> ko database me save mat karo. Beech me naya constant joda toh baad wale number badal jayenge aur purana data galat padha jayega. <code>name()</code> save karo, ya apna tay code rakho jaise <code>PAID(1)</code> wala <code>1</code>.</p>
+<h3 id="hi-comparison-enum-vs-intstring-constants"><a href="#hi-comparison-enum-vs-intstring-constants" tabindex="-1">Comparison: enum vs int/String constants</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Baat</th><th scope="col"><code>enum</code></th><th scope="col"><code>int</code> constants</th><th scope="col"><code>String</code> constants</th></tr></thead><tbody><tr><th scope="row">Galat value</th><td>Compile time par rukti hai</td><td>Koi bhi number ghus sakta hai</td><td>Typo compile ho jata hai</td></tr><tr><th scope="row">Example</th><td><code>Status.PAID</code></td><td><code>int PAID = 1;</code></td><td><code>String PAID = &quot;PAID&quot;;</code></td></tr><tr><th scope="row">Data saath rakhna</th><td>Haan, field aur constructor se</td><td>Nahi, alag se rakhna padega</td><td>Nahi, alag se rakhna padega</td></tr><tr><th scope="row">Saare options ki list</th><td><code>Status.values()</code> se milti hai</td><td>Khud banani padti hai</td><td>Khud banani padti hai</td></tr><tr><th scope="row"><code>switch</code> me use</th><td>Haan, saaf aur safe</td><td>Haan, par galat number bhi chalega</td><td>Haan, par typo runtime par milega</td></tr></tbody></table></div>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>enum</code> ke constructor ko <code>public</code> kyun nahi banaya ja sakta?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>enum</code> mein constructor nahi hota</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>enum</code> constants fixed hote hain, isliye bahar se <code>new</code> karke naya constant nahi banaya ja sakta</button><button type="button" class="check__opt" data-check-opt>Compiler <code>enum</code> ko <code>static</code> bana deta hai</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>enum</code> ke saare instances class load par fix hote hain, isliye uska constructor hamesha <code>private</code> hota hai.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle, <code>DayNote</code> enum constant ka naam, <code>ordinal()</code>, aur <code>valueOf()</code> lookup print karta hai.</p>
-<figure class="code code--runnable"><figcaption><span>DayNote.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DayNote {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the name is the constant; ordinal is the position</span>
-        Day today = Day.TUE;
-        System.out.println(today);
-        System.out.println(today.ordinal());
-        System.out.println(Day.valueOf(<span class="tok-s">&quot;MON&quot;</span>));
+<p>Ab poora program dekho. Har status ke saath uska code bhi rakha hai.</p>
+<figure class="code code--runnable"><figcaption><span>EnumDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">enum</span> Status {
+    PENDING(<span class="tok-n">0</span>),
+    PAID(<span class="tok-n">1</span>),
+    CANCELLED(<span class="tok-n">2</span>);
+
+    <span class="tok-k">private</span> <span class="tok-k">final</span> <span class="tok-k">int</span> code;
+
+    Status(<span class="tok-k">int</span> code) {
+        <span class="tok-k">this</span>.code = code;
+    }
+
+    <span class="tok-k">int</span> getCode() {
+        <span class="tok-k">return</span> code;
     }
 }
 
-<span class="tok-k">enum</span> Day {
-    MON, TUE
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>TUE
-1
-MON</code></pre></figure>
-<p><code>MON</code> position <code>0</code> par aur <code>TUE</code> <code>1</code> par hai, jabki <code>Day.valueOf(&quot;MON&quot;)</code> exact constant name match karta hai.</p>
-<p>Agle example mein har <code>Meal</code> constant private constructor ke zariye apna <code>final int price</code> field rakhta hai.</p>
-<figure class="code code--runnable"><figcaption><span>MessFee.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MessFee {
+<span class="tok-k">public</span> <span class="tok-k">class</span> EnumDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the enum carries the number</span>
-        System.out.println(Meal.LUNCH.price());
-        System.out.println(Meal.DINNER.price());
-    }
-}
-
-<span class="tok-k">enum</span> Meal {
-    LUNCH(<span class="tok-n">40</span>),
-    DINNER(<span class="tok-n">50</span>);
-
-    <span class="tok-k">private</span> <span class="tok-k">final</span> <span class="tok-k">int</span> price;
-
-    Meal(<span class="tok-k">int</span> price) {
-        <span class="tok-k">this</span>.price = price;
-    }
-
-    <span class="tok-k">int</span> price() {
-        <span class="tok-k">return</span> price;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
-50</code></pre></figure>
-<p><code>DINNER(50)</code> ke turant baad lage semicolon <code>;</code> par dhyan do—isike bina compiler neeche wale <code>private final int price</code> field ko reject kar dega.</p>
-<p>Aakhiri example mein <code>values()</code> se saare constants par loop chalayein aur <code>switch</code> expression se har status ka action nikalein.</p>
-<figure class="code code--runnable"><figcaption><span>TicketFlow.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TicketFlow {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// values() iterates in declaration order; switch branches on each constant</span>
-        <span class="tok-k">for</span> (Status status : Status.values()) {
-            String action = <span class="tok-k">switch</span> (status) {
-                <span class="tok-k">case</span> OPEN -&gt; <span class="tok-s">&quot;Assign engineer&quot;</span>;
-                <span class="tok-k">case</span> IN_PROGRESS -&gt; <span class="tok-s">&quot;Work underway&quot;</span>;
-                <span class="tok-k">case</span> CLOSED -&gt; <span class="tok-s">&quot;Archive ticket&quot;</span>;
-            };
-            System.out.println(status + <span class="tok-s">&quot;: &quot;</span> + action);
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Status status = Status.PAID;
+        System.out.println(status);
+        System.out.println(status.getCode());
+        System.out.println(status == Status.PAID);
+        <span class="tok-k">for</span> (Status s : Status.values()) {
+            System.out.println(s.name() + <span class="tok-s">&quot;:&quot;</span> + s.getCode());
         }
+        System.out.println(Status.valueOf(<span class="tok-s">&quot;PENDING&quot;</span>));
     }
-}
-
-<span class="tok-k">enum</span> Status {
-    OPEN, IN_PROGRESS, CLOSED
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>OPEN: Assign engineer
-IN_PROGRESS: Work underway
-CLOSED: Archive ticket</code></pre></figure>
-<p><code>Status.values()</code> ne <code>OPEN</code>, <code>IN_PROGRESS</code>, aur <code>CLOSED</code> ko declaration order mein diya, aur <code>switch</code> expression ne bina <code>default</code> ke har constant ko handle kiya.</p>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p><code>Day.valueOf(&quot;TUE&quot;).ordinal()</code> kya return karega?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Yeh <code>1</code> return karega. <code>Day.valueOf(&quot;TUE&quot;)</code> <code>Day.TUE</code> deta hai, jo zero-based index <code>1</code> par hai (<code>MON</code> <code>0</code> par hai).</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>PAID
+1
+true
+PENDING:0
+PAID:1
+CANCELLED:2
+PENDING</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>enum Status {</code> — <code>Status</code> enum shuru hua.</li><li><code>PENDING(0), PAID(1), CANCELLED(2);</code> — teen constants tay hue. Har ek ke saath ek code gaya: <code>0</code>, <code>1</code>, <code>2</code>.</li><li><code>private final int code;</code> — har constant apna code rakhega. <code>final</code> hai, badlega nahi.</li><li><code>Status(int code) { this.code = code; }</code> — constructor code ko field me rakhta hai. Yeh constructor <code>private</code> hi hota hai, bahar se naya status nahi ban sakta.</li><li><code>int getCode() { return code; }</code> — constant ka code deta hai.</li><li><code>Status status = Status.PAID;</code> — <code>status</code> me <code>PAID</code> constant aaya.</li><li><code>System.out.println(status);</code> — <code>PAID</code> print hua.</li><li><code>System.out.println(status.getCode());</code> — <code>PAID</code> ka code <code>1</code> print hua.</li><li><code>System.out.println(status == Status.PAID);</code> — dono ek hi object hain, isliye <code>true</code> print hua. Enum me <code>==</code> safe hai.</li><li><code>for (Status s : Status.values()) {</code> — saare constants ek-ek karke <code>s</code> me aayenge, likhe gaye order me.</li><li><code>System.out.println(s.name() + &quot;:&quot; + s.getCode());</code> — <code>PENDING:0</code>, phir <code>PAID:1</code>, phir <code>CANCELLED:2</code> print hua.</li><li><code>System.out.println(Status.valueOf(&quot;PENDING&quot;));</code> — naam <code>&quot;PENDING&quot;</code> se constant mila, <code>PENDING</code> print hua.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>Day.MONDAY.ordinal()</code> kya return karta hai agar <code>MONDAY</code> <code>enum Day { MONDAY, TUESDAY }</code> mein pehla constant hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>1</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>0</code></button><button type="button" class="check__opt" data-check-opt><code>&quot;MONDAY&quot;</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>ordinal()</code> zero-based index (<code>0</code>, <code>1</code>, ...) return karta hai jismein constants declare hue hain.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Database ya file mein <code>ordinal()</code> save karna—constants reorder ya insert karne par baad ke ordinals shift hote hain aur purana data silently corrupt hota hai.</li><li><code>valueOf(&quot;mon&quot;)</code> mein lowercase ya galat spelling dena, jo runtime par <code>IllegalArgumentException</code> throw karta hai.</li><li>Jab enum mein fields ya methods hon, tab constant list ke baad <code>;</code> lagana bhool jaana.</li><li>Bahar se <code>new Meal(10)</code> call karne ki koshish karna, jo fail hota hai kyunki enum constructors private hote hain.</li><li>Enum <code>switch</code> expression mein bina zaroorat <code>default</code> branch laga dena jab har constant alag handle hona chahiye—isse naya constant judne par compiler ki compile-time warning chhup jaati hai.</li></ul>
+<ul><li>Status ko <code>String</code> me rakhna. Spelling ki galti chup chaap ghus jati hai. Enum me galat naam compile error deta hai.</li><li><code>ordinal()</code> ko database me save karna. Beech me constant juda toh number badal jayenge aur purana data galat hoga.</li><li>Enum ko <code>String</code> se <code>equals</code> karna, jaise <code>Status.PAID.equals(&quot;PAID&quot;)</code>. Yeh hamesha <code>false</code> dega. <code>valueOf</code> ya <code>name()</code> use karo.</li><li><code>valueOf</code> ko galat naam dena aur error ke liye taiyaar na rehna. Naam pakka na ho toh pehle check karo.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>enum</code> singleton constants ka ek closed, type-safe set define karta hai jise runtime par badhaya nahi ja sakta.</li><li>Enum constants ko <code>==</code> se compare karna fast, accurate, aur <code>null</code>-safe hai.</li><li><code>values()</code> saare constants declaration order mein deta hai, aur enum <code>switch</code> expressions compile time par verify karte hain ki koi constant chhoota nahi.</li><li><code>valueOf(String)</code> exact constant naam match karta hai, jabki <code>ordinal()</code> persist karna khatarnak hai—hamesha <code>name()</code> ya explicit ID store karo.</li><li>Enum constants private constructor ke zariye <code>final</code> fields rakh sakte hain aur interfaces implement kar sakte hain, par kisi class ko extend nahi kar sakte.</li></ul>
+<ul><li>Enum tay constants ka set hai. Galat naam compile time par rukta hai.</li><li>Har constant ek hi object hai, isliye <code>==</code> safe hai.</li><li>Constant ke saath field aur method rakh sakte ho.</li><li><code>values()</code> saare constants, <code>valueOf</code> naam se constant deta hai.</li><li><code>ordinal()</code> save mat karo. <code>name()</code> ya apna code save karo.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../nested-classes/"><strong>Nested classes</strong></a> — Class ke andar class static nested class, non-static inner class, method ke andar local class, ya anonymous class ho sakti hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>Day</code> mein <code>MON, TUE</code> declared hai. <code>Day.TUE</code> aur <code>Day.TUE.ordinal()</code> kya print karenge?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>TUE</code> aur <code>1</code>. <code>toString()</code> constant name print karta hai, aur <code>ordinal()</code> zero-based position deta hai (<code>MON</code> <code>0</code> hai).</p></div></details>
-<ol start="2"><li><code>Meal.LUNCH</code> <code>LUNCH(40)</code> ke roop mein declared hai. <code>Meal.LUNCH.price()</code> kya return karega, aur kya <code>main</code> <code>new Meal(10)</code> call kar sakta hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>40</code>. <code>main</code> <code>new Meal(10)</code> call nahi kar sakta kyunki enum constructors private hote hain.</p></div></details>
+<ol><li>Khud try karo: <code>enum Day { MONDAY, TUESDAY, WEDNESDAY }</code> banao. <code>values()</code> par loop chalakar saare din print karo. Phir <code>Day.TUESDAY.ordinal()</code> print karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyEnum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">enum</span> Day {
+    MONDAY,
+    TUESDAY,
+    WEDNESDAY
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyEnum {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        <span class="tok-k">for</span> (Day day : Day.values()) {
+            System.out.println(day);
+        }
+        System.out.println(Day.TUESDAY.ordinal());
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>MONDAY
+TUESDAY
+WEDNESDAY
+1</code></pre></figure>
+<p>Din likhe gaye order me print hue. <code>TUESDAY</code> dusra constant hai, isliye uska <code>ordinal()</code> <code>1</code> hai. Ginti <code>0</code> se shuru hoti hai.</p></div></details>
 <aside class="fix" data-fix data-expected="true" data-why="`Enum.equals(Object)` type mismatch par hamesha `false` deta hai kyunki `Status` aur `String` alag types hain; `valueOf(raw)` ya `name()` dono ko ek hi type mein compare karta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">String <code>&quot;PAID&quot;</code> ko <code>Status.PAID</code> enum se sahi tarah match karo taaki <code>true</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>true</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden>Enum object <code>String</code> ke equal kabhi nahi hota; <code>Status.PAID == Status.valueOf(raw)</code> ya <code>Status.PAID.name().equals(raw)</code> likho.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixEnumCompare {
   <span class="tok-k">enum</span> Status { PENDING, PAID, CANCELLED }
 
@@ -264,13 +280,9 @@ CLOSED: Archive ticket</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary><code>String</code> ya <code>int</code> constants ke bajay <code>enum</code> kyun use karein?</summary><div class="qa__a prose"><p><code>enum</code> compile-time type safety deta hai (typos aur out-of-range numbers rokta hai), logs readable banata hai, aur har constant ke saath fields wa methods jodne deta hai.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Kya <code>enum</code> values compare karne ke liye <code>==</code> safe hai?</summary><div class="qa__a prose"><p>Haan. Har enum constant ek classloader ke andar sirf ek instance hota hai (normal app mein ek hi classloader), aur Java ki reflection wa serialization bhi is singleton guarantee ko todne nahi deti, isliye <code>==</code> exact reference compare karta hai aur <code>null</code>-safe hai (jabki <code>null</code> variable par <code>.equals()</code> crash karega).</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Database mein <code>enum.ordinal()</code> kabhi store kyun nahi karna chahiye?</summary><div class="qa__a prose"><p><code>ordinal()</code> sirf zero-based declaration order hai. Constants jodne ya reorder karne par baad ke ordinals shift ho jaate hain aur purana persisted data silently corrupt ho jaata hai. <code>name()</code> ya explicit ID field store karo.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Kya <code>enum</code> kisi class ko extend ya interface implement kar sakta hai?</summary><div class="qa__a prose"><p><code>enum</code> implicitly <code>java.lang.Enum</code> extend karta hai, isliye woh kisi aur class ko extend nahi kar sakta. Lekin woh ek ya kai interfaces implement kar sakta hai.</p></div></details>
-<details class="note qa" id="hi-q5"><summary><code>enum</code> par <code>values()</code> kya karta hai, aur enums ko <code>switch</code> expression ke saath kyun use karte hain?</summary><div class="qa__a prose"><p><code>EnumType.values()</code> compiler-generated static method hai jo saare constants ka naya array declaration order mein deta hai. Enum ke saath <code>switch</code> expression use karne par bina <code>default</code> ke compile-time exhaustiveness check milta hai, jisse naya constant judte hi compiler har adhure <code>switch</code> par error dikha deta hai.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Java <code>enum</code> sirf integer constants nahi balki fixed instances wali poori class hai jismein private constructor, fields, aur methods ho sakte hain.&quot;</li><li>&quot;Har enum constant har classloader par sirf ek baar banta hai, isliye enum par <code>==</code> lagana null-safe bhi hai aur galat type compile time par hi pakad leta hai.&quot;</li><li>&quot;<code>values()</code> saare constants declaration order mein deta hai, aur enum <code>switch</code> expression mein har case cover karne par <code>default</code> nahi likhna padta.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>Status ke liye <code>String</code> ki jagah enum kyun?</summary><div class="qa__a prose"><p><code>String</code> me spelling ki galti chup chaap ghus jati hai. Enum me sirf tay constants hain, galat naam likhne par compile error aata hai.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Enum ko <code>==</code> se compare karna safe kyun hai?</summary><div class="qa__a prose"><p>Har constant ka ek hi object hota hai. Isliye <code>status == Status.PAID</code> sahi chalta hai, aur <code>status</code> <code>null</code> ho tab bhi error nahi aata.</p></div></details>
+<details class="note qa" id="hi-q3"><summary><code>ordinal()</code> save karna kyun galat hai?</summary><div class="qa__a prose"><p>Beech me naya constant jodne se baad wale number badal jate hain. Purana save kiya data galat constant padhega. <code>name()</code> ya apna tay code save karo.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../project-order-book/"><span>Pichla</span><strong>Project: Order book</strong></a><a class="pager__next" href="../nested-classes/"><span>Agla</span><strong>Nested classes</strong></a></nav>
     </div>
@@ -278,7 +290,7 @@ CLOSED: Archive ticket</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 38 of 68</p>
       <p class="lede">An enum defines a fixed set of named constants, where each constant is a singleton instance that can hold fields and methods.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=enum">enum</a> <a class="tag" href="../../../search/?tag=constants">constants</a></li>
       </ul>
@@ -303,112 +315,88 @@ CLOSED: Archive ticket</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-why-is-safe-and-why-ordinal-is-a-trap">Why <code>==</code> is safe and why <code>ordinal()</code> is a trap</a></li><li><a href="#en-attaching-fields-private-constructors-and-inheritance-rules">Attaching fields, private constructors, and inheritance rules</a></li><li><a href="#en-iterating-with-values-and-branching-with-switch">Iterating with <code>values()</code> and branching with <code>switch</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-comparison-enum-vs-intstring-constants">Comparison: enum vs int/String constants</a></li></ol></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>A traffic light has exactly three colours: red, yellow, and green. Nobody can invent a fourth, so that mistake is impossible. An enum is the same idea: a fixed list of values, and nothing outside that list can ever enter the program.</p>
-<p>If you store a day or a meal type in a <code>String</code>, a typo like <code>&quot;Lunch&quot;</code> or <code>&quot;lnch&quot;</code> compiles without a single warning and only fails later when a check misses it. Switching to <code>int</code> codes (<code>1</code>, <code>2</code>) avoids typos, but leaves magic numbers in your logs and still lets someone pass <code>99</code>.</p>
-<p>An <code>enum</code> solves both problems by locking the valid values down at compile time—and in Java, each constant is a real object that can carry its own data and methods.</p>
+<p>If an order's status is kept in a <code>String</code>, a spelling mistake quietly enters, like <code>piad</code> instead of <code>PAID</code>. The program does not catch the mistake at all. In an enum, statuses are fixed from before. Write a wrong name and a compile error comes.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>A <code>String</code> is text of letters. <code>&quot;PAID&quot;</code> and <code>&quot;piad&quot;</code> are two different texts for Java.</li><li>A class has fields, a constructor, and methods.</li><li><code>==</code> checks whether both are the same object or not.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>An <strong><code>enum</code></strong> is a special Java class that defines a fixed, compile-time set of named singleton instances.</p>
-<p>Because every constant is created once when the enum class is initialized, callers cannot use <code>new</code> to invent extra values at runtime. Each constant automatically gets <code>name()</code> and <code>toString()</code> for its declared name, <code>ordinal()</code> for its zero-based position, and <code>valueOf(&quot;MON&quot;)</code> to look up a constant by exact name. Constants can also pass arguments to a <code>private</code> constructor to hold <code>final</code> fields like <code>LUNCH(40)</code>.</p>
+<p>An enum is a set of fixed named constants. Constant means a value that does not change. Like an order status can be only <code>PENDING</code>, <code>PAID</code>, or <code>CANCELLED</code>, nothing besides this. Every constant is one object, which can also keep fields and methods.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-why-is-safe-and-why-ordinal-is-a-trap"><a href="#en-why-is-safe-and-why-ordinal-is-a-trap" tabindex="-1">Why <code>==</code> is safe and why <code>ordinal()</code> is a trap</a></h3>
-<p>When <code>enum Day { MON, TUE }</code> is initialized (during class initialization, not mere class loading), the JVM creates exactly one <code>Day.MON</code> object and one <code>Day.TUE</code> object for that classloader (one instance per classloader; a normal app has just one). Unlike a hand-rolled singleton class, Java's <code>enum</code> also protects against duplicate instances via reflection (<code>Constructor.newInstance</code> throws <code>IllegalArgumentException</code>) and serialization (deserializing resolves to the existing constant). That singleton guarantee gives you two practical wins:</p>
-<ul><li><strong>Compare with <code>==</code>:</strong> <code>today == Day.TUE</code> is fast, readable, and <code>null</code>-safe—if <code>today</code> is <code>null</code>, <code>today == Day.TUE</code> evaluates to <code>false</code>, whereas <code>today.equals(Day.TUE)</code> crashes with <code>NullPointerException</code>.</li><li><strong>Exact <code>valueOf()</code>:</strong> <code>Day.valueOf(&quot;MON&quot;)</code> returns <code>Day.MON</code>, while <code>Day.valueOf(&quot;mon&quot;)</code> throws <code>IllegalArgumentException</code> because matching is case-sensitive.</li></ul>
-<p>Now for the trap that catches almost everyone once: <strong><code>ordinal()</code></strong>. <code>MON.ordinal()</code> returns <code>0</code> and <code>TUE.ordinal()</code> returns <code>1</code>, purely based on declaration order. If you save <code>ordinal()</code> into a database and six months later someone adds <code>SUN</code> before <code>MON</code>, every stored number shifts by one and silently corrupts old records. Always persist <code>name()</code> or an explicit immutable ID field instead.</p>
-<h3 id="en-attaching-fields-private-constructors-and-inheritance-rules"><a href="#en-attaching-fields-private-constructors-and-inheritance-rules" tabindex="-1">Attaching fields, private constructors, and inheritance rules</a></h3>
-<p>An <code>enum</code> is not just a list of labels—<code>LUNCH(40)</code> calls <code>Meal(int price)</code> once for <code>LUNCH</code> when <code>Meal</code> is initialized. Enum constructors are implicitly <code>private</code> (you cannot call <code>new Meal(10)</code> from outside), and whenever fields or methods follow the constants, you must end the constant list with a semicolon <code>;</code>.</p>
-<p>One inheritance rule to keep in mind: every <code>enum</code> implicitly extends <code>java.lang.Enum</code>, and Java only allows single class inheritance, so an <code>enum</code> cannot <code>extends</code> another class. It can, however, implement one or more interfaces.</p>
-<h3 id="en-iterating-with-values-and-branching-with-switch"><a href="#en-iterating-with-values-and-branching-with-switch" tabindex="-1">Iterating with <code>values()</code> and branching with <code>switch</code></a></h3>
-<p>Every enum automatically gets a static <strong><code>values()</code></strong> method that returns an array of all its constants in exact declaration order (<code>for (Status s : Status.values())</code>). Because <code>values()</code> allocates a fresh array copy on each call so callers cannot mutate the enum's internal array, iterate it directly in loops rather than mutating the returned array.</p>
-<p>Enums also pair naturally with <strong><code>switch</code></strong>. Because the compiler knows the closed list of constants, an enum <code>switch</code> expression (<code>case OPEN -&gt; ...</code>; covered in detail in ch53, for now just remember the name) checks <strong>exhaustiveness</strong> at compile time: if you cover every constant without a <code>default</code> branch and someone adds a new constant months later, <code>javac</code> immediately flags every <code>switch</code> that needs updating.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>enum</code></th><th scope="col"><code>int</code> code</th><th scope="col"><code>String</code></th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Fixed set of singleton objects</td><td>Raw number</td><td>Open text</td></tr><tr><th scope="row">Type safety</th><td>Compile-time checked</td><td>Any <code>int</code> compiles</td><td>Any typo compiles</td></tr><tr><th scope="row">Logs</th><td>Readable constant name</td><td>Opaque number</td><td>Readable, but typo-prone</td></tr><tr><th scope="row">Common pitfall</th><td>Persisting <code>ordinal()</code> as DB ID</td><td>Magic numbers in code</td><td>Case or spelling mismatches</td></tr></tbody></table></div>
-<p>Use an <code>enum</code> for any closed set of domain values, and convert incoming <code>int</code> or <code>String</code> inputs into an <code>enum</code> right at your API boundary.</p>
+<p>An enum is like a class, only its objects are fixed from before:</p>
+<ul><li><code>enum Status { PENDING, PAID, CANCELLED }</code> — three constants are fixed. <code>new Status()</code> cannot be made from outside. The constructor is always <code>private</code>.</li><li>Data can be kept with every constant. By writing <code>PAID(1)</code>, the constructor gets <code>1</code>, which is kept in a field.</li><li><code>Status.values()</code> gives the list of all constants, in the written order.</li><li><code>Status.valueOf(&quot;PAID&quot;)</code> gives the constant from the name. If the name is wrong, like <code>&quot;piad&quot;</code>, <code>IllegalArgumentException</code> comes. The mistake does not hide; it comes in front.</li><li><code>name()</code> gives the constant's name, like <code>&quot;PAID&quot;</code>. <code>ordinal()</code> gives its number: first <code>0</code>, second <code>1</code>.</li><li>Comparing an enum with <code>==</code> is safe. Every constant has one object, so <code>status == Status.PAID</code> runs correctly. Even if <code>status</code> is <code>null</code>, <code>==</code> does not give an error.</li></ul>
+<p>One trap: do not save <code>ordinal()</code> in a database. If a new constant is added in the middle, the later numbers will change and old data will be read wrong. Save <code>name()</code>, or keep your own fixed code like the <code>1</code> of <code>PAID(1)</code>.</p>
+<h3 id="en-comparison-enum-vs-intstring-constants"><a href="#en-comparison-enum-vs-intstring-constants" tabindex="-1">Comparison: enum vs int/String constants</a></h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Point</th><th scope="col"><code>enum</code></th><th scope="col"><code>int</code> constants</th><th scope="col"><code>String</code> constants</th></tr></thead><tbody><tr><th scope="row">Wrong value</th><td>Stopped at compile time</td><td>Any number can enter</td><td>A typo still compiles</td></tr><tr><th scope="row">Example</th><td><code>Status.PAID</code></td><td><code>int PAID = 1;</code></td><td><code>String PAID = &quot;PAID&quot;;</code></td></tr><tr><th scope="row">Keeping data with it</th><td>Yes, through fields and constructor</td><td>No, keep it separately</td><td>No, keep it separately</td></tr><tr><th scope="row">List of all options</th><td>From <code>Status.values()</code></td><td>Must be made by hand</td><td>Must be made by hand</td></tr><tr><th scope="row">Use in <code>switch</code></th><td>Yes, clean and safe</td><td>Yes, but a wrong number also runs</td><td>Yes, but a typo is found at runtime</td></tr></tbody></table></div>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Why can't an <code>enum</code> constructor be <code>public</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Enums cannot have constructors</button><button type="button" class="check__opt" data-check-opt data-correct="1">Enum constants are a fixed set, so callers must not create new instances with <code>new</code></button><button type="button" class="check__opt" data-check-opt>Enums are always <code>static</code> methods</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Enum instances are fixed at class load time, so constructors are implicitly <code>private</code>.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, <code>DayNote</code> prints an enum constant's name, its <code>ordinal()</code>, and a <code>valueOf()</code> lookup.</p>
-<figure class="code code--runnable"><figcaption><span>DayNote.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DayNote {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the name is the constant; ordinal is the position</span>
-        Day today = Day.TUE;
-        System.out.println(today);
-        System.out.println(today.ordinal());
-        System.out.println(Day.valueOf(<span class="tok-s">&quot;MON&quot;</span>));
+<p>Now see the full program. With every status, its code is also kept.</p>
+<figure class="code code--runnable"><figcaption><span>EnumDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">enum</span> Status {
+    PENDING(<span class="tok-n">0</span>),
+    PAID(<span class="tok-n">1</span>),
+    CANCELLED(<span class="tok-n">2</span>);
+
+    <span class="tok-k">private</span> <span class="tok-k">final</span> <span class="tok-k">int</span> code;
+
+    Status(<span class="tok-k">int</span> code) {
+        <span class="tok-k">this</span>.code = code;
+    }
+
+    <span class="tok-k">int</span> getCode() {
+        <span class="tok-k">return</span> code;
     }
 }
 
-<span class="tok-k">enum</span> Day {
-    MON, TUE
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>TUE
-1
-MON</code></pre></figure>
-<p><code>MON</code> sits at position <code>0</code> and <code>TUE</code> sits at <code>1</code>, while <code>Day.valueOf(&quot;MON&quot;)</code> matches the exact constant name.</p>
-<p>Next, each <code>Meal</code> constant carries its own <code>final int price</code> field initialized through a private constructor.</p>
-<figure class="code code--runnable"><figcaption><span>MessFee.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MessFee {
+<span class="tok-k">public</span> <span class="tok-k">class</span> EnumDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the enum carries the number</span>
-        System.out.println(Meal.LUNCH.price());
-        System.out.println(Meal.DINNER.price());
-    }
-}
-
-<span class="tok-k">enum</span> Meal {
-    LUNCH(<span class="tok-n">40</span>),
-    DINNER(<span class="tok-n">50</span>);
-
-    <span class="tok-k">private</span> <span class="tok-k">final</span> <span class="tok-k">int</span> price;
-
-    Meal(<span class="tok-k">int</span> price) {
-        <span class="tok-k">this</span>.price = price;
-    }
-
-    <span class="tok-k">int</span> price() {
-        <span class="tok-k">return</span> price;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
-50</code></pre></figure>
-<p>Notice the semicolon <code>;</code> right after <code>DINNER(50)</code>—without it, the compiler rejects the <code>private final int price</code> field below.</p>
-<p>Finally, loop over every constant with <code>values()</code> and map each one using an exhaustive <code>switch</code> expression.</p>
-<figure class="code code--runnable"><figcaption><span>TicketFlow.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> TicketFlow {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// values() iterates in declaration order; switch branches on each constant</span>
-        <span class="tok-k">for</span> (Status status : Status.values()) {
-            String action = <span class="tok-k">switch</span> (status) {
-                <span class="tok-k">case</span> OPEN -&gt; <span class="tok-s">&quot;Assign engineer&quot;</span>;
-                <span class="tok-k">case</span> IN_PROGRESS -&gt; <span class="tok-s">&quot;Work underway&quot;</span>;
-                <span class="tok-k">case</span> CLOSED -&gt; <span class="tok-s">&quot;Archive ticket&quot;</span>;
-            };
-            System.out.println(status + <span class="tok-s">&quot;: &quot;</span> + action);
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Status status = Status.PAID;
+        System.out.println(status);
+        System.out.println(status.getCode());
+        System.out.println(status == Status.PAID);
+        <span class="tok-k">for</span> (Status s : Status.values()) {
+            System.out.println(s.name() + <span class="tok-s">&quot;:&quot;</span> + s.getCode());
         }
+        System.out.println(Status.valueOf(<span class="tok-s">&quot;PENDING&quot;</span>));
     }
-}
-
-<span class="tok-k">enum</span> Status {
-    OPEN, IN_PROGRESS, CLOSED
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>OPEN: Assign engineer
-IN_PROGRESS: Work underway
-CLOSED: Archive ticket</code></pre></figure>
-<p><code>Status.values()</code> visits <code>OPEN</code>, <code>IN_PROGRESS</code>, and <code>CLOSED</code> in declaration order, and the <code>switch</code> expression handles every constant without needing a <code>default</code> branch.</p>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>What does <code>Day.valueOf(&quot;TUE&quot;).ordinal()</code> return?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>It returns <code>1</code>. <code>Day.valueOf(&quot;TUE&quot;)</code> resolves to <code>Day.TUE</code>, which is at zero-based index <code>1</code> (<code>MON</code> is <code>0</code>).</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>PAID
+1
+true
+PENDING:0
+PAID:1
+CANCELLED:2
+PENDING</code></pre></figure>
+<p>Meaning of every line:</p>
+<ul><li><code>enum Status {</code> — the <code>Status</code> enum starts.</li><li><code>PENDING(0), PAID(1), CANCELLED(2);</code> — three constants are fixed. With each, a code went: <code>0</code>, <code>1</code>, <code>2</code>.</li><li><code>private final int code;</code> — every constant will keep its code. It is <code>final</code>; it will not change.</li><li><code>Status(int code) { this.code = code; }</code> — the constructor keeps the code in the field. This constructor is <code>private</code> only; a new status cannot be made from outside.</li><li><code>int getCode() { return code; }</code> — gives the constant's code.</li><li><code>Status status = Status.PAID;</code> — the <code>PAID</code> constant came into <code>status</code>.</li><li><code>System.out.println(status);</code> — <code>PAID</code> is printed.</li><li><code>System.out.println(status.getCode());</code> — the code of <code>PAID</code>, <code>1</code>, is printed.</li><li><code>System.out.println(status == Status.PAID);</code> — both are the same object, so <code>true</code> is printed. In an enum, <code>==</code> is safe.</li><li><code>for (Status s : Status.values()) {</code> — all constants will come one by one into <code>s</code>, in the written order.</li><li><code>System.out.println(s.name() + &quot;:&quot; + s.getCode());</code> — <code>PENDING:0</code>, then <code>PAID:1</code>, then <code>CANCELLED:2</code> is printed.</li><li><code>System.out.println(Status.valueOf(&quot;PENDING&quot;));</code> — the constant is found from the name <code>&quot;PENDING&quot;</code>; <code>PENDING</code> is printed.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">In <code>enum Day { MONDAY, TUESDAY }</code>, what does <code>Day.MONDAY.ordinal()</code> return?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>1</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>0</code></button><button type="button" class="check__opt" data-check-opt><code>&quot;MONDAY&quot;</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>ordinal()</code> returns the zero-based declaration position (<code>0</code> for the first constant).</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Saving <code>ordinal()</code> in a database or file—reordering or inserting constants shifts later ordinals and silently corrupts stored data.</li><li>Passing lowercase or mistyped text to <code>valueOf(&quot;mon&quot;)</code>, which throws <code>IllegalArgumentException</code> at runtime.</li><li>Forgetting the <code>;</code> after the constant list when the enum declares fields or methods.</li><li>Trying to call <code>new Meal(10)</code> from outside the enum, which fails because enum constructors are private.</li><li>Adding a catch-all <code>default</code> branch to an enum <code>switch</code> expression when every constant should be handled explicitly, which stops the compiler from warning you when a new constant is added later.</li></ul>
+<ul><li>Keeping the status in a <code>String</code>. A spelling mistake quietly enters. In an enum, a wrong name gives a compile error.</li><li>Saving <code>ordinal()</code> in a database. If a constant is added in the middle, numbers will change and old data will become wrong.</li><li>Doing <code>equals</code> of an enum with a <code>String</code>, like <code>Status.PAID.equals(&quot;PAID&quot;)</code>. This will always give <code>false</code>. Use <code>valueOf</code> or <code>name()</code>.</li><li>Giving a wrong name to <code>valueOf</code> and not staying ready for the error. If the name is not fixed, check first.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li>An <code>enum</code> defines a closed, type-safe set of singleton constants that cannot be extended at runtime.</li><li>Comparing enum constants with <code>==</code> is fast, accurate, and <code>null</code>-safe.</li><li><code>values()</code> returns all constants in declaration order, and enum <code>switch</code> expressions let the compiler verify that every constant is handled.</li><li><code>valueOf(String)</code> matches exact constant names, while persisting <code>ordinal()</code> is unsafe—store <code>name()</code> or a dedicated immutable field instead.</li><li>Enum constants can store <code>final</code> fields via a private constructor and can implement interfaces, though they cannot extend another class.</li></ul>
+<ul><li>An enum is a set of fixed constants. A wrong name stops at compile time.</li><li>Every constant is one object, so <code>==</code> is safe.</li><li>Fields and methods can be kept with a constant.</li><li><code>values()</code> gives all constants, <code>valueOf</code> gives a constant from the name.</li><li>Do not save <code>ordinal()</code>. Save <code>name()</code> or your own code.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../nested-classes/"><strong>Nested Classes</strong></a> — A class inside another class can be a static nested class, a non-static inner class, a local class inside a method/block, or an anonymous class.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>Day</code> declares <code>MON, TUE</code>. What do <code>Day.TUE</code> and <code>Day.TUE.ordinal()</code> print?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>TUE</code> and <code>1</code>. <code>toString()</code> prints the constant name, and <code>ordinal()</code> returns its zero-based position (<code>MON</code> is <code>0</code>).</p></div></details>
-<ol start="2"><li><code>Meal.LUNCH</code> is declared as <code>LUNCH(40)</code>. What does <code>Meal.LUNCH.price()</code> return, and can <code>main</code> call <code>new Meal(10)</code>?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>40</code>. <code>main</code> cannot call <code>new Meal(10)</code> because enum constructors are private.</p></div></details>
+<ol><li>Try yourself: make <code>enum Day { MONDAY, TUESDAY, WEDNESDAY }</code>. Loop over <code>values()</code> and print all days. Then print <code>Day.TUESDAY.ordinal()</code>.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyEnum.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">enum</span> Day {
+    MONDAY,
+    TUESDAY,
+    WEDNESDAY
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyEnum {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        <span class="tok-k">for</span> (Day day : Day.values()) {
+            System.out.println(day);
+        }
+        System.out.println(Day.TUESDAY.ordinal());
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>MONDAY
+TUESDAY
+WEDNESDAY
+1</code></pre></figure>
+<p>The days printed in the written order. <code>TUESDAY</code> is the second constant, so its <code>ordinal()</code> is <code>1</code>. Counting starts from <code>0</code>.</p></div></details>
 <aside class="fix" data-fix data-expected="true" data-why="`Enum.equals` returns `false` for any non-`Status` argument because `Status` and `String` are distinct types; `valueOf(raw)` or `name()` compares matching types."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the comparison between <code>String</code> <code>&quot;PAID&quot;</code> and enum constant <code>Status.PAID</code> so <code>true</code> prints.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>true</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>An enum constant never equals a <code>String</code>; use <code>Status.PAID == Status.valueOf(raw)</code> or <code>Status.PAID.name().equals(raw)</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixEnumCompare {
   <span class="tok-k">enum</span> Status { PENDING, PAID, CANCELLED }
 
@@ -419,13 +407,9 @@ CLOSED: Archive ticket</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>Why use an <code>enum</code> instead of <code>String</code> or <code>int</code> constants?</summary><div class="qa__a prose"><p><code>enum</code> gives you compile-time type safety (rejecting typos and out-of-range numbers), readable logs, and the ability to attach fields and methods directly to each constant.</p></div></details>
-<details class="note qa" id="en-q2"><summary>Is <code>==</code> safe for comparing <code>enum</code> values?</summary><div class="qa__a prose"><p>Yes. Each enum constant is a single instance per classloader (a normal app has one), and Java's reflection and serialization mechanisms preserve that singleton guarantee, so <code>==</code> compares the exact singleton reference and is <code>null</code>-safe (unlike calling <code>.equals()</code> on a potentially <code>null</code> variable).</p></div></details>
-<details class="note qa" id="en-q3"><summary>Why should you never store <code>enum.ordinal()</code> in a database?</summary><div class="qa__a prose"><p><code>ordinal()</code> is just the zero-based declaration order. Adding or reordering constants shifts later ordinals and silently corrupts existing persisted data. Store <code>name()</code> or an explicit ID field instead.</p></div></details>
-<details class="note qa" id="en-q4"><summary>Can an <code>enum</code> extend a class or implement an interface?</summary><div class="qa__a prose"><p>An <code>enum</code> implicitly extends <code>java.lang.Enum</code>, so it cannot extend another class. However, it can implement one or more interfaces.</p></div></details>
-<details class="note qa" id="en-q5"><summary>What does <code>values()</code> do on an <code>enum</code>, and why pair enums with <code>switch</code> expressions?</summary><div class="qa__a prose"><p><code>EnumType.values()</code> is a compiler-generated static method returning a fresh array of all constants in declaration order. Pairing an enum with a <code>switch</code> expression gives you compile-time exhaustiveness checking without a <code>default</code> branch, so adding a new constant immediately highlights every <code>switch</code> that must handle it.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;A Java <code>enum</code> is a full class with a fixed set of <code>public static final</code> singleton instances that can hold <code>final</code> fields, methods, and private constructors.&quot;</li><li>&quot;Because each enum constant exists once per classloader, comparing enum values with <code>==</code> is null-safe and type-checked at compile time.&quot;</li><li>&quot;<code>EnumType.values()</code> returns all constants in declaration order, and an exhaustive <code>switch</code> expression over an enum requires no <code>default</code> branch.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>Why an enum instead of <code>String</code> for status?</summary><div class="qa__a prose"><p>In a <code>String</code>, a spelling mistake quietly enters. In an enum there are only fixed constants; on writing a wrong name, a compile error comes.</p></div></details>
+<details class="note qa" id="en-q2"><summary>Why is comparing an enum with <code>==</code> safe?</summary><div class="qa__a prose"><p>Every constant has one object. So <code>status == Status.PAID</code> runs correctly, and even if <code>status</code> is <code>null</code>, no error comes.</p></div></details>
+<details class="note qa" id="en-q3"><summary>Why is saving <code>ordinal()</code> wrong?</summary><div class="qa__a prose"><p>On adding a new constant in the middle, the later numbers change. Old saved data will read the wrong constant. Save <code>name()</code> or your own fixed code.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../project-order-book/"><span>Previous</span><strong>Project: Order book</strong></a><a class="pager__next" href="../nested-classes/"><span>Next</span><strong>Nested Classes</strong></a></nav>
     </div>
@@ -454,6 +438,6 @@ CLOSED: Archive ticket</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

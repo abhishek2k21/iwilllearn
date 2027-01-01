@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,53 @@
     </div>
       <h1><span class="lang-hi">Functional interfaces</span><span class="lang-en">Functional Interfaces</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">Har interface ka ek method hai: Predicate test karta hai, Function apply, Consumer accept, Supplier get.</span><span class="lang-en">Each interface has one method: Predicate tests, Function applies, Consumer accepts, Supplier gets.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">Predicate&lt;Integer&gt; isPass = marks -&gt; marks &gt;= 40; hai. isPass.test(30) kya dega?</span><span class="lang-en">Predicate&lt;Integer&gt; isPass = marks -&gt; marks &gt;= 40; What does isPass.test(30) give?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">true</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">false</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">30</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">true</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">false</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">30</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">test lambda chalata hai. 30 &gt;= 40 false hai, isliye jawab false hai. Predicate hamesha boolean deta hai.</span>
+          <span class="lang-en">test runs the lambda. 30 &gt;= 40 is false, so the answer is false. A Predicate always gives a boolean.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-functional-interfaces" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Functional Interfaces: test, apply, accept, get</span><span class="lang-en">Functional Interfaces: test, apply, accept, get</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code>Predicate&lt;Integer&gt; isPass = marks -&gt; marks &gt;= <span class="tok-n">40</span>;</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>Function&lt;String, Integer&gt; length = s -&gt; s.length();</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>Consumer&lt;String&gt; show = s -&gt; System.out.println(s);</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>Supplier&lt;String&gt; fallback = () -&gt; <span class="tok-s">&quot;guest&quot;</span>;</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>System.out.println(isPass.test(<span class="tok-n">86</span>)); <span class="tok-c">// true</span></code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code>System.out.println(length.apply(<span class="tok-s">&quot;Java&quot;</span>)); <span class="tok-c">// 4</span></code></span>
+<span class="visual-code__line" data-code-line="7"><span class="visual-code__ln">7</span><code>show.accept(<span class="tok-s">&quot;Hello&quot;</span>); <span class="tok-c">// Hello</span></code></span>
+<span class="visual-code__line" data-code-line="8"><span class="visual-code__ln">8</span><code>System.out.println(fallback.get()); <span class="tok-c">// guest</span></code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-functional-interfaces","kind":"array","steps":[{"line":5,"items":[86,"Java","Hello","guest"],"active":[0],"done":[],"dim":[1,2,3],"pointers":{"0":"test"},"hi":"isPass.test(86): lambda chala, 86 >= 40 true hai. Output: true.","en":"isPass.test(86): the lambda ran, 86 >= 40 is true. Output: true."},{"line":6,"items":[86,"Java","Hello","guest"],"active":[1],"done":[0],"dim":[2,3],"pointers":{"1":"apply"},"hi":"length.apply(\"Java\"): String badal kar length bani. Output: 4.","en":"length.apply(\"Java\"): the String changed into its length. Output: 4."},{"line":7,"items":[86,"Java","Hello","guest"],"active":[2],"done":[0,1],"dim":[3],"pointers":{"2":"accept"},"hi":"show.accept(\"Hello\"): sirf print hua. accept kuch return nahi karta.","en":"show.accept(\"Hello\"): it only printed. accept returns nothing."},{"line":8,"items":[86,"Java","Hello","guest"],"active":[3],"done":[0,1,2],"dim":[],"pointers":{"3":"get"},"hi":"fallback.get(): bina input ke value mili. Output: guest.","en":"fallback.get(): a value came without input. Output: guest."},{"line":1,"items":["test","apply","accept","get"],"active":[],"done":[0,1,2,3],"dim":[],"pointers":{},"hi":"Yaad rakho: Predicate-test, Function-apply, Consumer-accept, Supplier-get. Galat naam compile nahi hoga.","en":"Remember: Predicate-test, Function-apply, Consumer-accept, Supplier-get. A wrong name will not compile."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 41 of 68</p>
       <p class="lede">Predicate, Function, Consumer, aur Supplier java.util.function mein Java ke standard single-abstract-method interfaces hain.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>4 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=predicate">predicate</a> <a class="tag" href="../../../search/?tag=function">function</a> <a class="tag" href="../../../search/?tag=consumer">consumer</a> <a class="tag" href="../../../search/?tag=supplier">supplier</a></li>
       </ul>
@@ -148,109 +190,67 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-whiteboard-par-chaaron-shapes-ko-kaise-pehchanein">Whiteboard par chaaron shapes ko kaise pehchanein</a></li><li><a href="#hi-chaaron-core-interfaces-ki-tulna">Chaaron core interfaces ki tulna</a></li><li><a href="#hi-function-compose-karna-aur-primitive-variants-se-autoboxing-bachana"><code>Function</code> compose karna aur primitive variants se autoboxing bachana</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Ek form jisme sirf ek khaana khaali ho: &quot;yeh kaam karo.&quot; Jo bhi form bharega, woh ek kaam apne tareeke se likhega. Functional interface bhi waisa hi form hai: usmein sirf ek abstract method hota hai, aur lambda usi ek khaane ko bhar deta hai.</p>
-<p>Java 8 se pehle, agar aapko ek chhota sa behaviour pass karna hota—jaise &quot;check karo marks 40 se upar hain ya nahi&quot; ya &quot;user ka naam print karo&quot;—to har baar ek naya interface (<code>Checker</code>, <code>Transformer</code>, <code>Printer</code>) banana padta tha. Bade codebase mein aise hi ek-method wale darjanon interfaces jama ho jaate the jo aapas mein compatible bhi nahi hote the.</p>
-<p>Isliye har developer ko alag interface banane ke bajaye Java ne <code>java.util.function</code> mein chaar core shapes (saath mein <code>BiFunction</code>, <code>UnaryOperator</code>, aur primitive variants) de diye, aur Streams (ch43) tatha <code>Optional</code> (ch44) jaise APIs seedhe inhi par chalte hain.</p>
+<p>Kai baar hum method ko data nahi, kaam dena chahte hain. Jaise: &quot;marks pass hai ya nahi, yeh check karo.&quot; Functional interface usi ek kaam ka type hai. Lambda us kaam ko chhote roop me likhta hai.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li>Interface method ke naam batata hai. Class un method ka kaam likhti hai.</li><li>Lambda chhota method hai, jaise <code>marks -&gt; marks &gt;= 40</code>. Arrow ke left input hai, right kaam hai.</li><li><code>import</code> dusre package ki class ya interface mangata hai.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong>Functional interface</strong> woh interface hai jisme <strong>exact ek abstract method</strong> hoti hai. Uske andar kitne bhi <code>default</code> ya <code>static</code> helper methods ho sakte hain—aur <code>java.lang.Object</code> ke public methods (<code>equals</code>, <code>hashCode</code>, <code>toString</code>) se match karne wale abstract methods bhi single-abstract-method ginti mein nahi gine jaate—bas apna abstract method ek hi hona chahiye taaki lambda usse bind ho sake.</p>
-<p><code>java.util.function</code> ke chaar main interfaces yeh hain:</p>
-<ul><li><code>Predicate&lt;T&gt;</code> ek condition check karke <code>boolean</code> deta hai (<code>test(T t)</code>).</li><li><code>Function&lt;T, R&gt;</code> ek <code>T</code> lekar use <code>R</code> mein transform karta hai (<code>apply(T t)</code>).</li><li><code>Consumer&lt;T&gt;</code> ek <code>T</code> lekar side effect chalata hai, jaise print ya save karna, aur kuch return nahi karta (<code>accept(T t)</code>).</li><li><code>Supplier&lt;T&gt;</code> bina kisi input ke maange jaane par ek <code>T</code> produce karta hai (<code>get()</code>).</li></ul>
+<p>Functional interface woh interface hai jisme sirf ek abstract method hota hai. Abstract method matlab sirf naam hai, kaam nahi likha. Lambda usi ek method ka kaam deta hai. Isiliye lambda ko functional interface ke type me rakha jata hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-whiteboard-par-chaaron-shapes-ko-kaise-pehchanein"><a href="#hi-whiteboard-par-chaaron-shapes-ko-kaise-pehchanein" tabindex="-1">Whiteboard par chaaron shapes ko kaise pehchanein</a></h3>
-<p>Jab bhi aap lambda likho, bas ek sawal poocho: <em>andar kya ja raha hai, aur bahar kya aa raha hai?</em> Isi ek sawal se sahi interface turant pakad mein aa jata hai.</p>
-<ul><li>Kuch andar nahi, value bahar (<code>() -&gt; &quot;guest&quot;</code>) matlab <code>Supplier&lt;T&gt;</code>.</li><li>Value andar, kuch bahar nahi (<code>text -&gt; System.out.println(text)</code>) matlab <code>Consumer&lt;T&gt;</code>.</li><li>Value andar, <code>boolean</code> bahar (<code>marks -&gt; marks &gt;= 40</code>) matlab <code>Predicate&lt;T&gt;</code>.</li><li>Value andar, nayi transformed value bahar (<code>text -&gt; text.length()</code>) matlab <code>Function&lt;T, R&gt;</code>.</li></ul>
-<p>Kyunki har interface mein sirf ek abstract method hai, compiler bina confusion ke samajh jata hai ki lambda kis method ko implement kar raha hai. Agar <code>Predicate</code> mein <code>and(...)</code>, <code>or(...)</code>, ya <code>negate()</code> jaise <code>default</code> methods bhi hon, to unki body pehle se likhi hoti hai—isliye <code>test(T t)</code> akeli abstract method bani rehti hai aur lambda aaram se bind ho jata hai:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Predicate&lt;Integer&gt; pass = marks -&gt; marks &gt;= <span class="tok-n">40</span>;
-<span class="tok-k">boolean</span> ok = pass.and(m -&gt; m &lt; <span class="tok-n">100</span>).test(<span class="tok-n">86</span>); <span class="tok-c">// true</span></code></pre></figure>
-<h3 id="hi-chaaron-core-interfaces-ki-tulna"><a href="#hi-chaaron-core-interfaces-ki-tulna" tabindex="-1">Chaaron core interfaces ki tulna</a></h3>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Predicate</th><th scope="col">Function</th><th scope="col">Consumer</th><th scope="col">Supplier</th></tr></thead><tbody><tr><th scope="row">Signature</th><td><code>boolean test(T)</code></td><td><code>R apply(T)</code></td><td><code>void accept(T)</code></td><td><code>T get()</code></td></tr><tr><th scope="row">Syntax</th><td><code>m -&gt; m &gt;= 40</code></td><td><code>s -&gt; s.length()</code></td><td><code>s -&gt; log(s)</code></td><td><code>() -&gt; &quot;guest&quot;</code></td></tr><tr><th scope="row">Kab use karo</th><td>Filtering / validation</td><td>Mapping / conversion</td><td>Logging / saving</td><td>Lazy defaults / factories</td></tr><tr><th scope="row">Common pitfall</th><td><code>test</code> ke bajaye <code>apply</code> call</td><td><code>void</code> return karna</td><td>Return value expect karna</td><td>Fallback pehle hi compute karna</td></tr></tbody></table></div>
-<p>Custom <code>@FunctionalInterface</code> (jaise koi domain-specific <code>DiscountRule</code>) sirf tabhi banao jab domain ka method name call site ko sach mein zyada readable banaye. Baaki har jagah built-in <code>java.util.function</code> interfaces ko use karo taaki tumhara code Streams (ch43) aur <code>Optional</code> (ch44) ke saath seedha fit ho jaye.</p>
-<h3 id="hi-function-compose-karna-aur-primitive-variants-se-autoboxing-bachana"><a href="#hi-function-compose-karna-aur-primitive-variants-se-autoboxing-bachana" tabindex="-1"><code>Function</code> compose karna aur primitive variants se autoboxing bachana</a></h3>
-<p><code>Function&lt;T, R&gt;</code> mein do <code>default</code> composition methods hote hain:</p>
-<ul><li><strong><code>f.andThen(g)</code></strong> pehle <code>f</code> chalata hai, phir uska result <code>g</code> ko deta hai (<code>g(f(x))</code>).</li><li><strong><code>f.compose(g)</code></strong> pehle <code>g</code> chalata hai, phir uska result <code>f</code> ko deta hai (<code>f(g(x))</code>).</li></ul>
-<p>Chaar core shapes ke alawa <code>java.util.function</code> mein do-argument aur same-type variants (<code>BiFunction&lt;T, U, R&gt;</code>, <code>UnaryOperator&lt;T&gt;</code>) aur <strong>primitive specializations</strong> jaise <code>IntPredicate</code>, <code>IntFunction&lt;R&gt;</code>, aur <code>ToIntFunction&lt;T&gt;</code> bhi milte hain. Primitive variants seedha <code>int</code>, <code>long</code>, ya <code>double</code> lete/dete hain taaki tight loops mein <code>Integer</code> boxing ka overhead na ho.</p>
-<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>Predicate&lt;String&gt;</code> aur <code>Function&lt;String, Integer&gt;</code> mein kya farq hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Dono <code>void</code> return karte hain</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>Predicate</code> <code>boolean</code> return karta hai (test), jabki <code>Function</code> ek type se doosre type mein transform karta hai</button><button type="button" class="check__opt" data-check-opt><code>Predicate</code> bina argument ke chalta hai</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>Predicate&lt;T&gt;</code> <code>test(T)</code> se <code>boolean</code> deta hai aur <code>Function&lt;T, R&gt;</code> <code>apply(T)</code> se <code>R</code> return karta hai.</span></p></aside>
+<p>Java me chaar common functional interface pehle se bane hain. Ye <code>java.util.function</code> package me hain:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Interface</th><th scope="col">Method</th><th scope="col">Input</th><th scope="col">Output</th></tr></thead><tbody><tr><th scope="row"><code>Predicate&lt;T&gt;</code></th><td><code>test</code></td><td>Ek value</td><td><code>boolean</code></td></tr><tr><th scope="row"><code>Function&lt;T, R&gt;</code></th><td><code>apply</code></td><td>Ek value</td><td>Dusri value</td></tr><tr><th scope="row"><code>Consumer&lt;T&gt;</code></th><td><code>accept</code></td><td>Ek value</td><td>Kuch nahi (<code>void</code>)</td></tr><tr><th scope="row"><code>Supplier&lt;T&gt;</code></th><td><code>get</code></td><td>Kuch nahi</td><td>Ek value</td></tr></tbody></table></div>
+<p><code>&lt;T&gt;</code> ka matlab hai: type baad me batao. <code>Predicate&lt;Integer&gt;</code> matlab input <code>Integer</code> hoga. <code>Function&lt;String, Integer&gt;</code> matlab input <code>String</code>, output <code>Integer</code>.</p>
+<p>Kaam jodne ke tareeke bhi hain. Do <code>Predicate</code> ko <code>and</code>, <code>or</code>, <code>negate</code> se jod sakte hain. Do <code>Function</code> ko <code>andThen</code> se jod sakte hain: pehla chale, phir dusra.</p>
+<p>Ek dhyaan wali baat: <code>Predicate&lt;Integer&gt;</code> har <code>int</code> ko <code>Integer</code> object me badalta hai. Ise boxing kehte hain. Bahut bade number wale loop me <code>IntPredicate</code> jaisa primitive wala interface tez hota hai.</p>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>Predicate&lt;Integer&gt; isPass = marks -&gt; marks &gt;= 40;</code> ke baad <code>isPass.test(30)</code> kya dega?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>true</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>false</code></button><button type="button" class="check__opt" data-check-opt><code>30</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>test</code> lambda chalata hai. <code>30 &gt;= 40</code> false hai, isliye answer <code>false</code> hai.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle chaaron core functional interfaces ko ek hi program mein saath use karein.</p>
-<figure class="code code--runnable"><figcaption><span>PredUse.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Consumer;
+<p>Ab poora program dekho. Chaaro interface ek-ek baar use hue hain.</p>
+<figure class="code code--runnable"><figcaption><span>FunctionalDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Consumer;
 <span class="tok-k">import</span> java.util.function.Function;
 <span class="tok-k">import</span> java.util.function.Predicate;
 <span class="tok-k">import</span> java.util.function.Supplier;
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> PredUse {
+<span class="tok-k">public</span> <span class="tok-k">class</span> FunctionalDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// four shapes, four library interfaces</span>
-        Predicate&lt;Integer&gt; pass = marks -&gt; marks &gt;= <span class="tok-n">40</span>;
-        Function&lt;String, Integer&gt; len = text -&gt; text.length();
-        Consumer&lt;String&gt; say = text -&gt; System.out.println(text);
-        Supplier&lt;String&gt; guest = () -&gt; <span class="tok-s">&quot;guest&quot;</span>;
-        System.out.println(pass.test(<span class="tok-n">86</span>));
-        System.out.println(pass.test(<span class="tok-n">30</span>));
-        System.out.println(len.apply(<span class="tok-s">&quot;Meera&quot;</span>));
-        say.accept(guest.get());
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Predicate&lt;Integer&gt; isPass = marks -&gt; marks &gt;= <span class="tok-n">40</span>;
+        Function&lt;String, Integer&gt; length = s -&gt; s.length();
+        Consumer&lt;String&gt; show = s -&gt; System.out.println(s);
+        Supplier&lt;String&gt; fallback = () -&gt; <span class="tok-s">&quot;guest&quot;</span>;
+        System.out.println(isPass.test(<span class="tok-n">86</span>));
+        System.out.println(length.apply(<span class="tok-s">&quot;Java&quot;</span>));
+        show.accept(<span class="tok-s">&quot;Hello&quot;</span>);
+        System.out.println(fallback.get());
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
-false
-5
+4
+Hello
 guest</code></pre></figure>
-<p>Agla, <code>default</code> method <code>and</code> use karke do <code>Predicate</code>s ko compose karein.</p>
-<figure class="code code--runnable"><figcaption><span>PassAnd.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Predicate;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> PassAnd {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// and is default; test is still the one abstract method</span>
-        Predicate&lt;Integer&gt; pass = marks -&gt; marks &gt;= <span class="tok-n">40</span>;
-        Predicate&lt;Integer&gt; room = marks -&gt; marks &lt; <span class="tok-n">100</span>;
-        System.out.println(pass.and(room).test(<span class="tok-n">86</span>));
-        System.out.println(pass.and(room).test(<span class="tok-n">30</span>));
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
-false</code></pre></figure>
-<p>Aakhiri example mein <code>andThen</code> aur <code>compose</code> se do <code>Function</code>s ko jodein, aur bina boxing ke <code>IntPredicate</code> tatha <code>IntFunction</code> chalayein.</p>
-<figure class="code code--runnable"><figcaption><span>FuncCompose.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Function;
-<span class="tok-k">import</span> java.util.function.IntFunction;
-<span class="tok-k">import</span> java.util.function.IntPredicate;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> FuncCompose {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// andThen runs left-to-right; compose runs right-to-left</span>
-        Function&lt;Integer, Integer&gt; addTwo = x -&gt; x + <span class="tok-n">2</span>;
-        Function&lt;Integer, Integer&gt; timesThree = x -&gt; x * <span class="tok-n">3</span>;
-        System.out.println(addTwo.andThen(timesThree).apply(<span class="tok-n">4</span>));
-        System.out.println(addTwo.compose(timesThree).apply(<span class="tok-n">4</span>));
-
-        <span class="tok-c">// primitive variants avoid Integer boxing</span>
-        IntPredicate isEven = n -&gt; n % <span class="tok-n">2</span> == <span class="tok-n">0</span>;
-        IntFunction&lt;String&gt; label = n -&gt; <span class="tok-s">&quot;num=&quot;</span> + n;
-        System.out.println(isEven.test(<span class="tok-n">4</span>));
-        System.out.println(label.apply(<span class="tok-n">4</span>));
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>18
-14
-true
-num=4</code></pre></figure>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p><code>pass.test(40)</code> <code>marks -&gt; marks &gt;= 40</code> chalata hai. Yeh kaun sa boolean return karega?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>true</code>. <code>40 &gt;= 40</code> <code>true</code> hota hai, aur <code>Predicate</code> <code>test(...)</code> invoke karta hai.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>@FunctionalInterface</code> annotation lagane ka kya fayda hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Runtime speed double ho jati hai</button><button type="button" class="check__opt" data-check-opt data-correct="1">Agar galti se doosra abstract method add ho jaye, toh compiler turant error de deta hai</button><button type="button" class="check__opt" data-check-opt>Bina uske lambda chal hi nahi sakta</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>@FunctionalInterface</code> compiler guard hai jo single-abstract-method contract ko tootne se rokta hai.</span></p></aside>
+<p>Har line ka matlab:</p>
+<ul><li>Chaar <code>import</code> line chaaro interface mangati hain.</li><li><code>Predicate&lt;Integer&gt; isPass = marks -&gt; marks &gt;= 40;</code> — check wala kaam bana. Input marks hai, output <code>true</code> ya <code>false</code>.</li><li><code>Function&lt;String, Integer&gt; length = s -&gt; s.length();</code> — badalne wala kaam bana. Input <code>String</code>, output uski length.</li><li><code>Consumer&lt;String&gt; show = s -&gt; System.out.println(s);</code> — sirf print wala kaam bana. Output kuch nahi.</li><li><code>Supplier&lt;String&gt; fallback = () -&gt; &quot;guest&quot;;</code> — dene wala kaam bana. Input kuch nahi, output <code>&quot;guest&quot;</code>. Khali <code>()</code> matlab koi input nahi.</li><li><code>System.out.println(isPass.test(86));</code> — <code>86 &gt;= 40</code> true hai, isliye <code>true</code> print hua.</li><li><code>System.out.println(length.apply(&quot;Java&quot;));</code> — <code>&quot;Java&quot;</code> ki length 4 hai, isliye <code>4</code> print hua.</li><li><code>show.accept(&quot;Hello&quot;);</code> — <code>Hello</code> print hua. <code>accept</code> kuch return nahi karta.</li><li><code>System.out.println(fallback.get());</code> — <code>get()</code> ne <code>&quot;guest&quot;</code> diya, woh print hua.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Kaun sa interface bina input liye value deta hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>Consumer</code></button><button type="button" class="check__opt" data-check-opt><code>Predicate</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>Supplier</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>Supplier</code> ka method <code>get()</code> hai. Woh input nahi leta, sirf value deta hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li><code>Predicate</code> par <code>apply</code> ya <code>Function</code> par <code>test</code> call kar dena—yaad rakho <code>Predicate</code> <code>test</code>, <code>Function</code> <code>apply</code>, <code>Consumer</code> <code>accept</code>, aur <code>Supplier</code> <code>get</code> use karta hai.</li><li><code>Supplier</code> ke lambda mein parameter de dena; <code>get()</code> zero arguments leta hai, isliye lambda <code>()</code> se hi shuru hona chahiye.</li><li>Jab transformed result wapas chahiye ho tab galti se <code>Consumer</code> le lena; <code>accept</code> <code>void</code> return karta hai, isliye result ke liye <code>Function</code> use karo.</li><li>Jis interface par lambdas chal rahe hain usmein doosri abstract method jod dena; <code>@FunctionalInterface</code> annotation lagane se compiler is galti ko turant pakad leta hai.</li></ul>
+<ul><li>Galat method bulana, jaise <code>Predicate</code> par <code>apply()</code>. <code>Predicate</code> ka method <code>test</code> hai, <code>Function</code> ka <code>apply</code>.</li><li><code>Consumer</code> se result ki ummeed karna. <code>accept</code> kuch return nahi karta.</li><li>Lambda likh kar use na karna. Lambda sirf kaam rakhta hai. Kaam tab chalta hai jab <code>test</code>, <code>apply</code>, <code>accept</code> ya <code>get</code> bulao.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Functional interface mein exact ek abstract method hoti hai (<code>default</code> aur <code>static</code> methods isse break nahi karte).</li><li><code>Predicate&lt;T&gt;.test(T)</code> filtering aur validation ke liye <code>boolean</code> return karta hai.</li><li><code>Function&lt;T, R&gt;.apply(T)</code> input <code>T</code> ko output <code>R</code> mein convert karta hai.</li><li><code>Consumer&lt;T&gt;.accept(T)</code> side effect chalata hai aur <code>void</code> return karta hai.</li><li><code>Supplier&lt;T&gt;.get()</code> bina arguments liye maange jaane par lazily value produce karta hai; <code>Function</code>s ko <code>andThen</code>/<code>compose</code> se jodein aur autoboxing bachane ke liye primitive variants (<code>IntPredicate</code>, <code>IntFunction</code>) use karein.</li></ul>
+<ul><li>Functional interface me sirf ek abstract method hota hai.</li><li>Lambda usi ek method ka kaam deta hai.</li><li><code>Predicate</code> check karta hai, <code>Function</code> badalta hai.</li><li><code>Consumer</code> sirf kaam karta hai, <code>Supplier</code> value deta hai.</li><li>Method ke naam yaad rakho: <code>test</code>, <code>apply</code>, <code>accept</code>, <code>get</code>.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../method-references/"><strong>Method references</strong></a> — Method reference (::) ek aise lambda ka shorthand hai jo sirf ek maujood method ko call karta hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>Predicate&lt;Integer&gt; pass = marks -&gt; marks &gt;= 40;</code> ke saath <code>pass.test(86)</code> aur <code>pass.test(30)</code> kya print karenge?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>true</code> aur <code>false</code>.</p></div></details>
-<ol start="2"><li><code>Function&lt;String, Integer&gt; len = text -&gt; text.length();</code> ke saath <code>len.apply(&quot;Meera&quot;)</code> kya return karega?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>5</code>.</p></div></details>
+<ol><li>Khud try karo: <code>Predicate&lt;String&gt; isLong</code> banao jo check kare ki string ki length 3 se zyada hai. <code>isLong.test(&quot;Java&quot;)</code> aur <code>isLong.test(&quot;Go&quot;)</code> print karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyPredicate.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Predicate;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyPredicate {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Predicate&lt;String&gt; isLong = s -&gt; s.length() &gt; <span class="tok-n">3</span>;
+        System.out.println(isLong.test(<span class="tok-s">&quot;Java&quot;</span>));
+        System.out.println(isLong.test(<span class="tok-s">&quot;Go&quot;</span>));
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
+false</code></pre></figure>
+<p><code>&quot;Java&quot;</code> ki length 4 hai, 3 se zyada, isliye <code>true</code>. <code>&quot;Go&quot;</code> ki length 2 hai, isliye <code>false</code>.</p></div></details>
 <aside class="fix" data-fix data-expected="true" data-why="`Predicate&lt;T&gt;` ka single abstract method `boolean test(T t)` hota hai, `apply()` nahi, isliye `isPass.apply(86)` compile nahi hota."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>Predicate&lt;Integer&gt;</code> par galat functional method call ko theek karo taaki <code>true</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>true</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>apply()</code> <code>Function</code> interface ka method hai; <code>Predicate</code> ke liye <code>isPass.test(86)</code> call karo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Predicate;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FixPredicateCall {
@@ -260,12 +260,9 @@ num=4</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Interface ko functional interface kya banata hai?</summary><div class="qa__a prose"><p>Usmein exact ek abstract method honi chahiye. Kitne bhi <code>default</code> ya <code>static</code> methods, aur <code>java.lang.Object</code> (<code>equals</code>, <code>hashCode</code>, <code>toString</code>) se match karne wale abstract methods allowed hain (jaise <code>Predicate.and</code>), aur <code>@FunctionalInterface</code> annotation compiler ko yeh rule enforce karne ke liye kehta hai.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Function ke bajaye Predicate kab chunein?</summary><div class="qa__a prose"><p>Jab aapko sirf <code>boolean</code> decision chahiye ho (<code>test</code>) tab <code>Predicate&lt;T&gt;</code> use karein, aur jab aap input ko kisi doosri value mein transform kar rahe hon (<code>apply</code>) tab <code>Function&lt;T, R&gt;</code> use karein.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Fallback values ke liye Supplier kyun zaroori hai?</summary><div class="qa__a prose"><p><code>Supplier&lt;T&gt;</code> computation ko tab tak rokta hai jab tak <code>get()</code> call na ho. <code>Optional.orElseGet(supplier)</code> jaise APIs primary value maujood hone par mehnge fallback objects banane se bachte hain.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>java.util.function mein chaar abstract method names kaun se hain?</summary><div class="qa__a prose"><p>Chaar core abstract methods hain: <code>Predicate.test(T)</code> (<code>boolean</code> deta hai), <code>Function.apply(T)</code> (<code>R</code> deta hai), <code>Consumer.accept(T)</code> (<code>void</code> deta hai), aur <code>Supplier.get()</code> (<code>T</code> deta hai).</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Char core functional interfaces yaad rakho: <code>Predicate</code> (<code>T -&gt; boolean</code>), <code>Function</code> (<code>T -&gt; R</code>), <code>Consumer</code> (<code>T -&gt; void</code>), aur <code>Supplier</code> (<code>() -&gt; T</code>).&quot;</li><li>&quot;Interface mein <code>default</code>, <code>static</code>, aur <code>java.lang.Object</code> (<code>equals</code>, <code>hashCode</code>, <code>toString</code>) se match karne wale methods kitne bhi hon, bas apna abstract method sirf ek hona chahiye.&quot;</li><li>&quot;Loops ya heavy streams mein autoboxing bachane ke liye <code>IntPredicate</code> aur <code>ToIntFunction</code> jaise primitive variants use hote hain.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>Functional interface kya hota hai?</summary><div class="qa__a prose"><p>Woh interface jisme sirf ek abstract method hota hai. Lambda usi method ka kaam deta hai.</p></div></details>
+<details class="note qa" id="hi-q2"><summary><code>Predicate</code>, <code>Function</code>, <code>Consumer</code> aur <code>Supplier</code> me kya farak hai?</summary><div class="qa__a prose"><p><code>Predicate</code> input lekar <code>boolean</code> deta hai. <code>Function</code> input ko dusri value me badalta hai. <code>Consumer</code> input lekar kuch return nahi karta. <code>Supplier</code> bina input ke value deta hai.</p></div></details>
+<details class="note qa" id="hi-q3"><summary><code>Predicate&lt;Integer&gt;</code> bade loop me slow kyu ho sakta hai?</summary><div class="qa__a prose"><p>Har <code>int</code> ko <code>Integer</code> object me badalna padta hai. Ise boxing kehte hain. Aise kaam me <code>IntPredicate</code> behtar hai.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../lambdas/"><span>Pichla</span><strong>Lambdas</strong></a><a class="pager__next" href="../method-references/"><span>Agla</span><strong>Method references</strong></a></nav>
     </div>
@@ -273,7 +270,7 @@ num=4</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 41 of 68</p>
       <p class="lede">Predicate, Function, Consumer, and Supplier are Java's standard single-abstract-method interfaces in java.util.function.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>4 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=predicate">predicate</a> <a class="tag" href="../../../search/?tag=function">function</a> <a class="tag" href="../../../search/?tag=consumer">consumer</a> <a class="tag" href="../../../search/?tag=supplier">supplier</a></li>
       </ul>
@@ -298,109 +295,67 @@ num=4</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-tracing-the-four-shapes-on-the-whiteboard">Tracing the four shapes on the whiteboard</a></li><li><a href="#en-comparing-the-four-core-interfaces">Comparing the four core interfaces</a></li><li><a href="#en-composing-functions-and-avoiding-autoboxing-with-primitive-variants">Composing <code>Function</code>s and avoiding autoboxing with primitive variants</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Imagine a form with just one blank box: &quot;do this job.&quot; Whoever fills the form writes that one job in their own way. A functional interface is that form: it has exactly one abstract method, and a lambda fills in that single box.</p>
-<p>Before Java 8, if you wanted to pass a small piece of behaviour—like &quot;check if marks are at least 40&quot; or &quot;print a user's name&quot;—you had to invent your own interface (<code>Checker</code>, <code>Transformer</code>, <code>Printer</code>) every single time. Across a real codebase, you would end up with dozens of identical one-method interfaces that cannot talk to each other.</p>
-<p>Instead of letting every developer reinvent the wheel, Java ships four core shapes in <code>java.util.function</code> (plus specialized variants like <code>BiFunction</code>, <code>UnaryOperator</code>, and primitive types) that cover almost every callback you will ever write, and APIs like Streams (ch43) and <code>Optional</code> (ch44) are built directly on top of them.</p>
+<p>Many times we want to give a method not data, but work. Like: &quot;check whether the marks pass or not.&quot; A functional interface is the type of that one work. A lambda writes that work in short form.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>An interface tells method names. A class writes the work of those methods.</li><li>A lambda is a short method, like <code>marks -&gt; marks &gt;= 40</code>. On the left of the arrow is the input, on the right is the work.</li><li><code>import</code> brings a class or interface of another package.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>A <strong>functional interface</strong> is an interface with <strong>exactly one abstract method</strong>. It can have as many <code>default</code> or <code>static</code> helper methods as it wants—and abstract methods matching public methods of <code>java.lang.Object</code> (such as <code>equals</code>, <code>hashCode</code>, or <code>toString</code>) do not count toward the limit either—as long as there is only one abstract method for a lambda to implement.</p>
-<p>In <code>java.util.function</code>, the four workhorses are:</p>
-<ul><li><code>Predicate&lt;T&gt;</code> checks a condition and returns a <code>boolean</code> through <code>test(T t)</code>.</li><li><code>Function&lt;T, R&gt;</code> takes a <code>T</code> and transforms it into an <code>R</code> through <code>apply(T t)</code>.</li><li><code>Consumer&lt;T&gt;</code> takes a <code>T</code>, performs a side effect like printing or saving, and returns nothing (<code>void</code>) through <code>accept(T t)</code>.</li><li><code>Supplier&lt;T&gt;</code> takes zero arguments and produces a <code>T</code> on demand through <code>get()</code>.</li></ul>
+<p>A functional interface is an interface in which there is only one abstract method. Abstract method means only the name is there, the work is not written. A lambda gives the work of that one method. That is why a lambda is kept in the type of a functional interface.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-tracing-the-four-shapes-on-the-whiteboard"><a href="#en-tracing-the-four-shapes-on-the-whiteboard" tabindex="-1">Tracing the four shapes on the whiteboard</a></h3>
-<p>Whenever you write a lambda, pause and ask one question: <em>what goes in, and what comes out?</em> That single question tells you which of the four interfaces the lambda binds to.</p>
-<ul><li>Nothing in, value out (<code>() -&gt; &quot;guest&quot;</code>) maps to <code>Supplier&lt;T&gt;</code>.</li><li>Value in, nothing out (<code>text -&gt; System.out.println(text)</code>) maps to <code>Consumer&lt;T&gt;</code>.</li><li>Value in, <code>boolean</code> out (<code>marks -&gt; marks &gt;= 40</code>) maps to <code>Predicate&lt;T&gt;</code>.</li><li>Value in, transformed value out (<code>text -&gt; text.length()</code>) maps to <code>Function&lt;T, R&gt;</code>.</li></ul>
-<p>Because each interface has just one abstract method, the compiler knows which method your lambda is implementing. Even when <code>Predicate</code> includes <code>default</code> methods like <code>and(...)</code>, <code>or(...)</code>, or <code>negate()</code>, those already have bodies—so <code>test(T t)</code> remains the single abstract method, and lambdas still bind cleanly:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Predicate&lt;Integer&gt; pass = marks -&gt; marks &gt;= <span class="tok-n">40</span>;
-<span class="tok-k">boolean</span> ok = pass.and(m -&gt; m &lt; <span class="tok-n">100</span>).test(<span class="tok-n">86</span>); <span class="tok-c">// true</span></code></pre></figure>
-<h3 id="en-comparing-the-four-core-interfaces"><a href="#en-comparing-the-four-core-interfaces" tabindex="-1">Comparing the four core interfaces</a></h3>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Predicate</th><th scope="col">Function</th><th scope="col">Consumer</th><th scope="col">Supplier</th></tr></thead><tbody><tr><th scope="row">Signature</th><td><code>boolean test(T)</code></td><td><code>R apply(T)</code></td><td><code>void accept(T)</code></td><td><code>T get()</code></td></tr><tr><th scope="row">Syntax</th><td><code>m -&gt; m &gt;= 40</code></td><td><code>s -&gt; s.length()</code></td><td><code>s -&gt; log(s)</code></td><td><code>() -&gt; &quot;guest&quot;</code></td></tr><tr><th scope="row">When to use</th><td>Filtering / validation</td><td>Mapping / conversion</td><td>Logging / saving</td><td>Lazy defaults / factories</td></tr><tr><th scope="row">Common pitfall</th><td>Calling <code>apply</code> instead of <code>test</code></td><td>Returning <code>void</code></td><td>Expecting a return value</td><td>Eagerly computing fallback</td></tr></tbody></table></div>
-<p>Keep custom <code>@FunctionalInterface</code> types (like a domain-specific <code>DiscountRule</code>) only when a domain-specific method name makes the call site genuinely clearer to read. For everything else, stick to the built-in <code>java.util.function</code> interfaces so your code plugs straight into Streams (ch43) and <code>Optional</code> (ch44).</p>
-<h3 id="en-composing-functions-and-avoiding-autoboxing-with-primitive-variants"><a href="#en-composing-functions-and-avoiding-autoboxing-with-primitive-variants" tabindex="-1">Composing <code>Function</code>s and avoiding autoboxing with primitive variants</a></h3>
-<p><code>Function&lt;T, R&gt;</code> includes two <code>default</code> composition methods:</p>
-<ul><li><strong><code>f.andThen(g)</code></strong> runs <code>f</code> first, then passes its result to <code>g</code> (<code>g(f(x))</code>).</li><li><strong><code>f.compose(g)</code></strong> runs <code>g</code> first, then passes its result to <code>f</code> (<code>f(g(x))</code>).</li></ul>
-<p>Beyond the four core shapes, <code>java.util.function</code> also provides two-argument and same-type variants (<code>BiFunction&lt;T, U, R&gt;</code>, <code>UnaryOperator&lt;T&gt;</code>) and <strong>primitive specializations</strong> such as <code>IntPredicate</code>, <code>IntFunction&lt;R&gt;</code>, and <code>ToIntFunction&lt;T&gt;</code>. Primitive variants take or return raw <code>int</code>, <code>long</code>, or <code>double</code> directly so tight loops and streams don't waste allocations boxing primitives into <code>Integer</code>.</p>
-<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">How does <code>Predicate&lt;String&gt;</code> differ from <code>Function&lt;String, Integer&gt;</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Both return <code>void</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>Predicate</code> returns <code>boolean</code> (a test), whereas <code>Function</code> transforms an input into a result type</button><button type="button" class="check__opt" data-check-opt><code>Predicate</code> takes zero arguments</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>Predicate&lt;T&gt;</code> defines <code>boolean test(T)</code>, while <code>Function&lt;T, R&gt;</code> defines <code>R apply(T)</code>.</span></p></aside>
+<p>In Java, four common functional interfaces are already made. They are in the <code>java.util.function</code> package:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Interface</th><th scope="col">Method</th><th scope="col">Input</th><th scope="col">Output</th></tr></thead><tbody><tr><th scope="row"><code>Predicate&lt;T&gt;</code></th><td><code>test</code></td><td>One value</td><td><code>boolean</code></td></tr><tr><th scope="row"><code>Function&lt;T, R&gt;</code></th><td><code>apply</code></td><td>One value</td><td>Another value</td></tr><tr><th scope="row"><code>Consumer&lt;T&gt;</code></th><td><code>accept</code></td><td>One value</td><td>Nothing (<code>void</code>)</td></tr><tr><th scope="row"><code>Supplier&lt;T&gt;</code></th><td><code>get</code></td><td>Nothing</td><td>One value</td></tr></tbody></table></div>
+<p><code>&lt;T&gt;</code> means: tell the type later. <code>Predicate&lt;Integer&gt;</code> means the input will be <code>Integer</code>. <code>Function&lt;String, Integer&gt;</code> means input <code>String</code>, output <code>Integer</code>.</p>
+<p>There are also ways to join work. Two <code>Predicate</code>s can be joined with <code>and</code>, <code>or</code>, <code>negate</code>. Two <code>Function</code>s can be joined with <code>andThen</code>: the first runs, then the second.</p>
+<p>One thing to note: <code>Predicate&lt;Integer&gt;</code> changes every <code>int</code> into an <code>Integer</code> object. This is called boxing. In a very large number loop, a primitive interface like <code>IntPredicate</code> is faster.</p>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">After <code>Predicate&lt;Integer&gt; isPass = marks -&gt; marks &gt;= 40;</code>, what does <code>isPass.test(30)</code> give?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>true</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>false</code></button><button type="button" class="check__opt" data-check-opt><code>30</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>test</code> runs the lambda. <code>30 &gt;= 40</code> is false, so the answer is <code>false</code>.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, use all four core functional interfaces together in one program.</p>
-<figure class="code code--runnable"><figcaption><span>PredUse.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Consumer;
+<p>Now look at the full program. All four interfaces are used one time each.</p>
+<figure class="code code--runnable"><figcaption><span>FunctionalDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Consumer;
 <span class="tok-k">import</span> java.util.function.Function;
 <span class="tok-k">import</span> java.util.function.Predicate;
 <span class="tok-k">import</span> java.util.function.Supplier;
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> PredUse {
+<span class="tok-k">public</span> <span class="tok-k">class</span> FunctionalDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// four shapes, four library interfaces</span>
-        Predicate&lt;Integer&gt; pass = marks -&gt; marks &gt;= <span class="tok-n">40</span>;
-        Function&lt;String, Integer&gt; len = text -&gt; text.length();
-        Consumer&lt;String&gt; say = text -&gt; System.out.println(text);
-        Supplier&lt;String&gt; guest = () -&gt; <span class="tok-s">&quot;guest&quot;</span>;
-        System.out.println(pass.test(<span class="tok-n">86</span>));
-        System.out.println(pass.test(<span class="tok-n">30</span>));
-        System.out.println(len.apply(<span class="tok-s">&quot;Meera&quot;</span>));
-        say.accept(guest.get());
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Predicate&lt;Integer&gt; isPass = marks -&gt; marks &gt;= <span class="tok-n">40</span>;
+        Function&lt;String, Integer&gt; length = s -&gt; s.length();
+        Consumer&lt;String&gt; show = s -&gt; System.out.println(s);
+        Supplier&lt;String&gt; fallback = () -&gt; <span class="tok-s">&quot;guest&quot;</span>;
+        System.out.println(isPass.test(<span class="tok-n">86</span>));
+        System.out.println(length.apply(<span class="tok-s">&quot;Java&quot;</span>));
+        show.accept(<span class="tok-s">&quot;Hello&quot;</span>);
+        System.out.println(fallback.get());
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
-false
-5
+4
+Hello
 guest</code></pre></figure>
-<p>Next, compose two <code>Predicate</code>s using the <code>default</code> method <code>and</code>.</p>
-<figure class="code code--runnable"><figcaption><span>PassAnd.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Predicate;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> PassAnd {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// and is default; test is still the one abstract method</span>
-        Predicate&lt;Integer&gt; pass = marks -&gt; marks &gt;= <span class="tok-n">40</span>;
-        Predicate&lt;Integer&gt; room = marks -&gt; marks &lt; <span class="tok-n">100</span>;
-        System.out.println(pass.and(room).test(<span class="tok-n">86</span>));
-        System.out.println(pass.and(room).test(<span class="tok-n">30</span>));
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
-false</code></pre></figure>
-<p>Finally, compose two <code>Function</code>s with <code>andThen</code> and <code>compose</code>, and check an <code>int</code> without boxing using <code>IntPredicate</code> and <code>IntFunction</code>.</p>
-<figure class="code code--runnable"><figcaption><span>FuncCompose.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Function;
-<span class="tok-k">import</span> java.util.function.IntFunction;
-<span class="tok-k">import</span> java.util.function.IntPredicate;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> FuncCompose {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// andThen runs left-to-right; compose runs right-to-left</span>
-        Function&lt;Integer, Integer&gt; addTwo = x -&gt; x + <span class="tok-n">2</span>;
-        Function&lt;Integer, Integer&gt; timesThree = x -&gt; x * <span class="tok-n">3</span>;
-        System.out.println(addTwo.andThen(timesThree).apply(<span class="tok-n">4</span>));
-        System.out.println(addTwo.compose(timesThree).apply(<span class="tok-n">4</span>));
-
-        <span class="tok-c">// primitive variants avoid Integer boxing</span>
-        IntPredicate isEven = n -&gt; n % <span class="tok-n">2</span> == <span class="tok-n">0</span>;
-        IntFunction&lt;String&gt; label = n -&gt; <span class="tok-s">&quot;num=&quot;</span> + n;
-        System.out.println(isEven.test(<span class="tok-n">4</span>));
-        System.out.println(label.apply(<span class="tok-n">4</span>));
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>18
-14
-true
-num=4</code></pre></figure>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p><code>pass.test(40)</code> runs <code>marks -&gt; marks &gt;= 40</code>. What boolean does it return?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>true</code>. <code>40 &gt;= 40</code> is <code>true</code>, and <code>Predicate</code> invokes <code>test(...)</code>.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What does the <code>@FunctionalInterface</code> annotation do?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Doubles runtime speed</button><button type="button" class="check__opt" data-check-opt data-correct="1">Makes the compiler fail if a second abstract method is accidentally added</button><button type="button" class="check__opt" data-check-opt>It is required for lambdas to work</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>@FunctionalInterface</code> is a compile-time safeguard ensuring the interface keeps exactly one abstract method.</span></p></aside>
+<p>What each line means:</p>
+<ul><li>The four <code>import</code> lines bring all four interfaces.</li><li><code>Predicate&lt;Integer&gt; isPass = marks -&gt; marks &gt;= 40;</code> — the checking work is made. Input is marks, output is <code>true</code> or <code>false</code>.</li><li><code>Function&lt;String, Integer&gt; length = s -&gt; s.length();</code> — the changing work is made. Input <code>String</code>, output its length.</li><li><code>Consumer&lt;String&gt; show = s -&gt; System.out.println(s);</code> — only-print work is made. Output is nothing.</li><li><code>Supplier&lt;String&gt; fallback = () -&gt; &quot;guest&quot;;</code> — the giving work is made. Input is nothing, output is <code>&quot;guest&quot;</code>. Empty <code>()</code> means no input.</li><li><code>System.out.println(isPass.test(86));</code> — <code>86 &gt;= 40</code> is true, so <code>true</code> printed.</li><li><code>System.out.println(length.apply(&quot;Java&quot;));</code> — the length of <code>&quot;Java&quot;</code> is 4, so <code>4</code> printed.</li><li><code>show.accept(&quot;Hello&quot;);</code> — <code>Hello</code> printed. <code>accept</code> returns nothing.</li><li><code>System.out.println(fallback.get());</code> — <code>get()</code> gave <code>&quot;guest&quot;</code>, that printed.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Which interface gives a value without taking input?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>Consumer</code></button><button type="button" class="check__opt" data-check-opt><code>Predicate</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>Supplier</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">The method of <code>Supplier</code> is <code>get()</code>. It takes no input, it only gives a value.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Calling <code>apply</code> on a <code>Predicate</code> or <code>test</code> on a <code>Function</code>—remember <code>Predicate</code> uses <code>test</code>, <code>Function</code> uses <code>apply</code>, <code>Consumer</code> uses <code>accept</code>, and <code>Supplier</code> uses <code>get</code>.</li><li>Giving a <code>Supplier</code> lambda a parameter; <code>get()</code> takes zero arguments, so the lambda must start with <code>()</code>.</li><li>Reaching for <code>Consumer</code> when you actually need a transformed value back—<code>accept</code> returns <code>void</code>, so use <code>Function</code> whenever the caller expects a result.</li><li>Adding a second abstract method to an interface that lambdas already target; <code>@FunctionalInterface</code> asks the compiler to catch that mistake immediately.</li></ul>
+<ul><li>Calling the wrong method, like <code>apply()</code> on a <code>Predicate</code>. The method of <code>Predicate</code> is <code>test</code>, of <code>Function</code> is <code>apply</code>.</li><li>Expecting a result from a <code>Consumer</code>. <code>accept</code> returns nothing.</li><li>Writing a lambda and not using it. A lambda only keeps the work. The work runs when you call <code>test</code>, <code>apply</code>, <code>accept</code>, or <code>get</code>.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li>A functional interface has exactly one abstract method (<code>default</code> and <code>static</code> methods do not break it).</li><li><code>Predicate&lt;T&gt;.test(T)</code> returns a <code>boolean</code> for filtering and validation.</li><li><code>Function&lt;T, R&gt;.apply(T)</code> converts an input <code>T</code> to an output <code>R</code>.</li><li><code>Consumer&lt;T&gt;.accept(T)</code> performs a side effect and returns <code>void</code>.</li><li><code>Supplier&lt;T&gt;.get()</code> takes no arguments and lazily produces a value on demand; compose <code>Function</code>s with <code>andThen</code>/<code>compose</code> and use primitive variants (<code>IntPredicate</code>, <code>IntFunction</code>) to avoid autoboxing.</li></ul>
+<ul><li>A functional interface has only one abstract method.</li><li>A lambda gives the work of that one method.</li><li><code>Predicate</code> checks, <code>Function</code> changes.</li><li><code>Consumer</code> only does work, <code>Supplier</code> gives a value.</li><li>Remember the method names: <code>test</code>, <code>apply</code>, <code>accept</code>, <code>get</code>.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../method-references/"><strong>Method References</strong></a> — A method reference (::) is shorthand for a lambda that does nothing except call one existing method.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>With <code>Predicate&lt;Integer&gt; pass = marks -&gt; marks &gt;= 40;</code>, what do <code>pass.test(86)</code> and <code>pass.test(30)</code> print?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>true</code> and <code>false</code>.</p></div></details>
-<ol start="2"><li>Given <code>Function&lt;String, Integer&gt; len = text -&gt; text.length();</code>, what does <code>len.apply(&quot;Meera&quot;)</code> return?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>5</code>.</p></div></details>
+<ol><li>Try it yourself: make a <code>Predicate&lt;String&gt; isLong</code> that checks whether the length of a string is more than 3. Print <code>isLong.test(&quot;Java&quot;)</code> and <code>isLong.test(&quot;Go&quot;)</code>.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyPredicate.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Predicate;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyPredicate {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Predicate&lt;String&gt; isLong = s -&gt; s.length() &gt; <span class="tok-n">3</span>;
+        System.out.println(isLong.test(<span class="tok-s">&quot;Java&quot;</span>));
+        System.out.println(isLong.test(<span class="tok-s">&quot;Go&quot;</span>));
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
+false</code></pre></figure>
+<p>The length of <code>&quot;Java&quot;</code> is 4, more than 3, so <code>true</code>. The length of <code>&quot;Go&quot;</code> is 2, so <code>false</code>.</p></div></details>
 <aside class="fix" data-fix data-expected="true" data-why="`Predicate&lt;T&gt;` defines `boolean test(T t)` as its single abstract method rather than `apply()`, so `isPass.apply(86)` fails to compile."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Call the right functional method on <code>Predicate&lt;Integer&gt;</code> so the program compiles and prints <code>true</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>true</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden><code>apply()</code> belongs to <code>Function</code>; call <code>isPass.test(86)</code> on a <code>Predicate</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.function.Predicate;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> FixPredicateCall {
@@ -410,12 +365,9 @@ num=4</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>What makes an interface a functional interface?</summary><div class="qa__a prose"><p>It must declare exactly one abstract method. Any number of <code>default</code> or <code>static</code> methods—plus abstract methods matching <code>java.lang.Object</code> (<code>equals</code>, <code>hashCode</code>, <code>toString</code>)—are allowed (for example, <code>Predicate.and</code>), and annotating with <code>@FunctionalInterface</code> asks the compiler to enforce this rule.</p></div></details>
-<details class="note qa" id="en-q2"><summary>When do you choose Predicate over Function?</summary><div class="qa__a prose"><p>Use <code>Predicate&lt;T&gt;</code> when you only need a <code>boolean</code> decision (<code>test</code>), and <code>Function&lt;T, R&gt;</code> when you transform an input into another value (<code>apply</code>).</p></div></details>
-<details class="note qa" id="en-q3"><summary>Why does Supplier matter for fallback values?</summary><div class="qa__a prose"><p><code>Supplier&lt;T&gt;</code> defers computation until <code>get()</code> is actually called. APIs like <code>Optional.orElseGet(supplier)</code> avoid constructing expensive fallback objects when the primary value is already present.</p></div></details>
-<details class="note qa" id="en-q4"><summary>What are the four abstract method names in java.util.function?</summary><div class="qa__a prose"><p>The four core abstract methods are <code>Predicate.test(T)</code> (returns <code>boolean</code>), <code>Function.apply(T)</code> (returns <code>R</code>), <code>Consumer.accept(T)</code> (returns <code>void</code>), and <code>Supplier.get()</code> (returns <code>T</code>).</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;The four core <code>java.util.function</code> shapes are <code>Predicate&lt;T&gt;</code> (<code>T -&gt; boolean</code>), <code>Function&lt;T, R&gt;</code> (<code>T -&gt; R</code>), <code>Consumer&lt;T&gt;</code> (<code>T -&gt; void</code>), and <code>Supplier&lt;T&gt;</code> (<code>() -&gt; T</code>).&quot;</li><li>&quot;<code>default</code> and <code>static</code> methods on an interface—plus methods matching <code>java.lang.Object</code>—do not count against the single-abstract-method rule.&quot;</li><li>&quot;Use primitive specializations like <code>IntPredicate</code> or <code>ToIntFunction</code> on hot paths to avoid autoboxing overhead.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>What is a functional interface?</summary><div class="qa__a prose"><p>An interface in which there is only one abstract method. A lambda gives the work of that method.</p></div></details>
+<details class="note qa" id="en-q2"><summary>What is the difference between <code>Predicate</code>, <code>Function</code>, <code>Consumer</code>, and <code>Supplier</code>?</summary><div class="qa__a prose"><p><code>Predicate</code> takes input and gives <code>boolean</code>. <code>Function</code> changes input into another value. <code>Consumer</code> takes input and returns nothing. <code>Supplier</code> gives a value without input.</p></div></details>
+<details class="note qa" id="en-q3"><summary>Why can <code>Predicate&lt;Integer&gt;</code> be slow in a large loop?</summary><div class="qa__a prose"><p>Every <code>int</code> has to be changed into an <code>Integer</code> object. This is called boxing. In such work, <code>IntPredicate</code> is better.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../lambdas/"><span>Previous</span><strong>Lambdas</strong></a><a class="pager__next" href="../method-references/"><span>Next</span><strong>Method References</strong></a></nav>
     </div>
@@ -444,6 +396,6 @@ num=4</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>
