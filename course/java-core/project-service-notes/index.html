@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,50 @@
     </div>
       <h1><span class="lang-hi">Project: Service notes</span><span class="lang-en">Project: Service notes</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">Do thread counter badhate hain. synchronized ginti bachata hai, join print ko rokta hai.</span><span class="lang-en">Two threads increase the counter. synchronized saves the count, join holds the print.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">Dono thread 10000-10000 baar jodein aur synchronized ho, to total kitna?</span><span class="lang-en">Both threads add 10000 times each and there is synchronized, so what is the total?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">20000 se kam ho sakta hai</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">Pakka 20000</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">10000</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">It can be less than 20000</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">Fixed 20000</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">10000</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">synchronized ek time par ek thread ko andar deta hai. Koi ginti nahi khoti, total 20000.</span>
+          <span class="lang-en">synchronized gives one thread inside at one time. No count is lost; the total is 20000.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-project-service-notes" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Service Notes: join Ke Baad Print</span><span class="lang-en">Service Notes: Print After join</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code>Files.writeString(file, <span class="tok-s">&quot;Meera,40&quot;</span>);</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>System.out.println(Files.readString(file));</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>first.start(); second.start();</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>first.join(); second.join();</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>System.out.println(counter.total());</code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-project-service-notes","kind":"array","steps":[{"line":1,"items":["file","Meera,40"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"file","1":"likha"},"hi":"Note file me likha gaya: Meera,40.","en":"The note was written in the file: Meera,40."},{"line":2,"items":["Meera,40"],"active":[0],"done":[],"dim":[],"pointers":{"0":"wapas padha"},"hi":"File padh kar wahi wapas aaya. Round-trip sahi hai.","en":"Reading the file, the same came back. The round-trip is right."},{"line":3,"items":["thread 1","thread 2","total"],"active":[0,1],"done":[],"dim":[2],"pointers":{"0":"10000 baar","1":"10000 baar"},"hi":"Dono thread chale. Har ek 10000 baar jodega.","en":"Both threads ran. Each will add 10000 times."},{"line":4,"items":["thread 1 done","thread 2 done"],"active":[],"done":[0,1],"dim":[],"pointers":{"0":"join","1":"join"},"hi":"main ruka raha, jab tak dono khatam na ho jayein.","en":"main waited, until both finish."},{"line":5,"items":["total=20000"],"active":[0],"done":[],"dim":[],"pointers":{"0":"print"},"hi":"Total print hua: 20000. Ek bhi ginti nahi khoyi.","en":"The total printed: 20000. Not even one count was lost."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 56 of 68</p>
       <p class="lede">Record file mein likha jata hai aur wapas padha jata hai. Do threads ek locked counter mein jodti hain. Print tab hota hai jab dono khatam ho jaayein.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=records">records</a> <a class="tag" href="../../../search/?tag=files">files</a> <a class="tag" href="../../../search/?tag=threads">threads</a></li>
       </ul>
@@ -148,125 +187,99 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-record-ko-relative-file-mein-likhna-aur-wapas-padhna">Record ko relative file mein likhna aur wapas padhna</a></li><li><a href="#hi-shared-counter-ko-lock-karna-aur-join-se-intezaar-karna">Shared counter ko lock karna aur <code>join</code> se intezaar karna</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-sab-mila-kar-ek-service-flow-kaise-banta-hai">Sab mila kar ek service flow kaise banta hai</a></li><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Service counter par teen cheezein ek saath chalti hain: graahak ka card, register mein entry, aur do karmchariyon ke beech ginati ka hisaab. Yeh project bhi wahi counter hai: <code>record</code> card hai, file register hai, aur do threads ginati ko bina gadbad ke badhate hain.</p>
-<p>Asli backend services mein koi ek feature akela kaam nahi karta. Ek hi request mein aap incoming data ko immutable <code>record</code> mein rakhte ho, <code>Files</code> se disk par ek line save karte ho, aur ek shared counter badhate ho jise multiple threads access kar rahi hoti hain—bina kisi race condition ke aur bina kisi aise absolute file path ke jo sirf aapke laptop par chale. Yeh mini-project teeno cheezon ko ek saath jodd kar dikhata hai.</p>
+<p>Asli kaam me ek feature akela nahi chalta. Data record me rakho, file me save karo, wapas padho, aur do thread ek hi counter badhayein to ginti galat na ho. Yeh project teeno ko ek saath jodta hai.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li>Record sirf data rakhta hai. Value badalti nahi.</li><li><code>Files.writeString</code> file me text likhta hai. <code>Files.readString</code> file se text padhta hai.</li><li>Thread matlab kaam ka alag raasta. Do thread ek saath chal sakte hain.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p>Yeh project teen building blocks ko ek service story ke chhote, saaf programs mein milata hai: ek immutable <code>Note</code> record (<code>name</code> aur <code>fee</code>) jise compact constructor validate karta hai, ek relative file round-trip (<code>Path.of(&quot;notes.txt&quot;)</code>) jo <code>note.name() + &quot;,&quot; + note.fee()</code> likhkar wapas padhta hai, aur ek <code>Desk</code> counter jise do threads notes process karte waqt <code>synchronized</code> lock ke andar badhati hain. Main thread <code>desk.total()</code> print karne se pehle dono threads par <code>join()</code> call karta hai taaki note count hamesha <code>2</code> hi aaye.</p>
+<p>Yeh project teen kaam karta hai. Pehla, <code>Note</code> record ko file me likh kar wapas padhna. Dusra, do thread se ek counter me <code>10000 + 10000</code> jodna. Teesra, dono thread khatam hone ke baad hi total print karna.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-record-ko-relative-file-mein-likhna-aur-wapas-padhna"><a href="#hi-record-ko-relative-file-mein-likhna-aur-wapas-padhna" tabindex="-1">Record ko relative file mein likhna aur wapas padhna</a></h3>
-<p><code>record Note(String name, int fee)</code> hamara immutable data carrier hai. Jab aap <code>new Note(&quot;Meera&quot;, 40)</code> banate ho, to <code>note.name()</code> <code>&quot;Meera&quot;</code> deta hai aur <code>note.toString()</code> <code>Note[name=Meera, fee=40]</code> print karta hai. Ismein koi setters nahi hote—agar baad mein fee badalni ho, to purana object mutate karne ke bajaye naya <code>Note</code> banaya jaata hai.</p>
-<p>Note save karne ke liye <code>Files.writeString(Path.of(&quot;notes.txt&quot;), note.name() + &quot;,&quot; + note.fee() + &quot;\n&quot;)</code> current working directory mein <code>&quot;Meera,40\n&quot;</code> likh deta hai. Humne <code>/Users/...</code> jaisa absolute path kyun nahi liya? Kyunki absolute path kisi teammate ki machine ya CI server par turant fail ho jaata hai. <code>writeString</code> aur <code>readString</code> dono file ko andar se khud kholkar band kar dete hain, isliye ek chhoti line ke liye <code>BufferedReader</code> ya <code>close()</code> likhne ki zaroorat nahi—bas <code>main</code> par <code>throws Exception</code> laga do taaki checked <code>IOException</code> handle ho jaaye. Dhyan dena ki <code>System.out.print</code> <code>&quot;Meera,40\n&quot;</code> ko bina extra blank line jode print karta hai, aur <code>System.out.println(note)</code> uske theek neeche record print kar deta hai.</p>
-<h3 id="hi-shared-counter-ko-lock-karna-aur-join-se-intezaar-karna"><a href="#hi-shared-counter-ko-lock-karna-aur-join-se-intezaar-karna" tabindex="-1">Shared counter ko lock karna aur <code>join</code> se intezaar karna</a></h3>
-<p>Doosre program mein do worker threads ek hi <code>Desk</code> object par ek-ek <code>Note</code> record karti hain (<code>desk.record(...)</code>). <code>Desk</code> ke andar <code>synchronized void record(...)</code> <code>total = total + 1</code> karta hai taaki processed notes count hon. Yahan <code>synchronized</code> lagana itna zaroori kyun hai? Kyunki bytecode mein <code>total = total + 1</code> ek step nahi, teen steps hain: <code>total</code> padho, <code>1</code> jodo, aur wapas likho. Agar <code>desk</code> par lock na ho, to dono threads ek hi waqt par <code>0</code> padhengi aur dono <code>1</code> likhkar ek update kha jaayengi!</p>
-<p><code>a.start()</code> aur <code>b.start()</code> sirf threads ko schedule karte hain—agar <code>main</code> intezaar na kare, to woh aage badhkar <code>0</code> ya <code>1</code> print kar sakta hai. <code>a.join()</code> aur <code>b.join()</code> <code>main</code> ko tab tak rokte hain jab tak dono threads <code>record()</code> poora na kar lein, isliye <code>desk.total()</code> pakka <code>2</code> print karta hai. File persistence aur concurrent note counter ko alag chhote programs mein rakhne se har responsibility saaf aur samajhne mein aasaan rehti hai.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">record</th><th scope="col">file</th><th scope="col">synchronized desk</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Naam aur fee, immutable</td><td>Disk pe naam</td><td>Counter jise do threads update karein</td></tr><tr><th scope="row">Syntax</th><td><code>record Note(String name, int fee)</code></td><td><code>Files.writeString</code> aur <code>readString</code></td><td><code>synchronized void record(...)</code></td></tr><tr><th scope="row">Kab use karo</th><td>Note jo print aur compare karo</td><td>Line jo method ke baad bhi rahe</td><td>Do <code>record</code> calls jo dono ginen</td></tr><tr><th scope="row">Speed ya memory</th><td>Ek chhota object</td><td>Ek line ke bytes</td><td>Ek lock, desk</td></tr><tr><th scope="row">Common pitfall</th><td>Setter dhoondhna</td><td>Absolute path</td><td>join se pehle total print karna</td></tr></tbody></table></div>
-<p>Har tool apni jagah bilkul fit baithta hai: <code>record</code> immutable data rakhta hai, <code>Files</code> ek-line ki I/O sambhalta hai, aur <code>synchronized</code> method ek shared <code>int</code> ko bachata hai (ek akela integer ke liye <code>ConcurrentHashMap</code> lagana faltu complexity hoti).</p>
+<p>Record file me seedha nahi jata. Pehle use ek line ka text banao, jaise <code>Meera,40</code>. Phir <code>Files.writeString</code> se likho aur <code>Files.readString</code> se wapas padho. Jo likha wahi wapas aaye to samjho save aur read dono sahi hain. Ise round-trip kehte hain.</p>
+<p>File ka raasta apne laptop wala pakka raasta mat likho. Woh dusri machine par nahi chalega. Yahan <code>Files.createTempFile</code> se asthayi file bani hai. Asthayi matlab kuch der ke liye. Kaam ke baad <code>Files.deleteIfExists</code> se hata di.</p>
+<p>Counter me <code>total++</code> ek kaam nahi, teen kaam hain: value padho, ek jodo, wapas rakho. Do thread ek saath yeh karein to ek ka joda hua dusra mita sakta hai. Total <code>20000</code> se kam aa sakta hai. Isi gadbad ko race condition kehte hain.</p>
+<p><code>synchronized</code> is gadbad ko rokta hai. Ek time par sirf ek thread <code>add()</code> ke andar jayega. Dusra bahar rukega. Ginti har baar sahi aayegi.</p>
+<p><code>start()</code> thread ko chalata hai, lekin <code>main</code> rukta nahi, aage badh jata hai. Print se pehle <code>join()</code> lagao. <code>join()</code> ka matlab hai: is thread ke khatam hone tak ruko. Dono par <code>join()</code> lagane ke baad hi total pakka hai.</p>
+<p>Note dhundhne par <code>Optional&lt;Note&gt;</code> return karna bhi isi project ka hissa hai. <code>Optional</code> matlab value mile ya na mile, dono haal saaf dikhte hain. Caller ko dono haal sambhalne padte hain, <code>null</code> par crash nahi hota.</p>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Service Notes project mein <code>Note</code> ko <code>record</code> aur <code>NoteFilter</code> ko <code>sealed interface</code> banane ka kya fayda hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Disk size zero ho jata hai</button><button type="button" class="check__opt" data-check-opt data-correct="1">Note immutable rehta hai aur <code>switch</code> mein har filter case compile time par check ho jata hai</button><button type="button" class="check__opt" data-check-opt>Network calls tez ho jati hain</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>record</code> immutable data deta hai aur <code>sealed</code> hierarchy <code>switch</code> exhaustiveness ki guarantee deti hai.</span></p></aside>
+<div class="table-wrap"><table><thead><tr><th scope="col">Kaam</th><th scope="col">Kaise hota hai</th><th scope="col">Kyu</th></tr></thead><tbody><tr><th scope="row">Note save karna</th><td><code>Files.writeString</code> se ek line likhte hain</td><td>File me text jata hai</td></tr><tr><th scope="row">Note wapas padhna</th><td><code>Files.readString</code> se padhte hain</td><td>Round-trip check hota hai</td></tr><tr><th scope="row">Ginti</th><td><code>synchronized add()</code></td><td>Ek time par ek thread, ginti nahi khoti</td></tr><tr><th scope="row">Thread ka wait</th><td>Dono par <code>join()</code></td><td>Print se pehle dono thread khatam hote hain</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<h3 id="hi-sab-mila-kar-ek-service-flow-kaise-banta-hai"><a href="#hi-sab-mila-kar-ek-service-flow-kaise-banta-hai" tabindex="-1">Sab mila kar ek service flow kaise banta hai</a></h3>
-<p>Neeche ke dono programs ek hi chhoti backend service ke do layers hain:</p>
-<ol><li><strong>Data + storage (<code>ServiceNotes</code>):</strong> immutable <code>record</code> mein note banata hai aur <code>Files.writeString</code> / <code>Files.readString</code> se disk par save aur read karta hai.</li><li><strong>Concurrency guard (counter):</strong> shared request count ko <code>synchronized</code> method mein protect karta hai taaki do worker threads ke writes kabhi ek-doosre ko overwrite na karein.</li></ol>
-<p>Pehle file aur record, phir counter. Output dekhne se pehle khud trace karo.</p>
-<figure class="code code--runnable"><figcaption><span>ServiceNotes.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
-<span class="tok-k">import</span> java.nio.file.Files;
+<p>Ab poora program dekho. Pehle file se <code>Meera,40</code> wapas aaya, phir total <code>20000</code> print hua. Har baar yahi output aayega.</p>
+<figure class="code code--runnable"><figcaption><span>ServiceNotes.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ServiceNotes {
+    <span class="tok-k">record</span> Note(String name, <span class="tok-k">int</span> fee) {
+    }
+
+    <span class="tok-k">static</span> <span class="tok-k">class</span> Counter {
+        <span class="tok-k">private</span> <span class="tok-k">int</span> total;
+
+        <span class="tok-k">synchronized</span> <span class="tok-k">void</span> add() {
+            total++;
+        }
+
+        <span class="tok-k">int</span> total() {
+            <span class="tok-k">return</span> total;
+        }
+    }
+
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        <span class="tok-c">// the note (name and fee) goes to disk, the record stays in memory</span>
+        <span class="tok-c">// pehle file round-trip, phir synchronized ginti</span>
         Note note = <span class="tok-k">new</span> Note(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">40</span>);
-        Path path = Path.of(<span class="tok-s">&quot;notes.txt&quot;</span>);
-        Files.writeString(path, note.name() + <span class="tok-s">&quot;,&quot;</span> + note.fee() + <span class="tok-s">&quot;\n&quot;</span>, StandardCharsets.UTF_8);
-        System.out.print(Files.readString(path, StandardCharsets.UTF_8));
-        System.out.println(note);
-    }
-}
+        Path file = Files.createTempFile(<span class="tok-s">&quot;notes-&quot;</span>, <span class="tok-s">&quot;.txt&quot;</span>);
+        Files.writeString(file, note.name() + <span class="tok-s">&quot;,&quot;</span> + note.fee());
+        System.out.println(Files.readString(file));
+        Files.deleteIfExists(file);
 
-<span class="tok-k">record</span> Note(String name, <span class="tok-k">int</span> fee) {
-    Note {
-        <span class="tok-k">if</span> (name == <span class="tok-l">null</span> || name.isBlank()) {
-            <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;name cannot be blank&quot;</span>);
-        }
-        <span class="tok-k">if</span> (fee &lt; <span class="tok-n">0</span>) {
-            <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;fee cannot be negative&quot;</span>);
-        }
+        Counter counter = <span class="tok-k">new</span> Counter();
+        Thread first = <span class="tok-k">new</span> Thread(() -&gt; {
+            <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">10000</span>; i++) {
+                counter.add();
+            }
+        });
+        Thread second = <span class="tok-k">new</span> Thread(() -&gt; {
+            <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">10000</span>; i++) {
+                counter.add();
+            }
+        });
+        first.start();
+        second.start();
+        first.join();
+        second.join();
+        System.out.println(counter.total());
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera,40
-Note[name=Meera, fee=40]</code></pre></figure>
-<figure class="code code--runnable"><figcaption><span>NoteCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NoteCount {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        <span class="tok-c">// two threads each record one processed note; both finish before print</span>
-        Desk desk = <span class="tok-k">new</span> Desk();
-        Thread a = <span class="tok-k">new</span> Thread(() -&gt; desk.<span class="tok-k">record</span>(<span class="tok-k">new</span> Note(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">40</span>)));
-        Thread b = <span class="tok-k">new</span> Thread(() -&gt; desk.<span class="tok-k">record</span>(<span class="tok-k">new</span> Note(<span class="tok-s">&quot;Raj&quot;</span>, <span class="tok-n">60</span>)));
-        a.start();
-        b.start();
-        a.join();
-        b.join();
-        System.out.println(desk.total());
-    }
-
-    <span class="tok-k">record</span> Note(String name, <span class="tok-k">int</span> fee) {
-        Note {
-            <span class="tok-k">if</span> (name == <span class="tok-l">null</span> || name.isBlank()) {
-                <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;name cannot be blank&quot;</span>);
-            }
-            <span class="tok-k">if</span> (fee &lt; <span class="tok-n">0</span>) {
-                <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;fee cannot be negative&quot;</span>);
-            }
-        }
-    }
-}
-
-<span class="tok-k">class</span> Desk {
-    <span class="tok-k">private</span> <span class="tok-k">int</span> total;
-    <span class="tok-k">synchronized</span> <span class="tok-k">void</span> <span class="tok-k">record</span>(NoteCount.Note note) { total = total + <span class="tok-n">1</span>; }
-    <span class="tok-k">int</span> total() { <span class="tok-k">return</span> total; }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
-<p>Ab verify karo ki compact constructor galat input (<code>null</code>, negative fee) ko disk par save hone se pehle hi reject kar deta hai.</p>
-<figure class="code code--runnable"><figcaption><span>InvalidNoteDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InvalidNoteDemo {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// compact constructor blocks null/blank name and negative fee</span>
-        <span class="tok-k">try</span> {
-            <span class="tok-k">new</span> Note(<span class="tok-l">null</span>, -<span class="tok-n">500</span>);
-        } <span class="tok-k">catch</span> (IllegalArgumentException e) {
-            System.out.println(<span class="tok-s">&quot;Rejected: &quot;</span> + e.getMessage());
-        }
-    }
-
-    <span class="tok-k">record</span> Note(String name, <span class="tok-k">int</span> fee) {
-        Note {
-            <span class="tok-k">if</span> (name == <span class="tok-l">null</span> || name.isBlank()) {
-                <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;name cannot be blank&quot;</span>);
-            }
-            <span class="tok-k">if</span> (fee &lt; <span class="tok-n">0</span>) {
-                <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;fee cannot be negative&quot;</span>);
-            }
-        }
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Rejected: name cannot be blank</code></pre></figure>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p>Do threads ek desk pe <code>synchronized record</code> call karti hain, phir dono join hoti hain. <code>total()</code> kya hai?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>2</code>. Har <code>record</code> call desk ke lock ke andar field ko ek se badhata hai taaki koi update miss na ho, aur <code>join</code> ensure karta hai ki <code>main</code> dono threads ke khatam hone ke baad hi print kare.</p></div></details>
+20000</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>import java.nio.file.Files;</code> aur <code>import java.nio.file.Path;</code> — file wali class mangayi.</li><li><code>record Note(String name, int fee) {</code> — note ka data. Naam aur fee, value badlegi nahi.</li><li><code>static class Counter {</code> — ginti rakhne wali class.</li><li><code>private int total;</code> — total bahar se seedha nahi badlega.</li><li><code>synchronized void add() { total++; }</code> — ek time par ek hi thread andar jayega. Ginti galat nahi hogi.</li><li><code>Note note = new Note(&quot;Meera&quot;, 40);</code> — note bana.</li><li><code>Path file = Files.createTempFile(&quot;notes-&quot;, &quot;.txt&quot;);</code> — asthayi file bani.</li><li><code>Files.writeString(file, note.name() + &quot;,&quot; + note.fee());</code> — file me <code>Meera,40</code> likha gaya.</li><li><code>System.out.println(Files.readString(file));</code> — file padh kar <code>Meera,40</code> print hua.</li><li><code>Files.deleteIfExists(file);</code> — asthayi file hat gayi.</li><li><code>Thread first = new Thread(() -&gt; { ... });</code> — pehla thread bana. Woh <code>10000</code> baar <code>counter.add()</code> karega.</li><li><code>Thread second = new Thread(() -&gt; { ... });</code> — dusra thread bhi <code>10000</code> baar jodega.</li><li><code>first.start(); second.start();</code> — dono thread chale. <code>main</code> aage badh gaya.</li><li><code>first.join(); second.join();</code> — <code>main</code> ruka, jab tak dono khatam na ho jayein.</li><li><code>System.out.println(counter.total());</code> — total <code>20000</code> print hua. <code>10000 + 10000</code>, ek bhi ginti nahi khoyi.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Service Notes mein notes search karte waqt <code>Optional&lt;Note&gt;</code> return karne ka kya matlab hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Search hamesha exception throw karega</button><button type="button" class="check__opt" data-check-opt data-correct="1">Caller ko explicit roop se &quot;note mila ya nahi mila&quot; handle karna padta hai, <code>null</code> crash se bachkar</button><button type="button" class="check__opt" data-check-opt>Ek se zyada notes return hote hain</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>Optional</code> missing result ko type system mein dikhata hai taaki caller <code>NullPointerException</code> se bache.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li><code>Note</code> mein setter lagane ki koshish karna—records immutable hote hain, isliye value badalne par naya <code>Note</code> banao.</li><li><code>a.join()</code> aur <code>b.join()</code> se pehle hi <code>desk.total()</code> print kar dena, jisse worker threads ke saath race hokar <code>0</code> ya <code>1</code> print ho sakta hai.</li><li>Bina <code>synchronized</code> ke multiple threads se shared <code>int</code> badhana, jisme dono threads ek hi value padhkar ek doosre ka update overwrite kar deti hain.</li><li>Relative <code>Path.of(&quot;notes.txt&quot;)</code> ke bajaye hardcoded absolute path use karna.</li><li>Jab file mein pehle se <code>\n</code> likha ho tab <code>Files.readString(path)</code> par <code>println</code> call karna, jisse ek extra khaali line print hoti hai.</li></ul>
+<ul><li><code>join()</code> na lagana. <code>main</code> aage badh kar aadha total print kar dega.</li><li><code>synchronized</code> na lagana. Do thread ek dusre ki ginti mita denge, total kam aayega.</li><li>Apne laptop ka pakka file raasta likhna. Dusri machine par file nahi milegi.</li><li>Thread ko <code>run()</code> se chalana. <code>run()</code> normal method hai, naya thread nahi banta. <code>start()</code> use karo.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>Note[name=Meera, fee=40]</code> record ke generated <code>toString()</code> se aata hai, aur <code>note.name()</code> <code>&quot;Meera&quot;</code> deta hai.</li><li><code>Files.writeString</code> aur <code>Files.readString</code> relative path par file I/O saaf tareeke se karte hain bina koi stream khula chhode.</li><li><code>synchronized void record(...)</code> shared <code>Desk</code> ko lock karta hai taaki do concurrent increments kabhi ek na hon.</li><li><code>a.join()</code> aur <code>b.join()</code> <code>main</code> ko dono threads ke khatam hone tak rokte hain, jisse pakka <code>2</code> print hota hai.</li><li>File round-trip aur threaded counter ko alag chhote programs mein rakhne se har example ek responsibility par focused rehta hai: disk I/O vs. thread synchronization.</li></ul>
+<ul><li>Record ko text bana kar file me likho, wapas padh kar check karo.</li><li>File ka raasta machine par nirbhar na rakho.</li><li><code>total++</code> teen kaam hain. Do thread se race condition hoti hai.</li><li><code>synchronized</code> ek time par ek thread ko andar deta hai.</li><li>Print se pehle dono thread par <code>join()</code> lagao.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../strategy/"><strong>Strategy</strong></a> — Strategy pattern interchangeable rules ko ek interface ke peeche rakhta hai taaki callers if-else chains edit kiye bina reference badal kar behavior swap karein.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>new Note(&quot;Meera&quot;, 40)</code> <code>&quot;Meera,40\n&quot;</code> ke roop mein likha jata hai, <code>readString</code> se wapas padha jata hai, <code>print</code> se, phir record print hota hai. Do lines kya hain?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>Meera,40</code>, phir <code>Note[name=Meera, fee=40]</code>. <code>writeString</code> naam, fee, aur newline store karta hai, <code>print</code> bina extra blank line ke use likhta hai, aur <code>println(note)</code> record ka generated <code>toString()</code> print karta hai.</p></div></details>
-<ol start="2"><li>Do threads <code>desk.record(...)</code> se do notes record karti hain, dono start aur join hoti hain, aur <code>total()</code> print hota hai. Number kya hai? Method synchronized kyun hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>2</code>. Har call ek jodti hai, <code>synchronized</code> poore read-modify-write ke liye desk ka lock pakadta hai taaki updates khoye na jaayein, aur <code>join</code> ensure karta hai ki <code>main</code> dono threads ke baad hi print kare.</p></div></details>
+<ol><li>Khud try karo: <code>Note</code> record me apna naam aur fee rakho. File me likho, wapas padh kar print karo, file hata do.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyServiceNotes.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.file.Files;
+<span class="tok-k">import</span> java.nio.file.Path;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyServiceNotes {
+    <span class="tok-k">record</span> Note(String name, <span class="tok-k">int</span> fee) {
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
+        <span class="tok-c">// khud try: note file me likh kar wapas padho</span>
+        Note note = <span class="tok-k">new</span> Note(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-n">50</span>);
+        Path file = Files.createTempFile(<span class="tok-s">&quot;notes-&quot;</span>, <span class="tok-s">&quot;.txt&quot;</span>);
+        Files.writeString(file, note.name() + <span class="tok-s">&quot;,&quot;</span> + note.fee());
+        System.out.println(Files.readString(file));
+        Files.deleteIfExists(file);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Ravi,50</code></pre></figure>
+<p>Jo likha wahi wapas aaya: <code>Ravi,50</code>. Save aur read dono sahi hain.</p></div></details>
 <aside class="fix" data-fix data-expected="Meera,40" data-why="`start()` sirf thread schedule karta hai; bina `join()` ke `main` aage badh kar khaali file padh leta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Background <code>saver</code> thread ke file likhne se pehle <code>main</code> ke padh lene wali race theek karo taaki <code>Meera,40</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>Meera,40</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>saver.start();</code> ke turant baad <code>saver.join();</code> lagao taaki file read tabhi chale jab write poora ho jaaye.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 
@@ -289,13 +302,9 @@ Note[name=Meera, fee=40]</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Note record kyun hai?</summary><div class="qa__a prose"><p>Yeh naam aur fee carry karta hai aur banne ke baad badalna nahi chahiye. Compiler constructor, <code>name()</code>, <code>fee()</code>, <code>equals</code>, <code>hashCode</code>, aur <code>toString</code> (<code>Note[name=Meera, fee=40]</code>) khud likhta hai. Mutable bean hota to memory aur disk file aapas mein alag ho sakte the.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>File round-trip kya sabit karta hai?</summary><div class="qa__a prose"><p>Yeh sabit karta hai ki naam disk par likhkar wapas sahi salamat padha gaya: <code>readString</code> wahi characters deta hai jo <code>writeString</code> ne store kiye the, <code>\n</code> ke saath, aur relative <code>Path</code> har machine par chalta hai.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Print se pehle threads join kyun hoti hain?</summary><div class="qa__a prose"><p><code>start()</code> tabhi return kar deta hai jab thread schedule ho jaati hai, <code>record()</code> khatam hone par nahi. Bina <code>join()</code> ke <code>main</code> worker threads ke poora hone se pehle hi <code>0</code> ya <code>1</code> print kar sakta hai.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>ConcurrentHashMap nahi, synchronized kyun?</summary><div class="qa__a prose"><p>Shared state sirf ek akela <code>int</code> counter hai, key-value map nahi. Ek field par read-modify-write ko protect karne ke liye <code>Desk</code> par <code>synchronized</code> method sabse seedha aur sahi tool hai.</p></div></details>
-<details class="note qa" id="hi-q5"><summary>File persistence aur concurrent counting ko alag chhote programs mein kyun rakha hai?</summary><div class="qa__a prose"><p>Isliye nahi ki <code>join()</code> ke baad output interleave ho jaata—<code>main</code> dono threads ke khatam hone ka wait karta hai, isliye sequential output deterministic hota hai. Alag rakhne se har runnable example ek responsibility par focused rehta hai: disk I/O vs. thread synchronization.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Immutable payloads ke liye <code>record</code>, safe IDs/counters ke liye <code>AtomicInteger</code>, aur clean branching ke liye <code>switch</code> expression modern Java service ka core combo hai.&quot;</li><li>&quot;Compact constructor mein validation rakhne se invalid data service ke andar ghusne se pehle hi ruk jaata hai.&quot;</li><li>&quot;<code>Files</code> API ke saath persistence ko business rules se alag rakhna code ko clean banata hai.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>Total har baar <code>20000</code> hi kyu aata hai?</summary><div class="qa__a prose"><p><code>synchronized</code> ek time par ek thread ko <code>add()</code> me deta hai, isliye koi ginti nahi khoti. Aur <code>join()</code> ke baad hi print hota hai.</p></div></details>
+<details class="note qa" id="hi-q2"><summary><code>join()</code> na lagayein to kya hoga?</summary><div class="qa__a prose"><p><code>main</code> aage badh jayega aur aadha total print ho sakta hai, kyunki thread abhi chal rahe honge.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>File me likh kar wapas kyu padha?</summary><div class="qa__a prose"><p>Check karne ke liye ki jo save hua wahi wapas aata hai. Ise round-trip kehte hain.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../sealed-classes/"><span>Pichla</span><strong>Sealed classes</strong></a><a class="pager__next" href="../strategy/"><span>Agla</span><strong>Strategy</strong></a></nav>
     </div>
@@ -303,7 +312,7 @@ Note[name=Meera, fee=40]</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 56 of 68</p>
       <p class="lede">A record is written to a file and read back. Two threads add to one locked counter. The print waits until both have finished.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=records">records</a> <a class="tag" href="../../../search/?tag=files">files</a> <a class="tag" href="../../../search/?tag=threads">threads</a></li>
       </ul>
@@ -328,125 +337,99 @@ Note[name=Meera, fee=40]</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-writing-the-record-to-a-relative-file">Writing the record to a relative file</a></li><li><a href="#en-locking-the-shared-counter-and-waiting-with-join">Locking the shared counter and waiting with <code>join</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-how-the-pieces-form-one-service-flow">How the pieces form one service flow</a></li><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>At a service counter three things run together: the customer's card, the register entry, and a count shared between two clerks. This project is that counter: a <code>record</code> is the card, a file is the register, and two threads raise the count without corrupting it.</p>
-<p>Real backend services rarely use just one Java feature in isolation. A single request might wrap incoming data in an immutable <code>record</code>, persist a line to disk with <code>Files</code>, and bump a shared counter accessed by multiple threads—without losing updates to a race condition or hardcoding a laptop-specific file path. Putting all three pieces together here shows how they fit cleanly without stepping on each other.</p>
+<p>In real work, one feature does not run alone. Keep data in a record, save it in a file, read it back, and if two threads increase one counter, the count should not go wrong. This project joins all three together.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>A record only holds data. The value does not change.</li><li><code>Files.writeString</code> writes text in a file. <code>Files.readString</code> reads text from a file.</li><li>Thread means a separate path of work. Two threads can run together.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>This mini-project combines three building blocks into one service story across small, focused programs: an immutable <code>Note</code> record (<code>name</code> and <code>fee</code>) validated by a compact constructor, a relative file round-trip (<code>Path.of(&quot;notes.txt&quot;)</code>) that writes <code>note.name() + &quot;,&quot; + note.fee()</code> and reads it back, and a <code>Desk</code> counter incremented concurrently by two threads as each note is processed under a <code>synchronized</code> lock. The main thread calls <code>join()</code> on both worker threads before reading <code>desk.total()</code> so the final note count is always <code>2</code>.</p>
+<p>This project does three works. First, writing the <code>Note</code> record in a file and reading it back. Second, adding <code>10000 + 10000</code> in one counter from two threads. Third, printing the total only after both threads finish.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-writing-the-record-to-a-relative-file"><a href="#en-writing-the-record-to-a-relative-file" tabindex="-1">Writing the record to a relative file</a></h3>
-<p><code>record Note(String name, int fee)</code> carries our immutable data. When we construct <code>new Note(&quot;Meera&quot;, 40)</code>, <code>note.name()</code> returns <code>&quot;Meera&quot;</code> and <code>note.toString()</code> formats it as <code>Note[name=Meera, fee=40]</code>. There are no setters—if the fee changes later, you build a new <code>Note</code> rather than mutating the old one in place.</p>
-<p>To persist the note, <code>Files.writeString(Path.of(&quot;notes.txt&quot;), note.name() + &quot;,&quot; + note.fee() + &quot;\n&quot;)</code> writes <code>&quot;Meera,40\n&quot;</code> to a relative path in the current working directory. Why relative instead of <code>/Users/...</code>? Because an absolute path breaks the moment the code runs on a teammate's machine or in CI. Both <code>writeString</code> and <code>readString</code> open and close the file handle internally, so you don't have to manage a <code>BufferedReader</code> or <code>close()</code> call for a single-line note—you just declare <code>throws Exception</code> on <code>main</code> for the checked <code>IOException</code>. Notice also that <code>System.out.print</code> prints <code>&quot;Meera,40\n&quot;</code> as-is without adding an extra blank line, and <code>System.out.println(note)</code> prints the record right underneath.</p>
-<h3 id="en-locking-the-shared-counter-and-waiting-with-join"><a href="#en-locking-the-shared-counter-and-waiting-with-join" tabindex="-1">Locking the shared counter and waiting with <code>join</code></a></h3>
-<p>In the second program, two worker threads each record a processed <code>Note</code> on a shared <code>Desk</code> instance via <code>desk.record(...)</code>. Inside <code>Desk</code>, <code>synchronized void record(NoteCount.Note note)</code> performs <code>total = total + 1</code> to count processed notes. Why is <code>synchronized</code> non-negotiable here? Because <code>total = total + 1</code> is actually three steps in bytecode: read <code>total</code>, add <code>1</code>, write <code>total</code>. Without the intrinsic lock on <code>desk</code>, both threads can read <code>0</code> at the same time and both write <code>1</code>, silently losing an update.</p>
-<p>Calling <code>a.start()</code> and <code>b.start()</code> only schedules the threads—<code>main</code> would race ahead and print <code>0</code> or <code>1</code> if it didn't wait. Calling <code>a.join()</code> and <code>b.join()</code> blocks <code>main</code> until both threads return from <code>record(...)</code>, guaranteeing <code>desk.total()</code> prints <code>2</code>. Keeping the file persistence step and the concurrent note counter in separate small programs keeps each responsibility clear and easy to follow.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">record</th><th scope="col">file</th><th scope="col">synchronized desk</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Name and fee, immutable</td><td>The name on disk</td><td>A counter two threads update</td></tr><tr><th scope="row">Syntax</th><td><code>record Note(String name, int fee)</code></td><td><code>Files.writeString</code> and <code>readString</code></td><td><code>synchronized void record(...)</code></td></tr><tr><th scope="row">When to use</th><td>The note you print and compare</td><td>The line that must survive the method</td><td>Two <code>record</code> calls that must both count</td></tr><tr><th scope="row">Performance or memory</th><td>One small object</td><td>The bytes of one line</td><td>One lock, the desk</td></tr><tr><th scope="row">Common pitfall</th><td>Looking for a setter</td><td>An absolute path</td><td>Printing the total before join</td></tr></tbody></table></div>
-<p>Notice how each tool matches the job: <code>record</code> holds the immutable value, <code>Files</code> handles one-shot small I/O, and a <code>synchronized</code> method protects one shared <code>int</code> (whereas a <code>ConcurrentHashMap</code> would be overkill for a single integer).</p>
+<p>A record does not go directly into a file. First make it one line of text, like <code>Meera,40</code>. Then write with <code>Files.writeString</code> and read back with <code>Files.readString</code>. If what was written comes back, understand that both save and read are right. This is called a round-trip.</p>
+<p>Do not write the fixed path of your own laptop for the file. It will not work on another machine. Here a temporary file is made with <code>Files.createTempFile</code>. Temporary means for some time. After the work, it is removed with <code>Files.deleteIfExists</code>.</p>
+<p>In the counter, <code>total++</code> is not one work, it is three works: read the value, add one, keep it back. If two threads do this together, one can erase the addition of the other. The total can come less than <code>20000</code>. This mess is called a race condition.</p>
+<p><code>synchronized</code> stops this mess. At one time, only one thread will go inside <code>add()</code>. The other will wait outside. The count will come right every time.</p>
+<p><code>start()</code> runs the thread, but <code>main</code> does not stop; it moves ahead. Before printing, put <code>join()</code>. <code>join()</code> means: wait until this thread finishes. Only after putting <code>join()</code> on both is the total fixed.</p>
+<p>Returning <code>Optional&lt;Note&gt;</code> on searching a note is also part of this project. <code>Optional</code> means value may be found or may not be found; both states are clearly seen. The caller has to handle both states; a crash on <code>null</code> does not happen.</p>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">In the Service Notes project, why model <code>Note</code> as a <code>record</code> and <code>NoteFilter</code> as a <code>sealed interface</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>It eliminates disk usage</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>Note</code> stays immutable and <code>switch</code> over filters is compiler-checked for exhaustiveness</button><button type="button" class="check__opt" data-check-opt>It speeds up network calls</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Records give concise immutable data, and sealed hierarchies let the compiler verify every filter branch is handled.</span></p></aside>
+<div class="table-wrap"><table><thead><tr><th scope="col">Work</th><th scope="col">How it happens</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">Saving a note</th><td>One line is written with <code>Files.writeString</code></td><td>Text goes into the file</td></tr><tr><th scope="row">Reading the note back</th><td>It is read with <code>Files.readString</code></td><td>The round-trip is checked</td></tr><tr><th scope="row">Counting</th><td><code>synchronized add()</code></td><td>One thread at a time, no count is lost</td></tr><tr><th scope="row">Waiting for threads</th><td><code>join()</code> on both</td><td>Both threads finish before printing</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<h3 id="en-how-the-pieces-form-one-service-flow"><a href="#en-how-the-pieces-form-one-service-flow" tabindex="-1">How the pieces form one service flow</a></h3>
-<p>Read the programs below as two layers of the same tiny backend service:</p>
-<ol><li><strong>Storage + data model (<code>ServiceNotes</code>):</strong> models one note as an immutable <code>record</code> and writes/reads it on disk with <code>Files.writeString</code> and <code>Files.readString</code>.</li><li><strong>Concurrency guard (the counter):</strong> wraps the shared request count in a <code>synchronized</code> method so two worker threads updating the same counter never lose a write.</li></ol>
-<p>The file and the record, then the counter. Trace each line before checking the output.</p>
-<figure class="code code--runnable"><figcaption><span>ServiceNotes.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.charset.StandardCharsets;
-<span class="tok-k">import</span> java.nio.file.Files;
+<p>Now look at the full program. First <code>Meera,40</code> came back from the file, then the total <code>20000</code> printed. Every time this same output will come.</p>
+<figure class="code code--runnable"><figcaption><span>ServiceNotes.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> ServiceNotes {
+    <span class="tok-k">record</span> Note(String name, <span class="tok-k">int</span> fee) {
+    }
+
+    <span class="tok-k">static</span> <span class="tok-k">class</span> Counter {
+        <span class="tok-k">private</span> <span class="tok-k">int</span> total;
+
+        <span class="tok-k">synchronized</span> <span class="tok-k">void</span> add() {
+            total++;
+        }
+
+        <span class="tok-k">int</span> total() {
+            <span class="tok-k">return</span> total;
+        }
+    }
+
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        <span class="tok-c">// the note (name and fee) goes to disk, the record stays in memory</span>
+        <span class="tok-c">// pehle file round-trip, phir synchronized ginti</span>
         Note note = <span class="tok-k">new</span> Note(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">40</span>);
-        Path path = Path.of(<span class="tok-s">&quot;notes.txt&quot;</span>);
-        Files.writeString(path, note.name() + <span class="tok-s">&quot;,&quot;</span> + note.fee() + <span class="tok-s">&quot;\n&quot;</span>, StandardCharsets.UTF_8);
-        System.out.print(Files.readString(path, StandardCharsets.UTF_8));
-        System.out.println(note);
-    }
-}
+        Path file = Files.createTempFile(<span class="tok-s">&quot;notes-&quot;</span>, <span class="tok-s">&quot;.txt&quot;</span>);
+        Files.writeString(file, note.name() + <span class="tok-s">&quot;,&quot;</span> + note.fee());
+        System.out.println(Files.readString(file));
+        Files.deleteIfExists(file);
 
-<span class="tok-k">record</span> Note(String name, <span class="tok-k">int</span> fee) {
-    Note {
-        <span class="tok-k">if</span> (name == <span class="tok-l">null</span> || name.isBlank()) {
-            <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;name cannot be blank&quot;</span>);
-        }
-        <span class="tok-k">if</span> (fee &lt; <span class="tok-n">0</span>) {
-            <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;fee cannot be negative&quot;</span>);
-        }
+        Counter counter = <span class="tok-k">new</span> Counter();
+        Thread first = <span class="tok-k">new</span> Thread(() -&gt; {
+            <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">10000</span>; i++) {
+                counter.add();
+            }
+        });
+        Thread second = <span class="tok-k">new</span> Thread(() -&gt; {
+            <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">0</span>; i &lt; <span class="tok-n">10000</span>; i++) {
+                counter.add();
+            }
+        });
+        first.start();
+        second.start();
+        first.join();
+        second.join();
+        System.out.println(counter.total());
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera,40
-Note[name=Meera, fee=40]</code></pre></figure>
-<figure class="code code--runnable"><figcaption><span>NoteCount.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> NoteCount {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        <span class="tok-c">// two threads each record one processed note; both finish before print</span>
-        Desk desk = <span class="tok-k">new</span> Desk();
-        Thread a = <span class="tok-k">new</span> Thread(() -&gt; desk.<span class="tok-k">record</span>(<span class="tok-k">new</span> Note(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">40</span>)));
-        Thread b = <span class="tok-k">new</span> Thread(() -&gt; desk.<span class="tok-k">record</span>(<span class="tok-k">new</span> Note(<span class="tok-s">&quot;Raj&quot;</span>, <span class="tok-n">60</span>)));
-        a.start();
-        b.start();
-        a.join();
-        b.join();
-        System.out.println(desk.total());
-    }
-
-    <span class="tok-k">record</span> Note(String name, <span class="tok-k">int</span> fee) {
-        Note {
-            <span class="tok-k">if</span> (name == <span class="tok-l">null</span> || name.isBlank()) {
-                <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;name cannot be blank&quot;</span>);
-            }
-            <span class="tok-k">if</span> (fee &lt; <span class="tok-n">0</span>) {
-                <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;fee cannot be negative&quot;</span>);
-            }
-        }
-    }
-}
-
-<span class="tok-k">class</span> Desk {
-    <span class="tok-k">private</span> <span class="tok-k">int</span> total;
-    <span class="tok-k">synchronized</span> <span class="tok-k">void</span> <span class="tok-k">record</span>(NoteCount.Note note) { total = total + <span class="tok-n">1</span>; }
-    <span class="tok-k">int</span> total() { <span class="tok-k">return</span> total; }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
-<p>Next, confirm the compact constructor rejects invalid inputs before a corrupt <code>Note</code> is ever saved to disk.</p>
-<figure class="code code--runnable"><figcaption><span>InvalidNoteDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> InvalidNoteDemo {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// compact constructor blocks null/blank name and negative fee</span>
-        <span class="tok-k">try</span> {
-            <span class="tok-k">new</span> Note(<span class="tok-l">null</span>, -<span class="tok-n">500</span>);
-        } <span class="tok-k">catch</span> (IllegalArgumentException e) {
-            System.out.println(<span class="tok-s">&quot;Rejected: &quot;</span> + e.getMessage());
-        }
-    }
-
-    <span class="tok-k">record</span> Note(String name, <span class="tok-k">int</span> fee) {
-        Note {
-            <span class="tok-k">if</span> (name == <span class="tok-l">null</span> || name.isBlank()) {
-                <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;name cannot be blank&quot;</span>);
-            }
-            <span class="tok-k">if</span> (fee &lt; <span class="tok-n">0</span>) {
-                <span class="tok-k">throw</span> <span class="tok-k">new</span> IllegalArgumentException(<span class="tok-s">&quot;fee cannot be negative&quot;</span>);
-            }
-        }
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Rejected: name cannot be blank</code></pre></figure>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>Two threads call <code>synchronized record</code> on one desk, then both join. What is <code>total()</code>?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>2</code>. Each <code>record</code> call increases the field by one under the desk's lock, preventing lost updates, and <code>join</code> ensures <code>main</code> waits until both threads finish before printing.</p></div></details>
+20000</code></pre></figure>
+<p>What each line means:</p>
+<ul><li><code>import java.nio.file.Files;</code> and <code>import java.nio.file.Path;</code> — the file classes are brought.</li><li><code>record Note(String name, int fee) {</code> — the note's data. Name and fee; the value will not change.</li><li><code>static class Counter {</code> — the class that keeps the count.</li><li><code>private int total;</code> — the total will not change directly from outside.</li><li><code>synchronized void add() { total++; }</code> — at one time, only one thread will go inside. The count will not go wrong.</li><li><code>Note note = new Note(&quot;Meera&quot;, 40);</code> — the note is made.</li><li><code>Path file = Files.createTempFile(&quot;notes-&quot;, &quot;.txt&quot;);</code> — a temporary file is made.</li><li><code>Files.writeString(file, note.name() + &quot;,&quot; + note.fee());</code> — <code>Meera,40</code> was written in the file.</li><li><code>System.out.println(Files.readString(file));</code> — reading the file, <code>Meera,40</code> printed.</li><li><code>Files.deleteIfExists(file);</code> — the temporary file was removed.</li><li><code>Thread first = new Thread(() -&gt; { ... });</code> — the first thread is made. It will do <code>counter.add()</code> <code>10000</code> times.</li><li><code>Thread second = new Thread(() -&gt; { ... });</code> — the second thread will also add <code>10000</code> times.</li><li><code>first.start(); second.start();</code> — both threads ran. <code>main</code> moved ahead.</li><li><code>first.join(); second.join();</code> — <code>main</code> waited, until both finish.</li><li><code>System.out.println(counter.total());</code> — the total <code>20000</code> printed. <code>10000 + 10000</code>; not even one count was lost.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Why return <code>Optional&lt;Note&gt;</code> from a note lookup method in Service Notes?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>So lookup always throws an exception</button><button type="button" class="check__opt" data-check-opt data-correct="1">To make &quot;not found&quot; explicit in the return type and avoid <code>null</code> checks being forgotten</button><button type="button" class="check__opt" data-check-opt>To return multiple notes</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>Optional</code> forces callers to handle absence cleanly instead of risking a <code>NullPointerException</code>.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Trying to add a setter to <code>Note</code>—records are immutable, so construct a new <code>Note</code> when values change.</li><li>Printing <code>desk.total()</code> before calling <code>a.join()</code> and <code>b.join()</code>, which races with the worker threads and can print <code>0</code> or <code>1</code>.</li><li>Incrementing a shared <code>int</code> across threads without <code>synchronized</code>, which allows two threads to read the same value and overwrite each other.</li><li>Hardcoding an absolute path for <code>notes.txt</code> instead of using a relative <code>Path.of(&quot;notes.txt&quot;)</code>.</li><li>Calling <code>println</code> on <code>Files.readString(path)</code> when the file already ends with <code>\n</code>, which prints an extra blank line.</li></ul>
+<ul><li>Not putting <code>join()</code>. <code>main</code> will move ahead and print half the total.</li><li>Not putting <code>synchronized</code>. Two threads will erase each other's count; the total will come less.</li><li>Writing the fixed file path of your laptop. On another machine, the file will not be found.</li><li>Running a thread with <code>run()</code>. <code>run()</code> is a normal method; a new thread is not made. Use <code>start()</code>.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>Note[name=Meera, fee=40]</code> is produced by the record's generated <code>toString()</code>, and <code>note.name()</code> returns <code>&quot;Meera&quot;</code>.</li><li><code>Files.writeString</code> and <code>Files.readString</code> handle relative file I/O cleanly without leaving streams open.</li><li><code>synchronized void record(...)</code> locks the shared <code>Desk</code> so two concurrent increments never collapse into one.</li><li><code>a.join()</code> and <code>b.join()</code> force <code>main</code> to wait until both threads finish, guaranteeing <code>2</code> is printed.</li><li>Keeping the file round-trip and the threaded counter in separate small programs keeps each example focused on one responsibility: disk I/O vs. thread synchronization.</li></ul>
+<ul><li>Make the record into text, write it in a file, read it back and check.</li><li>Do not keep the file path dependent on the machine.</li><li><code>total++</code> is three works. From two threads, a race condition happens.</li><li><code>synchronized</code> gives one thread inside at one time.</li><li>Before printing, put <code>join()</code> on both threads.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../strategy/"><strong>Strategy</strong></a> — The Strategy pattern encapsulates interchangeable rules behind an interface so callers swap behavior by changing a reference, not editing if-else chains.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>new Note(&quot;Meera&quot;, 40)</code> is written as <code>&quot;Meera,40\n&quot;</code>, read back with <code>readString</code>, printed with <code>print</code>, then the record is printed. What are the two lines?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>Meera,40</code>, then <code>Note[name=Meera, fee=40]</code>. <code>writeString</code> stores the name, fee, and newline, <code>print</code> outputs it without adding an extra blank line, and <code>println(note)</code> uses the record's generated <code>toString()</code>.</p></div></details>
-<ol start="2"><li>Two threads call <code>desk.record(...)</code> with two notes, both start and both join, and <code>total()</code> is printed. What is the number? Why is the method synchronized?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>2</code>. Each call adds one, <code>synchronized</code> holds the desk's lock for the entire read-modify-write so updates aren't lost, and <code>join</code> ensures <code>main</code> prints only after both threads finish.</p></div></details>
+<ol><li>Try it yourself: keep your name and fee in the <code>Note</code> record. Write it in a file, read it back and print, remove the file.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyServiceNotes.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.file.Files;
+<span class="tok-k">import</span> java.nio.file.Path;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyServiceNotes {
+    <span class="tok-k">record</span> Note(String name, <span class="tok-k">int</span> fee) {
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
+        <span class="tok-c">// khud try: note file me likh kar wapas padho</span>
+        Note note = <span class="tok-k">new</span> Note(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-n">50</span>);
+        Path file = Files.createTempFile(<span class="tok-s">&quot;notes-&quot;</span>, <span class="tok-s">&quot;.txt&quot;</span>);
+        Files.writeString(file, note.name() + <span class="tok-s">&quot;,&quot;</span> + note.fee());
+        System.out.println(Files.readString(file));
+        Files.deleteIfExists(file);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Ravi,50</code></pre></figure>
+<p>What was written came back: <code>Ravi,50</code>. Both save and read are right.</p></div></details>
 <aside class="fix" data-fix data-expected="Meera,40" data-why="`start()` only schedules the worker thread; without `join()`, `main` reads the empty temp file before `writeString` runs."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the race where <code>main</code> reads the note file before the <code>saver</code> thread finishes writing so <code>Meera,40</code> prints.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>Meera,40</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Call <code>saver.join();</code> right after <code>saver.start();</code> so <code>main</code> waits until the write completes.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.nio.file.Files;
 <span class="tok-k">import</span> java.nio.file.Path;
 
@@ -469,13 +452,9 @@ Note[name=Meera, fee=40]</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>Why is the note a record?</summary><div class="qa__a prose"><p>It carries a name and a fee and should not be mutated after creation. The compiler generates the constructor, <code>name()</code>, <code>fee()</code>, <code>equals</code>, <code>hashCode</code>, and <code>toString</code> (<code>Note[name=Meera, fee=40]</code>). A mutable bean could let memory and the disk file drift out of sync.</p></div></details>
-<details class="note qa" id="en-q2"><summary>What does the file round-trip prove?</summary><div class="qa__a prose"><p>It proves the name survived writing to disk and reading back: <code>readString</code> returns the exact characters <code>writeString</code> stored, including <code>\n</code>, using a relative <code>Path</code> that works on any machine.</p></div></details>
-<details class="note qa" id="en-q3"><summary>Why do the threads join before the print?</summary><div class="qa__a prose"><p><code>start()</code> returns as soon as the thread is scheduled, not when <code>record()</code> finishes. Without <code>join()</code>, <code>main</code> could print <code>0</code> or <code>1</code> before the worker threads complete.</p></div></details>
-<details class="note qa" id="en-q4"><summary>Why synchronized and not a ConcurrentHashMap?</summary><div class="qa__a prose"><p>The shared state is a single <code>int</code> counter, not a key-value map. Protecting a read-modify-write on one field is exactly what a <code>synchronized</code> method on <code>Desk</code> is built for.</p></div></details>
-<details class="note qa" id="en-q5"><summary>Why keep file persistence and concurrent counting in separate small programs?</summary><div class="qa__a prose"><p>Not because <code>join()</code> would interleave output—<code>main</code> waits for both threads to finish before printing, so sequential output is already deterministic. Separating them keeps each runnable example focused on one responsibility: disk I/O vs. thread synchronization.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;Use records for immutable note payloads, <code>AtomicInteger</code> for thread-safe IDs/counters, and <code>switch</code> expressions for clean status routing.&quot;</li><li>&quot;Validate record invariants inside a compact constructor so invalid notes fail fast at creation time.&quot;</li><li>&quot;Persist and reload structured lines through <code>java.nio.file.Files</code> with explicit UTF-8 handling.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>Why does the total come <code>20000</code> every time?</summary><div class="qa__a prose"><p><code>synchronized</code> gives one thread in <code>add()</code> at one time, so no count is lost. And printing happens only after <code>join()</code>.</p></div></details>
+<details class="note qa" id="en-q2"><summary>If <code>join()</code> is not put, what will happen?</summary><div class="qa__a prose"><p><code>main</code> will move ahead and half the total can print, because the threads will still be running.</p></div></details>
+<details class="note qa" id="en-q3"><summary>Why was it written in a file and read back?</summary><div class="qa__a prose"><p>To check that what was saved comes back. This is called a round-trip. If the same line comes back, both writing and reading are working right.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../sealed-classes/"><span>Previous</span><strong>Sealed classes</strong></a><a class="pager__next" href="../strategy/"><span>Next</span><strong>Strategy</strong></a></nav>
     </div>
@@ -504,6 +483,6 @@ Note[name=Meera, fee=40]</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

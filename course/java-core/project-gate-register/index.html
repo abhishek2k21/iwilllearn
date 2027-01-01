@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,52 @@
     </div>
       <h1><span class="lang-hi">Project: Gate register</span><span class="lang-en">Project: Gate register</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">Rahul do baar swipe karta hai, par unique naam se fee ek hi baar judti hai. Total 130, 170 nahi.</span><span class="lang-en">Rahul swipes two times, but from unique names the fee is added only once. Total 130, not 170.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">Swipes: Rahul, Meera, Rahul, Aman. Fee: Rahul 40, Meera 50, Aman 40. Unique naam par total kitna hoga?</span><span class="lang-en">Swipes: Rahul, Meera, Rahul, Aman. Fee: Rahul 40, Meera 50, Aman 40. On unique names, what will the total be?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">170</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">130</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">90</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">170</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">130</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">90</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">Unique naam Aman, Meera, Rahul hain. Total 40 + 50 + 40 = 130. 170 tab aata jab Rahul ki fee do baar judti.</span>
+          <span class="lang-en">The unique names are Aman, Meera, Rahul. Total 40 + 50 + 40 = 130. 170 would come if Rahul's fee were added two times.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-project-gate-register" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Gate Register: Dusra Swipe, Fee Ek Baar</span><span class="lang-en">Gate Register: Second Swipe, Fee Once</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code>List&lt;String&gt; swipes = List.of(<span class="tok-s">&quot;Rahul&quot;</span>, <span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-s">&quot;Rahul&quot;</span>, <span class="tok-s">&quot;Aman&quot;</span>);</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>TreeSet&lt;String&gt; unique = <span class="tok-k">new</span> TreeSet&lt;&gt;(swipes);</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code><span class="tok-k">int</span> total = <span class="tok-n">0</span>;</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code><span class="tok-k">for</span> (String name : unique) {</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>  total += fee.getOrDefault(name, <span class="tok-n">0</span>);</code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code>}</code></span>
+<span class="visual-code__line" data-code-line="7"><span class="visual-code__ln">7</span><code>System.out.println(<span class="tok-s">&quot;Total: &quot;</span> + total);</code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-project-gate-register","kind":"array","steps":[{"line":1,"items":["Rahul","Meera","Rahul","Aman"],"active":[0,2],"done":[],"dim":[],"pointers":{"0":"swipe 1","2":"swipe 3"},"hi":"Swipe list me Rahul do baar hai. Kul swipe 4 hain. List duplicate rakhti hai, yeh asli record hai.","en":"In the swipe list, Rahul is two times. Total swipes are 4. The list keeps duplicates; this is the real record."},{"line":2,"items":["Aman","Meera","Rahul"],"active":[0,1,2],"done":[],"dim":[],"pointers":{"0":"sorted","2":"once"},"hi":"TreeSet ne duplicate Rahul hataya aur naam sorted kar diye: Aman, Meera, Rahul.","en":"TreeSet removed the duplicate Rahul and sorted the names: Aman, Meera, Rahul."},{"line":5,"items":["Aman 40","Meera","Rahul","total=40"],"active":[0,3],"done":[],"dim":[],"pointers":{"0":"name","3":"total"},"hi":"Loop me Aman aaya. Fee 40 mili, total 0 + 40 = 40.","en":"Aman came in the loop. Fee 40 was found, total 0 + 40 = 40."},{"line":5,"items":["Aman 40","Meera 50","Rahul","total=90"],"active":[1,3],"done":[0],"dim":[],"pointers":{"1":"name","3":"total"},"hi":"Meera aayi. Fee 50 mili, total 40 + 50 = 90.","en":"Meera came. Fee 50 was found, total 40 + 50 = 90."},{"line":7,"items":["Aman 40","Meera 50","Rahul 40","total=130"],"active":[],"done":[0,1,2,3],"dim":[],"pointers":{"3":"printed"},"hi":"Rahul ek baar aaya, fee 40 judi, total 90 + 40 = 130. Output: Total: 130. Dusra swipe fee me nahi juda.","en":"Rahul came once, fee 40 was added, total 90 + 40 = 130. Output: Total: 130. The second swipe was not added in the fee."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 33 of 68</p>
       <p class="lede">Gate register swipes ki list, unique naam, aur fee map se sorted receipt aur total banata hai.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=list">list</a> <a class="tag" href="../../../search/?tag=map">map</a> <a class="tag" href="../../../search/?tag=set">set</a></li>
       </ul>
@@ -148,99 +189,87 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-raw-log-aur-unique-receipt-ko-alag-rakhna">Raw log aur unique receipt ko alag rakhna</a></li><li><a href="#hi-receipt-sort-karna-aur-fees-safely-nikaalna">Receipt sort karna aur fees safely nikaalna</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Shaadi ke darwaze par teen register rakhe hon: aane walon ki poori list, bina dohraaye mehmanon ke naam, aur har naam ke saamne shagun ki rakam. Yeh project wahi teen register hai: <code>ArrayList</code> har swipe, <code>HashSet</code> unique naam, aur <code>HashMap</code> har naam ki fee rakhta hai.</p>
-<p>Maan lo subah gate par card swipes record ho rahe hain: Rahul, Meera, Rahul, Aman. Agar aap har swipe ko ek hi <code>List</code> mein rakh kar bill banaoge, to Rahul ko sirf do baar card tap karne par do baar charge lag jayega. Doosri taraf, agar sab kuch seedha <code>HashSet</code> mein daal doge, to yeh record kho doge ki kul 4 swipes hui thin, receipt ka alphabetical order bhi nahi milega, aur har insaan ki fee rakhne ki jagah bhi nahi hogi.</p>
-<p>Yeh gate register project aapko Java ki ek bahut zaroori aadat sikhata hai: ek hi collection par saara bojh daalne ke bajaye har sawal ke liye sahi container chuno—raw log ke liye list, duplicates rokne ke liye set, aur fees ke liye map.</p>
+<p>Gate par ek hi aadmi do baar swipe kar sakta hai. Receipt me naam ek baar aana chahiye, sorted order me. Aur fee ek hi baar judni chahiye. Is project me list, set aur map teeno ek saath kaam karte hain.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li>List me har value rehti hai, duplicate bhi. <code>size()</code> ginti deta hai.</li><li>Set me har value sirf ek baar hoti hai. <code>TreeSet</code> sorted order rakhta hai.</li><li>Map me key se value milti hai. <code>getOrDefault(key, 0)</code> key na mile toh <code>0</code> deta hai.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p>Yeh mini-project card swipes ke raw log ko ek alphabetical receipt aur total bill mein badalta hai. <code>ArrayList</code> har swipe ko aane ke order mein rakhta hai, <code>HashSet</code> repeat swipes ko filter karke har naam ko sirf ek baar <code>unique</code> list mein jaane deta hai, <code>Collections.sort</code> us list ko alphabetically order karta hai, aur <code>HashMap</code> har naam ki fee deta hai taaki total nikala ja sake.</p>
-<p>Swipes <code>Rahul</code>, <code>Meera</code>, <code>Rahul</code>, <code>Aman</code> ke saath register 4 kul swipes, 3 unique log, aur <code>130</code> ka total dikhata hai.</p>
+<p>Gate register ek chhota project hai. Swipe ki list asli record hai. Set usme se unique naam nikalta hai. Unique matlab har naam ek baar. Map har naam ki fee rakhta hai. Phir sorted naam ke saath fee aur total print hota hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-raw-log-aur-unique-receipt-ko-alag-rakhna"><a href="#hi-raw-log-aur-unique-receipt-ko-alag-rakhna" tabindex="-1">Raw log aur unique receipt ko alag rakhna</a></h3>
-<p>Sabse pehle chaaron swipes ko <code>swipes</code> naam ki ek <code>ArrayList&lt;String&gt;</code> mein daalo. Kyunki list order sambhalti hai aur duplicates allow karti hai, <code>swipes.size()</code> <code>4</code> hoga—doosre <code>&quot;Rahul&quot;</code> samet. Agar aapko baad mein yeh dekhna ho ki gate kul kitni baar khula, to is raw log ko kabhi sort ya edit mat karo.</p>
-<p>Ab <code>swipes</code> par ek baar loop chalao aur <code>seen</code> naam ka <code>HashSet&lt;String&gt;</code> use karo. Yaad karo <code>HashSet.add(name)</code> kaise kaam karta hai: pehli baar <code>&quot;Rahul&quot;</code> milne par woh <code>true</code> deta hai, aur doosri baar <code>&quot;Rahul&quot;</code> aane par <code>false</code>. Jab aap sirf <code>seen.add(name)</code> ke <code>true</code> hone par hi <code>unique</code> list mein naam jodte ho, to <code>unique.size()</code> <code>3</code> banta hai aur <code>swipes</code> log bhi safe rehta hai.</p>
-<h3 id="hi-receipt-sort-karna-aur-fees-safely-nikaalna"><a href="#hi-receipt-sort-karna-aur-fees-safely-nikaalna" tabindex="-1">Receipt sort karna aur fees safely nikaalna</a></h3>
-<p>Ab <code>Collections.sort(unique)</code> chalao. Kyunki <code>String</code> pehle se <code>Comparable</code> (chapter 35 mein detail aayegi) hai, <code>unique</code> apne aap <code>Aman</code>, <code>Meera</code>, <code>Rahul</code> ke order mein sort ho jaata hai. Dhyan do humne <code>unique</code> ko sort kiya hai, <code>swipes</code> ko nahi—agar <code>swipes</code> sort karte to dono <code>&quot;Rahul&quot;</code> saath aa jaate par bill phir bhi do baar banta.</p>
-<p>Aakhir mein <code>HashMap&lt;String, Integer&gt;</code> <code>fee</code> banao aur <code>Aman -&gt; 40</code>, <code>Meera -&gt; 50</code>, <code>Rahul -&gt; 40</code> put karo. Receipt loop ke andar <code>fee.getOrDefault(name, 0)</code> ek <code>Integer</code> object deta hai, jise Java primitive <code>int</code> <code>amount</code> mein unbox karke <code>total</code> (jo <code>0</code> se shuru hota hai) mein jod deta hai. <code>getOrDefault(name, 0)</code> lagane se agar koi key missing bhi ho, to <code>null</code> unbox hokar <code>NullPointerException</code> aane ke bajaye safely <code>0</code> milta hai.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">swipes ki list</th><th scope="col">naam ka set</th><th scope="col">fees ka map</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Har swipe, duplicates samet</td><td>Har insaan ek baar</td><td>Naam ki amount</td></tr><tr><th scope="row">Syntax</th><td><code>swipes.add(name)</code></td><td><code>seen.add(name)</code></td><td><code>fee.put(name, 40)</code></td></tr><tr><th scope="row">Kab use karo</th><td>Doosri swipe khoni nahi ho</td><td>Do baar bill nahi banana ho</td><td>Price dhoondhna ho</td></tr><tr><th scope="row">Speed ya memory</th><td>ArrayList ki tarah badhti hai</td><td>Hash lookup</td><td>Hash lookup</td></tr><tr><th scope="row">Common pitfall</th><td>Sort karke phir bhi do baar bill</td><td>Arrival order khona jab chahiye ho</td><td>Jo naam put na kiya uska <code>get</code></td></tr></tbody></table></div>
-<p>Teeno containers apna-apna kaam saaf tareeke se sambhalte hain: <code>swipes</code> batata hai &quot;kul kitni baar card laga&quot;, <code>seen</code> batata hai &quot;kya yeh insaan pehle aa chuka hai&quot;, aur <code>fee</code> batata hai &quot;iski fees kitni hai&quot;.</p>
+<p>Kaam teen hisso me banta hai:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Cheez</th><th scope="col">Kya rakhti hai</th><th scope="col">Kyun</th></tr></thead><tbody><tr><th scope="row"><code>List&lt;String&gt; swipes</code></th><td>Har swipe, duplicate ke saath</td><td>Asli record, baad me check karne ke liye</td></tr><tr><th scope="row"><code>TreeSet&lt;String&gt; unique</code></th><td>Har naam ek baar, sorted</td><td>Receipt sorted chahiye</td></tr><tr><th scope="row"><code>Map&lt;String, Integer&gt; fee</code></th><td>Naam ke saamne fee</td><td>Naam do, fee turant mile</td></tr></tbody></table></div>
+<p>Flow aisa hai:</p>
+<ul><li>Saare swipe list me rakho. List duplicate nahi hatati, isliye kul swipe gine ja sakte hain.</li><li><code>new TreeSet&lt;&gt;(swipes)</code> list se set banata hai. Duplicate apne aap hat jata hai aur naam sorted ho jate hain.</li><li>Har unique naam par loop chalao. <code>fee.getOrDefault(name, 0)</code> se fee lo aur total me jodo.</li><li><code>getOrDefault</code> isliye, kyunki naam fee map me na ho toh <code>get</code> <code>null</code> dega aur total jodne par program gir jayega.</li></ul>
+<p>Ek sochne wali baat: agar fee har swipe par lagti hai, toh set se duplicate hatana galat hoga. Tab har naam ki ginti map me rakhni chahiye, jaise <code>counts.put(name, counts.getOrDefault(name, 0) + 1)</code>. Is project me fee ek aadmi par ek baar hai, isliye unique naam sahi hai.</p>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Gate Register mein visitor ke har entry time ke saath unique ID ya count track karne ke liye kaunsa collection sabse sahi hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>ArrayList</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>HashMap</code> (ID/name ko count ya entry record se map karne ke liye)</button><button type="button" class="check__opt" data-check-opt><code>int[]</code> fixed array</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>Map</code> key ke zariye turant <code>O(1)</code> lookup aur update deta hai bina poori list scan kiye.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle chaar swipes par poora gate register chalao aur dono sizes, sorted receipt lines, aur final total dekho.</p>
-<figure class="code code--runnable"><figcaption><span>GateRegister.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
-<span class="tok-k">import</span> java.util.Collections;
-<span class="tok-k">import</span> java.util.HashMap;
-<span class="tok-k">import</span> java.util.HashSet;
+<p>Ab poora program dekho. <code>Rahul</code> do baar swipe karta hai, par receipt me ek baar aata hai aur fee ek baar judti hai.</p>
+<figure class="code code--runnable"><figcaption><span>GateRegister.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<span class="tok-k">import</span> java.util.List;
+<span class="tok-k">import</span> java.util.Map;
+<span class="tok-k">import</span> java.util.TreeSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> GateRegister {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the second Rahul is in the log and not on the receipt</span>
-        ArrayList&lt;String&gt; swipes = <span class="tok-k">new</span> ArrayList&lt;String&gt;();
-        swipes.add(<span class="tok-s">&quot;Rahul&quot;</span>);
-        swipes.add(<span class="tok-s">&quot;Meera&quot;</span>);
-        swipes.add(<span class="tok-s">&quot;Rahul&quot;</span>);
-        swipes.add(<span class="tok-s">&quot;Aman&quot;</span>);
-        HashSet&lt;String&gt; seen = <span class="tok-k">new</span> HashSet&lt;String&gt;();
-        ArrayList&lt;String&gt; unique = <span class="tok-k">new</span> ArrayList&lt;String&gt;();
-        <span class="tok-k">for</span> (String name : swipes) {
-            <span class="tok-k">if</span> (seen.add(name)) {
-                unique.add(name);
-            }
-        }
-        System.out.println(swipes.size());
-        System.out.println(unique.size());
-        Collections.sort(unique);
-        HashMap&lt;String, Integer&gt; fee = <span class="tok-k">new</span> HashMap&lt;String, Integer&gt;();
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        List&lt;String&gt; swipes = List.of(<span class="tok-s">&quot;Rahul&quot;</span>, <span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-s">&quot;Rahul&quot;</span>, <span class="tok-s">&quot;Aman&quot;</span>);
+        Map&lt;String, Integer&gt; fee = <span class="tok-k">new</span> HashMap&lt;&gt;();
         fee.put(<span class="tok-s">&quot;Aman&quot;</span>, <span class="tok-n">40</span>);
         fee.put(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">50</span>);
         fee.put(<span class="tok-s">&quot;Rahul&quot;</span>, <span class="tok-n">40</span>);
+        TreeSet&lt;String&gt; unique = <span class="tok-k">new</span> TreeSet&lt;&gt;(swipes);
+        System.out.println(swipes.size());
         <span class="tok-k">int</span> total = <span class="tok-n">0</span>;
         <span class="tok-k">for</span> (String name : unique) {
             <span class="tok-k">int</span> amount = fee.getOrDefault(name, <span class="tok-n">0</span>);
-            total = total + amount;
+            total += amount;
             System.out.println(name + <span class="tok-s">&quot; &quot;</span> + amount);
         }
-        System.out.println(total);
+        System.out.println(<span class="tok-s">&quot;Total: &quot;</span> + total);
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4
-3
 Aman 40
 Meera 50
 Rahul 40
-130</code></pre></figure>
-<p><code>swipes</code> ne chaaron events rakhe, <code>seen</code> ne <code>&quot;Rahul&quot;</code> ko filter karke <code>unique</code> ka size <code>3</code> rakha, aur <code>Collections.sort</code> ne receipt ko <code>Aman</code>, <code>Meera</code>, <code>Rahul</code> ke order mein print kiya. <code>40 + 50 + 40</code> milkar <code>130</code> bana, yani doosre swipe par bill nahi bana.</p>
-<p>Ab sirf <code>HashSet.add</code> ke us boolean check ko alag se dekho jo duplicate rokta hai.</p>
-<figure class="code code--runnable"><figcaption><span>SecondSwipe.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> SecondSwipe {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// false means this person is already in the set</span>
-        HashSet&lt;String&gt; seen = <span class="tok-k">new</span> HashSet&lt;String&gt;();
-        System.out.println(seen.add(<span class="tok-s">&quot;Rahul&quot;</span>));
-        System.out.println(seen.add(<span class="tok-s">&quot;Rahul&quot;</span>));
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
-false</code></pre></figure>
-<p>Pehli <code>add</code> call <code>&quot;Rahul&quot;</code> ko daalti hai aur <code>true</code> deti hai; doosri call set mein wahi string dekh kar <code>false</code> deti hai. <code>GateRegister</code> isi <code>false</code> par <code>&quot;Rahul&quot;</code> ko <code>unique</code> mein dubara add hone se rokta hai.</p>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p>Fees 40, 50, aur 40 rehti hain, aur unique sorted naam Aman, Meera, Rahul hain. Total kya hoga agar Meera ki fee 50 ki jagah 60 put ki jaaye?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><ol start="140"><li>Aman 40 aur Meera 60 aur Rahul 40. Doosra Rahul phir bhi chauthi line nahi jodta. Log ka size 4 rehta hai aur unique list ka size 3. Sirf map ki value badli. get us key ki aakhri put value return karta hai.</li></ol></div></details>
+Total: 130</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>import java.util.HashMap;</code> — <code>HashMap</code> class mangayi.</li><li><code>import java.util.List;</code> — <code>List</code> mangaya.</li><li><code>import java.util.Map;</code> — <code>Map</code> mangaya.</li><li><code>import java.util.TreeSet;</code> — <code>TreeSet</code> class mangayi.</li><li><code>List&lt;String&gt; swipes = List.of(&quot;Rahul&quot;, &quot;Meera&quot;, &quot;Rahul&quot;, &quot;Aman&quot;);</code> — chaar swipe ki list bani. <code>Rahul</code> do baar hai.</li><li><code>Map&lt;String, Integer&gt; fee = new HashMap&lt;&gt;();</code> — khali fee map bana.</li><li><code>fee.put(&quot;Aman&quot;, 40);</code> — <code>Aman</code> ki fee <code>40</code> rakhi.</li><li><code>fee.put(&quot;Meera&quot;, 50);</code> — <code>Meera</code> ki fee <code>50</code> rakhi.</li><li><code>fee.put(&quot;Rahul&quot;, 40);</code> — <code>Rahul</code> ki fee <code>40</code> rakhi.</li><li><code>TreeSet&lt;String&gt; unique = new TreeSet&lt;&gt;(swipes);</code> — list se set bana. Duplicate <code>Rahul</code> hat gaya aur naam sorted ho gaye: <code>Aman, Meera, Rahul</code>.</li><li><code>System.out.println(swipes.size());</code> — kul swipe <code>4</code> hain, isliye <code>4</code> print hua.</li><li><code>int total = 0;</code> — total <code>0</code> se shuru hua.</li><li><code>for (String name : unique) {</code> — har unique naam ek-ek karke <code>name</code> me aayega, sorted order me.</li><li><code>int amount = fee.getOrDefault(name, 0);</code> — naam ki fee mili. Naam map me na ho toh <code>0</code> milega.</li><li><code>total += amount;</code> — fee total me jud gayi. Pehle <code>40</code>, phir <code>90</code>, phir <code>130</code>.</li><li><code>System.out.println(name + &quot; &quot; + amount);</code> — <code>Aman 40</code>, phir <code>Meera 50</code>, phir <code>Rahul 40</code> print hua.</li><li><code>System.out.println(&quot;Total: &quot; + total);</code> — <code>Total: 130</code> print hua. <code>Rahul</code> ki fee ek hi baar judi.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Gate Register mein agar ek visitor pehli baar aaye toh count <code>1</code>, warna <code>purana + 1</code> karne ka sabse chhota tarika kya hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Har baar loop chalakar check karna</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>counts.put(name, counts.getOrDefault(name, 0) + 1)</code></button><button type="button" class="check__opt" data-check-opt><code>counts.remove(name)</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>getOrDefault(name, 0) + 1</code> missing key par <code>0</code> se start karke seedha increment kar deta hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Seedha raw <code>swipes</code> list par fees jodna, jisse Rahul ka <code>40</code> do baar add ho jaata hai.</li><li><code>swipes</code> ko sort karke yeh maan lena ki duplicate hat gaya; sort sirf order badalta hai, duplicate nahi hatata.</li><li>Aise naam par <code>fee.get(name)</code> call karna jo map mein <code>put</code> hi nahi hua, aur phir <code>null</code> ko <code>int</code> mein unbox karke crash hona.</li><li>Receipt ke liye <code>seen</code> (<code>HashSet</code>) ko seedha print karna aur A-to-Z order ki ummeed rakhna, jabki uske liye <code>ArrayList</code> sort karni hoti hai.</li><li>Naam compare karne ke liye <code>==</code> lagana, jabki <code>HashSet</code> aur <code>HashMap</code> <code>String</code> ke liye sahi tareeke se <code>equals</code> use karte hain.</li><li><code>Collections.sort(unique)</code> bhool jaana aur arrival order ko hi receipt order maan lena.</li></ul>
+<ul><li>Fee seedha swipe list par jodna. <code>Rahul</code> do baar hai, isliye fee do baar judegi aur total <code>170</code> galat aayega.</li><li>Fee ke liye <code>fee.get(name)</code> use karna. Naam map me na ho toh <code>null</code> aayega aur program gir jayega. <code>getOrDefault</code> use karo.</li><li>Sorted receipt ke liye <code>HashSet</code> use karna. Uska order pakka nahi hota. <code>TreeSet</code> sorted deta hai.</li><li>Har swipe par fee lagti ho, phir bhi set se duplicate hatana. Tab ginti rakhni chahiye, naam hatana nahi.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>ArrayList</code> (<code>swipes</code>) har gate event ko arrival order mein rakhta hai, isliye iska size <code>4</code> rehta hai.</li><li><code>HashSet.add(name)</code> repeat swipe par <code>false</code> deta hai, jisse <code>unique</code> list mein sirf <code>3</code> naam aate hain.</li><li><code>HashMap&lt;String, Integer&gt;</code> har naam ko uski fee se map karta hai, aur same key par dubara <code>put</code> purani fee replace kar deta hai.</li><li><code>Collections.sort(unique)</code> receipt ko alphabetically order karta hai, phir loop <code>fee.getOrDefault(name, 0)</code> ko <code>total</code> mein jodta hai.</li><li>Final total <code>130</code> (<code>40 + 50 + 40</code>) aata hai, jo dikhata hai ki duplicate swipe ka dobara bill nahi bana.</li></ul>
+<ul><li>Swipe ki list asli record hai. Duplicate usme rehta hai.</li><li><code>TreeSet</code> duplicate hatata hai aur naam sorted deta hai.</li><li>Fee map me rehti hai. Naam do, fee milegi.</li><li><code>getOrDefault(name, 0)</code> missing naam par program girne se bachata hai.</li><li>Fee har swipe par ho toh ginti rakho, duplicate mat hatao.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../object-class/"><strong>Object class</strong></a> — Har class Object hai, aur toString, equals, aur hashCode print aur same-value check ko theek karte hain.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li>Swipes Rahul, Meera, Rahul, Aman hain. Do sizes kya hain, aur total 170 ki jagah 130 kyun hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Log ka size 4 hai. Unique ka size 3 hai. 170 hota 40 + 50 + 40 + 40, Rahul do baar. Set ka doosra add false deta hai, isliye unique mein ek Rahul hai. 40 + 50 + 40 = 130. Sorted lines Aman 40, Meera 50, Rahul 40 hain.</p></div></details>
-<ol start="2"><li>Khali <code>HashSet</code> par <code>seen.add(&quot;Rahul&quot;)</code> do baar chalta hai. Do booleans kya hain?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>true, phir false. Pehla add Rahul daalta hai. Doosra equal string dhoondh kar nahi daalta. GateRegister us false se unique.add chhodta hai. List ka add dono baar true deta hai. Set woh tool hai jo doosri swipe ko na banata hai.</p></div></details>
+<ol><li>Khud try karo: swipe list <code>Asha, Ravi, Asha</code> banao. Fee map me <code>Asha</code> ki <code>30</code> aur <code>Ravi</code> ki <code>20</code> rakho. <code>TreeSet</code> se unique naam nikalo, har naam aur fee print karo, phir total print karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyGate.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<span class="tok-k">import</span> java.util.List;
+<span class="tok-k">import</span> java.util.Map;
+<span class="tok-k">import</span> java.util.TreeSet;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyGate {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        List&lt;String&gt; swipes = List.of(<span class="tok-s">&quot;Asha&quot;</span>, <span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-s">&quot;Asha&quot;</span>);
+        Map&lt;String, Integer&gt; fee = <span class="tok-k">new</span> HashMap&lt;&gt;();
+        fee.put(<span class="tok-s">&quot;Asha&quot;</span>, <span class="tok-n">30</span>);
+        fee.put(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-n">20</span>);
+        TreeSet&lt;String&gt; unique = <span class="tok-k">new</span> TreeSet&lt;&gt;(swipes);
+        <span class="tok-k">int</span> total = <span class="tok-n">0</span>;
+        <span class="tok-k">for</span> (String name : unique) {
+            <span class="tok-k">int</span> amount = fee.getOrDefault(name, <span class="tok-n">0</span>);
+            total += amount;
+            System.out.println(name + <span class="tok-s">&quot; &quot;</span> + amount);
+        }
+        System.out.println(<span class="tok-s">&quot;Total: &quot;</span> + total);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Asha 30
+Ravi 20
+Total: 50</code></pre></figure>
+<p><code>Asha</code> do baar swipe karti hai, par naam ek baar aaya. Total <code>30 + 20 = 50</code> hai.</p></div></details>
 <aside class="fix" data-fix data-expected="130" data-why="Bina `Set` check ke raw `swipes` list `&quot;Rahul&quot;` ko do baar bill karke `170` deti hai, jabki `seen.add(name)` repeat swipe par `false` dekar total `130` rakhta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Duplicate gate swipe ki double billing roko taaki unique visitors ka total <code>130</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>130</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden>Fee jodne se pehle <code>if (seen.add(name))</code> check lagao taaki doosra <code>&quot;Rahul&quot;</code> skip ho jaye.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.HashSet;
 <span class="tok-k">import</span> java.util.List;
@@ -260,13 +289,9 @@ false</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Swipes sirf set mein kyun na rakhein?</summary><div class="qa__a prose"><p>Set har naam ek baar rakhta hai, jo bill ke liye sahi hai, aur yeh bhool jata hai ki Rahul ne do baar swipe kiya. Log ArrayList hai taaki size 4 dikhe. Set doosra holder hai jo walk ke dauran use hota hai. Ek collection &quot;kitni swipes&quot; aur &quot;kitne log&quot; dono ka jawab nahi de sakti jab tak aap na chuno kya ginna hai. Yeh project dono numbers rakhta hai aur print karta hai.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Unique list sort kyun, log kyun nahi?</summary><div class="qa__a prose"><p>Receipt har insaan ki ek line hai. Log sort karna chaar swipes order karta hai aur do Rahul chhod deta hai. Set pehle duplicate hatata hai. Collections.sort phir teen naam order karta hai. Arrival order original swipes list mein hai agar chahiye. Printed receipt alphabetical hai jaan boojh kar, taaki reader Aman, Meera, Rahul bina dhoondhe check kar sake.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Total int kyun hai aur fee Integer?</summary><div class="qa__a prose"><p>Map objects rakhta hai, isliye fee Integer hai. <code>getOrDefault(name, 0)</code> woh object return karta hai (ya missing hone par 0). int mein assign karna unbox hai. Total 0 se shuru hota hai aur sirf asli amounts jodta hai, isliye use null hone ki zaroorat nahi. Agar raw get(name) use karein to gayab key null deti hai aur unbox throw karta hai; getOrDefault(name, 0) us crash ko rokta hai.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Rahul ki fee ka doosra put kya karta?</summary><div class="qa__a prose"><p>Same key ka put value badalta hai. Agar Rahul 40 put ho aur baad mein 70, get 70 deta hai aur total 70 ek baar use karta hai. Woh 40 aur 70 nahi jodta. Yahi pichhle chapter ka map rule hai. Duplicate swipe alag sawal hai. Set use sambhalta hai, fee do baar put karna nahi.</p></div></details>
-<details class="note qa" id="hi-q5"><summary>Is file mein chapters kahan dikhte hain?</summary><div class="qa__a prose"><p>ArrayList log aur unique naam rakhti hai. HashSet.add batata hai swipe nayi hai. HashMap fee rakhta hai. Collections.sort receipt order karta hai. for-each walks wahi iterator hain jo aap use kar chuke ho, for (String name : unique) ki tarah likhe. Iterator list par ek-ek karke chalne wala object hai. File nahi, thread nahi, aur custom compareTo nahi. Strings khud sort hoti hain. Total 130 woh check hai ki doosra Rahul bill nahi hua.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;<code>HashSet.add</code> pehli baar element aane par <code>true</code> aur duplicate par <code>false</code> deta hai, jisse ek pass mein deduplication ho jaati hai.&quot;</li><li>&quot;Map se numeric value padhte waqt <code>getOrDefault(key, 0)</code> lagane se missing key par unboxing <code>NullPointerException</code> nahi aata.&quot;</li><li>&quot;Receipt print karne se pehle unique list ko sort karne se output hamesha predictable order mein aata hai.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>Is project me list, set aur map kyun teeno chahiye?</summary><div class="qa__a prose"><p>List har swipe ka record rakhti hai. Set duplicate hatakar unique naam deta hai. Map naam se fee deta hai. Har ek ka kaam alag hai.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Receipt sorted kyun aati hai?</summary><div class="qa__a prose"><p>Unique naam <code>TreeSet</code> me hain. <code>TreeSet</code> value ko sorted order me rakhta hai, isliye loop <code>Aman, Meera, Rahul</code> order me chalta hai.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Fee ke liye <code>get</code> ki jagah <code>getOrDefault</code> kyun?</summary><div class="qa__a prose"><p>Naam fee map me na ho toh <code>get</code> <code>null</code> deta hai aur total jodne par program girta hai. <code>getOrDefault(name, 0)</code> safe <code>0</code> deta hai.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../collections-class/"><span>Pichla</span><strong>Collections class</strong></a><a class="pager__next" href="../object-class/"><span>Agla</span><strong>Object class</strong></a></nav>
     </div>
@@ -274,7 +299,7 @@ false</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 33 of 68</p>
       <p class="lede">The gate register turns a list of swipes, unique names, and a fee map into a sorted receipt and a total.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>6 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=list">list</a> <a class="tag" href="../../../search/?tag=map">map</a> <a class="tag" href="../../../search/?tag=set">set</a></li>
       </ul>
@@ -299,99 +324,87 @@ false</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-separating-the-raw-log-from-the-unique-receipt">Separating the raw log from the unique receipt</a></li><li><a href="#en-sorting-the-receipt-and-looking-up-fees-safely">Sorting the receipt and looking up fees safely</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Imagine three registers at a wedding gate: the full list of arrivals, guest names without repeats, and the gift amount against each name. This project keeps those three registers: an <code>ArrayList</code> for every swipe, a <code>HashSet</code> for unique names, and a <code>HashMap</code> for each fee.</p>
-<p>Suppose a campus gate records card swipes all morning: Rahul, Meera, Rahul, Aman. If you store those swipes in a single <code>List</code> and bill every entry, Rahul gets charged twice just for waving his card twice. On the other hand, if you throw everything into a <code>HashSet</code>, you lose the fact that four swipes actually happened, you lose alphabetical receipt order, and you still have nowhere to store each person's fee.</p>
-<p>Building this gate register teaches you one of the most practical habits in Java: instead of forcing one collection to do everything, you pick the right container for each question—a list for the raw log, a set to catch duplicates, and a map for prices.</p>
+<p>At the gate, the same person can swipe two times. In the receipt, the name should come once, in sorted order. And the fee should be added only once. In this project, list, set, and map all work together.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>In a list, every value stays, duplicate also. <code>size()</code> gives the count.</li><li>In a set, every value is only once. <code>TreeSet</code> keeps sorted order.</li><li>In a map, the value is found from the key. <code>getOrDefault(key, 0)</code> gives <code>0</code> if the key is not found.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>This mini-project turns a raw log of card swipes into an alphabetical receipt and a total bill. An <code>ArrayList</code> keeps every swipe in arrival order, a <code>HashSet</code> filters out repeat swipes so each person appears only once in a <code>unique</code> list, <code>Collections.sort</code> orders that list alphabetically, and a <code>HashMap</code> supplies the fee for each name so we can sum the total.</p>
-<p>With the swipes <code>Rahul</code>, <code>Meera</code>, <code>Rahul</code>, <code>Aman</code>, the register records 4 total swipes, 3 unique people, and a total of <code>130</code>.</p>
+<p>The gate register is a small project. The swipe list is the real record. The set takes out unique names from it. Unique means every name once. The map keeps every name's fee. Then the fee and total are printed with sorted names.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-separating-the-raw-log-from-the-unique-receipt"><a href="#en-separating-the-raw-log-from-the-unique-receipt" tabindex="-1">Separating the raw log from the unique receipt</a></h3>
-<p>Start by reading all four swipes into an <code>ArrayList&lt;String&gt;</code> named <code>swipes</code>. Because a list preserves arrival order and allows duplicates, <code>swipes.size()</code> is <code>4</code>—including the second <code>&quot;Rahul&quot;</code>. Never sort or deduplicate this raw log directly if you still need to audit how many times the gate opened.</p>
-<p>Next, walk through <code>swipes</code> once with a <code>HashSet&lt;String&gt;</code> named <code>seen</code>. Remember how <code>HashSet.add(name)</code> works: it returns <code>true</code> the very first time it sees <code>&quot;Rahul&quot;</code>, and <code>false</code> on the second <code>&quot;Rahul&quot;</code>. By appending to <code>unique</code> only when <code>seen.add(name)</code> returns <code>true</code>, you build a 3-element <code>ArrayList</code> (<code>unique.size()</code> is <code>3</code>) without altering the original <code>swipes</code> log.</p>
-<h3 id="en-sorting-the-receipt-and-looking-up-fees-safely"><a href="#en-sorting-the-receipt-and-looking-up-fees-safely" tabindex="-1">Sorting the receipt and looking up fees safely</a></h3>
-<p>Now call <code>Collections.sort(unique)</code>. Because <code>String</code> implements <code>Comparable</code> (covered in chapter 35), <code>unique</code> sorts alphabetically into <code>Aman</code>, <code>Meera</code>, <code>Rahul</code>. Notice why we sort <code>unique</code> rather than <code>swipes</code>: sorting <code>swipes</code> would just put both <code>&quot;Rahul&quot;</code> entries next to each other and still bill him twice.</p>
-<p>Finally, build a <code>HashMap&lt;String, Integer&gt;</code> for <code>fee</code> with <code>Aman -&gt; 40</code>, <code>Meera -&gt; 50</code>, and <code>Rahul -&gt; 40</code>. Inside the receipt loop, <code>fee.getOrDefault(name, 0)</code> returns an <code>Integer</code> object, which Java unboxes into a primitive <code>int</code> <code>amount</code> and adds to <code>total</code> (starting at <code>0</code>). Using <code>getOrDefault(name, 0)</code> guarantees a safe <code>0</code> fallback even if a key were missing, avoiding a <code>NullPointerException</code> from unboxing <code>null</code> on a raw <code>get</code>.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">list of swipes</th><th scope="col">set of names</th><th scope="col">map of fees</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Every wave, duplicates included</td><td>Each person once</td><td>Amount for a name</td></tr><tr><th scope="row">Syntax</th><td><code>swipes.add(name)</code></td><td><code>seen.add(name)</code></td><td><code>fee.put(name, 40)</code></td></tr><tr><th scope="row">When to use</th><td>You must not lose a second swipe</td><td>You must not bill twice</td><td>You look up a price</td></tr><tr><th scope="row">Performance or memory</th><td>Grows like an ArrayList</td><td>Hash lookup</td><td>Hash lookup</td></tr><tr><th scope="row">Common pitfall</th><td>Sorting it and still billing twice</td><td>Losing arrival if you needed it</td><td><code>get</code> of a name you never put</td></tr></tbody></table></div>
-<p>Each structure handles its own job cleanly: <code>swipes</code> answers &quot;how many entries happened?&quot;, <code>seen</code> answers &quot;have we billed this person yet?&quot;, and <code>fee</code> answers &quot;how much do they owe?&quot;.</p>
+<p>The work is divided in three parts:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Thing</th><th scope="col">What it keeps</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row"><code>List&lt;String&gt; swipes</code></th><td>Every swipe, with duplicates</td><td>The real record, to check later</td></tr><tr><th scope="row"><code>TreeSet&lt;String&gt; unique</code></th><td>Every name once, sorted</td><td>The receipt is needed sorted</td></tr><tr><th scope="row"><code>Map&lt;String, Integer&gt; fee</code></th><td>Fee in front of the name</td><td>Give the name, get the fee at once</td></tr></tbody></table></div>
+<p>The flow is like this:</p>
+<ul><li>Keep all swipes in the list. The list does not remove duplicates, so total swipes can be counted.</li><li><code>new TreeSet&lt;&gt;(swipes)</code> makes a set from the list. The duplicate removes itself and the names become sorted.</li><li>Loop over every unique name. Take the fee with <code>fee.getOrDefault(name, 0)</code> and add it to the total.</li><li><code>getOrDefault</code> is used because if the name is not in the fee map, <code>get</code> will give <code>null</code> and the program will fall on adding to the total.</li></ul>
+<p>One thing to think: if the fee is charged on every swipe, removing duplicates with a set will be wrong. Then the count of every name should be kept in a map, like <code>counts.put(name, counts.getOrDefault(name, 0) + 1)</code>. In this project, the fee is once per person, so unique names are right.</p>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">In the Gate Register project, which collection is best for mapping each visitor ID or name to their visit count?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>ArrayList</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>HashMap</code></button><button type="button" class="check__opt" data-check-opt>A fixed <code>int[]</code> array</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">A <code>Map</code> gives <code>O(1)</code> lookup and update by key without scanning the entire register.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, run the complete gate register on four swipes and trace both sizes, the sorted receipt lines, and the final total.</p>
-<figure class="code code--runnable"><figcaption><span>GateRegister.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
-<span class="tok-k">import</span> java.util.Collections;
-<span class="tok-k">import</span> java.util.HashMap;
-<span class="tok-k">import</span> java.util.HashSet;
+<p>Now see the full program. <code>Rahul</code> swipes two times, but comes once in the receipt and the fee is added once.</p>
+<figure class="code code--runnable"><figcaption><span>GateRegister.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<span class="tok-k">import</span> java.util.List;
+<span class="tok-k">import</span> java.util.Map;
+<span class="tok-k">import</span> java.util.TreeSet;
 
 <span class="tok-k">public</span> <span class="tok-k">class</span> GateRegister {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the second Rahul is in the log and not on the receipt</span>
-        ArrayList&lt;String&gt; swipes = <span class="tok-k">new</span> ArrayList&lt;String&gt;();
-        swipes.add(<span class="tok-s">&quot;Rahul&quot;</span>);
-        swipes.add(<span class="tok-s">&quot;Meera&quot;</span>);
-        swipes.add(<span class="tok-s">&quot;Rahul&quot;</span>);
-        swipes.add(<span class="tok-s">&quot;Aman&quot;</span>);
-        HashSet&lt;String&gt; seen = <span class="tok-k">new</span> HashSet&lt;String&gt;();
-        ArrayList&lt;String&gt; unique = <span class="tok-k">new</span> ArrayList&lt;String&gt;();
-        <span class="tok-k">for</span> (String name : swipes) {
-            <span class="tok-k">if</span> (seen.add(name)) {
-                unique.add(name);
-            }
-        }
-        System.out.println(swipes.size());
-        System.out.println(unique.size());
-        Collections.sort(unique);
-        HashMap&lt;String, Integer&gt; fee = <span class="tok-k">new</span> HashMap&lt;String, Integer&gt;();
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        List&lt;String&gt; swipes = List.of(<span class="tok-s">&quot;Rahul&quot;</span>, <span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-s">&quot;Rahul&quot;</span>, <span class="tok-s">&quot;Aman&quot;</span>);
+        Map&lt;String, Integer&gt; fee = <span class="tok-k">new</span> HashMap&lt;&gt;();
         fee.put(<span class="tok-s">&quot;Aman&quot;</span>, <span class="tok-n">40</span>);
         fee.put(<span class="tok-s">&quot;Meera&quot;</span>, <span class="tok-n">50</span>);
         fee.put(<span class="tok-s">&quot;Rahul&quot;</span>, <span class="tok-n">40</span>);
+        TreeSet&lt;String&gt; unique = <span class="tok-k">new</span> TreeSet&lt;&gt;(swipes);
+        System.out.println(swipes.size());
         <span class="tok-k">int</span> total = <span class="tok-n">0</span>;
         <span class="tok-k">for</span> (String name : unique) {
             <span class="tok-k">int</span> amount = fee.getOrDefault(name, <span class="tok-n">0</span>);
-            total = total + amount;
+            total += amount;
             System.out.println(name + <span class="tok-s">&quot; &quot;</span> + amount);
         }
-        System.out.println(total);
+        System.out.println(<span class="tok-s">&quot;Total: &quot;</span> + total);
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>4
-3
 Aman 40
 Meera 50
 Rahul 40
-130</code></pre></figure>
-<p><code>swipes</code> kept all 4 events, <code>seen</code> filtered <code>&quot;Rahul&quot;</code> down to one entry in <code>unique</code> (size <code>3</code>), and <code>Collections.sort</code> ordered the receipt <code>Aman</code>, <code>Meera</code>, <code>Rahul</code>. Adding <code>40 + 50 + 40</code> gives <code>130</code>, confirming the second swipe was not billed.</p>
-<p>Next, isolate the exact <code>HashSet.add</code> boolean check that drives the deduplication step.</p>
-<figure class="code code--runnable"><figcaption><span>SecondSwipe.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashSet;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> SecondSwipe {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// false means this person is already in the set</span>
-        HashSet&lt;String&gt; seen = <span class="tok-k">new</span> HashSet&lt;String&gt;();
-        System.out.println(seen.add(<span class="tok-s">&quot;Rahul&quot;</span>));
-        System.out.println(seen.add(<span class="tok-s">&quot;Rahul&quot;</span>));
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
-false</code></pre></figure>
-<p>The first <code>add</code> inserts <code>&quot;Rahul&quot;</code> and returns <code>true</code>; the second <code>add</code> sees an equal string already in the set and returns <code>false</code>. <code>GateRegister</code> relies on that <code>false</code> to skip adding <code>&quot;Rahul&quot;</code> to <code>unique</code> again.</p>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>The fees stay 40, 50, and 40, and the unique sorted names are Aman, Meera, Rahul. What is the total if Meera's fee is put as 60 instead of 50?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><ol start="140"><li>Aman 40 plus Meera 60 plus Rahul 40. The second Rahul still does not add a fourth line. The log size stays 4 and the unique list size stays 3. Only the map value changed. get returns the latest put for that key.</li></ol></div></details>
+Total: 130</code></pre></figure>
+<p>Meaning of every line:</p>
+<ul><li><code>import java.util.HashMap;</code> — the <code>HashMap</code> class is brought in.</li><li><code>import java.util.List;</code> — <code>List</code> is brought in.</li><li><code>import java.util.Map;</code> — <code>Map</code> is brought in.</li><li><code>import java.util.TreeSet;</code> — the <code>TreeSet</code> class is brought in.</li><li><code>List&lt;String&gt; swipes = List.of(&quot;Rahul&quot;, &quot;Meera&quot;, &quot;Rahul&quot;, &quot;Aman&quot;);</code> — a list of four swipes is made. <code>Rahul</code> is two times.</li><li><code>Map&lt;String, Integer&gt; fee = new HashMap&lt;&gt;();</code> — an empty fee map is made.</li><li><code>fee.put(&quot;Aman&quot;, 40);</code> — the fee of <code>Aman</code> is kept as <code>40</code>.</li><li><code>fee.put(&quot;Meera&quot;, 50);</code> — the fee of <code>Meera</code> is kept as <code>50</code>.</li><li><code>fee.put(&quot;Rahul&quot;, 40);</code> — the fee of <code>Rahul</code> is kept as <code>40</code>.</li><li><code>TreeSet&lt;String&gt; unique = new TreeSet&lt;&gt;(swipes);</code> — a set is made from the list. The duplicate <code>Rahul</code> is removed and the names become sorted: <code>Aman, Meera, Rahul</code>.</li><li><code>System.out.println(swipes.size());</code> — total swipes are <code>4</code>, so <code>4</code> is printed.</li><li><code>int total = 0;</code> — the total starts from <code>0</code>.</li><li><code>for (String name : unique) {</code> — every unique name will come one by one into <code>name</code>, in sorted order.</li><li><code>int amount = fee.getOrDefault(name, 0);</code> — the fee of the name is found. If the name is not in the map, <code>0</code> will be found.</li><li><code>total += amount;</code> — the fee is added to the total. First <code>40</code>, then <code>90</code>, then <code>130</code>.</li><li><code>System.out.println(name + &quot; &quot; + amount);</code> — <code>Aman 40</code>, then <code>Meera 50</code>, then <code>Rahul 40</code> is printed.</li><li><code>System.out.println(&quot;Total: &quot; + total);</code> — <code>Total: 130</code> is printed. The fee of <code>Rahul</code> was added only once.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What is the cleanest way to increment a visitor's count (starting at <code>1</code> if unseen) in a <code>Map&lt;String, Integer&gt;</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Loop through all entries every time</button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>counts.put(name, counts.getOrDefault(name, 0) + 1)</code></button><button type="button" class="check__opt" data-check-opt><code>counts.remove(name)</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>getOrDefault(name, 0) + 1</code> safely handles the first visit without a separate <code>containsKey</code> check.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Summing fees directly over the raw <code>swipes</code> list, which bills Rahul's <code>40</code> twice.</li><li>Sorting <code>swipes</code> and assuming the duplicate vanished; sorting only reorders elements, it never removes duplicates.</li><li>Calling <code>fee.get(name)</code> for a name that was never <code>put</code> into the map, then unboxing <code>null</code> into an <code>int</code> and crashing.</li><li>Printing <code>seen</code> (<code>HashSet</code>) directly as the receipt and expecting alphabetical order instead of sorting an <code>ArrayList</code>.</li><li>Comparing names with <code>==</code> instead of relying on <code>equals</code> (which <code>HashSet</code> and <code>HashMap</code> use properly for <code>String</code>s).</li><li>Skipping <code>Collections.sort(unique)</code> and assuming arrival order is alphabetical.</li></ul>
+<ul><li>Adding the fee straight on the swipe list. <code>Rahul</code> is two times, so the fee will be added two times and the total <code>170</code> will be wrong.</li><li>Using <code>fee.get(name)</code> for the fee. If the name is not in the map, <code>null</code> will come and the program will fall. Use <code>getOrDefault</code>.</li><li>Using <code>HashSet</code> for a sorted receipt. Its order is not fixed. <code>TreeSet</code> gives sorted.</li><li>Removing duplicates with a set even when the fee is charged on every swipe. Then the count should be kept, not the name removed.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>ArrayList</code> (<code>swipes</code>) preserves every gate event in arrival order, keeping <code>size()</code> at <code>4</code>.</li><li><code>HashSet.add(name)</code> returns <code>false</code> on repeat swipes, so <code>unique</code> holds only <code>3</code> names.</li><li><code>HashMap&lt;String, Integer&gt;</code> maps each name to its fee, replacing the old fee if the same key is <code>put</code> again.</li><li><code>Collections.sort(unique)</code> orders the receipt alphabetically before the loop sums <code>fee.getOrDefault(name, 0)</code> into <code>total</code>.</li><li>The final total is <code>130</code> (<code>40 + 50 + 40</code>), proving a duplicate swipe does not trigger a second charge.</li></ul>
+<ul><li>The swipe list is the real record. The duplicate stays in it.</li><li><code>TreeSet</code> removes duplicates and gives names sorted.</li><li>The fee stays in a map. Give the name, get the fee.</li><li><code>getOrDefault(name, 0)</code> saves the program from falling on a missing name.</li><li>If the fee is on every swipe, keep the count; do not remove duplicates.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../object-class/"><strong>Object class</strong></a> — Every class is an Object, and toString, equals, and hashCode fix printing and the same-value check.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>The swipes are Rahul, Meera, Rahul, Aman. What are the two sizes, and why is the total 130 instead of 170?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>The log size is 4. The unique size is 3. 170 would be 40 + 50 + 40 + 40, with Rahul twice. The set's second add returns false, so the unique list has one Rahul. 40 + 50 + 40 = 130. The sorted lines are Aman 40, Meera 50, Rahul 40.</p></div></details>
-<ol start="2"><li><code>seen.add(&quot;Rahul&quot;)</code> runs twice on an empty <code>HashSet</code>. What are the two booleans?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>true, then false. The first add inserts Rahul. The second finds an equal string and does not insert. GateRegister skips unique.add on that false. add on a list returns true both times. The set is the tool that does not create the second swipe.</p></div></details>
+<ol><li>Try yourself: make a swipe list <code>Asha, Ravi, Asha</code>. In the fee map keep <code>30</code> for <code>Asha</code> and <code>20</code> for <code>Ravi</code>. Take unique names with <code>TreeSet</code>, print every name and fee, then print the total.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyGate.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
+<span class="tok-k">import</span> java.util.List;
+<span class="tok-k">import</span> java.util.Map;
+<span class="tok-k">import</span> java.util.TreeSet;
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyGate {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        List&lt;String&gt; swipes = List.of(<span class="tok-s">&quot;Asha&quot;</span>, <span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-s">&quot;Asha&quot;</span>);
+        Map&lt;String, Integer&gt; fee = <span class="tok-k">new</span> HashMap&lt;&gt;();
+        fee.put(<span class="tok-s">&quot;Asha&quot;</span>, <span class="tok-n">30</span>);
+        fee.put(<span class="tok-s">&quot;Ravi&quot;</span>, <span class="tok-n">20</span>);
+        TreeSet&lt;String&gt; unique = <span class="tok-k">new</span> TreeSet&lt;&gt;(swipes);
+        <span class="tok-k">int</span> total = <span class="tok-n">0</span>;
+        <span class="tok-k">for</span> (String name : unique) {
+            <span class="tok-k">int</span> amount = fee.getOrDefault(name, <span class="tok-n">0</span>);
+            total += amount;
+            System.out.println(name + <span class="tok-s">&quot; &quot;</span> + amount);
+        }
+        System.out.println(<span class="tok-s">&quot;Total: &quot;</span> + total);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Asha 30
+Ravi 20
+Total: 50</code></pre></figure>
+<p><code>Asha</code> swipes two times, but the name came once. The total is <code>30 + 20 = 50</code>.</p></div></details>
 <aside class="fix" data-fix data-expected="130" data-why="Summing over the raw `swipes` list charges `&quot;Rahul&quot;` twice for `170`, whereas `seen.add(name)` returns `false` on duplicates and keeps the total at `130`."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Stop billing duplicate gate swipes twice so the unique visitor total prints <code>130</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>130</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Guard the fee addition with <code>if (seen.add(name))</code> so the second <code>&quot;Rahul&quot;</code> swipe is skipped.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 <span class="tok-k">import</span> java.util.HashSet;
 <span class="tok-k">import</span> java.util.List;
@@ -411,13 +424,9 @@ false</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>Why not keep the swipes only in a set?</summary><div class="qa__a prose"><p>A set keeps each name once, which is right for the bill, and it forgets that Rahul swiped twice. The log is an ArrayList so size 4 is visible. The set is a second holder used during the walk. One collection cannot answer both &quot;how many swipes&quot; and &quot;how many people&quot; until you choose what to count. This project keeps both numbers and prints them.</p></div></details>
-<details class="note qa" id="en-q2"><summary>Why sort the unique list, not the log?</summary><div class="qa__a prose"><p>The receipt is one line per person. Sorting the log orders four swipes and leaves two Rahuls. The set removes the duplicate first. Collections.sort then orders the three names. Arrival order is still in the original swipes list when you need it. The printed receipt is alphabetical on purpose, so a reader can check Aman, Meera, Rahul without searching.</p></div></details>
-<details class="note qa" id="en-q3"><summary>Why is the total an int and the fee an Integer?</summary><div class="qa__a prose"><p>A map stores objects, so the fee is an Integer. <code>getOrDefault(name, 0)</code> returns that object (or 0 if absent). Assigning it to an int is unboxing. The total starts at 0 and adds only real amounts, so it does not need to be null. With a raw get(name), a missing key returns null and unboxing throws; getOrDefault(name, 0) prevents that crash.</p></div></details>
-<details class="note qa" id="en-q4"><summary>What does a second put of Rahul's fee do?</summary><div class="qa__a prose"><p>put of the same key replaces the value. If Rahul is put as 40 and later as 70, get returns 70 and the total uses 70 once. It does not add 40 and 70. That is the map rule from the earlier chapter. A duplicate swipe is a different question. The set handles it, not a second put of the fee.</p></div></details>
-<details class="note qa" id="en-q5"><summary>Where do the chapters show up in this file?</summary><div class="qa__a prose"><p>ArrayList holds the log and the unique names. HashSet.add says the swipe is new. HashMap holds the fee. Collections.sort orders the receipt. The for-each walks are the iterator you have already used, written as for (String name : unique). An iterator is the object that walks a list one element at a time. No file, no thread, and no custom compareTo. Strings sort themselves. The total 130 is the check that the second Rahul was not billed.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;<code>HashSet.add(item)</code> returns <code>true</code> only the first time an element is seen, letting you deduplicate a list in one <code>O(n)</code> pass.&quot;</li><li>&quot;Use <code>map.getOrDefault(key, 0)</code> when summing fees so missing keys fall back cleanly instead of throwing <code>NullPointerException</code> on unboxing.&quot;</li><li>&quot;Sort the deduplicated list before printing receipts so output order is deterministic.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>Why are list, set, and map all needed in this project?</summary><div class="qa__a prose"><p>The list keeps the record of every swipe. The set removes duplicates and gives unique names. The map gives the fee from the name. Each one's work is different.</p></div></details>
+<details class="note qa" id="en-q2"><summary>Why does the receipt come sorted?</summary><div class="qa__a prose"><p>The unique names are in a <code>TreeSet</code>. <code>TreeSet</code> keeps values in sorted order, so the loop runs in <code>Aman, Meera, Rahul</code> order.</p></div></details>
+<details class="note qa" id="en-q3"><summary>Why <code>getOrDefault</code> instead of <code>get</code> for the fee?</summary><div class="qa__a prose"><p>If the name is not in the fee map, <code>get</code> gives <code>null</code> and the program falls on adding to the total. <code>getOrDefault(name, 0)</code> gives a safe <code>0</code>.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../collections-class/"><span>Previous</span><strong>Collections class</strong></a><a class="pager__next" href="../object-class/"><span>Next</span><strong>Object class</strong></a></nav>
     </div>
@@ -446,6 +455,6 @@ false</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

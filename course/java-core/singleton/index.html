@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,53 @@
     </div>
       <h1><span class="lang-hi">Eager Singleton</span><span class="lang-en">Eager Singleton</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">getInstance() do baar bulao, object ek hi milta hai. Constructor private hai.</span><span class="lang-en">Call getInstance() twice; only one object is got. The constructor is private.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">Config a = Config.getInstance(); Config b = Config.getInstance(); — a == b kya hoga?</span><span class="lang-en">Config a = Config.getInstance(); Config b = Config.getInstance(); — what is a == b?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="1">true, ek hi object hai</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="0">false, do object hain</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Compile error</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="1">true, it is one object</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="0">false, there are two objects</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Compile error</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">INSTANCE ek hi hai aur getInstance() wahi deta hai, isliye a aur b ek hi object ko point karte hain.</span>
+          <span class="lang-en">INSTANCE is one and getInstance() gives that same one, so a and b point to the same object.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-singleton" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Singleton: Do Call, Ek Object</span><span class="lang-en">Singleton: Two Calls, One Object</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code><span class="tok-k">class</span> Config {</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>  <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Config INSTANCE = <span class="tok-k">new</span> Config(<span class="tok-s">&quot;prod&quot;</span>);</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>  <span class="tok-k">private</span> Config(String env) { }</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>  <span class="tok-k">static</span> Config getInstance() { <span class="tok-k">return</span> INSTANCE; }</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>}</code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code>Config a = Config.getInstance();</code></span>
+<span class="visual-code__line" data-code-line="7"><span class="visual-code__ln">7</span><code>Config b = Config.getInstance();</code></span>
+<span class="visual-code__line" data-code-line="8"><span class="visual-code__ln">8</span><code>System.out.println(a == b);</code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-singleton","kind":"array","steps":[{"line":2,"items":["INSTANCE","obj:prod"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"static","1":"ek object"},"hi":"Class load hote hi INSTANCE bana. Object sirf ek hai.","en":"As soon as the class loaded, INSTANCE was made. There is only one object."},{"line":3,"items":["INSTANCE","obj:prod","new: band"],"active":[2],"done":[],"dim":[],"pointers":{"1":"object","2":"private"},"hi":"Constructor private hai, bahar se new Config() nahi chalega.","en":"The constructor is private; new Config() will not run from outside."},{"line":6,"items":["INSTANCE","obj:prod","a→obj"],"active":[2],"done":[1],"dim":[],"pointers":{"0":"INSTANCE","2":"a"},"hi":"a ko getInstance() se wahi object mila. Naya nahi bana.","en":"a got the same object from getInstance(). A new one was not made."},{"line":7,"items":["INSTANCE","obj:prod","a→obj","b→obj"],"active":[3],"done":[1,2],"dim":[],"pointers":{"2":"a","3":"b"},"hi":"b ko bhi wahi object mila. Ab do naam, ek object.","en":"b also got the same object. Now two names, one object."},{"line":8,"items":["a→obj","obj:prod","b→obj"],"active":[],"done":[0,1,2],"dim":[],"pointers":{"0":"a","2":"b"},"hi":"a == b true hai, kyunki dono ek hi object hain. Output: true.","en":"a == b is true, because both are the same object. Output: true."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 60 of 68</p>
       <p class="lede">Eager singleton class initialization par ek shared object banata hai aur lazy double-checked locking mein volatile zaroori hai; tests mein shared mutable state se bachein.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=singleton">singleton</a> <a class="tag" href="../../../search/?tag=static">static</a> <a class="tag" href="../../../search/?tag=volatile">volatile</a> <a class="tag" href="../../../search/?tag=test">test</a></li>
       </ul>
@@ -148,207 +190,86 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-class-initialization-se-ek-hi-instance-kaise-milta-hai">Class initialization se ek hi instance kaise milta hai</a></li><li><a href="#hi-double-checked-locking-wala-lazy-singleton-aur-volatile-kyun-zaroori-hai">Double-checked locking wala lazy singleton (aur <code>volatile</code> kyun zaroori hai)</a></li><li><a href="#hi-asli-trade-off-global-mutable-state">Asli trade-off: global mutable state</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Office mein ek hi printer hota hai; sab usi par print karte hain, har karmchari apna printer nahi laata. Singleton bhi waisa hi printer hai: class ka ek hi object banta hai, aur poora program usi ek ko istemal karta hai, isliye uski haalat sabko dikhti hai.</p>
-<p>Kabhi-kabhi lagta hai ki poore program mein kisi class ka sirf ek hi shared object hona chahiye. Sunne mein bada saaf lagta hai—jab tak aap unit tests nahi likhte. Agar Test A ne us ek global object ki koi field badal di, to Test B ke paas Test A ka bacha hua data aa jaata hai aur test bina kisi wajah ke fail hone lagte hain.</p>
-<p>JVM level par eager singleton kaise banta hai—aur global mutable state tests ko kaise todta hai—yeh samajhte hi clear ho jaata hai ki Spring jaise frameworks <code>static</code> globals ke bajay constructor parameters se dependencies kyun pass karte hain.</p>
+<p>Kabhi poore program me kisi class ka sirf ek hi object chahiye hota hai, jaise ek hi config. Agar har jagah naya object ban jaye, to ek jagah ka badlaav dusri jagah nahi dikhega. Singleton is problem ko rokta hai: object ek hi banta hai, sab wahi use karte hain.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li><code>static</code> cheez class ki hoti hai, har object ki alag nahi. Ek hi copy rehti hai.</li><li><code>private</code> constructor ko bahar se koi <code>new</code> se nahi bula sakta.</li><li><code>a == b</code> check karta hai ki dono variable ek hi object ko point karte hain ya nahi.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong>Eager singleton</strong> JVM ke class initialize karte hi ek single shared instance bana deta hai.</p>
-<p>Ise teen cheezein lock karti hain: ek <code>private static final</code> field (<code>ONE = new Desk()</code>) jo class initialization par object bana deti hai, ek <strong><code>private</code> constructor</strong> taaki bahar se koi <code>new Desk()</code> na likh sake, aur ek <code>static get()</code> method jo hamesha wahi <code>ONE</code> reference wapas karta hai. Jab object pehli call par hi banana ho, to <strong>lazy double-checked locking singleton</strong> <code>private static volatile ConfigDesk instance;</code> ke saath <code>synchronized</code> block ke bahar aur andar do baar <code>null</code> check karta hai.</p>
+<p>Singleton ek design pattern hai. Pattern matlab ek jaana-pehchana tareeka. Isme class ka sirf ek object banta hai. Constructor <code>private</code> hota hai, isliye bahar se <code>new</code> nahi chal sakta. Object ek <code>static</code> method se milta hai, jaise <code>getInstance()</code>.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-class-initialization-se-ek-hi-instance-kaise-milta-hai"><a href="#hi-class-initialization-se-ek-hi-instance-kaise-milta-hai" tabindex="-1">Class initialization se ek hi instance kaise milta hai</a></h3>
-<p>Jaise hi code pehli baar <code>Desk</code> ko chhoota hai, JVM <code>get()</code> return karne se pehle static initializers chala deta hai. Kyunki <code>ONE</code> class initialization par ek hi baar banta hai, har thread aur har caller ko bina kisi extra lock ke bilkul wahi ek object milta hai:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Desk {
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Desk ONE = <span class="tok-k">new</span> Desk(); <span class="tok-c">// class initialization par banta hai</span>
-    <span class="tok-k">private</span> Desk() {}                           <span class="tok-c">// bahar se &quot;new Desk()&quot; rokta hai</span>
-    <span class="tok-k">static</span> Desk get() { <span class="tok-k">return</span> ONE; }
-}</code></pre></figure>
-<p>Aap <code>Desk.get()</code> chahe jitni baar call karo, Java dubara <code>new Desk()</code> nahi chalata—har baar wahi <code>ONE</code> reference de deta hai.</p>
-<h3 id="hi-double-checked-locking-wala-lazy-singleton-aur-volatile-kyun-zaroori-hai"><a href="#hi-double-checked-locking-wala-lazy-singleton-aur-volatile-kyun-zaroori-hai" tabindex="-1">Double-checked locking wala lazy singleton (aur <code>volatile</code> kyun zaroori hai)</a></h3>
-<p>Kai baar object banana heavy hota hai (jaise config load karna) aur aap chahte ho ki woh tabhi bane jab pehli baar <code>getInstance()</code> call ho (<strong>lazy initialization</strong>). Poore <code>getInstance()</code> method ko <code>synchronized</code> karne se har agli read par bhi lock ka kharcha lagta rehta hai.</p>
-<p><strong>Double-checked locking</strong> object ban jaane ke baad lock lene se bachaati hai:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> ConfigDesk {
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">volatile</span> ConfigDesk instance;
-    <span class="tok-k">private</span> ConfigDesk() {}
-
-    <span class="tok-k">static</span> ConfigDesk getInstance() {
-        <span class="tok-k">if</span> (instance == <span class="tok-l">null</span>) {                  <span class="tok-c">// pehla check (bina lock)</span>
-            <span class="tok-k">synchronized</span> (ConfigDesk.<span class="tok-k">class</span>) {
-                <span class="tok-k">if</span> (instance == <span class="tok-l">null</span>) {          <span class="tok-c">// doosra check (lock ke andar)</span>
-                    instance = <span class="tok-k">new</span> ConfigDesk();
-                }
-            }
-        }
-        <span class="tok-k">return</span> instance;
-    }
-}</code></pre></figure>
-<p>Yahan <code>private static volatile ConfigDesk instance;</code> mein <strong><code>volatile</code> lagana mandatory kyun hai</strong>? Andar se <code>instance = new ConfigDesk()</code> teen low-level steps mein chalta hai: (1) memory allocate karna, (2) constructor chala kar fields initialize karna, aur (3) <code>instance</code> mein reference assign karna. Bina <code>volatile</code> ke JIT compiler ya CPU <strong>steps 2 aur 3 ko reorder</strong> kar sakte hain—yani constructor khatam hone se <em>pehle</em> hi <code>instance</code> mein non-<code>null</code> address likh diya jaaye! Usi pal agar Thread B bahar wala <code>if (instance == null)</code> check kare, to use <code>instance != null</code> dikhega aur use ek <strong>half-initialized (adhoora bana) object</strong> mil jayega jiske fields abhi <code>null</code> hain.</p>
-<p><code>volatile</code> is instruction reordering ko rokta hai aur constructor poora hone + <code>volatile</code> write se lekar har thread ke <code>volatile</code> read tak <strong>happens-before</strong> guarantee banata hai, taaki har caller ko poora tayyar <code>ConfigDesk</code> hi mile.</p>
-<h3 id="hi-asli-trade-off-global-mutable-state"><a href="#hi-asli-trade-off-global-mutable-state" tabindex="-1">Asli trade-off: global mutable state</a></h3>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Eager singleton</th><th scope="col">Lazy DCL singleton</th><th scope="col">Parameter se naya object (DI)</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Class initialization par bana <code>static final</code> object</td><td>Pehli call par <code>volatile</code> + lock se bana object</td><td>Har caller/test ke liye naya instance</td></tr><tr><th scope="row">Test isolation</th><td>Test A ke changes Test B mein leak hote hain</td><td>Yahan bhi global state tests mein leak hoti hai</td><td>Har test ko isolated state milti hai</td></tr><tr><th scope="row">Thread safety</th><td>JVM class initialization se safe</td><td>Sirf tab safe jab <code>instance</code> <code>volatile</code> ho</td><td>Default mein har caller ke liye alag</td></tr><tr><th scope="row">Common pitfall</th><td>Shared mutable state se tests tootna</td><td><code>volatile</code> bhoolna (half-initialized read)</td><td>Galti se <code>static</code> fields chhod dena</td></tr></tbody></table></div>
-<p>Testable code mein objects ko constructor parameters (dependency injection) se pass karo taaki har test apna fresh, isolated instance bana sake. Singleton tabhi chuno jab domain mein sach mein ek global instance chahiye ho aur uski state immutable ho ya tests ke beech reset hoti ho.</p>
-<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Java mein Singleton banane ka sabse clean aur serialization/reflection-safe tarika kaunsa maana jata hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>public</code> constructor ke saath static field</button><button type="button" class="check__opt" data-check-opt data-correct="1">Single-element <code>enum</code> (<code>enum AppConfig { INSTANCE; }</code>)</button><button type="button" class="check__opt" data-check-opt>Bina synchronization ke lazy <code>if (instance == null)</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>enum</code> JVM level par guaranteed single instance deta hai aur reflection ya serialization attacks se bachta hai.</span></p></aside>
+<p>Sabse simple tareeka eager singleton hai. Eager matlab object class load hote hi ban jata hai. <code>private static final Config INSTANCE = new Config(&quot;prod&quot;);</code> ek hi object banata hai. Class initialization, matlab class ke pehli baar load hone ka kaam, JVM khud thread-safe tareeke se karta hai. Thread matlab program ka ek alag chalne wala hissa. Isliye eager singleton me lock ki zaroorat nahi padti.</p>
+<p>Dusra tareeka lazy hai: object pehli maang par banta hai. Lazy me do thread ek saath aa sakte hain, isliye double-checked locking use hota hai: pehle bina lock check, phir <code>synchronized</code> block ke andar dobara check. Isme field par <code>volatile</code> zaroori hai. <code>volatile</code> bina, ek thread aadha bana object dekh sakta hai, kyunki JVM instructions ka order badal sakta hai. Sabse safe tareeka ek <code>enum</code> singleton hai; woh serialization aur reflection se bhi bachta hai. Serialization matlab object ko bytes me badalna.</p>
+<p>Ek badi kamzori bhi hai. Singleton global state hai: ek hi object sab jagah. Agar woh badal sakta hai, to ek test ka badlaav dusre test me reh jata hai aur test bina wajah fail hota hai. Isliye asli project me aksar dependency injection better hai: object ek hi banta hai, par woh bahar se diya jata hai, chhupa nahi rehta. Singleton sirf wahan rakho jahan cheez sach me ek hi ho aur badle nahi, jaise fixed config.</p>
+<p>Farak ek nazar me:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tareeka</th><th scope="col">Object kab banta hai</th><th scope="col">Dhyan kya rakhein</th></tr></thead><tbody><tr><th scope="row">Eager</th><td>Class load hote hi</td><td>Lock nahi chahiye, class initialization JVM thread-safe karta hai</td></tr><tr><th scope="row">Lazy</th><td>Pehli maang par</td><td>Double-checked locking me field par <code>volatile</code> zaroori hai</td></tr><tr><th scope="row"><code>enum</code></th><td>Class load hote hi</td><td>Serialization aur reflection se bhi safe hai, sabse safe maana jata hai</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Java me singleton banane ka sabse safe tareeka kaunsa maana jata hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Har baar <code>new</code> karna</button><button type="button" class="check__opt" data-check-opt data-correct="1">Ek <code>enum</code> singleton</button><button type="button" class="check__opt" data-check-opt>Public constructor rakhna</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>enum</code> singleton serialization aur reflection dono se bachta hai, aur JVM ek hi instance ki guarantee deta hai.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle dekho, ek line mein <code>Desk.get()</code> ko mutate karne par agli <code>Desk.get()</code> call mein woh badlav turant dikhta hai kyunki dono <code>ONE</code> par point karti hain.</p>
-<figure class="code code--runnable"><figcaption><span>SharedDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SharedDesk {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// one static object: the write is visible on the next call</span>
-        Desk.get().setLabel(<span class="tok-s">&quot;desk&quot;</span>);
-        System.out.println(Desk.get().label());
-    }
+<p>Ab poora program dekho. <code>getInstance()</code> do baar bulaya, par object ek hi mila.</p>
+<figure class="code code--runnable"><figcaption><span>SingletonDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Config {
+    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Config INSTANCE = <span class="tok-k">new</span> Config(<span class="tok-s">&quot;prod&quot;</span>);
+    <span class="tok-k">private</span> <span class="tok-k">final</span> String env;
+    <span class="tok-k">private</span> Config(String env) { <span class="tok-k">this</span>.env = env; }
+    <span class="tok-k">static</span> Config getInstance() { <span class="tok-k">return</span> INSTANCE; }
+    String getEnv() { <span class="tok-k">return</span> env; }
 }
 
-<span class="tok-k">class</span> Desk {
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Desk ONE = <span class="tok-k">new</span> Desk();
-    <span class="tok-k">private</span> String label = <span class="tok-s">&quot;&quot;</span>;
-
-    <span class="tok-k">private</span> Desk() {
-    }
-
-    <span class="tok-k">static</span> Desk get() {
-        <span class="tok-k">return</span> ONE;
-    }
-
-    <span class="tok-k">void</span> setLabel(String label) {
-        <span class="tok-k">this</span>.label = label;
-    }
-
-    String label() {
-        <span class="tok-k">return</span> label;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>desk</code></pre></figure>
-<p><code>Desk.get().setLabel(&quot;desk&quot;)</code> <code>ONE</code> par likhta hai, isliye doosri <code>Desk.get().label()</code> call <code>&quot;&quot;</code> ke bajay <code>desk</code> print karti hai.</p>
-<p>Ab <code>DeskId</code> <code>Desk.get()</code> par <code>id()</code> ko do baar call karta hai aur dono baar <code>desk</code> paata hai.</p>
-<figure class="code code--runnable"><figcaption><span>DeskId.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DeskId {
+<span class="tok-k">public</span> <span class="tok-k">class</span> SingletonDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// two calls return the same object, so both lines are the word desk</span>
-        System.out.println(Desk.get().id());
-        System.out.println(Desk.get().id());
-    }
-}
-
-<span class="tok-k">class</span> Desk {
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Desk ONE = <span class="tok-k">new</span> Desk();
-
-    <span class="tok-k">private</span> Desk() {
-    }
-
-    <span class="tok-k">static</span> Desk get() {
-        <span class="tok-k">return</span> ONE;
-    }
-
-    String id() {
-        <span class="tok-k">return</span> <span class="tok-s">&quot;desk&quot;</span>;
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Config a = Config.getInstance();
+        Config b = Config.getInstance();
+        System.out.println(a == b);
+        System.out.println(a.getEnv());
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>desk
-desk</code></pre></figure>
-<p>Dono calls ek hi <code>ONE</code> instance par jaati hain aur deterministic string <code>&quot;desk&quot;</code> return karti hain.</p>
-<p>Java mein <code>enum</code> Singleton (<code>enum AppConfig { INSTANCE; }</code>) sabse safe option hai kyunki aam taur par classic <code>private</code> constructor ko reflection (<code>setAccessible(true)</code>), ya—agar singleton class <code>Serializable</code> (bina <code>readResolve()</code>) ya <code>Cloneable</code> implement kare—to deserialization ya <code>clone()</code> tod sakte hain, jabki JVM <code>enum</code> ko in teeno se bachata hai.</p>
-<figure class="code code--runnable"><figcaption><span>EnumSingletonDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> EnumSingletonDemo {
-    <span class="tok-k">enum</span> AppConfig {
-        INSTANCE;
-        String env() { <span class="tok-k">return</span> <span class="tok-s">&quot;prod&quot;</span>; }
-    }
-
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// JVM guarantees a single enum constant per classloader</span>
-        System.out.println(AppConfig.INSTANCE == AppConfig.INSTANCE);
-        System.out.println(AppConfig.INSTANCE.env());
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 prod</code></pre></figure>
-<p>Aakhir mein, <code>LazyDeskDemo</code> do concurrent threads ke beech <code>private static volatile ConfigDesk instance;</code> ke saath double-checked locking dikhata hai.</p>
-<figure class="code code--runnable"><figcaption><span>LazyDeskDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LazyDeskDemo {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        <span class="tok-c">// two threads call getInstance(); volatile + double-checked locking creates one ConfigDesk</span>
-        ConfigDesk[] seen = <span class="tok-k">new</span> ConfigDesk[<span class="tok-n">2</span>];
-        Thread a = <span class="tok-k">new</span> Thread(() -&gt; seen[<span class="tok-n">0</span>] = ConfigDesk.getInstance());
-        Thread b = <span class="tok-k">new</span> Thread(() -&gt; seen[<span class="tok-n">1</span>] = ConfigDesk.getInstance());
-        a.start();
-        b.start();
-        a.join();
-        b.join();
-        System.out.println(seen[<span class="tok-n">0</span>] == seen[<span class="tok-n">1</span>]);
-        System.out.println(seen[<span class="tok-n">0</span>].mode());
-    }
-}
-
-<span class="tok-k">class</span> ConfigDesk {
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">volatile</span> ConfigDesk instance;
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String mode;
-
-    <span class="tok-k">private</span> ConfigDesk() {
-        <span class="tok-k">this</span>.mode = <span class="tok-s">&quot;prod&quot;</span>;
-    }
-
-    <span class="tok-k">static</span> ConfigDesk getInstance() {
-        <span class="tok-k">if</span> (instance == <span class="tok-l">null</span>) {
-            <span class="tok-k">synchronized</span> (ConfigDesk.<span class="tok-k">class</span>) {
-                <span class="tok-k">if</span> (instance == <span class="tok-l">null</span>) {
-                    instance = <span class="tok-k">new</span> ConfigDesk();
-                }
-            }
-        }
-        <span class="tok-k">return</span> instance;
-    }
-
-    String mode() {
-        <span class="tok-k">return</span> mode;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
-prod</code></pre></figure>
-<p>Dono threads ko bilkul wahi ek <code>ConfigDesk</code> reference (<code>true</code>) milta hai, aur <code>volatile</code> guarantee karta hai ki <code>mode()</code> hamesha poora initialized <code>&quot;prod&quot;</code> dikhe.</p>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p>Agar do alag <code>new Desk()</code> instances hote aur pehla <code>label</code> ko <code>&quot;desk&quot;</code> set karta, to doosre instance ka <code>label()</code> kya return karta, aur yahan <code>Desk</code> ke bahar <code>new Desk()</code> compile kyun nahi hoga?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Doosre <code>Desk</code> instance ka apna <code>label</code> field hota aur woh <code>&quot;&quot;</code> return karta. <code>Desk</code> ke bahar <code>new Desk()</code> compile nahi hota kyunki constructor <code>private</code> hai.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Double-checked locking Singleton mein <code>private static volatile Singleton instance;</code> par <code>volatile</code> kyun lagate hain?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Memory double karne ke liye</button><button type="button" class="check__opt" data-check-opt data-correct="1">Taaki partially constructed object kisi doosre thread ko na dikhe (instruction reordering rokne ke liye)</button><button type="button" class="check__opt" data-check-opt><code>synchronized</code> ki zaroorat khatam karne ke liye</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>volatile</code> happens-before guarantee deta hai taaki naya object poora initialize hone ke baad hi publish ho.</span></p></aside>
+<p>Har line ka matlab:</p>
+<ul><li><code>class Config {</code> — config wali class shuru hui.</li><li><code>private static final Config INSTANCE = new Config(&quot;prod&quot;);</code> — class load hote hi ek hi object bana. <code>final</code> matlab yeh reference dobara nahi badlega.</li><li><code>private final String env;</code> — har object ke paas <code>env</code> value hai, jo badlegi nahi.</li><li><code>private Config(String env) { this.env = env; }</code> — constructor <code>private</code> hai, isliye bahar se <code>new Config(...)</code> nahi chalega.</li><li><code>static Config getInstance() { return INSTANCE; }</code> — yahi ek object har baar milta hai.</li><li><code>String getEnv() { return env; }</code> — <code>env</code> ki value deta hai.</li><li><code>Config a = Config.getInstance();</code> — <code>a</code> ko wahi ek object mila.</li><li><code>Config b = Config.getInstance();</code> — <code>b</code> ko bhi wahi object mila, naya nahi bana.</li><li><code>System.out.println(a == b);</code> — dono ek hi object hain, isliye <code>true</code> print hua.</li><li><code>System.out.println(a.getEnv());</code> — <code>env</code> me <code>&quot;prod&quot;</code> hai, isliye <code>prod</code> print hua.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Double-checked locking me <code>volatile</code> kyun zaroori hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Object tez banane ke liye</button><button type="button" class="check__opt" data-check-opt data-correct="1">Aadha bana object dusre thread ko na dikhe, isliye</button><button type="button" class="check__opt" data-check-opt><code>private</code> hatane ke liye</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>volatile</code> bina instruction reorder se ek thread aadha bana object dekh sakta hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Har service ya helper ke liye default mein Singleton bana dena—global mutable state unit tests mein leak hota hai aur mocking ko dardnak bana deta hai.</li><li>Constructor <code>public</code> chhod dena, jisse koi bhi <code>new Desk()</code> karke <code>get()</code> ko bypass kar sakta hai.</li><li><code>get()</code> ke andar <code>return new Desk();</code> likhna, jisse <code>ONE</code> return hone ke bajay har call par naya object ban jaata hai.</li><li>Yeh kehna ki singleton &quot;tez&quot; hai ya &quot;memory bachata hai&quot;—ek chhote object ki memory bachana na ke barabar hai, aur <code>static</code> field return karne se code fast nahi hota.</li><li>Double-checked locking mein static field par <code>volatile</code> bhool jaana, jisse instruction reordering ki wajah se doosre thread ko half-initialized object dikh sakta hai.</li></ul>
+<ul><li>Constructor <code>public</code> rakhna. Phir koi bhi <code>new</code> karke dusra object bana lega, singleton khatam.</li><li><code>getInstance()</code> me har baar <code>new</code> return karna. Naam singleton hai, par object har baar naya hai.</li><li>Badal sakne wala data singleton me rakhna. Ek test ya ek request ka badlaav sabko dikhega.</li><li>Lazy singleton me <code>volatile</code> bhool jana. Do thread ke saath aadha bana object mil sakta hai.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Eager singleton class initialization par <code>private static final Desk ONE = new Desk()</code> safely instantiate karta hai.</li><li><code>private</code> constructor bahar ki classes ko <code>new</code> se doosra instance banane se rokta hai.</li><li><code>Desk.get()</code> hamesha <code>ONE</code> return karta hai, isliye ek call mein <code>setLabel(&quot;desk&quot;)</code> agli calls par dikhta hai.</li><li>Lazy double-checked locking mein <code>private static volatile ConfigDesk instance;</code> zaroori hai taaki reordering se constructor khatam hone se pehle adhoora object bahar na dikhe.</li><li>Testable backend code mein dependencies ko parameters se pass karein jab tak ek global instance sach mein zaroori na ho.</li></ul>
+<ul><li>Singleton me class ka sirf ek object banta hai.</li><li>Constructor <code>private</code> hota hai; object <code>getInstance()</code> se milta hai.</li><li>Eager singleton simple aur thread-safe hai, kyunki class initialization JVM sambhalta hai.</li><li>Lazy double-checked locking me <code>volatile</code> zaroori hai. <code>enum</code> sabse safe hai.</li><li>Badal sakne wala global state test ko kharab karta hai. Aksar dependency injection better hai.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../observer/"><strong>Observer</strong></a> — Observer pattern event source ko concrete channels se couple kiye bina ek shared interface ke zariye subscribers ki dynamic list notify karne deta hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>SharedDesk</code> kya print karta hai, aur doosri <code>Desk.get().label()</code> call <code>&quot;&quot;</code> return kyun nahi karti?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Yeh <code>desk</code> print karta hai. Dono <code>Desk.get()</code> calls bilkul wahi <code>ONE</code> instance return karti hain, isliye pehli call mein set kiya gaya <code>&quot;desk&quot;</code> label doosri call padhti hai.</p></div></details>
-<ol start="2"><li><code>DeskId</code> kya print karta hai, aur &quot;memory bachana&quot; singleton use karne ki acchi wajah kyun nahi hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Yeh do baar <code>desk</code> print karta hai. Ek object ki memory bachana na ke barabar hai aur <code>get()</code> ko tez nahi banata, jabki global mutable state test isolation ko nuksaan pahunchata hai.</p></div></details>
-<aside class="fix" data-fix data-expected="prod" data-why="Har call par `new Desk()` banane se singleton toot jaata hai aur pichli call mein set kiya gaya `&quot;prod&quot;` label naye instance mein kho jaata hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>Desk.get()</code> mein singleton bug theek karo taaki har call wahi shared instance de aur <code>prod</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>prod</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>get()</code> ke andar <code>return new Desk();</code> ko <code>return ONE;</code> se replace karo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixSingletonDesk {
-  <span class="tok-k">static</span> <span class="tok-k">class</span> Desk {
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Desk ONE = <span class="tok-k">new</span> Desk();
-    <span class="tok-k">private</span> String label = <span class="tok-s">&quot;unset&quot;</span>;
+<ol><li>Khud try karo: <code>Counter</code> singleton banao jisme <code>count</code> ho. <code>getInstance().inc()</code> do baar chalao, phir <code>getCount()</code> print karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>CounterDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Counter {
+    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Counter INSTANCE = <span class="tok-k">new</span> Counter();
+    <span class="tok-k">private</span> <span class="tok-k">int</span> count = <span class="tok-n">0</span>;
+    <span class="tok-k">private</span> Counter() { }
+    <span class="tok-k">static</span> Counter getInstance() { <span class="tok-k">return</span> INSTANCE; }
+    <span class="tok-k">void</span> inc() { count++; }
+    <span class="tok-k">int</span> getCount() { <span class="tok-k">return</span> count; }
+}
 
-    <span class="tok-k">private</span> Desk() {}
-
-    <span class="tok-k">static</span> Desk get() {
-      <span class="tok-k">return</span> <span class="tok-k">new</span> Desk();
+<span class="tok-k">public</span> <span class="tok-k">class</span> CounterDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Counter.getInstance().inc();
+        Counter.getInstance().inc();
+        System.out.println(Counter.getInstance().getCount());
     }
-
-    <span class="tok-k">void</span> setLabel(String label) { <span class="tok-k">this</span>.label = label; }
-    String label() { <span class="tok-k">return</span> label; }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
+<p>Dono <code>inc()</code> ek hi object par chale, isliye count <code>2</code> print hua. Agar har baar naya object banta, to count <code>1</code> hi rehta.</p></div></details>
+<aside class="fix" data-fix data-expected="prod" data-why="Har call par `new Desk()` naya object banata hai, isliye `Desk.get() == Desk.get()` false hota hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>Desk.get()</code> ka bug theek karo taaki har call wahi ek object de aur <code>prod</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>prod</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>return new Desk();</code> ki jagah <code>return INSTANCE;</code> likho.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixSingleton {
+  <span class="tok-k">static</span> <span class="tok-k">class</span> Desk {
+    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Desk INSTANCE = <span class="tok-k">new</span> Desk();
+    <span class="tok-k">private</span> <span class="tok-k">final</span> String env = <span class="tok-s">&quot;prod&quot;</span>;
+    <span class="tok-k">private</span> Desk() { }
+    <span class="tok-k">static</span> Desk get() { <span class="tok-k">return</span> <span class="tok-k">new</span> Desk(); }
+    String getEnv() { <span class="tok-k">return</span> env; }
   }
-
   <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-    Desk.get().setLabel(<span class="tok-s">&quot;prod&quot;</span>);
-    System.out.println(Desk.get().label());
+    System.out.println(Desk.get() == Desk.get() ? Desk.get().getEnv() : <span class="tok-s">&quot;different&quot;</span>);
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Eager singleton kab banta hai, aur get() kya karta hai?</summary><div class="qa__a prose"><p>JVM <code>ONE = new Desk()</code> tab banata hai jab class pehli baar initialize hoti hai (<code>get()</code> return karne se pehle). <code>get()</code> wahi existing <code>ONE</code> reference return karta hai, aur <code>private</code> constructor bahar se <code>new</code> calls rokta hai.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Eager singleton unit tests ko kaise nuksaan pahuncha sakta hai?</summary><div class="qa__a prose"><p>Kyunki yeh global mutable state ki tarah kaam karta hai: agar Test A singleton par koi field mutate kare, to explicit reset ke bina Test B ko wahi dirty state dikhegi. Constructor parameters se fresh instances pass karne se tests isolated rehte hain.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>DeskId identity hash ke bajay do baar desk kyun print karta hai?</summary><div class="qa__a prose"><p><code>id()</code> fixed string <code>&quot;desk&quot;</code> return karta hai taaki output har run mein deterministic rahe, jabki <code>SharedDesk</code> <code>setLabel</code>/<code>label</code> ke zariye prove karta hai ki dono calls ek hi instance share karti hain.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Memory bachana singleton chunne ki acchi wajah kyun nahi hai?</summary><div class="qa__a prose"><p>Ek instance se bachne wali memory chhoti hoti hai aur <code>get()</code> tez nahi hota. Asli asar yeh hai ki shared global state callers aur tests ko aapas mein jod deta hai.</p></div></details>
-<details class="note qa" id="hi-q5"><summary>Double-checked locking lazy Singleton mein volatile lagana mandatory kyun hai?</summary><div class="qa__a prose"><p>Bina <code>volatile</code> ke compiler ya CPU <code>instance = new ConfigDesk()</code> ko reorder kar sakte hain jisse constructor ke fields initialize karne se pehle hi <code>instance</code> mein non-null reference likh diya jaaye. Tab bahar wala <code>if (instance == null)</code> check karne wale doosre thread ko half-initialized object mil sakta hai. <code>volatile</code> is reordering ko rokta hai aur object banne se lekar agle har read tak <em>happens-before</em> guarantee deta hai.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Java mein <code>enum</code> Singleton sabse safe hota hai kyunki JVM khud use reflection aur serialization attacks se bacha leta hai.&quot;</li><li>&quot;Lazy double-checked locking mein <code>volatile</code> lagana mandatory hai warna reordering ki wajah se doosre thread ko half-initialized object mil sakta hai.&quot;</li><li>&quot;Sirf <code>private</code> constructor reflection ko nahi rok paata, aur real apps mein Spring DI container ke singletons unit testing ke liye zyada clean hote hain.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>Singleton kaise banate hain?</summary><div class="qa__a prose"><p>Constructor <code>private</code> rakho, ek <code>private static final</code> instance banao, aur <code>getInstance()</code> se wahi do.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Eager aur lazy singleton me kya farak hai?</summary><div class="qa__a prose"><p>Eager me object class load hote hi banta hai. Lazy me pehli maang par banta hai, aur thread safety ke liye double-checked locking aur <code>volatile</code> chahiye.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Singleton ki sabse badi kamzori kya hai?</summary><div class="qa__a prose"><p>Global mutable state. Ek jagah ka badlaav sab jagah dikhta hai, test ek dusre ko kharab karte hain. Isliye aksar dependency injection better hai.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../factory/"><span>Pichla</span><strong>Factory</strong></a><a class="pager__next" href="../observer/"><span>Agla</span><strong>Observer</strong></a></nav>
     </div>
@@ -356,7 +277,7 @@ prod</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 60 of 68</p>
       <p class="lede">An eager singleton creates one instance at class initialization while lazy double-checked locking requires volatile; watch out for shared mutable state in tests.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=singleton">singleton</a> <a class="tag" href="../../../search/?tag=static">static</a> <a class="tag" href="../../../search/?tag=volatile">volatile</a> <a class="tag" href="../../../search/?tag=test">test</a></li>
       </ul>
@@ -381,207 +302,86 @@ prod</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-how-class-initialization-guarantees-one-instance">How class initialization guarantees one instance</a></li><li><a href="#en-lazy-singleton-with-double-checked-locking-and-why-volatile-is-mandatory">Lazy singleton with double-checked locking (and why <code>volatile</code> is mandatory)</a></li><li><a href="#en-the-real-trade-off-global-mutable-state">The real trade-off: global mutable state</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>An office has one shared printer; everyone prints on it instead of bringing their own. A singleton is that printer: only one object of the class is created, the whole program uses that same one, and so its state is visible to everyone.</p>
-<p>Sometimes you want only one shared instance of a class across the whole program. Sounds tidy—until you write unit tests. If Test A mutates a field on that one global object, Test B runs right after it and sees Test A's leftover data, failing for no obvious reason.</p>
-<p>Understanding how an eager singleton works at the JVM level—and why global mutable state bites you in tests—explains why modern backends like Spring prefer passing dependencies into constructors instead of reaching for <code>static</code> globals.</p>
+<p>Sometimes the whole program needs only one object of a class, like one config. If a new object is made everywhere, a change in one place will not be seen in another place. Singleton stops this problem: only one object is made, and everyone uses that same one.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>A <code>static</code> thing belongs to the class, not separately to each object. Only one copy stays.</li><li>No one from outside can call a <code>private</code> constructor with <code>new</code>.</li><li><code>a == b</code> checks whether both variables point to the same object or not.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>An <strong>eager singleton</strong> creates one shared instance the moment the JVM initializes the class.</p>
-<p>Three pieces lock it down: a <code>private static final</code> field (<code>ONE = new Desk()</code>) that builds the object eagerly at class initialization, a <strong><code>private</code> constructor</strong> so no outside code can write <code>new Desk()</code>, and a <code>static get()</code> method that always hands back that exact <code>ONE</code> reference. When creation must wait until first use, a <strong>lazy double-checked locking singleton</strong> uses <code>private static volatile ConfigDesk instance;</code> and checks for <code>null</code> both outside and inside a <code>synchronized</code> block.</p>
+<p>Singleton is a design pattern. A pattern means a well-known way of doing something. In it, only one object of the class is made. The constructor is <code>private</code>, so <code>new</code> cannot run from outside. The object is got from a <code>static</code> method, like <code>getInstance()</code>.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-how-class-initialization-guarantees-one-instance"><a href="#en-how-class-initialization-guarantees-one-instance" tabindex="-1">How class initialization guarantees one instance</a></h3>
-<p>The very first time any code touches <code>Desk</code>, the JVM runs its static initializers before <code>get()</code> returns. Because <code>ONE</code> is initialized once during class initialization, every thread and every caller gets the exact same object without extra locking:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> Desk {
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Desk ONE = <span class="tok-k">new</span> Desk(); <span class="tok-c">// created at class initialization</span>
-    <span class="tok-k">private</span> Desk() {}                           <span class="tok-c">// blocks external &quot;new Desk()&quot;</span>
-    <span class="tok-k">static</span> Desk get() { <span class="tok-k">return</span> ONE; }
-}</code></pre></figure>
-<p>No matter how many times you call <code>Desk.get()</code>, Java never runs <code>new Desk()</code> again—it just hands you the <code>ONE</code> reference.</p>
-<h3 id="en-lazy-singleton-with-double-checked-locking-and-why-volatile-is-mandatory"><a href="#en-lazy-singleton-with-double-checked-locking-and-why-volatile-is-mandatory" tabindex="-1">Lazy singleton with double-checked locking (and why <code>volatile</code> is mandatory)</a></h3>
-<p>Sometimes constructing the singleton is expensive (loading configuration or warming a cache) and you want <strong>lazy initialization</strong>—creating it only on the first <code>getInstance()</code> call. Marking the whole <code>getInstance()</code> method <code>synchronized</code> works, yet it forces every future read to pay lock overhead even after the object exists.</p>
-<p><strong>Double-checked locking</strong> avoids locking once the instance is built:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">class</span> ConfigDesk {
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">volatile</span> ConfigDesk instance;
-    <span class="tok-k">private</span> ConfigDesk() {}
-
-    <span class="tok-k">static</span> ConfigDesk getInstance() {
-        <span class="tok-k">if</span> (instance == <span class="tok-l">null</span>) {                  <span class="tok-c">// 1st check (no lock)</span>
-            <span class="tok-k">synchronized</span> (ConfigDesk.<span class="tok-k">class</span>) {
-                <span class="tok-k">if</span> (instance == <span class="tok-l">null</span>) {          <span class="tok-c">// 2nd check (with lock)</span>
-                    instance = <span class="tok-k">new</span> ConfigDesk();
-                }
-            }
-        }
-        <span class="tok-k">return</span> instance;
-    }
-}</code></pre></figure>
-<p>Why is <strong><code>volatile</code> mandatory</strong> on <code>private static volatile ConfigDesk instance;</code>? Under the hood, <code>instance = new ConfigDesk()</code> is three steps: (1) allocate memory, (2) run the <code>ConfigDesk()</code> constructor to initialize fields, and (3) assign the new memory reference to <code>instance</code>. Without <code>volatile</code>, the JIT compiler or CPU is allowed to <strong>reorder steps 2 and 3</strong>—writing a non-<code>null</code> address into <code>instance</code> <em>before</em> the constructor finishes initializing fields! If Thread B hits the outer <code>if (instance == null)</code> at that exact moment, it sees <code>instance != null</code> and uses a <strong>half-initialized object</strong> with <code>null</code> or default fields.</p>
-<p>Marking <code>instance</code> <code>volatile</code> forbids that instruction reordering and establishes a <strong>happens-before</strong> edge from constructor completion + the <code>volatile</code> write to every thread's <code>volatile</code> read, guaranteeing callers only ever see a fully constructed <code>ConfigDesk</code>.</p>
-<h3 id="en-the-real-trade-off-global-mutable-state"><a href="#en-the-real-trade-off-global-mutable-state" tabindex="-1">The real trade-off: global mutable state</a></h3>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Eager singleton</th><th scope="col">Lazy DCL singleton</th><th scope="col">Fresh object via parameter (DI)</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Global <code>static final</code> built at class initialization</td><td>Built on first call via <code>volatile</code> + lock</td><td>New instance passed per caller/test</td></tr><tr><th scope="row">Test isolation</th><td>Test A's mutations leak into Test B</td><td>Same global-state leak across tests</td><td>Every test gets isolated state</td></tr><tr><th scope="row">Thread safety</th><td>Safe via JVM class initialization</td><td>Safe only when <code>instance</code> is <code>volatile</code></td><td>Isolated per caller by default</td></tr><tr><th scope="row">Common pitfall</th><td>Shared mutable state breaking tests</td><td>Omitting <code>volatile</code> (half-initialized read)</td><td>Accidentally keeping <code>static</code> fields</td></tr></tbody></table></div>
-<p>In testable code, pass objects through constructor parameters (dependency injection) so each test can spin up a fresh, isolated instance. Only reach for a singleton when the domain truly demands one global instance and its state is immutable or cleanly reset.</p>
-<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">What is the cleanest reflection-safe and serialization-safe way to implement a Singleton in Java?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>A <code>public</code> constructor with a <code>static</code> field</button><button type="button" class="check__opt" data-check-opt data-correct="1">A single-element <code>enum</code> (<code>enum AppConfig { INSTANCE; }</code>)</button><button type="button" class="check__opt" data-check-opt>Unsynchronized <code>if (instance == null)</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">The JVM guarantees a single enum instance and protects it against reflection and deserialization duplicates.</span></p></aside>
+<p>The simplest way is the eager singleton. Eager means the object is made as soon as the class loads. <code>private static final Config INSTANCE = new Config(&quot;prod&quot;);</code> makes only one object. Class initialization, meaning the work of loading the class the first time, is done by the JVM itself in a thread-safe way. A thread means a separate running part of the program. So an eager singleton needs no lock.</p>
+<p>The second way is lazy: the object is made on the first request. In lazy, two threads can come together, so double-checked locking is used: first a check without a lock, then a check again inside a <code>synchronized</code> block. In this, <code>volatile</code> on the field is necessary. Without <code>volatile</code>, one thread can see a half-made object, because the JVM can change the order of instructions. The safest way is an <code>enum</code> singleton; it is also safe from serialization and reflection. Serialization means changing an object into bytes.</p>
+<p>There is also one big weakness. A singleton is global state: one object everywhere. If it can change, one test's change stays in the next test and the test fails for no reason. So in a real project, dependency injection is often better: the object is still made once, but it is given from outside, it does not stay hidden. Keep a singleton only where the thing is truly one and does not change, like fixed config.</p>
+<p>The difference at a glance:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Way</th><th scope="col">When the object is made</th><th scope="col">What to take care of</th></tr></thead><tbody><tr><th scope="row">Eager</th><td>As soon as the class loads</td><td>No lock is needed; the JVM does class initialization in a thread-safe way</td></tr><tr><th scope="row">Lazy</th><td>On the first request</td><td>In double-checked locking, <code>volatile</code> on the field is necessary</td></tr><tr><th scope="row"><code>enum</code></th><td>As soon as the class loads</td><td>Safe from serialization and reflection too; considered the safest</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Which is considered the safest way to make a singleton in Java?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Doing <code>new</code> every time</button><button type="button" class="check__opt" data-check-opt data-correct="1">An <code>enum</code> singleton</button><button type="button" class="check__opt" data-check-opt>Keeping the constructor public</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">An <code>enum</code> singleton is safe from both serialization and reflection, and the JVM guarantees one instance.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, see how mutating <code>Desk.get()</code> in one line immediately shows up on the next <code>Desk.get()</code> call because both point to <code>ONE</code>.</p>
-<figure class="code code--runnable"><figcaption><span>SharedDesk.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SharedDesk {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// one static object: the write is visible on the next call</span>
-        Desk.get().setLabel(<span class="tok-s">&quot;desk&quot;</span>);
-        System.out.println(Desk.get().label());
-    }
+<p>Now look at the full program. <code>getInstance()</code> was called twice, but only one object was got.</p>
+<figure class="code code--runnable"><figcaption><span>SingletonDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Config {
+    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Config INSTANCE = <span class="tok-k">new</span> Config(<span class="tok-s">&quot;prod&quot;</span>);
+    <span class="tok-k">private</span> <span class="tok-k">final</span> String env;
+    <span class="tok-k">private</span> Config(String env) { <span class="tok-k">this</span>.env = env; }
+    <span class="tok-k">static</span> Config getInstance() { <span class="tok-k">return</span> INSTANCE; }
+    String getEnv() { <span class="tok-k">return</span> env; }
 }
 
-<span class="tok-k">class</span> Desk {
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Desk ONE = <span class="tok-k">new</span> Desk();
-    <span class="tok-k">private</span> String label = <span class="tok-s">&quot;&quot;</span>;
-
-    <span class="tok-k">private</span> Desk() {
-    }
-
-    <span class="tok-k">static</span> Desk get() {
-        <span class="tok-k">return</span> ONE;
-    }
-
-    <span class="tok-k">void</span> setLabel(String label) {
-        <span class="tok-k">this</span>.label = label;
-    }
-
-    String label() {
-        <span class="tok-k">return</span> label;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>desk</code></pre></figure>
-<p><code>Desk.get().setLabel(&quot;desk&quot;)</code> writes to <code>ONE</code>, so the second <code>Desk.get().label()</code> call prints <code>desk</code> instead of <code>&quot;&quot;</code>.</p>
-<p>Next, <code>DeskId</code> calls <code>id()</code> twice on <code>Desk.get()</code> and gets <code>desk</code> both times.</p>
-<figure class="code code--runnable"><figcaption><span>DeskId.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DeskId {
+<span class="tok-k">public</span> <span class="tok-k">class</span> SingletonDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// two calls return the same object, so both lines are the word desk</span>
-        System.out.println(Desk.get().id());
-        System.out.println(Desk.get().id());
-    }
-}
-
-<span class="tok-k">class</span> Desk {
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Desk ONE = <span class="tok-k">new</span> Desk();
-
-    <span class="tok-k">private</span> Desk() {
-    }
-
-    <span class="tok-k">static</span> Desk get() {
-        <span class="tok-k">return</span> ONE;
-    }
-
-    String id() {
-        <span class="tok-k">return</span> <span class="tok-s">&quot;desk&quot;</span>;
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        Config a = Config.getInstance();
+        Config b = Config.getInstance();
+        System.out.println(a == b);
+        System.out.println(a.getEnv());
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>desk
-desk</code></pre></figure>
-<p>Both calls hit the same <code>ONE</code> instance and return the deterministic string <code>&quot;desk&quot;</code>.</p>
-<p>In Java, an <code>enum</code> Singleton (<code>enum AppConfig { INSTANCE; }</code>) is the safest option because, in general, a classic <code>private</code> constructor can still be broken by reflection (<code>setAccessible(true)</code>), or—if the singleton class implements <code>Serializable</code> (without <code>readResolve()</code>) or <code>Cloneable</code>—by deserialization or <code>clone()</code>, whereas the JVM protects <code>enum</code> singletons against all three.</p>
-<figure class="code code--runnable"><figcaption><span>EnumSingletonDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> EnumSingletonDemo {
-    <span class="tok-k">enum</span> AppConfig {
-        INSTANCE;
-        String env() { <span class="tok-k">return</span> <span class="tok-s">&quot;prod&quot;</span>; }
-    }
-
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// JVM guarantees a single enum constant per classloader</span>
-        System.out.println(AppConfig.INSTANCE == AppConfig.INSTANCE);
-        System.out.println(AppConfig.INSTANCE.env());
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
 prod</code></pre></figure>
-<p>Finally, <code>LazyDeskDemo</code> uses double-checked locking with <code>private static volatile ConfigDesk instance;</code> across two concurrent threads.</p>
-<figure class="code code--runnable"><figcaption><span>LazyDeskDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> LazyDeskDemo {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) <span class="tok-k">throws</span> Exception {
-        <span class="tok-c">// two threads call getInstance(); volatile + double-checked locking creates one ConfigDesk</span>
-        ConfigDesk[] seen = <span class="tok-k">new</span> ConfigDesk[<span class="tok-n">2</span>];
-        Thread a = <span class="tok-k">new</span> Thread(() -&gt; seen[<span class="tok-n">0</span>] = ConfigDesk.getInstance());
-        Thread b = <span class="tok-k">new</span> Thread(() -&gt; seen[<span class="tok-n">1</span>] = ConfigDesk.getInstance());
-        a.start();
-        b.start();
-        a.join();
-        b.join();
-        System.out.println(seen[<span class="tok-n">0</span>] == seen[<span class="tok-n">1</span>]);
-        System.out.println(seen[<span class="tok-n">0</span>].mode());
-    }
-}
-
-<span class="tok-k">class</span> ConfigDesk {
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">volatile</span> ConfigDesk instance;
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String mode;
-
-    <span class="tok-k">private</span> ConfigDesk() {
-        <span class="tok-k">this</span>.mode = <span class="tok-s">&quot;prod&quot;</span>;
-    }
-
-    <span class="tok-k">static</span> ConfigDesk getInstance() {
-        <span class="tok-k">if</span> (instance == <span class="tok-l">null</span>) {
-            <span class="tok-k">synchronized</span> (ConfigDesk.<span class="tok-k">class</span>) {
-                <span class="tok-k">if</span> (instance == <span class="tok-l">null</span>) {
-                    instance = <span class="tok-k">new</span> ConfigDesk();
-                }
-            }
-        }
-        <span class="tok-k">return</span> instance;
-    }
-
-    String mode() {
-        <span class="tok-k">return</span> mode;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>true
-prod</code></pre></figure>
-<p>Both threads receive the exact same <code>ConfigDesk</code> reference (<code>true</code>), and <code>volatile</code> guarantees <code>mode()</code> is observed as <code>&quot;prod&quot;</code> rather than an uninitialized <code>null</code>.</p>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>If there were two separate <code>new Desk()</code> instances and the first set <code>label</code> to <code>&quot;desk&quot;</code>, what would the second instance's <code>label()</code> return, and why won't <code>new Desk()</code> compile outside <code>Desk</code> here?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>A second <code>Desk</code> instance would have its own <code>label</code> field and return <code>&quot;&quot;</code>. Calling <code>new Desk()</code> outside <code>Desk</code> fails to compile because the constructor is <code>private</code>.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Why is <code>volatile</code> required on <code>private static volatile Singleton instance;</code> in double-checked locking?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>To double memory allocation</button><button type="button" class="check__opt" data-check-opt data-correct="1">To prevent instruction reordering from exposing a partially constructed instance to another thread</button><button type="button" class="check__opt" data-check-opt>To remove the need for <code>synchronized</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>volatile</code> establishes a happens-before relationship so initialization completes before the reference becomes visible.</span></p></aside>
+<p>What each line means:</p>
+<ul><li><code>class Config {</code> — the config class started.</li><li><code>private static final Config INSTANCE = new Config(&quot;prod&quot;);</code> — as soon as the class loaded, only one object was made. <code>final</code> means this reference will not change again.</li><li><code>private final String env;</code> — every object has an <code>env</code> value, which will not change.</li><li><code>private Config(String env) { this.env = env; }</code> — the constructor is <code>private</code>, so <code>new Config(...)</code> will not run from outside.</li><li><code>static Config getInstance() { return INSTANCE; }</code> — this same one object is got every time.</li><li><code>String getEnv() { return env; }</code> — gives the value of <code>env</code>.</li><li><code>Config a = Config.getInstance();</code> — <code>a</code> got that same one object.</li><li><code>Config b = Config.getInstance();</code> — <code>b</code> also got the same object; a new one was not made.</li><li><code>System.out.println(a == b);</code> — both are the same object, so <code>true</code> was printed.</li><li><code>System.out.println(a.getEnv());</code> — <code>env</code> holds <code>&quot;prod&quot;</code>, so <code>prod</code> was printed.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Why is <code>volatile</code> necessary in double-checked locking?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>To make the object faster</button><button type="button" class="check__opt" data-check-opt data-correct="1">So a half-made object is not seen by another thread</button><button type="button" class="check__opt" data-check-opt>To remove <code>private</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Without <code>volatile</code>, instruction reordering can let a thread see a half-made object.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Treating Singleton as a default pattern for every service or helper—global mutable state leaks between unit tests and makes mocking painful.</li><li>Leaving the constructor <code>public</code>, which lets callers bypass <code>get()</code> with <code>new Desk()</code>.</li><li>Writing <code>return new Desk();</code> inside <code>get()</code>, which creates a fresh object on every call instead of returning <code>ONE</code>.</li><li>Justifying a singleton by claiming it is &quot;faster&quot; or &quot;saves memory&quot;—saving one small object is negligible, and returning a <code>static</code> field does not speed up execution.</li><li>Omitting <code>volatile</code> on the static field in double-checked locking, allowing instruction reordering to expose a half-initialized object to another thread.</li></ul>
+<ul><li>Keeping the constructor <code>public</code>. Then anyone can make a second object with <code>new</code>; the singleton ends.</li><li>Returning <code>new</code> every time in <code>getInstance()</code>. The name is singleton, but the object is new every time.</li><li>Keeping changeable data in a singleton. One test's or one request's change will be seen by everyone.</li><li>Forgetting <code>volatile</code> in a lazy singleton. With two threads, a half-made object can be got.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li>An eager singleton instantiates <code>private static final Desk ONE = new Desk()</code> safely during class initialization.</li><li>A <code>private</code> constructor prevents external classes from creating a second instance with <code>new</code>.</li><li><code>Desk.get()</code> always returns <code>ONE</code>, so state mutated in one call (<code>setLabel(&quot;desk&quot;)</code>) is visible on subsequent calls.</li><li>Lazy double-checked locking requires <code>private static volatile ConfigDesk instance;</code> so reordering cannot expose a half-initialized object before the constructor finishes.</li><li>Prefer passing dependencies as parameters in testable backend code unless a single global instance is truly required.</li></ul>
+<ul><li>In a singleton, only one object of the class is made.</li><li>The constructor is <code>private</code>; the object is got from <code>getInstance()</code>.</li><li>An eager singleton is simple and thread-safe, because the JVM handles class initialization.</li><li>In lazy double-checked locking, <code>volatile</code> is necessary. <code>enum</code> is the safest.</li><li>Changeable global state spoils tests. Dependency injection is often better.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../observer/"><strong>Observer</strong></a> — The Observer pattern lets an event source notify a dynamic list of subscribers through a shared interface without coupling to concrete channels.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>What does <code>SharedDesk</code> print, and why doesn't the second <code>Desk.get().label()</code> call return <code>&quot;&quot;</code>?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>It prints <code>desk</code>. Both <code>Desk.get()</code> calls return the exact same <code>ONE</code> instance, so the <code>&quot;desk&quot;</code> label set in the first call is read by the second.</p></div></details>
-<ol start="2"><li>What does <code>DeskId</code> print, and why isn't &quot;saving memory&quot; a good reason to use a singleton?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>It prints <code>desk</code> twice. Saving one object's memory is negligible and doesn't make <code>get()</code> faster, whereas global mutable state hurts test isolation.</p></div></details>
-<aside class="fix" data-fix data-expected="prod" data-why="Allocating `new Desk()` on every call creates separate objects instead of returning `ONE`, losing the `&quot;prod&quot;` label set on the first call."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the singleton bug in <code>Desk.get()</code> so every call returns the shared instance and <code>prod</code> prints.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>prod</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Inside <code>get()</code>, replace <code>return new Desk();</code> with <code>return ONE;</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixSingletonDesk {
-  <span class="tok-k">static</span> <span class="tok-k">class</span> Desk {
-    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Desk ONE = <span class="tok-k">new</span> Desk();
-    <span class="tok-k">private</span> String label = <span class="tok-s">&quot;unset&quot;</span>;
+<ol><li>Try it yourself: make a <code>Counter</code> singleton with a <code>count</code>. Run <code>getInstance().inc()</code> twice, then print <code>getCount()</code>.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>CounterDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">class</span> Counter {
+    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Counter INSTANCE = <span class="tok-k">new</span> Counter();
+    <span class="tok-k">private</span> <span class="tok-k">int</span> count = <span class="tok-n">0</span>;
+    <span class="tok-k">private</span> Counter() { }
+    <span class="tok-k">static</span> Counter getInstance() { <span class="tok-k">return</span> INSTANCE; }
+    <span class="tok-k">void</span> inc() { count++; }
+    <span class="tok-k">int</span> getCount() { <span class="tok-k">return</span> count; }
+}
 
-    <span class="tok-k">private</span> Desk() {}
-
-    <span class="tok-k">static</span> Desk get() {
-      <span class="tok-k">return</span> <span class="tok-k">new</span> Desk();
+<span class="tok-k">public</span> <span class="tok-k">class</span> CounterDemo {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        Counter.getInstance().inc();
+        Counter.getInstance().inc();
+        System.out.println(Counter.getInstance().getCount());
     }
-
-    <span class="tok-k">void</span> setLabel(String label) { <span class="tok-k">this</span>.label = label; }
-    String label() { <span class="tok-k">return</span> label; }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>2</code></pre></figure>
+<p>Both <code>inc()</code> calls ran on the same one object, so count <code>2</code> was printed. If a new object was made every time, the count would stay <code>1</code>.</p></div></details>
+<aside class="fix" data-fix data-expected="prod" data-why="`new Desk()` on every call makes a new object, so `Desk.get() == Desk.get()` is false."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the bug in <code>Desk.get()</code> so every call gives the same one object and <code>prod</code> is printed.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>prod</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Write <code>return INSTANCE;</code> in place of <code>return new Desk();</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixSingleton {
+  <span class="tok-k">static</span> <span class="tok-k">class</span> Desk {
+    <span class="tok-k">private</span> <span class="tok-k">static</span> <span class="tok-k">final</span> Desk INSTANCE = <span class="tok-k">new</span> Desk();
+    <span class="tok-k">private</span> <span class="tok-k">final</span> String env = <span class="tok-s">&quot;prod&quot;</span>;
+    <span class="tok-k">private</span> Desk() { }
+    <span class="tok-k">static</span> Desk get() { <span class="tok-k">return</span> <span class="tok-k">new</span> Desk(); }
+    String getEnv() { <span class="tok-k">return</span> env; }
   }
-
   <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-    Desk.get().setLabel(<span class="tok-s">&quot;prod&quot;</span>);
-    System.out.println(Desk.get().label());
+    System.out.println(Desk.get() == Desk.get() ? Desk.get().getEnv() : <span class="tok-s">&quot;different&quot;</span>);
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>When is an eager singleton created, and what does get() do?</summary><div class="qa__a prose"><p>The JVM creates <code>ONE = new Desk()</code> when the class is first initialized (before <code>get()</code> returns). <code>get()</code> returns that existing <code>ONE</code> reference, and the <code>private</code> constructor blocks external <code>new</code> calls.</p></div></details>
-<details class="note qa" id="en-q2"><summary>How can an eager singleton hurt unit tests?</summary><div class="qa__a prose"><p>Because it acts as global mutable state: if Test A mutates a field on the singleton, Test B sees that dirty state unless explicitly reset. Passing fresh instances via constructor parameters keeps tests isolated.</p></div></details>
-<details class="note qa" id="en-q3"><summary>Why does DeskId print desk twice instead of an identity hash?</summary><div class="qa__a prose"><p><code>id()</code> returns the fixed string <code>&quot;desk&quot;</code> so output is deterministic across runs, while <code>SharedDesk</code> proves both calls share the same instance via <code>setLabel</code>/<code>label</code>.</p></div></details>
-<details class="note qa" id="en-q4"><summary>Why is saving memory not a good reason to choose a singleton?</summary><div class="qa__a prose"><p>The memory saved by one instance is minor and <code>get()</code> isn't faster. The real consequence is shared global state coupling callers and tests together.</p></div></details>
-<details class="note qa" id="en-q5"><summary>Why is volatile mandatory in a double-checked locking lazy Singleton?</summary><div class="qa__a prose"><p>Without <code>volatile</code>, the compiler or CPU can reorder <code>instance = new ConfigDesk()</code> so the non-null reference is written to <code>instance</code> before the constructor finishes initializing fields. Another thread performing the outer <code>if (instance == null)</code> check could see a non-null reference and read a half-initialized object. <code>volatile</code> prevents that reordering and establishes a <em>happens-before</em> guarantee from construction to every subsequent read.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;An <code>enum</code> Singleton (<code>enum Desk { INSTANCE; }</code>) is the safest Java singleton because the JVM guards it against reflection and serialization duplicates out of the box.&quot;</li><li>&quot;In lazy double-checked locking, the instance field MUST be <code>volatile</code> so instruction reordering never exposes a half-initialized object to another thread.&quot;</li><li>&quot;In general, a <code>private</code> constructor alone does not stop reflection (<code>setAccessible(true)</code>), or—if <code>Serializable</code>/<code>Cloneable</code>—deserialization or cloning; dependency-injected singletons (like Spring beans) also keep code far easier to unit-test.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>How do you make a singleton?</summary><div class="qa__a prose"><p>Keep the constructor <code>private</code>, make one <code>private static final</code> instance, and give that same one from <code>getInstance()</code>.</p></div></details>
+<details class="note qa" id="en-q2"><summary>What is the difference between eager and lazy singleton?</summary><div class="qa__a prose"><p>In eager, the object is made as soon as the class loads. In lazy, it is made on the first request, and for thread safety double-checked locking and <code>volatile</code> are needed.</p></div></details>
+<details class="note qa" id="en-q3"><summary>What is the biggest weakness of a singleton?</summary><div class="qa__a prose"><p>Global mutable state. A change in one place is seen everywhere; tests spoil each other. So dependency injection is often better.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../factory/"><span>Previous</span><strong>Factory</strong></a><a class="pager__next" href="../observer/"><span>Next</span><strong>Observer</strong></a></nav>
     </div>
@@ -610,6 +410,6 @@ prod</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

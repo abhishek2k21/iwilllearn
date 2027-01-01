@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,53 @@
     </div>
       <h1><span class="lang-hi">Sealed classes</span><span class="lang-en">Sealed classes</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">permits wali list pakki hai. Switch me default nahi chahiye, compiler har case check karta hai.</span><span class="lang-en">The permits list is fixed. No default is needed in the switch; the compiler checks every case.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">sealed interface Payment permits Card, Upi hai. Switch me default zaroori hai?</span><span class="lang-en">There is sealed interface Payment permits Card, Upi. Is default necessary in the switch?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">Haan, hamesha</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">Nahi, dono case likh do to kaafi hai</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Sirf Card par</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">Yes, always</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">No, writing both cases is enough</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Only on Card</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">Compiler ko pata hai sirf Card aur Upi hain. Dono case likhe hon to default nahi chahiye.</span>
+          <span class="lang-en">The compiler knows there are only Card and Upi. If both cases are written, default is not needed.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-sealed-classes" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Sealed: List Ke Bahar Class Nahi</span><span class="lang-en">Sealed: No Class Outside the List</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code><span class="tok-k">sealed</span> <span class="tok-k">interface</span> Payment <span class="tok-k">permits</span> Card, Upi {}</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code><span class="tok-k">record</span> Card(<span class="tok-k">int</span> amount) <span class="tok-k">implements</span> Payment {}</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code><span class="tok-k">record</span> Upi(<span class="tok-k">int</span> amount) <span class="tok-k">implements</span> Payment {}</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>Payment payment = <span class="tok-k">new</span> Upi(<span class="tok-n">40</span>);</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>String label = <span class="tok-k">switch</span> (payment) {</code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code>  <span class="tok-k">case</span> Card c -&gt; <span class="tok-s">&quot;card &quot;</span> + c.amount();</code></span>
+<span class="visual-code__line" data-code-line="7"><span class="visual-code__ln">7</span><code>  <span class="tok-k">case</span> Upi u -&gt; <span class="tok-s">&quot;upi &quot;</span> + u.amount();</code></span>
+<span class="visual-code__line" data-code-line="8"><span class="visual-code__ln">8</span><code>};</code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-sealed-classes","kind":"array","steps":[{"line":1,"items":["Card","Upi"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"permits","1":"permits"},"hi":"List pakki hui: sirf Card aur Upi.","en":"The list became fixed: only Card and Upi."},{"line":2,"items":["Card","Upi"],"active":[0],"done":[],"dim":[1],"pointers":{"0":"record"},"hi":"Card record Payment bana. Record final hota hai.","en":"The Card record became a Payment. A record is final."},{"line":4,"items":["payment","Upi(40)"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"reference","1":"object"},"hi":"payment me Upi object gaya, amount 40.","en":"A Upi object went into payment, amount 40."},{"line":6,"items":["Card case","Upi case"],"active":[],"done":[],"dim":[0],"pointers":{"1":"match"},"hi":"Card wala case nahi chala, kyunki object Upi hai.","en":"The Card case did not run, because the object is a Upi."},{"line":7,"items":["upi 40"],"active":[0],"done":[],"dim":[],"pointers":{"0":"jawab"},"hi":"Upi wala case chala. Jawab: upi 40. Default nahi tha.","en":"The Upi case ran. Answer: upi 40. There was no default."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 55 of 68</p>
       <p class="lede">Sealed classes aur interfaces restrict karte hain ki kaun se subtypes unhe extend ya implement kar sakte hain, jisse exhaustive pattern-matching switches bante hain.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sealed">sealed</a> <a class="tag" href="../../../search/?tag=permits">permits</a> <a class="tag" href="../../../search/?tag=pattern">pattern</a></li>
       </ul>
@@ -148,82 +190,72 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-permits-ke-saath-hierarchy-lock-karna"><code>permits</code> ke saath hierarchy lock karna</a></li><li><a href="#hi-compiler-exhaustive-pattern-switches-kaise-check-karta-hai">Compiler exhaustive pattern switches kaise check karta hai</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Kuch mehfilon mein sirf naam wali list ke log hi andar aa sakte hain; list ke bahar ka koi khud ko mehman ghoshit nahi kar sakta. Sealed class bhi wahi list hai: <code>permits</code> mein likhi subclasses hi ban sakti hain, isliye compiler har case jaanch sakta hai.</p>
-<p>Ek normal Java interface ko koi bhi class kahin se bhi implement kar sakti hai. Kyunki compiler ko kabhi pata hi nahi hota ki total kitni implementations hain, aise interface par <code>switch</code> likhne ke liye <code>default</code> branch daalni hi padti hai—aur woh <code>default</code> branch kisi naye subtype ko chupchaap nigal sakti hai. Java 17 ke <code>sealed</code> classes aur interfaces <code>permits</code> ke saath hierarchy ko lock kar dete hain, taaki <code>javac</code> khud verify kar sake ki aapke <code>switch</code> ne har ek subtype ko cover kiya hai.</p>
+<p>Normal interface ko koi bhi class kahin se bhi implement kar sakti hai. Compiler ko pata hi nahi hota ki kul kitni class hain. Isliye <code>switch</code> me <code>default</code> lagana padta hai aur nayi class chupchaap usi me gir jati hai. <code>sealed</code> list band kar deta hai.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li>Interface kaam ki list hai. Class use <code>implements</code> karke woh kaam karti hai.</li><li><code>switch</code> value ko case se milata hai. Switch expression ek value deta hai.</li><li>Record sirf data rakhta hai. <code>record Card(int amount)</code> me <code>amount()</code> method banta hai.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong><code>sealed</code></strong> class ya interface <code>permits</code> clause ke zariye un exact subtypes ki list batata hai jo usse extend ya implement kar sakte hain.</p>
-<p>Har permitted subtype ko teen mein se ek modifier lena hi padta hai: <code>final</code> (aage koi subclass nahi, jo <code>record</code> aur bina anonymous constant body wale <code>enum</code> ko apne aap milta hai), <code>sealed</code> (closed list aage badhana), ya <code>non-sealed</code> (us branch ko wapas khol dena). Kyunki hierarchy compile time par band aur poori tarah known hoti hai, sealed type par pattern-matching <code>switch</code> expressions (<code>case Student s -&gt; s.name()</code>, final in <strong>Java 21</strong>) ko <strong><code>default</code> branch nahi chahiye</strong>, aur yeh bina manual cast ke type check karke variable bind kar dete hain.</p>
+<p><code>sealed</code> interface ya class woh hai jiski subclass ki list pakki hai. <code>permits</code> ke baad woh list likhte hain. List ke bahar ki class use implement ya extend nahi kar sakti. Compile error aayega.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-permits-ke-saath-hierarchy-lock-karna"><a href="#hi-permits-ke-saath-hierarchy-lock-karna" tabindex="-1"><code>permits</code> ke saath hierarchy lock karna</a></h3>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">sealed</span> <span class="tok-k">interface</span> Pass <span class="tok-k">permits</span> Student, Staff {}
-<span class="tok-k">record</span> Student(String name) <span class="tok-k">implements</span> Pass {} <span class="tok-c">// implicitly final</span>
-<span class="tok-k">record</span> Staff(String desk) <span class="tok-k">implements</span> Pass {}   <span class="tok-c">// implicitly final</span></code></pre></figure>
-<p>Agar koi teesri class <code>Guest</code> <code>implements Pass</code> likhne ki koshish kare, to <code>javac</code> turant mana kar dega kyunki <code>Guest</code> <code>permits</code> list mein nahi hai. Ab ek point socho: permitted classes par <code>final</code>, <code>sealed</code>, ya <code>non-sealed</code> lagana zaroori kyun hai? Kyunki agar aisa na hota, to koi bhi permitted class ko extend karke peeche ke darwaze se ek naya unpermitted subtype ghusa deta! Records (aur simple <code>enum</code>s) pehle se hi <code>final</code> hote hain, isliye unpar yeh rule apne aap poora ho jaata hai. Note: <code>sealed</code> classes <strong>Java 17</strong> mein final hui thi, aur exhaustive pattern <code>switch</code> <strong>Java 21</strong> mein final hua hai—aur compile error tabhi aata hai jab <code>switch</code> mein <code>default</code> na ho.</p>
-<h3 id="hi-compiler-exhaustive-pattern-switches-kaise-check-karta-hai"><a href="#hi-compiler-exhaustive-pattern-switches-kaise-check-karta-hai" tabindex="-1">Compiler exhaustive pattern switches kaise check karta hai</a></h3>
-<p>Kyunki compiler ko pakka pata hai ki <code>Pass</code> ko sirf <code>Student</code> aur <code>Staff</code> hi implement kar sakte hain, dono ko cover karne wale <code>switch (pass)</code> mein <code>default</code> ki zaroorat hi nahi padti. Aur iska asli fayda tab dikhta hai jab cheh mahine baad aap <code>permits Student, Staff, Visitor</code> jodte ho—har bina <code>default</code> wale exhaustive <code>switch (pass)</code> mein turant compile error aayega jab tak aap <code>Visitor</code> ka case handle na kar lo.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Sealed interface</th><th scope="col">Open interface</th><th scope="col">Pattern arm</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Closed subtype list (<code>permits</code>)</td><td>Koi bhi implement kar sake</td><td>Type test + variable bind</td></tr><tr><th scope="row">Syntax</th><td><code>sealed interface Pass permits A, B</code></td><td><code>interface Pass</code></td><td><code>case Student s -&gt; s.name()</code></td></tr><tr><th scope="row">Exhaustive switch</th><td>Haan, <code>default</code> nahi chahiye</td><td><code>default</code> zaroori hai</td><td>Apni arm mein scoped</td></tr><tr><th scope="row">Common pitfall</th><td><code>default</code> jodkar gaps chhupana</td><td>Anjaane naye implementations</td><td>Match ke baad manual cast</td></tr></tbody></table></div>
-<p>Har arm mein <code>case Student student -&gt; student.name()</code> ek hi saath do kaam karta hai: runtime par <code>pass instanceof Student</code> check karta hai aur <code>student</code> ko <code>Student</code> type ke saath us arm mein bind kar deta hai. Jin domain models mein fixed variants hon (jaise payment states ya pass types) unhe seal karo, aur plugins ya callbacks ke liye open interfaces rakho.</p>
+<p><code>sealed interface Payment permits Card, Upi</code> ka matlab hai: sirf <code>Card</code> aur <code>Upi</code> hi <code>Payment</code> ban sakte hain. Teesri class banane ki koshish par compile error aayega.</p>
+<p>Har permitted class ko ek shabd likhna padta hai: <code>final</code>, <code>sealed</code> ya <code>non-sealed</code>. <code>final</code> matlab aage koi subclass nahi. <code>sealed</code> matlab aage bhi list pakki. <code>non-sealed</code> matlab aage list khuli. Record apne aap <code>final</code> hota hai, isliye record par yeh shabd nahi likhna padta.</p>
+<p>List wali class usi package ya module me honi chahiye. Package matlab classon ka group. Bahar se koi nayi class chupke se nahi jud sakti.</p>
+<p>Asli fayda <code>switch</code> me milta hai. Compiler ko saari class pata hain, isliye woh check kar sakta hai ki har case likha hai ya nahi. <code>default</code> ki zaroorat nahi. Kal list me teesri class jodo to har <code>switch</code> par compile error aayega, jab tak naya case na likho. Bug chhupta nahi, saamne aata hai.</p>
+<p><code>sealed</code> wahan use karo jahan type ki list tumhare haath me hai, jaise payment ke tareeke. Jahan bahar ke log nayi class jodna chahein, wahan <code>sealed</code> mat lagao.</p>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q"><code>sealed interface Payment permits Card, Upi {}</code> mein <code>permits</code> list ke bahar koi teesri class <code>Payment</code> implement kare toh kya hoga?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Runtime par warning aayegi</button><button type="button" class="check__opt" data-check-opt data-correct="1">Compile error aayega</button><button type="button" class="check__opt" data-check-opt>Automatically allow ho jayegi</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>sealed</code> type sirf <code>permits</code> mein likhi classes ko hi inherit/implement karne deta hai.</span></p></aside>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>sealed</code></th><th scope="col">Normal interface ya class</th></tr></thead><tbody><tr><th scope="row">Subclass kaun ban sakta hai</th><td>Sirf <code>permits</code> me likhi class</td><td>Koi bhi class</td></tr><tr><th scope="row">Nayi class jodna</th><td><code>permits</code> me naam jodna padta hai</td><td>Bina bole jod sakte hain</td></tr><tr><th scope="row"><code>switch</code> check</th><td>Compiler saare case check karta hai</td><td><code>default</code> likhna padta hai</td></tr><tr><th scope="row">Kab use karein</th><td>Type ki list apne haath me ho</td><td>Bahar wale nayi class jod sakein</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle pattern matching se har subtype ka label nikalne ke liye <code>Pass</code> par exhaustively switch karein.</p>
-<figure class="code code--runnable"><figcaption><span>SealedPass.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SealedPass {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// every permitted type is named</span>
-        Pass pass = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>);
-        System.out.println(label(pass));
-        System.out.println(label(<span class="tok-k">new</span> Staff(<span class="tok-s">&quot;gate&quot;</span>)));
+<p>Ab poora program dekho. <code>payment</code> me <code>Upi</code> hai, isliye dusra case chala. <code>default</code> nahi hai, phir bhi code chala, kyunki dono case likhe hain.</p>
+<figure class="code code--runnable"><figcaption><span>SealedDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SealedDemo {
+    <span class="tok-k">sealed</span> <span class="tok-k">interface</span> Payment <span class="tok-k">permits</span> Card, Upi {
     }
-    <span class="tok-k">static</span> String label(Pass pass) {
-        <span class="tok-k">return</span> <span class="tok-k">switch</span> (pass) {
-            <span class="tok-k">case</span> Student student -&gt; student.name();
-            <span class="tok-k">case</span> Staff staff -&gt; staff.desk();
-        };
-    }
-}
 
-<span class="tok-k">sealed</span> <span class="tok-k">interface</span> Pass <span class="tok-k">permits</span> Student, Staff {}
-<span class="tok-k">record</span> Student(String name) <span class="tok-k">implements</span> Pass {}
-<span class="tok-k">record</span> Staff(String desk) <span class="tok-k">implements</span> Pass {}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
-gate</code></pre></figure>
-<p>Agla, usi closed hierarchy par bina <code>default</code> ke fees calculate karein.</p>
-<figure class="code code--runnable"><figcaption><span>SealedFee.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SealedFee {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the switch names every permitted type</span>
-        System.out.println(fee(<span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>)));
-        System.out.println(fee(<span class="tok-k">new</span> Staff(<span class="tok-s">&quot;gate&quot;</span>)));
+    <span class="tok-k">record</span> Card(<span class="tok-k">int</span> amount) <span class="tok-k">implements</span> Payment {
     }
-    <span class="tok-k">static</span> <span class="tok-k">int</span> fee(Pass pass) {
-        <span class="tok-k">return</span> <span class="tok-k">switch</span> (pass) {
-            <span class="tok-k">case</span> Student student -&gt; <span class="tok-n">40</span>;
-            <span class="tok-k">case</span> Staff staff -&gt; <span class="tok-n">0</span>;
-        };
-    }
-}
 
-<span class="tok-k">sealed</span> <span class="tok-k">interface</span> Pass <span class="tok-k">permits</span> Student, Staff {}
-<span class="tok-k">record</span> Student(String name) <span class="tok-k">implements</span> Pass {}
-<span class="tok-k">record</span> Staff(String desk) <span class="tok-k">implements</span> Pass {}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
-0</code></pre></figure>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p><code>label(new Student(&quot;Meera&quot;))</code> aur <code>label(new Staff(&quot;gate&quot;))</code> kya print karenge?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>Meera</code>, phir <code>gate</code>. Har pattern arm apna typed variable (<code>student</code> ya <code>staff</code>) bind karta hai aur bina cast ya <code>default</code> branch ke apni field return karta hai.</p></div></details>
+    <span class="tok-k">record</span> Upi(<span class="tok-k">int</span> amount) <span class="tok-k">implements</span> Payment {
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// sealed Payment me sirf Card aur Upi hain</span>
+        Payment payment = <span class="tok-k">new</span> Upi(<span class="tok-n">40</span>);
+        String label = <span class="tok-k">switch</span> (payment) {
+            <span class="tok-k">case</span> Card c -&gt; <span class="tok-s">&quot;card &quot;</span> + c.amount();
+            <span class="tok-k">case</span> Upi u -&gt; <span class="tok-s">&quot;upi &quot;</span> + u.amount();
+        };
+        System.out.println(label);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>upi 40</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>sealed interface Payment permits Card, Upi {</code> — list pakki hui. Sirf <code>Card</code> aur <code>Upi</code> chalenge.</li><li><code>record Card(int amount) implements Payment {</code> — <code>Card</code> record <code>Payment</code> bana. Record <code>final</code> hota hai.</li><li><code>record Upi(int amount) implements Payment {</code> — <code>Upi</code> bhi <code>Payment</code> bana.</li><li><code>Payment payment = new Upi(40);</code> — <code>payment</code> me <code>Upi</code> object gaya, amount <code>40</code>.</li><li><code>String label = switch (payment) {</code> — switch <code>payment</code> ki asal class dekhega.</li><li><code>case Card c -&gt; &quot;card &quot; + c.amount();</code> — <code>Card</code> hota to jawab <code>card</code> ke saath amount hota. <code>c</code> me woh object milta hai.</li><li><code>case Upi u -&gt; &quot;upi &quot; + u.amount();</code> — <code>Upi</code> hai, isliye yeh chala. Jawab bana <code>upi 40</code>.</li><li><code>};</code> — switch band. <code>default</code> nahi hai, kyunki dono case cover hain.</li><li><code>System.out.println(label);</code> — <code>upi 40</code> print hua.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Har permitted subclass ko apni declaration mein kaunsa modifier dena zaroori hota hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>public</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>final</code>, <code>sealed</code>, ya <code>non-sealed</code> mein se koi ek</button><button type="button" class="check__opt" data-check-opt><code>static</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Subclass ko batana padta hai ki hierarchy yahin band (<code>final</code>), aage restricted (<code>sealed</code>), ya khuli (<code>non-sealed</code>) hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Regular permitted class par <code>final</code>, <code>sealed</code>, ya <code>non-sealed</code> likhna bhool jaana—sirf <code>record</code> types aur plain <code>enum</code>s (bina constant-specific class body ke) apne aap <code>final</code> hote hain.</li><li>Sealed type ke <code>switch</code> mein <code>default</code> branch daal dena, jisse baad mein naya subtype jodne par missing cases chhup jaate hain.</li><li><code>permits</code> list mein shamil na hone wali class se <code>sealed</code> interface implement karne ki koshish karna.</li><li>Pattern arm ke andar manual cast karna, jabki <code>case Student s</code> ne pehle hi <code>s</code> ko <code>Student</code> ke roop mein bind kar diya hai.</li></ul>
+<ul><li>Permitted class par <code>final</code>, <code>sealed</code> ya <code>non-sealed</code> na likhna. Record chhod kar har class par ek shabd zaroori hai.</li><li><code>permits</code> list me naam likhna bhool jana. List ke bahar ki class compile error degi.</li><li>Har <code>switch</code> me aadat se <code>default</code> lagana. <code>default</code> lagate hi nayi class chupchaap usme gir jayegi aur compiler ki check khatam ho jayegi.</li><li>Jahan bahar ke log class jodna chahein wahan <code>sealed</code> lagana.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>sealed</code> + <code>permits</code> inheritance ko subtypes ki ek explicit list tak seemit rakhta hai.</li><li>Permitted subtypes ka <code>final</code>, <code>sealed</code>, ya <code>non-sealed</code> hona zaroori hai (records aur plain enums implicitly <code>final</code> hote hain).</li><li>Sealed types par exhaustive <code>switch</code> expressions ko <code>default</code> branch ki zaroorat nahi hoti.</li><li>Pattern arms (<code>case Student s -&gt; ...</code>) type test karte hain, variable bind karte hain, aur fall-through rokte hain.</li><li>Naya permitted subtype jodne par har bina <code>default</code> wale exhaustive switch mein compile error aata hai jab tak handle na kiya jaaye.</li></ul>
+<ul><li><code>sealed</code> subclass ki list pakki kar deta hai. List <code>permits</code> me likhte hain.</li><li>List ke bahar ki class compile error degi.</li><li>Har permitted class <code>final</code>, <code>sealed</code> ya <code>non-sealed</code> hoti hai. Record apne aap <code>final</code> hai.</li><li><code>switch</code> me <code>default</code> ki zaroorat nahi. Compiler har case check karta hai.</li><li>Nayi class jodne par har <code>switch</code> error dega, jab tak naya case na likho.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../project-service-notes/"><strong>Project: Service notes</strong></a> — Record file mein likha jata hai aur wapas padha jata hai. Do threads ek locked counter mein jodti hain. Print tab hota hai jab dono khatam ho jaayein.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>label</code> <code>new Student(&quot;Meera&quot;)</code> aur <code>new Staff(&quot;gate&quot;)</code> par switch karta hai. Kya print hoga, aur <code>default</code> branch ki zaroorat kyun nahi hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>Meera</code>, phir <code>gate</code>. Kyunki <code>Pass</code> <code>sealed</code> hai aur sirf <code>Student</code> tatha <code>Staff</code> ko permit karta hai, compiler <code>default</code> ke bina exhaustiveness verify karta hai.</p></div></details>
-<ol start="2"><li><code>fee</code> <code>Student</code> ke liye <code>40</code> aur <code>Staff</code> ke liye <code>0</code> return karta hai. Dono output lines kya hongi?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>40</code>, phir <code>0</code>.</p></div></details>
+<ol><li>Khud try karo: <code>sealed interface Pass permits StudentPass</code> banao. <code>StudentPass</code> record me naam rakho. Switch se naam print karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MySealed.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MySealed {
+    <span class="tok-k">sealed</span> <span class="tok-k">interface</span> Pass <span class="tok-k">permits</span> StudentPass {
+    }
+
+    <span class="tok-k">record</span> StudentPass(String name) <span class="tok-k">implements</span> Pass {
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try: sealed Pass me sirf StudentPass hai</span>
+        Pass pass = <span class="tok-k">new</span> StudentPass(<span class="tok-s">&quot;Meera&quot;</span>);
+        String label = <span class="tok-k">switch</span> (pass) {
+            <span class="tok-k">case</span> StudentPass s -&gt; s.name();
+        };
+        System.out.println(label);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
+<p>Ek hi permitted class hai, isliye switch me ek hi case kaafi hai. <code>default</code> nahi chahiye.</p></div></details>
 <aside class="fix" data-fix data-expected="Meera" data-why="`sealed` type ki har permitted regular class ko `final`, `sealed`, ya `non-sealed` declare karna mandatory hota hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>sealed interface Pass</code> ke permitted class <code>StudentPass</code> par missing modifier lagao taaki <code>Meera</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>Meera</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>static class StudentPass implements Pass</code> ko <code>static final class StudentPass implements Pass</code> banao.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixSealedSubtype {
   <span class="tok-k">sealed</span> <span class="tok-k">interface</span> Pass <span class="tok-k">permits</span> StudentPass {}
 
@@ -241,12 +273,9 @@ gate</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Ordinary interface ke mukable sealed interface kya badalta hai?</summary><div class="qa__a prose"><p>Ordinary interface ko koi bhi class kahin bhi implement kar sakti hai, jabki <code>sealed</code> interface <code>permits</code> ke zariye apne allowed subtypes explicitly list karta hai. Unlisted classes isse implement nahi kar saktin.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Switch mein default branch kyun nahi hai?</summary><div class="qa__a prose"><p>Kyunki <code>Pass</code> sealed hai, compiler jaanta hai ki <code>Student</code> aur <code>Staff</code> hi ekmatra possible subtypes hain. Dono ko cover karna exhaustive hai, aur <code>default</code> na rakhne se koi bhi future subtype handle hone tak compile error deta hai.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Permitted subtype par kaun se teen modifiers allowed hain?</summary><div class="qa__a prose"><p><code>final</code> (aage koi subclasses nahi; <code>record</code> aur plain <code>enum</code> ke liye implicit), <code>sealed</code> (apni <code>permits</code> list ke saath), ya <code>non-sealed</code> (arbitrary subclassing ke liye us branch ko reopen karta hai).</p></div></details>
-<details class="note qa" id="hi-q4"><summary>case Student student -&gt; ... kya karta hai?</summary><div class="qa__a prose"><p>Yeh tab match karta hai jab runtime object <code>Student</code> ho aur us arm ke scope mein typed variable <code>student</code> bind karta hai, jisse manual casts aur fall-through khatam ho jaate hain.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;<code>sealed</code> class ya interface (Java 17) <code>permits</code> ke zariye fix karta hai ki kaun-se subtypes use inherit kar sakte hain, aur har subtype <code>final</code>, <code>sealed</code>, ya <code>non-sealed</code> hota hai.&quot;</li><li>&quot;<code>sealed</code> types par bina <code>default</code> wala exhaustive pattern <code>switch</code> Java 21 mein final hua hai.&quot;</li><li>&quot;Naya subtype add karte hi bina <code>default</code> wale switches compile error de dete hain taaki koi case handle hona chhoot na jaaye.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary><code>sealed</code> kya karta hai?</summary><div class="qa__a prose"><p>Subclass ki list pakki kar deta hai. Sirf <code>permits</code> me likhi class hi ban sakti hain.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Permitted class par kaunsa shabd likhna padta hai?</summary><div class="qa__a prose"><p><code>final</code>, <code>sealed</code> ya <code>non-sealed</code> me se ek. Record apne aap <code>final</code> hota hai. Yeh shabd batata hai ki aage subclass ban sakti hai ya nahi, isliye compiler har permitted class par yeh check karta hai.</p></div></details>
+<details class="note qa" id="hi-q3"><summary><code>sealed</code> se <code>switch</code> me kya fayda hai?</summary><div class="qa__a prose"><p>Compiler saare case check karta hai. <code>default</code> nahi chahiye. Nayi class jodne par har switch error dega.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../text-blocks/"><span>Pichla</span><strong>Text blocks</strong></a><a class="pager__next" href="../project-service-notes/"><span>Agla</span><strong>Project: Service notes</strong></a></nav>
     </div>
@@ -254,7 +283,7 @@ gate</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 55 of 68</p>
       <p class="lede">Sealed classes and interfaces restrict which subtypes may extend or implement them, enabling exhaustive pattern-matching switches.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=sealed">sealed</a> <a class="tag" href="../../../search/?tag=permits">permits</a> <a class="tag" href="../../../search/?tag=pattern">pattern</a></li>
       </ul>
@@ -279,82 +308,72 @@ gate</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-closing-the-hierarchy-with-permits">Closing the hierarchy with <code>permits</code></a></li><li><a href="#en-how-javac-checks-exhaustive-pattern-switches">How <code>javac</code> checks exhaustive pattern switches</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>At some gatherings, only people on the named list may enter; nobody outside the list can declare themselves a guest. A sealed class is that list: only the subclasses named in <code>permits</code> may exist, so the compiler can check every case.</p>
-<p>With a normal Java interface, any class in any package can implement it tomorrow. Because the compiler can never know the full list of implementations, any <code>switch</code> over that interface forces you to write a <code>default</code> branch—and that <code>default</code> branch can silently swallow a newly added subtype instead of warning you. Java 17's <code>sealed</code> classes and interfaces close the hierarchy with <code>permits</code>, letting <code>javac</code> verify that your <code>switch</code> handles every single possible subtype.</p>
+<p>Any class from anywhere can implement a normal interface. The compiler does not know at all how many classes there are in total. So in a <code>switch</code>, <code>default</code> has to be put and a new class quietly falls into it. <code>sealed</code> closes the list.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>An interface is a list of work. A class does that work by <code>implements</code>-ing it.</li><li><code>switch</code> matches a value with cases. A switch expression gives one value.</li><li>A record only holds data. In <code>record Card(int amount)</code>, an <code>amount()</code> method is made.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>A <strong><code>sealed</code></strong> class or interface uses a <code>permits</code> clause to declare the exact list of subtypes allowed to extend or implement it.</p>
-<p>Every permitted subtype must explicitly choose one of three modifiers: <code>final</code> (no further subclassing, which <code>record</code> and plain <code>enum</code> without constant-specific class bodies get automatically), <code>sealed</code> (continues the closed list), or <code>non-sealed</code> (reopens that branch). Because the hierarchy is closed and known at compile time, pattern-matching <code>switch</code> expressions (<code>case Student s -&gt; s.name()</code>, finalized in <strong>Java 21</strong> after previews in 17–20) over a sealed type need <strong>no <code>default</code> branch</strong>, and they test and bind the typed variable without manual casts.</p>
+<p>A <code>sealed</code> interface or class is that whose list of subclasses is fixed. After <code>permits</code>, that list is written. A class outside the list cannot implement or extend it. A compile error will come.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-closing-the-hierarchy-with-permits"><a href="#en-closing-the-hierarchy-with-permits" tabindex="-1">Closing the hierarchy with <code>permits</code></a></h3>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code><span class="tok-k">sealed</span> <span class="tok-k">interface</span> Pass <span class="tok-k">permits</span> Student, Staff {}
-<span class="tok-k">record</span> Student(String name) <span class="tok-k">implements</span> Pass {} <span class="tok-c">// implicitly final</span>
-<span class="tok-k">record</span> Staff(String desk) <span class="tok-k">implements</span> Pass {}   <span class="tok-c">// implicitly final</span></code></pre></figure>
-<p>If some unrelated class <code>Guest</code> tries to write <code>implements Pass</code>, <code>javac</code> rejects it immediately because <code>Guest</code> isn't in the <code>permits</code> list. Notice also why permitted classes must declare <code>final</code>, <code>sealed</code>, or <code>non-sealed</code>: without that rule, someone could subclass a permitted class and sneak a new unpermitted type into the hierarchy through the back door. Records and plain <code>enum</code>s are already <code>final</code> by definition, so they satisfy the rule automatically. Note that <code>sealed</code> types were finalized in <strong>Java 17</strong>, while exhaustive pattern-matching <code>switch</code> over sealed hierarchies was finalized in <strong>Java 21</strong> (preview in 17–20).</p>
-<h3 id="en-how-javac-checks-exhaustive-pattern-switches"><a href="#en-how-javac-checks-exhaustive-pattern-switches" tabindex="-1">How <code>javac</code> checks exhaustive pattern switches</a></h3>
-<p>Because the compiler knows <code>Student</code> and <code>Staff</code> are the only two types that can ever implement <code>Pass</code>, a <code>switch (pass)</code> covering both needs no <code>default</code> branch. Even better, if you add <code>permits Student, Staff, Visitor</code> six months later, every exhaustive <code>switch (pass)</code> without a <code>default</code> branch across your codebase immediately fails to compile until you handle <code>Visitor</code>.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Sealed interface</th><th scope="col">Open interface</th><th scope="col">Pattern arm</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Closed subtype list (<code>permits</code>)</td><td>Anyone can implement</td><td>Type test + variable bind</td></tr><tr><th scope="row">Syntax</th><td><code>sealed interface Pass permits A, B</code></td><td><code>interface Pass</code></td><td><code>case Student s -&gt; s.name()</code></td></tr><tr><th scope="row">Exhaustive switch</th><td>Yes, no <code>default</code> needed</td><td>Requires <code>default</code></td><td>Scoped to its own arm</td></tr><tr><th scope="row">Common pitfall</th><td>Adding <code>default</code> and hiding gaps</td><td>Unnoticed new implementations</td><td>Manual casting after match</td></tr></tbody></table></div>
-<p>In each arm, <code>case Student student -&gt; student.name()</code> does two things in one step: it checks <code>pass instanceof Student</code> at runtime and binds <code>student</code> with type <code>Student</code> inside that arm. Seal domain models that have a fixed set of variants (like payment states or pass types), and leave open interfaces for plugins or callbacks.</p>
+<p><code>sealed interface Payment permits Card, Upi</code> means: only <code>Card</code> and <code>Upi</code> can become a <code>Payment</code>. On trying to make a third class, a compile error will come.</p>
+<p>Every permitted class has to write one word: <code>final</code>, <code>sealed</code>, or <code>non-sealed</code>. <code>final</code> means no subclass ahead. <code>sealed</code> means the list is fixed ahead too. <code>non-sealed</code> means the list is open ahead. A record is <code>final</code> by itself, so on a record this word does not have to be written.</p>
+<p>The classes in the list should be in the same package or module. Package means a group of classes. From outside, no new class can join quietly.</p>
+<p>The real benefit is got in a <code>switch</code>. The compiler knows all the classes, so it can check whether every case is written or not. There is no need for <code>default</code>. Tomorrow, if you add a third class to the list, a compile error will come at every <code>switch</code>, until you write the new case. The bug does not hide; it comes in front.</p>
+<p>Use <code>sealed</code> where the list of types is in your hand, like ways of payment. Where outside people may want to add a new class, do not put <code>sealed</code> there.</p>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">In <code>sealed interface Payment permits Card, Upi {}</code>, what happens if an unlisted class tries to implement <code>Payment</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>A runtime warning</button><button type="button" class="check__opt" data-check-opt data-correct="1">A compile error</button><button type="button" class="check__opt" data-check-opt>It works normally</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">A <code>sealed</code> type restricts inheritance strictly to the classes listed in <code>permits</code>.</span></p></aside>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>sealed</code></th><th scope="col">Normal interface or class</th></tr></thead><tbody><tr><th scope="row">Who can become a subclass</th><td>Only classes written in <code>permits</code></td><td>Any class</td></tr><tr><th scope="row">Adding a new class</th><td>The name has to be added in <code>permits</code></td><td>It can be added without telling</td></tr><tr><th scope="row"><code>switch</code> check</th><td>The compiler checks all cases</td><td><code>default</code> has to be written</td></tr><tr><th scope="row">When to use it</th><td>The list of types is in our hand</td><td>Outside people may add a new class</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, switch exhaustively on <code>Pass</code> to extract each subtype's label with pattern matching.</p>
-<figure class="code code--runnable"><figcaption><span>SealedPass.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SealedPass {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// every permitted type is named</span>
-        Pass pass = <span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>);
-        System.out.println(label(pass));
-        System.out.println(label(<span class="tok-k">new</span> Staff(<span class="tok-s">&quot;gate&quot;</span>)));
+<p>Now look at the full program. In <code>payment</code> there is a <code>Upi</code>, so the second case ran. There is no <code>default</code>, still the code ran, because both cases are written.</p>
+<figure class="code code--runnable"><figcaption><span>SealedDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SealedDemo {
+    <span class="tok-k">sealed</span> <span class="tok-k">interface</span> Payment <span class="tok-k">permits</span> Card, Upi {
     }
-    <span class="tok-k">static</span> String label(Pass pass) {
-        <span class="tok-k">return</span> <span class="tok-k">switch</span> (pass) {
-            <span class="tok-k">case</span> Student student -&gt; student.name();
-            <span class="tok-k">case</span> Staff staff -&gt; staff.desk();
-        };
-    }
-}
 
-<span class="tok-k">sealed</span> <span class="tok-k">interface</span> Pass <span class="tok-k">permits</span> Student, Staff {}
-<span class="tok-k">record</span> Student(String name) <span class="tok-k">implements</span> Pass {}
-<span class="tok-k">record</span> Staff(String desk) <span class="tok-k">implements</span> Pass {}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera
-gate</code></pre></figure>
-<p>Next, compute fees over the same closed hierarchy without needing <code>default</code>.</p>
-<figure class="code code--runnable"><figcaption><span>SealedFee.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SealedFee {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the switch names every permitted type</span>
-        System.out.println(fee(<span class="tok-k">new</span> Student(<span class="tok-s">&quot;Meera&quot;</span>)));
-        System.out.println(fee(<span class="tok-k">new</span> Staff(<span class="tok-s">&quot;gate&quot;</span>)));
+    <span class="tok-k">record</span> Card(<span class="tok-k">int</span> amount) <span class="tok-k">implements</span> Payment {
     }
-    <span class="tok-k">static</span> <span class="tok-k">int</span> fee(Pass pass) {
-        <span class="tok-k">return</span> <span class="tok-k">switch</span> (pass) {
-            <span class="tok-k">case</span> Student student -&gt; <span class="tok-n">40</span>;
-            <span class="tok-k">case</span> Staff staff -&gt; <span class="tok-n">0</span>;
-        };
-    }
-}
 
-<span class="tok-k">sealed</span> <span class="tok-k">interface</span> Pass <span class="tok-k">permits</span> Student, Staff {}
-<span class="tok-k">record</span> Student(String name) <span class="tok-k">implements</span> Pass {}
-<span class="tok-k">record</span> Staff(String desk) <span class="tok-k">implements</span> Pass {}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
-0</code></pre></figure>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>What do <code>label(new Student(&quot;Meera&quot;))</code> and <code>label(new Staff(&quot;gate&quot;))</code> print?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>Meera</code>, then <code>gate</code>. Each pattern arm binds its typed variable (<code>student</code> or <code>staff</code>) and returns its field without a cast or <code>default</code> branch.</p></div></details>
+    <span class="tok-k">record</span> Upi(<span class="tok-k">int</span> amount) <span class="tok-k">implements</span> Payment {
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// sealed Payment me sirf Card aur Upi hain</span>
+        Payment payment = <span class="tok-k">new</span> Upi(<span class="tok-n">40</span>);
+        String label = <span class="tok-k">switch</span> (payment) {
+            <span class="tok-k">case</span> Card c -&gt; <span class="tok-s">&quot;card &quot;</span> + c.amount();
+            <span class="tok-k">case</span> Upi u -&gt; <span class="tok-s">&quot;upi &quot;</span> + u.amount();
+        };
+        System.out.println(label);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>upi 40</code></pre></figure>
+<p>What each line means:</p>
+<ul><li><code>sealed interface Payment permits Card, Upi {</code> — the list became fixed. Only <code>Card</code> and <code>Upi</code> will work.</li><li><code>record Card(int amount) implements Payment {</code> — the <code>Card</code> record became a <code>Payment</code>. A record is <code>final</code>.</li><li><code>record Upi(int amount) implements Payment {</code> — <code>Upi</code> also became a <code>Payment</code>.</li><li><code>Payment payment = new Upi(40);</code> — a <code>Upi</code> object went into <code>payment</code>, amount <code>40</code>.</li><li><code>String label = switch (payment) {</code> — the switch will see the real class of <code>payment</code>.</li><li><code>case Card c -&gt; &quot;card &quot; + c.amount();</code> — if it were a <code>Card</code>, the answer would be the amount with <code>card</code>. In <code>c</code>, that object is got.</li><li><code>case Upi u -&gt; &quot;upi &quot; + u.amount();</code> — it is a <code>Upi</code>, so this ran. The answer became <code>upi 40</code>.</li><li><code>};</code> — the switch closed. There is no <code>default</code>, because both cases are covered.</li><li><code>System.out.println(label);</code> — <code>upi 40</code> printed.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Which modifier must every direct permitted subclass of a <code>sealed</code> type declare?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>public</code></button><button type="button" class="check__opt" data-check-opt data-correct="1">One of <code>final</code>, <code>sealed</code>, or <code>non-sealed</code></button><button type="button" class="check__opt" data-check-opt><code>static</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Every permitted subtype must explicitly state whether inheritance stops (<code>final</code>), stays controlled (<code>sealed</code>), or opens (<code>non-sealed</code>).</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Forgetting <code>final</code>, <code>sealed</code>, or <code>non-sealed</code> on a regular permitted class—only <code>record</code> types and plain <code>enum</code>s (without constant-specific class bodies) are implicitly <code>final</code>.</li><li>Adding a <code>default</code> branch to a <code>switch</code> over a sealed type, which hides missing cases if you add a new permitted subtype later.</li><li>Trying to implement a <code>sealed</code> interface from an unlisted class that is not named in <code>permits</code>.</li><li>Writing manual casts inside a pattern arm when <code>case Student s</code> has already bound <code>s</code> as a <code>Student</code>.</li></ul>
+<ul><li>Not writing <code>final</code>, <code>sealed</code>, or <code>non-sealed</code> on a permitted class. Leaving a record, one word is necessary on every class.</li><li>Forgetting to write a name in the <code>permits</code> list. A class outside the list will give a compile error.</li><li>Putting <code>default</code> in every <code>switch</code> by habit. As soon as <code>default</code> is put, a new class will quietly fall into it and the compiler's check will end.</li><li>Putting <code>sealed</code> where outside people may want to add a class.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>sealed</code> + <code>permits</code> restricts inheritance to an explicit list of subtypes.</li><li>Permitted subtypes must be <code>final</code>, <code>sealed</code>, or <code>non-sealed</code> (records and plain enums are implicitly <code>final</code>).</li><li>Exhaustive <code>switch</code> expressions over sealed types require no <code>default</code> branch.</li><li>Pattern arms (<code>case Student s -&gt; ...</code>) test the type, bind the variable, and prevent fall-through.</li><li>Adding a new permitted subtype produces compile errors in every exhaustive switch without a <code>default</code> branch until handled.</li></ul>
+<ul><li><code>sealed</code> makes the list of subclasses fixed. The list is written in <code>permits</code>.</li><li>A class outside the list will give a compile error.</li><li>Every permitted class is <code>final</code>, <code>sealed</code>, or <code>non-sealed</code>. A record is <code>final</code> by itself.</li><li>In a <code>switch</code>, there is no need for <code>default</code>. The compiler checks every case.</li><li>On adding a new class, every <code>switch</code> will give an error, until the new case is written.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../project-service-notes/"><strong>Project: Service notes</strong></a> — A record is written to a file and read back. Two threads add to one locked counter. The print waits until both have finished.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>label</code> switches on <code>new Student(&quot;Meera&quot;)</code> and <code>new Staff(&quot;gate&quot;)</code>. What is printed, and why is no <code>default</code> branch needed?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>Meera</code>, then <code>gate</code>. Because <code>Pass</code> is <code>sealed</code> and permits only <code>Student</code> and <code>Staff</code>, the compiler verifies exhaustiveness without <code>default</code>.</p></div></details>
-<ol start="2"><li><code>fee</code> returns <code>40</code> for <code>Student</code> and <code>0</code> for <code>Staff</code>. What are the two output lines?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>40</code>, then <code>0</code>.</p></div></details>
+<ol><li>Try it yourself: make <code>sealed interface Pass permits StudentPass</code>. Keep a name in the <code>StudentPass</code> record. Print the name with a switch.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MySealed.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MySealed {
+    <span class="tok-k">sealed</span> <span class="tok-k">interface</span> Pass <span class="tok-k">permits</span> StudentPass {
+    }
+
+    <span class="tok-k">record</span> StudentPass(String name) <span class="tok-k">implements</span> Pass {
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try: sealed Pass me sirf StudentPass hai</span>
+        Pass pass = <span class="tok-k">new</span> StudentPass(<span class="tok-s">&quot;Meera&quot;</span>);
+        String label = <span class="tok-k">switch</span> (pass) {
+            <span class="tok-k">case</span> StudentPass s -&gt; s.name();
+        };
+        System.out.println(label);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Meera</code></pre></figure>
+<p>There is only one permitted class, so one case in the switch is enough. <code>default</code> is not needed.</p></div></details>
 <aside class="fix" data-fix data-expected="Meera" data-why="Every permitted regular class of a `sealed` type must explicitly declare `final`, `sealed`, or `non-sealed`."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Add the missing inheritance modifier on <code>StudentPass</code> implementing <code>sealed interface Pass</code> so <code>Meera</code> prints.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>Meera</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Change <code>static class StudentPass implements Pass</code> to <code>static final class StudentPass implements Pass</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixSealedSubtype {
   <span class="tok-k">sealed</span> <span class="tok-k">interface</span> Pass <span class="tok-k">permits</span> StudentPass {}
 
@@ -372,12 +391,9 @@ gate</code></pre></figure>
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>What does a sealed interface change compared to an ordinary interface?</summary><div class="qa__a prose"><p>An ordinary interface can be implemented by any class anywhere, whereas a <code>sealed</code> interface explicitly lists its allowed subtypes via <code>permits</code>. Unlisted classes cannot implement it.</p></div></details>
-<details class="note qa" id="en-q2"><summary>Why is there no default branch in the switch?</summary><div class="qa__a prose"><p>Because <code>Pass</code> is sealed, the compiler knows <code>Student</code> and <code>Staff</code> are the only possible subtypes. Covering both is exhaustive, and omitting <code>default</code> ensures any future subtype triggers a compile error until handled.</p></div></details>
-<details class="note qa" id="en-q3"><summary>What are the three allowed modifiers on a permitted subtype?</summary><div class="qa__a prose"><p><code>final</code> (no further subclasses; implicit for <code>record</code> and plain <code>enum</code>), <code>sealed</code> (with its own <code>permits</code> list), or <code>non-sealed</code> (reopens that branch for arbitrary subclassing).</p></div></details>
-<details class="note qa" id="en-q4"><summary>What does case Student student -&gt; ... do?</summary><div class="qa__a prose"><p>It matches when the runtime object is a <code>Student</code> and binds the typed variable <code>student</code> within that arm's scope, eliminating manual casts and fall-through.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;A <code>sealed</code> class or interface (Java 17) restricts inheritance using <code>permits</code>, and every permitted subtype must be <code>final</code>, <code>sealed</code>, or <code>non-sealed</code> (records and enums are implicitly final).&quot;</li><li>&quot;Exhaustive pattern matching over <code>sealed</code> hierarchies in <code>switch</code> expressions without a <code>default</code> branch became final in Java 21.&quot;</li><li>&quot;Adding a new permitted subtype breaks compile-time exhaustive switches (those without <code>default</code>), forcing you to handle the new case explicitly.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>What does <code>sealed</code> do?</summary><div class="qa__a prose"><p>It makes the list of subclasses fixed. Only classes written in <code>permits</code> can be made.</p></div></details>
+<details class="note qa" id="en-q2"><summary>Which word has to be written on a permitted class?</summary><div class="qa__a prose"><p>One of <code>final</code>, <code>sealed</code>, or <code>non-sealed</code>. A record is <code>final</code> by itself. This word tells whether more subclasses can be made later, so the compiler checks it on every permitted class.</p></div></details>
+<details class="note qa" id="en-q3"><summary>What is the benefit of <code>sealed</code> in a <code>switch</code>?</summary><div class="qa__a prose"><p>The compiler checks all cases. <code>default</code> is not needed. On adding a new class, every switch will give an error.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../text-blocks/"><span>Previous</span><strong>Text blocks</strong></a><a class="pager__next" href="../project-service-notes/"><span>Next</span><strong>Project: Service notes</strong></a></nav>
     </div>
@@ -406,6 +422,6 @@ gate</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

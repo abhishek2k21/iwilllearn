@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,49 @@
     </div>
       <h1><span class="lang-hi">Strategy</span><span class="lang-en">Strategy</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">Checkout interface ko bulata hai. Rule badalna matlab reference badalna.</span><span class="lang-en">Checkout calls the interface. Changing the rule means changing the reference.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">price 100 hai, FlatDiscount 15 kam karta hai. total kitna?</span><span class="lang-en">The price is 100, FlatDiscount reduces 15. What is the total?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="1">85</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="0">90</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">100</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="1">85</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="0">90</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">100</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">100 - 15 = 85. Flat rule chala.</span>
+          <span class="lang-en">100 - 15 = 85. The flat rule ran.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-strategy" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Strategy: Rule Badlo, Code Nahi</span><span class="lang-en">Strategy: Change the Rule, Not the Code</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code>Checkout checkout = <span class="tok-k">new</span> Checkout(<span class="tok-k">new</span> FlatDiscount());</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>System.out.println(checkout.total(<span class="tok-n">100</span>));</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>checkout.setRule(<span class="tok-k">new</span> PercentDiscount());</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>System.out.println(checkout.total(<span class="tok-n">100</span>));</code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-strategy","kind":"array","steps":[{"line":1,"items":["Checkout","FlatDiscount"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"main code","1":"rule"},"hi":"Checkout ko flat rule mila. Checkout ko class ka naam nahi pata, sirf Discount pata hai.","en":"Checkout got the flat rule. Checkout does not know the class name, only Discount."},{"line":2,"items":["100","85"],"active":[1],"done":[0],"dim":[],"pointers":{"1":"total"},"hi":"total ne rule.apply(100) bulaya. 100 - 15 = 85 print hua.","en":"total called rule.apply(100). 100 - 15 = 85 printed."},{"line":3,"items":["Checkout","PercentDiscount"],"active":[1],"done":[0],"dim":[],"pointers":{"1":"naya rule"},"hi":"Rule badal gaya. Checkout ka code ek line bhi nahi badla.","en":"The rule changed. Not even one line of Checkout's code changed."},{"line":4,"items":["100","90"],"active":[1],"done":[0],"dim":[],"pointers":{"1":"total"},"hi":"Ab percent rule chala: 100 - 10 = 90 print hua.","en":"Now the percent rule ran: 100 - 10 = 90 printed."},{"line":4,"items":["85","90"],"active":[],"done":[0,1],"dim":[],"pointers":{"0":"flat","1":"percent"},"hi":"Ek hi Checkout, do rule, do jawab. Yahi strategy hai.","en":"One Checkout, two rules, two answers. This is strategy."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 57 of 68</p>
       <p class="lede">Strategy pattern interchangeable rules ko ek interface ke peeche rakhta hai taaki callers if-else chains edit kiye bina reference badal kar behavior swap karein.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=strategy">strategy</a> <a class="tag" href="../../../search/?tag=interface">interface</a> <a class="tag" href="../../../search/?tag=discount">discount</a></li>
       </ul>
@@ -148,102 +186,89 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-caller-ko-rule-se-alag-rakhna">Caller ko rule se alag rakhna</a></li><li><a href="#hi-kab-strategy-aur-kab-plain-if-else">Kab Strategy aur kab plain <code>if-else</code></a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Ek hi sheher jaane ke liye kabhi bus, kabhi train, kabhi cab chun sakte ho; manzil wahi rehti hai, raasta badal jaata hai. Strategy pattern bhi waisa hi hai: kaam karne ka tareeka alag object mein rakha jaata hai, taaki use bina main code chhede badla ja sake.</p>
-<p>Socho aap ek checkout method likh rahe ho jahan aaj sirf ek rule hai: flat 15 off. Kal marketing wale festival discount maangenge, phir student discount, phir loyalty tier. Agar aap ek hi method mein <code>if (type.equals(&quot;FLAT&quot;)) ... else if (type.equals(&quot;FESTIVAL&quot;)) ...</code> bharte jaoge, to har naye offer par aapko wahi chalta hua production code dubara kholna aur edit karna padega.</p>
-<p>Iska simple solution yeh hai: checkout ko yeh jaanne ki zaroorat hi kyun hai ki discount <em>kaise</em> calculate hota hai? Use bas itna poochna hai, &quot;Bhai, final price bata de.&quot; Ek baar aapne <em>kya</em> karna hai ko <em>kaun sa rule</em> karega se alag kar diya, to dasva discount jodne par bhi caller ko haath nahi lagana padta.</p>
+<p>Discount ke rule badhte jayein to ek hi method me <code>if-else</code> ki lambi line ban jati hai. Har naya rule usi chalte code ko khol kar badalna padta hai. Strategy me har rule alag class me rehta hai, main code chhuta hi nahi.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li>Interface kaam ki list hai. Class use <code>implements</code> karke woh kaam karti hai.</li><li>Object ka reference matlab woh naam jisse object ko bulate hain.</li><li>Lambda chhota method hai, jaise <code>price -&gt; price - 20</code>.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong>Strategy</strong> pattern har interchangeable algorithm ya rule ko apni alag class mein rakhta hai, aur sabko ek shared interface implement karwata hai.</p>
-<p>Ek hi method mein type strings par <code>if-else</code> lagane ke bajay, caller bas ek interface reference (<code>Discount rule</code>) rakhta hai aur <code>rule.apply(price)</code> call karta hai. Behavior badalna ho? Bas <code>rule</code> mein naya object daal do—<code>rule.apply(price)</code> wali line bilkul nahi badalti. Yeh plain Java interfaces se bana code-organization pattern hai, koi library ya speed trick nahi.</p>
+<p>Strategy pattern me ek kaam karne ke alag-alag tareeke alag class me rakhe jate hain. Sab class ek hi interface follow karti hain. Main code interface ko bulata hai, asal class ko nahi. Tareeka badalna ho to sirf reference badal do.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-caller-ko-rule-se-alag-rakhna"><a href="#hi-caller-ko-rule-se-alag-rakhna" tabindex="-1">Caller ko rule se alag rakhna</a></h3>
-<p><code>Discount</code> ko wall ke plug socket ki tarah samjho, aur <code>FlatDiscount</code> ya <code>NoDiscount</code> ko alag-alag chargers. Socket ko farak nahi padta kaun sa charger laga hai, bas interface fit hona chahiye:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Discount rule = <span class="tok-k">new</span> FlatDiscount();
-<span class="tok-k">int</span> total = rule.apply(<span class="tok-n">100</span>); <span class="tok-c">// 85</span>
-
-rule = <span class="tok-k">new</span> NoDiscount();
-total = rule.apply(<span class="tok-n">100</span>);     <span class="tok-c">// 100 — wahi call, swapped reference</span></code></pre></figure>
-<p>Yahan do baatein pakki yaad rakho. Pehli, variable ka type hamesha interface (<code>Discount rule</code>) rakho, concrete class (<code>FlatDiscount rule</code>) nahi—warna baad mein <code>rule = new NoDiscount()</code> likhte hi compiler error dega. Doosri, math (<code>price - 15</code>) ko <code>FlatDiscount.apply</code> ke andar hi rakho; <code>main</code> mein leak mat karo aur na hi ek rule class ke andar phir se <code>if-else</code> bhar do.</p>
-<h3 id="hi-kab-strategy-aur-kab-plain-if-else"><a href="#hi-kab-strategy-aur-kab-plain-if-else" tabindex="-1">Kab Strategy aur kab plain <code>if-else</code></a></h3>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Strategy</th><th scope="col">Method mein <code>if-else</code> chain</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Interface ke peeche ek class per rule</td><td>Ek hi method mein branches</td></tr><tr><th scope="row">Syntax</th><td><code>Discount rule</code> + <code>rule.apply(100)</code></td><td><code>if (type.equals(&quot;FLAT&quot;)) ...</code></td></tr><tr><th scope="row">Naya rule jodna</th><td>Nayi class jodein; caller untouched</td><td>Pricing method khol kar edit karein</td></tr><tr><th scope="row">Common pitfall</th><td>Variable ko <code>FlatDiscount</code> type dena ya ek fixed rule ko over-engineer karna</td><td>Har naye rule par wahi method edit karna</td></tr></tbody></table></div>
-<p>Jab rules waqt ke saath badalte ya badhte rahein—jaise payment gateways, tax rules, ya retry policies—tab <strong>Strategy</strong> lagao. Agar sirf ek chhota fixed rule hai jo kabhi nahi badlega, to seedha <code>if</code> likho; bina wajah 4 classes mat banao.</p>
+<p>Yahan <code>Discount</code> interface hai. Usme ek method hai: <code>apply(price)</code>. <code>FlatDiscount</code> <code>15</code> kam karta hai. <code>PercentDiscount</code> dasva hissa kam karta hai. Dono <code>Discount</code> hain.</p>
+<p><code>Checkout</code> ko sirf <code>Discount</code> pata hai. Use nahi pata ki andar kaunsi class hai. <code>total</code> me woh <code>rule.apply(price)</code> bulata hai. Jo class rakhi hai, usi ka rule chalega.</p>
+<p>Naya rule chahiye to nayi class banao aur pass kar do. <code>Checkout</code> ko kholna hi nahi padega. Ise Open-Closed Principle kehte hain: naya jodne ke liye khula, purana badalne ke liye band.</p>
+<p>Interface me ek hi method ho to lambda bhi chalega: <code>Discount student = price -&gt; price - 20;</code>. Chhote rule ke liye alag class ki zaroorat nahi.</p>
+<p>Strategy tab kaam ka hai jab rule teen se zyada hon ya baar-baar badlein. Do pakke <code>if-else</code> ke liye yeh zyada hai. Wahan seedha <code>if-else</code> saaf rahega. Rule wali class me badalne wala data mat rakho, taaki ek object sab jagah surakshit chale.</p>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Strategy pattern kab use karna chahiye?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Jab sirf ek hi fixed algorithm ho</button><button type="button" class="check__opt" data-check-opt data-correct="1">Jab ek hi kaam karne ke kai interchangeable algorithms (jaise discount ya payment rules) runtime par switch karne hon</button><button type="button" class="check__opt" data-check-opt>Jab class mein koi method na ho</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Strategy har algorithm ko alag class/lambda mein rakhkar <code>if-else</code> ke bade chains ko hatata hai.</span></p></aside>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Strategy</th><th scope="col">Seedha <code>if-else</code></th></tr></thead><tbody><tr><th scope="row">Naya rule</th><td>Nayi class banao, main code wahi rehta hai</td><td><code>if-else</code> me nayi line jodo</td></tr><tr><th scope="row">Main code</th><td>Sirf interface ko bulata hai</td><td>Har rule ko khud jaanta hai</td></tr><tr><th scope="row">Rule badalna</th><td>Object badal do, jaise <code>setRule(...)</code></td><td>Code badal kar phir chalao</td></tr><tr><th scope="row">Kab theek hai</th><td>Teen se zyada ya badalte rule hon</td><td>Do pakke rule hon</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle <code>100</code> par do alag <code>Discount</code> implementations (<code>FlatDiscount</code> aur <code>NoDiscount</code>) lagao.</p>
-<figure class="code code--runnable"><figcaption><span>PriceRule.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PriceRule {
+<p>Ab poora program dekho. Pehle flat rule se <code>85</code> aaya, phir rule badla aur <code>90</code> aaya. <code>Checkout</code> ka code ek baar bhi nahi badla.</p>
+<figure class="code code--runnable"><figcaption><span>StrategyDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StrategyDemo {
+    <span class="tok-k">interface</span> Discount {
+        <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price);
+    }
+
+    <span class="tok-k">static</span> <span class="tok-k">class</span> FlatDiscount <span class="tok-k">implements</span> Discount {
+        <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
+            <span class="tok-k">return</span> price - <span class="tok-n">15</span>;
+        }
+    }
+
+    <span class="tok-k">static</span> <span class="tok-k">class</span> PercentDiscount <span class="tok-k">implements</span> Discount {
+        <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
+            <span class="tok-k">return</span> price - price / <span class="tok-n">10</span>;
+        }
+    }
+
+    <span class="tok-k">static</span> <span class="tok-k">class</span> Checkout {
+        <span class="tok-k">private</span> Discount rule;
+
+        Checkout(Discount rule) {
+            <span class="tok-k">this</span>.rule = rule;
+        }
+
+        <span class="tok-k">void</span> setRule(Discount rule) {
+            <span class="tok-k">this</span>.rule = rule;
+        }
+
+        <span class="tok-k">int</span> total(<span class="tok-k">int</span> price) {
+            <span class="tok-k">return</span> rule.apply(price);
+        }
+    }
+
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// price 100, flat subtracts 15, none returns 100</span>
-        Discount flat = <span class="tok-k">new</span> FlatDiscount();
-        Discount none = <span class="tok-k">new</span> NoDiscount();
-        System.out.println(flat.apply(<span class="tok-n">100</span>));
-        System.out.println(none.apply(<span class="tok-n">100</span>));
-    }
-}
-
-<span class="tok-k">interface</span> Discount {
-    <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price);
-}
-
-<span class="tok-k">class</span> FlatDiscount <span class="tok-k">implements</span> Discount {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
-        <span class="tok-k">return</span> price - <span class="tok-n">15</span>;
-    }
-}
-
-<span class="tok-k">class</span> NoDiscount <span class="tok-k">implements</span> Discount {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
-        <span class="tok-k">return</span> price;
+        <span class="tok-c">// ek Checkout, do alag discount rule</span>
+        Checkout checkout = <span class="tok-k">new</span> Checkout(<span class="tok-k">new</span> FlatDiscount());
+        System.out.println(checkout.total(<span class="tok-n">100</span>));
+        checkout.setRule(<span class="tok-k">new</span> PercentDiscount());
+        System.out.println(checkout.total(<span class="tok-n">100</span>));
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>85
-100</code></pre></figure>
-<p>Yahan <code>FlatDiscount</code> <code>15</code> ghata kar <code>85</code> deta hai, aur <code>NoDiscount</code> <code>100</code> wapas karta hai.</p>
-<p>Ab dekho, hum wahi <code>rule</code> variable reuse karke sirf uska object reference swap karte hain—<code>rule.apply(100)</code> bilkul same rehta hai.</p>
-<figure class="code code--runnable"><figcaption><span>SwapRule.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SwapRule {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the same apply call; only the reference changes</span>
-        Discount rule = <span class="tok-k">new</span> FlatDiscount();
-        System.out.println(rule.apply(<span class="tok-n">100</span>));
-        rule = <span class="tok-k">new</span> NoDiscount();
-        System.out.println(rule.apply(<span class="tok-n">100</span>));
-    }
-}
-
-<span class="tok-k">interface</span> Discount {
-    <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price);
-}
-
-<span class="tok-k">class</span> FlatDiscount <span class="tok-k">implements</span> Discount {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
-        <span class="tok-k">return</span> price - <span class="tok-n">15</span>;
-    }
-}
-
-<span class="tok-k">class</span> NoDiscount <span class="tok-k">implements</span> Discount {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
-        <span class="tok-k">return</span> price;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>85
-100</code></pre></figure>
-<p><code>rule</code> ko <code>FlatDiscount</code> se <code>NoDiscount</code> badalne par <code>rule.apply(100)</code> ko chhede bina output <code>85</code> se <code>100</code> ho jaata hai.</p>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p>Agar aap pehle <code>NoDiscount</code> aur phir <code>FlatDiscount</code> assign karo, to dono printed lines kya hongi?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Pehle <code>100</code> phir <code>85</code>. <code>rule.apply(100)</code> call wahi rehti hai; sirf <code>Discount</code> reference badalta hai.</p></div></details>
+90</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>interface Discount { int apply(int price); }</code> — rule ka vaada: price lo, nayi price do.</li><li><code>static class FlatDiscount implements Discount {</code> — pehla rule.</li><li><code>return price - 15;</code> — <code>15</code> kam. <code>100</code> par <code>85</code>.</li><li><code>static class PercentDiscount implements Discount {</code> — dusra rule.</li><li><code>return price - price / 10;</code> — dasva hissa kam. <code>100</code> par <code>100 - 10 = 90</code>.</li><li><code>static class Checkout {</code> — bill banane wali class.</li><li><code>private Discount rule;</code> — rule interface type ka hai, kisi ek class ka nahi.</li><li><code>Checkout(Discount rule) { this.rule = rule; }</code> — banate time rule mila.</li><li><code>void setRule(Discount rule) { this.rule = rule; }</code> — rule baad me badal sakte hain.</li><li><code>int total(int price) { return rule.apply(price); }</code> — <code>Checkout</code> khud hisaab nahi karta, rule ko bulata hai.</li><li><code>Checkout checkout = new Checkout(new FlatDiscount());</code> — flat rule ke saath checkout bana.</li><li><code>System.out.println(checkout.total(100));</code> — <code>85</code> print hua.</li><li><code>checkout.setRule(new PercentDiscount());</code> — rule badal gaya. <code>Checkout</code> ka code nahi badla.</li><li><code>System.out.println(checkout.total(100));</code> — ab <code>90</code> print hua.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Agar nayi <code>UpiDiscount</code> strategy add karni ho, toh existing <code>Checkout</code> class ko edit karna padega kya?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Haan, naya <code>if-else</code> add karna padega</button><button type="button" class="check__opt" data-check-opt data-correct="1">Nahi, bas nayi <code>DiscountStrategy</code> pass karni hogi (Open-Closed Principle)</button><button type="button" class="check__opt" data-check-opt>Poora package recompile nahi ho sakta</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>Checkout</code> interface par depend karta hai, isliye nayi strategy bina <code>Checkout</code> ko chhed-chhad kiye plug ho jati hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li><code>FlatDiscount rule = new FlatDiscount();</code> likhna—jaise hi aap <code>rule = new NoDiscount();</code> karte ho, code compile hi nahi hota kyunki <code>NoDiscount</code> <code>FlatDiscount</code> nahi hai. Hamesha <code>Discount</code> interface par type karo.</li><li>Ek hi strategy class ke andar <code>if-else</code> chain daalna, jisse pattern ka poora fayda khatam ho jaata hai.</li><li>Yeh maan lena ki Strategy code ko zyada tez banata hai; dynamic dispatch normal method call hai aur har rule ke liye ek chhota object banta hai. Asli fayda clean extensibility hai, speed nahi.</li><li>Jab rule ek hi ho aur kabhi na badle tab bhi Strategy lagana, jabki wahan plain <code>if</code> zyada simple hai.</li></ul>
+<ul><li><code>Checkout</code> ke andar <code>if-else</code> se rule chunna. Phir strategy ka fayda khatam.</li><li>Rule wali class me badalne wala data rakhna. Ek object kai jagah chale to gadbad hogi.</li><li>Do pakke rule ke liye bhi strategy banana. Wahan <code>if-else</code> saaf hai.</li><li>Interface ki jagah asal class ka type likhna. Phir rule badalna mushkil hoga.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Strategy har interchangeable rule ko shared interface (<code>Discount</code>) ke peeche apni class mein rakhta hai.</li><li><code>Discount</code> reference reassign karne se <code>rule.apply(100)</code> edit kiye bina behavior (<code>100</code> par <code>85</code> phir <code>100</code>) swap hota hai.</li><li>Variables ko <code>FlatDiscount</code> ke bajay <code>Discount</code> type dene se koi bhi implementation usi slot mein fit hoti hai.</li><li>Har rule apna logic encapsulate karta hai (<code>price - 15</code> <code>FlatDiscount</code> ke andar rehta hai).</li><li>Strategy runtime speed ke bajay clean extensibility ke liye per rule ek chhota object trade karta hai.</li></ul>
+<ul><li>Har rule alag class me, sab ek interface ke peeche.</li><li>Main code interface ko bulata hai, asal class ko nahi.</li><li>Rule badalna matlab reference badalna. Main code nahi badalta.</li><li>Naya rule matlab nayi class. Purana code band rehta hai.</li><li>Chhote rule ke liye lambda chalega.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../builder/"><strong>Builder</strong></a> — Builder pattern named fluent setters (jo this return karein) aur final build() call se positional argument bugs ke bina objects banata hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>100</code> price par pehle <code>FlatDiscount</code> aur phir <code>NoDiscount</code> chalta hai. Kya print hoga, aur subtraction kahan likha hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>85</code> phir <code>100</code>. Subtraction (<code>price - 15</code>) <code>main</code> mein nahi, <code>FlatDiscount.apply</code> ke andar likha hai.</p></div></details>
-<ol start="2"><li>Agar <code>main</code> <code>FlatDiscount rule = new FlatDiscount();</code> aur phir <code>rule = new NoDiscount();</code> likhe, to kya hoga?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Yeh compile nahi hoga kyunki <code>FlatDiscount</code> variable <code>NoDiscount</code> hold nahi kar sakta. <code>rule</code> ko <code>Discount</code> type dene se yeh fix ho jaata hai.</p></div></details>
+<ol><li>Khud try karo: lambda se student discount banao jo <code>20</code> kam kare. <code>100</code> par lagakar print karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyStrategy.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MyStrategy {
+    <span class="tok-k">interface</span> Discount {
+        <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price);
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try: lambda bhi ek Discount rule hai</span>
+        Discount student = price -&gt; price - <span class="tok-n">20</span>;
+        System.out.println(student.apply(<span class="tok-n">100</span>));
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>80</code></pre></figure>
+<p><code>100 - 20 = 80</code> print hua. Ek method wale interface par lambda chalta hai.</p></div></details>
 <aside class="fix" data-fix data-expected="85" data-why="Strategy pattern mein caller pricing math khud karne ya skip karne ke bajay injected `Discount` interface par `rule.apply(price)` delegate karta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>checkout</code> method ko theek karo taaki raw <code>price</code> return karne ke bajay passed <code>Discount</code> strategy chale aur <code>85</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>85</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>checkout</code> ke andar <code>return price;</code> ko <code>return rule.apply(price);</code> se replace karo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixStrategyCheckout {
   <span class="tok-k">interface</span> Discount {
     <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price);
@@ -264,12 +289,9 @@ total = rule.apply(<span class="tok-n">100</span>);     <span class="tok-c">// 1
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Strategy ek library hai ya code organization pattern?</summary><div class="qa__a prose"><p>Strategy standard Java interfaces aur classes se bana ek design pattern hai—koi external library nahi. Yeh team ko ek interface ke peeche interchangeable algorithms swap karne ka shared structure deta hai.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Strategy mein kya badalta hai, aur caller ek jaisa kyun rehta hai?</summary><div class="qa__a prose"><p>Sirf object reference (<code>Discount rule</code>) badalta hai; caller <code>rule.apply(100)</code> hi call karta rehta hai. <code>Discount</code> interface par type karne se caller concrete rules se decoupled rehta hai.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Kya Strategy if-else chain se tez hai?</summary><div class="qa__a prose"><p>Nahi. Dynamic method dispatch ki normal call cost hoti hai aur yeh ek chhota rule object allocate karta hai. Aap Strategy maintainability aur open/closed extensibility ke liye use karte hain, performance ke liye nahi.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Agar ek strategy class mein kai if branches aa jayein to kya hota hai?</summary><div class="qa__a prose"><p>Yeh pattern ko tod deta hai aur monolithic <code>if-else</code> problem wapas laata hai. Har rule strategy interface implement karne wali apni alag class mein hona chahiye.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Strategy pattern badalne wale rules ya algorithms ko ek interface ke peeche alag objects mein rakhta hai taaki lambi <code>if/else</code> chains hat jaayein.&quot;</li><li>&quot;Agar Strategy interface mein ek hi method ho, to bina extra class banaye seedha lambda bhi pass kar sakte hain.&quot;</li><li>&quot;Naya discount ya tax rule jodne ke liye purane service code ko chhede bina bas ek nayi Strategy implementation add karni hoti hai.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>Strategy pattern kya hai?</summary><div class="qa__a prose"><p>Ek kaam ke alag tareeke alag class me rakhna, sab ek interface ke peeche. Main code interface ko bulata hai.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Naya rule jodne par kya badalna padta hai?</summary><div class="qa__a prose"><p>Sirf nayi class banani padti hai. <code>Checkout</code> jaisa main code nahi badalta. Nayi class ko pass kar do, purana code chhune ki zaroorat nahi padti.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Strategy kab zyada hai?</summary><div class="qa__a prose"><p>Jab sirf do pakke rule hon. Wahan seedha <code>if-else</code> saaf rehta hai. Pattern ka extra code wahan kaam nahi aata, sirf padhna mushkil hota hai.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../project-service-notes/"><span>Pichla</span><strong>Project: Service notes</strong></a><a class="pager__next" href="../builder/"><span>Agla</span><strong>Builder</strong></a></nav>
     </div>
@@ -277,7 +299,7 @@ total = rule.apply(<span class="tok-n">100</span>);     <span class="tok-c">// 1
       <p class="kicker"><a href="../">Java Core</a> · Chapter 57 of 68</p>
       <p class="lede">The Strategy pattern encapsulates interchangeable rules behind an interface so callers swap behavior by changing a reference, not editing if-else chains.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=strategy">strategy</a> <a class="tag" href="../../../search/?tag=interface">interface</a> <a class="tag" href="../../../search/?tag=discount">discount</a></li>
       </ul>
@@ -302,102 +324,89 @@ total = rule.apply(<span class="tok-n">100</span>);     <span class="tok-c">// 1
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-decoupling-the-caller-from-the-rule">Decoupling the caller from the rule</a></li><li><a href="#en-when-strategy-beats-an-if-else-chain">When Strategy beats an <code>if-else</code> chain</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>To reach the same city you may pick a bus, a train, or a cab; the destination stays, only the route changes. The strategy pattern works the same way: the way of doing a job lives in a separate object, so it can be swapped without touching the main code.</p>
-<p>Imagine you are building a checkout method and today there is only one rule: flat 15 off. Tomorrow marketing asks for a festival discount, then a student discount, then a loyalty tier. If you keep stuffing <code>if (type.equals(&quot;FLAT&quot;)) ... else if (type.equals(&quot;FESTIVAL&quot;)) ...</code> into your checkout method, every new promo forces you to reopen and risk breaking code that was already working in production.</p>
-<p>There is a much cleaner way to think about this: why should the checkout code know <em>how</em> every discount is calculated? It only needs to ask, &quot;Hey, give me the final price.&quot; Once you separate <em>what</em> you want done from <em>which rule</em> does it, adding a tenth discount never touches the caller.</p>
+<p>If discount rules keep growing, a long line of <code>if-else</code> forms in one method. Every new rule has to open and change that same running code. In Strategy, every rule stays in a separate class; the main code is not touched at all.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>An interface is a list of work. A class does that work by <code>implements</code>-ing it.</li><li>An object's reference means that name by which the object is called.</li><li>A lambda is a small method, like <code>price -&gt; price - 20</code>.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>The <strong>Strategy</strong> pattern puts each interchangeable algorithm or rule into its own class, and makes all of them implement one shared interface.</p>
-<p>Instead of branching on type strings inside a single method, the caller holds an interface reference like <code>Discount rule</code> and simply calls <code>rule.apply(price)</code>. Want a different behavior? You swap the object assigned to <code>rule</code>—the <code>rule.apply(price)</code> call itself never changes. It is a clean code-organization pattern built from plain Java interfaces, not a library or a performance trick.</p>
+<p>In the Strategy pattern, different ways of doing one work are kept in separate classes. All classes follow one interface. The main code calls the interface, not the real class. If the way has to change, only change the reference.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-decoupling-the-caller-from-the-rule"><a href="#en-decoupling-the-caller-from-the-rule" tabindex="-1">Decoupling the caller from the rule</a></h3>
-<p>Picture <code>Discount</code> as a plug socket on the wall, and <code>FlatDiscount</code> or <code>NoDiscount</code> as different chargers. The socket does not care which charger you plug in, as long as it fits the interface:</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Discount rule = <span class="tok-k">new</span> FlatDiscount();
-<span class="tok-k">int</span> total = rule.apply(<span class="tok-n">100</span>); <span class="tok-c">// 85</span>
-
-rule = <span class="tok-k">new</span> NoDiscount();
-total = rule.apply(<span class="tok-n">100</span>);     <span class="tok-c">// 100 — same call, swapped reference</span></code></pre></figure>
-<p>Notice two crucial things here. First, always declare the variable using the interface type (<code>Discount rule</code>), never the concrete class (<code>FlatDiscount rule</code>). If you type it as <code>FlatDiscount</code>, Java will refuse to let you reassign <code>new NoDiscount()</code> into <code>rule</code> later. Second, keep the math (<code>price - 15</code>) inside <code>FlatDiscount.apply</code> instead of leaking it into <code>main</code> or stuffing another <code>if-else</code> inside one rule class.</p>
-<h3 id="en-when-strategy-beats-an-if-else-chain"><a href="#en-when-strategy-beats-an-if-else-chain" tabindex="-1">When Strategy beats an <code>if-else</code> chain</a></h3>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Strategy</th><th scope="col"><code>if-else</code> chain in method</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>One class per rule behind an interface</td><td>Branches inside a single method</td></tr><tr><th scope="row">Syntax</th><td><code>Discount rule</code> + <code>rule.apply(100)</code></td><td><code>if (type.equals(&quot;FLAT&quot;)) ...</code></td></tr><tr><th scope="row">Adding a new rule</th><td>Add a new class; caller untouched</td><td>Reopen and edit the pricing method</td></tr><tr><th scope="row">Common pitfall</th><td>Typing variable as <code>FlatDiscount</code> or over-engineering one fixed rule</td><td>Editing the same method for every new rule</td></tr></tbody></table></div>
-<p>Use <strong>Strategy</strong> when rules vary or keep growing over time—like payment gateways, tax calculators, or retry policies. If you genuinely have one simple rule that will never change, a plain <code>if</code> is totally fine; do not create four files just to feel architectural.</p>
+<p>Here <code>Discount</code> is the interface. It has one method: <code>apply(price)</code>. <code>FlatDiscount</code> reduces <code>15</code>. <code>PercentDiscount</code> reduces the tenth part. Both are a <code>Discount</code>.</p>
+<p><code>Checkout</code> knows only <code>Discount</code>. It does not know which class is inside. In <code>total</code>, it calls <code>rule.apply(price)</code>. The class that is kept, that one's rule will run.</p>
+<p>If a new rule is needed, make a new class and pass it. <code>Checkout</code> will not have to be opened at all. This is called the Open-Closed Principle: open for adding new, closed for changing old.</p>
+<p>If there is only one method in the interface, a lambda will also work: <code>Discount student = price -&gt; price - 20;</code>. For a small rule, there is no need for a separate class.</p>
+<p>Strategy is useful when rules are more than three or change again and again. For two fixed <code>if-else</code>, this is too much. There a direct <code>if-else</code> will stay clean. Do not keep changing data in the rule class, so one object runs safely everywhere.</p>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">When should you use the Strategy pattern?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>When there is only one fixed algorithm</button><button type="button" class="check__opt" data-check-opt data-correct="1">When you need interchangeable algorithms (like pricing or payment rules) selected at runtime</button><button type="button" class="check__opt" data-check-opt>When a class has no methods</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Strategy isolates each algorithm behind a common interface so you can swap behavior without giant <code>if-else</code> chains.</span></p></aside>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Strategy</th><th scope="col">Direct <code>if-else</code></th></tr></thead><tbody><tr><th scope="row">New rule</th><td>Make a new class, the main code stays the same</td><td>Add a new line in the <code>if-else</code></td></tr><tr><th scope="row">Main code</th><td>It calls only the interface</td><td>It knows every rule itself</td></tr><tr><th scope="row">Changing a rule</th><td>Change the object, like <code>setRule(...)</code></td><td>Change the code and run again</td></tr><tr><th scope="row">When it is right</th><td>More than three rules, or rules keep changing</td><td>There are two fixed rules</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, apply two different <code>Discount</code> implementations (<code>FlatDiscount</code> and <code>NoDiscount</code>) to <code>100</code>.</p>
-<figure class="code code--runnable"><figcaption><span>PriceRule.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> PriceRule {
+<p>Now look at the full program. First from the flat rule <code>85</code> came, then the rule changed and <code>90</code> came. The code of <code>Checkout</code> did not change even once.</p>
+<figure class="code code--runnable"><figcaption><span>StrategyDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> StrategyDemo {
+    <span class="tok-k">interface</span> Discount {
+        <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price);
+    }
+
+    <span class="tok-k">static</span> <span class="tok-k">class</span> FlatDiscount <span class="tok-k">implements</span> Discount {
+        <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
+            <span class="tok-k">return</span> price - <span class="tok-n">15</span>;
+        }
+    }
+
+    <span class="tok-k">static</span> <span class="tok-k">class</span> PercentDiscount <span class="tok-k">implements</span> Discount {
+        <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
+            <span class="tok-k">return</span> price - price / <span class="tok-n">10</span>;
+        }
+    }
+
+    <span class="tok-k">static</span> <span class="tok-k">class</span> Checkout {
+        <span class="tok-k">private</span> Discount rule;
+
+        Checkout(Discount rule) {
+            <span class="tok-k">this</span>.rule = rule;
+        }
+
+        <span class="tok-k">void</span> setRule(Discount rule) {
+            <span class="tok-k">this</span>.rule = rule;
+        }
+
+        <span class="tok-k">int</span> total(<span class="tok-k">int</span> price) {
+            <span class="tok-k">return</span> rule.apply(price);
+        }
+    }
+
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// price 100, flat subtracts 15, none returns 100</span>
-        Discount flat = <span class="tok-k">new</span> FlatDiscount();
-        Discount none = <span class="tok-k">new</span> NoDiscount();
-        System.out.println(flat.apply(<span class="tok-n">100</span>));
-        System.out.println(none.apply(<span class="tok-n">100</span>));
-    }
-}
-
-<span class="tok-k">interface</span> Discount {
-    <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price);
-}
-
-<span class="tok-k">class</span> FlatDiscount <span class="tok-k">implements</span> Discount {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
-        <span class="tok-k">return</span> price - <span class="tok-n">15</span>;
-    }
-}
-
-<span class="tok-k">class</span> NoDiscount <span class="tok-k">implements</span> Discount {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
-        <span class="tok-k">return</span> price;
+        <span class="tok-c">// ek Checkout, do alag discount rule</span>
+        Checkout checkout = <span class="tok-k">new</span> Checkout(<span class="tok-k">new</span> FlatDiscount());
+        System.out.println(checkout.total(<span class="tok-n">100</span>));
+        checkout.setRule(<span class="tok-k">new</span> PercentDiscount());
+        System.out.println(checkout.total(<span class="tok-n">100</span>));
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
 <figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>85
-100</code></pre></figure>
-<p>Here, <code>FlatDiscount</code> subtracts <code>15</code> and returns <code>85</code>, while <code>NoDiscount</code> returns <code>100</code> untouched.</p>
-<p>Next, watch what happens when we reuse the exact same <code>rule</code> variable and swap the object it points to—<code>rule.apply(100)</code> stays identical.</p>
-<figure class="code code--runnable"><figcaption><span>SwapRule.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SwapRule {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the same apply call; only the reference changes</span>
-        Discount rule = <span class="tok-k">new</span> FlatDiscount();
-        System.out.println(rule.apply(<span class="tok-n">100</span>));
-        rule = <span class="tok-k">new</span> NoDiscount();
-        System.out.println(rule.apply(<span class="tok-n">100</span>));
-    }
-}
-
-<span class="tok-k">interface</span> Discount {
-    <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price);
-}
-
-<span class="tok-k">class</span> FlatDiscount <span class="tok-k">implements</span> Discount {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
-        <span class="tok-k">return</span> price - <span class="tok-n">15</span>;
-    }
-}
-
-<span class="tok-k">class</span> NoDiscount <span class="tok-k">implements</span> Discount {
-    <span class="tok-k">public</span> <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price) {
-        <span class="tok-k">return</span> price;
-    }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>85
-100</code></pre></figure>
-<p>Changing <code>rule</code> from <code>FlatDiscount</code> to <code>NoDiscount</code> flips the output from <code>85</code> to <code>100</code> without touching <code>rule.apply(100)</code> at all.</p>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>If you assign <code>NoDiscount</code> first and <code>FlatDiscount</code> second, what are the two printed lines?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>100</code> then <code>85</code>. The <code>rule.apply(100)</code> call stays identical; only the <code>Discount</code> reference changes.</p></div></details>
+90</code></pre></figure>
+<p>What each line means:</p>
+<ul><li><code>interface Discount { int apply(int price); }</code> — the promise of a rule: take a price, give a new price.</li><li><code>static class FlatDiscount implements Discount {</code> — the first rule.</li><li><code>return price - 15;</code> — <code>15</code> less. On <code>100</code>, <code>85</code>.</li><li><code>static class PercentDiscount implements Discount {</code> — the second rule.</li><li><code>return price - price / 10;</code> — the tenth part less. On <code>100</code>, <code>100 - 10 = 90</code>.</li><li><code>static class Checkout {</code> — the class that makes the bill.</li><li><code>private Discount rule;</code> — the rule is of interface type, not of any one class.</li><li><code>Checkout(Discount rule) { this.rule = rule; }</code> — at making time, the rule was got.</li><li><code>void setRule(Discount rule) { this.rule = rule; }</code> — the rule can be changed later.</li><li><code>int total(int price) { return rule.apply(price); }</code> — <code>Checkout</code> does not do the calculation itself; it calls the rule.</li><li><code>Checkout checkout = new Checkout(new FlatDiscount());</code> — checkout is made with the flat rule.</li><li><code>System.out.println(checkout.total(100));</code> — <code>85</code> printed.</li><li><code>checkout.setRule(new PercentDiscount());</code> — the rule changed. The code of <code>Checkout</code> did not change.</li><li><code>System.out.println(checkout.total(100));</code> — now <code>90</code> printed.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">When adding a new <code>UpiDiscount</code> strategy, do you need to modify the <code>Checkout</code> class?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Yes, to add another <code>if-else</code> branch</button><button type="button" class="check__opt" data-check-opt data-correct="1">No, you just pass the new <code>DiscountStrategy</code> implementation (Open-Closed Principle)</button><button type="button" class="check__opt" data-check-opt>Yes, every existing strategy breaks</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>Checkout</code> depends only on the strategy interface, so new strategies plug in without editing <code>Checkout</code>.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Typing the variable as <code>FlatDiscount rule = new FlatDiscount();</code>—the moment you try <code>rule = new NoDiscount();</code>, the compiler rejects it because <code>NoDiscount</code> is not a <code>FlatDiscount</code>. Always program to the <code>Discount</code> interface.</li><li>Putting an <code>if-else</code> chain inside a single strategy class, which just moves the mess into a new file instead of giving each rule its own class.</li><li>Assuming Strategy makes your code faster; dynamic dispatch is ordinary method invocation and allocates a small object per rule. You use it for clean extensibility, not raw speed.</li><li>Reaching for Strategy when there is only one fixed rule that never changes, where a plain <code>if</code> is much simpler.</li></ul>
+<ul><li>Choosing the rule with <code>if-else</code> inside <code>Checkout</code>. Then the benefit of strategy ends.</li><li>Keeping changing data in the rule class. If one object runs at many places, a mess will happen.</li><li>Making a strategy even for two fixed rules. There <code>if-else</code> is clean.</li><li>Writing the real class type in place of the interface. Then changing the rule will be hard.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Strategy puts each interchangeable rule in its own class behind a shared interface (<code>Discount</code>).</li><li>Reassigning the <code>Discount</code> reference swaps behavior (<code>85</code> then <code>100</code> on price <code>100</code>) without editing <code>rule.apply(100)</code>.</li><li>Typing variables as <code>Discount</code> rather than <code>FlatDiscount</code> lets any implementation fit the same slot.</li><li>Each rule encapsulates its own logic (<code>price - 15</code> stays inside <code>FlatDiscount</code>).</li><li>Strategy trades a small object per rule for clean extensibility, not runtime speed.</li></ul>
+<ul><li>Every rule in a separate class, all behind one interface.</li><li>The main code calls the interface, not the real class.</li><li>Changing the rule means changing the reference. The main code does not change.</li><li>A new rule means a new class. The old code stays closed.</li><li>For a small rule, a lambda will work.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../builder/"><strong>Builder</strong></a> — The Builder pattern uses named fluent setters returning this and a final build() call to construct objects clearly without positional argument bugs.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>With price <code>100</code>, <code>FlatDiscount</code> runs first and <code>NoDiscount</code> runs second. What prints, and where does the subtraction live?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>85</code> then <code>100</code>. The subtraction (<code>price - 15</code>) lives inside <code>FlatDiscount.apply</code>, not <code>main</code>.</p></div></details>
-<ol start="2"><li>If <code>main</code> declares <code>FlatDiscount rule = new FlatDiscount();</code> and then <code>rule = new NoDiscount();</code>, what happens?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>It fails to compile because a <code>FlatDiscount</code> variable cannot hold a <code>NoDiscount</code>. Typing <code>rule</code> as <code>Discount</code> fixes it.</p></div></details>
+<ol><li>Try it yourself: make a student discount with a lambda that reduces <code>20</code>. Apply it on <code>100</code> and print.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyStrategy.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MyStrategy {
+    <span class="tok-k">interface</span> Discount {
+        <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price);
+    }
+
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try: lambda bhi ek Discount rule hai</span>
+        Discount student = price -&gt; price - <span class="tok-n">20</span>;
+        System.out.println(student.apply(<span class="tok-n">100</span>));
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>80</code></pre></figure>
+<p><code>100 - 20 = 80</code> printed. On an interface with one method, a lambda works.</p></div></details>
 <aside class="fix" data-fix data-expected="85" data-why="In the Strategy pattern, the caller delegates calculation to the `Discount` interface via `rule.apply(price)` rather than bypassing the rule."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix <code>checkout</code> so it applies the passed <code>Discount</code> strategy instead of returning the raw <code>price</code>, printing <code>85</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>85</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Inside <code>checkout</code>, replace <code>return price;</code> with <code>return rule.apply(price);</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixStrategyCheckout {
   <span class="tok-k">interface</span> Discount {
     <span class="tok-k">int</span> apply(<span class="tok-k">int</span> price);
@@ -418,12 +427,9 @@ total = rule.apply(<span class="tok-n">100</span>);     <span class="tok-c">// 1
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>Is Strategy a library or a code organization pattern?</summary><div class="qa__a prose"><p>Strategy is a design pattern built from standard Java interfaces and classes—not an external library. It gives teams a shared structure for swapping interchangeable algorithms behind one interface.</p></div></details>
-<details class="note qa" id="en-q2"><summary>What changes in Strategy, and why does the caller stay the same?</summary><div class="qa__a prose"><p>Only the object reference (<code>Discount rule</code>) changes; the caller keeps invoking <code>rule.apply(100)</code>. Typing against the <code>Discount</code> interface decouples the caller from concrete rules.</p></div></details>
-<details class="note qa" id="en-q3"><summary>Is Strategy faster than an if-else chain?</summary><div class="qa__a prose"><p>No. Dynamic method dispatch has normal call cost and allocates a small rule object. You use Strategy for maintainability and open/closed extensibility, not performance.</p></div></details>
-<details class="note qa" id="en-q4"><summary>What happens if one strategy class accumulates multiple if branches?</summary><div class="qa__a prose"><p>It defeats the pattern and brings back the monolithic <code>if-else</code> problem. Each rule should live in its own class implementing the strategy interface.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;The Strategy pattern extracts interchangeable algorithms behind one interface so callers swap behavior via composition instead of sprawling <code>if/else</code> chains.&quot;</li><li>&quot;Because a single-method Strategy interface is a functional interface, callers can pass stateless strategies concisely as lambdas.&quot;</li><li>&quot;Adding a new pricing or validation rule becomes an open-closed win: add a new class implementing the interface without editing existing checkout code.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>What is the Strategy pattern?</summary><div class="qa__a prose"><p>Keeping different ways of one work in separate classes, all behind one interface. The main code calls the interface.</p></div></details>
+<details class="note qa" id="en-q2"><summary>On adding a new rule, what has to change?</summary><div class="qa__a prose"><p>Only a new class has to be made. Main code like <code>Checkout</code> does not change. Pass the new class in; the old code does not need to be touched.</p></div></details>
+<details class="note qa" id="en-q3"><summary>When is Strategy too much?</summary><div class="qa__a prose"><p>When there are only two fixed rules. There a direct <code>if-else</code> stays clean. The extra code of the pattern does no work there; it only makes reading harder.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../project-service-notes/"><span>Previous</span><strong>Project: Service notes</strong></a><a class="pager__next" href="../builder/"><span>Next</span><strong>Builder</strong></a></nav>
     </div>
@@ -452,6 +458,6 @@ total = rule.apply(<span class="tok-n">100</span>);     <span class="tok-c">// 1
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

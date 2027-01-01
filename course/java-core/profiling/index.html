@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,51 @@
     </div>
       <h1><span class="lang-hi">Profiling</span><span class="lang-en">Profiling</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">Jis method ke sample sabse zyada, samay wahi ja raha hai. Pehle naapo, phir theek karo.</span><span class="lang-en">The method whose samples are the most, time is going there. First measure, then fix.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">CPU zyada hai. Pehla sahi step kya hai?</span><span class="lang-en">CPU is high. What is the first right step?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">Heap bada kar do</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">jps se pid, phir flame graph se hotspot dekho</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Andaze se loop tez karo</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">Make the heap bigger</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">Pid from jps, then see the hotspot from a flame graph</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Make a loop fast by guessing</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">Pehle naapo. Flame graph ki chaudi patti batati hai samay kahan ja raha hai.</span>
+          <span class="lang-en">First measure. The wide strip of the flame graph tells where time is going.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-profiling" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Profiling: Sample Gin Kar Hotspot</span><span class="lang-en">Profiling: Hotspot by Counting Samples</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code>String[] samples = {<span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Db.query&quot;</span>, <span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Json.write&quot;</span>};</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code><span class="tok-k">int</span> count = <span class="tok-n">0</span>;</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code><span class="tok-k">for</span> (String sample : samples) {</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>  <span class="tok-k">if</span> (sample.equals(<span class="tok-s">&quot;Fee.add&quot;</span>)) count++;</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>}</code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code>System.out.println(<span class="tok-s">&quot;Fee.add samples=&quot;</span> + count);</code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-profiling","kind":"array","steps":[{"line":1,"items":["Fee.add","Db.query","Fee.add","Fee.add","Json.write"],"active":[0,2,3],"done":[],"dim":[],"pointers":{"0":"sample","2":"sample","3":"sample"},"hi":"Paanch sample hain. Fee.add teen baar dikh raha hai.","en":"There are five samples. Fee.add is seen three times."},{"line":2,"items":["count=0"],"active":[0],"done":[],"dim":[],"pointers":{"0":"ginti shuru"},"hi":"Ginti 0 se shuru hui. Loop se pehle ek baar.","en":"The count started from 0. Once before the loop."},{"line":4,"items":["Fee.add","Db.query","Fee.add","Fee.add","Json.write","count=1"],"active":[0,5],"done":[],"dim":[1,4],"pointers":{"5":"count"},"hi":"Pehla sample Fee.add hai, count 1 hua. Db.query aur Json.write ginti me nahi aaye.","en":"The first sample is Fee.add; count became 1. Db.query and Json.write did not come in the count."},{"line":4,"items":["Fee.add","Db.query","Fee.add","Fee.add","Json.write","count=3"],"active":[2,3,5],"done":[0],"dim":[],"pointers":{"5":"count"},"hi":"Baaki do Fee.add bhi gine gaye. Count 3 ho gaya.","en":"The remaining two Fee.add were also counted. Count became 3."},{"line":6,"items":["Fee.add samples=3","total=5"],"active":[],"done":[0,1],"dim":[],"pointers":{"0":"hotspot"},"hi":"Output: Fee.add samples=3. Sabse zyada sample yahi hai, yahi hotspot hai.","en":"Output: Fee.add samples=3. The most samples are this; this is the hotspot."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 68 of 68</p>
       <p class="lede">Live JVM processes se CPU flame graphs aur heap dumps lene ke liye jps, jcmd, JFR, aur async-profiler (asprof) use karein.</p>
       <ul class="meta">
-        <li>9 min read</li>
+        <li>6 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=profiler">profiler</a> <a class="tag" href="../../../search/?tag=jfr">jfr</a> <a class="tag" href="../../../search/?tag=jcmd">jcmd</a></li>
       </ul>
@@ -148,115 +188,81 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-asli-pid-nikaalna-aur-threadprint-padhna">Asli <code>&lt;pid&gt;</code> nikaalna aur <code>Thread.print</code> padhna</a></li><li><a href="#hi-cpu-flame-graphs-vs-heap-dumps-ko-trace-karein">CPU flame graphs vs heap dumps ko trace karein</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Sheher mein jaam kahan lagta hai, yeh andaze se nahi, camera aur ginati se pata chalta hai; warna galat chauraha chauda kar doge. Profiling bhi wahi camera hai: woh naap kar batata hai ki samay aur memory asal mein kis method mein kharch ho rahe hain.</p>
-<p>Jab production mein Java service slow ho jaaye, to andaza lagana ki kaun sa method slow hoga lagbhag hamesha time barbaad karta hai. Aap ek <code>for</code> loop optimize karne mein lag jaoge aur asli bottleneck JSON serialization, lock contention, ya kisi chhipe hue allocation loop mein baitha hoga. Andaze ke bajay profilers aapko live JVM se jod kar saboot dikhate hain ki CPU kahan jal raha hai aur heap memory kaun bhar raha hai.</p>
+<p>Program slow ho to andaza lagana galat hota hai. Hum ek loop tez karne lagte hain, aur asal samay kisi aur method me ja raha hota hai. Profiling naap kar batata hai ki samay aur memory asal me kahan kharch ho rahe hain. Pehle naapo, phir theek karo.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li>Method code ka ek naam wala hissa hai jo ek kaam karta hai.</li><li>Loop ek kaam baar-baar chalata hai.</li><li>Heap woh memory hai jahan object rehte hain.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong>Profiler</strong> chalte hue JVM ko inspect karke dikhata hai ki CPU time ya heap memory sach mein kahan jaa rahi hai.</p>
-<p>Sabse pehle aap <strong><code>jps</code></strong> chala kar chal rahe Java processes ki list aur target <strong><code>&lt;pid&gt;</code></strong> nikaalte ho. Uske baad <strong><code>jcmd &lt;pid&gt;</code></strong> JVM diagnostics chalaata hai (<code>Thread.print</code> thread stacks ke liye, <code>GC.heap_info</code> heap region summary ke liye, <code>GC.heap_dump</code> <code>.hprof</code> object snapshot ke liye, aur <code>JFR.start</code> Java Flight Recorder ke liye). CPU hotspots ke liye <strong>async-profiler (<code>asprof</code>)</strong> ya JFR <strong>flame graph</strong> banata hai, jahan bar ki <strong>width</strong> yeh batati hai ki kitne stack samples mein woh frame aaya—wall-clock time nahi.</p>
+<p>Profiling matlab chalte program ko naapna. Profiler woh tool hai jo naapta hai. Woh batata hai kaun sa method kitna CPU samay leta hai aur memory me kya bhara hai. CPU matlab processor, jo hisaab karta hai. Hotspot woh method hai jahan sabse zyada samay ja raha hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-asli-pid-nikaalna-aur-threadprint-padhna"><a href="#hi-asli-pid-nikaalna-aur-threadprint-padhna" tabindex="-1">Asli <code>&lt;pid&gt;</code> nikaalna aur <code>Thread.print</code> padhna</a></h3>
-<p>Process ID kabhi hardcode ya guess mat karo—pehle <code>jps</code> chalao aur apne JVM ka live <code>&lt;pid&gt;</code> lo. Uske baad <code>jcmd &lt;pid&gt; Thread.print</code> us pal har thread ka call stack dump kar deta hai (<code>jstack</code> ki tarah). Stack ko neeche se upar padho: agar <code>Card.load</code> ke upar <code>Fee.add</code> likha hai, to matlab <code>Card.load</code> ne <code>Fee.add</code> ko call kiya aur us waqt <code>Fee.add</code> sabse upar chal raha tha.</p>
-<p>Agar memory regions ka jaldi haal dekhna ho, to <code>jcmd &lt;pid&gt; GC.heap_info</code> used aur committed heap ki chhoti summary deta hai. Bas dhyaan rahe: <code>GC.heap_info</code> yeh <strong>nahi</strong> batata ki kaun se objects leak ho rahe hain—yeh sirf region totals dikhata hai.</p>
-<h3 id="hi-cpu-flame-graphs-vs-heap-dumps-ko-trace-karein"><a href="#hi-cpu-flame-graphs-vs-heap-dumps-ko-trace-karein" tabindex="-1">CPU flame graphs vs heap dumps ko trace karein</a></h3>
-<p><strong>CPU bottlenecks</strong> ke liye JFR (<code>jcmd &lt;pid&gt; JFR.start duration=30s filename=lesson.jfr</code>) ya <code>async-profiler</code> (<code>asprof -d 30 -f flame.html &lt;pid&gt;</code>) lagayein. <strong>JFR</strong> aur <strong><code>async-profiler</code></strong> dono low-overhead sampling profilers hain jo full debugger pause se bachte hain, par unka tareeka alag hai: JDK 21 mein JFR execution sampling Java stacks ko <strong>safepoints</strong> par record karta hai (jisse safepoint bias aa sakta hai), jabki <strong><code>async-profiler</code> (<code>asprof</code>)</strong> OS/hardware timers aur <code>AsyncGetCallTrace</code> se <strong>bina safepoint ke wait kiye</strong> async sample karta hai. OS support ka khaas dhyaan rakhein: <strong><code>async-profiler</code> (<code>asprof</code>) sirf Linux aur macOS par chalta hai, Windows par NAHI</strong>—Windows par built-in JFR (<code>jcmd &lt;pid&gt; JFR.start</code>) use karein. Recording ke baad <code>lesson.jfr</code> ko <strong>JDK Mission Control (<code>jmc</code>)</strong>, <strong>IntelliJ Profiler</strong>, ya terminal mein <strong><code>jfr print lesson.jfr</code></strong> se kholein. Sampling ke do rules yaad rakhein:</p>
-<ul><li><strong>Width ka matlab sample count hai, ek call ka time nahi:</strong> Chauda <code>Fee.add</code> bar yeh batata hai ki bahut saare samples mein <code>Fee.add</code> stack par tha—chahe ek call bahut slow rahi ho, ya tight loop mein woh hazaaron baar chala ho. <code>async-profiler</code> mein colors sirf frame type (Java, native, kernel) dikhate hain, errors nahi.</li><li><strong>Bahut chhoti methods miss ho sakti hain:</strong> Kyunki sampling periodic ticks par hoti hai, do ticks ke beech shuru ho kar khatam hone wali chhoti method profile mein dikhai hi na de aisa ho sakta hai.</li></ul>
-<p><strong>Memory leaks ya <code>OutOfMemoryError</code></strong> ke liye <code>jcmd &lt;pid&gt; GC.heap_dump filename=lesson.hprof</code> se <strong>heap dump</strong> lein aur <code>lesson.hprof</code> ko <strong>Eclipse MAT (Memory Analyzer Tool)</strong> ya <strong>VisualVM</strong> mein kholein. Dhyan dein ki JFR/<code>asprof</code> sampling ke ulta, <code>GC.heap_dump</code> live objects likhte waqt <strong>stop-the-world pause</strong> (aur aksar full GC) trigger karta hai. Yeh GC roots (running threads, <code>static</code> fields) se jude saare live objects, dominator trees, aur reference chains dikhata hai taaki aap pakad sakein ki memory kaun rok kar baitha hai.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Flame graph (<code>asprof</code> / JFR)</th><th scope="col">Heap dump (<code>GC.heap_dump</code>)</th></tr></thead><tbody><tr><th scope="row">Kya dikhata hai</th><td>Sampled CPU call stacks (<code>asprof</code> async; JDK 21 JFR safepoint-based)</td><td>Retained heap objects &amp; GC root chains</td></tr><tr><th scope="row">Command aur viewer</th><td><code>JFR.start</code> (<code>jmc</code>, IntelliJ, <code>jfr print</code>) ya <code>asprof</code> (sirf Linux/macOS)</td><td><code>jcmd &lt;pid&gt; GC.heap_dump filename=lesson.hprof</code> (Eclipse MAT, VisualVM)</td></tr><tr><th scope="row">Kab use karo</th><td>High CPU / slow endpoints</td><td>High memory / <code>OutOfMemoryError</code></td></tr><tr><th scope="row">Common pitfall</th><td>Width ko single-call duration ya colors ko error samajhna</td><td><code>GC.heap_info</code> ko full object dump samajhna</td></tr></tbody></table></div>
-<p>Jab CPU ya latency spike kare tab <strong>flame graph</strong> (<code>asprof</code> ya JFR) nikaalein; jab GC ke baad bhi heap lagataar badhti rahe tab <strong>heap dump</strong> (<code>GC.heap_dump</code>) lein.</p>
-<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Code optimize karne se pehle profiler (jaise JFR ya VisualVM) kyun chalana chahiye?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Code ko encrypt karne ke liye</button><button type="button" class="check__opt" data-check-opt data-correct="1">Taaki andaza lagane ki jagah real CPU/memory data se asli bottleneck pakda ja sake</button><button type="button" class="check__opt" data-check-opt>JVM version upgrade karne ke liye</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Guesswork se galat jagah micro-optimization hota hai; profiling batati hai ki time aur memory actually kahan kharch ho rahe hain.</span></p></aside>
+<p>Pehla step: sahi process dhoondo. Process matlab chal raha program. <code>jps</code> chalte Java program ki list aur unka pid deta hai. Pid process ka number hai. Phir <code>jcmd &lt;pid&gt; Thread.print</code> batata hai ki har thread abhi kya kar raha hai. Thread program ka alag chalne wala hissa hai. Bahut saare thread ek hi jagah atke dikhein, to wahi dikkat hai.</p>
+<p>CPU ke liye flame graph banta hai. Flame graph ek tasveer hai jisme har method ek patti hai; patti jitni chaudi, samay utna zyada. Jo patti sabse chaudi hai, wahi hotspot hai. Yeh graph JFR ya async-profiler se banta hai. JFR matlab Java Flight Recorder, JVM ke andar ka naapne wala tool. Command kuch aisi hoti hai: <code>jcmd &lt;pid&gt; JFR.start</code>, phir <code>jcmd &lt;pid&gt; JFR.dump</code>. async-profiler ka command <code>asprof</code> hai.</p>
+<p>Memory ke liye heap dump lete hain: <code>jcmd &lt;pid&gt; GC.heap_dump heap.hprof</code>. Heap dump memory ki tasveer hai: kaun se object kitni jagah rok rahe hain. Jo object sabse zyada jagah roke hai, use dominator kehte hain. Dhyan do: heap dump lete samay program kuch der rukta hai aur file bahut badi hoti hai. Isliye woh soch kar lo, baar-baar nahi.</p>
+<p>CPU hotspot aur memory leak alag hain. Leak matlab memory bharte jana aur khali na hona. CPU zyada hai to flame graph dekho. Heap badhta ja raha hai to heap dump dekho. Sirf heap bada kar dena ilaaj nahi hai; woh sirf <code>OutOfMemoryError</code> ko der se laata hai.</p>
+<p>Chhote method ki tezai naapni ho to <code>System.nanoTime()</code> wala loop galat jawab deta hai, kyunki JVM code ko garam karke tez karta hai. Is kaam ke liye JMH hai, jo sahi tareeke se naapta hai. Neeche wala program profiler ki ek soch dikhata hai: samples ginna. Sample matlab ek pal ki tasveer ki program us samay kahan tha. Jis method ke sample sabse zyada, samay wahi ja raha hai.</p>
+<p>Farak ek nazar me:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Dikkat</th><th scope="col">Kya dekho</th><th scope="col">Usse kya pata chalta hai</th></tr></thead><tbody><tr><th scope="row">CPU zyada hai</th><td>JFR ya async-profiler ka flame graph</td><td>Sabse chaudi patti wala method hotspot hai, samay wahi ja raha hai</td></tr><tr><th scope="row">Heap badhta ja raha hai</th><td>Heap dump</td><td>Kaun se object sabse zyada jagah rok rahe hain, matlab dominator kaun hai</td></tr><tr><th scope="row">Thread atke lag rahe hain</th><td><code>jcmd</code> se <code>Thread.print</code></td><td>Har thread abhi kya kar raha hai aur kahan atka hai</td></tr><tr><th scope="row">Chhote method ki tezai naapni hai</th><td>JMH</td><td>Sahi naap milta hai, <code>System.nanoTime()</code> wala loop garam JVM ki wajah se galat jawab de sakta hai</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Code optimize karne se pehle profiler kyun chalana chahiye?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt data-correct="1">Andaze se galat jagah theek ho sakti hai; profiler asal hotspot dikhata hai</button><button type="button" class="check__opt" data-check-opt>Profiler code khud tez kar deta hai</button><button type="button" class="check__opt" data-check-opt>Bina profiler ke Java chalta nahi</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Naapne se pata chalta hai samay asal me kahan ja raha hai; andaza aksar galat hota hai.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle ek runnable deterministic CPU workload dekhein (<code>Card.load</code> <code>Fee.add</code> ko 200,000 baar call karta hai). Default mein (<code>seconds = 0</code>) yeh kuch milliseconds mein khatam ho jaata hai; local machine par <code>jps</code> chalakar <code>jcmd</code> ya <code>asprof</code> attach karne ke liye CLI argument mein <code>15</code> ya <code>30</code> pass karein (<code>java CpuHotspotDemo 20</code>), jo <code>System.nanoTime()</code> loop chala kar CPU ko busy rakhega.</p>
-<figure class="code code--runnable"><figcaption><span>CpuHotspotDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CpuHotspotDemo {
+<p>Ab chhota program dekho. Yeh paanch sample me gin raha hai ki <code>Fee.add</code> kitni baar aaya. Profiler bhi aise hi gin kar hotspot dhoondta hai.</p>
+<figure class="code code--runnable"><figcaption><span>SampleCountDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SampleCountDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// pass seconds (e.g. 20) locally to keep CPU busy for jps/jcmd/asprof; default 0 runs fast</span>
-        <span class="tok-k">long</span> seconds = args.length &gt; <span class="tok-n">0</span> ? Long.parseLong(args[<span class="tok-n">0</span>]) : <span class="tok-n">0</span>;
-        <span class="tok-k">long</span> total = <span class="tok-n">0</span>;
-        <span class="tok-k">if</span> (seconds &gt; <span class="tok-n">0</span>) {
-            <span class="tok-k">long</span> deadline = System.nanoTime() + seconds * <span class="tok-n">1_000_000_000</span>L;
-            <span class="tok-k">while</span> (System.nanoTime() &lt; deadline) {
-                total += Card.load(<span class="tok-n">200_000</span>);
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        String[] samples = {<span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Db.query&quot;</span>, <span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Json.write&quot;</span>};
+        <span class="tok-k">int</span> count = <span class="tok-n">0</span>;
+        <span class="tok-k">for</span> (String sample : samples) {
+            <span class="tok-k">if</span> (sample.equals(<span class="tok-s">&quot;Fee.add&quot;</span>)) {
+                count++;
             }
-        } <span class="tok-k">else</span> {
-            total = Card.load(<span class="tok-n">200_000</span>);
         }
-        System.out.println(<span class="tok-s">&quot;Checksum: &quot;</span> + total);
-    }
-}
-
-<span class="tok-k">class</span> Card {
-    <span class="tok-k">static</span> <span class="tok-k">long</span> load(<span class="tok-k">int</span> steps) {
-        <span class="tok-k">long</span> sum = <span class="tok-n">0</span>;
-        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">1</span>; i &lt;= steps; i++) {
-            sum = Fee.add(sum, i);
-        }
-        <span class="tok-k">return</span> sum;
-    }
-}
-
-<span class="tok-k">class</span> Fee {
-    <span class="tok-k">static</span> <span class="tok-k">long</span> add(<span class="tok-k">long</span> sum, <span class="tok-k">int</span> step) {
-        <span class="tok-k">return</span> sum + (step * <span class="tok-n">31</span>L) % <span class="tok-n">97</span>;
+        System.out.println(<span class="tok-s">&quot;Fee.add samples=&quot;</span> + count);
+        System.out.println(<span class="tok-s">&quot;total=&quot;</span> + samples.length);
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Checksum: 9600098</code></pre></figure>
-<p>Ab <code>jps</code> se live Java <code>&lt;pid&gt;</code> nikaalein, us <code>&lt;pid&gt;</code> par <code>jcmd</code> ya <code>asprof</code> (sirf Linux/macOS) lagayein, aur output files inspect karein:</p>
-<figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>jps</code></pre></figure>
-<figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>jcmd &lt;pid&gt; Thread.print</code></pre></figure>
-<figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>jcmd &lt;pid&gt; GC.heap_info</code></pre></figure>
-<figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>jcmd &lt;pid&gt; JFR.start duration=30s filename=lesson.jfr
-# 30s recording poori hone ka wait karein (ya JFR.dump se pehle dump lein), phir print karein:
-jfr print lesson.jfr</code></pre></figure>
-<figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code># Sirf Linux aur macOS par (Windows par supported nahi hai)
-asprof -d 30 -f flame.html &lt;pid&gt;</code></pre></figure>
-<p>Memory mein retained objects dekhne ke liye heap dump lein aur <code>lesson.hprof</code> ko Eclipse MAT ya VisualVM mein kholein:</p>
-<figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>jcmd &lt;pid&gt; GC.heap_dump filename=lesson.hprof</code></pre></figure>
-<p><strong>Expected output</strong> (<code>jcmd &lt;pid&gt; Thread.print</code> se sample)</p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;main&quot; #1
-        at Fee.add(CpuHotspotDemo.java:21)
-        at Card.load(CpuHotspotDemo.java:13)
-        at CpuHotspotDemo.main(CpuHotspotDemo.java:4)</code></pre></figure>
-<p><code>Fee.add</code> stack ke sabse upar hai (us pal chal raha tha) aur neeche <code>Card.load</code> uska caller hai. Flame graph par chauda <code>Fee.add</code> bar ka matlab hai ki woh kai stack samples mein aaya.</p>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p><code>GC.heap_info</code> retained objects ke naam kyun nahi dikhata, aur flame graph ki width left-to-right timeline kyun nahi hai?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>GC.heap_info</code> sirf heap region sizes ki summary deta hai; asli object instances aur GC root reference chains <code>GC.heap_dump</code> mein likhi jaati hain. Flame graph par horizontal width sample count (kitni baar frame stack par tha) dikhati hai, chronological time nahi.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Micro-benchmarks ke liye simple <code>System.nanoTime()</code> loop ki jagah JMH kyun use karte hain?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>JMH code ko interpret karta hai</button><button type="button" class="check__opt" data-check-opt data-correct="1">JMH JIT warmup aur dead-code elimination ko handle karke accurate measurement deta hai</button><button type="button" class="check__opt" data-check-opt><code>nanoTime()</code> seconds mein time deta hai</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Naive timing loops ko JIT optimize ya delete kar sakta hai; JMH JVM benchmarking traps ko avoid karta hai.</span></p></aside>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Fee.add samples=3
+total=5</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>String[] samples = {&quot;Fee.add&quot;, &quot;Db.query&quot;, &quot;Fee.add&quot;, &quot;Fee.add&quot;, &quot;Json.write&quot;};</code> — paanch sample hain. Har sample batata hai us pal program kis method me tha.</li><li><code>int count = 0;</code> — ginti <code>0</code> se shuru hui.</li><li><code>for (String sample : samples) {</code> — har sample ek-ek karke aaya.</li><li><code>if (sample.equals(&quot;Fee.add&quot;)) { count++; }</code> — sample <code>Fee.add</code> ho to ginti ek badhi.</li><li><code>System.out.println(&quot;Fee.add samples=&quot; + count);</code> — <code>Fee.add</code> teen baar aaya, isliye <code>Fee.add samples=3</code> print hua.</li><li><code>System.out.println(&quot;total=&quot; + samples.length);</code> — kul sample paanch hain, isliye <code>total=5</code> print hua.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Chhote method ki tezai naapne ke liye <code>System.nanoTime()</code> loop ki jagah JMH kyun use karte hain?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>JMH rang biranga hai</button><button type="button" class="check__opt" data-check-opt data-correct="1">JVM garam hone aur code hatane se aam loop galat jawab deta hai; JMH sahi naapta hai</button><button type="button" class="check__opt" data-check-opt><code>nanoTime</code> Java me hai hi nahi</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">JMH warmup aur dead-code jaise asar sambhal kar sahi naap deta hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li><code>jps</code> se live process ID lene ke bajay <code>&lt;pid&gt;</code> hardcode ya guess kar lena.</li><li>Flame graph ke colors ko error ya warning samajh lena, jabki colors sirf Java, native, aur kernel frames alag dikhate hain.</li><li>Chauda bar dekh kar maan lena ki ek hi slow call hui hogi—width total sample count batati hai, jo ek slow call ya hazaaron fast calls dono se aa sakti hai.</li><li>Retained objects dhoondhne ke liye <code>GC.heap_info</code> chala dena; leak analysis ke liye object graph sirf <code>GC.heap_dump</code> se milta hai.</li><li>Sampling profile mein koi chhoti method na dikhne par yeh maan lena ki woh kabhi chali hi nahi; woh do sample ticks ke beech chal kar khatam ho sakti hai.</li></ul>
+<ul><li>Andaze se optimize karna. Pehle profiler chalao, phir hotspot theek karo.</li><li>Flame graph ko memory aur heap dump ko CPU samajhna. Ulta hai: flame graph CPU, heap dump memory.</li><li>Heap bada karke leak chhupana. <code>OutOfMemoryError</code> sirf der se aayega.</li><li>Production me baar-baar heap dump lena. Program rukta hai aur file badi hoti hai.</li><li>Galat pid par command chalana. Pehle <code>jps</code> se sahi pid pakdo.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>jps</code> chal rahe Java processes list karta hai taaki aap sahi <code>&lt;pid&gt;</code> par <code>jcmd</code> ya <code>asprof</code> attach kar sakein.</li><li><code>jcmd &lt;pid&gt; Thread.print</code> thread call stacks dump karta hai (<code>Card.load</code> ke upar <code>Fee.add</code>).</li><li><code>async-profiler</code> (<code>asprof</code>, sirf Linux/macOS—Windows par nahi) bina safepoint ke async sample karta hai, jabki JDK 21 mein JFR execution sampling safepoint-based hoti hai (dono full debugger pause se bachte hain, aur width sample count dikhati hai).</li><li><code>jcmd &lt;pid&gt; JFR.start duration=30s filename=lesson.jfr</code> se JFR profile record karein aur <code>.jfr</code> files JDK Mission Control (<code>jmc</code>), IntelliJ Profiler, ya <code>jfr print</code> mein kholein.</li><li><code>GC.heap_info</code> heap regions summarize karta hai, jabki <code>GC.heap_dump</code> <code>.hprof</code> snapshot banata hai jise Eclipse MAT ya VisualVM mein inspect karte hain.</li></ul>
+<ul><li>Profiling naap kar batata hai samay aur memory kahan ja rahe hain.</li><li><code>jps</code> se pid, <code>jcmd &lt;pid&gt; Thread.print</code> se thread ki haalat dekho.</li><li>CPU ke liye JFR ya async-profiler ka flame graph; chaudi patti matlab hotspot.</li><li>Memory ke liye heap dump; woh program rokta hai, soch kar lo.</li><li>Chhote method ki naap ke liye JMH use karo, aam loop nahi.</li></ul>
 <h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>jps</code> chalane ke baad <code>&lt;pid&gt;</code> kahan se milta hai, aur yahan koi numeric PID hardcode kyun nahi hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>jps</code> output se live Java process ID copy karke <code>&lt;pid&gt;</code> mein daalein. PID hardcode karna unsafe hai kyunki process IDs har run mein badalti hain aur galat JVM target ho sakti hai.</p></div></details>
-<ol start="2"><li><code>Thread.print</code> output mein do frames kya dikhate hain, aur wide <code>Fee.add</code> bar ek slow call prove kyun nahi karta?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>Fee.add</code> sabse upar hai (sample ke waqt chal rahi thi) aur <code>Card.load</code> uski caller hai. Wide bar ka matlab hai ki kai samples <code>Fee.add</code> par hit hue—jo ek slow call ya kai tez calls se ho sakta hai.</p></div></details>
-<aside class="fix" data-fix data-expected="Fee.add samples=3" data-why="Har iteration par `hits = 0;` karne se pichle stack samples ka count mit jaata hai, jabki flame-graph width poore run ke matching samples jodd kar banti hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Profiler stack-sample counter mein counter reset bug theek karo taaki <code>&quot;Fee.add&quot;</code> wale saare samples gin kar <code>Fee.add samples=3</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>Fee.add samples=3</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>for</code> loop ke andar likhi <code>hits = 0;</code> line hatao taaki <code>hits++</code> pichle samples ka count accumulate kare.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixSampleCounter {
+<ol><li>Khud try karo: samples <code>{&quot;Db.query&quot;, &quot;Fee.add&quot;, &quot;Db.query&quot;}</code> me <code>Db.query</code> ke sample gino aur <code>Db.query samples=2</code> print karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>CountSamples.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CountSamples {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        String[] samples = {<span class="tok-s">&quot;Db.query&quot;</span>, <span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Db.query&quot;</span>};
+        <span class="tok-k">int</span> count = <span class="tok-n">0</span>;
+        <span class="tok-k">for</span> (String sample : samples) {
+            <span class="tok-k">if</span> (sample.equals(<span class="tok-s">&quot;Db.query&quot;</span>)) {
+                count++;
+            }
+        }
+        System.out.println(<span class="tok-s">&quot;Db.query samples=&quot;</span> + count);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Db.query samples=2</code></pre></figure>
+<p><code>Db.query</code> do baar aaya, isliye ginti <code>2</code> hui aur <code>Db.query samples=2</code> print hua.</p></div></details>
+<aside class="fix" data-fix data-expected="Fee.add samples=3" data-why="Har chakkar me `count = 0` ginti mita deta hai, isliye aakhir me sirf aakhiri sample ka asar rehta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Sample counter ka reset bug theek karo taaki <code>Fee.add</code> ke saare sample gine jayein aur <code>Fee.add samples=3</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>Fee.add samples=3</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden>Loop ke andar wali <code>count = 0;</code> line hatao. Ginti loop se pehle ek baar shuru karo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixProfiling {
   <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-    String[] samples = {
-      <span class="tok-s">&quot;main-&gt;Card.load-&gt;Fee.add&quot;</span>,
-      <span class="tok-s">&quot;main-&gt;Card.load-&gt;Fee.add&quot;</span>,
-      <span class="tok-s">&quot;main-&gt;Card.load-&gt;Fee.add&quot;</span>,
-      <span class="tok-s">&quot;main-&gt;Card.flush&quot;</span>
-    };
-    <span class="tok-k">int</span> hits = <span class="tok-n">0</span>;
-    <span class="tok-k">for</span> (String stack : samples) {
-      hits = <span class="tok-n">0</span>;
-      <span class="tok-k">if</span> (stack.contains(<span class="tok-s">&quot;Fee.add&quot;</span>)) {
-        hits++;
+    String[] samples = {<span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Db.query&quot;</span>, <span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Json.write&quot;</span>};
+    <span class="tok-k">int</span> count = <span class="tok-n">0</span>;
+    <span class="tok-k">for</span> (String sample : samples) {
+      count = <span class="tok-n">0</span>;
+      <span class="tok-k">if</span> (sample.equals(<span class="tok-s">&quot;Fee.add&quot;</span>)) {
+        count++;
       }
     }
-    System.out.println(<span class="tok-s">&quot;Fee.add samples=&quot;</span> + hits);
+    System.out.println(<span class="tok-s">&quot;Fee.add samples=&quot;</span> + count);
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>jps, Thread.print, aur GC.heap_info kya-kya dete hain?</summary><div class="qa__a prose"><p><code>jps</code> chal rahe Java process IDs list karta hai. <code>jcmd &lt;pid&gt; Thread.print</code> thread call stacks dump karta hai (<code>jstack</code> ki tarah). <code>jcmd &lt;pid&gt; GC.heap_info</code> heap region summary deta hai (jabki <code>GC.heap_dump</code> retained objects export karta hai).</p></div></details>
-<details class="note qa" id="hi-q2"><summary>Flame graph frame ki width kya maapti hai?</summary><div class="qa__a prose"><p>Width yeh maapti hai ki kitne stack samples mein woh frame shaamil tha—elapsed wall-clock time nahi. <code>async-profiler</code> mein colors frame type (Java, native, kernel) batate hain, errors nahi.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Heap dump mein retained object kya hota hai?</summary><div class="qa__a prose"><p>Retained object woh hai jo ab bhi kisi GC root (live thread, <code>static</code> field) se reachable hai, jisse GC use reclaim nahi kar sakta. <code>GC.heap_dump</code> in objects aur unki reference chains ko <code>.hprof</code> file mein capture karta hai.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>JFR aur asprof kisi chali hui method ko miss kyun kar sakte hain?</summary><div class="qa__a prose"><p>Sampling profilers periodic intervals par stack inspect karte hain. Do sample ticks ke beech shuru ho kar khatam hone wali bahut chhoti method profile mein nahi dikh sakti.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Performance fix andaze se nahi, measurement se karo: <code>jps</code> aur <code>jcmd</code> se live JVM par low-overhead JFR recording ya <code>.hprof</code> heap dump lo.&quot;</li><li>&quot;<code>.jfr</code> files ko JDK Mission Control (<code>jmc</code>) ya IntelliJ mein kholte hain, aur <code>.hprof</code> memory leaks ko Eclipse MAT ya VisualVM mein.&quot;</li><li>&quot;<code>async-profiler</code> (<code>asprof</code>) Linux aur macOS par bina safepoint ke async flame graphs banata hai (Windows par supported nahi hai), jabki JDK 21 mein JFR execution sampling safepoint-based hoti hai (aur <code>GC.heap_dump</code> stop-the-world pause karta hai).&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>CPU zyada hai to pehle kya karoge?</summary><div class="qa__a prose"><p><code>jps</code> se pid lunga, <code>Thread.print</code> dekhunga, phir JFR ya async-profiler se flame graph bana kar chaudi patti wala hotspot dhoondunga.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Flame graph aur heap dump me kya farak hai?</summary><div class="qa__a prose"><p>Flame graph CPU samay dikhata hai. Heap dump memory dikhata hai: kaun se object kitni jagah rok rahe hain.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Heap badhta ja raha hai to kya heap bada kar dein?</summary><div class="qa__a prose"><p>Nahi. Woh sirf error der se laayega. Heap dump lekar dekho kaun sa object memory rok raha hai, phir leak theek karo.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../junit-mockito/"><span>Pichla</span><strong>JUnit aur Mockito</strong></a><span></span></nav>
     </div>
@@ -264,7 +270,7 @@ asprof -d 30 -f flame.html &lt;pid&gt;</code></pre></figure>
       <p class="kicker"><a href="../">Java Core</a> · Chapter 68 of 68</p>
       <p class="lede">Use jps, jcmd, JFR, and async-profiler (asprof) to capture CPU flame graphs and heap dumps from live JVM processes.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>6 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=profiler">profiler</a> <a class="tag" href="../../../search/?tag=jfr">jfr</a> <a class="tag" href="../../../search/?tag=jcmd">jcmd</a></li>
       </ul>
@@ -289,115 +295,81 @@ asprof -d 30 -f flame.html &lt;pid&gt;</code></pre></figure>
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-finding-the-real-pid-and-reading-threadprint">Finding the real <code>&lt;pid&gt;</code> and reading <code>Thread.print</code></a></li><li><a href="#en-tracing-cpu-flame-graphs-vs-heap-dumps">Tracing CPU flame graphs vs heap dumps</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Where a city actually jams is found by cameras and counts, not by guessing; otherwise you widen the wrong crossing. Profiling is that camera: it measures and shows which methods are really consuming the time and memory.</p>
-<p>When a Java service turns slow in production, guessing which method is the culprit almost always sends you in the wrong direction. You might rewrite a <code>for</code> loop while the real bottleneck is JSON serialization, lock contention, or a hidden allocation storm. Instead of guessing, profilers let you attach to a live JVM and see—with hard evidence—which call stacks are burning CPU and which objects are filling up the heap.</p>
+<p>If a program is slow, guessing is wrong. We start making one loop fast, and the real time is going in some other method. Profiling measures and tells where time and memory are really being spent. First measure, then fix.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li>A method is a named part of code that does one work.</li><li>A loop runs one work again and again.</li><li>The heap is the memory where objects stay.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>A <strong>profiler</strong> inspects a running JVM to measure where CPU time or heap memory is actually going.</p>
-<p>You start by running <strong><code>jps</code></strong> to list live Java processes and grab the target <strong><code>&lt;pid&gt;</code></strong>. From there, <strong><code>jcmd &lt;pid&gt;</code></strong> triggers built-in JVM diagnostics (<code>Thread.print</code> for thread stacks, <code>GC.heap_info</code> for heap region sizes, <code>GC.heap_dump</code> for a <code>.hprof</code> object snapshot, and <code>JFR.start</code> for Java Flight Recorder). For CPU hotspots, <strong>async-profiler (<code>asprof</code>)</strong> or JFR generates a <strong>flame graph</strong>, where bar <strong>width</strong> shows how many stack samples hit that frame—not elapsed wall-clock time.</p>
+<p>Profiling means measuring a running program. A profiler is the tool that measures. It tells which method takes how much CPU time and what is filled in memory. CPU means the processor, which does calculation. A hotspot is the method where the most time is going.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-finding-the-real-pid-and-reading-threadprint"><a href="#en-finding-the-real-pid-and-reading-threadprint" tabindex="-1">Finding the real <code>&lt;pid&gt;</code> and reading <code>Thread.print</code></a></h3>
-<p>Never hardcode or guess a process ID—run <code>jps</code> first and copy the live <code>&lt;pid&gt;</code> for your JVM. Once you have it, <code>jcmd &lt;pid&gt; Thread.print</code> dumps every thread's call stack at that instant (much like <code>jstack</code>). Read each stack from bottom to top: if <code>Card.load</code> appears below <code>Fee.add</code>, it means <code>Card.load</code> called <code>Fee.add</code>, and <code>Fee.add</code> is the method currently executing at the top.</p>
-<p>If you want a quick check on memory regions, <code>jcmd &lt;pid&gt; GC.heap_info</code> prints a compact summary of used and committed heap space. Just remember: <code>GC.heap_info</code> does <strong>not</strong> tell you which objects are leaking—it only gives region totals.</p>
-<h3 id="en-tracing-cpu-flame-graphs-vs-heap-dumps"><a href="#en-tracing-cpu-flame-graphs-vs-heap-dumps" tabindex="-1">Tracing CPU flame graphs vs heap dumps</a></h3>
-<p>For <strong>CPU bottlenecks</strong>, attach JFR (<code>jcmd &lt;pid&gt; JFR.start duration=30s filename=lesson.jfr</code>) or <code>async-profiler</code> (<code>asprof -d 30 -f flame.html &lt;pid&gt;</code>). Both <strong>JFR</strong> and <strong><code>async-profiler</code></strong> are low-overhead sampling profilers that avoid full debugger pauses, though they sample differently: in JDK 21, JFR execution sampling records Java stacks at <strong>safepoints</strong> (which can introduce safepoint bias), whereas <strong><code>async-profiler</code> (<code>asprof</code>)</strong> uses OS/hardware perf timers and <code>AsyncGetCallTrace</code> to sample <strong>without waiting for safepoints</strong>. Note platform support before choosing: <strong><code>async-profiler</code> (<code>asprof</code>) runs on Linux and macOS, NOT Windows</strong>—on Windows, use built-in JFR (<code>jcmd &lt;pid&gt; JFR.start</code>). Once recorded, open <code>lesson.jfr</code> in <strong>JDK Mission Control (<code>jmc</code>)</strong>, <strong>IntelliJ Profiler</strong>, or inspect it from the terminal with <strong><code>jfr print lesson.jfr</code></strong>. Keep two sampling rules in mind:</p>
-<ul><li><strong>Width means sample count, not single-call duration:</strong> A wide <code>Fee.add</code> bar means <code>Fee.add</code> showed up in a large share of samples—either because one call was slow, or because it was called thousands of times in a tight loop. Colors in <code>async-profiler</code> only distinguish frame types (Java, native, kernel), never errors.</li><li><strong>Ultra-short methods can be missed:</strong> Because sampling happens at periodic ticks, a tiny method that starts and finishes between two ticks may not show up in the profile at all.</li></ul>
-<p>For <strong>memory leaks or <code>OutOfMemoryError</code></strong>, take a <strong>heap dump</strong> with <code>jcmd &lt;pid&gt; GC.heap_dump filename=lesson.hprof</code> and open <code>lesson.hprof</code> in <strong>Eclipse MAT (Memory Analyzer Tool)</strong> or <strong>VisualVM</strong>. Note that unlike JFR/<code>asprof</code> sampling, <code>GC.heap_dump</code> triggers a <strong>stop-the-world pause</strong> (and typically a full GC) while writing live objects. That snapshot shows all live objects still reachable from GC roots (running threads, <code>static</code> fields) along with their dominator trees and reference chains so you can see exactly what is retaining memory.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Flame graph (<code>asprof</code> / JFR)</th><th scope="col">Heap dump (<code>GC.heap_dump</code>)</th></tr></thead><tbody><tr><th scope="row">What it shows</th><td>Sampled CPU call stacks (<code>asprof</code> async; JFR safepoint-based in JDK 21)</td><td>Retained heap objects &amp; GC root chains</td></tr><tr><th scope="row">Command &amp; viewer</th><td><code>JFR.start</code> (<code>jmc</code>, IntelliJ, <code>jfr print</code>) or <code>asprof</code> (Linux/macOS only)</td><td><code>jcmd &lt;pid&gt; GC.heap_dump filename=lesson.hprof</code> (Eclipse MAT, VisualVM)</td></tr><tr><th scope="row">When to use</th><td>High CPU / slow endpoints</td><td>High memory / <code>OutOfMemoryError</code></td></tr><tr><th scope="row">Common pitfall</th><td>Reading width as single-call duration, or colors as errors</td><td>Mistaking <code>GC.heap_info</code> for a full object dump</td></tr></tbody></table></div>
-<p>Reach for a <strong>flame graph</strong> (<code>asprof</code> or JFR) when CPU or request latency spikes; reach for a <strong>heap dump</strong> (<code>GC.heap_dump</code>) when heap usage keeps climbing after GC.</p>
-<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Why should you run a profiler (like JFR or VisualVM) before optimizing code?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>To encrypt bytecode</button><button type="button" class="check__opt" data-check-opt data-correct="1">To measure actual CPU and allocation hotspots instead of guessing</button><button type="button" class="check__opt" data-check-opt>To upgrade the JDK version</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Profiling shows where time and memory are truly spent so you don't optimize code that doesn't matter.</span></p></aside>
+<p>First step: find the right process. Process means a running program. <code>jps</code> gives the list of running Java programs and their pid. Pid is the process's number. Then <code>jcmd &lt;pid&gt; Thread.print</code> tells what every thread is doing right now. A thread is a separate running part of the program. If very many threads are seen stuck at the same place, that is the problem.</p>
+<p>For CPU, a flame graph is made. A flame graph is a picture in which every method is a strip; the wider the strip, the more the time. The strip that is widest, that is the hotspot. This graph is made from JFR or async-profiler. JFR means Java Flight Recorder, the measuring tool inside the JVM. The command is something like: <code>jcmd &lt;pid&gt; JFR.start</code>, then <code>jcmd &lt;pid&gt; JFR.dump</code>. async-profiler's command is <code>asprof</code>.</p>
+<p>For memory, a heap dump is taken: <code>jcmd &lt;pid&gt; GC.heap_dump heap.hprof</code>. A heap dump is a picture of memory: which objects are holding how much place. The object that holds the most place is called a dominator. Note: while taking a heap dump, the program stops for some time and the file is very big. So take it thoughtfully, not again and again.</p>
+<p>A CPU hotspot and a memory leak are different. Leak means memory keeps filling and does not become empty. If CPU is high, see the flame graph. If the heap keeps growing, see the heap dump. Only making the heap bigger is not a cure; it only brings <code>OutOfMemoryError</code> late.</p>
+<p>If the speed of a small method has to be measured, a <code>System.nanoTime()</code> loop gives a wrong answer, because the JVM warms code and makes it fast. For this work there is JMH, which measures in the right way. The program below shows one thinking of a profiler: counting samples. A sample means a picture of one moment, where the program was at that time. The method whose samples are the most, time is going there only.</p>
+<p>The difference at a glance:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Problem</th><th scope="col">What to see</th><th scope="col">What is known from it</th></tr></thead><tbody><tr><th scope="row">CPU is high</th><td>The flame graph from JFR or async-profiler</td><td>The method with the widest strip is the hotspot; time is going there</td></tr><tr><th scope="row">The heap keeps growing</th><td>A heap dump</td><td>Which objects are holding the most place, meaning who the dominator is</td></tr><tr><th scope="row">Threads look stuck</th><td><code>Thread.print</code> from <code>jcmd</code></td><td>What every thread is doing right now and where it is stuck</td></tr><tr><th scope="row">The speed of a small method has to be measured</th><td>JMH</td><td>The right measure is got; a <code>System.nanoTime()</code> loop can give a wrong answer because of the warmed JVM</td></tr></tbody></table></div>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Why should a profiler be run before optimizing code?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt data-correct="1">By guessing, the wrong place can be fixed; a profiler shows the real hotspot</button><button type="button" class="check__opt" data-check-opt>A profiler itself makes code fast</button><button type="button" class="check__opt" data-check-opt>Without a profiler, Java does not run</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">By measuring, it is known where time is really going; a guess is often wrong.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, here is a runnable deterministic CPU workload (<code>Card.load</code> calling <code>Fee.add</code> 200,000 times). By default (<code>seconds = 0</code>), it finishes in a few milliseconds; locally, pass <code>15</code> or <code>30</code> as a CLI argument (<code>java CpuHotspotDemo 20</code>) to run a <code>System.nanoTime()</code> loop long enough to run <code>jps</code> and attach <code>jcmd</code> or <code>asprof</code>.</p>
-<figure class="code code--runnable"><figcaption><span>CpuHotspotDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CpuHotspotDemo {
+<p>Now look at the small program. It is counting in five samples how many times <code>Fee.add</code> came. A profiler also finds the hotspot by counting like this.</p>
+<figure class="code code--runnable"><figcaption><span>SampleCountDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SampleCountDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// pass seconds (e.g. 20) locally to keep CPU busy for jps/jcmd/asprof; default 0 runs fast</span>
-        <span class="tok-k">long</span> seconds = args.length &gt; <span class="tok-n">0</span> ? Long.parseLong(args[<span class="tok-n">0</span>]) : <span class="tok-n">0</span>;
-        <span class="tok-k">long</span> total = <span class="tok-n">0</span>;
-        <span class="tok-k">if</span> (seconds &gt; <span class="tok-n">0</span>) {
-            <span class="tok-k">long</span> deadline = System.nanoTime() + seconds * <span class="tok-n">1_000_000_000</span>L;
-            <span class="tok-k">while</span> (System.nanoTime() &lt; deadline) {
-                total += Card.load(<span class="tok-n">200_000</span>);
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        String[] samples = {<span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Db.query&quot;</span>, <span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Json.write&quot;</span>};
+        <span class="tok-k">int</span> count = <span class="tok-n">0</span>;
+        <span class="tok-k">for</span> (String sample : samples) {
+            <span class="tok-k">if</span> (sample.equals(<span class="tok-s">&quot;Fee.add&quot;</span>)) {
+                count++;
             }
-        } <span class="tok-k">else</span> {
-            total = Card.load(<span class="tok-n">200_000</span>);
         }
-        System.out.println(<span class="tok-s">&quot;Checksum: &quot;</span> + total);
-    }
-}
-
-<span class="tok-k">class</span> Card {
-    <span class="tok-k">static</span> <span class="tok-k">long</span> load(<span class="tok-k">int</span> steps) {
-        <span class="tok-k">long</span> sum = <span class="tok-n">0</span>;
-        <span class="tok-k">for</span> (<span class="tok-k">int</span> i = <span class="tok-n">1</span>; i &lt;= steps; i++) {
-            sum = Fee.add(sum, i);
-        }
-        <span class="tok-k">return</span> sum;
-    }
-}
-
-<span class="tok-k">class</span> Fee {
-    <span class="tok-k">static</span> <span class="tok-k">long</span> add(<span class="tok-k">long</span> sum, <span class="tok-k">int</span> step) {
-        <span class="tok-k">return</span> sum + (step * <span class="tok-n">31</span>L) % <span class="tok-n">97</span>;
+        System.out.println(<span class="tok-s">&quot;Fee.add samples=&quot;</span> + count);
+        System.out.println(<span class="tok-s">&quot;total=&quot;</span> + samples.length);
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Checksum: 9600098</code></pre></figure>
-<p>Next, find the live Java <code>&lt;pid&gt;</code> with <code>jps</code>, attach <code>jcmd</code> or <code>asprof</code> (Linux/macOS only), and inspect the output files:</p>
-<figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>jps</code></pre></figure>
-<figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>jcmd &lt;pid&gt; Thread.print</code></pre></figure>
-<figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>jcmd &lt;pid&gt; GC.heap_info</code></pre></figure>
-<figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>jcmd &lt;pid&gt; JFR.start duration=30s filename=lesson.jfr
-# Wait 30s for the recording to finish (or dump early with JFR.dump) before printing:
-jfr print lesson.jfr</code></pre></figure>
-<figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code># Linux and macOS only (not supported on Windows)
-asprof -d 30 -f flame.html &lt;pid&gt;</code></pre></figure>
-<p>To inspect retained objects in memory, capture a heap dump and open <code>lesson.hprof</code> in Eclipse MAT or VisualVM:</p>
-<figure class="code"><figcaption><span>Shell</span><button type="button" data-copy>Copy</button></figcaption><pre><code>jcmd &lt;pid&gt; GC.heap_dump filename=lesson.hprof</code></pre></figure>
-<p><strong>Expected output</strong> (sample from <code>jcmd &lt;pid&gt; Thread.print</code>)</p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>&quot;main&quot; #1
-        at Fee.add(CpuHotspotDemo.java:21)
-        at Card.load(CpuHotspotDemo.java:13)
-        at CpuHotspotDemo.main(CpuHotspotDemo.java:4)</code></pre></figure>
-<p><code>Fee.add</code> sits at the top of the stack (executing at that moment) and <code>Card.load</code> underneath is its caller. On a flame graph, a wide <code>Fee.add</code> bar means it appeared across many stack samples.</p>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>Why doesn't <code>GC.heap_info</code> list retained objects by name, and why isn't flame-graph width a left-to-right timeline?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>GC.heap_info</code> only summarizes heap region sizes; actual object instances and GC root reference chains are written to <code>GC.heap_dump</code>. On a flame graph, horizontal width represents sample count (how often that frame was on the stack), not chronological time.</p></div></details>
-<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Why use JMH instead of a plain <code>System.nanoTime()</code> loop for Java micro-benchmarks?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>JMH disables the compiler</button><button type="button" class="check__opt" data-check-opt data-correct="1">JMH accounts for JIT warmup and dead-code elimination that skew naive loops</button><button type="button" class="check__opt" data-check-opt><code>nanoTime()</code> only has second precision</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Without JMH, the JIT compiler can fold away or un-warm code, producing misleading timings.</span></p></aside>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Fee.add samples=3
+total=5</code></pre></figure>
+<p>What each line means:</p>
+<ul><li><code>String[] samples = {&quot;Fee.add&quot;, &quot;Db.query&quot;, &quot;Fee.add&quot;, &quot;Fee.add&quot;, &quot;Json.write&quot;};</code> — there are five samples. Every sample tells in which method the program was at that moment.</li><li><code>int count = 0;</code> — the count started from <code>0</code>.</li><li><code>for (String sample : samples) {</code> — every sample came one by one.</li><li><code>if (sample.equals(&quot;Fee.add&quot;)) { count++; }</code> — if the sample is <code>Fee.add</code>, the count increased by one.</li><li><code>System.out.println(&quot;Fee.add samples=&quot; + count);</code> — <code>Fee.add</code> came three times, so <code>Fee.add samples=3</code> was printed.</li><li><code>System.out.println(&quot;total=&quot; + samples.length);</code> — total samples are five, so <code>total=5</code> was printed.</li></ul>
+<aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">For measuring the speed of a small method, why is JMH used in place of a <code>System.nanoTime()</code> loop?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>JMH is colourful</button><button type="button" class="check__opt" data-check-opt data-correct="1">From JVM warmup and code removal, an ordinary loop gives a wrong answer; JMH measures correctly</button><button type="button" class="check__opt" data-check-opt><code>nanoTime</code> is not in Java at all</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">JMH handles effects like warmup and dead code and gives a correct measurement.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Hardcoding or guessing <code>&lt;pid&gt;</code> instead of reading the live process ID from <code>jps</code>.</li><li>Treating flame-graph colors as errors or warnings, when colors only separate Java, native, and kernel frames.</li><li>Assuming a wide bar on a flame graph proves a single slow call—it measures total sample count, which can come from one slow call or thousands of fast calls.</li><li>Running <code>GC.heap_info</code> expecting to find retained objects; only <code>GC.heap_dump</code> captures object graphs for leak analysis.</li><li>Concluding a tiny method never executed just because it is missing from a sampling profile; it may have run between sample ticks.</li></ul>
+<ul><li>Optimizing by guessing. First run a profiler, then fix the hotspot.</li><li>Thinking a flame graph is memory and a heap dump is CPU. It is reversed: flame graph CPU, heap dump memory.</li><li>Hiding a leak by making the heap bigger. <code>OutOfMemoryError</code> will only come late.</li><li>Taking heap dumps again and again in production. The program stops and the file is big.</li><li>Running a command on the wrong pid. First catch the right pid from <code>jps</code>.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>jps</code> lists running Java processes so you can attach <code>jcmd</code> or <code>asprof</code> to the right <code>&lt;pid&gt;</code>.</li><li><code>jcmd &lt;pid&gt; Thread.print</code> dumps thread call stacks (<code>Fee.add</code> on top of <code>Card.load</code>).</li><li><code>async-profiler</code> (<code>asprof</code>, Linux/macOS only—not Windows) samples asynchronously without safepoints, while JFR in JDK 21 samples execution at safepoints (both avoid full debugger pauses, and flame-graph width equals sample count).</li><li>Record JFR profiles with <code>jcmd &lt;pid&gt; JFR.start duration=30s filename=lesson.jfr</code> and open <code>.jfr</code> files in JDK Mission Control (<code>jmc</code>), IntelliJ Profiler, or <code>jfr print</code>.</li><li><code>GC.heap_info</code> summarizes heap regions, whereas <code>GC.heap_dump</code> writes <code>.hprof</code> snapshots you inspect in Eclipse MAT or VisualVM.</li></ul>
+<ul><li>Profiling measures and tells where time and memory are going.</li><li>See the pid from <code>jps</code>, and the state of threads from <code>jcmd &lt;pid&gt; Thread.print</code>.</li><li>For CPU, the flame graph of JFR or async-profiler; a wide strip means a hotspot.</li><li>For memory, a heap dump; it stops the program, take it thoughtfully.</li><li>For measuring a small method, use JMH, not an ordinary loop.</li></ul>
 <h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>Where do you get <code>&lt;pid&gt;</code> after running <code>jps</code>, and why isn't a numeric PID hardcoded here?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Copy the live Java process ID from <code>jps</code> output into <code>&lt;pid&gt;</code>. Hardcoding a PID is unsafe because process IDs change on every run and could target the wrong JVM.</p></div></details>
-<ol start="2"><li>In the <code>Thread.print</code> output, what do the two frames show, and why doesn't a wide <code>Fee.add</code> bar prove one slow call?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>Fee.add</code> is on top (executing at the sample moment) and <code>Card.load</code> is its caller. A wide bar means many samples hit <code>Fee.add</code>—which could be one slow call or many rapid calls.</p></div></details>
-<aside class="fix" data-fix data-expected="Fee.add samples=3" data-why="Resetting `hits = 0;` on each loop iteration wipes out earlier matches, whereas flame-graph sample counts sum every matching stack across the recording."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the counter reset bug in the stack-sample tally so all <code>&quot;Fee.add&quot;</code> samples accumulate and <code>Fee.add samples=3</code> prints.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>Fee.add samples=3</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Remove <code>hits = 0;</code> from inside the <code>for</code> loop so <code>hits++</code> keeps accumulating across every stack sample.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixSampleCounter {
+<ol><li>Try it yourself: in samples <code>{&quot;Db.query&quot;, &quot;Fee.add&quot;, &quot;Db.query&quot;}</code>, count the samples of <code>Db.query</code> and print <code>Db.query samples=2</code>.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>CountSamples.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> CountSamples {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        String[] samples = {<span class="tok-s">&quot;Db.query&quot;</span>, <span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Db.query&quot;</span>};
+        <span class="tok-k">int</span> count = <span class="tok-n">0</span>;
+        <span class="tok-k">for</span> (String sample : samples) {
+            <span class="tok-k">if</span> (sample.equals(<span class="tok-s">&quot;Db.query&quot;</span>)) {
+                count++;
+            }
+        }
+        System.out.println(<span class="tok-s">&quot;Db.query samples=&quot;</span> + count);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>Db.query samples=2</code></pre></figure>
+<p><code>Db.query</code> came twice, so the count became <code>2</code> and <code>Db.query samples=2</code> was printed.</p></div></details>
+<aside class="fix" data-fix data-expected="Fee.add samples=3" data-why="In every round, `count = 0` erases the count, so at the end only the effect of the last sample stays."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix the reset bug of the sample counter so all samples of <code>Fee.add</code> are counted and <code>Fee.add samples=3</code> is printed.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>Fee.add samples=3</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Remove the <code>count = 0;</code> line inside the loop. Start the count once before the loop.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixProfiling {
   <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-    String[] samples = {
-      <span class="tok-s">&quot;main-&gt;Card.load-&gt;Fee.add&quot;</span>,
-      <span class="tok-s">&quot;main-&gt;Card.load-&gt;Fee.add&quot;</span>,
-      <span class="tok-s">&quot;main-&gt;Card.load-&gt;Fee.add&quot;</span>,
-      <span class="tok-s">&quot;main-&gt;Card.flush&quot;</span>
-    };
-    <span class="tok-k">int</span> hits = <span class="tok-n">0</span>;
-    <span class="tok-k">for</span> (String stack : samples) {
-      hits = <span class="tok-n">0</span>;
-      <span class="tok-k">if</span> (stack.contains(<span class="tok-s">&quot;Fee.add&quot;</span>)) {
-        hits++;
+    String[] samples = {<span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Db.query&quot;</span>, <span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Fee.add&quot;</span>, <span class="tok-s">&quot;Json.write&quot;</span>};
+    <span class="tok-k">int</span> count = <span class="tok-n">0</span>;
+    <span class="tok-k">for</span> (String sample : samples) {
+      count = <span class="tok-n">0</span>;
+      <span class="tok-k">if</span> (sample.equals(<span class="tok-s">&quot;Fee.add&quot;</span>)) {
+        count++;
       }
     }
-    System.out.println(<span class="tok-s">&quot;Fee.add samples=&quot;</span> + hits);
+    System.out.println(<span class="tok-s">&quot;Fee.add samples=&quot;</span> + count);
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>What do jps, Thread.print, and GC.heap_info each provide?</summary><div class="qa__a prose"><p><code>jps</code> lists running Java process IDs. <code>jcmd &lt;pid&gt; Thread.print</code> dumps thread call stacks (like <code>jstack</code>). <code>jcmd &lt;pid&gt; GC.heap_info</code> prints a brief heap region summary (whereas <code>GC.heap_dump</code> exports retained objects).</p></div></details>
-<details class="note qa" id="en-q2"><summary>What does the width of a flame graph frame measure?</summary><div class="qa__a prose"><p>Width measures how many stack samples included that frame—not elapsed wall-clock time. Colors in <code>async-profiler</code> indicate frame type (Java, native, kernel), not errors.</p></div></details>
-<details class="note qa" id="en-q3"><summary>What is a retained object in a heap dump?</summary><div class="qa__a prose"><p>A retained object is an object still reachable from a GC root (live thread, <code>static</code> field), preventing GC from reclaiming it. <code>GC.heap_dump</code> captures these objects and their reference chains into a <code>.hprof</code> file.</p></div></details>
-<details class="note qa" id="en-q4"><summary>Why can JFR and asprof miss a method that actually ran?</summary><div class="qa__a prose"><p>Sampling profilers inspect the stack at periodic intervals. A very short method that starts and finishes between two sample ticks may not appear in the profile.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;Measure before guessing: use <code>jps</code> and <code>jcmd</code> to capture low-overhead JFR recordings (note: JFR execution sampling is safepoint-based in JDK 21, unlike <code>async-profiler</code> which samples asynchronously without safepoints), or <code>GC.heap_dump</code> (<code>.hprof</code>, which causes a stop-the-world pause) from a live JVM.&quot;</li><li>&quot;Inspect <code>.jfr</code> CPU/allocation recordings in JDK Mission Control (<code>jmc</code>) or IntelliJ Profiler, and analyze <code>.hprof</code> memory leaks in Eclipse MAT or VisualVM.&quot;</li><li>&quot;<code>async-profiler</code> (<code>asprof</code>) produces accurate native + Java flame graphs on Linux and macOS (it is not supported on Windows).&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>If CPU is high, what will you do first?</summary><div class="qa__a prose"><p>I will take the pid from <code>jps</code>, see <code>Thread.print</code>, then make a flame graph from JFR or async-profiler and find the hotspot with the wide strip.</p></div></details>
+<details class="note qa" id="en-q2"><summary>What is the difference between a flame graph and a heap dump?</summary><div class="qa__a prose"><p>A flame graph shows CPU time. A heap dump shows memory: which objects are holding how much place.</p></div></details>
+<details class="note qa" id="en-q3"><summary>If the heap keeps growing, should we make the heap bigger?</summary><div class="qa__a prose"><p>No. That will only bring the error late. Take a heap dump and see which object is holding memory, then fix the leak.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../junit-mockito/"><span>Previous</span><strong>JUnit and Mockito</strong></a><span></span></nav>
     </div>
@@ -426,6 +398,6 @@ asprof -d 30 -f flame.html &lt;pid&gt;</code></pre></figure>
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

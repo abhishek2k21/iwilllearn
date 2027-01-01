@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,52 @@
     </div>
       <h1><span class="lang-hi">Switch expressions</span><span class="lang-en">Switch expressions</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">Arrow case agle case me nahi girta. Block wale case me jawab yield se milta hai.</span><span class="lang-en">An arrow case does not fall into the next case. In a block case, the answer is got from yield.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">marks = 86 hai. switch (marks / 10) me kaunsa case chalega?</span><span class="lang-en">marks = 86. In switch (marks / 10), which case will run?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">case 10, 9</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">case 8</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">default</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">case 10, 9</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">case 8</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">default</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">86 / 10 = 8 hai, isliye case 8 chalega.</span>
+          <span class="lang-en">86 / 10 = 8, so case 8 will run.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-switch-expressions" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Switch Expression: yield Jawab Deta Hai</span><span class="lang-en">Switch Expression: yield Gives the Answer</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code><span class="tok-k">int</span> marks = <span class="tok-n">86</span>;</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>String grade = <span class="tok-k">switch</span> (marks / <span class="tok-n">10</span>) {</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>  <span class="tok-k">case</span> <span class="tok-n">10</span>, <span class="tok-n">9</span> -&gt; <span class="tok-s">&quot;A&quot;</span>;</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>  <span class="tok-k">case</span> <span class="tok-n">8</span> -&gt; { <span class="tok-k">yield</span> <span class="tok-s">&quot;B&quot;</span>; }</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>  <span class="tok-k">default</span> -&gt; <span class="tok-s">&quot;C&quot;</span>;</code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code>};</code></span>
+<span class="visual-code__line" data-code-line="7"><span class="visual-code__ln">7</span><code>System.out.println(grade);</code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-switch-expressions","kind":"array","steps":[{"line":1,"items":["marks=86"],"active":[0],"done":[],"dim":[],"pointers":{"0":"marks"},"hi":"marks me 86 hai.","en":"marks holds 86."},{"line":2,"items":["86 / 10 = 8"],"active":[0],"done":[],"dim":[],"pointers":{"0":"switch value"},"hi":"86 / 10 se 8 bana. Switch 8 ko case se milayega.","en":"From 86 / 10, 8 was made. The switch will match 8 with the cases."},{"line":3,"items":["10, 9","8","default"],"active":[],"done":[],"dim":[0,2],"pointers":{"1":"match"},"hi":"case 10, 9 nahi mila. Value 8 hai.","en":"case 10, 9 did not match. The value is 8."},{"line":4,"items":["case 8","yield \"B\""],"active":[0,1],"done":[],"dim":[],"pointers":{"1":"jawab"},"hi":"case 8 chala. yield ne jawab B diya.","en":"case 8 ran. yield gave the answer B."},{"line":7,"items":["grade=B"],"active":[0],"done":[],"dim":[],"pointers":{"0":"print"},"hi":"grade print hua: B. Agle case me gira nahi.","en":"grade printed: B. It did not fall into the next case."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 53 of 68</p>
       <p class="lede">Switch expressions bina classic fall-through bugs ke ek single value return karne ke liye arrow syntax (-&gt;) aur yield use karte hain.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=switch">switch</a> <a class="tag" href="../../../search/?tag=yield">yield</a> <a class="tag" href="../../../search/?tag=enum">enum</a></li>
       </ul>
@@ -148,74 +189,62 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-arrow-arms-yield-aur-compiler-completeness-kaise-check-karta-hai">Arrow arms, <code>yield</code>, aur compiler completeness kaise check karta hai</a></li><li><a href="#hi-classic-switch-vs-arrow-switch-vs-yield">Classic <code>switch</code> vs. arrow <code>switch</code> vs. <code>yield</code></a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Vending machine par button dabate hi chuni hui cheez seedha bahar aa jaati hai, beech wali cheezein nahi girti. Switch expression bhi waisi hi machine hai: ek case chalta hai, usi ki value milti hai, aur agle case mein girne ka khatra nahi rehta.</p>
-<p>Purane colon <code>switch</code> mein agar ek bhi <code>break</code> bhool gaye, to koi compile error nahi aata—execution chupchaap agli case mein gir jaati hai aur aapke variable ki value kharab kar deti hai. Upar se, har branch mein assign karne ke liye <code>switch</code> ke bahar ek alag temporary variable banana padta tha. Java 14 ke switch expressions dono problems khatam karte hain: arrow arms (<code>-&gt;</code>) sirf apni branch chalakar bahar nikalte hain, aur poora <code>switch</code> seedha ek value return karta hai.</p>
+<p>Purane <code>switch</code> me <code>break</code> bhool jao to code agle case me gir jata hai. Koi error bhi nahi aata, value chupchaap galat ho jati hai. Naya switch expression ek value deta hai aur agle case me girta hi nahi.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li><code>switch</code> ek value ko kai case se milata hai. Jo case mile, wahi chalta hai.</li><li><code>if-else</code> me condition check karke ek raasta chalta hai.</li><li>Enum matlab pakki list of values, jaise <code>MONDAY</code>, <code>TUESDAY</code>.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p><strong>Switch expression</strong> selector ko check karke <code>case X -&gt; ...</code> arms ke zariye ek single value return karta hai.</p>
-<p>Purane colon <code>switch</code> statement ke ulta, har <code>-&gt;</code> arm sirf apna right-hand side chalata hai aur turant bahar aa jaata hai—<strong>koi fall-through nahi</strong> hota aur <code>break</code> likhne ki zaroorat nahi padti. Agar kisi branch mein <code>{ ... }</code> ke andar ek se zyada statements likhni hon, to switch expression ki value dene ke liye <code>yield</code> lagate hain (jabki poore method se early exit karna ho to <code>return</code> bhi legal hai). Kyunki switch expression ko har haal mein ek value deni hoti hai, compiler <strong>exhaustiveness</strong> check karta hai: har possible input handle hona chahiye—ya to <code>default</code> dekar (<code>int</code>/<code>String</code> ke liye), <code>enum</code> ke saare constants list karke, ya <code>boolean</code>, <code>sealed</code> hierarchy, ya total pattern ke saare cases cover karke.</p>
+<p>Switch expression woh <code>switch</code> hai jo ek value return karta hai. Return matlab value wapas dena. Isme har case ke baad <code>-&gt;</code> lagta hai. Jo case mile, sirf wahi chalta hai. Agle case me girna, jise fall-through kehte hain, isme hota hi nahi.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-arrow-arms-yield-aur-compiler-completeness-kaise-check-karta-hai"><a href="#hi-arrow-arms-yield-aur-compiler-completeness-kaise-check-karta-hai" tabindex="-1">Arrow arms, <code>yield</code>, aur compiler completeness kaise check karta hai</a></h3>
-<p>Chalo dekhte hain compiler arrow switch ko kaise handle karta hai. Pehle to aap commas lagakar ek hi line mein kai labels match kar sakte ho (<code>case 10, 9 -&gt; &quot;A&quot;;</code>). Doosra, poora <code>switch</code> <code>=</code> ke right-hand side par aata hai, isliye closing brace ke baad semicolon <code>;</code> lagana zaroori hai.</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code>String grade = <span class="tok-k">switch</span> (marks / <span class="tok-n">10</span>) {
-    <span class="tok-k">case</span> <span class="tok-n">10</span>, <span class="tok-n">9</span> -&gt; <span class="tok-s">&quot;A&quot;</span>;
-    <span class="tok-k">case</span> <span class="tok-n">8</span> -&gt; <span class="tok-s">&quot;B&quot;</span>;
-    <span class="tok-k">default</span> -&gt; { <span class="tok-k">yield</span> <span class="tok-s">&quot;C&quot;</span>; } <span class="tok-c">// yield switch ki value deta hai, method se return nahi karta</span>
-};</code></pre></figure>
-<p>Ab ek zaroori sawaal: Java ne <code>return</code> reuse karne ke bajaye <code>yield</code> kyun banaya? Kyunki switch block arm ke andar <code>return</code> likhna legal hai, par woh poore <em>method</em> se bahar nikal deta hai, jabki <code>yield</code> sirf <code>switch</code> block se value nikal kar bahar deta hai taaki method aage chalta rahe. Java 21+ mein aap <code>case null -&gt;</code> (ya <code>case null, default -&gt;</code>) likhkar <code>null</code> selector ko bina <code>NullPointerException</code> handle bhi kar sakte ho. Do baatein aur yaad rakhna: ek hi <code>switch</code> mein <code>:</code> aur <code>-&gt;</code> kabhi mix mat karna, aur <code>86 / 10</code> integer division hai—<code>javac</code> iske liye <code>idiv</code> chalata hai jo <code>8.6</code> ko <code>8</code> par kaat deta hai aur seedha <code>case 8</code> par jump karta hai.</p>
-<h3 id="hi-classic-switch-vs-arrow-switch-vs-yield"><a href="#hi-classic-switch-vs-arrow-switch-vs-yield" tabindex="-1">Classic <code>switch</code> vs. arrow <code>switch</code> vs. <code>yield</code></a></h3>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Arrow switch (<code>-&gt;</code>)</th><th scope="col">Classic switch (<code>:</code>)</th><th scope="col"><code>yield</code> block</th></tr></thead><tbody><tr><th scope="row">Kya hai</th><td>Single-arm value expression</td><td>Fall-through wala statement</td><td>Multi-line expression arm</td></tr><tr><th scope="row">Syntax</th><td><code>case 8 -&gt; &quot;B&quot;</code></td><td><code>case 8: ... break;</code></td><td><code>default -&gt; { yield &quot;C&quot;; }</code></td></tr><tr><th scope="row">Fall-through</th><td>Kabhi nahi</td><td>Haan, agar <code>break</code> missing ho</td><td>Kabhi nahi</td></tr><tr><th scope="row">Common pitfall</th><td><code>int</code> par <code>default</code> chhodna</td><td><code>break</code> bhoolna</td><td><code>yield</code> ki jagah galti se <code>return</code> likhna</td></tr></tbody></table></div>
-<p><code>enum</code> ke saath ek zabardast trick hai: jab aap <code>enum</code> ke saare constants list kar rahe ho, to jaan-boojhkar <strong><code>default</code> mat likho</strong>. Kyun? Kyunki agar cheh mahine baad koi teammate <code>enum Day</code> mein <code>WED</code> jodta hai, to <code>javac</code> har us exhaustive <code>switch (day)</code> par (jahan <code>default</code> nahi hai) compile error dega jahan <code>WED</code> handle nahi hua—bug production mein jaane se pehle hi pakda jayega.</p>
+<p><code>case 10, 9 -&gt; &quot;A&quot;;</code> ka matlab hai: value <code>10</code> ya <code>9</code> ho to jawab <code>&quot;A&quot;</code> hai. Ek case me kai value ek saath likh sakte hain.</p>
+<p>Kabhi case me ek se zyada line chalani ho to <code>{ }</code> block banao. Block ke andar jawab <code>yield</code> se dete hain. <code>yield &quot;B&quot;;</code> ka matlab hai: is switch ka jawab <code>&quot;B&quot;</code> hai. Dhyan do, <code>yield</code> sirf switch block ke andar chalta hai. Method se bahar nikalne ke liye <code>return</code> hi hai.</p>
+<p>Switch expression ko har haal me ek value deni hai. Isliye saare case cover hone chahiye. Ise exhaustiveness kehte hain. <code>int</code> par <code>default</code> lagana padta hai, kyunki number bahut saare hain. Enum par saare enum value likh do to <code>default</code> ki zaroorat nahi. Kal naya enum value judega to compiler error dega aur tumhe naya case likhna padega. Yeh achhi baat hai, bug chhupta nahi.</p>
+<p>Ek hi switch me purana <code>:</code> wala style aur naya <code>-&gt;</code> wala style mix nahi kar sakte. Ek style chuno.</p>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Arrow <code>switch</code> expression (<code>case 1 -&gt; &quot;One&quot;;</code>) mein <code>break;</code> likhne ki zaroorat kyun nahi hoti?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>-&gt;</code> automatically <code>return</code> kar deta hai</button><button type="button" class="check__opt" data-check-opt data-correct="1">Arrow case sirf apna ek branch chalata hai aur agle case mein fall-through nahi karta</button><button type="button" class="check__opt" data-check-opt><code>break</code> arrow switch mein syntax error deta hai</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>case ... -&gt;</code> syntax mein fall-through by design band hota hai, isliye accidental fall-through bugs khatam ho jaate hain.</span></p></aside>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Purana switch</th><th scope="col">Switch expression</th></tr></thead><tbody><tr><th scope="row">Value deta hai</th><td>Nahi, sirf code chalata hai</td><td>Haan, jawab variable me jata hai</td></tr><tr><th scope="row"><code>break</code></th><td>Har case me likhna padta hai</td><td><code>-&gt;</code> wale case me nahi chahiye</td></tr><tr><th scope="row">Fall-through</th><td><code>break</code> bhoolne par hota hai</td><td><code>-&gt;</code> wale case me nahi hota</td></tr><tr><th scope="row">Saare case</th><td>Compiler check nahi karta</td><td>Har value ka jawab zaroori hai</td></tr></tbody></table></div>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<p>Pehle arrow switch expression aur <code>yield</code> use karke <code>marks</code> ko letter grade mein map karein.</p>
-<figure class="code code--runnable"><figcaption><span>GradeSwitch.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GradeSwitch {
+<p>Ab poora program dekho. <code>marks / 10</code> se <code>8</code> bana, isliye <code>case 8</code> chala aur <code>yield</code> ne <code>&quot;B&quot;</code> diya.</p>
+<figure class="code code--runnable"><figcaption><span>SwitchDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SwitchDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the arrow form returns one value</span>
+        <span class="tok-c">// switch expression grade ki value deta hai</span>
         <span class="tok-k">int</span> marks = <span class="tok-n">86</span>;
         String grade = <span class="tok-k">switch</span> (marks / <span class="tok-n">10</span>) {
             <span class="tok-k">case</span> <span class="tok-n">10</span>, <span class="tok-n">9</span> -&gt; <span class="tok-s">&quot;A&quot;</span>;
-            <span class="tok-k">case</span> <span class="tok-n">8</span> -&gt; <span class="tok-s">&quot;B&quot;</span>;
-            <span class="tok-k">default</span> -&gt; {
-                <span class="tok-k">yield</span> <span class="tok-s">&quot;C&quot;</span>;
+            <span class="tok-k">case</span> <span class="tok-n">8</span> -&gt; {
+                System.out.println(<span class="tok-s">&quot;grade ban raha hai&quot;</span>);
+                <span class="tok-k">yield</span> <span class="tok-s">&quot;B&quot;</span>;
             }
+            <span class="tok-k">default</span> -&gt; <span class="tok-s">&quot;C&quot;</span>;
         };
         System.out.println(grade);
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>B</code></pre></figure>
-<p>Agla, bina <code>default</code> branch ke <code>enum Day</code> ke sabhi constants par exhaustively switch karein.</p>
-<figure class="code code--runnable"><figcaption><span>DaySwitch.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DaySwitch {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// every constant is named, so there is no default</span>
-        Day day = Day.TUE;
-        String meal = <span class="tok-k">switch</span> (day) {
-            <span class="tok-k">case</span> MON -&gt; <span class="tok-s">&quot;rice&quot;</span>;
-            <span class="tok-k">case</span> TUE -&gt; <span class="tok-s">&quot;dal&quot;</span>;
-        };
-        System.out.println(meal);
-    }
-}
-
-<span class="tok-k">enum</span> Day { MON, TUE }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>dal</code></pre></figure>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p><code>marks</code> <code>86</code> hai. <code>marks / 10</code> kya select karega, aur kya print hoga?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Yeh <code>8</code> select karega (integer division <code>86 / 10</code> ko <code>8</code> par truncate karta hai) aur <code>B</code> print karega, bina <code>default</code> mein fall through kiye.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>grade ban raha hai
+B</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>int marks = 86;</code> — marks rakhe.</li><li><code>String grade = switch (marks / 10) {</code> — <code>86 / 10</code> se <code>8</code> bana. Switch isi <code>8</code> ko case se milayega. Jawab <code>grade</code> me jayega.</li><li><code>case 10, 9 -&gt; &quot;A&quot;;</code> — value <code>10</code> ya <code>9</code> hoti to jawab <code>&quot;A&quot;</code> hota. Yahan value <code>8</code> hai, isliye yeh case nahi chala.</li><li><code>case 8 -&gt; {</code> — value <code>8</code> mili, yeh block chala.</li><li><code>System.out.println(&quot;grade ban raha hai&quot;);</code> — pehle yeh line print hui.</li><li><code>yield &quot;B&quot;;</code> — switch ka jawab <code>&quot;B&quot;</code> tay hua. <code>grade</code> me <code>&quot;B&quot;</code> gaya.</li><li><code>default -&gt; &quot;C&quot;;</code> — koi case na mile to jawab <code>&quot;C&quot;</code> hota. Yahan iski zaroorat nahi padi.</li><li><code>};</code> — switch band hua. Dhyan do, aakhir me <code>;</code> hai, kyunki yeh ek expression hai.</li><li><code>System.out.println(grade);</code> — <code>B</code> print hua.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Jab <code>switch</code> ko value return karne wale expression ke roop mein use karte hain, toh agar koi case match na ho toh kya zaroori hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Kuch nahi, <code>null</code> return ho jata hai</button><button type="button" class="check__opt" data-check-opt data-correct="1">Sabhi possible values cover honi chahiye (exhaustiveness, aksar <code>default</code> ke saath)</button><button type="button" class="check__opt" data-check-opt>Runtime par <code>0</code> milta hai</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Expression ko har haal mein ek value deni hoti hai, isliye compiler exhaustiveness check karta hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Classic <code>:</code> switch mein <code>break</code> bhoolna, jisse execution chupchaap agli case mein girkar result kharab kar deti hai.</li><li>Ek hi <code>switch</code> mein <code>:</code> aur <code>-&gt;</code> labels mix karna—compiler turant error de deta hai.</li><li><code>{ ... }</code> switch arm ke andar <code>yield</code> aur <code>return</code> mein confuse hona—switch block arm mein <code>return</code> likhna legal hai, par woh poore enclosing method se bahar nikal deta hai, <code>switch</code> ki value nahi deta.</li><li><code>int</code> ya <code>String</code> par switch expression likhte waqt <code>default</code> chhod dena; <code>default</code> sirf tabhi chhod sakte hain jab selector ki har possible value cover ho (jaise saare <code>enum</code> constants, dono <code>boolean</code> values, saare <code>sealed</code> subtypes, ya total pattern).</li></ul>
+<ul><li>Switch expression ke aakhir me <code>;</code> bhool jana. <code>}</code> ke baad <code>;</code> zaroor lagao.</li><li>Block wale case me <code>yield</code> ki jagah <code>return</code> likhna. Block ka jawab <code>yield</code> se milta hai.</li><li><code>int</code> wale switch me <code>default</code> na lagana. Har value cover honi chahiye, warna compile error.</li><li>Purana <code>:</code> aur naya <code>-&gt;</code> ek hi switch me mix karna.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Arrow switch expressions (<code>case 8 -&gt; &quot;B&quot;</code>) seedha value return karte hain aur kabhi fall through nahi karte.</li><li>Comma-separated labels (<code>case 10, 9 -&gt; &quot;A&quot;</code>) ek arm mein multiple constants match karte hain.</li><li>Multi-statement <code>{ ... }</code> block arm se value return karne ke liye <code>yield</code> use karein.</li><li>Exhaustive <code>enum</code> switches <code>default</code> chhod sakte hain taaki naye constants compile time par pakde jaayein.</li><li>Integer division (<code>86 / 10</code>) <code>8</code> par truncate hota hai, jo <code>case 9</code> ke bajaye <code>case 8</code> se match hota hai.</li></ul>
+<ul><li>Switch expression ek value return karta hai.</li><li><code>-&gt;</code> wale case me fall-through nahi hota. <code>break</code> ki zaroorat nahi.</li><li>Ek case me kai value likh sakte hain: <code>case 10, 9 -&gt;</code>.</li><li>Block wale case me jawab <code>yield</code> se do.</li><li>Saare case cover karo. <code>int</code> par <code>default</code> lagao.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../text-blocks/"><strong>Text blocks</strong></a> — Text blocks (&quot;&quot;&quot;) source code mein multi-line strings saaf rakhte hain aur shared incidental indentation apne aap hata dete hain.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>marks</code> <code>86</code> hai aur switch <code>marks / 10</code> ko <code>case 8 -&gt; &quot;B&quot;</code> ke saath test karta hai. Kya print hoga, aur kya <code>default</code> chalega?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>B</code>. <code>default</code> nahi chalega kyunki arrow arms kabhi fall through nahi kartin.</p></div></details>
-<ol start="2"><li><code>Day.TUE</code> bina <code>default</code> branch ke <code>MON</code> par <code>&quot;rice&quot;</code> aur <code>TUE</code> par <code>&quot;dal&quot;</code> deta hai. Kya print hoga, aur <code>default</code> optional kyun hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p><code>dal</code>. Har <code>Day</code> constant list kiya gaya hai, isliye compiler <code>default</code> ke bina exhaustiveness verify karta hai.</p></div></details>
+<ol><li>Khud try karo: <code>day = 6</code> rakho. Switch se <code>6</code> ya <code>7</code> par <code>&quot;weekend&quot;</code>, warna <code>&quot;weekday&quot;</code> do. Jawab print karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MySwitch.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MySwitch {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try: day 6 hai, isliye weekend aayega</span>
+        <span class="tok-k">int</span> day = <span class="tok-n">6</span>;
+        String type = <span class="tok-k">switch</span> (day) {
+            <span class="tok-k">case</span> <span class="tok-n">6</span>, <span class="tok-n">7</span> -&gt; <span class="tok-s">&quot;weekend&quot;</span>;
+            <span class="tok-k">default</span> -&gt; <span class="tok-s">&quot;weekday&quot;</span>;
+        };
+        System.out.println(type);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>weekend</code></pre></figure>
+<p><code>day</code> ki value <code>6</code> hai, isliye <code>case 6, 7</code> chala aur <code>weekend</code> print hua.</p></div></details>
 <aside class="fix" data-fix data-expected="C" data-why="`int` par switch expression ko har possible value ke liye result dena zaroori hai, isliye `default` branch ke bina compiler error deta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task">Non-exhaustive <code>switch</code> expression ko theek karo taaki baaki scores ke liye <code>C</code> return ho aur <code>C</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>C</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>case 8 -&gt; &quot;B&quot;;</code> ke neeche <code>default -&gt; &quot;C&quot;;</code> branch jodo taaki har <code>int</code> input cover ho jaaye.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixSwitchExhaustive {
   <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
     <span class="tok-k">int</span> marks = <span class="tok-n">72</span>;
@@ -227,12 +256,9 @@
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Arrow form ko break ki zaroorat kyun nahi hoti?</summary><div class="qa__a prose"><p>Har <code>-&gt;</code> arm sirf apna expression ya block execute karti hai aur turant <code>switch</code> se exit ho jaati hai, jisse classic fall-through bugs khatam ho jaate hain.</p></div></details>
-<details class="note qa" id="hi-q2"><summary>yield kis liye use hota hai?</summary><div class="qa__a prose"><p><code>yield</code> switch expression arm ke andar multi-statement <code>{ ... }</code> block se value return karta hai. <code>return</code> enclosing method se bahar nikalta hai, jabki <code>yield</code> <code>switch</code> ka result deta hai.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Switch expression mein default kab chhod sakte hain?</summary><div class="qa__a prose"><p>Jab selector type ki har possible value cover ho jaaye—jaise kisi <code>enum</code> ke sabhi constants, <code>boolean</code> ke <code>true</code>/<code>false</code>, total pattern, ya kisi <code>sealed</code> type ke sabhi permitted subtypes (sealed types ch55 me detail me hai, abhi sirf naam yaad rakho).</p></div></details>
-<details class="note qa" id="hi-q4"><summary>86 ke liye grade A ke bajaye B kyun aata hai?</summary><div class="qa__a prose"><p><code>86 / 10</code> integer division karta hai, jo remainder ko <code>8</code> par truncate karke <code>case 8 -&gt; &quot;B&quot;</code> se match karta hai.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;<code>switch</code> expression khud ek value return karta hai, arrow <code>-&gt;</code> cases mein fall-through nahi hota, aur compiler exhaustiveness check karta hai.&quot;</li><li>&quot;Block case <code>{ ... }</code> se switch ko value dene ke liye <code>yield</code> lagta hai, jabki <code>return</code> seedha poore method se bahar nikal deta hai.&quot;</li><li>&quot;Java 21 mein <code>switch</code> ke andar <code>case null -&gt;</code> likh kar <code>null</code> selector ko bina <code>NullPointerException</code> handle kar sakte hain.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>Switch expression purane switch se kaise alag hai?</summary><div class="qa__a prose"><p>Yeh ek value return karta hai aur <code>-&gt;</code> wale case me fall-through nahi hota, isliye <code>break</code> bhoolne wala bug nahi aata.</p></div></details>
+<details class="note qa" id="hi-q2"><summary><code>yield</code> kab use hota hai?</summary><div class="qa__a prose"><p>Jab case me <code>{ }</code> block ho. Block ke andar switch ka jawab <code>yield</code> se dete hain.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Exhaustiveness kya hai?</summary><div class="qa__a prose"><p>Har possible value ke liye jawab hona chahiye. <code>int</code> par <code>default</code> lagta hai. Enum ke saare value likh do to <code>default</code> nahi chahiye.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../records/"><span>Pichla</span><strong>Records</strong></a><a class="pager__next" href="../text-blocks/"><span>Agla</span><strong>Text blocks</strong></a></nav>
     </div>
@@ -240,7 +266,7 @@
       <p class="kicker"><a href="../">Java Core</a> · Chapter 53 of 68</p>
       <p class="lede">Switch expressions use arrow syntax (-&gt;) and yield to return a single value without classic fall-through bugs.</p>
       <ul class="meta">
-        <li>6 min read</li>
+        <li>5 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=switch">switch</a> <a class="tag" href="../../../search/?tag=yield">yield</a> <a class="tag" href="../../../search/?tag=enum">enum</a></li>
       </ul>
@@ -265,74 +291,62 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-arrow-arms-yield-and-how-javac-checks-completeness">Arrow arms, <code>yield</code>, and how <code>javac</code> checks completeness</a></li><li><a href="#en-classic-switch-vs-arrow-switch-vs-yield">Classic <code>switch</code> vs. arrow <code>switch</code> vs. <code>yield</code></a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Press a button on a vending machine and exactly the chosen item comes out; the items in between do not fall. A switch expression is that machine: one case runs, its value is the result, and there is no falling through into the next case.</p>
-<p>In a classic colon <code>switch</code>, forgetting a single <code>break</code> doesn't cause a compile error—instead, execution silently falls straight into the next <code>case</code> and overwrites your variable. On top of that, you had to declare a mutable temporary variable <em>before</em> the <code>switch</code> and assign it inside every branch. Java 14's switch expressions fix both problems: arrow arms (<code>-&gt;</code>) run one branch and exit immediately, and the <code>switch</code> itself evaluates to a value you can assign directly.</p>
+<p>In the old <code>switch</code>, if you forget <code>break</code>, the code falls into the next case. No error comes either; the value quietly becomes wrong. The new switch expression gives one value and does not fall into the next case at all.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li><code>switch</code> matches one value with many cases. The case that matches, that one runs.</li><li>In <code>if-else</code>, a condition is checked and one path runs.</li><li>Enum means a fixed list of values, like <code>MONDAY</code>, <code>TUESDAY</code>.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>A <strong>switch expression</strong> evaluates a selector and returns a single value using <code>case X -&gt; ...</code> arms.</p>
-<p>Unlike the old colon <code>switch</code> statement, each <code>-&gt;</code> arm executes only its own right-hand side and exits immediately—there is <strong>no fall-through</strong> and no <code>break</code> needed. If a branch needs multiple statements inside <code>{ ... }</code>, you hand back the branch's result with <code>yield</code> (whereas <code>return</code> inside a switch expression block is legal when you want to exit the enclosing method early). Because a switch expression must produce a value in every scenario, the compiler enforces <strong>exhaustiveness</strong>: every possible input must be handled—with <code>default</code> (for <code>int</code> or <code>String</code>), by listing every constant of an <code>enum</code>, or by covering all cases of a <code>boolean</code>, <code>sealed</code> hierarchy, or total pattern.</p>
+<p>A switch expression is that <code>switch</code> which returns one value. Return means giving a value back. In it, <code>-&gt;</code> is put after every case. The case that matches, only that runs. Falling into the next case, which is called fall-through, does not happen in it at all.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-arrow-arms-yield-and-how-javac-checks-completeness"><a href="#en-arrow-arms-yield-and-how-javac-checks-completeness" tabindex="-1">Arrow arms, <code>yield</code>, and how <code>javac</code> checks completeness</a></h3>
-<p>Let's trace how the compiler handles an arrow switch. First, you can group multiple matching labels on one line with commas (<code>case 10, 9 -&gt; &quot;A&quot;;</code>). Next, the entire <code>switch</code> sits on the right-hand side of <code>=</code>, ending with a semicolon <code>;</code> after the closing brace.</p>
-<figure class="code"><figcaption><span>Java</span><button type="button" data-copy>Copy</button></figcaption><pre><code>String grade = <span class="tok-k">switch</span> (marks / <span class="tok-n">10</span>) {
-    <span class="tok-k">case</span> <span class="tok-n">10</span>, <span class="tok-n">9</span> -&gt; <span class="tok-s">&quot;A&quot;</span>;
-    <span class="tok-k">case</span> <span class="tok-n">8</span> -&gt; <span class="tok-s">&quot;B&quot;</span>;
-    <span class="tok-k">default</span> -&gt; { <span class="tok-k">yield</span> <span class="tok-s">&quot;C&quot;</span>; } <span class="tok-c">// yield returns the switch value, not return</span>
-};</code></pre></figure>
-<p>Wait—why does Java have <code>yield</code> instead of reusing <code>return</code>? Because <code>return</code> is legal inside a switch block arm, but it exits the <em>enclosing method</em> altogether, whereas <code>yield</code> only hands a value back from the <code>switch</code> block so the method keeps running. In Java 21+, you can also write <code>case null -&gt;</code> (or <code>case null, default -&gt;</code>) to handle a <code>null</code> selector inside the <code>switch</code> instead of throwing a <code>NullPointerException</code>. Also watch out for two rules: never mix <code>:</code> and <code>-&gt;</code> inside the same <code>switch</code>, and remember that <code>86 / 10</code> is integer division, so <code>javac</code> emits an <code>idiv</code> instruction that truncates <code>8.6</code> to <code>8</code> and jumps to <code>case 8</code>.</p>
-<h3 id="en-classic-switch-vs-arrow-switch-vs-yield"><a href="#en-classic-switch-vs-arrow-switch-vs-yield" tabindex="-1">Classic <code>switch</code> vs. arrow <code>switch</code> vs. <code>yield</code></a></h3>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Arrow switch (<code>-&gt;</code>)</th><th scope="col">Classic switch (<code>:</code>)</th><th scope="col"><code>yield</code> block</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>Single-arm value expression</td><td>Statement with fall-through</td><td>Multi-line expression arm</td></tr><tr><th scope="row">Syntax</th><td><code>case 8 -&gt; &quot;B&quot;</code></td><td><code>case 8: ... break;</code></td><td><code>default -&gt; { yield &quot;C&quot;; }</code></td></tr><tr><th scope="row">Fall-through</th><td>Never</td><td>Yes, if <code>break</code> is missing</td><td>Never</td></tr><tr><th scope="row">Common pitfall</th><td>Missing <code>default</code> on <code>int</code></td><td>Forgetting <code>break</code></td><td>Using <code>return</code> when you meant <code>yield</code></td></tr></tbody></table></div>
-<p>Here's a huge win with <code>enum</code>s: when you list every constant in an <code>enum</code> switch, deliberately <strong>leave out <code>default</code></strong>. Why? Because if a teammate adds a new constant like <code>WED</code> to <code>enum Day</code> six months from now, <code>javac</code> will immediately fail the build at every exhaustive <code>switch (day)</code> that omits <code>default</code> until you explicitly decide what <code>WED</code> should return.</p>
+<p><code>case 10, 9 -&gt; &quot;A&quot;;</code> means: if the value is <code>10</code> or <code>9</code>, the answer is <code>&quot;A&quot;</code>. Many values can be written together in one case.</p>
+<p>Sometimes, if more than one line has to run in a case, make a <code>{ }</code> block. Inside the block, the answer is given with <code>yield</code>. <code>yield &quot;B&quot;;</code> means: the answer of this switch is <code>&quot;B&quot;</code>. Note, <code>yield</code> works only inside a switch block. To come out of a method, <code>return</code> is still there.</p>
+<p>A switch expression has to give a value in every case. So all cases should be covered. This is called exhaustiveness. On an <code>int</code>, <code>default</code> has to be put, because there are very many numbers. On an enum, if you write all enum values, there is no need for <code>default</code>. Tomorrow, if a new enum value is added, the compiler will give an error and you will have to write a new case. This is a good thing; the bug does not hide.</p>
+<p>In one switch, the old <code>:</code> style and the new <code>-&gt;</code> style cannot be mixed. Choose one style.</p>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Why don't arrow cases (<code>case 1 -&gt; &quot;One&quot;;</code>) in a <code>switch</code> expression need <code>break;</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>-&gt;</code> exits the whole method</button><button type="button" class="check__opt" data-check-opt data-correct="1">Arrow cases never fall through to the next branch</button><button type="button" class="check__opt" data-check-opt><code>break</code> is only for loops</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">The <code>-&gt;</code> syntax executes only the matching branch, eliminating accidental fall-through.</span></p></aside>
+<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col">Old switch</th><th scope="col">Switch expression</th></tr></thead><tbody><tr><th scope="row">Gives a value</th><td>No, it only runs code</td><td>Yes, the answer goes into a variable</td></tr><tr><th scope="row"><code>break</code></th><td>It has to be written in every case</td><td>Not needed in a <code>-&gt;</code> case</td></tr><tr><th scope="row">Fall-through</th><td>Happens on forgetting <code>break</code></td><td>Does not happen in a <code>-&gt;</code> case</td></tr><tr><th scope="row">All cases</th><td>The compiler does not check</td><td>An answer for every value is necessary</td></tr></tbody></table></div>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<p>First, map <code>marks</code> to a letter grade using an arrow switch expression and <code>yield</code>.</p>
-<figure class="code code--runnable"><figcaption><span>GradeSwitch.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> GradeSwitch {
+<p>Now look at the full program. From <code>marks / 10</code>, <code>8</code> was made, so <code>case 8</code> ran and <code>yield</code> gave <code>&quot;B&quot;</code>.</p>
+<figure class="code code--runnable"><figcaption><span>SwitchDemo.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> SwitchDemo {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// the arrow form returns one value</span>
+        <span class="tok-c">// switch expression grade ki value deta hai</span>
         <span class="tok-k">int</span> marks = <span class="tok-n">86</span>;
         String grade = <span class="tok-k">switch</span> (marks / <span class="tok-n">10</span>) {
             <span class="tok-k">case</span> <span class="tok-n">10</span>, <span class="tok-n">9</span> -&gt; <span class="tok-s">&quot;A&quot;</span>;
-            <span class="tok-k">case</span> <span class="tok-n">8</span> -&gt; <span class="tok-s">&quot;B&quot;</span>;
-            <span class="tok-k">default</span> -&gt; {
-                <span class="tok-k">yield</span> <span class="tok-s">&quot;C&quot;</span>;
+            <span class="tok-k">case</span> <span class="tok-n">8</span> -&gt; {
+                System.out.println(<span class="tok-s">&quot;grade ban raha hai&quot;</span>);
+                <span class="tok-k">yield</span> <span class="tok-s">&quot;B&quot;</span>;
             }
+            <span class="tok-k">default</span> -&gt; <span class="tok-s">&quot;C&quot;</span>;
         };
         System.out.println(grade);
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>B</code></pre></figure>
-<p>Next, switch exhaustively over all constants of <code>enum Day</code> without a <code>default</code> branch.</p>
-<figure class="code code--runnable"><figcaption><span>DaySwitch.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> DaySwitch {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// every constant is named, so there is no default</span>
-        Day day = Day.TUE;
-        String meal = <span class="tok-k">switch</span> (day) {
-            <span class="tok-k">case</span> MON -&gt; <span class="tok-s">&quot;rice&quot;</span>;
-            <span class="tok-k">case</span> TUE -&gt; <span class="tok-s">&quot;dal&quot;</span>;
-        };
-        System.out.println(meal);
-    }
-}
-
-<span class="tok-k">enum</span> Day { MON, TUE }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>dal</code></pre></figure>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p><code>marks</code> is <code>86</code>. What does <code>marks / 10</code> select, and what is printed?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>It selects <code>8</code> (integer division truncates <code>86 / 10</code> to <code>8</code>) and prints <code>B</code>, without falling through to <code>default</code>.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>grade ban raha hai
+B</code></pre></figure>
+<p>What each line means:</p>
+<ul><li><code>int marks = 86;</code> — marks are kept.</li><li><code>String grade = switch (marks / 10) {</code> — from <code>86 / 10</code>, <code>8</code> was made. The switch will match this <code>8</code> with the cases. The answer will go into <code>grade</code>.</li><li><code>case 10, 9 -&gt; &quot;A&quot;;</code> — if the value were <code>10</code> or <code>9</code>, the answer would be <code>&quot;A&quot;</code>. Here the value is <code>8</code>, so this case did not run.</li><li><code>case 8 -&gt; {</code> — the value <code>8</code> matched; this block ran.</li><li><code>System.out.println(&quot;grade ban raha hai&quot;);</code> — first this line printed.</li><li><code>yield &quot;B&quot;;</code> — the answer of the switch was decided as <code>&quot;B&quot;</code>. <code>&quot;B&quot;</code> went into <code>grade</code>.</li><li><code>default -&gt; &quot;C&quot;;</code> — if no case matched, the answer would be <code>&quot;C&quot;</code>. Here it was not needed.</li><li><code>};</code> — the switch closed. Note, there is a <code>;</code> at the end, because this is an expression.</li><li><code>System.out.println(grade);</code> — <code>B</code> printed.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">When using <code>switch</code> as an expression that returns a value, what does the compiler require?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Nothing; unmatched values return <code>null</code></button><button type="button" class="check__opt" data-check-opt data-correct="1">All possible input values must be covered (exhaustive, usually with <code>default</code>)</button><button type="button" class="check__opt" data-check-opt>Unmatched values return <code>0</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">An expression must always produce a value, so the compiler enforces exhaustiveness.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Forgetting <code>break</code> in a classic <code>:</code> switch, which silently falls through into the next case and corrupts the result.</li><li>Mixing <code>:</code> and <code>-&gt;</code> labels inside the same <code>switch</code>, which the compiler rejects immediately.</li><li>Confusing <code>return</code> with <code>yield</code> inside a <code>{ ... }</code> switch arm—<code>return</code> is legal in a switch block arm, but it exits the enclosing method instead of producing a value for the <code>switch</code> expression.</li><li>Leaving out <code>default</code> when switching over <code>int</code> or <code>String</code> as an expression; <code>default</code> can be omitted only when every possible value of the selector is covered (such as all <code>enum</code> constants, both <code>boolean</code> values, all <code>sealed</code> subtypes, or a total pattern).</li></ul>
+<ul><li>Forgetting the <code>;</code> at the end of a switch expression. After <code>}</code>, put <code>;</code> for sure.</li><li>Writing <code>return</code> in place of <code>yield</code> in a block case. The answer of a block is got from <code>yield</code>.</li><li>Not putting <code>default</code> in an <code>int</code> switch. Every value should be covered, otherwise a compile error.</li><li>Mixing the old <code>:</code> and the new <code>-&gt;</code> in one switch.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li>Arrow switch expressions (<code>case 8 -&gt; &quot;B&quot;</code>) return a value directly and never fall through.</li><li>Comma-separated labels (<code>case 10, 9 -&gt; &quot;A&quot;</code>) match multiple constants in one arm.</li><li>Use <code>yield</code> to return a value from a multi-statement <code>{ ... }</code> block arm.</li><li>Exhaustive <code>enum</code> switches can omit <code>default</code> so new constants are caught at compile time.</li><li>Integer division (<code>86 / 10</code>) truncates to <code>8</code>, matching <code>case 8</code> rather than <code>case 9</code>.</li></ul>
+<ul><li>A switch expression returns one value.</li><li>In a <code>-&gt;</code> case, fall-through does not happen. There is no need for <code>break</code>.</li><li>Many values can be written in one case: <code>case 10, 9 -&gt;</code>.</li><li>In a block case, give the answer with <code>yield</code>.</li><li>Cover all cases. On an <code>int</code>, put <code>default</code>.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../text-blocks/"><strong>Text blocks</strong></a> — Text blocks (&quot;&quot;&quot;) hold multi-line strings cleanly in source code while automatically stripping shared incidental indentation.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li><code>marks</code> is <code>86</code> and the switch tests <code>marks / 10</code> with <code>case 8 -&gt; &quot;B&quot;</code>. What is printed, and does <code>default</code> run?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>B</code>. <code>default</code> does not run because arrow arms never fall through.</p></div></details>
-<ol start="2"><li><code>Day.TUE</code> switches to <code>&quot;rice&quot;</code> on <code>MON</code> and <code>&quot;dal&quot;</code> on <code>TUE</code>, with no <code>default</code> branch. What is printed, and why is <code>default</code> optional?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p><code>dal</code>. Every <code>Day</code> constant is listed, so the compiler verifies exhaustiveness without <code>default</code>.</p></div></details>
+<ol><li>Try it yourself: keep <code>day = 6</code>. With a switch, give <code>&quot;weekend&quot;</code> on <code>6</code> or <code>7</code>, otherwise <code>&quot;weekday&quot;</code>. Print the answer.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MySwitch.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> MySwitch {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try: day 6 hai, isliye weekend aayega</span>
+        <span class="tok-k">int</span> day = <span class="tok-n">6</span>;
+        String type = <span class="tok-k">switch</span> (day) {
+            <span class="tok-k">case</span> <span class="tok-n">6</span>, <span class="tok-n">7</span> -&gt; <span class="tok-s">&quot;weekend&quot;</span>;
+            <span class="tok-k">default</span> -&gt; <span class="tok-s">&quot;weekday&quot;</span>;
+        };
+        System.out.println(type);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>weekend</code></pre></figure>
+<p>The value of <code>day</code> is <code>6</code>, so <code>case 6, 7</code> ran and <code>weekend</code> printed.</p></div></details>
 <aside class="fix" data-fix data-expected="C" data-why="A switch expression over `int` must produce a value on every path, so omitting `default` fails to compile."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Make the non-exhaustive <code>switch</code> expression complete so unmatched scores produce <code>C</code> and <code>C</code> prints.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>C</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Add <code>default -&gt; &quot;C&quot;;</code> after <code>case 8 -&gt; &quot;B&quot;;</code> to cover every remaining <code>int</code> value.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">public</span> <span class="tok-k">class</span> FixSwitchExhaustive {
   <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
     <span class="tok-k">int</span> marks = <span class="tok-n">72</span>;
@@ -344,12 +358,9 @@
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>Why does the arrow form not need break?</summary><div class="qa__a prose"><p>Each <code>-&gt;</code> arm executes only its own expression or block and immediately exits the <code>switch</code>, eliminating classic fall-through bugs.</p></div></details>
-<details class="note qa" id="en-q2"><summary>What is yield used for?</summary><div class="qa__a prose"><p><code>yield</code> returns a value from a multi-statement <code>{ ... }</code> block inside a switch expression arm. Unlike <code>return</code>, which exits the enclosing method, <code>yield</code> produces the result of the <code>switch</code>.</p></div></details>
-<details class="note qa" id="en-q3"><summary>When can you omit default in a switch expression?</summary><div class="qa__a prose"><p>When every possible value of the selector type is covered—such as listing all constants of an <code>enum</code>, both <code>boolean</code> values, a total pattern, or all permitted subtypes of a <code>sealed</code> type (sealed types are covered in detail in ch55—just recognize the name for now).</p></div></details>
-<details class="note qa" id="en-q4"><summary>Why does 86 produce grade B instead of A?</summary><div class="qa__a prose"><p><code>86 / 10</code> performs integer division, which truncates the remainder to <code>8</code> and matches <code>case 8 -&gt; &quot;B&quot;</code>.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;A <code>switch</code> expression produces a value, uses <code>case X -&gt;</code> arrows without fall-through, and must be exhaustive across all inputs.&quot;</li><li>&quot;Inside a multi-line <code>{ ... }</code> arrow block, <code>yield</code> produces the switch expression's value, whereas <code>return</code> exits the enclosing method altogether.&quot;</li><li>&quot;Java 21 switch supports <code>case null -&gt;</code> directly instead of throwing <code>NullPointerException</code> before entering the switch.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>How is a switch expression different from the old switch?</summary><div class="qa__a prose"><p>It returns one value and in a <code>-&gt;</code> case fall-through does not happen, so the bug of forgetting <code>break</code> does not come.</p></div></details>
+<details class="note qa" id="en-q2"><summary>When is <code>yield</code> used?</summary><div class="qa__a prose"><p>When there is a <code>{ }</code> block in a case. Inside the block, the answer of the switch is given with <code>yield</code>.</p></div></details>
+<details class="note qa" id="en-q3"><summary>What is exhaustiveness?</summary><div class="qa__a prose"><p>There should be an answer for every possible value. On an <code>int</code>, <code>default</code> is put. If all enum values are written, <code>default</code> is not needed.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../records/"><span>Previous</span><strong>Records</strong></a><a class="pager__next" href="../text-blocks/"><span>Next</span><strong>Text blocks</strong></a></nav>
     </div>
@@ -378,6 +389,6 @@
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>

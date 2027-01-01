@@ -63,7 +63,7 @@
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/site.css?v=87d0a77b">
+  <link rel="stylesheet" href="../../../assets/site.css?v=22325105">
   
 </head>
 <body>
@@ -119,11 +119,51 @@
     </div>
       <h1><span class="lang-hi">Project: Order book</span><span class="lang-en">Project: Order book</span></h1>
       
+      <section class="chapter-visual"><h2><span class="lang-hi">Pehle dekho, phir padho</span><span class="lang-en">Watch first, then read</span></h2><p class="lede"><span class="lang-hi">Natural order id par hai. Same rakam wale order bhi id se sahi order me aate hain.</span><span class="lang-en">The natural order is on id. Orders with the same amount also come in the right order by id.</span></p><section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker"><span class="lang-hi">Step 1 · Pehle guess karo</span><span class="lang-en">Step 1 · Guess first</span></p>
+        <p class="check__q"><span class="lang-hi">Book me B:40 pehle juda, A:40 baad me. compareTo id par hai. Sort ke baad pehle kaun aayega?</span><span class="lang-en">In the book, B:40 was added first, A:40 later. compareTo is on id. After sorting, who will come first?</span></p>
+        <div class="check__opts lang-hi"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">B, kyunki pehle juda tha</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">A, kyunki id pehle hai</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Dono barabar, order pakka nahi</button></div>
+        <div class="check__opts lang-en"><button type="button" class="check__opt" data-visual-guess-opt="0" data-correct="0">B, because it was added first</button><button type="button" class="check__opt" data-visual-guess-opt="1" data-correct="1">A, because the id is first</button><button type="button" class="check__opt" data-visual-guess-opt="2" data-correct="0">Both equal, order is not fixed</button></div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">compareTo id dekhta hai, rakam nahi. A id B se pehle hai, isliye A pehle aayega, chahe rakam dono ki 40 hai.</span>
+          <span class="lang-en">compareTo sees the id, not the amount. Id A is before B, so A will come first, even though the amount of both is 40.</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p><span class="lang-hi">Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.</span><span class="lang-en">Pick your guess above first — the step-by-step animation and Java code unlock right after.</span></p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="java-project-order-book" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title"><span class="lang-hi">Order Book: Sort Id Se, Rakam Se Nahi</span><span class="lang-en">Order Book: Sort by Id, Not by Amount</span></span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / 5</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play><span class="lang-hi">▶ Play</span><span class="lang-en">▶ Play</span></button>
+          <button type="button" class="tool" data-visual-prev><span class="lang-hi">← Pichhla</span><span class="lang-en">← Prev</span></button>
+          <button type="button" class="tool" data-visual-next><span class="lang-hi">Agla →</span><span class="lang-en">Next →</span></button>
+          <button type="button" class="tool" data-visual-reset><span class="lang-hi">↺ Reset</span><span class="lang-en">↺ Reset</span></button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre"><span class="visual-code__line" data-code-line="1"><span class="visual-code__ln">1</span><code>List&lt;Order&gt; book = <span class="tok-k">new</span> ArrayList&lt;&gt;();</code></span>
+<span class="visual-code__line" data-code-line="2"><span class="visual-code__ln">2</span><code>book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;B&quot;</span>, <span class="tok-n">40</span>));</code></span>
+<span class="visual-code__line" data-code-line="3"><span class="visual-code__ln">3</span><code>book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;A&quot;</span>, <span class="tok-n">40</span>));</code></span>
+<span class="visual-code__line" data-code-line="4"><span class="visual-code__ln">4</span><code>book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;C&quot;</span>, <span class="tok-n">50</span>));</code></span>
+<span class="visual-code__line" data-code-line="5"><span class="visual-code__ln">5</span><code>Collections.sort(book);</code></span>
+<span class="visual-code__line" data-code-line="6"><span class="visual-code__ln">6</span><code><span class="tok-k">for</span> (Order o : book) System.out.println(o);</code></span></pre>
+        </div>
+        <script type="application/json" data-visual-spec>{"slug":"java-project-order-book","kind":"array","steps":[{"line":3,"items":["B:40","A:40"],"active":[0,1],"done":[],"dim":[],"pointers":{"0":"added 1","1":"added 2"},"hi":"Book me B:40 pehle juda, A:40 baad me. Rakam dono ki ek hai.","en":"In the book, B:40 was added first, A:40 later. The amount of both is one."},{"line":4,"items":["B:40","A:40","C:50"],"active":[2],"done":[],"dim":[],"pointers":{"2":"added 3"},"hi":"C:50 juda. Abhi list judne ke order me hai: B, A, C.","en":"C:50 was added. Right now the list is in adding order: B, A, C."},{"line":5,"items":["B:40","A:40","C:50"],"active":[0,1],"done":[],"dim":[2],"pointers":{"0":"id B","1":"id A"},"hi":"Sort B aur A ko compare karta hai. compareTo id dekhta hai: A, B se pehle hai.","en":"Sorting compares B and A. compareTo sees the id: A is before B."},{"line":5,"items":["A:40","B:40","C:50"],"active":[0,1],"done":[2],"dim":[],"pointers":{"0":"id first","1":"id later"},"hi":"A aage aaya, B peeche gaya. Rakam ek hone par bhi order pakka hai, kyunki faisla id se hua.","en":"A came ahead, B went behind. Even when the amount is one, the order is fixed, because the decision was by id."},{"line":6,"items":["A:40","B:40","C:50"],"active":[],"done":[0,1,2],"dim":[],"pointers":{"0":"printed","2":"printed"},"hi":"Output: A:40, phir B:40, phir C:50. Book id order me hai.","en":"Output: A:40, then B:40, then C:50. The book is in id order."}],"custom":""}</script>
+      </section></section>
       <div class="lang-hi">
       <p class="kicker"><a href="../">Java Core</a> · Chapter 37 of 68</p>
       <p class="lede">Order book orders ki list ko id se sort karta hai, total print karta hai, aur map se ek id ka amount deta hai.</p>
       <ul class="meta">
-        <li>8 min read</li>
+        <li>6 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-hi">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=orders">orders</a> <a class="tag" href="../../../search/?tag=comparable">comparable</a></li>
       </ul>
@@ -148,110 +188,126 @@
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a><ol><li><a href="#hi-order-design-karna-aur-compareto-id-par-kyun-hai-rupees-par-kyun-nahi"><code>Order</code> design karna aur <code>compareTo</code> <code>id</code> par kyun hai, <code>rupees</code> par kyun nahi</a></li><li><a href="#hi-arraylistorder-sort-karna-aur-int-mein-total-jodna"><code>ArrayList&lt;Order&gt;</code> sort karna aur <code>int</code> mein total jodna</a></li><li><a href="#hi-hashmapstring-integer-se-fast-lookup-aur-getordefault-ka-jaal"><code>HashMap&lt;String, Integer&gt;</code> se fast lookup aur <code>getOrDefault</code> ka jaal</a></li></ol></li><li><a href="#hi-example">Example</a><ol><li><a href="#hi-sab-mila-kar-order-book-kaise-banta-hai">Sab mila kar order book kaise banta hai</a></li><li><a href="#hi-khud-try-karo">Khud try karo</a></li></ol></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#hi-interview-me-ye-bolo">Interview me ye bolo:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Is page mein</p><ol><li><a href="#hi-why-it-matters">Why it matters</a><ol><li><a href="#hi-pehle-ye-3-baatein">Pehle ye 3 baatein</a></li></ol></li><li><a href="#hi-definition">Definition</a></li><li><a href="#hi-how-it-works">How it works</a></li><li><a href="#hi-example">Example</a></li><li><a href="#hi-common-mistakes">Common mistakes</a></li><li><a href="#hi-summary">Summary</a></li><li><a href="#hi-practice">Practice</a></li><li><a href="#hi-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="hi-why-it-matters"><a href="#hi-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>Dukaan ka khata roll number ke order mein laga ho to receipt saaf banti hai, aur peeche index dekh kar kisi ek naam ka hisaab turant mil jaata hai. Order book bhi waisa hi khata hai: sorted list receipt ke liye, aur <code>HashMap</code> ek order ki keemat turant dhoondhne ke liye.</p>
-<p>Socho ek busy counter hai jahan log orders bolte ja rahe hain: <code>B 40</code>, <code>A 25</code>, <code>C 15</code>. Agar aap inhe bas ek list mein daalte raho, to receipt <code>id</code> ke order (<code>A</code>, <code>B</code>, <code>C</code>) mein print nahi hogi. Haath se doosri list maintain karna error-prone hai, aur har baar jab koi pooche &quot;Bhai, <code>B</code> kitne ka tha?&quot; to poori list scan karna time waste hai.</p>
-<p>Yeh mini-project generics, <code>Comparable</code>, <code>ArrayList</code>, aur <code>HashMap</code> ko ek saath laata hai: ek chhoti immutable <code>Order</code> class, receipt ke liye ek sorted list, aur turant lookup ke liye ek map.</p>
+<p>Order book me order id ke order me dikhne chahiye. Kul rakam bhi chahiye. Aur ek id ki rakam turant milni chahiye, poori list ghumaye bina. Is project me <code>Comparable</code>, list aur map teeno ka kaam hai.</p>
+<h3 id="hi-pehle-ye-3-baatein"><a href="#hi-pehle-ye-3-baatein" tabindex="-1">Pehle ye 3 baatein</a></h3>
+<ul><li><code>Comparable</code> class ke andar ka natural order hai. <code>compareTo</code> negative, <code>0</code> ya positive deta hai.</li><li><code>Collections.sort(list)</code> list ko natural order me karta hai.</li><li>Map me key se value milti hai. <code>containsKey</code> batata hai key hai ya nahi.</li></ul>
 <h2 id="hi-definition"><a href="#hi-definition" tabindex="-1">Definition</a></h2>
-<p>Yahan <strong>order book</strong> do cheezon ka combo hai: ek <code>ArrayList&lt;Order&gt;</code> jo saare orders rakhti hai aur unhe natural order (<code>id</code>) se sort karti hai, aur ek <code>HashMap&lt;String, Integer&gt;</code> jo bina list scan kiye ek <code>id</code> ka price turant deta hai.</p>
-<p>Har <code>Order</code> mein ek <code>final String id</code> aur ek <code>final int rupees</code> hota hai. <code>B 40</code>, <code>A 25</code>, aur <code>C 15</code> dene par sort unhe <code>A 25</code>, <code>B 40</code>, <code>C 15</code> banata hai, aur ek loop total <code>80</code> nikal deta hai.</p>
+<p>Order book orders ki ek list hai jo id se sorted rehti hai. Har order ki ek id aur ek rakam hai. Saath me ek map hai jo id se rakam turant deta hai. Total saari rakam ka jod hai.</p>
 <h2 id="hi-how-it-works"><a href="#hi-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="hi-order-design-karna-aur-compareto-id-par-kyun-hai-rupees-par-kyun-nahi"><a href="#hi-order-design-karna-aur-compareto-id-par-kyun-hai-rupees-par-kyun-nahi" tabindex="-1"><code>Order</code> design karna aur <code>compareTo</code> <code>id</code> par kyun hai, <code>rupees</code> par kyun nahi</a></h3>
-<p><code>Order</code> <code>Comparable&lt;Order&gt;</code> implement karta hai aur iske <code>id</code> wa <code>rupees</code> dono <code>final</code> hain. Dhyan do humne <code>Comparable&lt;Order&gt;</code> likha hai (raw <code>Comparable</code> nahi), taaki <code>compareTo(Order other)</code> seedha <code>Order</code> le, <code>Object</code> se cast na karna pade.</p>
-<p>Par <code>compareTo</code> <code>rupees</code> ke bajay <code>id.compareTo(other.id)</code> kyun return karta hai? Socho agar do alag-alag tickets dono <code>40</code> rupaye ke hon. Agar <code>compareTo</code> <code>rupees</code> compare karega, to woh dono alag orders ke liye <code>0</code> de dega—aur agar aapne kabhi inhe <code>TreeSet</code> mein daala, to doosra order &quot;duplicate&quot; maan kar gayab ho jayega! <code>id</code> par compare karna har ticket ki asli pehchan se match karta hai, aur kyunki <code>id</code> ek <code>String</code> hai, <code>String.compareTo</code> humein sahi negative, zero, ya positive value de deta hai.</p>
-<h3 id="hi-arraylistorder-sort-karna-aur-int-mein-total-jodna"><a href="#hi-arraylistorder-sort-karna-aur-int-mein-total-jodna" tabindex="-1"><code>ArrayList&lt;Order&gt;</code> sort karna aur <code>int</code> mein total jodna</a></h3>
-<p>Hum orders ko <code>ArrayList&lt;Order&gt;</code> mein daalte hain (<code>B</code>, <code>A</code>, <code>C</code>) aur <code>Collections.sort(book)</code> call karte hain. Yeh usi list ko <code>Order.compareTo</code> ke hisab se <code>A, B, C</code> mein sort kar deta hai. Phir ek <code>for-each</code> loop har line print karta hai aur <code>order.rupees()</code> ko <code>int total = 0</code> mein jodta hai.</p>
-<p><code>Integer</code> ke bajay primitive <code>int total</code> kyun? Kyunki total hamesha <code>0</code> se shuru hota hai aur kabhi <code>null</code> nahi hota—<code>Integer</code> rakhne par unboxing mein <code>NullPointerException</code> ka khatra rehta hai. Saath hi <code>ArrayList</code> yahan <code>Arrays.asList</code> (jo size lock kar deta hai taaki chautha order <code>add</code> na ho sake) aur <code>LinkedList</code> (bina fayde ke extra node memory) dono se behtar hai.</p>
-<h3 id="hi-hashmapstring-integer-se-fast-lookup-aur-getordefault-ka-jaal"><a href="#hi-hashmapstring-integer-se-fast-lookup-aur-getordefault-ka-jaal" tabindex="-1"><code>HashMap&lt;String, Integer&gt;</code> se fast lookup aur <code>getOrDefault</code> ka jaal</a></h3>
-<p>Jab koi pooche &quot;<code>B</code> ka price kya tha?&quot;, to list par loop chalana slow hai. <code>HashMap&lt;String, Integer&gt;</code> <code>id -&gt; rupees</code> store karta hai taaki <code>book.get(&quot;B&quot;)</code> expected constant time mein <code>40</code> de de.</p>
-<p>Ab yahan ek catch hai: agar koi <code>&quot;Z&quot;</code> pooch le jo kabhi order hi nahi hua, to <code>book.get(&quot;Z&quot;)</code> <code>null</code> dega. Agar aapne us <code>null</code> ko seedha primitive <code>int</code> mein daala, to Java unbox karte hi <code>NullPointerException</code> se crash ho jayega. <code>book.getOrDefault(&quot;Z&quot;, 0)</code> missing ID ko safely <code>0</code> bana deta hai. Aur kyunki is book par sirf ek thread kaam kar raha hai, plain <code>HashMap</code> kaafi hai—<code>ConcurrentHashMap</code> multi-threaded code ke liye bachao.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>ArrayList&lt;Order&gt;</code></th><th scope="col"><code>HashMap&lt;String, Integer&gt;</code></th></tr></thead><tbody><tr><th scope="row">Kya rakhta hai</th><td>Saare orders, <code>id</code> ke order mein</td><td>Har <code>id</code> ka ek rupee amount</td></tr><tr><th scope="row">Core operations</th><td><code>book.add(...)</code> aur <code>Collections.sort(book)</code></td><td><code>book.put(id, rupees)</code> aur <code>getOrDefault</code></td></tr><tr><th scope="row">Kab kaam aata hai</th><td>Poori receipt aur total print karne ke liye</td><td>Ek <code>id</code> ka turant <code>O(1)</code> lookup</td></tr><tr><th scope="row">Common pitfall</th><td><code>Collections.sort</code> se pehle print karna</td><td>Missing <code>&quot;Z&quot;</code> par <code>get</code> ko seedha unbox karna</td></tr></tbody></table></div>
-<p>Receipt ke liye sorted list use karo, aur single-ID lookup ke liye map.</p>
+<p>Har cheez ka kaam alag hai:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Cheez</th><th scope="col">Kaam</th></tr></thead><tbody><tr><th scope="row"><code>Order implements Comparable&lt;Order&gt;</code></th><td>Natural order id se, kyunki book id order me dikhti hai</td></tr><tr><th scope="row"><code>List&lt;Order&gt; book</code></th><td>Saare order, sort karke print karne ke liye</td></tr><tr><th scope="row"><code>Map&lt;String, Integer&gt; byId</code></th><td>Id do, rakam turant mile</td></tr><tr><th scope="row"><code>long total</code></th><td>Kul rakam, badi ginti ke liye</td></tr></tbody></table></div>
+<p>Sochne wali baatein:</p>
+<ul><li>Natural order id par rakho, rakam par nahi. Rakam se sort karna ho toh woh alag <code>Comparator</code> ka kaam hai. Dono niyam ghulne se book ka order bigad jata hai.</li><li>Total ke liye <code>long</code> use karo. <code>int</code> ki limit hoti hai. Bahut order hon toh total <code>int</code> se bahar nikal kar galat ho jayega. <code>long</code> bahut badi ginti rakhta hai.</li><li>Id na mile toh chup chaap <code>0</code> mat do. <code>0</code> rakam wala asli order bhi ho sakta hai. Galat id aur <code>0</code> wala order alag dikhna chahiye. Isliye pehle <code>containsKey</code> se check karo, ya <code>getOrDefault(id, -1)</code> jaisa alag nishan rakho.</li><li>Asli trading wali order book me sabse achha price upar chahiye hota hai. Wahan <code>PriorityQueue</code> kaam aata hai, jo sabse upar wala order turant deta hai. Is chhote project me sorted list kaafi hai.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Order Book mein BUY aur SELL orders ko best price ke hisaab se turant top par rakhne ke liye kaunsa collection fit baithta hai?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>HashSet</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>PriorityQueue</code> (custom <code>Comparator</code> ke saath)</button><button type="button" class="check__opt" data-check-opt><code>Stack</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>PriorityQueue</code> heap ke zariye highest-priority order ko <code>O(log n)</code> insert aur <code>O(1)</code> peek deta hai.</span></p></aside>
 <h2 id="hi-example"><a href="#hi-example" tabindex="-1">Example</a></h2>
-<h3 id="hi-sab-mila-kar-order-book-kaise-banta-hai"><a href="#hi-sab-mila-kar-order-book-kaise-banta-hai" tabindex="-1">Sab mila kar order book kaise banta hai</a></h3>
-<p>Is chapter ko ek chhoti order desk ke do kaam samjho:</p>
-<ol><li><strong><code>OrderBook</code> (receipt ledger):</strong> har <code>Order</code> ko <code>ArrayList</code> mein rakhta hai, <code>Comparable</code> se <code>id</code> order mein sort karta hai, aur ek pass mein total nikalta hai.</li><li><strong>Lookup index (<code>HashMap</code>):</strong> unhi orders ko <code>id -&gt; rupees</code> map mein daalta hai taaki <em>&quot;order Z kitne ka tha?&quot;</em> <code>getOrDefault(&quot;Z&quot;, 0)</code> se seedha <code>O(1)</code> mein mile bina list scan kiye.</li></ol>
-<p>Pehle <code>B</code>, <code>A</code>, aur <code>C</code> add karo, <code>id</code> se sort karo, aur ek hi pass mein total nikalo. Run karne se pehle output guess karo.</p>
+<p>Ab poora program dekho. Order id se sort hue, total bana, aur id se rakam mili.</p>
 <figure class="code code--runnable"><figcaption><span>OrderBook.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> OrderBook {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// sort by id, then total the rupees once each</span>
-        ArrayList&lt;Order&gt; book = <span class="tok-k">new</span> ArrayList&lt;Order&gt;();
-        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;B&quot;</span>, <span class="tok-n">40</span>));
-        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;A&quot;</span>, <span class="tok-n">25</span>));
-        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;C&quot;</span>, <span class="tok-n">15</span>));
-        Collections.sort(book);
-        <span class="tok-k">int</span> total = <span class="tok-n">0</span>;
-        <span class="tok-k">for</span> (Order order : book) {
-            total = total + order.rupees();
-            System.out.println(order.id() + <span class="tok-s">&quot; &quot;</span> + order.rupees());
-        }
-        System.out.println(total);
-    }
-}
+<span class="tok-k">import</span> java.util.HashMap;
+<span class="tok-k">import</span> java.util.List;
+<span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">class</span> Order <span class="tok-k">implements</span> Comparable&lt;Order&gt; {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String id;
-    <span class="tok-k">private</span> <span class="tok-k">final</span> <span class="tok-k">int</span> rupees;
+    <span class="tok-k">final</span> String id;
+    <span class="tok-k">final</span> <span class="tok-k">int</span> rupees;
 
     Order(String id, <span class="tok-k">int</span> rupees) {
         <span class="tok-k">this</span>.id = id;
         <span class="tok-k">this</span>.rupees = rupees;
     }
 
-    String id() {
-        <span class="tok-k">return</span> id;
-    }
-
-    <span class="tok-k">int</span> rupees() {
-        <span class="tok-k">return</span> rupees;
-    }
-
+    <span class="tok-a">@Override</span>
     <span class="tok-k">public</span> <span class="tok-k">int</span> compareTo(Order other) {
-        <span class="tok-k">return</span> id.compareTo(other.id);
+        <span class="tok-k">return</span> <span class="tok-k">this</span>.id.compareTo(other.id);
     }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A 25
-B 40
-C 15
-80</code></pre></figure>
-<p>Bhale hi <code>B</code> pehle add hua tha, <code>Collections.sort(book)</code> <code>Order.compareTo</code> chala kar <code>A</code>, <code>B</code>, <code>C</code> order mein laga deta hai, aur <code>25 + 40 + 15 = 80</code>. Dhyan rahe ki sort original list ko hi badal deta hai—agar bolne wala order bhi chahiye, to copy sort karo.</p>
-<p>Agle program mein bina list scan kiye ek ID ka price dekhte hain.</p>
-<figure class="code code--runnable"><figcaption><span>FindOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> FindOrder {
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">public</span> String toString() {
+        <span class="tok-k">return</span> id + <span class="tok-s">&quot;:&quot;</span> + rupees;
+    }
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> OrderBook {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// a missing id is 0, not a crash</span>
-        HashMap&lt;String, Integer&gt; book = <span class="tok-k">new</span> HashMap&lt;String, Integer&gt;();
-        book.put(<span class="tok-s">&quot;A&quot;</span>, <span class="tok-n">25</span>);
-        book.put(<span class="tok-s">&quot;B&quot;</span>, <span class="tok-n">40</span>);
-        System.out.println(book.get(<span class="tok-s">&quot;B&quot;</span>));
-        System.out.println(book.getOrDefault(<span class="tok-s">&quot;Z&quot;</span>, <span class="tok-n">0</span>));
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        List&lt;Order&gt; book = <span class="tok-k">new</span> ArrayList&lt;&gt;();
+        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;B&quot;</span>, <span class="tok-n">40</span>));
+        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;A&quot;</span>, <span class="tok-n">30</span>));
+        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;C&quot;</span>, <span class="tok-n">50</span>));
+        Collections.sort(book);
+        <span class="tok-k">long</span> total = <span class="tok-n">0</span>;
+        Map&lt;String, Integer&gt; byId = <span class="tok-k">new</span> HashMap&lt;&gt;();
+        <span class="tok-k">for</span> (Order order : book) {
+            System.out.println(order);
+            total += order.rupees;
+            byId.put(order.id, order.rupees);
+        }
+        System.out.println(<span class="tok-s">&quot;Total: &quot;</span> + total);
+        System.out.println(<span class="tok-s">&quot;B=&quot;</span> + byId.getOrDefault(<span class="tok-s">&quot;B&quot;</span>, -<span class="tok-n">1</span>));
+        System.out.println(byId.containsKey(<span class="tok-s">&quot;Z&quot;</span>));
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
-0</code></pre></figure>
-<p><code>B</code> map mein hai isliye <code>get(&quot;B&quot;)</code> <code>40</code> deta hai, jabki <code>&quot;Z&quot;</code> nahi hai isliye <code>getOrDefault(&quot;Z&quot;, 0)</code> <code>null</code> ke bajay <code>0</code> deta hai.</p>
-<h3 id="hi-khud-try-karo"><a href="#hi-khud-try-karo" tabindex="-1">Khud try karo</a></h3>
-<p>Teen amounts <code>25</code>, <code>40</code>, aur <code>15</code> hain, aur koi ID repeat nahi hui. Agar aap <code>Collections.sort(book)</code> bhool jao to total kya aayega?</p>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>Phir bhi <code>80</code>. Jod order par depend nahi karta, bas printed lines badal kar <code>B 40</code>, <code>A 25</code>, <code>C 15</code> ho jayengi. Duplicate ID hone par total badh jaata, isliye real counters par unique IDs ke liye <code>add</code> se pehle <code>HashSet</code> check karte hain.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A:30
+B:40
+C:50
+Total: 120
+B=40
+false</code></pre></figure>
+<p>Har line ka matlab:</p>
+<ul><li><code>import java.util.ArrayList;</code> — <code>ArrayList</code> class mangayi.</li><li><code>import java.util.Collections;</code> — <code>Collections</code> class mangayi, sort ke liye.</li><li><code>import java.util.HashMap;</code> — <code>HashMap</code> class mangayi.</li><li><code>import java.util.List;</code> — <code>List</code> mangaya.</li><li><code>import java.util.Map;</code> — <code>Map</code> mangaya.</li><li><code>class Order implements Comparable&lt;Order&gt; {</code> — <code>Order</code> apna natural order khud batayega.</li><li><code>final String id; final int rupees;</code> — har order ki id aur rakam. <code>final</code> hai, badlegi nahi.</li><li><code>Order(String id, int rupees) { ... }</code> — constructor id aur rakam set karta hai.</li><li><code>public int compareTo(Order other) { return this.id.compareTo(other.id); }</code> — sort id se hoga. <code>A</code> pehle, <code>B</code> baad me.</li><li><code>public String toString() { return id + &quot;:&quot; + rupees; }</code> — print par <code>A:30</code> jaisa text milega.</li><li><code>List&lt;Order&gt; book = new ArrayList&lt;&gt;();</code> — khali order list bani.</li><li><code>book.add(new Order(&quot;B&quot;, 40));</code> — <code>B</code> order juda, rakam <code>40</code>.</li><li><code>book.add(new Order(&quot;A&quot;, 30));</code> — <code>A</code> order juda, rakam <code>30</code>.</li><li><code>book.add(new Order(&quot;C&quot;, 50));</code> — <code>C</code> order juda, rakam <code>50</code>.</li><li><code>Collections.sort(book);</code> — list id order me ho gayi: <code>A, B, C</code>.</li><li><code>long total = 0;</code> — total <code>0</code> se shuru. <code>long</code> hai, taaki badi rakam bhi aa jaye.</li><li><code>Map&lt;String, Integer&gt; byId = new HashMap&lt;&gt;();</code> — id se rakam dhundhne wala khali map bana.</li><li><code>for (Order order : book) {</code> — har order ek-ek karke <code>order</code> me aayega, sorted order me.</li><li><code>System.out.println(order);</code> — <code>A:30</code>, phir <code>B:40</code>, phir <code>C:50</code> print hua.</li><li><code>total += order.rupees;</code> — rakam total me judi. Pehle <code>30</code>, phir <code>70</code>, phir <code>120</code>.</li><li><code>byId.put(order.id, order.rupees);</code> — map me id ke saamne rakam rakhi gayi.</li><li><code>System.out.println(&quot;Total: &quot; + total);</code> — <code>Total: 120</code> print hua.</li><li><code>System.out.println(&quot;B=&quot; + byId.getOrDefault(&quot;B&quot;, -1));</code> — <code>B</code> ki rakam <code>40</code> mili, isliye <code>B=40</code> print hua. Id na milti toh <code>-1</code> aata.</li><li><code>System.out.println(byId.containsKey(&quot;Z&quot;));</code> — <code>Z</code> id map me nahi hai, isliye <code>false</code> print hua.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Turant check</p><p class="check__q">Order Book mein <code>Order</code> class par <code>Comparable</code> ya <code>Comparator</code> kyun lagate hain?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>Orders ko file mein save karne ke liye</button><button type="button" class="check__opt" data-check-opt data-correct="1">Price aur time priority ke hisaab se orders sort/match karne ke liye</button><button type="button" class="check__opt" data-check-opt>Orders ko duplicate karne ke liye</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">Matching engine ko hamesha sabse acha price (aur tie par pehla timestamp) top par chahiye hota hai.</span></p></aside>
 <h2 id="hi-common-mistakes"><a href="#hi-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li><code>Collections.sort(book)</code> call karne se pehle print kar dena, jisse receipt bolne wale order mein print hoti hai.</li><li><code>id</code> ke bajay <code>rupees</code> par <code>compareTo</code> likh dena, jisse same price wale do alag orders barabar maan liye jaate hain.</li><li>Missing key par <code>map.get(&quot;Z&quot;)</code> ko bina <code>null</code> check ya <code>getOrDefault</code> ke seedha <code>int</code> mein assign karna.</li><li><code>&lt;Order&gt;</code> hata kar raw <code>ArrayList</code> likhna, jisse compile-time type safety band ho jaati hai.</li><li>Single-threaded order book ke liye <code>ConcurrentHashMap</code> ya <code>Hashtable</code> laga dena.</li></ul>
+<ul><li><code>compareTo</code> rakam par rakhna, jabki book id order me dikhni hai. Same rakam wale order barabar mane jayenge aur order bigdega.</li><li>Total ke liye <code>int</code> use karna. Bahut order hon toh total limit paar karke galat ho jayega. <code>long</code> use karo.</li><li>Id na milne par chup chaap <code>0</code> dena. Galat id chhup jayegi. <code>containsKey</code> check karo ya <code>-1</code> jaisa nishan rakho.</li><li>Id ki rakam ke liye har baar poori list ghumana. Map se turant milti hai.</li></ul>
 <h2 id="hi-summary"><a href="#hi-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>Order</code> mein <code>final</code> <code>id</code> aur <code>rupees</code> hote hain aur yeh <code>id</code> par <code>Comparable&lt;Order&gt;</code> implement karta hai.</li><li><code>ArrayList&lt;Order&gt;</code> aur <code>Collections.sort(book)</code> saare orders ko <code>id</code> order mein file karte hain.</li><li>Ek loop mein primitive <code>int total = 0</code> mein jodna <code>null</code> unboxing bugs se bachata hai aur <code>80</code> deta hai.</li><li><code>HashMap&lt;String, Integer&gt;</code> <code>get</code> se ek <code>id</code> ka jawab deta hai aur <code>getOrDefault</code> missing key par <code>0</code> deta hai.</li><li>Single-threaded code ke liye plain <code>HashMap</code> kaafi hai; concurrent maps multi-threaded access ke liye rakho.</li></ul>
+<ul><li><code>Order</code> ka natural order id se hai. Rakam wala order alag <code>Comparator</code> ka kaam hai.</li><li>List sort karke print hoti hai.</li><li>Map id se rakam turant deta hai.</li><li>Total ke liye <code>long</code> safe hai.</li><li>Missing id ko <code>0</code> se mat chhupao.</li></ul>
 
 <p class="next-pointer">Agla chapter: <a href="../enums/"><strong>Enums</strong></a> — Enum named constants ka ek fixed set define karta hai, jahan har constant ek singleton instance hota hai jo fields aur methods rakh sakta hai.</p><h2 id="hi-practice"><a href="#hi-practice" tabindex="-1">Practice</a></h2>
-<ol><li>Orders B 40, A 25, aur C 15 hain. <code>Collections.sort</code> ke baad printed lines kya hain, aur total kya hai?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>A 25, B 40, C 15, phir 80. <code>compareTo</code> ids order karta hai aur amounts ek-ek baar judte hain. Sort bhoolne se lines ka order badalta hai, total nahi.</p></div></details>
-<ol start="2"><li>Map mein A 25 aur B 40 hain. <code>get(&quot;B&quot;)</code> aur <code>getOrDefault(&quot;Z&quot;, 0)</code> kya print karte hain?</li></ol>
-<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><p>40 aur 0. <code>B</code> maujood hai, jabki <code>Z</code> missing hai—<code>get(&quot;Z&quot;)</code> <code>null</code> deta, jabki <code>getOrDefault</code> bina unboxing crash ke <code>0</code> return karta hai.</p></div></details>
+<ol><li>Khud try karo: upar wali <code>Order</code> class use karo. List me <code>Y</code> rakam <code>20</code> aur <code>X</code> rakam <code>10</code> dalo. Sort karke dono order print karo, phir total print karo.</li></ol>
+<details class="note answer"><summary>Jawab dikhao</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyOrderBook.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<span class="tok-k">import</span> java.util.Collections;
+<span class="tok-k">import</span> java.util.List;
+
+<span class="tok-k">class</span> Order <span class="tok-k">implements</span> Comparable&lt;Order&gt; {
+    <span class="tok-k">final</span> String id;
+    <span class="tok-k">final</span> <span class="tok-k">int</span> rupees;
+
+    Order(String id, <span class="tok-k">int</span> rupees) {
+        <span class="tok-k">this</span>.id = id;
+        <span class="tok-k">this</span>.rupees = rupees;
+    }
+
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">public</span> <span class="tok-k">int</span> compareTo(Order other) {
+        <span class="tok-k">return</span> <span class="tok-k">this</span>.id.compareTo(other.id);
+    }
+
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">public</span> String toString() {
+        <span class="tok-k">return</span> id + <span class="tok-s">&quot;:&quot;</span> + rupees;
+    }
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyOrderBook {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        List&lt;Order&gt; book = <span class="tok-k">new</span> ArrayList&lt;&gt;();
+        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;Y&quot;</span>, <span class="tok-n">20</span>));
+        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;X&quot;</span>, <span class="tok-n">10</span>));
+        Collections.sort(book);
+        <span class="tok-k">long</span> total = <span class="tok-n">0</span>;
+        <span class="tok-k">for</span> (Order order : book) {
+            System.out.println(order);
+            total += order.rupees;
+        }
+        System.out.println(<span class="tok-s">&quot;Total: &quot;</span> + total);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>X:10
+Y:20
+Total: 30</code></pre></figure>
+<p>Sort id se hua, isliye <code>X</code> pehle aaya chahe woh baad me juda tha. Total <code>10 + 20 = 30</code> hai.</p></div></details>
 <aside class="fix" data-fix data-expected="[A:40, B:40]" data-why="`rupees` compare karne par same price ke `B` aur `A` equal (`0`) maane jaate hain aur `B` pehle reh jaata hai, jabki `id.compareTo` unhein ID order mein sort karta hai."><p class="fix__kicker">Toota code theek karo</p><p class="fix__task"><code>Order.compareTo</code> ko <code>rupees</code> ke bajay <code>id</code> par compare karne ke liye theek karo taaki <code>[A:40, B:40]</code> print ho.</p><div class="fix__expected"><span class="fix__expected-label">Sahi output</span><code>[A:40, B:40]</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Hint dikhao</button><p class="fix__hint" data-fix-hint-body hidden><code>compareTo</code> ke andar <code>Integer.compare(this.rupees, other.rupees)</code> ki jagah <code>this.id.compareTo(other.id)</code> return karo.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Chalao</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Badlo</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 <span class="tok-k">import</span> java.util.List;
@@ -278,13 +334,9 @@ C 15
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="hi-interview-q-and-a"><a href="#hi-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="hi-q1"><summary>Book sirf map kyun nahi, <code>ArrayList</code> kyun hai?</summary><div class="qa__a prose"><p>Receipt ko har order sorted <code>id</code> order mein print karna hai. <code>HashMap</code> ek <code>id</code> jaldi dhoondh leta hai par sorted print order guarantee nahi karta. <code>ArrayList</code> rakhne se <code>Collections.sort</code> <code>Order.compareTo</code> use karke <code>A</code>, <code>B</code>, <code>C</code> order mein laga deta hai, aur map fast lookup sambhalta hai.</p></div></details>
-<details class="note qa" id="hi-q2"><summary><code>compareTo</code> kya use karta hai, rupaye kyun nahi?</summary><div class="qa__a prose"><p>Yeh <code>id</code> compare karta hai. Do alag orders ki keemat <code>40</code> ho sakti hai—agar <code>compareTo</code> <code>rupees</code> use karega, to dono ke liye <code>0</code> dega, jo <code>equals</code> se match nahi karega aur <code>TreeSet</code> mein ek order gayab ho jayega. Kyunki <code>id</code> <code>String</code> hai, <code>id.compareTo(other.id)</code> seedha kaam karta hai.</p></div></details>
-<details class="note qa" id="hi-q3"><summary>Total <code>Integer</code> ke bajay <code>int</code> kyun hai?</summary><div class="qa__a prose"><p>Jod <code>0</code> se shuru hota hai aur kabhi <code>null</code> nahi hota. <code>Integer</code> rakhne par agar woh kabhi <code>null</code> ho (jaise kisi <code>Integer</code> field ki default value) to unboxing mein <code>NullPointerException</code> aa sakta hai (uninitialized local variable to compile hi nahi hota). Map values <code>Integer</code> isliye hain kyunki generics sirf objects lete hain, aur missing key par <code>getOrDefault</code> unbox crash se bachata hai.</p></div></details>
-<details class="note qa" id="hi-q4"><summary>Is file mein generics kya hain?</summary><div class="qa__a prose"><p><code>ArrayList&lt;Order&gt;</code>, <code>HashMap&lt;String, Integer&gt;</code>, aur <code>Comparable&lt;Order&gt;</code>. Har type argument compiler ko compile time par galti pakadne deta hai aur manual casts hatata hai.</p></div></details>
-<details class="note qa" id="hi-q5"><summary>Duplicate id total par kya asar daalti hai?</summary><div class="qa__a prose"><p><code>ArrayList</code> duplicates allow karti hai, isliye <code>Collections.sort</code> dono ko bagal mein rakhta hai aur loop dono amounts jod deta hai. Agar duplicate IDs rokni hon, to <code>add</code> se pehle seen IDs ka <code>HashSet&lt;String&gt;</code> check karo.</p></div></details>
-<h3 id="hi-interview-me-ye-bolo"><a href="#hi-interview-me-ye-bolo" tabindex="-1">Interview me ye bolo:</a></h3>
-<ul><li>&quot;Raw collections ke bajay <code>List&lt;Order&gt;</code> aur <code>Map&lt;String, Integer&gt;</code> jaise typed generics rakhne se type mismatches compile time par hi pakde jaate hain (raw types ya unchecked casts se runtime par <code>ClassCastException</code> ab bhi aa sakta hai).&quot;</li><li>&quot;Per-customer ya per-item totals jodne ke liye <code>getOrDefault</code> ya <code>merge</code> code ko chhota aur bug-free banata hai.&quot;</li><li>&quot;Original order history bachane ke liye sort hamesha copy list par chalana chahiye.&quot;</li></ul></div>
+<details class="note qa" id="hi-q1"><summary>Is project me <code>Comparable</code>, list aur map kyun teeno hain?</summary><div class="qa__a prose"><p><code>Comparable</code> book ka id order tay karta hai. List saare order sort karke dikhati hai. Map ek id ki rakam turant deta hai, bina list ghumaye.</p></div></details>
+<details class="note qa" id="hi-q2"><summary>Natural order rakam par kyun nahi rakha?</summary><div class="qa__a prose"><p>Book id order me dikhni hai. Rakam se sort alag kaam hai, woh <code>Comparator</code> se hoga. Dono niyam ek jagah ghulne se order bigadta hai.</p></div></details>
+<details class="note qa" id="hi-q3"><summary>Total ke liye <code>long</code> kyun?</summary><div class="qa__a prose"><p><code>int</code> ki limit hoti hai. Bahut order ki rakam jodne par total limit paar karke galat ho sakta hai. <code>long</code> bahut badi ginti rakhta hai.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../generics/"><span>Pichla</span><strong>Generics</strong></a><a class="pager__next" href="../enums/"><span>Agla</span><strong>Enums</strong></a></nav>
     </div>
@@ -292,7 +344,7 @@ C 15
       <p class="kicker"><a href="../">Java Core</a> · Chapter 37 of 68</p>
       <p class="lede">An order book sorts a list of orders by id, prints a total, and answers one id from a map.</p>
       <ul class="meta">
-        <li>7 min read</li>
+        <li>6 min read</li>
         <li><button type="button" class="tool interview-toggle" data-interview-toggle aria-pressed="false" aria-controls="interview-panel-en">Interview Mode</button></li>
         <li><a class="tag" href="../../../search/?tag=project">project</a> <a class="tag" href="../../../search/?tag=orders">orders</a> <a class="tag" href="../../../search/?tag=comparable">comparable</a></li>
       </ul>
@@ -317,110 +369,126 @@ C 15
         </div>
       </div>
     </section>
-      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a><ol><li><a href="#en-designing-order-and-why-compareto-uses-id-not-rupees">Designing <code>Order</code> and why <code>compareTo</code> uses <code>id</code>, not <code>rupees</code></a></li><li><a href="#en-sorting-the-arraylistorder-and-summing-with-int">Sorting the <code>ArrayList&lt;Order&gt;</code> and summing with <code>int</code></a></li><li><a href="#en-fast-lookup-with-hashmapstring-integer-and-the-getordefault-trap">Fast lookup with <code>HashMap&lt;String, Integer&gt;</code> and the <code>getOrDefault</code> trap</a></li></ol></li><li><a href="#en-example">Example</a><ol><li><a href="#en-how-both-programs-fit-together">How both programs fit together</a></li><li><a href="#en-try-it-yourself">Try it yourself</a></li></ol></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a><ol><li><a href="#en-say-this-in-the-interview">Say this in the interview:</a></li></ol></li></ol></nav>
+      <nav class="toc" aria-label="Table of contents"><p class="toc__label">Contents</p><ol><li><a href="#en-why-it-matters">Why it matters</a><ol><li><a href="#en-first-these-3-things">First, these 3 things</a></li></ol></li><li><a href="#en-definition">Definition</a></li><li><a href="#en-how-it-works">How it works</a></li><li><a href="#en-example">Example</a></li><li><a href="#en-common-mistakes">Common mistakes</a></li><li><a href="#en-summary">Summary</a></li><li><a href="#en-practice">Practice</a></li><li><a href="#en-interview-q-and-a">Interview Q&amp;A</a></li></ol></nav>
       <div class="prose"><h2 id="en-why-it-matters"><a href="#en-why-it-matters" tabindex="-1">Why it matters</a></h2>
-<p>When a shop ledger is arranged in roll-number order, receipts come out clean, and an index at the back finds one name's account instantly. The order book is that ledger: a sorted list for the receipt, and a <code>HashMap</code> to look up one order's price at once.</p>
-<p>Picture a busy counter where orders are shouted out as <code>B 40</code>, <code>A 25</code>, <code>C 15</code>. If you just append them to a list, you cannot print a clean receipt ordered by ID (<code>A</code>, <code>B</code>, <code>C</code>). Keeping a second list by hand drifts out of sync, and scanning the list every time someone asks &quot;Wait, how much was <code>B</code>?&quot; wastes work.</p>
-<p>This mini-project brings generics, <code>Comparable</code>, <code>ArrayList</code>, and <code>HashMap</code> together into one clean pattern: a small immutable <code>Order</code> type, one sorted list for the receipt, and one map for instant ID lookups.</p>
+<p>In an order book, orders should show in id order. The total amount is also needed. And the amount of one id should be found at once, without scanning the whole list. In this project, <code>Comparable</code>, list, and map all have work.</p>
+<h3 id="en-first-these-3-things"><a href="#en-first-these-3-things" tabindex="-1">First, these 3 things</a></h3>
+<ul><li><code>Comparable</code> is the natural order inside the class. <code>compareTo</code> gives negative, <code>0</code>, or positive.</li><li><code>Collections.sort(list)</code> puts a list in natural order.</li><li>In a map, the value is found from the key. <code>containsKey</code> tells whether the key is there or not.</li></ul>
 <h2 id="en-definition"><a href="#en-definition" tabindex="-1">Definition</a></h2>
-<p>An <strong>order book</strong> here combines an <code>ArrayList&lt;Order&gt;</code> that stores every order and sorts them by their natural order (<code>id</code>), with a <code>HashMap&lt;String, Integer&gt;</code> that answers single-ID price lookups without scanning the list.</p>
-<p>Each <code>Order</code> holds a <code>final String id</code> and a <code>final int rupees</code>. Given <code>B 40</code>, <code>A 25</code>, and <code>C 15</code>, sorting orders them as <code>A 25</code>, <code>B 40</code>, <code>C 15</code>, and one pass totals <code>80</code>.</p>
+<p>An order book is a list of orders that stays sorted by id. Every order has an id and an amount. Along with it is a map that gives the amount from the id at once. The total is the sum of all amounts.</p>
 <h2 id="en-how-it-works"><a href="#en-how-it-works" tabindex="-1">How it works</a></h2>
-<h3 id="en-designing-order-and-why-compareto-uses-id-not-rupees"><a href="#en-designing-order-and-why-compareto-uses-id-not-rupees" tabindex="-1">Designing <code>Order</code> and why <code>compareTo</code> uses <code>id</code>, not <code>rupees</code></a></h3>
-<p><code>Order</code> implements <code>Comparable&lt;Order&gt;</code> with <code>final</code> fields for <code>id</code> and <code>rupees</code>. Notice we write <code>Comparable&lt;Order&gt;</code> (not raw <code>Comparable</code>), so <code>compareTo(Order other)</code> takes an <code>Order</code> directly without casting from <code>Object</code>.</p>
-<p>Why does <code>compareTo</code> return <code>id.compareTo(other.id)</code> instead of comparing <code>rupees</code>? Think about what happens if two different tickets both cost <code>40</code> rupees. If <code>compareTo</code> compared <code>rupees</code>, it would return <code>0</code> for two distinct orders—and if you ever put those orders into a <code>TreeSet</code>, the second order would silently disappear as a &quot;duplicate.&quot; Comparing <code>id</code> matches the natural identity of the ticket, and because <code>id</code> is a <code>String</code>, <code>String.compareTo</code> already returns the negative, zero, or positive integer we need.</p>
-<h3 id="en-sorting-the-arraylistorder-and-summing-with-int"><a href="#en-sorting-the-arraylistorder-and-summing-with-int" tabindex="-1">Sorting the <code>ArrayList&lt;Order&gt;</code> and summing with <code>int</code></a></h3>
-<p>We store the orders in an <code>ArrayList&lt;Order&gt;</code>, add <code>B</code>, <code>A</code>, and <code>C</code>, and call <code>Collections.sort(book)</code>. That sorts the list in place using <code>Order.compareTo</code>. One <code>for-each</code> loop then prints each line and adds <code>order.rupees()</code> into <code>int total = 0</code>.</p>
-<p>Why <code>int total</code> instead of <code>Integer total</code>? Because the total is always a number starting at <code>0</code>—using <code>Integer</code> invites accidental <code>null</code> unboxing crashes. Also notice why <code>ArrayList</code> fits better than <code>Arrays.asList</code> (which freezes the list size so you cannot <code>add</code> a fourth order) or <code>LinkedList</code> (extra node overhead with no benefit here).</p>
-<h3 id="en-fast-lookup-with-hashmapstring-integer-and-the-getordefault-trap"><a href="#en-fast-lookup-with-hashmapstring-integer-and-the-getordefault-trap" tabindex="-1">Fast lookup with <code>HashMap&lt;String, Integer&gt;</code> and the <code>getOrDefault</code> trap</a></h3>
-<p>When someone asks &quot;what was the price of <code>B</code>?&quot;, walking the list takes linear time. A <code>HashMap&lt;String, Integer&gt;</code> stores <code>id -&gt; rupees</code> so <code>book.get(&quot;B&quot;)</code> returns <code>40</code> in expected constant time.</p>
-<p>Here is the catch: what if someone asks for <code>&quot;Z&quot;</code>, which was never ordered? <code>book.get(&quot;Z&quot;)</code> returns <code>null</code>. If you assign that directly to a primitive <code>int</code>, Java tries to unbox <code>null</code> and throws <code>NullPointerException</code>. Using <code>book.getOrDefault(&quot;Z&quot;, 0)</code> turns a missing ID into <code>0</code> safely. And since a single thread owns this book, <code>HashMap</code> is all you need—save <code>ConcurrentHashMap</code> for real multi-threaded workloads.</p>
-<div class="table-wrap"><table><thead><tr><td aria-hidden="true"></td><th scope="col"><code>ArrayList&lt;Order&gt;</code></th><th scope="col"><code>HashMap&lt;String, Integer&gt;</code></th></tr></thead><tbody><tr><th scope="row">What it stores</th><td>Every order, sorted by <code>id</code></td><td>One rupee amount per <code>id</code></td></tr><tr><th scope="row">Core operations</th><td><code>book.add(...)</code> and <code>Collections.sort(book)</code></td><td><code>book.put(id, rupees)</code> and <code>getOrDefault</code></td></tr><tr><th scope="row">Best used for</th><td>Printing the full receipt and total</td><td>Answering a single <code>id</code> in <code>O(1)</code> expected time</td></tr><tr><th scope="row">Common pitfall</th><td>Printing before calling <code>Collections.sort</code></td><td>Unboxing <code>book.get(&quot;Z&quot;)</code> when <code>&quot;Z&quot;</code> is missing</td></tr></tbody></table></div>
-<p>Print the receipt from the sorted list, and answer single-ID lookups from the map.</p>
+<p>Every thing's work is different:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Thing</th><th scope="col">Work</th></tr></thead><tbody><tr><th scope="row"><code>Order implements Comparable&lt;Order&gt;</code></th><td>Natural order by id, because the book shows in id order</td></tr><tr><th scope="row"><code>List&lt;Order&gt; book</code></th><td>All orders, to sort and print</td></tr><tr><th scope="row"><code>Map&lt;String, Integer&gt; byId</code></th><td>Give the id, get the amount at once</td></tr><tr><th scope="row"><code>long total</code></th><td>Total amount, for a big count</td></tr></tbody></table></div>
+<p>Things to think:</p>
+<ul><li>Keep the natural order on id, not on amount. If sorting by amount is needed, that is the work of a separate <code>Comparator</code>. On mixing both rules, the book's order spoils.</li><li>Use <code>long</code> for the total. <code>int</code> has a limit. If there are many orders, the total will go out of <code>int</code> and become wrong. <code>long</code> keeps a very big count.</li><li>If the id is not found, do not quietly give <code>0</code>. A real order with <code>0</code> amount can also be there. A wrong id and a <code>0</code> order should look different. So first check with <code>containsKey</code>, or keep a different mark like <code>getOrDefault(id, -1)</code>.</li><li>In a real trading order book, the best price is needed on top. There <code>PriorityQueue</code> is of use, which gives the topmost order at once. In this small project, a sorted list is enough.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">In an Order Book, which collection keeps the best-priced BUY or SELL order at the top?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt><code>HashSet</code></button><button type="button" class="check__opt" data-check-opt data-correct="1"><code>PriorityQueue</code> (with a <code>Comparator</code>)</button><button type="button" class="check__opt" data-check-opt><code>Stack</code></button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why"><code>PriorityQueue</code> maintains heap order for <code>O(1)</code> peek of the best order and <code>O(log n)</code> insertion.</span></p></aside>
 <h2 id="en-example"><a href="#en-example" tabindex="-1">Example</a></h2>
-<h3 id="en-how-both-programs-fit-together"><a href="#en-how-both-programs-fit-together" tabindex="-1">How both programs fit together</a></h3>
-<p>Think of this chapter as one mini order desk with two jobs:</p>
-<ol><li><strong><code>OrderBook</code> (the ledger):</strong> stores every <code>Order</code> in an <code>ArrayList</code>, sorts them by <code>id</code> using <code>Comparable</code>, and totals the rupees once in a single pass.</li><li><strong>The lookup index (<code>HashMap</code>):</strong> takes those exact same orders and maps <code>id -&gt; rupees</code> so answering <em>&quot;what did order Z cost?&quot;</em> takes <code>O(1)</code> time with <code>getOrDefault(&quot;Z&quot;, 0)</code> instead of scanning the list.</li></ol>
-<p>First, add <code>B</code>, <code>A</code>, and <code>C</code>, sort by <code>id</code>, and total the rupees in one pass. Trace the output before running.</p>
+<p>Now see the full program. Orders sorted by id, the total was made, and the amount was found from the id.</p>
 <figure class="code code--runnable"><figcaption><span>OrderBook.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
-
-<span class="tok-k">public</span> <span class="tok-k">class</span> OrderBook {
-    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// sort by id, then total the rupees once each</span>
-        ArrayList&lt;Order&gt; book = <span class="tok-k">new</span> ArrayList&lt;Order&gt;();
-        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;B&quot;</span>, <span class="tok-n">40</span>));
-        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;A&quot;</span>, <span class="tok-n">25</span>));
-        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;C&quot;</span>, <span class="tok-n">15</span>));
-        Collections.sort(book);
-        <span class="tok-k">int</span> total = <span class="tok-n">0</span>;
-        <span class="tok-k">for</span> (Order order : book) {
-            total = total + order.rupees();
-            System.out.println(order.id() + <span class="tok-s">&quot; &quot;</span> + order.rupees());
-        }
-        System.out.println(total);
-    }
-}
+<span class="tok-k">import</span> java.util.HashMap;
+<span class="tok-k">import</span> java.util.List;
+<span class="tok-k">import</span> java.util.Map;
 
 <span class="tok-k">class</span> Order <span class="tok-k">implements</span> Comparable&lt;Order&gt; {
-    <span class="tok-k">private</span> <span class="tok-k">final</span> String id;
-    <span class="tok-k">private</span> <span class="tok-k">final</span> <span class="tok-k">int</span> rupees;
+    <span class="tok-k">final</span> String id;
+    <span class="tok-k">final</span> <span class="tok-k">int</span> rupees;
 
     Order(String id, <span class="tok-k">int</span> rupees) {
         <span class="tok-k">this</span>.id = id;
         <span class="tok-k">this</span>.rupees = rupees;
     }
 
-    String id() {
-        <span class="tok-k">return</span> id;
-    }
-
-    <span class="tok-k">int</span> rupees() {
-        <span class="tok-k">return</span> rupees;
-    }
-
+    <span class="tok-a">@Override</span>
     <span class="tok-k">public</span> <span class="tok-k">int</span> compareTo(Order other) {
-        <span class="tok-k">return</span> id.compareTo(other.id);
+        <span class="tok-k">return</span> <span class="tok-k">this</span>.id.compareTo(other.id);
     }
-}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A 25
-B 40
-C 15
-80</code></pre></figure>
-<p>Even though <code>B</code> was added first, <code>Collections.sort(book)</code> uses <code>Order.compareTo</code> to place <code>A</code> first, then <code>B</code>, then <code>C</code>, and <code>25 + 40 + 15 = 80</code>. Note that sorting mutates <code>book</code> in place—if you also need the original call-out order, sort a copy.</p>
-<p>Next, look up a single ID without scanning the list.</p>
-<figure class="code code--runnable"><figcaption><span>FindOrder.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.HashMap;
 
-<span class="tok-k">public</span> <span class="tok-k">class</span> FindOrder {
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">public</span> String toString() {
+        <span class="tok-k">return</span> id + <span class="tok-s">&quot;:&quot;</span> + rupees;
+    }
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> OrderBook {
     <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
-        <span class="tok-c">// a missing id is 0, not a crash</span>
-        HashMap&lt;String, Integer&gt; book = <span class="tok-k">new</span> HashMap&lt;String, Integer&gt;();
-        book.put(<span class="tok-s">&quot;A&quot;</span>, <span class="tok-n">25</span>);
-        book.put(<span class="tok-s">&quot;B&quot;</span>, <span class="tok-n">40</span>);
-        System.out.println(book.get(<span class="tok-s">&quot;B&quot;</span>));
-        System.out.println(book.getOrDefault(<span class="tok-s">&quot;Z&quot;</span>, <span class="tok-n">0</span>));
+        <span class="tok-c">// chhota program, output neeche hai</span>
+        List&lt;Order&gt; book = <span class="tok-k">new</span> ArrayList&lt;&gt;();
+        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;B&quot;</span>, <span class="tok-n">40</span>));
+        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;A&quot;</span>, <span class="tok-n">30</span>));
+        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;C&quot;</span>, <span class="tok-n">50</span>));
+        Collections.sort(book);
+        <span class="tok-k">long</span> total = <span class="tok-n">0</span>;
+        Map&lt;String, Integer&gt; byId = <span class="tok-k">new</span> HashMap&lt;&gt;();
+        <span class="tok-k">for</span> (Order order : book) {
+            System.out.println(order);
+            total += order.rupees;
+            byId.put(order.id, order.rupees);
+        }
+        System.out.println(<span class="tok-s">&quot;Total: &quot;</span> + total);
+        System.out.println(<span class="tok-s">&quot;B=&quot;</span> + byId.getOrDefault(<span class="tok-s">&quot;B&quot;</span>, -<span class="tok-n">1</span>));
+        System.out.println(byId.containsKey(<span class="tok-s">&quot;Z&quot;</span>));
     }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
-<p><strong>Expected output</strong></p>
-<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>40
-0</code></pre></figure>
-<p><code>B</code> is in the map so <code>get(&quot;B&quot;)</code> returns <code>40</code>, while <code>&quot;Z&quot;</code> is absent so <code>getOrDefault(&quot;Z&quot;, 0)</code> returns <code>0</code> instead of <code>null</code>.</p>
-<h3 id="en-try-it-yourself"><a href="#en-try-it-yourself" tabindex="-1">Try it yourself</a></h3>
-<p>The three amounts are <code>25</code>, <code>40</code>, and <code>15</code>, and no ID repeats. What is the total if you forget <code>Collections.sort(book)</code>?</p>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>Still <code>80</code>. Addition does not depend on order, so only the printed lines change (<code>B 40</code>, <code>A 25</code>, <code>C 15</code> instead of <code>A 25</code>, <code>B 40</code>, <code>C 15</code>). A duplicate ID would inflate the total, which is why real order desks check a <code>HashSet</code> before <code>add</code> if IDs must be unique.</p></div></details>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>A:30
+B:40
+C:50
+Total: 120
+B=40
+false</code></pre></figure>
+<p>Meaning of every line:</p>
+<ul><li><code>import java.util.ArrayList;</code> — the <code>ArrayList</code> class is brought in.</li><li><code>import java.util.Collections;</code> — the <code>Collections</code> class is brought in, for sorting.</li><li><code>import java.util.HashMap;</code> — the <code>HashMap</code> class is brought in.</li><li><code>import java.util.List;</code> — <code>List</code> is brought in.</li><li><code>import java.util.Map;</code> — <code>Map</code> is brought in.</li><li><code>class Order implements Comparable&lt;Order&gt; {</code> — <code>Order</code> will tell its own natural order itself.</li><li><code>final String id; final int rupees;</code> — every order's id and amount. They are <code>final</code>; they will not change.</li><li><code>Order(String id, int rupees) { ... }</code> — the constructor sets id and amount.</li><li><code>public int compareTo(Order other) { return this.id.compareTo(other.id); }</code> — sorting will be by id. <code>A</code> first, <code>B</code> later.</li><li><code>public String toString() { return id + &quot;:&quot; + rupees; }</code> — on print, text like <code>A:30</code> will be found.</li><li><code>List&lt;Order&gt; book = new ArrayList&lt;&gt;();</code> — an empty order list is made.</li><li><code>book.add(new Order(&quot;B&quot;, 40));</code> — the <code>B</code> order is added, amount <code>40</code>.</li><li><code>book.add(new Order(&quot;A&quot;, 30));</code> — the <code>A</code> order is added, amount <code>30</code>.</li><li><code>book.add(new Order(&quot;C&quot;, 50));</code> — the <code>C</code> order is added, amount <code>50</code>.</li><li><code>Collections.sort(book);</code> — the list came into id order: <code>A, B, C</code>.</li><li><code>long total = 0;</code> — the total starts from <code>0</code>. It is <code>long</code>, so a big amount can also come.</li><li><code>Map&lt;String, Integer&gt; byId = new HashMap&lt;&gt;();</code> — an empty map to find amount from id is made.</li><li><code>for (Order order : book) {</code> — every order will come one by one into <code>order</code>, in sorted order.</li><li><code>System.out.println(order);</code> — <code>A:30</code>, then <code>B:40</code>, then <code>C:50</code> is printed.</li><li><code>total += order.rupees;</code> — the amount is added to the total. First <code>30</code>, then <code>70</code>, then <code>120</code>.</li><li><code>byId.put(order.id, order.rupees);</code> — the amount is kept in front of the id in the map.</li><li><code>System.out.println(&quot;Total: &quot; + total);</code> — <code>Total: 120</code> is printed.</li><li><code>System.out.println(&quot;B=&quot; + byId.getOrDefault(&quot;B&quot;, -1));</code> — the amount of <code>B</code>, <code>40</code>, is found, so <code>B=40</code> is printed. If the id were not found, <code>-1</code> would come.</li><li><code>System.out.println(byId.containsKey(&quot;Z&quot;));</code> — the <code>Z</code> id is not in the map, so <code>false</code> is printed.</li></ul>
 <aside class="check" data-check><p class="check__kicker">Quick check</p><p class="check__q">Why does the Order Book define a <code>Comparator</code> (or <code>Comparable</code>) on <code>Order</code>?</p><div class="check__opts"><button type="button" class="check__opt" data-check-opt>To serialize orders to disk</button><button type="button" class="check__opt" data-check-opt data-correct="1">To rank orders by price and timestamp priority for matching</button><button type="button" class="check__opt" data-check-opt>To duplicate orders automatically</button></div><p class="check__fb" data-check-fb hidden aria-live="polite"><strong class="check__verdict" data-check-verdict></strong> <span class="check__why">The matching engine must always pick the best price first and break ties by arrival time.</span></p></aside>
 <h2 id="en-common-mistakes"><a href="#en-common-mistakes" tabindex="-1">Common mistakes</a></h2>
-<ul><li>Printing the <code>ArrayList</code> before calling <code>Collections.sort(book)</code>, which leaves the receipt in call-out order.</li><li>Implementing <code>compareTo</code> on <code>rupees</code> instead of <code>id</code>, causing two different orders with the same price to compare as equal.</li><li>Assigning <code>map.get(&quot;Z&quot;)</code> straight to a primitive <code>int</code> without checking for <code>null</code> or using <code>getOrDefault</code>.</li><li>Dropping <code>&lt;Order&gt;</code> and using a raw <code>ArrayList</code>, which disables compile-time type safety.</li><li>Reaching for <code>ConcurrentHashMap</code> or <code>Hashtable</code> when only one thread touches the order book.</li></ul>
+<ul><li>Keeping <code>compareTo</code> on amount, while the book has to show in id order. Orders with the same amount will be taken as equal and the order will spoil.</li><li>Using <code>int</code> for the total. If there are many orders, the total will cross the limit and become wrong. Use <code>long</code>.</li><li>Quietly giving <code>0</code> when the id is not found. The wrong id will hide. Check <code>containsKey</code> or keep a mark like <code>-1</code>.</li><li>Scanning the whole list every time for an id's amount. It is found at once from a map.</li></ul>
 <h2 id="en-summary"><a href="#en-summary" tabindex="-1">Summary</a></h2>
-<ul><li><code>Order</code> holds <code>final</code> <code>id</code> and <code>rupees</code> fields and implements <code>Comparable&lt;Order&gt;</code> on <code>id</code>.</li><li><code>ArrayList&lt;Order&gt;</code> plus <code>Collections.sort(book)</code> files every order in <code>id</code> order for printing.</li><li>Summing into a primitive <code>int total = 0</code> in one loop avoids <code>null</code> unboxing bugs and computes <code>80</code>.</li><li><code>HashMap&lt;String, Integer&gt;</code> answers single-ID lookups with <code>get</code>, and <code>getOrDefault</code> safely handles missing keys.</li><li>Use plain <code>HashMap</code> for single-threaded code and save concurrent maps for multi-threaded access.</li></ul>
+<ul><li>The natural order of <code>Order</code> is by id. Amount order is the work of a separate <code>Comparator</code>.</li><li>The list is sorted and printed.</li><li>The map gives the amount from the id at once.</li><li><code>long</code> is safe for the total.</li><li>Do not hide a missing id with <code>0</code>.</li></ul>
 
 <p class="next-pointer">Next chapter: <a href="../enums/"><strong>Enums</strong></a> — An enum defines a fixed set of named constants, where each constant is a singleton instance that can hold fields and methods.</p><h2 id="en-practice"><a href="#en-practice" tabindex="-1">Practice</a></h2>
-<ol><li>The orders are B 40, A 25, and C 15. What are the printed lines after <code>Collections.sort</code>, and what is the total?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>A 25, B 40, C 15, then 80. <code>compareTo</code> orders the ids, and the amounts are added once each. Forgetting the sort changes the line order, not the total.</p></div></details>
-<ol start="2"><li>The map has A 25 and B 40. What do <code>get(&quot;B&quot;)</code> and <code>getOrDefault(&quot;Z&quot;, 0)</code> print?</li></ol>
-<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><p>40 and 0. <code>B</code> is present, while <code>Z</code> is missing—<code>get(&quot;Z&quot;)</code> would return <code>null</code>, whereas <code>getOrDefault</code> returns <code>0</code> without risking an unboxing crash.</p></div></details>
+<ol><li>Try yourself: use the <code>Order</code> class above. Put <code>Y</code> amount <code>20</code> and <code>X</code> amount <code>10</code> in a list. Sort and print both orders, then print the total.</li></ol>
+<details class="note answer"><summary>Show answer</summary><div class="answer__body prose"><figure class="code code--runnable"><figcaption><span>MyOrderBook.java</span><span class="code__lang">Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
+<span class="tok-k">import</span> java.util.Collections;
+<span class="tok-k">import</span> java.util.List;
+
+<span class="tok-k">class</span> Order <span class="tok-k">implements</span> Comparable&lt;Order&gt; {
+    <span class="tok-k">final</span> String id;
+    <span class="tok-k">final</span> <span class="tok-k">int</span> rupees;
+
+    Order(String id, <span class="tok-k">int</span> rupees) {
+        <span class="tok-k">this</span>.id = id;
+        <span class="tok-k">this</span>.rupees = rupees;
+    }
+
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">public</span> <span class="tok-k">int</span> compareTo(Order other) {
+        <span class="tok-k">return</span> <span class="tok-k">this</span>.id.compareTo(other.id);
+    }
+
+    <span class="tok-a">@Override</span>
+    <span class="tok-k">public</span> String toString() {
+        <span class="tok-k">return</span> id + <span class="tok-s">&quot;:&quot;</span> + rupees;
+    }
+}
+
+<span class="tok-k">public</span> <span class="tok-k">class</span> MyOrderBook {
+    <span class="tok-k">public</span> <span class="tok-k">static</span> <span class="tok-k">void</span> main(String[] args) {
+        <span class="tok-c">// khud try wala program</span>
+        List&lt;Order&gt; book = <span class="tok-k">new</span> ArrayList&lt;&gt;();
+        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;Y&quot;</span>, <span class="tok-n">20</span>));
+        book.add(<span class="tok-k">new</span> Order(<span class="tok-s">&quot;X&quot;</span>, <span class="tok-n">10</span>));
+        Collections.sort(book);
+        <span class="tok-k">long</span> total = <span class="tok-n">0</span>;
+        <span class="tok-k">for</span> (Order order : book) {
+            System.out.println(order);
+            total += order.rupees;
+        }
+        System.out.println(<span class="tok-s">&quot;Total: &quot;</span> + total);
+    }
+}</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure>
+<figure class="code code--out"><figcaption><span>Output</span><button type="button" data-copy>Copy</button></figcaption><pre><code>X:10
+Y:20
+Total: 30</code></pre></figure>
+<p>Sorting happened by id, so <code>X</code> came first even though it was added later. The total is <code>10 + 20 = 30</code>.</p></div></details>
 <aside class="fix" data-fix data-expected="[A:40, B:40]" data-why="Comparing `rupees` treats same-priced orders `B` and `A` as equal (`0`) and leaves `B` first, whereas `id.compareTo` orders tickets alphabetically by ID."><p class="fix__kicker">Fix the broken code</p><p class="fix__task">Fix <code>Order.compareTo</code> to sort by <code>id</code> instead of <code>rupees</code> so the book prints <code>[A:40, B:40]</code>.</p><div class="fix__expected"><span class="fix__expected-label">Expected output</span><code>[A:40, B:40]</code></div><div class="fix__hint-wrap"><button type="button" class="fix__hint-btn" data-fix-hint aria-expanded="false">Show hint</button><p class="fix__hint" data-fix-hint-body hidden>Replace <code>Integer.compare(this.rupees, other.rupees)</code> with <code>this.id.compareTo(other.id)</code> inside <code>compareTo</code>.</p></div><figure class="code code--runnable"><figcaption><span>Java</span><div class="code__actions"><button type="button" class="code__btn code__run" data-run>Run</button><button type="button" class="code__btn code__edit" data-edit aria-pressed="false">Edit</button><button type="button" data-copy>Copy</button></div></figcaption><pre><code><span class="tok-k">import</span> java.util.ArrayList;
 <span class="tok-k">import</span> java.util.Collections;
 <span class="tok-k">import</span> java.util.List;
@@ -447,13 +515,9 @@ C 15
   }
 }</code></pre><div class="code__result" data-run-output hidden aria-live="polite"></div></figure><div class="fix__verdict" data-fix-verdict hidden aria-live="polite"></div></aside>
 <h2 id="en-interview-q-and-a"><a href="#en-interview-q-and-a" tabindex="-1">Interview Q&amp;A</a></h2>
-<details class="note qa" id="en-q1"><summary>Why is the book an <code>ArrayList</code>, not only a map?</summary><div class="qa__a prose"><p>The receipt has to print every order in sorted <code>id</code> order. A <code>HashMap</code> answers one <code>id</code> quickly but does not keep sorted order. Keeping the <code>ArrayList</code> lets <code>Collections.sort</code> order <code>A</code>, <code>B</code>, <code>C</code> using <code>Order.compareTo</code>, while the map handles fast single-key lookups.</p></div></details>
-<details class="note qa" id="en-q2"><summary>What does <code>compareTo</code> use, and why not the rupees?</summary><div class="qa__a prose"><p>It compares <code>id</code>. Two distinct orders can both cost <code>40</code> rupees—if <code>compareTo</code> used <code>rupees</code>, it would return <code>0</code> for both, which disagrees with <code>equals</code> and causes a <code>TreeSet</code> to drop one of them. Since <code>id</code> is a <code>String</code>, <code>id.compareTo(other.id)</code> handles the comparison directly.</p></div></details>
-<details class="note qa" id="en-q3"><summary>Why is <code>total</code> an <code>int</code> instead of <code>Integer</code>?</summary><div class="qa__a prose"><p>The sum starts at <code>0</code> and is never <code>null</code>. Using <code>Integer</code> risks a <code>NullPointerException</code> on unboxing if it is ever <code>null</code> (for example, an <code>Integer</code> field before assignment; an uninitialized local variable won't even compile). Map values are <code>Integer</code> because generics require objects, which is why <code>getOrDefault</code> is safer than unboxing <code>get</code> on a missing key.</p></div></details>
-<details class="note qa" id="en-q4"><summary>What are the generics in this file?</summary><div class="qa__a prose"><p><code>ArrayList&lt;Order&gt;</code>, <code>HashMap&lt;String, Integer&gt;</code>, and <code>Comparable&lt;Order&gt;</code>. Each type argument lets the compiler catch mismatches at compile time and eliminates manual casts.</p></div></details>
-<details class="note qa" id="en-q5"><summary>What does a duplicate id do to the total?</summary><div class="qa__a prose"><p><code>ArrayList</code> allows duplicates, so <code>Collections.sort</code> places both orders side by side and the loop adds both amounts. If duplicate IDs should be rejected, check a <code>HashSet&lt;String&gt;</code> of seen IDs before calling <code>add</code>.</p></div></details>
-<h3 id="en-say-this-in-the-interview"><a href="#en-say-this-in-the-interview" tabindex="-1">Say this in the interview:</a></h3>
-<ul><li>&quot;Model line items with strongly typed generics like <code>List&lt;Order&gt;</code> and <code>Map&lt;String, Integer&gt;</code> so type mismatches are caught at compile time (raw types or unchecked casts can still cause <code>ClassCastException</code> at runtime).&quot;</li><li>&quot;Aggregate per-key totals concisely with <code>totals.merge(item, qty, Integer::sum)</code> or <code>getOrDefault</code>.&quot;</li><li>&quot;Sort a copy of the list when producing a ranked view so the original arrival log stays intact.&quot;</li></ul></div>
+<details class="note qa" id="en-q1"><summary>Why are <code>Comparable</code>, list, and map all there in this project?</summary><div class="qa__a prose"><p><code>Comparable</code> fixes the book's id order. The list sorts and shows all orders. The map gives one id's amount at once, without scanning the list.</p></div></details>
+<details class="note qa" id="en-q2"><summary>Why is the natural order not kept on amount?</summary><div class="qa__a prose"><p>The book has to show in id order. Sorting by amount is different work; that will happen with a <code>Comparator</code>. On mixing both rules in one place, the order spoils.</p></div></details>
+<details class="note qa" id="en-q3"><summary>Why <code>long</code> for the total?</summary><div class="qa__a prose"><p><code>int</code> has a limit. On adding the amount of many orders, the total can cross the limit and become wrong. <code>long</code> keeps a very big count.</p></div></details></div>
       <div class="read-end" data-read-end aria-hidden="true"></div>
       <nav class="pager" aria-label="Adjacent pages"><a class="pager__prev" href="../generics/"><span>Previous</span><strong>Generics</strong></a><a class="pager__next" href="../enums/"><span>Next</span><strong>Enums</strong></a></nav>
     </div>
@@ -482,6 +546,6 @@ C 15
       <p><a href="../../../../">Portfolio</a> · <a href="../../../blog/feed.xml">RSS</a></p>
     </div>
   </footer>
-  <script src="../../../assets/site.js?v=a62b688a" defer></script>
+  <script src="../../../assets/site.js?v=44610002" defer></script>
 </body>
 </html>
