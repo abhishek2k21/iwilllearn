@@ -6,6 +6,13 @@ import { ANALYTICS_CONFIG, COMMUNITY_URL, CONTENT, JAVA_KEYWORDS, MONTHS, ROOT, 
 import { esc, parseBlocks, parseFrontMatter } from "./markdown.mjs";
 import { resolveCodeRef } from "./code-ref.mjs";
 import { VISUALS } from "./visuals.mjs";
+import { CHAPTER_VISUALS_A } from "./chapter-visuals-a.mjs";
+import { CHAPTER_VISUALS_B } from "./chapter-visuals-b.mjs";
+import { CHAPTER_VISUALS_C } from "./chapter-visuals-c.mjs";
+import { CHAPTER_VISUALS_D } from "./chapter-visuals-d.mjs";
+import { CHAPTER_VISUALS_E } from "./chapter-visuals-e.mjs";
+import { CHAPTER_VISUALS_F } from "./chapter-visuals-f.mjs";
+export const CHAPTER_VISUALS = [...CHAPTER_VISUALS_A, ...CHAPTER_VISUALS_B, ...CHAPTER_VISUALS_C, ...CHAPTER_VISUALS_D, ...CHAPTER_VISUALS_E, ...CHAPTER_VISUALS_F];
 import { GD_TOPICS } from "./gd-topics.mjs";
 
 export function safeHref(href) {
@@ -1881,6 +1888,12 @@ export function renderChapter(section, chapter, index) {
   const visualLink = section.id === "dsa"
     ? VISUALS.find((v) => v.chapter === chapter.slug)
     : null;
+  const chapterVisual = isOpen && section.id === "java-core"
+    ? CHAPTER_VISUALS.find((v) => v.chapter === chapter.slug)
+    : null;
+  const chapterVisualHtml = chapterVisual
+    ? `<section class="chapter-visual"><h2>${bi("Pehle dekho, phir padho", "Watch first, then read")}</h2><p class="lede">${bi(chapterVisual.summaryHi, chapterVisual.summaryEn)}</p>${visualPlayerHtml(chapterVisual)}</section>`
+    : "";
   const visualBanner = isOpen && visualLink
     ? `<aside class="visual-link-banner"><span class="visual-link-banner__copy"><strong>${bi("Visual Algorithm:", "Visual Algorithm:")}</strong> ${bi(visualLink.titleHi + " ko step-by-step hilta hua dekho", "Watch " + visualLink.titleEn + " animated step-by-step")}</span><a class="btn" href="../../../visual/${esc(visualLink.slug)}/">${bi("Visual kholo →", "Open Visual →")}</a></aside>`
     : "";
@@ -1897,6 +1910,7 @@ export function renderChapter(section, chapter, index) {
       ${readingTools(section, chapter)}
       <h1><span class="lang-hi">${esc(chapter.title)}</span><span class="lang-en">${esc(chapter.enTitle || chapter.title)}</span></h1>
       ${visualBanner}
+      ${chapterVisualHtml}
       ${chapterView(section, chapter, index, "hi")}
       ${chapterView(section, chapter, index, "en")}
       ${quizHtml}
@@ -2226,6 +2240,59 @@ export function renderVisualIndex() {
   });
 }
 
+
+export function visualPlayerHtml(v) {
+  const codeLines = v.code.split("\n").map((line, i) =>
+    `<span class="visual-code__line" data-code-line="${i + 1}"><span class="visual-code__ln">${i + 1}</span><code>${highlightJava(line)}</code></span>`
+  ).join("\n");
+  const opts = (arr) => arr.map((opt, idx) =>
+    `<button type="button" class="check__opt" data-visual-guess-opt="${idx}" data-correct="${idx === v.guess.correct ? "1" : "0"}">${esc(opt)}</button>`).join("");
+  const custom = v.slug === "binary-search" ? "binary-search"
+    : v.chapter === "lists" ? "append"
+    : v.chapter === "sets" ? "set-add" : "";
+  const specPayload = JSON.stringify({ slug: v.slug, kind: v.kind, steps: v.steps, custom }).replace(/</g, "\\u003c");
+  const customHtml = custom ? `<form class="visual-custom" data-visual-custom>
+          <label>${bi(custom === "binary-search" ? "Apna target dalo" : "Apni value dalo", custom === "binary-search" ? "Try your own target" : "Try your own value")}
+          <input type="text" inputmode="numeric" data-visual-custom-input placeholder="${custom === "binary-search" ? "50" : "99"}"></label>
+          <button type="submit" class="btn">${bi("Chalao", "Run")}</button>
+        </form>` : "";
+  return `<section class="check visual-guess" data-visual-guess>
+        <p class="check__kicker">${bi("Step 1 · Pehle guess karo", "Step 1 · Guess first")}</p>
+        <p class="check__q"><span class="lang-hi">${esc(v.guess.qHi)}</span><span class="lang-en">${esc(v.guess.qEn)}</span></p>
+        <div class="check__opts lang-hi">${opts(v.guess.optionsHi)}</div>
+        <div class="check__opts lang-en">${opts(v.guess.optionsEn)}</div>
+        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
+          <strong data-visual-guess-verdict></strong>
+          <span class="lang-hi">${esc(v.guess.whyHi)}</span>
+          <span class="lang-en">${esc(v.guess.whyEn)}</span>
+        </p>
+      </section>
+      <section class="visual-lock-note" data-visual-lock-note>
+        <p>${bi("Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.", "Pick your guess above first — the step-by-step animation and Java code unlock right after.")}</p>
+      </section>
+      <section class="visual-player visual-player--v2" data-visual-player data-slug="${esc(v.slug)}" hidden>
+        <div class="visual-player__head">
+          <span class="visual-player__title">${bi(v.titleHi, v.titleEn)}</span>
+          <span class="visual-player__step" data-visual-step-label>Step 1 / ${v.steps.length}</span>
+        </div>
+        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
+        <p class="visual-caption" data-visual-caption></p>
+        <div class="visual-controls">
+          <button type="button" class="btn" data-visual-play>${bi("▶ Play", "▶ Play")}</button>
+          <button type="button" class="tool" data-visual-prev>${bi("← Pichhla", "← Prev")}</button>
+          <button type="button" class="tool" data-visual-next>${bi("Agla →", "Next →")}</button>
+          <button type="button" class="tool" data-visual-reset>${bi("↺ Reset", "↺ Reset")}</button>
+          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
+        </div>
+        ${customHtml}
+        <div class="visual-code" aria-label="Synchronized Java code">
+          <div class="visual-code__head"><span>Main.java</span><span>Java 21</span></div>
+          <pre class="visual-code__pre">${codeLines}</pre>
+        </div>
+        <script type="application/json" data-visual-spec>${specPayload}</script>
+      </section>`;
+}
+
 export function renderVisualPage(v, index) {
   const prev = VISUALS[index - 1];
   const next = VISUALS[index + 1];
@@ -2255,45 +2322,7 @@ export function renderVisualPage(v, index) {
         <span class="visual-card__done" data-visual-badge="${esc(v.slug)}" hidden>${bi("Dekh liya ✓", "Watched ✓")}</span>
       </div>
 
-      <section class="check visual-guess" data-visual-guess>
-        <p class="check__kicker">${bi("Step 1 · Pehle guess karo", "Step 1 · Guess first")}</p>
-        <p class="check__q"><span class="lang-hi">${esc(v.guess.qHi)}</span><span class="lang-en">${esc(v.guess.qEn)}</span></p>
-        <div class="check__opts lang-hi">${guessOptsHi}</div>
-        <div class="check__opts lang-en">${guessOptsEn}</div>
-        <p class="check__fb" data-visual-guess-fb hidden aria-live="polite">
-          <strong data-visual-guess-verdict></strong>
-          <span class="lang-hi">${esc(v.guess.whyHi)}</span>
-          <span class="lang-en">${esc(v.guess.whyEn)}</span>
-        </p>
-      </section>
-
-      <section class="visual-lock-note" data-visual-lock-note>
-        <p>${bi("Pehle upar wala guess sawal chuno — sahi ya galat chunne ke baad animation aur Java code khul jayega.", "Pick your guess above first — the step-by-step animation and Java code unlock right after.")}</p>
-      </section>
-
-      <section class="visual-player" data-visual-player data-slug="${esc(v.slug)}" hidden>
-        <div class="visual-player__head">
-          <div class="visual-player__legend" aria-label="Color legend">
-            <span class="visual-legend__item"><i class="visual-dot visual-dot--active"></i>${bi("Active / Compare", "Active / Compare")}</span>
-            <span class="visual-legend__item"><i class="visual-dot visual-dot--done"></i>${bi("Found / Sorted", "Found / Sorted")}</span>
-          </div>
-          <span class="visual-player__step" data-visual-step-label>Step 1 / ${v.steps.length}</span>
-        </div>
-        <div class="visual-stage" data-visual-stage aria-live="polite"></div>
-        <p class="visual-caption" data-visual-caption></p>
-        <div class="visual-controls">
-          <button type="button" class="btn" data-visual-play>${bi("▶ Play", "▶ Play")}</button>
-          <button type="button" class="tool" data-visual-prev>${bi("← Pichhla", "← Prev")}</button>
-          <button type="button" class="tool" data-visual-next>${bi("Agla →", "Next →")}</button>
-          <button type="button" class="tool" data-visual-reset>${bi("↺ Reset", "↺ Reset")}</button>
-          <button type="button" class="tool" data-visual-speed aria-pressed="false">1×</button>
-        </div>
-        <div class="visual-code" aria-label="Synchronized Java code">
-          <div class="visual-code__head"><span>Algorithm.java</span><span>Java 21</span></div>
-          <pre class="visual-code__pre">${codeLines}</pre>
-        </div>
-        <script type="application/json" data-visual-spec>${specPayload}</script>
-      </section>
+      ${visualPlayerHtml(v)}
 
       <section class="visual-interview">
         <h2>${bi("Interview me kaise bolo (3 lines)", "How to explain in an interview (3 lines)")}</h2>

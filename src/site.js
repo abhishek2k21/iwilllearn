@@ -2633,119 +2633,145 @@
         var fb = box.querySelector("[data-visual-guess-fb]");
         var v = box.querySelector("[data-visual-guess-verdict]");
         if (v) v.textContent = ok ? (english ? "Correct!" : "Sahi jawab!") : (english ? "Good try!" : "Koi baat nahi!");
-        if (fb) {
-          fb.className = "check__fb " + (ok ? "is-right" : "is-wrong");
-          fb.hidden = false;
-        }
-        var lockNote = document.querySelector("[data-visual-lock-note]");
-        var playerEl = document.querySelector("[data-visual-player]");
+        if (fb) { fb.className = "check__fb " + (ok ? "is-right" : "is-wrong"); fb.hidden = false; }
+        var scope = box.parentElement || document;
+        var lockNote = scope.querySelector("[data-visual-lock-note]");
+        var playerEl = scope.querySelector("[data-visual-player]");
         if (lockNote) lockNote.hidden = true;
-        if (playerEl) {
-          playerEl.hidden = false;
-        }
+        if (playerEl) playerEl.hidden = false;
       });
     });
   });
 
-  var visualPlayer = document.querySelector("[data-visual-player]");
-  if (visualPlayer) {
+  document.querySelectorAll("[data-visual-player]").forEach(function (visualPlayer) {
     var specNode = visualPlayer.querySelector("[data-visual-spec]");
     var spec = null;
     try { spec = JSON.parse(specNode ? specNode.textContent : "null"); } catch (_e) { spec = null; }
-    if (spec && Array.isArray(spec.steps) && spec.steps.length) {
-      var stage = visualPlayer.querySelector("[data-visual-stage]");
-      var captionEl = visualPlayer.querySelector("[data-visual-caption]");
-      var stepLabel = visualPlayer.querySelector("[data-visual-step-label]");
-      var playBtn = visualPlayer.querySelector("[data-visual-play]");
-      var prevBtn = visualPlayer.querySelector("[data-visual-prev]");
-      var nextBtn = visualPlayer.querySelector("[data-visual-next]");
-      var resetBtn = visualPlayer.querySelector("[data-visual-reset]");
-      var speedBtn = visualPlayer.querySelector("[data-visual-speed]");
-      var curStep = 0;
-      var timerId = null;
-      var speedMs = 1400;
+    if (!spec || !Array.isArray(spec.steps) || !spec.steps.length) return;
+    var baseSteps = spec.steps;
+    var stage = visualPlayer.querySelector("[data-visual-stage]");
+    var captionEl = visualPlayer.querySelector("[data-visual-caption]");
+    var stepLabel = visualPlayer.querySelector("[data-visual-step-label]");
+    var playBtn = visualPlayer.querySelector("[data-visual-play]");
+    var prevBtn = visualPlayer.querySelector("[data-visual-prev]");
+    var nextBtn = visualPlayer.querySelector("[data-visual-next]");
+    var resetBtn = visualPlayer.querySelector("[data-visual-reset]");
+    var speedBtn = visualPlayer.querySelector("[data-visual-speed]");
+    var curStep = 0, timerId = null, speedMs = 1500, cellNodes = [];
 
-      function stopVisualTimer() {
-        if (timerId) { window.clearInterval(timerId); timerId = null; }
-        if (playBtn) playBtn.textContent = "▶ Play";
-      }
-
-      function renderVisualStep(idx) {
-        curStep = Math.max(0, Math.min(spec.steps.length - 1, idx));
-        var st = spec.steps[curStep];
-        var en = englishNow();
-        if (stepLabel) stepLabel.textContent = "Step " + (curStep + 1) + " / " + spec.steps.length;
-        if (captionEl) captionEl.textContent = en ? st.en : st.hi;
-        if (prevBtn) prevBtn.disabled = curStep === 0;
-        if (nextBtn) nextBtn.disabled = curStep === spec.steps.length - 1;
-
-        visualPlayer.querySelectorAll("[data-code-line]").forEach(function (lineEl) {
-          var ln = parseInt(lineEl.getAttribute("data-code-line") || "0", 10);
-          lineEl.classList.toggle("is-active", ln === st.line);
-        });
-
-        if (stage) {
-          var items = st.items || [];
-          if (!items.length) {
-            stage.innerHTML = '<div class="visual-empty">' + esc(en ? "(Stack is empty)" : "(Stack khali hai)") + "</div>";
-          } else {
-            var cls = "visual-cells visual-cells--" + esc(spec.kind || "array");
-            stage.innerHTML = '<div class="' + cls + '">' + items.map(function (val, i) {
-              var state = (st.done || []).indexOf(i) !== -1 ? "is-done"
-                : (st.active || []).indexOf(i) !== -1 ? "is-active"
-                : (st.dim || []).indexOf(i) !== -1 ? "is-dim" : "";
-              var ptr = st.pointers && st.pointers[String(i)] ? '<span class="visual-ptr">' + esc(st.pointers[String(i)]) + "</span>" : "";
-              var arrow = spec.kind === "list" && st.dir && st.dir[i] ? '<span class="visual-arrow">' + esc(st.dir[i]) + "</span>" : "";
-              return '<div class="visual-node">' + ptr + '<div class="visual-cell ' + state + '"><strong>' + esc(val) + '</strong><span class="visual-idx">' + i + "</span></div>" + arrow + "</div>";
-            }).join("") + "</div>";
-          }
-        }
-        if (curStep === spec.steps.length - 1) {
-          markVisualDone(spec.slug);
-          stopVisualTimer();
-        }
-      }
-
-      if (playBtn) {
-        playBtn.addEventListener("click", function () {
-          if (timerId) {
-            stopVisualTimer();
-            return;
-          }
-          if (curStep >= spec.steps.length - 1) curStep = 0;
-          renderVisualStep(curStep);
-          playBtn.textContent = englishNow() ? "⏸ Pause" : "⏸ Ruko";
-          timerId = window.setInterval(function () {
-            if (curStep < spec.steps.length - 1) {
-              renderVisualStep(curStep + 1);
-            } else {
-              stopVisualTimer();
-            }
-          }, speedMs);
-        });
-      }
-      if (prevBtn) prevBtn.addEventListener("click", function () { stopVisualTimer(); renderVisualStep(curStep - 1); });
-      if (nextBtn) nextBtn.addEventListener("click", function () { stopVisualTimer(); renderVisualStep(curStep + 1); });
-      if (resetBtn) resetBtn.addEventListener("click", function () { stopVisualTimer(); renderVisualStep(0); });
-      if (speedBtn) {
-        speedBtn.addEventListener("click", function () {
-          speedMs = speedMs === 1400 ? 900 : 1400;
-          speedBtn.textContent = speedMs === 900 ? "1.5×" : "1×";
-          speedBtn.setAttribute("aria-pressed", speedMs === 900 ? "true" : "false");
-          if (timerId) {
-            stopVisualTimer();
-            if (playBtn) playBtn.click();
-          }
-        });
-      }
-      document.querySelectorAll("[data-lang-set]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          window.setTimeout(function () { renderVisualStep(curStep); paintVisualBadges(); }, 0);
-        });
-      });
-      renderVisualStep(0);
+    function stopVisualTimer() {
+      if (timerId) { window.clearInterval(timerId); timerId = null; }
+      if (playBtn) playBtn.textContent = "▶ Play";
     }
-  }
+    function ensureCells(count) {
+      if (!stage) return;
+      if (cellNodes.length === count && stage.firstChild) return;
+      stage.innerHTML = "";
+      var wrap = document.createElement("div");
+      wrap.className = "visual-cells visual-cells--" + (spec.kind || "array");
+      cellNodes = [];
+      for (var i = 0; i < count; i++) {
+        var node = document.createElement("div"); node.className = "visual-node";
+        var ptr = document.createElement("span"); ptr.className = "visual-ptr";
+        var cell = document.createElement("div"); cell.className = "visual-cell";
+        var strong = document.createElement("strong");
+        var idx = document.createElement("span"); idx.className = "visual-idx"; idx.textContent = i;
+        cell.appendChild(strong); cell.appendChild(idx);
+        node.appendChild(ptr); node.appendChild(cell); wrap.appendChild(node);
+        cellNodes.push({ ptr: ptr, cell: cell, strong: strong });
+      }
+      stage.appendChild(wrap);
+    }
+    function renderVisualStep(idx) {
+      curStep = Math.max(0, Math.min(spec.steps.length - 1, idx));
+      var st = spec.steps[curStep];
+      var en = englishNow();
+      if (stepLabel) stepLabel.textContent = "Step " + (curStep + 1) + " / " + spec.steps.length;
+      if (captionEl) captionEl.textContent = en ? st.en : st.hi;
+      if (prevBtn) prevBtn.disabled = curStep === 0;
+      if (nextBtn) nextBtn.disabled = curStep === spec.steps.length - 1;
+      visualPlayer.querySelectorAll("[data-code-line]").forEach(function (lineEl) {
+        lineEl.classList.toggle("is-active", parseInt(lineEl.getAttribute("data-code-line") || "0", 10) === st.line);
+      });
+      var items = st.items || [];
+      if (!items.length) {
+        if (stage) stage.innerHTML = '<div class="visual-empty">' + esc(en ? "(empty)" : "(khali hai)") + "</div>";
+        cellNodes = [];
+      } else {
+        ensureCells(items.length);
+        items.forEach(function (val, i) {
+          var n = cellNodes[i]; if (!n) return;
+          n.strong.textContent = val;
+          var state = (st.done || []).indexOf(i) !== -1 ? "is-done"
+            : (st.active || []).indexOf(i) !== -1 ? "is-active"
+            : (st.dim || []).indexOf(i) !== -1 ? "is-dim" : "";
+          n.cell.className = "visual-cell " + state;
+          var ptr = st.pointers && st.pointers[String(i)] ? st.pointers[String(i)] : "";
+          n.ptr.textContent = ptr;
+          n.ptr.style.opacity = ptr ? "1" : "0";
+        });
+      }
+      if (curStep === spec.steps.length - 1) { markVisualDone(spec.slug); stopVisualTimer(); }
+    }
+    function playFrom(start) {
+      stopVisualTimer(); renderVisualStep(start);
+      if (playBtn) playBtn.textContent = englishNow() ? "⏸ Pause" : "⏸ Ruko";
+      timerId = window.setInterval(function () {
+        if (curStep < spec.steps.length - 1) renderVisualStep(curStep + 1); else stopVisualTimer();
+      }, speedMs);
+    }
+    if (playBtn) playBtn.addEventListener("click", function () {
+      if (timerId) { stopVisualTimer(); return; }
+      playFrom(curStep >= spec.steps.length - 1 ? 0 : curStep);
+    });
+    if (prevBtn) prevBtn.addEventListener("click", function () { stopVisualTimer(); renderVisualStep(curStep - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { stopVisualTimer(); renderVisualStep(curStep + 1); });
+    if (resetBtn) resetBtn.addEventListener("click", function () { stopVisualTimer(); spec.steps = baseSteps; renderVisualStep(0); });
+    if (speedBtn) speedBtn.addEventListener("click", function () {
+      speedMs = speedMs === 1500 ? 900 : speedMs === 900 ? 2200 : 1500;
+      speedBtn.textContent = speedMs === 900 ? "1.5×" : speedMs === 2200 ? "0.7×" : "1×";
+      if (timerId) playFrom(curStep);
+    });
+    var customForm = visualPlayer.querySelector("[data-visual-custom]");
+    if (customForm) customForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var input = customForm.querySelector("[data-visual-custom-input]");
+      var raw = (input && input.value || "").trim(); if (!raw) return;
+      if (spec.custom === "binary-search") {
+        var a = [10, 20, 30, 40, 50, 60, 70], target = parseInt(raw, 10);
+        if (isNaN(target)) return;
+        var lo = 0, hi = a.length - 1, steps = [], dim = [];
+        steps.push({ line: 2, items: a, active: [lo, hi], done: [], dim: [], pointers: { 0: "low", 6: "high" }, hi: "Target " + target + " dhoondho. low = 0, high = 6.", en: "Find target " + target + ". low = 0, high = 6." });
+        while (lo <= hi) {
+          var mid = lo + Math.floor((hi - lo) / 2), ptr = {};
+          ptr[lo] = "low"; ptr[mid] = "mid"; ptr[hi] = "high";
+          steps.push({ line: 4, items: a, active: [mid], done: [], dim: dim.slice(), pointers: ptr, hi: "mid = " + mid + ", a[mid] = " + a[mid] + ". Target " + target + " se compare karo.", en: "mid = " + mid + ", a[mid] = " + a[mid] + ". Compare with target " + target + "." });
+          if (a[mid] === target) {
+            var fp = {}; fp[mid] = "FOUND";
+            steps.push({ line: 5, items: a, active: [], done: [mid], dim: a.map(function (_, i) { return i; }).filter(function (i) { return i !== mid; }), pointers: fp, hi: "Mil gaya! " + target + " index " + mid + " par hai.", en: "Found! " + target + " is at index " + mid + "." });
+            break;
+          }
+          if (a[mid] < target) { for (var i = lo; i <= mid; i++) dim.push(i); lo = mid + 1; }
+          else { for (var j = mid; j <= hi; j++) dim.push(j); hi = mid - 1; }
+          if (lo > hi) steps.push({ line: 9, items: a, active: [], done: [], dim: a.map(function (_, i) { return i; }), pointers: {}, hi: "Range khatam. " + target + " array me nahi hai, return -1.", en: "Range empty. " + target + " is not in the array, return -1." });
+        }
+        spec.steps = steps;
+      } else {
+        var last = baseSteps[baseSteps.length - 1], items2 = (last.items || []).map(String);
+        if (spec.custom === "set-add" && items2.indexOf(raw) !== -1) {
+          spec.steps = baseSteps.concat([{ line: last.line, items: items2, active: [items2.indexOf(raw)], done: [], dim: [], pointers: {}, hi: raw + " pehle se set me hai — duplicate add nahi hoga, size wahi rahega.", en: raw + " is already in the set — the duplicate is ignored, size stays the same." }]);
+        } else {
+          var grown = items2.concat([raw]), p2 = {}; p2[grown.length - 1] = "new";
+          spec.steps = baseSteps.concat([{ line: last.line, items: grown, active: [], done: [grown.length - 1], dim: [], pointers: p2, hi: raw + " aakhir me jud gaya. Ab size " + grown.length + " hai.", en: raw + " was added at the end. Size is now " + grown.length + "." }]);
+        }
+      }
+      playFrom(0);
+    });
+    document.querySelectorAll("[data-lang-set]").forEach(function (b) {
+      b.addEventListener("click", function () { window.setTimeout(function () { renderVisualStep(curStep); }, 0); });
+    });
+    renderVisualStep(0);
+  });
 
   // 7) 1-to-1 Tournament (API primary + localStorage/bank fallback)
   var tourneyEl = document.querySelector("[data-tournament]");
